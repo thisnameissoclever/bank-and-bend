@@ -6350,24 +6350,26 @@
     {
       "name": "Tulip Road Estacada Lake launch",
       "region": "Oregon south coverage",
-      "status": "existing",
-      "reason": "PGE map identifies it as a Timber Park-area shore approach. This audit keeps the better-supported ballfield shore launch as the park candidate, without adding a second pin through the adjacent industrial frontage.",
+      "status": "deferred",
+      "reason": "PGE identifies a separate carry-in launch outside Timber Park with limited parking. Imagery shows a small structure beside industrial frontage. A separate route to cast clear of launch traffic needs verification on both sides.",
       "sourceUrls": [
-        "https://superwatertrails.com/wp-content/uploads/2025/10/f107c-timber-park-map.pdf"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://assets.ctfassets.net/416ywc1laqmd/373BKFDIlhTJCVA4fchMoG/e6ea0eb16f0538ab5089e07c702d8d2e/Timber_Launch_Alternatives_-_2025_Closure.pdf"
       ],
-      "matchedSpotId": "or-timber-bank",
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-11-23"
     },
     {
       "name": "Estacada Lakeshore Access",
       "region": "Oregon south coverage",
       "status": "deferred",
-      "reason": "Marine Board inventory contains a city hand-launch entry, but its design and engineering were still in progress in the agency project report. The aerial shoreline is hemmed by private buildings; no completed public parking-to-bank route was established.",
+      "reason": "The Marine Board entry is flagged nonpublic. The city describes a public trail and the aerial shows a wooded bank. The public connection to a dry casting position still needs evidence.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.oregon.gov/osmb/info/Documents/Board-Meetings/BoardBook_Apr26.pdf"
+        "https://www.cityofestacada.org/facilities/lake-shore-trail/"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-11-23"
     },
     {
       "name": "Glen Avon Bridge",
@@ -6439,12 +6441,13 @@
       "name": "Small Fry Lake",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "Trout fishing is restricted to anglers age 17 and younger.",
+      "reason": "The 2026 rules limit fishing to ages 17 and younger. This pond falls outside the general bank-fishing inventory.",
       "sourceUrls": [
-        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
         "https://portlandgeneral.com/about/parks-campgrounds/promontory-park"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-11-23"
     },
     {
       "name": "Canby Pond",
@@ -6583,23 +6586,25 @@
       "name": "Fish Creek Boat Slide",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "Technical paddling access considered. The relevant upper-stream resident trout are release-only and no accepted keepable bank fishery was established; several entries also lack public parking. Reservoir exceptions are handled separately.",
+      "reason": "The Marine Board lists the boat slide closed after the 2020 fire. No separate open shore route was established on either side.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-11-23"
     },
     {
       "name": "Carter Bridge Paddle Launch",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "Technical paddling access considered. The relevant upper-stream resident trout are release-only and no accepted keepable bank fishery was established; several entries also lack public parking. Reservoir exceptions are handled separately.",
+      "reason": "The Marine Board lists Carter Bridge Day Use closed. No alternative public parking-to-bank approach was established on either side.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-11-23"
     },
     {
       "name": "Moore Creek Paddle Launch",
@@ -6623,13 +6628,15 @@
     {
       "name": "Memaloose Weigh Station Paddle Launch",
       "region": "Oregon south coverage",
-      "status": "excluded",
-      "reason": "Technical paddling access considered. The relevant upper-stream resident trout are release-only and no accepted keepable bank fishery was established; several entries also lack public parking. Reservoir exceptions are handled separately.",
+      "status": "deferred",
+      "reason": "The Marine Board identifies a launch and imagery shows exposed gravel on the river side of Highway 224. Legal visitor parking and a safe road crossing or alternate approach need verification.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.blm.gov/visit/clackamas-wild-and-scenic-river",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-11-23"
     },
     {
       "name": "Hole in the Wall",
@@ -8894,6 +8901,32 @@
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.6325,45.6115,-122.6255,45.6157&bboxSR=4326&imageSR=3857&size=1050,900&format=jpg&f=image"
       ],
       "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Big Eddy Day Use Area",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "added",
+      "reason": "Mapped the highway-side rock bench as an inactive seasonal trout bank. Signed visitor parking needs a field check. No continuous public route to the opposite bank was found.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/big-eddy-day-use-area-picnic-site",
+        "https://www.flickr.com/photos/forestservicenw/54767860660/in/album-72157716833507728",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+      ],
+      "checkedAt": "2026-11-23",
+      "matchedSpotId": "upper-clackamas-big-eddy-bank"
+    },
+    {
+      "name": "Memaloose Bridge south-bank day use",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "deferred",
+      "reason": "BLM describes pedestrian access over the bridge to the south side. Signed parking and a continuous route to a dry casting position need verification.",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/clackamas-wild-and-scenic-river",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+      ],
+      "checkedAt": "2026-11-23"
     }
   ],
   "researchReports": [
@@ -8907,9 +8940,10 @@
     "docs/research/2026-10-30-east-pond.md",
     "docs/research/2026-11-01-covered-bridge.md",
     "docs/research/2026-11-05-full-refresh.md",
-    "docs/research/2026-11-15-expansion.md"
+    "docs/research/2026-11-15-expansion.md",
+    "docs/research/2026-11-23-upper-clackamas.md"
   ],
-  "latestUpdateAt": "2026-11-20",
+  "latestUpdateAt": "2026-11-23",
   "latestExpansion": {
     "checkedAt": "2026-11-15",
     "report": "docs/research/2026-11-15-expansion.md",
