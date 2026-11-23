@@ -131962,20 +131962,20 @@
       "seclusion": 4,
       "bankQuantity": 5,
       "bankQuality": 5,
-      "accessEase": null,
+      "accessEase": 7,
       "waterManageability": 4,
       "scenery": 9,
-      "evidence": 6,
+      "evidence": 7,
       "seasonalProspects": null
     },
     "scoreReasons": {
       "seclusion": "The open bench is visible to other day-use visitors and paddlers.",
       "bankQuantity": "The exposed bench has room for several positions. Higher water reduces space.",
       "bankQuality": "The open bench gives casting room when dry. Irregular rock limits footing.",
-      "accessEase": "Signed visitor parking and the walk from parking still need verification.",
+      "accessEase": "A short downhill walk from the river-side visitor pullout reaches the rock bench.",
       "waterManageability": "The eddy borders strong current and casts crossing that seam need frequent adjustment.",
       "scenery": "A rocky bend in a steep forested canyon with an open view across the river.",
-      "evidence": "Agency information establishes the site and fishing rules. Imagery shows the bank. Posted parking limits need verification.",
+      "evidence": "The manager confirms day use. The aerial and ground account show the parking and the bank approach.",
       "seasonalProspects": "Trout season has ended. No local evidence establishes a keeper fishery during the open season."
     },
     "sources": [
@@ -132018,9 +132018,36 @@
         "kind": "advisory",
         "checkedAt": "2026-11-23",
         "supports": "No active bloom notice naming the Upper Clackamas mainstem was found."
+      },
+      {
+        "id": "big-eddy-parking-aerial",
+        "title": "Esri image of Big Eddy day-use pullout",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.1701,45.1813,-122.1671,45.1834&bboxSR=4326&imageSR=4326&size=1000,700&format=jpg&f=image",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "Parked vehicles are on the widened pavement on the river side of the highway. Open tracks lead downhill to the rock bench."
+      },
+      {
+        "id": "big-eddy-field-walk",
+        "title": "Big Eddy ground photos and walking approach",
+        "url": "https://www.mywildadventure.com/post/highway-224-the-upper-clackamas-river-part-4",
+        "kind": "visual",
+        "checkedAt": "2026-11-23",
+        "supports": "Documents a wide river-side visitor pullout and a short downhill path to the shore. The Forest Service is the current authority for the posted fee."
       }
     ],
-    "parking": null,
+    "parking": {
+      "lat": 45.18234,
+      "lng": -122.16884,
+      "label": "Big Eddy river-side day-use pullout",
+      "confidence": "Approximate imagery-supported point",
+      "notes": "Use the wide river-side day-use pullout and follow the short path downhill to the rock bench. The Forest Service lists a $10 day-use fee and sunrise-to-sunset hours.",
+      "sourceIds": [
+        "big-eddy-parking-aerial",
+        "big-eddy-field-walk",
+        "big-eddy-usfs"
+      ]
+    },
     "fishing": {
       "lat": 45.181815,
       "lng": -122.16967,
@@ -132035,16 +132062,18 @@
     "visualVerification": {
       "status": "checked",
       "method": "Centered Esri aerial and Forest Service photos",
-      "notes": "The centered aerial shows an open rock bench by the highway-side eddy. The pin falls on the bench above the imagery waterline. Higher water can cover the lower rocks.",
+      "notes": "The river-side turnout and short path connect to the rock bench shown in the aerial.",
       "sourceIds": [
         "big-eddy-usfs-photos",
-        "big-eddy-aerial-20261123"
+        "big-eddy-aerial-20261123",
+        "big-eddy-parking-aerial",
+        "big-eddy-field-walk"
       ]
     },
-    "accessNotes": "The Forest Service lists a $10 day-use fee and sunrise-to-sunset hours. The paved shoulder is visible in the aerial. Verify posted visitor parking limits before approaching the bank.",
+    "accessNotes": "Use the wide river-side day-use pullout and follow the short path downhill to the rock bench. The Forest Service lists a $10 day-use fee and sunrise-to-sunset hours.",
     "currentStatus": {
-      "label": "Trout season closed. Parking uncertain.",
-      "summary": "Trout season ended October 31. The Forest Service identifies a public day-use site at Big Eddy. Signed visitor parking limits beside Highway 224 still need verification.",
+      "label": "Trout season closed.",
+      "summary": "The Upper Clackamas trout season ended October 31.",
       "checkedAt": "2026-11-23"
     },
     "retentionNotes": "The 2026 stream-trout season runs May 22 through October 31 with artificial flies and lures. Release native trout and any incidentally caught bull trout. Salmon and steelhead angling is closed year-round above Cazadero Dam. No local evidence establishes a keeper fishery for brook or brown trout.",
@@ -132055,11 +132084,11 @@
       "notes": ""
     },
     "unknowns": [
-      "Signed visitor parking limits beside Highway 224.",
-      "Bank footing and dry area at present river level."
+      "Bank footing and exposed area at present river level."
     ],
     "researchLog": [
-      "2026-11-23: Reviewed the Forest Service site, riverbank imagery and fishing rules. Added the bank as an inactive seasonal trout listing."
+      "2026-11-23: Reviewed the Forest Service site, riverbank imagery and fishing rules. Added the bank as an inactive seasonal trout listing.",
+      "2026-11-23: The second pass identified the river-side day-use parking and confirmed the short downhill approach with aerial imagery and a ground account."
     ],
     "checkedAt": "2026-11-23",
     "seasonalCheckedAt": "2026-11-23",
@@ -132085,32 +132114,31 @@
       "reviewedAt": "2026-11-23"
     },
     "accessAudit": {
-      "status": "unresolved",
+      "status": "supported",
       "checkedAt": "2026-11-23",
-      "summary": "Trout season ended October 31. The Forest Service identifies a public day-use site at Big Eddy. Signed visitor parking limits beside Highway 224 still need verification.",
-      "parkingVerified": false,
+      "summary": "The river-side day-use pullout connects to the rock bench by a short downhill path.",
+      "parkingVerified": true,
       "fishingVerified": true,
-      "routeVerified": false,
+      "routeVerified": true,
       "sourceIds": [
         "big-eddy-usfs",
-        "big-eddy-usfs-photos",
-        "big-eddy-aerial-20261123"
+        "big-eddy-aerial-20261123",
+        "big-eddy-parking-aerial",
+        "big-eddy-field-walk"
       ],
       "findings": [
-        "The centered aerial shows an open rock bench by the highway-side eddy. The pin falls on the bench above the imagery waterline. Higher water can cover the lower rocks.",
-        "A field check must confirm the signed parking area and the complete approach to the rock bench."
+        "Parked vehicles are on the widened pavement on the river side of the highway. Open tracks lead downhill to the rock bench.",
+        "Documents a wide river-side visitor pullout and a short downhill path to the shore. The Forest Service is the current authority for the posted fee."
       ]
-    },
-    "pinGaps": {
-      "parking": "The Forest Service page does not identify the limits of signed visitor parking beside Highway 224."
     },
     "availability": {
       "active": false,
-      "reason": "Trout season ended October 31. The Forest Service identifies a public day-use site at Big Eddy. Signed visitor parking limits beside Highway 224 still need verification.",
+      "reason": "The Upper Clackamas trout season ended October 31.",
       "checkedAt": "2026-11-23",
       "nextReviewAt": "2027-05-15",
       "sourceUrls": [
         "https://www.fs.usda.gov/r06/mthood/recreation/big-eddy-day-use-area-picnic-site",
+        "https://www.mywildadventure.com/post/highway-224-the-upper-clackamas-river-part-4",
         "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
       ]
     },
@@ -132138,8 +132166,1144 @@
       ]
     },
     "walk": {
+      "minutes": [
+        2,
+        5
+      ],
+      "description": "Use the wide river-side day-use pullout and follow the short path downhill to the rock bench. The Forest Service lists a $10 day-use fee and sunrise-to-sunset hours."
+    }
+  },
+  {
+    "id": "upper-clackamas-big-cliff-bank",
+    "name": "Upper Clackamas River · Big Cliff gravel bank",
+    "generalAreaName": "Big Cliff takeout",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedNote": "Current at the specific casting position varies with river level.",
+    "region": "Estacada · Clackamas County",
+    "lat": 45.19925,
+    "lng": -122.2253,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "A broad right-bank gravel bench below a paved turnout near the South Fork confluence. This is a separate stop downstream of the old scale site.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": 7,
+      "bankQuality": 6,
+      "accessEase": 7,
+      "waterManageability": null,
+      "scenery": 8,
+      "evidence": 7,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "The gravel bench is visible from the turnout and to paddlers.",
+      "bankQuantity": "The broad gravel curve has room to spread out when exposed.",
+      "bankQuality": "Open gravel provides casting room. The wet edge shifts with flow.",
+      "accessEase": "A short dirt track connects the paved turnout to the gravel bench.",
+      "waterManageability": "A field observation at the casting position is needed to judge the current and control.",
+      "scenery": "A wide river bend below canyon cliffs.",
+      "evidence": "The field description, imagery and land ownership support the right-bank approach.",
+      "seasonalProspects": "Seasonal native-trout water. No supported keeper-fishing profile."
+    },
+    "sources": [
+      {
+        "id": "big-cliff-paddler",
+        "title": "Big Cliff takeout field description",
+        "url": "https://www.howsyourriver.com/runs/3-three-lynx-power-station-to-north-fork-reservoir-clackamas-or",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "Identifies a distinct turnout and shore access at highway mile 33, downstream of the old weigh station."
+      },
+      {
+        "id": "blm-or-ownership",
+        "title": "BLM Oregon surface ownership",
+        "url": "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "Point queries place the Big Cliff and weigh-station shore in Mt. Hood National Forest and the south Memaloose bridge bank in BLM land."
+      },
+      {
+        "id": "big-cliff-aerial",
+        "title": "Esri image of Big Cliff turnout",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.22650,45.19858,-122.22410,45.20026&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "A wide paved turnout and continuous open tracks lead to a crescent-shaped gravel bank on the same side of OR 224."
+      },
+      {
+        "id": "odfw-2026-upper-river",
+        "title": "ODFW 2026 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "kind": "regulations",
+        "checkedAt": "2026-11-23",
+        "supports": "The Willamette Zone stream-trout season ends October 31. The upper mainstem is closed to salmon and steelhead angling year-round."
+      },
+      {
+        "id": "oha-20261123",
+        "title": "Oregon Health Authority recreational advisories",
+        "url": "https://www.oregon.gov/oha/ph/newsadvisories/pages/recreationaladvisories.aspx",
+        "kind": "advisory",
+        "checkedAt": "2026-11-23",
+        "supports": "No current notice naming the Upper Clackamas mainstem appeared in the checked list."
+      },
+      {
+        "id": "big-cliff-ground",
+        "title": "Big Cliff lower turnout and riverbank field photos",
+        "url": "https://www.mywildadventure.com/post/highway-224-the-upper-clackamas-river-part-2",
+        "kind": "visual",
+        "checkedAt": "2026-11-23",
+        "supports": "The field account locates the lower mile 33 turnout and describes walking from it down to the rocky bank."
+      }
+    ],
+    "parking": {
+      "lat": 45.199885,
+      "lng": -122.2253,
+      "label": "Big Cliff river-side turnout",
+      "confidence": "Approximate imagery-supported point",
+      "notes": "The mile 33 turnout is on the river side of Highway 224. Use the track down to the gravel bench and keep the carry-in route clear.",
+      "sourceIds": [
+        "big-cliff-aerial",
+        "big-cliff-paddler",
+        "big-cliff-ground"
+      ]
+    },
+    "fishing": {
+      "lat": 45.19925,
+      "lng": -122.2253,
+      "label": "Dry Big Cliff gravel bench",
+      "confidence": "Approximate imagery-supported point",
+      "notes": "The mile 33 turnout is on the river side of Highway 224. Use the track down to the gravel bench and keep the carry-in route clear.",
+      "sourceIds": [
+        "big-cliff-aerial",
+        "blm-or-ownership"
+      ]
+    },
+    "walk": {
+      "minutes": [
+        2,
+        4
+      ],
+      "description": "The mile 33 turnout is on the river side of Highway 224. Use the track down to the gravel bench and keep the carry-in route clear."
+    },
+    "accessNotes": "The mile 33 turnout is on the river side of Highway 224. Use the track down to the gravel bench and keep the carry-in route clear.",
+    "visualVerification": {
+      "status": "checked",
+      "method": "Esri World Imagery and manager maps or ground evidence",
+      "notes": "A wide paved turnout and continuous open tracks lead to a crescent-shaped gravel bank on the same side of OR 224.",
+      "sourceIds": [
+        "big-cliff-aerial",
+        "blm-or-ownership",
+        "big-cliff-ground"
+      ]
+    },
+    "currentStatus": {
+      "label": "Trout season closed.",
+      "summary": "The Upper Clackamas trout season ended October 31.",
+      "checkedAt": "2026-11-23"
+    },
+    "retentionNotes": "The 2026 stream-trout season runs May 22 through October 31 with artificial flies and lures. Release native trout and any incidentally caught bull trout. Salmon and steelhead angling above Cazadero Dam is closed year-round. No local evidence establishes a keeper fishery for brook or brown trout.",
+    "seasonNotes": "The ordinary stream-trout season runs May 22 through October 31.",
+    "crowdNotes": "The gravel bench is visible from the turnout and to paddlers.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [],
+    "researchLog": [
+      "2026-11-23: Screened as a distinct bank from parking and shore sources. The Upper Clackamas trout season ended October 31."
+    ],
+    "checkedAt": "2026-11-23",
+    "seasonalCheckedAt": "2026-11-23",
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No supported keeper-fishing profile for this seasonal native-trout water.",
+      "sourceIds": [
+        "odfw-2026-upper-river"
+      ],
+      "reviewedAt": "2026-11-23"
+    },
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-11-23",
+      "summary": "The Upper Clackamas trout season ended October 31.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
+      "sourceIds": [
+        "big-cliff-paddler",
+        "blm-or-ownership",
+        "big-cliff-aerial",
+        "big-cliff-ground"
+      ],
+      "findings": [
+        "The field account identifies the turnout and foot access near mile 33. Imagery shows a continuous same-side track and dry bank. The bank is in the national forest."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "The Upper Clackamas trout season ended October 31.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2027-05-15",
+      "sourceUrls": [
+        "https://www.howsyourriver.com/runs/3-three-lynx-power-station-to-north-fork-reservoir-clackamas-or",
+        "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.22650,45.19858,-122.22410,45.20026&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "https://www.mywildadventure.com/post/highway-224-the-upper-clackamas-river-part-2"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-11-23",
+      "sourceIds": [
+        "big-cliff-aerial",
+        "blm-or-ownership"
+      ],
+      "limitations": [
+        "Water level and visitor use vary."
+      ],
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "The broad gravel curve has room to spread out when exposed."
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "none-found",
+      "summary": "No current state bloom notice naming the Upper Clackamas mainstem was found.",
+      "limitation": "Published notices do not establish recent sampling at this bank.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2026-12-07",
+      "nextReviewAction": "Recheck Oregon Health Authority bloom notices.",
+      "sourceIds": [
+        "oha-20261123"
+      ]
+    }
+  },
+  {
+    "id": "upper-clackamas-memaloose-weigh-bank",
+    "name": "Upper Clackamas River · Memaloose weigh-station gravel bank",
+    "generalAreaName": "Memaloose Weigh Station Paddle Launch",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedNote": "Current at the specific casting position varies with river level.",
+    "region": "Estacada · Clackamas County",
+    "lat": 45.19596,
+    "lng": -122.21791,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "An exposed right-bank gravel bar at the public carry-in site across Highway 224 from the former weigh station.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": 7,
+      "bankQuality": 6,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "evidence": 6,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "The open gravel bar is visible from Highway 224 and passing boats.",
+      "bankQuantity": "A long gravel edge allows space when exposed.",
+      "bankQuality": "Open gravel gives room to cast outside the carry-in route.",
+      "accessEase": "The highway crossing or an alternate legal approach needs confirmation.",
+      "waterManageability": "A field observation at the casting position is needed to judge the current and control.",
+      "scenery": "A canyon gravel bar looking toward the wooded opposite bank.",
+      "evidence": "Agency inventory and imagery identify parking and shore. A protected walking route is still missing.",
+      "seasonalProspects": "Seasonal native-trout water. No supported keeper-fishing profile."
+    },
+    "sources": [
+      {
+        "id": "osmb-memaloose-scale",
+        "title": "Oregon Marine Board boating inventory",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "Names Memaloose Weigh Station Paddle Launch as a public carry-in site with parking. It does not document a protected highway crossing."
+      },
+      {
+        "id": "blm-or-ownership",
+        "title": "BLM Oregon surface ownership",
+        "url": "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "Point queries place the Big Cliff and weigh-station shore in Mt. Hood National Forest and the south Memaloose bridge bank in BLM land."
+      },
+      {
+        "id": "weigh-lot-aerial",
+        "title": "Esri image of the old scale area",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.222,45.19200,-122.214,45.19760&bboxSR=4326&imageSR=4326&size=1000,700&format=jpg&f=image",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "The paved vehicle area is outside the road on the opposite side from the bank. No marked crossing is visible."
+      },
+      {
+        "id": "weigh-bank-aerial",
+        "title": "Esri image of the Memaloose weigh-station bank",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.21900,45.19494,-122.21660,45.19662&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "A track leads to exposed gravel from the river side of OR 224. The paved old scale area is across the highway."
+      },
+      {
+        "id": "upper-water-trail-memaloose",
+        "title": "Upper Clackamas water-trail approach notes",
+        "url": "https://oregonwatertrail.com/clackamas-river-rafting-guide",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "Identifies the old weigh station as the lower takeout."
+      },
+      {
+        "id": "odfw-2026-upper-river",
+        "title": "ODFW 2026 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "kind": "regulations",
+        "checkedAt": "2026-11-23",
+        "supports": "The Willamette Zone stream-trout season ends October 31. The upper mainstem is closed to salmon and steelhead angling year-round."
+      },
+      {
+        "id": "oha-20261123",
+        "title": "Oregon Health Authority recreational advisories",
+        "url": "https://www.oregon.gov/oha/ph/newsadvisories/pages/recreationaladvisories.aspx",
+        "kind": "advisory",
+        "checkedAt": "2026-11-23",
+        "supports": "No current notice naming the Upper Clackamas mainstem appeared in the checked list."
+      }
+    ],
+    "parking": {
+      "lat": 45.19636,
+      "lng": -122.21692,
+      "label": "Old Memaloose scale area",
+      "confidence": "Approximate imagery-supported point",
+      "notes": "The paved scale area is across the highway. The parking point does not provide a verified walking route.",
+      "sourceIds": [
+        "osmb-memaloose-scale",
+        "weigh-lot-aerial"
+      ]
+    },
+    "fishing": {
+      "lat": 45.19596,
+      "lng": -122.21791,
+      "label": "Gravel beside the Memaloose shore entry",
+      "confidence": "Approximate imagery-supported point",
+      "notes": "Approximate dry gravel visible beside the carry-in track.",
+      "sourceIds": [
+        "weigh-bank-aerial",
+        "osmb-memaloose-scale"
+      ]
+    },
+    "walk": {
       "minutes": null,
-      "description": "The walk starts at the Highway 224 day-use approach. Signed visitor parking and the continuous route to the rock bench need a field check."
+      "description": "The Marine Board lists parking at the carry-in site. Parking and the gravel bank lie on opposite sides of Highway 224. A protected crossing or a confirmed same-side visitor parking space is needed for directions."
+    },
+    "accessNotes": "The Marine Board lists parking at the carry-in site. Parking and the gravel bank lie on opposite sides of Highway 224. A protected crossing or a confirmed same-side visitor parking space is needed for directions.",
+    "visualVerification": {
+      "status": "checked",
+      "method": "Esri World Imagery and manager maps or ground evidence",
+      "notes": "A track leads to exposed gravel from the river side of OR 224. The paved old scale area is across the highway.",
+      "sourceIds": [
+        "weigh-lot-aerial",
+        "weigh-bank-aerial"
+      ]
+    },
+    "currentStatus": {
+      "label": "Trout season closed.",
+      "summary": "The Upper Clackamas trout season ended October 31. The public launch inventory identifies parking. A suitable crossing to the bank still needs confirmation.",
+      "checkedAt": "2026-11-23"
+    },
+    "retentionNotes": "The 2026 stream-trout season runs May 22 through October 31 with artificial flies and lures. Release native trout and any incidentally caught bull trout. Salmon and steelhead angling above Cazadero Dam is closed year-round. No local evidence establishes a keeper fishery for brook or brown trout.",
+    "seasonNotes": "The ordinary stream-trout season runs May 22 through October 31.",
+    "crowdNotes": "The open gravel bar is visible from Highway 224 and passing boats.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [],
+    "researchLog": [
+      "2026-11-23: Screened as a distinct bank from parking and shore sources. The Upper Clackamas trout season ended October 31. The public launch inventory identifies parking. A suitable crossing to the bank still needs confirmation."
+    ],
+    "checkedAt": "2026-11-23",
+    "seasonalCheckedAt": "2026-11-23",
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No supported keeper-fishing profile for this seasonal native-trout water.",
+      "sourceIds": [
+        "odfw-2026-upper-river"
+      ],
+      "reviewedAt": "2026-11-23"
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-11-23",
+      "summary": "The Upper Clackamas trout season ended October 31. The public launch inventory identifies parking. A suitable crossing to the bank still needs confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": false,
+      "sourceIds": [
+        "osmb-memaloose-scale",
+        "blm-or-ownership",
+        "weigh-lot-aerial",
+        "weigh-bank-aerial",
+        "upper-water-trail-memaloose"
+      ],
+      "findings": [
+        "The Marine Board lists a public launch. Aerials show the old scale area, highway and shore track. The imagery does not establish a protected crossing."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "The Upper Clackamas trout season ended October 31. The public launch inventory identifies parking. A suitable crossing to the bank still needs confirmation.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2027-05-15",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.222,45.19200,-122.214,45.19760&bboxSR=4326&imageSR=4326&size=1000,700&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.21900,45.19494,-122.21660,45.19662&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "https://oregonwatertrail.com/clackamas-river-rafting-guide",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-11-23",
+      "sourceIds": [
+        "weigh-lot-aerial",
+        "weigh-bank-aerial"
+      ],
+      "limitations": [
+        "Water level and visitor use vary."
+      ],
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "A long gravel edge allows space when exposed."
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "none-found",
+      "summary": "No current state bloom notice naming the Upper Clackamas mainstem was found.",
+      "limitation": "Published notices do not establish recent sampling at this bank.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2026-12-07",
+      "nextReviewAction": "Recheck Oregon Health Authority bloom notices.",
+      "sourceIds": [
+        "oha-20261123"
+      ]
+    }
+  },
+  {
+    "id": "upper-clackamas-memaloose-bridge-bank",
+    "name": "Upper Clackamas River · Memaloose Bridge south bank",
+    "generalAreaName": "Memaloose Bridge",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedNote": "Current at the specific casting position varies with river level.",
+    "region": "Estacada · Clackamas County",
+    "lat": 45.19241,
+    "lng": -122.21155,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "A separate south-bank day-use approach across the pedestrian bridge. The river bends east of the bridge into a gravel margin.",
+    "scores": {
+      "seclusion": 5,
+      "bankQuantity": 4,
+      "bankQuality": 5,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "evidence": 6,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "Shrubs break some sightlines, but the highway and footbridge overlook parts of the margin.",
+      "bankQuantity": "The exposed gravel is narrow and depends on river level.",
+      "bankQuality": "Open spots along the gravel have casting room. Brush limits the approach.",
+      "accessEase": "The gate-side parking and connection to the cobble margin need a field check.",
+      "waterManageability": "A field observation at the casting position is needed to judge the current and control.",
+      "scenery": "The river bends through a deep wooded canyon.",
+      "evidence": "BLM establishes pedestrian access and public shore ownership. The final route from parking needs confirmation.",
+      "seasonalProspects": "Seasonal native-trout water. No supported keeper-fishing profile."
+    },
+    "sources": [
+      {
+        "id": "blm-memaloose-bridge",
+        "title": "BLM Memaloose day-use access",
+        "url": "https://www.blm.gov/visit/clackamas-wild-and-scenic-river",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "Documents the vehicle gate and public pedestrian crossing to primitive day use on the south bank."
+      },
+      {
+        "id": "blm-memaloose-map",
+        "title": "BLM map of the Clackamas and South Fork",
+        "url": "https://www.blm.gov/sites/default/files/documents/files/wsr-orwa-clackamas-southfork-map.pdf",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "Identifies the public recreation corridor and the bridge connection to the south-bank area."
+      },
+      {
+        "id": "blm-or-ownership",
+        "title": "BLM Oregon surface ownership",
+        "url": "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "Point queries place the Big Cliff and weigh-station shore in Mt. Hood National Forest and the south Memaloose bridge bank in BLM land."
+      },
+      {
+        "id": "memaloose-south-aerial",
+        "title": "Esri image of the Memaloose south-bank bend",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.21248,45.19163,-122.21008,45.19331&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "The footbridge ends at a road on the south bank. A gravel margin is visible east of the bridge, and shrubs obscure parts of the approach."
+      },
+      {
+        "id": "mem-bridge-field",
+        "title": "Memaloose Bridge field photos and directions",
+        "url": "https://www.mywildadventure.com/post/highway-224-the-upper-clackamas-river-part-3",
+        "kind": "visual",
+        "checkedAt": "2026-11-23",
+        "supports": "Identifies the bridge approach and very limited space near the gate."
+      },
+      {
+        "id": "odfw-2026-upper-river",
+        "title": "ODFW 2026 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "kind": "regulations",
+        "checkedAt": "2026-11-23",
+        "supports": "The Willamette Zone stream-trout season ends October 31. The upper mainstem is closed to salmon and steelhead angling year-round."
+      },
+      {
+        "id": "oha-20261123",
+        "title": "Oregon Health Authority recreational advisories",
+        "url": "https://www.oregon.gov/oha/ph/newsadvisories/pages/recreationaladvisories.aspx",
+        "kind": "advisory",
+        "checkedAt": "2026-11-23",
+        "supports": "No current notice naming the Upper Clackamas mainstem appeared in the checked list."
+      },
+      {
+        "id": "usfs-road-45-54-order",
+        "title": "Forest Service roadside danger tree order",
+        "url": "https://www.fs.usda.gov/sites/nfs/files/r06/mthood/publication/alerts/06-06-05-26-02-forest-order.pdf",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "The signed order closes the specified Forest Roads 45 and 54 to motor vehicles through June 26, 2028. It exempts people traveling on foot, horseback or nonmotorized bicycle."
+      }
+    ],
+    "parking": null,
+    "fishing": {
+      "lat": 45.19241,
+      "lng": -122.21155,
+      "label": "South-bank gravel east of Memaloose Bridge",
+      "confidence": "Approximate imagery-supported point",
+      "notes": "Visible gravel margin within BLM land. The full walk from parking needs confirmation.",
+      "sourceIds": [
+        "memaloose-south-aerial",
+        "blm-or-ownership"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "BLM confirms pedestrian access over the bridge. Forest Road 45 is closed to motor vehicles through June 26, 2028. The gate apron and final route to the gravel need field verification. A field account identifies the old scale lot as alternate parking via the highway shoulder. That walk has not been cleared for directions."
+    },
+    "accessNotes": "BLM confirms pedestrian access over the bridge. Forest Road 45 is closed to motor vehicles through June 26, 2028. The gate apron and final route to the gravel need field verification. A field account identifies the old scale lot as alternate parking via the highway shoulder. That walk has not been cleared for directions.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery and manager maps or ground evidence",
+      "notes": "The footbridge ends at a road on the south bank. A gravel margin is visible east of the bridge, and shrubs obscure parts of the approach.",
+      "sourceIds": [
+        "memaloose-south-aerial",
+        "blm-memaloose-map"
+      ]
+    },
+    "currentStatus": {
+      "label": "Trout season closed.",
+      "summary": "The Upper Clackamas trout season ended October 31. BLM confirms pedestrian use of the bridge. Signed visitor parking and the final connection to the gravel still need a field check.",
+      "checkedAt": "2026-11-23"
+    },
+    "retentionNotes": "The 2026 stream-trout season runs May 22 through October 31 with artificial flies and lures. Release native trout and any incidentally caught bull trout. Salmon and steelhead angling above Cazadero Dam is closed year-round. No local evidence establishes a keeper fishery for brook or brown trout.",
+    "seasonNotes": "The ordinary stream-trout season runs May 22 through October 31.",
+    "crowdNotes": "Shrubs break some sightlines, but the highway and footbridge overlook parts of the margin.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "The highway-side bridge apron serves a gate. Its signed visitor parking limits have not been established."
+    ],
+    "researchLog": [
+      "2026-11-23: Screened as a distinct bank from parking and shore sources. The Upper Clackamas trout season ended October 31. BLM confirms pedestrian use of the bridge. Signed visitor parking and the final connection to the gravel still need a field check."
+    ],
+    "checkedAt": "2026-11-23",
+    "seasonalCheckedAt": "2026-11-23",
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No supported keeper-fishing profile for this seasonal native-trout water.",
+      "sourceIds": [
+        "odfw-2026-upper-river"
+      ],
+      "reviewedAt": "2026-11-23"
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-11-23",
+      "summary": "The Upper Clackamas trout season ended October 31. BLM confirms pedestrian use of the bridge. Signed visitor parking and the final connection to the gravel still need a field check.",
+      "parkingVerified": false,
+      "fishingVerified": true,
+      "routeVerified": false,
+      "sourceIds": [
+        "blm-memaloose-bridge",
+        "blm-memaloose-map",
+        "blm-or-ownership",
+        "memaloose-south-aerial",
+        "mem-bridge-field",
+        "usfs-road-45-54-order"
+      ],
+      "findings": [
+        "The footbridge ends at a road on the south bank. A gravel margin is visible east of the bridge, and shrubs obscure parts of the approach.",
+        "BLM describes public pedestrian access to primitive day use. The small apron beside the gate has no confirmed visitor parking designation.",
+        "The signed Forest Service order allows walking on Road 45 and closes it to motor vehicles through June 26, 2028.",
+        "A field account describes parking at the south end of the old scale lot and walking the Highway 224 shoulder. The safety and continuity of that approach at the highway bend need confirmation."
+      ]
+    },
+    "pinGaps": {
+      "parking": "The highway-side bridge apron serves a gate. Its signed visitor parking limits have not been established."
+    },
+    "availability": {
+      "active": false,
+      "reason": "The Upper Clackamas trout season ended October 31. BLM confirms pedestrian use of the bridge. Signed visitor parking and the final connection to the gravel still need a field check.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2027-05-15",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/clackamas-wild-and-scenic-river",
+        "https://www.blm.gov/sites/default/files/documents/files/wsr-orwa-clackamas-southfork-map.pdf",
+        "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.21248,45.19163,-122.21008,45.19331&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "https://www.mywildadventure.com/post/highway-224-the-upper-clackamas-river-part-3",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "https://www.fs.usda.gov/sites/nfs/files/r06/mthood/publication/alerts/06-06-05-26-02-forest-order.pdf"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-11-23",
+      "sourceIds": [
+        "memaloose-south-aerial",
+        "blm-memaloose-map"
+      ],
+      "limitations": [
+        "Water level and visitor use vary."
+      ],
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "The exposed gravel is narrow and depends on river level."
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "none-found",
+      "summary": "No current state bloom notice naming the Upper Clackamas mainstem was found.",
+      "limitation": "Published notices do not establish recent sampling at this bank.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2026-12-07",
+      "nextReviewAction": "Recheck Oregon Health Authority bloom notices.",
+      "sourceIds": [
+        "oha-20261123"
+      ]
+    }
+  },
+  {
+    "id": "upper-clackamas-alder-flat-bank",
+    "name": "Upper Clackamas River · Alder Flat trail bank",
+    "generalAreaName": "Alder Flat Trailhead",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedNote": "Current at the specific casting position varies with river level.",
+    "region": "Estacada · Clackamas County",
+    "lat": 45.08457,
+    "lng": -122.06121,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "A walk-in stretch of the mainstem near Ripplebrook. Alder Flat Trail reaches the forested floodplain and riverbank.",
+    "scores": {
+      "seclusion": 6,
+      "bankQuantity": 5,
+      "bankQuality": 5,
+      "accessEase": 5,
+      "waterManageability": null,
+      "scenery": 9,
+      "evidence": 7,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "Trees and the walk-in approach screen the river from the highway. The path is shared with hikers.",
+      "bankQuantity": "Ground photos show several openings at trail end. Their dry area varies.",
+      "bankQuality": "Uneven cobble and occasional overhanging branches limit footing and backcast.",
+      "accessEase": "A downhill trail and a return climb connect the lot to the bank.",
+      "waterManageability": "A field observation at the casting position is needed to judge the current and control.",
+      "scenery": "A forested river bend with rocky banks and rapids nearby.",
+      "evidence": "Agency trailhead information and a dated ground account support the approach. Shadows obscure the exact stance.",
+      "seasonalProspects": "Seasonal native-trout water. No supported keeper-fishing profile."
+    },
+    "sources": [
+      {
+        "id": "usfs-alder-parking",
+        "title": "Forest Service Alder Flat Trailhead",
+        "url": "https://www.fs.usda.gov/r06/mthood/recreation/alder-flat-trailhead",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "Documents a small public trailhead lot and stream-fishing access. Agency pages disagree on which side of the highway the lot is on."
+      },
+      {
+        "id": "usfs-alder-trail",
+        "title": "Forest Service Alder Flat Trail #574",
+        "url": "https://www.fs.usda.gov/r06/mthood/recreation/trails/alder-flat-trail-574",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "Documents the public trail from Highway 224 down to the mainstem floodplain and shore."
+      },
+      {
+        "id": "alder-lot-aerial",
+        "title": "Esri image of the Alder Flat trailhead",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.05738,45.07977,-122.05498,45.08145&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "The off-highway lot sits on the west side of the bend, matching the January 2025 field account."
+      },
+      {
+        "id": "alder-bank-aerial",
+        "title": "Esri image of Alder Flat at the river",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.0624,45.08374,-122.0600,45.08542&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "The trail-side shoreline is shaded and partly obscured. The prominent exposed gravel is across the channel."
+      },
+      {
+        "id": "alder-ground",
+        "title": "Alder Flat trail and riverbank photos from January 2025",
+        "url": "https://www.mywildadventure.com/post/alder-flat-trail-574",
+        "kind": "visual",
+        "checkedAt": "2026-11-23",
+        "supports": "Documents the track from the signed parking area, boardwalks, and accessible bank terrain at trail end."
+      },
+      {
+        "id": "usfs-austin-order",
+        "title": "Forest Service November Austin Fire closure order",
+        "url": "https://www.fs.usda.gov/r06/mthood/alerts/clackamas-river-rd-fires",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "The current closure starts south of Forest Road 57 and east of the Road 46 boundary here. Alder Flat is west of the junction and outside the mapped closure."
+      },
+      {
+        "id": "odfw-2026-upper-river",
+        "title": "ODFW 2026 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "kind": "regulations",
+        "checkedAt": "2026-11-23",
+        "supports": "The Willamette Zone stream-trout season ends October 31. The upper mainstem is closed to salmon and steelhead angling year-round."
+      },
+      {
+        "id": "oha-20261123",
+        "title": "Oregon Health Authority recreational advisories",
+        "url": "https://www.oregon.gov/oha/ph/newsadvisories/pages/recreationaladvisories.aspx",
+        "kind": "advisory",
+        "checkedAt": "2026-11-23",
+        "supports": "No current notice naming the Upper Clackamas mainstem appeared in the checked list."
+      }
+    ],
+    "parking": {
+      "lat": 45.08078,
+      "lng": -122.05621,
+      "label": "Alder Flat Trailhead parking",
+      "confidence": "Approximate imagery-supported point",
+      "notes": "Small public gravel lot west of Highway 224, on the trail side of the road.",
+      "sourceIds": [
+        "usfs-alder-parking",
+        "alder-lot-aerial",
+        "alder-ground"
+      ]
+    },
+    "fishing": null,
+    "walk": {
+      "minutes": [
+        20,
+        35
+      ],
+      "description": "Use the small public lot on the west side of Highway 224. The trail descends through a burn area and crosses short boardwalks before meeting the bank. Stay on the trail side of the river."
+    },
+    "accessNotes": "Use the small public lot on the west side of Highway 224. The trail descends through a burn area and crosses short boardwalks before meeting the bank. Stay on the trail side of the river.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery and manager maps or ground evidence",
+      "notes": "The trail-side shoreline is shaded and partly obscured. The prominent exposed gravel is across the channel.",
+      "sourceIds": [
+        "alder-lot-aerial",
+        "alder-bank-aerial",
+        "alder-ground"
+      ]
+    },
+    "currentStatus": {
+      "label": "Trout season closed.",
+      "summary": "The Upper Clackamas trout season ended October 31. The Forest Service trail reaches the mainstem shore.",
+      "checkedAt": "2026-11-23"
+    },
+    "retentionNotes": "The 2026 stream-trout season runs May 22 through October 31 with artificial flies and lures. Release native trout and any incidentally caught bull trout. Salmon and steelhead angling above Cazadero Dam is closed year-round. No local evidence establishes a keeper fishery for brook or brown trout.",
+    "seasonNotes": "The ordinary stream-trout season runs May 22 through October 31.",
+    "crowdNotes": "Trees and the walk-in approach screen the river from the highway. The path is shared with hikers.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Shadows obscure the dry trail-side stance. The prominent gravel bar in the aerial is across the river."
+    ],
+    "researchLog": [
+      "2026-11-23: Screened as a distinct bank from parking and shore sources. The Upper Clackamas trout season ended October 31. The Forest Service trail reaches the mainstem shore."
+    ],
+    "checkedAt": "2026-11-23",
+    "seasonalCheckedAt": "2026-11-23",
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No supported keeper-fishing profile for this seasonal native-trout water.",
+      "sourceIds": [
+        "odfw-2026-upper-river"
+      ],
+      "reviewedAt": "2026-11-23"
+    },
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-11-23",
+      "summary": "The Upper Clackamas trout season ended October 31. The Forest Service trail reaches the mainstem shore.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": true,
+      "sourceIds": [
+        "usfs-alder-parking",
+        "usfs-alder-trail",
+        "alder-lot-aerial",
+        "alder-bank-aerial",
+        "alder-ground",
+        "usfs-austin-order"
+      ],
+      "findings": [
+        "The off-highway lot sits on the west side of the bend, matching the January 2025 field account.",
+        "The Forest Service describes a path to the river. The ground account shows the trail reaches usable bank terrain. Tree shadows prevent assigning an exact dry point on that side.",
+        "The official trail and trailhead pages give conflicting side-of-road directions. The winter ground account shows the signed trailhead, and the centered aerial resolves the west-side lot."
+      ]
+    },
+    "pinGaps": {
+      "fishing": "Shadows obscure the dry trail-side stance. The prominent gravel bar in the aerial is across the river."
+    },
+    "availability": {
+      "active": false,
+      "reason": "The Upper Clackamas trout season ended October 31. The Forest Service trail reaches the mainstem shore.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2027-05-15",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/alder-flat-trailhead",
+        "https://www.fs.usda.gov/r06/mthood/recreation/trails/alder-flat-trail-574",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.05738,45.07977,-122.05498,45.08145&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.0624,45.08374,-122.0600,45.08542&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "https://www.mywildadventure.com/post/alder-flat-trail-574",
+        "https://www.fs.usda.gov/r06/mthood/alerts/clackamas-river-rd-fires",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-11-23",
+      "sourceIds": [
+        "alder-lot-aerial",
+        "alder-bank-aerial",
+        "alder-ground"
+      ],
+      "limitations": [
+        "Water level and visitor use vary."
+      ],
+      "physicalSpaceScore": 5,
+      "physicalSpaceReason": "Ground photos show several openings at trail end. Their dry area varies."
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "none-found",
+      "summary": "No current state bloom notice naming the Upper Clackamas mainstem was found.",
+      "limitation": "Published notices do not establish recent sampling at this bank.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2026-12-07",
+      "nextReviewAction": "Recheck Oregon Health Authority bloom notices.",
+      "sourceIds": [
+        "oha-20261123"
+      ]
+    }
+  },
+  {
+    "id": "upper-clackamas-riverside-trail-bank",
+    "name": "Upper Clackamas River · Riverside Trail beach",
+    "generalAreaName": "Riverside Trail 723",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedNote": "Current at the specific casting position varies with river level.",
+    "region": "Estacada · Clackamas County",
+    "lat": 45.061,
+    "lng": -122.053,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "A cobble beach on the mainstem along Riverside Trail between Rainbow and Riverside campgrounds.",
+    "scores": {
+      "seclusion": 6,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "evidence": 6,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "The beach is a walk-in destination along a public forest trail.",
+      "bankQuantity": "The Forest Service identifies a beach. Its usable extent at ordinary flows is uncertain.",
+      "bankQuality": "The exact casting position still needs identification.",
+      "accessEase": "The open winter approach and walk from authorized parking need verification.",
+      "waterManageability": "A field observation at the casting position is needed to judge the current and control.",
+      "scenery": "The Forest Service describes a forested trail along the Wild and Scenic Clackamas.",
+      "evidence": "The manager verifies the beach and trail. The current alternate approach and exact stance need confirmation.",
+      "seasonalProspects": "Seasonal native-trout water. No supported keeper-fishing profile."
+    },
+    "sources": [
+      {
+        "id": "usfs-riverside-trail",
+        "title": "Forest Service Riverside Trail #723",
+        "url": "https://www.fs.usda.gov/r06/mthood/recreation/trails/riverside-trail-723",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "Identifies a mainstem beach and an alternate trailhead spur from Forest Road 4600-039."
+      },
+      {
+        "id": "usfs-riverside-map",
+        "title": "Forest Service Riverside trail map",
+        "url": "https://www.fs.usda.gov/media/240692",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "Maps parking at both ends and at the intermediate Forest Road 4600-039 spur."
+      },
+      {
+        "id": "usfs-rainbow-closure",
+        "title": "Forest Service Rainbow Day Use & Trailhead",
+        "url": "https://www.fs.usda.gov/r06/mthood/recreation/rainbow-day-use-trailhead",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "The trailhead and small parking area at the Rainbow end are marked closed."
+      },
+      {
+        "id": "usfs-riverside-closure",
+        "title": "Forest Service Riverside Campground",
+        "url": "https://www.fs.usda.gov/r06/mthood/recreation/riverside-campground",
+        "kind": "access",
+        "checkedAt": "2026-11-23",
+        "supports": "The campground end of the trail is marked closed."
+      },
+      {
+        "id": "riverside-trail-aerial",
+        "title": "Esri image of the Riverside Trail corridor",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.0600,45.0560,-122.0460,45.0658&bboxSR=4326&imageSR=4326&size=1000,700&format=jpg&f=image",
+        "kind": "map",
+        "checkedAt": "2026-11-23",
+        "supports": "The forested mainstem has several gravel bends. Tree cover limits positive identification of the beach junction from this imagery."
+      },
+      {
+        "id": "odfw-2026-upper-river",
+        "title": "ODFW 2026 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "kind": "regulations",
+        "checkedAt": "2026-11-23",
+        "supports": "The Willamette Zone stream-trout season ends October 31. The upper mainstem is closed to salmon and steelhead angling year-round."
+      },
+      {
+        "id": "oha-20261123",
+        "title": "Oregon Health Authority recreational advisories",
+        "url": "https://www.oregon.gov/oha/ph/newsadvisories/pages/recreationaladvisories.aspx",
+        "kind": "advisory",
+        "checkedAt": "2026-11-23",
+        "supports": "No current notice naming the Upper Clackamas mainstem appeared in the checked list."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "walk": {
+      "minutes": null,
+      "description": "The Forest Service trail map shows an alternate trailhead on Forest Road 4600-039. The Rainbow and Riverside campground-end lots are closed. The alternate parking and the exact beach spur need verification before directions can be given."
+    },
+    "accessNotes": "The Forest Service trail map shows an alternate trailhead on Forest Road 4600-039. The Rainbow and Riverside campground-end lots are closed. The alternate parking and the exact beach spur need verification before directions can be given.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery and manager maps or ground evidence",
+      "notes": "The forested mainstem has several gravel bends. Tree cover limits positive identification of the beach junction from this imagery.",
+      "sourceIds": [
+        "usfs-riverside-map",
+        "riverside-trail-aerial"
+      ]
+    },
+    "currentStatus": {
+      "label": "Trout season closed.",
+      "summary": "The Upper Clackamas trout season ended October 31. The Forest Service lists both campground-end approaches closed. Winter access via the alternate spur still needs confirmation.",
+      "checkedAt": "2026-11-23"
+    },
+    "retentionNotes": "The 2026 stream-trout season runs May 22 through October 31 with artificial flies and lures. Release native trout and any incidentally caught bull trout. Salmon and steelhead angling above Cazadero Dam is closed year-round. No local evidence establishes a keeper fishery for brook or brown trout.",
+    "seasonNotes": "The ordinary stream-trout season runs May 22 through October 31.",
+    "crowdNotes": "The beach is a walk-in destination along a public forest trail.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "The campground-end lots are closed. The exact usable parking on Forest Road 4600-039 needs verification.",
+      "Aerial canopy obscures which cobble opening the named beach spur reaches."
+    ],
+    "researchLog": [
+      "2026-11-23: Screened as a distinct bank from parking and shore sources. The Upper Clackamas trout season ended October 31. The Forest Service lists both campground-end approaches closed. Winter access via the alternate spur still needs confirmation."
+    ],
+    "checkedAt": "2026-11-23",
+    "seasonalCheckedAt": "2026-11-23",
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No supported keeper-fishing profile for this seasonal native-trout water.",
+      "sourceIds": [
+        "odfw-2026-upper-river"
+      ],
+      "reviewedAt": "2026-11-23"
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-11-23",
+      "summary": "The Upper Clackamas trout season ended October 31. The Forest Service lists both campground-end approaches closed. Winter access via the alternate spur still needs confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-riverside-trail",
+        "usfs-riverside-map",
+        "usfs-rainbow-closure",
+        "usfs-riverside-closure",
+        "riverside-trail-aerial"
+      ],
+      "findings": [
+        "The manager identifies the mainstem beach and alternate trailhead. The two campground approaches are closed. The aerial does not positively identify the alternate lot and exact beach turn."
+      ]
+    },
+    "pinGaps": {
+      "parking": "The campground-end lots are closed. The exact usable parking on Forest Road 4600-039 needs verification.",
+      "fishing": "Aerial canopy obscures which cobble opening the named beach spur reaches."
+    },
+    "availability": {
+      "active": false,
+      "reason": "The Upper Clackamas trout season ended October 31. The Forest Service lists both campground-end approaches closed. Winter access via the alternate spur still needs confirmation.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2027-05-15",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/trails/riverside-trail-723",
+        "https://www.fs.usda.gov/media/240692",
+        "https://www.fs.usda.gov/r06/mthood/recreation/rainbow-day-use-trailhead",
+        "https://www.fs.usda.gov/r06/mthood/recreation/riverside-campground",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.0600,45.0560,-122.0460,45.0658&bboxSR=4326&imageSR=4326&size=1000,700&format=jpg&f=image",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-11-23",
+      "sourceIds": [
+        "usfs-riverside-map",
+        "riverside-trail-aerial"
+      ],
+      "limitations": [
+        "Water level and visitor use vary."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "The Forest Service identifies a beach. Its usable extent at ordinary flows is uncertain."
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "none-found",
+      "summary": "No current state bloom notice naming the Upper Clackamas mainstem was found.",
+      "limitation": "Published notices do not establish recent sampling at this bank.",
+      "checkedAt": "2026-11-23",
+      "nextReviewAt": "2026-12-07",
+      "nextReviewAction": "Recheck Oregon Health Authority bloom notices.",
+      "sourceIds": [
+        "oha-20261123"
+      ]
     }
   }
 ]

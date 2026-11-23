@@ -6350,11 +6350,13 @@
     {
       "name": "Tulip Road Estacada Lake launch",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "PGE identifies a separate carry-in launch outside Timber Park with limited parking. Imagery shows a small structure beside industrial frontage. A separate route to cast clear of launch traffic needs verification on both sides.",
+      "status": "excluded",
+      "reason": "PGE confirms a separate public carry-in launch with limited parking. PGE maps it as a launch. Aerials show one small waterside structure and forested banks on both flanks. No separately documented bank-fishing access clear of the launch lane was found.",
       "sourceUrls": [
+        "https://assets.ctfassets.net/416ywc1laqmd/373BKFDIlhTJCVA4fchMoG/e6ea0eb16f0538ab5089e07c702d8d2e/Timber_Launch_Alternatives_-_2025_Closure.pdf",
+        "https://superwatertrails.com/wp-content/uploads/2025/10/f107c-timber-park-map.pdf",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://assets.ctfassets.net/416ywc1laqmd/373BKFDIlhTJCVA4fchMoG/e6ea0eb16f0538ab5089e07c702d8d2e/Timber_Launch_Alternatives_-_2025_Closure.pdf"
+        "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland"
       ],
       "auditRegion": "or-south",
       "checkedAt": "2026-11-23"
@@ -6362,9 +6364,10 @@
     {
       "name": "Estacada Lakeshore Access",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "The Marine Board entry is flagged nonpublic. The city describes a public trail and the aerial shows a wooded bank. The public connection to a dry casting position still needs evidence.",
+      "status": "excluded",
+      "reason": "The city reports completion of design and engineering for its waterfront access project. The Marine Board point is flagged nonpublic. The city lists the existing Lake Shore Trail as a trail, and no open fishing facility at the planned launch was found.",
       "sourceUrls": [
+        "https://www.cityofestacada.org/community-visitors/parks/2026-parks-master-plan-update/",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.cityofestacada.org/facilities/lake-shore-trail/"
       ],
@@ -6525,12 +6528,15 @@
       "name": "Lake Harriet",
       "region": "Oregon south coverage",
       "status": "outside-range",
-      "reason": "This exceeds the two-hour scope. No obsolete evacuation closure is carried forward.",
+      "reason": "The documented Vancouver reference route returned 151.5 minutes before stops or winter road restrictions. PGE lists year-round day use and the Marine Board lists the ramp open. Current roads still need checking, and the reservoir is on the Oak Grove Fork rather than the reviewed mainstem.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://portlandgeneral.com/about/parks-campgrounds/lake-harriet",
+        "https://www.fs.usda.gov/r06/mthood/alerts/clackamas-river-rd-fires",
         "https://routing.openstreetmap.de/routed-car/route/v1/driving/-122.7073,45.7098;-121.95928,45.07323?overview=false"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-11-23"
     },
     {
       "name": "Hideaway Lake and Summit Lake",
@@ -6586,10 +6592,12 @@
       "name": "Fish Creek Boat Slide",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "The Marine Board lists the boat slide closed after the 2020 fire. No separate open shore route was established on either side.",
+      "reason": "The Marine Board lists the slide closed after fire damage. The signed Forest Service order prohibits vehicle use from the Highway 224 gate along Forest Road 54 through June 26, 2028. A public walk to a separate usable bank on either side is not established.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.fs.usda.gov/sites/nfs/files/r06/mthood/publication/alerts/06-06-05-26-02-forest-order.pdf",
+        "https://www.fs.usda.gov/r06/mthood/recreation/trails/clackamas-river-trail-715"
       ],
       "auditRegion": "or-south",
       "checkedAt": "2026-11-23"
@@ -6628,15 +6636,18 @@
     {
       "name": "Memaloose Weigh Station Paddle Launch",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "The Marine Board identifies a launch and imagery shows exposed gravel on the river side of Highway 224. Legal visitor parking and a safe road crossing or alternate approach need verification.",
+      "status": "added",
+      "reason": "Mapped the agency-listed scale parking and visible gravel beside the carry-in track. A suitable highway crossing or signed same-side parking is needed before directions can be enabled.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.blm.gov/visit/clackamas-wild-and-scenic-river",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.21900,45.19494,-122.21660,45.19662&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.222,45.19200,-122.214,45.19760&bboxSR=4326&imageSR=4326&size=1000,700&format=jpg&f=image",
+        "https://oregonwatertrail.com/clackamas-river-rafting-guide",
         "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
       ],
       "auditRegion": "or-south",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-11-23",
+      "matchedSpotId": "upper-clackamas-memaloose-weigh-bank"
     },
     {
       "name": "Hole in the Wall",
@@ -8907,11 +8918,10 @@
       "region": "Upper Clackamas and Estacada",
       "auditRegion": "or-south",
       "status": "added",
-      "reason": "Mapped the highway-side rock bench as an inactive seasonal trout bank. Signed visitor parking needs a field check. No continuous public route to the opposite bank was found.",
+      "reason": "The river-side visitor pullout and downhill track are identified. The existing north-bank listing remains inactive for the trout closure. The opposite bank has no documented public approach from this site.",
       "sourceUrls": [
         "https://www.fs.usda.gov/r06/mthood/recreation/big-eddy-day-use-area-picnic-site",
-        "https://www.flickr.com/photos/forestservicenw/54767860660/in/album-72157716833507728",
-        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        "https://www.mywildadventure.com/post/highway-224-the-upper-clackamas-river-part-4"
       ],
       "checkedAt": "2026-11-23",
       "matchedSpotId": "upper-clackamas-big-eddy-bank"
@@ -8920,11 +8930,144 @@
       "name": "Memaloose Bridge south-bank day use",
       "region": "Upper Clackamas and Estacada",
       "auditRegion": "or-south",
-      "status": "deferred",
-      "reason": "BLM describes pedestrian access over the bridge to the south side. Signed parking and a continuous route to a dry casting position need verification.",
+      "status": "added",
+      "reason": "BLM confirms the pedestrian bridge to its public south-bank day-use area. Mapped the south gravel margin. Signed parking and the final walk to that gravel need field verification. The old scale lot is a documented alternate parking lead. The highway shoulder connection still needs a field check.",
       "sourceUrls": [
         "https://www.blm.gov/visit/clackamas-wild-and-scenic-river",
+        "https://www.blm.gov/sites/default/files/documents/files/wsr-orwa-clackamas-southfork-map.pdf",
+        "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.21248,45.19163,-122.21008,45.19331&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "https://www.fs.usda.gov/sites/nfs/files/r06/mthood/publication/alerts/06-06-05-26-02-forest-order.pdf",
+        "https://www.mywildadventure.com/post/highway-224-the-upper-clackamas-river-part-3"
+      ],
+      "checkedAt": "2026-11-23",
+      "matchedSpotId": "upper-clackamas-memaloose-bridge-bank"
+    },
+    {
+      "name": "Big Cliff takeout",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "added",
+      "reason": "A distinct shore-side turnout connects to a national-forest gravel bank. Added as inactive for the trout season. No land route was identified to the opposite bank.",
+      "sourceUrls": [
+        "https://www.howsyourriver.com/runs/3-three-lynx-power-station-to-north-fork-reservoir-clackamas-or",
+        "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.22650,45.19858,-122.22410,45.20026&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "https://www.mywildadventure.com/post/highway-224-the-upper-clackamas-river-part-2"
+      ],
+      "checkedAt": "2026-11-23",
+      "matchedSpotId": "upper-clackamas-big-cliff-bank"
+    },
+    {
+      "name": "Alder Flat Trail #574",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "added",
+      "reason": "The Forest Service trail connects the west-side lot to the mainstem shore. Added as inactive for the trout closure. Aerial shadows obscure the exact trail-side stance.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/trails/alder-flat-trail-574",
+        "https://www.fs.usda.gov/r06/mthood/recreation/alder-flat-trailhead",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.05738,45.07977,-122.05498,45.08145&bboxSR=4326&imageSR=4326&size=800,560&format=jpg&f=image",
+        "https://www.mywildadventure.com/post/alder-flat-trail-574",
+        "https://www.fs.usda.gov/r06/mthood/alerts/clackamas-river-rd-fires",
         "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+      ],
+      "checkedAt": "2026-11-23",
+      "matchedSpotId": "upper-clackamas-alder-flat-bank"
+    },
+    {
+      "name": "Riverside Trail #723 beach",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "added",
+      "reason": "The Forest Service maps the trail to the mainstem beach. Both campground-end lots are closed. The alternate spur approach and exact beach point need verification.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/trails/riverside-trail-723",
+        "https://www.fs.usda.gov/r06/mthood/recreation/rainbow-day-use-trailhead",
+        "https://www.fs.usda.gov/r06/mthood/recreation/riverside-campground",
+        "https://www.fs.usda.gov/media/240692",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+      ],
+      "checkedAt": "2026-11-23",
+      "matchedSpotId": "upper-clackamas-riverside-trail-bank"
+    },
+    {
+      "name": "Armstrong Campground riverbank",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "excluded",
+      "reason": "The Forest Service identifies public river access during normal operation and currently marks the campground closed after fire damage. No separate public shore approach to either bank was established.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/armstrong-campground",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+      ],
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "name": "Indian Henry Campground and Clackamas River Trail",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "excluded",
+      "reason": "The campground is out of operation after fire damage. The Forest Service describes access to Trail 715 from its ends and documents destroyed bridges and slides along the route. The trailhead and the Sandstone launch are distinct. No continuous bank route from the trailhead has been established.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/indian-henry-campground",
+        "https://www.fs.usda.gov/r06/mthood/recreation/trails/clackamas-river-trail-715",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+      ],
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "name": "Bonnie Lure Clackamas mainstem bank",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "deferred",
+      "reason": "ODFW identifies Bonnie Lure for mainstem bank fishing. Its newer habitat survey maps the public confluence and several wood-filled or seasonally wet channels. Aerials do not establish a continuous dry trail across those channels to a separate mainstem casting point.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+        "https://odfw-aqi.forestry.oregonstate.edu/sites/default/files/2023-11/2024%20Clack%20FIP%20Progress%20Report%20FINAL.pdf",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.385,45.3489,-122.375,45.3559&bboxSR=4326&imageSR=4326&size=900,630&format=jpg&f=image"
+      ],
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "name": "McIver Dog Creek and hatchery intake banks",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "deferred",
+      "reason": "The park map and ground account support fishing near the Riverside day-use bend. The exact junction and dry casting position need confirmation before listing a distinct bank beyond the already mapped upper ramp.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=102",
+        "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+        "https://www.oregonhikers.org/field_guide/Milo_McIver_Riverside_Loop_Hike"
+      ],
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "name": "River Mill north bank and Faraday powerhouse reach",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "deferred",
+      "reason": "The historic state inventory describes bank fishing. Current PGE access information identifies the lake approach and the 2026 rules map restricted powerhouse and dam reaches. A current public parking-to-dry-bank route for the separate historic banks has not been established.",
+      "sourceUrls": [
+        "https://docs.streamnetlibrary.org/StreamNet_References/ORsn60514.pdf",
+        "https://www.ferc.gov/sites/default/files/2020-06/P-2195-161-EA.pdf",
+        "https://portlandgeneral.com/about/parks-campgrounds/faraday-lake",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+      ],
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "name": "Riverside Trail south-end roadside approach",
+      "region": "Upper Clackamas and Estacada",
+      "auditRegion": "or-south",
+      "status": "deferred",
+      "reason": "A March 2025 field account documents a separate shoulder pullout, a small sandy spur and a rocky opening farther downstream. The Forest Service trail map does not establish designated parking at this pullout. Current slide damage and the two dry stances need confirmation.",
+      "sourceUrls": [
+        "https://www.mywildadventure.com/post/south-end-of-riverside-trail-723",
+        "https://www.fs.usda.gov/r06/mthood/recreation/trails/riverside-trail-723",
+        "https://www.fs.usda.gov/r06/mthood/alerts/clackamas-river-rd-fires"
       ],
       "checkedAt": "2026-11-23"
     }
@@ -8941,7 +9084,8 @@
     "docs/research/2026-11-01-covered-bridge.md",
     "docs/research/2026-11-05-full-refresh.md",
     "docs/research/2026-11-15-expansion.md",
-    "docs/research/2026-11-23-upper-clackamas.md"
+    "docs/research/2026-11-23-upper-clackamas.md",
+    "docs/research/2026-11-23-upper-clackamas-followup.md"
   ],
   "latestUpdateAt": "2026-11-23",
   "latestExpansion": {

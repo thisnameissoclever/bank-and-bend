@@ -2,6 +2,8 @@
 
 Reviewed named public approaches on the Clackamas around Milo McIver, in Estacada, and upstream along Highway 224 through Ripplebrook. Also checked nearby Eagle Creek and the documented launch leads farther upriver. The pass used the existing coverage envelope.
 
+The [second coverage pass](2026-11-23-upper-clackamas-followup.md) supersedes the parking and access decisions that it revisits.
+
 ## Changes to the map
 
 1. **Big Eddy Day Use Area.** Added the highway-side rock bench as an inactive seasonal trout listing. The Forest Service identifies the day-use site and publishes a $10 fee and sunrise-to-sunset hours. Its ground photos and a centered Esri aerial show the north-bank rock bench. The aerial shows a wide shoulder, but the legal visitor parking limits and continuous parking-to-bank route need a field check. The opposite bank has no documented public approach from the day-use site. [Forest Service site](https://www.fs.usda.gov/r06/mthood/recreation/big-eddy-day-use-area-picnic-site) · [Forest Service photos](https://www.flickr.com/photos/forestservicenw/54767860660/in/album-72157716833507728)
