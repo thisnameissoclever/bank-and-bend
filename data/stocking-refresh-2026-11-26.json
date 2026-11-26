@@ -1,0 +1,133 @@
+{
+  "checkedAt": "2026-11-26",
+  "nextReviewAt": "2026-12-03",
+  "inventory": {
+    "accessRecords": 135,
+    "distinctWaterbodies": 106,
+    "inactiveAccessRecords": 53,
+    "riverTypedStillwaterAccesses": [
+      "swift-power-canal-pier-bank"
+    ]
+  },
+  "seedNote": {
+    "path": "/agent_notes/dreamer_runs/heartbeat/2026-11-25/11-27-41Z.md",
+    "available": false,
+    "suppliedWdfwRowsIndependentlyVerified": true
+  },
+  "completedPlantsAdded": [
+    {
+      "waterbody": "Battle Ground Lake",
+      "accessIds": [
+        "battle-ground-lake"
+      ],
+      "events": [
+        "2026-11-20: 2,000 rainbow at 0.80 fish/lb",
+        "2026-11-23: 1,000 rainbow at 2.00 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Klineline Pond (main pond)",
+      "accessIds": [
+        "klineline-pond"
+      ],
+      "events": [
+        "2026-11-19: 2,000 rainbow at 0.80 fish/lb",
+        "2026-11-23: 2,240 rainbow at 2.00 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Black Lake (Thurston)",
+      "accessIds": [
+        "columbus-park",
+        "salmon-shores",
+        "black-lake-grocery"
+      ],
+      "events": [
+        "2026-11-23: 3,045 rainbow at 1.50 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Long Lake",
+      "accessIds": [
+        "long-lake-thurston-wdfw-bank"
+      ],
+      "events": [
+        "2026-11-23: 900 rainbow at 0.72 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Offutt Lake (Thurston)",
+      "accessIds": [
+        "offut-lake-resort"
+      ],
+      "events": [
+        "2026-11-23: 900 rainbow at 0.72 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Long’s Pond",
+      "accessIds": [
+        "longs-pond-woodland-fishing-dock"
+      ],
+      "events": [
+        "2026-11-24: 483 rainbow at 1.50 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Walter Wirth Lake",
+      "accessIds": [
+        "or-walter-bank"
+      ],
+      "events": [
+        "Week of 2026-11-23: 2,000 legal-size trout confirmed by current report; named-water schedule lists 1,500"
+      ]
+    }
+  ],
+  "scheduledRowsAdded": [
+    {
+      "waterbody": "Henry Hagg Lake",
+      "accessIds": [
+        "hagg-lake-sain-creek",
+        "hagg-a-bank",
+        "hagg-c-bank",
+        "hagg-dam-bank",
+        "hagg-elks-bank"
+      ],
+      "event": "Week of 2026-11-23: 190 brood trout, delivery not expressly confirmed"
+    }
+  ],
+  "namedRechecks": {
+    "kressLake": "No completed plant later than May 6 in the current WDFW table. November plan remains scheduled.",
+    "rowlandLake": "No completed plant later than June 1 in the current WDFW table. November and December plan rows remain scheduled.",
+    "klinelineSeparation": "Main pond events were not copied to East Pond or historical West Pond records."
+  },
+  "sourceChecks": {
+    "distinctUrls": 131,
+    "httpSuccessOrRedirect": 127,
+    "directFailures": [
+      {
+        "url": "https://multco.us/file/t2-2024-0109_/download",
+        "status": 404
+      },
+      {
+        "url": "https://www.oregonaquaculture.org/producers.html",
+        "status": 404
+      },
+      {
+        "url": "https://www.dfw.state.or.us/fish/license_permits_apps/fish_propagation.asp",
+        "status": 503
+      },
+      {
+        "url": "https://www.dfw.state.or.us/fish/license_permits_apps/docs/licensed_operators_who_have_fish_for_sale.pdf",
+        "status": 503
+      }
+    ],
+    "alternatives": "Current ODFW licensing index, indexed 2026 operator listing, private pond guidance and manager pages were checked. No new public batch-level private delivery records were found."
+  },
+  "availability": {
+    "revisionRead": 305,
+    "canEdit": false,
+    "writesAttempted": false,
+    "proposedChanges": []
+  }
+}
