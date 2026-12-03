@@ -1,0 +1,134 @@
+{
+  "checkedAt": "2026-12-03",
+  "nextReviewAt": "2026-12-10",
+  "inventory": {
+    "accessRecords": 135,
+    "distinctWaterbodies": 106,
+    "inactiveAccessRecords": 53,
+    "riverTypedStillwaterAccesses": [
+      "swift-power-canal-pier-bank"
+    ]
+  },
+  "completedPlantsAdded": [
+    {
+      "waterbody": "Wallace Pond / South Lewis County Park Pond",
+      "accessIds": [
+        "wallace-pond-toledo"
+      ],
+      "events": [
+        "2026-11-24: 1,000 rainbow at 0.80 fish/lb",
+        "2026-11-25: 1,000 rainbow at 0.80 fish/lb",
+        "2026-11-27: 850 rainbow at 1.00 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Kress Lake",
+      "accessIds": [
+        "kress-lake"
+      ],
+      "events": [
+        "2026-11-24: 1,000 rainbow at 0.80 fish/lb",
+        "2026-11-25: 1,000 rainbow at 0.80 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Rowland Lake",
+      "accessIds": [
+        "rowland-lake-north-bank"
+      ],
+      "events": [
+        "2026-11-25: 2,000 rainbow at 0.80 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Fort Borst Pond",
+      "accessIds": [
+        "fort-borst-pond"
+      ],
+      "events": [
+        "2026-11-24: 800 rainbow at 0.80 fish/lb, derby-coded row",
+        "2026-11-25: 1,200 rainbow at 1.00 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Carlisle Lake",
+      "accessIds": [
+        "carlisle-lake-onalaska"
+      ],
+      "events": [
+        "2026-11-26: 1,500 rainbow at 1.00 fish/lb"
+      ]
+    },
+    {
+      "waterbody": "Ward Lake",
+      "accessIds": [
+        "ward-lake-wdfw-bank"
+      ],
+      "events": [
+        "2026-11-24: 765 rainbow at 1.50 fish/lb"
+      ]
+    }
+  ],
+  "prospectUpdates": [
+    {
+      "accessId": "wallace-pond-toledo",
+      "score": 9,
+      "through": "2026-12-11"
+    },
+    {
+      "accessId": "kress-lake",
+      "score": 9,
+      "through": "2026-12-09"
+    },
+    {
+      "accessId": "rowland-lake-north-bank",
+      "score": 9,
+      "through": "2026-12-09"
+    },
+    {
+      "accessId": "fort-borst-pond",
+      "score": 9,
+      "through": "2026-12-09"
+    },
+    {
+      "accessId": "carlisle-lake-onalaska",
+      "score": 9,
+      "through": "2026-12-10"
+    }
+  ],
+  "preservation": {
+    "wardLakeRemainsInactive": true,
+    "plannedQuantitiesExcludedFromDeliveredTotals": true,
+    "historicalEventsPreserved": true,
+    "accessAndAdvisoryDatesChanged": false,
+    "availabilityRevisionsChanged": false,
+    "privateRecordsChanged": false
+  },
+  "sourceChecks": {
+    "distinctUrls": 134,
+    "httpSuccessOrRedirect": 132,
+    "directFailures": [
+      {
+        "url": "https://multco.us/file/t2-2024-0109_/download",
+        "status": 404,
+        "alternative": "The City of Fairview Lakeshore Park page and current ODFW named-water schedule search were checked. Neither establishes a new stocking batch."
+      },
+      {
+        "url": "https://www.oregonaquaculture.org/producers.html",
+        "status": 404,
+        "alternative": "The current ODFW licensing index, licensed operator PDF and cited private manager pages were checked. No new public batch-level private delivery record was found."
+      }
+    ],
+    "transientRecovery": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25PATTISON%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "initialStatus": 503,
+      "retryStatus": 200
+    }
+  },
+  "availability": {
+    "revisionRead": 305,
+    "canEdit": false,
+    "writesAttempted": false,
+    "proposedChanges": []
+  }
+}
