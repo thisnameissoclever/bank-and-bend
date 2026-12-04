@@ -32,12 +32,14 @@
     "nehalem-pittsburg",
     "nehalem-timber-bridge",
     "offut-lake-resort",
+    "or-turner-bank",
     "pattison-lake-wdfw-bank",
     "round-lake-west-bank",
     "silver-cove-resort",
     "silver-lake-kerr-road-bank",
     "silver-lake-resort-docks",
     "silver-lake-streeters-docks",
+    "tualatin-rood-bridge",
     "vancouver-lake-regional-park-bank",
     "vancouver-lake-wdfw-south-bank",
     "wallace-pond-toledo"
@@ -47,6 +49,7 @@
     "battle-ground-lake",
     "beacon-rock-moorage-bank",
     "beaver-landing-bank",
+    "benson-lake-west-bank",
     "bingen-marina-park-bank",
     "black-lake-grocery",
     "clackamette-willamette-bank",
@@ -54,12 +57,15 @@
     "coal-creek-slough-launch-bank",
     "columbus-park",
     "cowlitz-barrier-dam-bank",
+    "cowlitz-gerhart-gardens-bank",
     "cowlitz-i5-mandy-bank",
     "cowlitz-olequa-crossing-bank",
     "cowlitz-toledo-first-street-bank",
     "cowlitz-wallace-bar-easement",
     "deschutes-state-recreation-east-bank",
     "devils-lake-holmes-road-bank",
+    "devils-lake-regatta-bank",
+    "dougs-beach-shore",
     "drano-county-launch-shore",
     "east-fork-bjur-road",
     "east-fork-county-yard-bank",
@@ -74,20 +80,29 @@
     "grays-rosburg-launch-bank",
     "grays-satterlund-walk-in-bank",
     "haapa-boat-launch",
+    "hagg-a-bank",
+    "hagg-c-bank",
+    "hagg-dam-bank",
+    "hagg-elks-bank",
+    "hagg-lake-sain-creek",
     "haldeman-pond-south-bank",
+    "hartman-pond-east-dock",
     "hawkins-rock-creek-bank",
     "haydu-park",
     "hicks-lake-wanschers-bank",
     "hicks-lake-wdfw-bank",
     "hornings-hideout-trout",
     "horsethief-lake-day-use-bank",
+    "icehouse-lake-roadside-bank",
     "indian-springs-trout-farm",
     "kalama-beginners-hole-bank",
     "kalama-fishermans-loop-bank",
     "kalama-hand-bank",
+    "kalama-modrow-bridge-bank",
     "kalama-prichard-bank",
     "kalama-red-barn-bank",
     "kalama-sportsmans-club-bank",
+    "kelley-point-willamette-bank",
     "klineline-pond",
     "lacamas-lake-heritage-park",
     "lacamas-leadbetter-launch-bank",
@@ -99,6 +114,8 @@
     "lewisville-regional-park",
     "little-white-big-cedars-bank",
     "little-white-moss-creek-bank",
+    "long-lake-thurston-wdfw-bank",
+    "marine-park-east-beach",
     "merwin-cresap-bay-bank",
     "merwin-park-reservoir-bank",
     "merwin-speelyai-bay-bank",
@@ -147,8 +164,13 @@
     "or-culvert-bank",
     "or-elk-rock-bank",
     "or-goods-bank",
+    "or-hebb-bank",
+    "or-milwaukie-bank",
     "or-oak-grove-bank",
     "or-promontory-bank",
+    "or-river-run-bank",
+    "or-rivervilla-bank",
+    "or-shipley-bank",
     "or-sportcraft-bank",
     "or-timber-bank",
     "or-walling-bank",
@@ -156,8 +178,10 @@
     "pattison-lake-wdfw-bank",
     "puget-island-wdfw-beach",
     "riffe-mossyrock-park-bank",
+    "rio-park-marine-park-west-bank",
     "round-lake-west-bank",
     "rowland-lake-north-bank",
+    "saint-clair-lake-wdfw-bank",
     "salmon-creek-felida-greenway-bank",
     "salmon-shores",
     "sandy-hatchery-cedar-mouth",
@@ -171,6 +195,7 @@
     "slough-airport",
     "smith-bybee-bank",
     "south-santiam-waterloo-park-bank",
+    "spearfish-lake-southwest-bank",
     "sturgeon-lake-oak-island-bank",
     "swift-eagle-cliff-bridge-bank",
     "swift-forest-camp-day-use-bank",
@@ -178,6 +203,16 @@
     "swofford-pond-northeast-bank",
     "toutle-tower-bridge-bank",
     "trillium-lake-dam-bank",
+    "tualatin-99w",
+    "tualatin-browns-ferry",
+    "tualatin-cook",
+    "tualatin-eagle-landing",
+    "tualatin-farmington",
+    "tualatin-jurgens",
+    "tualatin-rood-bridge",
+    "tualatin-scholls",
+    "tualatin-stark",
+    "tualatin-tualatin-community",
     "upper-clackamas-alder-flat-bank",
     "upper-clackamas-big-cliff-bank",
     "upper-clackamas-big-eddy-bank",
@@ -187,6 +222,7 @@
     "upper-clackamas-moore-bank",
     "upper-clackamas-riverside-trail-bank",
     "upper-clackamas-sandstone-bank",
+    "vancouver-lake-regional-park-bank",
     "ward-lake-wdfw-bank",
     "washougal-county-line-hand-launch",
     "washougal-hathaway-bank",
@@ -217,23 +253,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "hagg-lake-sain-creek",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From Sain Creek parking, cross the picnic lawn southeast to the open shore below the shelter. Continue toward the water only on firm exposed bank as the reservoir drops.",
-      "previousObstacle": "2026-11-05: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "sourceResults": [
-        {
-          "url": "https://www.washcoparks.org/node/28",
-          "status": 200
-        },
-        {
-          "url": "https://myodfw.com/articles/regulation-updates",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "blue-lake-regional-park",
@@ -249,87 +271,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "icehouse-lake-roadside-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the lake-side gravel pullout, walk north along the dirt strip between the lake and highway. Use the dry bank opening; do not stand in the travel lane or cross SR 14.",
-      "previousObstacle": "Legal public parking, the walking route and usable shore are supported by this access audit. Fishing rules and water-quality findings retain their separate dated checks.",
-      "sourceResults": [
-        {
-          "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/ice-house-lake",
-          "status": 200
-        },
-        {
-          "url": "https://www.oregonhikers.org/field_guide/Ice_House_Lake_Trailhead",
-          "status": 403
-        },
-        {
-          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.9087515%2C45.65986335714286%2C-121.90355149999999%2C45.66357764285714&bboxSR=4326&imageSR=4326&size=1200%2C860&format=jpg&f=image&adjustAspectRatio=false",
-          "status": 200
-        }
-      ]
-    },
-    {
-      "spotId": "benson-lake-west-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the lakeside parking row, walk north on the park path to the west-bank opening.",
-      "previousObstacle": "2026-11-05: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "sourceResults": [
-        {
-          "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=106",
-          "status": 403
-        },
-        {
-          "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-          "status": 200
-        },
-        {
-          "url": "https://myodfw.com/articles/regulation-updates",
-          "status": 200
-        }
-      ]
-    },
-    {
-      "spotId": "hartman-pond-east-dock",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From Benson parking, follow the park path west to Hartman Pond, then use the clear east-bank opening.",
-      "previousObstacle": "2026-11-05: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "sourceResults": [
-        {
-          "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=106",
-          "status": 403
-        },
-        {
-          "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-          "status": 200
-        },
-        {
-          "url": "https://myodfw.com/articles/regulation-updates",
-          "status": 200
-        }
-      ]
-    },
-    {
-      "spotId": "spearfish-lake-southwest-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Leave the northwestern side of the park lot and follow the lake-edge path northwest about 150 meters to the open bank. Expect dirt, grass and uneven rock.",
-      "previousObstacle": "Legal public parking, the walking route and usable shore are supported by this access audit. Fishing rules and water-quality findings retain their separate dated checks.",
-      "sourceResults": [
-        {
-          "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/spearfish-lake",
-          "status": 200
-        },
-        {
-          "url": "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
-          "status": 403
-        },
-        {
-          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.131127%2C45.623927357142854%2C-121.125927%2C45.627641642857135&bboxSR=4326&imageSR=4326&size=1200%2C860&format=jpg&f=image&adjustAspectRatio=false",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "drano-lake-hatchery-road-bank",
@@ -349,7 +293,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "riffe-lake-north-shore",
@@ -365,7 +311,9 @@
           "url": "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "deep-lake-millersylvania-bank",
@@ -385,7 +333,9 @@
           "url": "https://parks.wa.gov/find-parks/state-parks/millersylvania-state-park",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "high-rocks-park-gladstone",
@@ -409,7 +359,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "riverside-park-clackamas",
@@ -437,7 +389,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "milo-mciver-riverbend-bank",
@@ -469,7 +423,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "sandy-dabney-riverfront-bank",
@@ -485,7 +441,9 @@
           "url": "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles/publications//dabney-web.105740.pdf",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "west-salish-pond-northwest-platform",
@@ -501,7 +459,9 @@
           "url": "https://www.oregonhikers.org/field_guide/Salish_Ponds_Accessibility_Information",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "sheridan-pond-south-bank",
@@ -525,31 +485,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "kelley-point-willamette-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use the interior park lot, then follow the paths west to the Willamette beach. The entrance canoe lot is affected by trail construction through late fall 2026.",
-      "previousObstacle": "Public shore access supported by the cited access sources; local limitations are stated in the record.",
-      "sourceResults": [
-        {
-          "url": "https://www.portland.gov/parks/kelley-point-park",
-          "status": 200
-        },
-        {
-          "url": "https://www.portland.gov/parks/fishing-portland-parks",
-          "status": 200
-        },
-        {
-          "url": "https://www.portland.gov/parks/documents/kelley-point-park-map/download",
-          "status": 200
-        },
-        {
-          "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
-          "status": 403
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "cathedral-park-downstream-bank",
@@ -569,7 +507,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "sellwood-riverfront-north-bank",
@@ -589,7 +529,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "powers-marine-south-bank",
@@ -609,7 +551,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "cedaroak-upstream-bank",
@@ -649,7 +593,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "meldrum-bar-south-bank",
@@ -693,7 +639,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "george-rogers-main-beach",
@@ -733,7 +681,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "gilbert-ramp-multnomah-channel-bank",
@@ -753,7 +703,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "walton-beach-bank",
@@ -773,7 +725,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "willow-bar-beach-bank",
@@ -789,7 +743,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "prescott-beach-bank",
@@ -805,7 +761,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "dibblee-beach-bank",
@@ -825,7 +783,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "chinook-landing-north-beach",
@@ -845,7 +805,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "rooster-rock-slough-bank",
@@ -861,7 +823,9 @@
           "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=126",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "lewis-clark-sandy-north-bank",
@@ -873,7 +837,9 @@
           "url": "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "mirror-pond-north-entry",
@@ -885,7 +851,9 @@
           "url": "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "willamette-park-west-linn-bank",
@@ -921,7 +889,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "steamboat-landing-washougal-dock",
@@ -937,7 +907,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "cottonwood-beach-washougal-bank",
@@ -953,7 +925,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "wintler-beach-east-bank",
@@ -973,27 +947,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "marine-park-east-beach",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From Marine Park parking, follow the established park route toward the public launch and shoreline, then walk along the open beach east. Do not cut through the wooded wetland or stand in the active boat-launch lane.",
-      "previousObstacle": "2026-11-05: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "sourceResults": [
-        {
-          "url": "https://www.cityofvancouver.us/parks_trails/marine-park/",
-          "status": 200
-        },
-        {
-          "url": "https://www.cityofvancouver.us/community/parks-trails/",
-          "status": 200
-        },
-        {
-          "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "washougal-river-sandy-swimming-hole",
@@ -1017,7 +973,9 @@
           "url": "https://wdfw.wa.gov/places-to-go/alerts",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "washougal-river-greenway-bridge-bank",
@@ -1041,7 +999,9 @@
           "url": "https://wdfw.wa.gov/places-to-go/alerts",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "rock-cove-fairgrounds-bank",
@@ -1077,7 +1037,9 @@
           "url": "https://wdfw.wa.gov/places-to-go/alerts",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "stevenson-leavens-point-bank",
@@ -1097,7 +1059,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "stevenson-pebble-beach-bank",
@@ -1117,7 +1081,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "daybreak-regional-park-upper-bank",
@@ -1141,7 +1107,9 @@
           "url": "https://clark.wa.gov/public-works/daybreak-regional-park",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "lake-river-division-street-bank",
@@ -1161,7 +1129,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "lake-river-mill-street-bank",
@@ -1181,35 +1151,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "vancouver-lake-regional-park-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the paved park parking lanes, take the public path south past the picnic lawns to the open beach. Walk along dry sand to the selected point. The shore can be muddy and very shallow when lake levels fall.",
-      "previousObstacle": "2026-11-05: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "sourceResults": [
-        {
-          "url": "https://clark.wa.gov/public-works/vancouver-lake-regional-park",
-          "status": 200
-        },
-        {
-          "url": "https://clark.wa.gov/public-works/fishing",
-          "status": 200
-        },
-        {
-          "url": "https://services2.arcgis.com/yhIfgvwxY3mhZjvt/ArcGIS/rest/services/Parks/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://www.estuarypartnership.org/sites/default/files/2022-03/Experience%20Vancouver%20Lake%20Map.pdf",
-          "status": 200
-        },
-        {
-          "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "vancouver-lake-wdfw-south-bank",
@@ -1245,7 +1189,9 @@
           "url": "https://gis.clark.wa.gov/arcgisfed/rest/services/Hosted/Regional_Water_Alerts_RO/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "frenchmans-bar-columbia-bank",
@@ -1265,7 +1211,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "blurock-landing-columbia-bank",
@@ -1281,7 +1229,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "langsdorf-landing-slough-bank",
@@ -1301,7 +1251,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "lewis-martin-pekin-wdfw-bank",
@@ -1325,7 +1277,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "lewis-pekin-ferry-private-bank",
@@ -1345,7 +1299,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "austin-point-columbia-beach",
@@ -1361,7 +1317,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "martin-bar-columbia-public-strip",
@@ -1385,7 +1343,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "lewis-goerig-hayes-bridge-bank",
@@ -1409,7 +1369,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "east-fork-paradise-point-bank",
@@ -1437,7 +1399,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "east-fork-two-forks-walk-in-bank",
@@ -1465,7 +1429,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "east-fork-cd-hale-road-bank",
@@ -1485,7 +1451,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "east-fork-john-pollock-bank",
@@ -1505,7 +1473,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "east-fork-timmens-landing-bank",
@@ -1525,7 +1495,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "lewis-hatchery-walk-in-bank",
@@ -1541,7 +1513,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "salmon-creek-klineline-stream-bank",
@@ -1561,31 +1535,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "kalama-modrow-bridge-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Enter the WDFW access just east of the bridge, park in the clearing and use the short bank path toward the river. Stay on the east-side public parcel; the descent is uneven.",
-      "previousObstacle": "WDFW establishes public parking and a path to the east-bank access. The dry bank is located; an exact parking bay remains obscured by trees.",
-      "sourceResults": [
-        {
-          "url": "https://wdfw.wa.gov/places-to-go/water-access-sites/modrow-bridge-490",
-          "status": 200
-        },
-        {
-          "url": "https://wdfw.wa.gov/sites/default/files/publications/01897/wdfw01897.pdf",
-          "status": 200
-        },
-        {
-          "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-          "status": 200
-        },
-        {
-          "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "kalama-marine-rasmussen-beach",
@@ -1605,31 +1557,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "cowlitz-gerhart-gardens-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Walk east from the lot to the river at the public ramp, about 70 m. Stand beside the active launch lane and yield to boats.",
-      "previousObstacle": "Gerhart Gardens' working launch is at the north public lot. Both pins moved there from the old southern launch area.",
-      "sourceResults": [
-        {
-          "url": "https://www.mylongview.com/Facilities/Facility/Details/Gerhart-Gardens-Park-9",
-          "status": 200
-        },
-        {
-          "url": "https://www.leeroysramblings.com/Cowlitz_launches.htm",
-          "status": 200
-        },
-        {
-          "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-          "status": 200
-        },
-        {
-          "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "cowlitz-al-helenberg-bank",
@@ -1649,7 +1579,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "cowlitz-lions-pride-bank",
@@ -1669,7 +1601,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "cowlitz-cook-ferry-trail-bank",
@@ -1689,7 +1623,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "cowlitz-hog-island-bank",
@@ -1709,7 +1645,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "cowlitz-toledo-front-street-bank",
@@ -1729,7 +1667,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "cowlitz-blue-creek-public-bank",
@@ -1757,7 +1697,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "toutle-harry-gardner-bank",
@@ -1777,7 +1719,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "coweeman-river-park-bank",
@@ -1805,7 +1749,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules?river=26843",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "willow-grove-columbia-beach",
@@ -1825,7 +1771,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "silver-lake-streeters-docks",
@@ -1849,7 +1797,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "columbia-county-line-park-bank",
@@ -1873,7 +1823,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "elochoman-marina-launch-bank",
@@ -1901,7 +1853,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "mayfield-lake-park-bank",
@@ -1925,7 +1879,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "mayfield-mossyrock-hatchery-bank",
@@ -1945,7 +1901,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "plummer-brick-wagner-bank",
@@ -1969,7 +1927,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "puget-island-svensen-bank",
@@ -1997,7 +1957,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "skamokawa-vista-columbia-beach",
@@ -2025,7 +1987,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "washougal-three-mile-bank",
@@ -2045,7 +2009,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "washougal-steel-bridge-sportsman-bank",
@@ -2069,7 +2035,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "little-ash-lake-shore",
@@ -2085,7 +2053,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "ashes-lake-culvert-bank",
@@ -2105,7 +2075,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "tunnel-lake-west-bank",
@@ -2121,7 +2093,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "greenleaf-lake-city-launch",
@@ -2141,7 +2115,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "gillette-lake-pct-bank",
@@ -2161,7 +2137,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "washougal-big-eddy-bank",
@@ -2185,7 +2163,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "hamilton-island-launch-bank",
@@ -2213,7 +2193,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "hamilton-island-west-bank",
@@ -2237,7 +2219,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "bonneville-north-shore-bank",
@@ -2261,7 +2245,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "home-valley-columbia-beach",
@@ -2277,7 +2263,9 @@
           "url": "https://ecode360.com/46464866",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "stevenson-bobs-beach-bank",
@@ -2293,7 +2281,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "bingen-sailboard-park-bank",
@@ -2313,135 +2303,9 @@
           "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "dougs-beach-shore",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use designated Doug's Beach parking, then follow the fenced pedestrian route through the signed railway crossing with gates and signals. Continue to the dry rocky shore, keeping clear of wind-sport launching areas.",
-      "previousObstacle": "2026-11-05: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "sourceResults": [
-        {
-          "url": "https://parks.wa.gov/find-parks/state-parks/dougs-beach-state-park",
-          "status": 200
-        },
-        {
-          "url": "https://parks.wa.gov/sites/default/files/2023-03/Dougs%20Beach%20State%20Park%20Brochure%20Final%20Web%2005-31-17.pdf",
-          "status": 200
-        },
-        {
-          "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-          "status": 200
-        }
-      ]
-    },
-    {
-      "spotId": "tualatin-rood-bridge",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the small river lot, follow the paved path about 100 feet downhill to the concrete launch. Use a dry edge and keep boat access open.",
-      "previousObstacle": "The old parking pin was in the park pond. Corrected it to the six-space river parking area. The public paved approach reaches a concrete ramp and seasonal dock beside Rood Bridge.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/rood-bridge-park/",
-          "status": 200
-        },
-        {
-          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.953702%2C45.489098999999996%2C-122.947997%2C45.492599&bboxSR=4326&imageSR=4326&size=900%2C650&format=jpg&f=image",
-          "status": 200
-        },
-        {
-          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.9533%2C45.488975%2C-122.9483%2C45.492225&bboxSR=4326&imageSR=4326&size=1000%2C750&format=jpg&f=pjson",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "tualatin-farmington",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the Farmington lot, follow the public path roughly 500 feet west to the dirt launch. The last slope is uneven and can be slippery.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/farmington-paddle-launch/",
-          "status": 200
-        },
-        {
-          "url": "https://www.oregonmetro.gov/places/farmington-paddle-launch",
-          "status": 403
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "tualatin-scholls",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Park along the permitted gravel edge of Rainbow Lane by Groner School. Walk east to Scholls Ferry Road, then south to the northeast bridge corner and take the public dirt path down to the bank. Watch traffic on the roadside section.",
-      "previousObstacle": "The old parking pin was on Scholls Ferry Bridge and the old fishing pin was in the river. Official access guidance and ground photos establish Rainbow Lane parking and the public descent at the northeast bridge corner.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/scholls-bridge/",
-          "status": 200
-        },
-        {
-          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.9255%2C45.41665%2C-122.9205%2C45.42015&bboxSR=4326&imageSR=4326&size=1000%2C750&format=jpg&f=pjson",
-          "status": 200
-        },
-        {
-          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.924316%2C45.4130085%2C-122.918611%2C45.4165085&bboxSR=4326&imageSR=4326&size=900%2C650&format=jpg&f=image",
-          "status": 200
-        },
-        {
-          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.9233%2C45.41365%2C-122.9173%2C45.41755&bboxSR=4326&imageSR=4326&size=1000%2C750&format=jpg&f=pjson",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "tualatin-eagle-landing",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Park in the signed Eagle Landing gravel area west of Rainbow Lane. Follow the park path west about 300 feet to the dirt bank. Stay within the narrow park strip. The last slope is steep and uneven.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://www.washcoparks.org/eagle-landing-park",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinwatertrail.org/access-site/eagle-landing-park/",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
-          "status": 403
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "tualatin-king-city",
@@ -2461,251 +2325,9 @@
           "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
           "status": 403
         }
-      ]
-    },
-    {
-      "spotId": "tualatin-99w",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Park in the marked spaces on Hazelbrook Road. Follow the concrete path toward and beneath Highway 99W to the stepped river landing. Keep the narrow launching lane open.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/99w-bridge/",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "tualatin-jurgens",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the Jurgens lot, follow the paved path north around the play field, then the signed river path to the metal gangway and floating dock. Allow launching paddlers to pass.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/jurgens-park/",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "tualatin-cook",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Park in the upper Cook Family Park lot near the sports fields. Follow the paved park paths to Shelter 3 and the designated river fishing area. The lower parking lot is closed through mid-November; keep out of work fencing and give launch users room.",
-      "previousObstacle": "The ramp and dock remain open on foot during lower-lot construction. Use upper parking and the designated fishing area beside Shelter 3.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/cook-family-park/",
-          "status": 200
-        },
-        {
-          "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-          "status": 200
-        },
-        {
-          "url": "https://www.tigard-or.gov/your-government/departments/public-works/parks-recreation/reserve-a-park-facility",
-          "status": 403
-        },
-        {
-          "url": "https://ecode360.com/43651865",
-          "status": 403
-        },
-        {
-          "url": "https://www.tigard-or.gov/Home/Components/News/News/1828/",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "tualatin-tualatin-community",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the park parking beside the rail trestle, follow the signed paved launch approach east to the river. The fishing position is on the dry ramp margin. Keep the launch lane clear.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/tualatin-community-park/",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "tualatin-browns-ferry",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From Browns Ferry parking, follow the paved path north past the rental building to the river gangway and floating dock. The gangway is steep at low water; leave room for paddlers.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/browns-ferry-park/",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "tualatin-stark",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From legal SW Dogwood Drive street parking, enter the signed Stark Boat Ramp corridor between the neighboring homes. Walk about 250 feet down the paved slope to the concrete river steps. The ramp is shared with paddlers; leave their route clear.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/stark-boat-ramp/",
-          "status": 200
-        },
-        {
-          "url": "https://www.cityofrivergrove.org/community-news/parks/stark-boat-ramp/",
-          "status": 200
-        },
-        {
-          "url": "https://www.cityofrivergrove.org/agendas-minutes/march-2026-city-special-session-boat-ramp-appeal/",
-          "status": 200
-        },
-        {
-          "url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Recreation_ORCA/FeatureServer/0/query?where=OBJECTID%3D133&outFields=*&returnGeometry=true&outSR=4326&f=json",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinwatertrail.org/wp-content/uploads/2025/06/4-River-Access-1-scaled.jpg",
-          "status": 200
-        },
-        {
-          "url": "https://www.cityofrivergrove.org/city-council-agenda/older-agendas/",
-          "status": 404
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://tualatinvalley.tu.org/about-us/area-fishing/",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "hagg-a-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the Eagle Point lot, walk north beside the boat ramp onto the exposed public bank. Continue toward the water on firm ground; autumn drawdown can lengthen the walk.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://www.washcoparks.org/sites/default/files/docs/Hagg%20Lake%20map%203_2022.pdf",
-          "status": 200
-        },
-        {
-          "url": "https://www.washcoparks.org/node/28",
-          "status": 200
-        },
-        {
-          "url": "https://washcoparks.org/scoggins-valley-park",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        }
-      ]
-    },
-    {
-      "spotId": "hagg-c-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the C-Ramp lot, follow the path northwest to the separate fishing pier. Use the pier only when open; exposed public shoreline is also available nearby.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://www.washcoparks.org/sites/default/files/docs/Hagg%20Lake%20map%203_2022.pdf",
-          "status": 200
-        },
-        {
-          "url": "https://www.washcoparks.org/node/28",
-          "status": 200
-        },
-        {
-          "url": "https://washcoparks.org/scoggins-valley-park",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        }
-      ]
-    },
-    {
-      "spotId": "hagg-dam-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "From the Dam Overlook lot, take the public shoreline trail west to the open exposed bank. Stay outside dam-operation fencing and use firm ground as water levels change.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://www.washcoparks.org/sites/default/files/docs/Hagg%20Lake%20map%203_2022.pdf",
-          "status": 200
-        },
-        {
-          "url": "https://www.washcoparks.org/node/28",
-          "status": 200
-        },
-        {
-          "url": "https://washcoparks.org/scoggins-valley-park",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        }
-      ]
-    },
-    {
-      "spotId": "hagg-elks-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Walk north from the Elks lot, then west around the small wooded point to the open bank. Follow the receding water only on firm ground.",
-      "previousObstacle": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "sourceResults": [
-        {
-          "url": "https://www.washcoparks.org/sites/default/files/docs/Hagg%20Lake%20map%203_2022.pdf",
-          "status": 200
-        },
-        {
-          "url": "https://www.washcoparks.org/node/28",
-          "status": 200
-        },
-        {
-          "url": "https://washcoparks.org/scoggins-valley-park",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "gleason-broughton-bank",
@@ -2725,7 +2347,9 @@
           "url": "https://www.oregonmetro.gov/parks-and-cemeteries/boat-ramps",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "eastbank-duckworth-fishing",
@@ -2745,7 +2369,9 @@
           "url": "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "slough-columbia-blvd",
@@ -2769,7 +2395,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "slough-elrod",
@@ -2797,7 +2425,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "slough-simpson",
@@ -2825,7 +2455,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "slough-headwaters",
@@ -2861,7 +2493,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "fairview-lakeshore-platform",
@@ -2885,7 +2519,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "sauvie-ferry-ramp-bank",
@@ -2905,7 +2541,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "hadleys-landing-dock",
@@ -2933,7 +2571,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "columbia-rainier-bank",
@@ -2953,7 +2593,9 @@
           "url": "https://www.estuarypartnership.org/locations/launch-point/rainier-boat-ramp",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "columbia-mayger-bank",
@@ -2973,7 +2615,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "columbia-jones-bank",
@@ -3005,7 +2649,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "columbia-pixie-bank",
@@ -3025,7 +2671,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "columbia-grey-cliffs-bank",
@@ -3045,7 +2693,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "chapman-landing-bank",
@@ -3065,7 +2715,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "clatskanie-city-bank",
@@ -3085,7 +2737,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "yamhill-dayton",
@@ -3105,7 +2759,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "yamhill-lafayette",
@@ -3125,7 +2781,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "swan-island-ramp-bank",
@@ -3145,7 +2803,9 @@
           "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-cross-bank",
@@ -3165,7 +2825,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-feldheimer-bank",
@@ -3193,7 +2855,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-eagle-fern-bank",
@@ -3217,7 +2881,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-estacada-mciver-bank",
@@ -3241,7 +2907,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-feyrer-bank",
@@ -3265,7 +2933,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-knights-bank",
@@ -3297,7 +2967,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-wagon-bank",
@@ -3325,7 +2997,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-canby-river-bank",
@@ -3349,7 +3023,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-molalla-state-bank",
@@ -3373,35 +3049,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "or-hebb-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use Hebb Park public parking and the maintained path toward the river. Fish only from an established dry park-bank opening. The seasonal dock is unavailable; its former position is not a fishing destination.",
-      "previousObstacle": "Public access remains available for the described bank fishery.",
-      "sourceResults": [
-        {
-          "url": "https://www.clackamas.us/parks/hebb",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Recreation_ORCA/FeatureServer/0/query?where=OBJECTID%3D105&outFields=*&returnGeometry=true&outSR=4326&f=json",
-          "status": 200
-        },
-        {
-          "url": "https://myodfw.com/articles/regulation-updates",
-          "status": 200
-        },
-        {
-          "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-boones-park-bank",
@@ -3425,7 +3075,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-memorial-bank",
@@ -3457,7 +3109,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-tryon-bank",
@@ -3485,31 +3139,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "or-milwaukie-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use Milwaukie Bay public parking and the paved riverfront path to the fishing steps. Keep the ramp passage open.",
-      "previousObstacle": "Public access remains available for the described bank fishery.",
-      "sourceResults": [
-        {
-          "url": "https://ncprd.org/parks-and-trails/riverfront-park-jefferson-st-boat-ramp",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://myodfw.com/articles/regulation-updates",
-          "status": 200
-        },
-        {
-          "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 500. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-mary-young-bank",
@@ -3533,7 +3165,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-cedar-island-bank",
@@ -3557,7 +3191,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-maddax-bank",
@@ -3577,7 +3213,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-burnside-bank",
@@ -3597,7 +3235,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-swiftshore-bank",
@@ -3617,7 +3257,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-fields-bank",
@@ -3637,7 +3279,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-tualatin-space-bank",
@@ -3661,51 +3305,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "or-shipley-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use the small gravel parking area beside Shadow Wood Drive at Shipley Bridge. Take the short dirt and grass path to the river landing. The final bank can be muddy; do not park in the road or adjoining driveways.",
-      "previousObstacle": "Public access remains available for the described bank fishery.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/shipley-bridge/",
-          "status": 200
-        },
-        {
-          "url": "https://public.destinyhosted.com/tigardocs/2016/CCBSNS/20160726_1072/1069_07-20-16_828_AGENDApacket.pdf",
-          "status": 200
-        },
-        {
-          "url": "https://myodfw.com/articles/regulation-updates",
-          "status": 200
-        },
-        {
-          "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-          "status": 200
-        }
-      ]
-    },
-    {
-      "spotId": "or-river-run-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use the public River Run Park II trail entrance from S White Oaks Court. Follow the park corridor to the river, staying inside the public boundary. Do not use neighboring driveways or confuse this entrance with River Run Park I farther west.",
-      "previousObstacle": "Public access remains available for the described bank fishery.",
-      "sourceResults": [
-        {
-          "url": "https://tualatinwatertrail.org/access-site/river-run-park/",
-          "status": 200
-        },
-        {
-          "url": "https://myodfw.com/articles/regulation-updates",
-          "status": 200
-        },
-        {
-          "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-cove-bank",
@@ -3725,7 +3327,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-wilsonville-pond-bank",
@@ -3757,7 +3361,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-woodburn-bank",
@@ -3777,7 +3383,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-champoeg-bank",
@@ -3801,7 +3409,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-rogers-bank",
@@ -3825,7 +3435,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-butteville-bank",
@@ -3857,7 +3469,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-san-salvador-bank",
@@ -3881,7 +3495,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-wheatland-bank",
@@ -3905,7 +3521,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-ediger-bank",
@@ -3929,7 +3547,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-mission-lake-bank",
@@ -3949,7 +3569,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-spongs-bank",
@@ -3977,7 +3599,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-keizer-bank",
@@ -4001,7 +3625,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-wallace-bank",
@@ -4025,7 +3651,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-walter-bank",
@@ -4049,7 +3677,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-silverton-bank",
@@ -4077,7 +3707,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-turner-bank",
@@ -4105,7 +3737,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-minto-bank",
@@ -4125,7 +3759,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-spring-valley-bank",
@@ -4157,7 +3793,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-mciver-upper-bank",
@@ -4181,7 +3819,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-oswego-bank",
@@ -4221,31 +3861,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
-    },
-    {
-      "spotId": "or-rivervilla-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use Rivervilla Park parking and follow the park path to its public beach. Stay within the park frontage.",
-      "previousObstacle": "Public access remains available for the described bank fishery.",
-      "sourceResults": [
-        {
-          "url": "https://ncprd.org/parks-and-trails/rivervilla-park",
-          "status": 200
-        },
-        {
-          "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-          "status": 200
-        },
-        {
-          "url": "https://myodfw.com/articles/regulation-updates",
-          "status": 200
-        },
-        {
-          "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "or-salem-riverfront-bank",
@@ -4273,7 +3891,9 @@
           "url": "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "or-meadowbrook-bank",
@@ -4293,7 +3913,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "mt-hood-pond-north-bank",
@@ -4309,7 +3931,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "east-salish-pond-north-bank",
@@ -4333,7 +3957,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "sandy-glenn-otto-beach",
@@ -4349,7 +3975,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "sandy-dodge-confluence-bank",
@@ -4365,7 +3993,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "sandy-marmot-gravel-bank",
@@ -4393,7 +4023,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "sandy-barlow-carry-in-bank",
@@ -4421,7 +4053,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 503. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "rainbow-trout-farm-sandy",
@@ -4449,7 +4083,9 @@
           "url": "https://rainbowtroutfarm.com/contact/",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "dalton-point-east-bank",
@@ -4473,7 +4109,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "rooster-rock-columbia-beach",
@@ -4493,7 +4131,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "cascade-locks-canal-bank",
@@ -4525,7 +4165,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "blackberry-beach-columbia-bank",
@@ -4549,7 +4191,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "herman-creek-lagoon-south-bank",
@@ -4585,7 +4229,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "viento-columbia-bank",
@@ -4605,7 +4251,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "hood-river-lower-footbridge-bank",
@@ -4625,7 +4273,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "hood-river-hook-inner-bank",
@@ -4645,7 +4295,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "hood-nichols-basin-bank",
@@ -4665,7 +4317,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "hood-tucker-park-bank",
@@ -4689,7 +4343,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "hood-punchbowl-confluence-bank",
@@ -4713,7 +4369,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "kingsley-reservoir-day-bank",
@@ -4729,7 +4387,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "frog-lake-west-bank",
@@ -4757,7 +4417,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "mirror-lake-loop-bank",
@@ -4781,7 +4443,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "lower-twin-lake-shore",
@@ -4809,7 +4473,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "mosier-rock-creek-beach",
@@ -4829,7 +4495,9 @@
           "url": "https://myodfw.com/articles/regulation-updates",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "daybreak-lower-restored-trail",
@@ -4853,7 +4521,9 @@
           "url": "https://clark.wa.gov/public-works/daybreak-regional-park",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "east-fork-cemetery-bend",
@@ -4889,7 +4559,9 @@
           "url": "https://www.oregonhikers.org/field_guide/Pioneer_Cemetery_Trailhead",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "east-pond-klineline",
@@ -4913,7 +4585,9 @@
           "url": "https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/CountyLandsbyOwner/MapServer/0/query?geometry=-122.6516964%2C45.7059878&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SN%2COwnerName%2CDescription%2CPropertyUse%2CRestrictions%2CPublishDt&returnGeometry=false&f=pjson",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "grays-covered-bridge-north-bank",
@@ -4949,7 +4623,9 @@
           "url": "https://wdfw.wa.gov/fishing/reports/creel/southwest",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "silver-cove-resort",
@@ -4965,7 +4641,9 @@
           "url": "https://www.rvinnstyleresorts.com/wp-content/uploads/2025/09/SCMap.final_-2-1536x1187-1.webp",
           "status": 200
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "longs-pond-woodland-fishing-dock",
@@ -4981,59 +4659,9 @@
           "url": "https://www.eregulations.com/washington/fishing/westside-lakes-special-rules-f-p",
           "status": 403
         }
-      ]
-    },
-    {
-      "spotId": "long-lake-thurston-wdfw-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use the WDFW lot and the limited shore beside the concrete ramp. Keep launching space clear. Fishing is prohibited at the separate Long Lake Park.",
-      "previousObstacle": "The checked manager/agency description and inspected park approach support this bank access. Recheck posted restrictions and conditions before a trip.",
-      "sourceResults": [
-        {
-          "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/long-lake-thurston",
-          "status": 200
-        },
-        {
-          "url": "https://cityoflacey.org/wp-content/uploads/sites/3/2022/09/Lacey-Life-September-2022-higher-res.pdf",
-          "status": 200
-        },
-        {
-          "url": "https://www.eregulations.com/washington/fishing/westside-lakes-special-rules-q-z",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "saint-clair-lake-wdfw-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Park in the WDFW access on the small peninsula. Use the public bank beside the ramps, keeping the concrete launching lanes clear.",
-      "previousObstacle": "The checked manager/agency description and inspected park approach support this bank access. Recheck posted restrictions and conditions before a trip.",
-      "sourceResults": [
-        {
-          "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/st.-clair-lake",
-          "status": 200
-        },
-        {
-          "url": "https://www.eregulations.com/washington/fishing/westside-lakes-special-rules-q-z",
-          "status": 403
-        }
-      ]
-    },
-    {
-      "spotId": "devils-lake-regatta-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use the lower public park lot and paved dock approach. Share the waterfront with boaters and swimmers; the city identifies a fishing dock.",
-      "previousObstacle": "The checked manager/agency description and inspected park approach support this bank access. Recheck posted restrictions and conditions before a trip.",
-      "sourceResults": [
-        {
-          "url": "https://www.lincolncityparksandrec.org/parks-1/regatta-park",
-          "status": 200
-        },
-        {
-          "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
-          "status": 403
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "devils-lake-east-day-use-bank",
@@ -5049,7 +4677,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "Primary route reference returned HTTP 403. The remaining material did not independently confirm present use of the designated approach."
     },
     {
       "spotId": "columbia-celilo-park-bank",
@@ -5065,7 +4695,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "waverly-lake-park-bank",
@@ -5081,7 +4713,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     },
     {
       "spotId": "freeway-lakes-east-park-bank",
@@ -5097,31 +4731,9 @@
           "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
           "status": 403
         }
-      ]
-    },
-    {
-      "spotId": "rio-park-marine-park-west-bank",
-      "status": "unapplied; insufficient new evidence to renew or change status",
-      "route": "Use SE Marine Park Way off SE Columbia Way. Park in a designated vehicle space in the city lot on the river side of the road. Walk southwest across the memorial lawn to the sandy opening. Driftwood and higher water can narrow the last few yards. Stay clear of the ramp, trailer lanes and industrial driveways.",
-      "previousObstacle": "2026-11-20: The city allows fishing in Marine Park. The parcel map and aerial show a continuous approach from designated parking to the beach west of the basin.",
-      "sourceResults": [
-        {
-          "url": "https://www.cityofvancouver.us/parks_trails/marine-park/",
-          "status": 200
-        },
-        {
-          "url": "https://www.cityofvancouver.us/community/parks-trails/",
-          "status": 200
-        },
-        {
-          "url": "https://apps.ecology.wa.gov/cleanupsearch/document/149841/",
-          "status": 403
-        },
-        {
-          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.6325,45.6115,-122.6255,45.6157&bboxSR=4326&imageSR=3857&size=1050,900&format=jpg&f=image",
-          "status": 200
-        }
-      ]
+      ],
+      "scope": "Reviewed existing bank approach, current source retrievals and previous status; no change proposed.",
+      "limitation": "The existing audit traces the public route. The sources rechecked did not independently confirm December use of the complete approach described here."
     }
   ],
   "sourceRetrievals": [

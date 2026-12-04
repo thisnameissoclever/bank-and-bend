@@ -2724,6 +2724,644 @@
         ]
       },
       "applied": false
+    },
+    {
+      "spotId": "tualatin-rood-bridge",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "2026-12-04: The Marine Board lists Rood Bridge boating access closed. Hillsboro identifies this seasonal launch as the only public river entry in the park. The mapped fishing position uses that launch. A separate winter bank route has not been established.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2027-04-23",
+        "sourceUrls": [
+          "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park",
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://tualatinwatertrail.org/access-site/rood-bridge-park/",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.953702%2C45.489098999999996%2C-122.947997%2C45.492599&bboxSR=4326&imageSR=4326&size=900%2C650&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.9533%2C45.488975%2C-122.9483%2C45.492225&bboxSR=4326&imageSR=4326&size=1000%2C750&format=jpg&f=pjson",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://tualatinvalley.tu.org/about-us/area-fishing/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "benson-lake-west-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "nextReviewAt": "2027-01-08",
+        "checkedAt": "2026-12-04",
+        "reason": "2026-12-04: Oregon State Parks lists the restroom and shelter water closed for winter. The lake paths remain accessible from eastbound I-84 Exit 30. From the lakeside parking row, walk north on the park path to the west-bank opening.",
+        "sourceUrls": [
+          "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=106",
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://myodfw.com/articles/regulation-updates",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "hartman-pond-east-dock",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "nextReviewAt": "2027-01-08",
+        "checkedAt": "2026-12-04",
+        "reason": "2026-12-04: Oregon State Parks lists the restroom and shelter water closed for winter. The lake paths remain accessible from eastbound I-84 Exit 30. From Benson parking, follow the park path west to Hartman Pond, then use the clear east-bank opening.",
+        "sourceUrls": [
+          "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=106",
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://myodfw.com/articles/regulation-updates",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "hagg-lake-sain-creek",
+      "expectedRevision": 3,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: County Parks lists the lake park open daily, sunrise to sunset. Use the mapped public shore approach; lake level changes the last steps. From Sain Creek parking, cross the picnic lawn southeast to the open shore below the shelter. Continue toward the water only on firm exposed bank as the reservoir drops.",
+        "checkedAt": "2026-12-04",
+        "sourceUrls": [
+          "https://www.washcoparks.org/news/fall-activities-hagg-lake",
+          "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf",
+          "https://www.washcoparks.org/node/28",
+          "https://myodfw.com/articles/regulation-updates",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        ],
+        "nextReviewAt": "2026-12-18"
+      },
+      "applied": false
+    },
+    {
+      "spotId": "hagg-a-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: County Parks lists the lake park open daily, sunrise to sunset. Use the mapped public shore approach; lake level changes the last steps. From the Eagle Point lot, walk north beside the boat ramp onto the exposed public bank. Continue toward the water on firm ground; autumn drawdown can lengthen the walk.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.washcoparks.org/news/fall-activities-hagg-lake",
+          "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf",
+          "https://www.washcoparks.org/sites/default/files/docs/Hagg%20Lake%20map%203_2022.pdf",
+          "https://www.washcoparks.org/node/28",
+          "https://washcoparks.org/scoggins-valley-park",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "hagg-c-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: County Parks lists the lake park open daily, sunrise to sunset. Use the mapped public shore approach; lake level changes the last steps. From the C-Ramp lot, follow the path northwest to the separate fishing pier. Use the pier only when open; exposed public shoreline is also available nearby.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.washcoparks.org/news/fall-activities-hagg-lake",
+          "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf",
+          "https://www.washcoparks.org/sites/default/files/docs/Hagg%20Lake%20map%203_2022.pdf",
+          "https://www.washcoparks.org/node/28",
+          "https://washcoparks.org/scoggins-valley-park",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "hagg-dam-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: County Parks lists the lake park open daily, sunrise to sunset. Use the mapped public shore approach; lake level changes the last steps. From the Dam Overlook lot, take the public shoreline trail west to the open exposed bank. Stay outside dam-operation fencing and use firm ground as water levels change.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.washcoparks.org/news/fall-activities-hagg-lake",
+          "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf",
+          "https://www.washcoparks.org/sites/default/files/docs/Hagg%20Lake%20map%203_2022.pdf",
+          "https://www.washcoparks.org/node/28",
+          "https://washcoparks.org/scoggins-valley-park",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "hagg-elks-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: County Parks lists the lake park open daily, sunrise to sunset. Use the mapped public shore approach; lake level changes the last steps. Walk north from the Elks lot, then west around the small wooded point to the open bank. Follow the receding water only on firm ground.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.washcoparks.org/news/fall-activities-hagg-lake",
+          "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf",
+          "https://www.washcoparks.org/sites/default/files/docs/Hagg%20Lake%20map%203_2022.pdf",
+          "https://www.washcoparks.org/node/28",
+          "https://washcoparks.org/scoggins-valley-park",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "kelley-point-willamette-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: Portland keeps the main road and interior parking open during construction. Use the path from that lot to the dry Willamette beach. Stay out of the water; the entrance canoe lot is not required.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.portland.gov/parks/construction/kelley-point-park-trail-project",
+          "https://www.portland.gov/parks/nature/trail-closures-and-delays",
+          "https://www.portland.gov/parks/kelley-point-park",
+          "https://www.portland.gov/parks/fishing-portland-parks",
+          "https://www.portland.gov/parks/documents/kelley-point-park-map/download",
+          "https://www.eregulations.com/oregon/fishing/willamette-zone",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "tualatin-cook",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: Tigard designates a fishing area by Shelter 3. The Marine Board says the dock can be approached on foot during construction. Use the upper lot near the sports fields; reopening of the lower lot has not been confirmed.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.tigard-or.gov/your-government/departments/public-works/parks-recreation/reserve-a-park-facility",
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://tualatinwatertrail.org/access-site/cook-family-park/",
+          "https://ecode360.com/43651865",
+          "https://www.tigard-or.gov/Home/Components/News/News/1828/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "tualatin-farmington",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The water trail identifies the developed public paddle access and lake-free riverbank approach at Farmington. From the Farmington lot, follow the public path roughly 500 feet west to the dirt launch. The last slope is uneven and can be slippery.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://tualatinwatertrail.org/access-site/farmington-paddle-launch/",
+          "https://www.oregonmetro.gov/places/farmington-paddle-launch",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://tualatinvalley.tu.org/about-us/area-fishing/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "tualatin-scholls",
+      "expectedRevision": 2,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The water trail documents primitive access and limited parking at Scholls Bridge. Park along the permitted gravel edge of Rainbow Lane by Groner School. Walk east to Scholls Ferry Road, then south to the northeast bridge corner and take the public dirt path down to the bank. Watch traffic on the roadside section.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://tualatinwatertrail.org/access-site/scholls-bridge/",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.9255%2C45.41665%2C-122.9205%2C45.42015&bboxSR=4326&imageSR=4326&size=1000%2C750&format=jpg&f=pjson",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.924316%2C45.4130085%2C-122.918611%2C45.4165085&bboxSR=4326&imageSR=4326&size=900%2C650&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.9233%2C45.41365%2C-122.9173%2C45.41755&bboxSR=4326&imageSR=4326&size=1000%2C750&format=jpg&f=pjson",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://tualatinvalley.tu.org/about-us/area-fishing/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "tualatin-eagle-landing",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The trail inventory documents the 12-vehicle gravel lot and gravel path to the east bank. Park in the signed Eagle Landing gravel area west of Rainbow Lane. Follow the park path west about 300 feet to the dirt bank. Stay within the narrow park strip. The last slope is steep and uneven.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.washcoparks.org/eagle-landing-park",
+          "https://tualatinwatertrail.org/access-site/eagle-landing-park/",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://tualatinvalley.tu.org/about-us/area-fishing/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "tualatin-99w",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The water trail lists developed river access from the greenway at the bridge. Park in the marked spaces on Hazelbrook Road. Follow the concrete path toward and beneath Highway 99W to the stepped river landing. Keep the narrow launching lane open.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://tualatinwatertrail.org/access-site/99w-bridge/",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://tualatinvalley.tu.org/about-us/area-fishing/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "tualatin-jurgens",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The water trail describes the 400-foot route from the public lot to the dock. From the Jurgens lot, follow the paved path north around the play field, then the signed river path to the metal gangway and floating dock. Allow launching paddlers to pass.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://tualatinwatertrail.org/access-site/jurgens-park/",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://tualatinvalley.tu.org/about-us/area-fishing/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "tualatin-tualatin-community",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The city park provides public Tualatin River access and a parking-to-river path. From the park parking beside the rail trestle, follow the signed paved launch approach east to the river. The fishing position is on the dry ramp margin. Keep the launch lane clear.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://tualatinwatertrail.org/access-site/tualatin-community-park/",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://tualatinvalley.tu.org/about-us/area-fishing/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "tualatin-browns-ferry",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The water trail traces a 600-foot concrete path from the public parking lot to the dock. From Browns Ferry parking, follow the paved path north past the rental building to the river gangway and floating dock. The gangway is steep at low water; leave room for paddlers.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://tualatinwatertrail.org/access-site/browns-ferry-park/",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://tualatinvalley.tu.org/about-us/area-fishing/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "tualatin-stark",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The Marine Board lists Stark ramp open with 8 a.m. to 8 p.m. winter hours. From legal SW Dogwood Drive street parking, enter the signed Stark Boat Ramp corridor between the neighboring homes. Walk about 250 feet down the paved slope to the concrete river steps. The ramp is shared with paddlers; leave their route clear.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://tualatinwatertrail.org/access-site/stark-boat-ramp/",
+          "https://www.cityofrivergrove.org/community-news/parks/stark-boat-ramp/",
+          "https://www.cityofrivergrove.org/agendas-minutes/march-2026-city-special-session-boat-ramp-appeal/",
+          "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Recreation_ORCA/FeatureServer/0/query?where=OBJECTID%3D133&outFields=*&returnGeometry=true&outSR=4326&f=json",
+          "https://tualatinwatertrail.org/wp-content/uploads/2025/06/4-River-Access-1-scaled.jpg",
+          "https://www.cityofrivergrove.org/city-council-agenda/older-agendas/",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://tualatinvalley.tu.org/about-us/area-fishing/",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "or-river-run-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The public access guide describes primitive river entry and very limited parking at River Run Park. Use the public River Run Park II trail entrance from S White Oaks Court. Follow the park corridor to the river, staying inside the public boundary. Do not use neighboring driveways or confuse this entrance with River Run Park I farther west.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://tualatinwatertrail.org/access-site/river-run-park/",
+          "https://myodfw.com/articles/regulation-updates",
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "or-shipley-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The trail inventory identifies the primitive Shipley Bridge entry and limited parking. Use the small gravel parking area beside Shadow Wood Drive at Shipley Bridge. Take the short dirt and grass path to the river landing. The final bank can be muddy; do not park in the road or adjoining driveways.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://tualatinwatertrail.org/access-site/shipley-bridge/",
+          "https://public.destinyhosted.com/tigardocs/2016/CCBSNS/20160726_1072/1069_07-20-16_828_AGENDApacket.pdf",
+          "https://myodfw.com/articles/regulation-updates",
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "or-milwaukie-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The city lists fishing, parking and a river access path at Milwaukie Bay Park. Use Milwaukie Bay public parking and the paved riverfront path to the fishing steps. Keep the ramp passage open.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://ncprd.org/parks-and-trails/riverfront-park-jefferson-st-boat-ramp",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://myodfw.com/articles/regulation-updates",
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "or-rivervilla-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The park manager lists fishing, a parking lot and a path to the Willamette. Use Rivervilla Park parking and follow the park path to its public beach. Stay within the park frontage.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://ncprd.org/parks-and-trails/rivervilla-park",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://myodfw.com/articles/regulation-updates",
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "devils-lake-regatta-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The city identifies ADA parking and a fishing dock at Regatta Park. Use the lower public park lot and paved dock approach. Share the waterfront with boaters and swimmers; the city identifies a fishing dock.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.lincolncityparksandrec.org/parks-1/regatta-park",
+          "https://www.eregulations.com/oregon/fishing/northwest-zone",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "kalama-modrow-bridge-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: WDFW lists the Modrow Bridge access open year-round. Use the public bank alongside the ramp. Enter the WDFW access just east of the bridge, park in the clearing and use the short bank path toward the river. Stay on the east-side public parcel; the descent is uneven.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://wdfw.wa.gov/places-to-go/water-access-sites/modrow-bridge-490",
+          "https://wdfw.wa.gov/sites/default/files/publications/01897/wdfw01897.pdf",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "spearfish-lake-southwest-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: WDFW describes shore access around Spearfish Lake, including the adjacent park and ramp. Leave the northwestern side of the park lot and follow the lake-edge path northwest about 150 meters to the open bank. Expect dirt, grass and uneven rock.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://wdfw.wa.gov/fishing/locations/lowland-lakes/spearfish-lake",
+          "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.131127%2C45.623927357142854%2C-121.125927%2C45.627641642857135&bboxSR=4326&imageSR=4326&size=1200%2C860&format=jpg&f=image&adjustAspectRatio=false",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "icehouse-lake-roadside-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: WDFW lists the lake open year-round and accessible from shore. The roadside bank has little space. From the lake-side gravel pullout, walk north along the dirt strip between the lake and highway. Use the dry bank opening; do not stand in the travel lane or cross SR 14.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://wdfw.wa.gov/fishing/locations/lowland-lakes/ice-house-lake",
+          "https://www.oregonhikers.org/field_guide/Ice_House_Lake_Trailhead",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.9087515%2C45.65986335714286%2C-121.90355149999999%2C45.66357764285714&bboxSR=4326&imageSR=4326&size=1200%2C860&format=jpg&f=image&adjustAspectRatio=false",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "dougs-beach-shore",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: State Parks lists freshwater fishing from shore at this park. Use designated Doug's Beach parking, then follow the fenced pedestrian route through the signed railway crossing with gates and signals. Continue to the dry rocky shore, keeping clear of wind-sport launching areas.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://parks.wa.gov/find-parks/state-parks/dougs-beach-state-park",
+          "https://parks.wa.gov/sites/default/files/2023-03/Dougs%20Beach%20State%20Park%20Brochure%20Final%20Web%2005-31-17.pdf",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "cowlitz-gerhart-gardens-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The county lists parking, fishing and water access at Gerhart Gardens. Walk east from the lot to the river at the public ramp, about 70 m. Stand beside the active launch lane and yield to boats.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.mylongview.com/Facilities/Facility/Details/Gerhart-Gardens-Park-9",
+          "https://www.leeroysramblings.com/Cowlitz_launches.htm",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "vancouver-lake-regional-park-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: Clark County identifies 2.5 miles of west shore at the regional park. From the paved park parking lanes, take the public path south past the picnic lawns to the open beach. Walk along dry sand to the selected point. The shore can be muddy and very shallow when lake levels fall.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://clark.wa.gov/public-works/vancouver-lake-regional-park",
+          "https://clark.wa.gov/public-works/fishing",
+          "https://services2.arcgis.com/yhIfgvwxY3mhZjvt/ArcGIS/rest/services/Parks/FeatureServer/0",
+          "https://www.estuarypartnership.org/sites/default/files/2022-03/Experience%20Vancouver%20Lake%20Map.pdf",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "marine-park-east-beach",
+      "expectedRevision": 2,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The city lists both the public beach and the boat launch. The route uses the beach. From Marine Park parking, follow the established park route toward the public launch and shoreline, then walk along the open beach east. Do not cut through the wooded wetland or stand in the active boat-launch lane.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.cityofvancouver.us/parks_trails/marine-park/",
+          "https://www.cityofvancouver.us/community/parks-trails/",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "rio-park-marine-park-west-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "reason": "2026-12-04: Vancouver lists public beach access at Marine Park. Use Marine Park Way rather than an industrial driveway. Use SE Marine Park Way off SE Columbia Way. Park in a designated vehicle space in the city lot on the river side of the road. Walk southwest across the memorial lawn to the sandy opening. Driftwood and higher water can narrow the last few yards. Stay clear of the ramp, trailer lanes and industrial driveways.",
+        "sourceUrls": [
+          "https://www.cityofvancouver.us/parks_trails/marine-park/",
+          "https://www.cityofvancouver.us/community/parks-trails/",
+          "https://apps.ecology.wa.gov/cleanupsearch/document/149841/",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.6325,45.6115,-122.6255,45.6157&bboxSR=4326&imageSR=3857&size=1050,900&format=jpg&f=image",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "long-lake-thurston-wdfw-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: WDFW identifies year-round lake fishing and the public access site. Use the WDFW lot and the limited shore beside the concrete ramp. Keep launching space clear. Fishing is prohibited at the separate Long Lake Park.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://wdfw.wa.gov/fishing/locations/lowland-lakes/long-lake-thurston",
+          "https://cityoflacey.org/wp-content/uploads/sites/3/2022/09/Lacey-Life-September-2022-higher-res.pdf",
+          "https://www.eregulations.com/washington/fishing/westside-lakes-special-rules-q-z",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "saint-clair-lake-wdfw-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: WDFW documents a public improved launch and gravel shore entry. Keep the ramp clear. Park in the WDFW access on the small peninsula. Use the public bank beside the ramps, keeping the concrete launching lanes clear.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://wdfw.wa.gov/fishing/locations/lowland-lakes/st.-clair-lake",
+          "https://www.eregulations.com/washington/fishing/westside-lakes-special-rules-q-z",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "or-hebb-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "reason": "2026-12-04: The county identifies the Hebb Park launch and dock immediately downstream of Canby Ferry. Use Hebb Park public parking and the maintained path toward the river. Fish only from an established dry park-bank opening. The seasonal dock is unavailable; its former position is not a fishing destination.",
+        "checkedAt": "2026-12-04",
+        "nextReviewAt": "2026-12-18",
+        "sourceUrls": [
+          "https://www.clackamas.us/parks/hebb",
+          "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+          "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Recreation_ORCA/FeatureServer/0/query?where=OBJECTID%3D105&outFields=*&returnGeometry=true&outSR=4326&f=json",
+          "https://myodfw.com/articles/regulation-updates",
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+          "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        ]
+      },
+      "applied": false
     }
   ]
 }
