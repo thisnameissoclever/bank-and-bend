@@ -17,7 +17,7 @@ Include every original ID in Washington and Oregon, including open, inactive, te
 
 ## Run the four existing procedures
 
-Read and apply all four specialist skills in both states. Carry their findings and proposed changes into one update. During a combined run, specialists collect evidence and prepare edits and availability proposals. The coordinator alone publishes the integrated research and applies authorized shared availability changes. Verify any prerequisite access correction in the deployed corpus before reopening its shared status.
+Read and apply all four specialist skills in both states. Carry their findings and proposed changes into one update. During a combined run, specialists collect evidence and prepare edits and availability proposals. The coordinator alone publishes the integrated research and applies authorized shared availability changes. As soon as a specialist confirms a current closure at an existing live access, send the evidence to the coordinator to apply the authorized revision-checked closure and verify its readback immediately, including while other research continues. Verify any prerequisite access correction in the deployed corpus before reopening its shared status.
 
 | Procedure | Required work |
 | --- | --- |
