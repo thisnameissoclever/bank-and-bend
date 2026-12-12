@@ -1,12 +1,28 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createRouteLoader} from '../lib/route-loader.ts';
+import {applyRouteBatch,createRouteLoader,estimatesFor} from '../lib/route-loader.ts';
 import type {Spot} from '../lib/model.ts';
 
 const sample=(JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[])[0];
 const spots=Array.from({length:200},(_,i)=>({...sample,id:String(i)}));
 const origin={lat:45,lng:-122};
+test('partial updates retain earlier estimates only for the same origin and destination',()=>{
+ const first={...sample,id:'first',lat:45,lng:-122,accessAudit:undefined};
+ const second={...first,id:'second',lng:-123};
+ const pair=[first,second],key=JSON.stringify(origin);
+ const short={minutes:15,miles:8,approximate:true};
+ const long={minutes:90,miles:60,approximate:true};
+ const initial=applyRouteBatch({origin:key,routes:{}},key,[first],{first:short});
+ const complete=applyRouteBatch(initial,key,[second],{second:long});
+ assert.deepEqual(estimatesFor(complete,key,pair),{first:short,second:long});
+ const retry=applyRouteBatch(complete,key,[first],{first:long});
+ assert.deepEqual(estimatesFor(retry,key,pair),{first:long,second:long});
+ assert.deepEqual(estimatesFor(retry,key,[{...first,lat:46},second]),{second:long});
+ const moved=JSON.stringify({...origin,lat:46});
+ assert.deepEqual(estimatesFor(retry,moved,pair),{});
+ assert.equal(applyRouteBatch(retry,moved,[first],{first:short}),retry);
+});
 function deferred<T>(){let resolve!:(value:T)=>void;const promise=new Promise<T>(r=>{resolve=r});return {promise,resolve}}
 function response(count:number){return new Response(JSON.stringify({code:'Ok',durations:[Array(count).fill(600)],distances:[Array(count).fill(1609)],sources:[{distance:0}],destinations:Array(count).fill({distance:0})}),{status:200})}
 async function until(check:()=>boolean){for(let i=0;i<100&&!check();i++)await new Promise(r=>setTimeout(r,2));assert.ok(check(),'request did not start')}

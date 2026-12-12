@@ -1,6 +1,30 @@
 import type {Spot} from './model.ts';
-import {readRoutes,routeUrl} from './travel.ts';
+import {destination,readRoutes,routeUrl} from './travel.ts';
 import type {Origin,TravelEstimate} from './travel.ts';
+
+export type SavedRoutes = {
+ origin:string;
+ routes:Record<string,{destination:string;estimate:TravelEstimate}>;
+};
+
+export function estimatesFor(saved:SavedRoutes,origin:string,spots:Spot[]) {
+ const estimates:Record<string,TravelEstimate>={};
+ if(saved.origin!==origin)return estimates;
+ for(const spot of spots){
+  const route=saved.routes[spot.id];
+  if(route?.destination===JSON.stringify(destination(spot)))estimates[spot.id]=route.estimate;
+ }
+ return estimates;
+}
+
+export function applyRouteBatch(saved:SavedRoutes,origin:string,batch:Spot[],result:Record<string,TravelEstimate>):SavedRoutes {
+ if(saved.origin!==origin)return saved;
+ const routes={...saved.routes};
+ for(const spot of batch){
+  routes[spot.id]={destination:JSON.stringify(destination(spot)),estimate:result[spot.id]};
+ }
+ return {origin,routes};
+}
 
 // The scheduler spaces request starts across all runs in this page, including
 // runs that have been cancelled while another request is still in flight.
