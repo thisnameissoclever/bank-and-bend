@@ -9070,6 +9070,813 @@
         "https://www.fs.usda.gov/r06/mthood/alerts/clackamas-river-rd-fires"
       ],
       "checkedAt": "2026-11-23"
+    },
+    {
+      "name": "Summit Lake ? southwest launch bank",
+      "region": "Summit Lake ? Thurston County",
+      "status": "added",
+      "matchedSpotId": "summit-lake-thurston-wdfw-bank",
+      "checkedAt": "2026-12-12",
+      "reason": "The public lot connects to the dry grass margin east of the southwest launch. The narrow west margin shares the same lot and is closer to launching traffic.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/summit-lake-660",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ]
+    },
+    {
+      "name": "Loren's Pond ? east fishing pad",
+      "region": "Tillamook ? Tillamook County",
+      "status": "added",
+      "matchedSpotId": "lorens-pond-east-fishing-pad",
+      "checkedAt": "2026-12-12",
+      "reason": "From Chance Road take the signed Loren's Drift access road to the gravel lot at the east end of the pond. Walk west along the short pond path to the fishing pad.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-northwest-zone#lorens-pond",
+        "https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=2901",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ]
+    },
+    {
+      "name": "Washougal Waterfront Park / Parker's Landing breakwater",
+      "county": "Clark",
+      "status": "excluded",
+      "reason": "The port confirms designated parking, a paved public path, and guest dock access at the west side of Waterfront Park. Its Marina Policy Manual allows public fishing from the east end and south side of the breakwater into the Columbia. The north, marina-facing side and internal docks are prohibited. The active regular boat launch and docks on either side are inside the marina and excluded. The separate park hand launch does not establish permission for a second casting site. ArcGIS shows the striped park lot, the path around the west edge of the park lawn, the angled connecting deck, and the long outer breakwater. The east-end platform and permitted south exposure are visible. This exact lead is excluded by the standing Columbia-pier scope in the coverage audit and October 27 eastern review. Steamboat Landing is a separately authorized exception.",
+      "sourceUrls": [
+        "https://portcw.com/parks-trails/",
+        "https://portcw.com/marina/use-guest-dock/",
+        "https://portcw.com/docs/port_docs/MarinaPolicyManual_Oct%202024.pdf#page=13"
+      ],
+      "checkedAt": "2026-12-12",
+      "launchSides": {
+        "regularRampEast": "Inside the marina and outside the permitted fishing dock.",
+        "regularRampWest": "Inside the marina and outside the permitted fishing dock.",
+        "outerBreakwater": "Fishable east end and south face. Standing Columbia pier scope excludes the site.",
+        "innerBreakwater": "Port prohibits marina-facing fishing."
+      },
+      "region": "Clark"
+    },
+    {
+      "name": "Chambers Lake",
+      "county": "Thurston",
+      "status": "unresolved",
+      "reason": "WDFW permits shoreline fishing from the Chehalis-Western Trail, which Thurston County lists open from 9 a.m. to dusk. The county identifies parking at Chambers Lake Trailhead and lists a 2026 paving project with rolling closures. Aerial at launch confirms the lot and ramp path and shows tall vegetation on both launch edges. A broader trail-side frame and current trail project decision are needed. The known 121-minute screen places it inside the outer band.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/chambers-lake-thurston",
+        "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails/chehalis-western-trail"
+      ],
+      "checkedAt": "2026-12-12",
+      "priorRouteMinutes": 121,
+      "launchSides": {
+        "sideA": "Tall vegetation next to the ramp. Dry legal casting location unconfirmed.",
+        "sideB": "Tall vegetation near the ramp. Trail segment requires a wider route and bank check."
+      },
+      "region": "Thurston"
+    },
+    {
+      "name": "Lake Lawrence launch and undeveloped county shore",
+      "county": "Thurston",
+      "status": "unresolved",
+      "reason": "WDFW supports shore fishing at the launch and adjacent undeveloped county land, with trout and perch. Aerial shows a ramp, paved lots, docks, and forest to the east. Private waterfront homes adjoin the west edge. Determine parcel boundaries and which dry launch margins remain in public ownership. The state access lists no designated platform. The county explicitly lifted the previous toxin advisory. Prior screen 137 minutes.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-lawrence",
+        "https://www.thurstoncountywa.gov/algae-advisories"
+      ],
+      "checkedAt": "2026-12-12",
+      "priorRouteMinutes": 137,
+      "launchSides": {
+        "west": "Private waterfront adjoins the launch. The parcel edge and dry approach need verification.",
+        "east": "Canopy obscures a potential narrow margin near the undeveloped county land."
+      },
+      "region": "Thurston"
+    },
+    {
+      "name": "McIntosh Lake north ramp and Yelm to Tenino Trail",
+      "county": "Thurston",
+      "status": "unresolved",
+      "reason": "WDFW says the north WDFW lot and south trail provide shore access, while the same page's summary says access is limited to the agency site. The north launch frame shows a gravel approach, residences, and narrow vegetated margins on both sides. The south frame shows a paved trail on the lake side of the highway and dense vegetation along the lake. Confirm a signed trailhead approach and legal practical opening.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/mcintosh-lake",
+        "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails"
+      ],
+      "checkedAt": "2026-12-12",
+      "launchSides": {
+        "northRampLeft": "Narrow vegetated margin obscured near neighboring homes.",
+        "northRampRight": "Narrow vegetated margin obscured by canopy.",
+        "southWalkIn": "County trail is documented, with no legal parking and clear casting opening established near the inspected reach."
+      },
+      "region": "Thurston"
+    },
+    {
+      "name": "Munn Lake",
+      "county": "Thurston",
+      "status": "excluded",
+      "reason": "WDFW reports shore access at the public ramp, but all species are catch-and-release.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/munn-lake"
+      ],
+      "checkedAt": "2026-12-12",
+      "priorRouteMinutes": 117,
+      "region": "Thurston"
+    },
+    {
+      "name": "Plummer Lake Lewis Street side",
+      "county": "Lewis",
+      "status": "unresolved",
+      "reason": "WDFW closes the lot and bathroom and allows walk-ins. Public parking and the usable path along either ramp side remain unresolved. The active Brick Wagner municipal Tilley Avenue entry is separate.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/plummer-lake",
+        "https://www.cityofcentralia.com/facilities/facility/details/Plummer-Lake-Boat-Launch-15",
+        "https://www.cityofcentralia.com/Facilities/Facility/Details/Brick-Wagner-Park-5"
+      ],
+      "checkedAt": "2026-12-12",
+      "launchSides": {
+        "left": "Walk-in only while WDFW vehicle lot is closed. Current public parking and dry approach unconfirmed.",
+        "right": "Walk-in only while WDFW vehicle lot is closed. Current public parking and dry approach unconfirmed."
+      },
+      "region": "Lewis"
+    },
+    {
+      "name": "Offutt Lake public ramp",
+      "county": "Thurston",
+      "status": "unresolved",
+      "reason": "Separate from the resort with its own access and lot. Aerial shows canopy on both sides of the entrance, hiding the shoreline. Obtain an agency photo or ground evidence for a legal casting spot, and monitor the county advisory.",
+      "sourceUrls": [
+        "https://www.thurstoncountywa.gov/algae-advisories"
+      ],
+      "checkedAt": "2026-12-12",
+      "priorRouteMinutes": 122,
+      "launchSides": {
+        "left": "Shore road margin obscured by canopy.",
+        "right": "Shore road margin obscured by canopy."
+      },
+      "region": "Thurston"
+    },
+    {
+      "name": "Chehalis River at Oakville",
+      "county": "Grays Harbor",
+      "status": "unresolved",
+      "reason": "WDFW's 2025 flood-erosion closure still covers the boat launch. The public agency site lists one lot and year-round site access. Neither a distinct dry bank on the two affected ramp sides nor its permit applicability was established. WDFW's September 29 statement describes potential enforcement of tribal bank-fishing permits in this corridor. Seek site-specific authority and access boundaries before mapping.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/chehalis-river-oakville-1523",
+        "https://wdfw.wa.gov/newsroom/wdfw-statement/statement-chehalis-tribes-intent-cite-recreational-anglers-fishing-section-chehalis-river"
+      ],
+      "checkedAt": "2026-12-12",
+      "priorRouteMinutes": 117,
+      "launchSides": {
+        "left": "Flood erosion has closed the launch. Safe shore foot access and permit scope unresolved.",
+        "right": "Flood erosion has closed the launch. Safe shore foot access and permit scope unresolved."
+      },
+      "region": "Grays Harbor"
+    },
+    {
+      "name": "Tradewinds Road, Port of Kalama",
+      "county": "Cowlitz",
+      "status": "unresolved",
+      "reason": "The port plans identify permit-controlled public Columbia beach fishing under right-of-entry rules for the North Port. The current pickup, signed parking route, driveway and exact bank share must be confirmed. Port of Kalama Marina also has a free public launch, free day parking, and guest slips. Its visitor page does not place fishing on a specific launch-side shore. Keep the already mapped Marine/Rasmussen beach and Haydu river access distinct.",
+      "sourceUrls": [
+        "https://portofkalama.com/wp-content/uploads/2023/09/0-2022-Comprehensive-Scheme-of-Harbor-Improvements-Report-FINAL.pdf#page=26",
+        "https://portofkalama.com/wp-content/uploads/2025/07/PRRNEW.pdf#page=4",
+        "https://portofkalama.com/marina/"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Cowlitz"
+    },
+    {
+      "name": "Kenneydell Park bank at Black Lake",
+      "county": "Thurston",
+      "status": "unresolved",
+      "reason": "WDFW identifies shore fishing at both this county park and its separate state launch. Thurston County describes a large freshwater beach and a designated swimming area. The allowed casting section outside the swim area and exact continuous route need inspection. Existing Columbus Park is a separate operator.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-thurston",
+        "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails/kenneydell-park"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Thurston"
+    },
+    {
+      "name": "Black Lake WDFW launch",
+      "county": "Thurston",
+      "status": "unresolved",
+      "reason": "WDFW identifies public shore access at the launch. Existing nearest listings are private pay docks. Parking, both launch sides, and the legal casting position need visual inspection.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-thurston",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Thurston"
+    },
+    {
+      "name": "Hayes Lake and Bridge Street Park",
+      "county": "Lewis",
+      "status": "excluded",
+      "reason": "Centralia confirms a public undeveloped park with a hand launch. WDFW lists largemouth bass and unspecified warmwater fish. No definite keeper species in catalog scope was established. The same park?s Skookumchuck bank is a separate lead.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/hayes-lake",
+        "https://cityofcentralia.com/Facilities/Facility/Details/Bridge-Street-Park-7"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Lewis"
+    },
+    {
+      "name": "Bridge Street Park, Skookumchuck River bank",
+      "county": "Lewis",
+      "status": "unresolved",
+      "reason": "Centralia confirms waterfront access and a public park. The walk to a dry legal casting position separate from the Hayes Lake launch boundary needs verification under the reach-specific winter rules.",
+      "sourceUrls": [
+        "https://cityofcentralia.com/Facilities/Facility/Details/Bridge-Street-Park-7",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Lewis"
+    },
+    {
+      "name": "South Lewis County Park Ray Road shore",
+      "county": "Lewis",
+      "status": "unresolved",
+      "reason": "The parks plan and state fishery describe public piers and a hand launch distinct from the southwest lot. An aerial shows three pier structures and a widened east-side parking area. The currently open gate, nontrailer spaces, and safe road crossing require confirmation.",
+      "sourceUrls": [
+        "https://lewiscountywa.gov/departments/facilities/parks/",
+        "https://lewiscountywa.gov/documents/8183/LC_Parks_PROS_Plan_FINAL_2022_05_08.pdf#page=80",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/south-lewis-county-park-pond"
+      ],
+      "checkedAt": "2026-12-12",
+      "launchSides": {
+        "north": "Public park platforms are visible upriver of the mapped parcel entrance. Present pedestrian approach needs confirmation.",
+        "south": "Public park platform is visible. The exact hand launch and coexistence with boating need a closer check."
+      },
+      "region": "Lewis"
+    },
+    {
+      "name": "Schaefer County Park Skookumchuck bank",
+      "county": "Lewis",
+      "status": "unresolved",
+      "reason": "Lewis County identifies a bank fishery and a gated public park Memorial Day through Labor Day. Check winter closure scope under the state emergency rule and whether dedicated parking serves a lawful spring or summer walking approach.",
+      "sourceUrls": [
+        "https://lewiscountywa.gov/departments/facilities/parks/",
+        "https://lewiscountywa.gov/media/documents/LC_Parks_PROS_Plan_FINAL_2022_05_08.pdf#page=78"
+      ],
+      "checkedAt": "2026-12-12",
+      "priorRouteMinutes": 101,
+      "region": "Lewis"
+    },
+    {
+      "name": "Clear Lake northwest or south WDFW launch",
+      "county": "Thurston",
+      "status": "unresolved",
+      "reason": "Agency fishery text inconsistently places the ramp on the south and northwest shore. The state facility and trout lake season close after October 31. The route, lake-side lot, road crossing from the second lot, and both launch margins need imagery.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/clear-lake-thurston",
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/clear-lake-312"
+      ],
+      "checkedAt": "2026-12-12",
+      "priorRouteMinutes": 150,
+      "region": "Thurston"
+    },
+    {
+      "name": "Davis Lake",
+      "county": "Lewis",
+      "status": "excluded",
+      "reason": "WDFW describes shore access as almost nonexistent and directs anglers to small watercraft. Its generic shoreline rating is inconsistent with the detailed fishery access notes.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/davis-lake-lewis"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Lewis"
+    },
+    {
+      "name": "Skookumchuck Reservoir hike-in bank",
+      "county": "Thurston",
+      "status": "unresolved",
+      "reason": "WDFW lists a hike-in trout fishery and a frequently gated timber road from Vail. Current legal parking and the lawful trail approach to a dry casting bank need direct manager evidence.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/skookumchuck-reservoir"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Thurston"
+    },
+    {
+      "name": "Taidnapam Park fishing bridge",
+      "county": "Lewis",
+      "status": "unresolved",
+      "reason": "Tacoma Power park rules identify a fishing bridge and seasonal park closure Dec 20?Jan 1. WDFW identifies bank access independently of the closed launch. Recheck the earlier broad outside-range decision against the current road limit and confirm the day-use lot to bridge route.",
+      "sourceUrls": [
+        "https://www.mytpu.org/community-environment-parks/parks-recreation/taidnapam-park/",
+        "https://www.mytpu.org/community-environment-parks/parks-recreation/park-rules/",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/riffe-lake"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Lewis"
+    },
+    {
+      "name": "Lake Scanewa day-use bank",
+      "county": "Lewis",
+      "status": "unresolved",
+      "reason": "WDFW identifies limited shoreline access and the public day-use approach on Falls Road. Existing older range exclusion covered several upper Cowlitz sites together. Individual road screening, current county public utility district terms, and the exact bank still need review.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-scanewa",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Lewis"
+    },
+    {
+      "name": "Julia Butler Hansen Refuge Columbia wildlife drive bank",
+      "county": "Wahkiakum",
+      "status": "unresolved",
+      "reason": "The refuge allows bank fishing on mainland Columbia frontage. Its posted auto tour identifies improved parking by the river, and the 2026 hosted brochure describes the drive as open year-round. The emergency response plan also marks a nearby sand beach. Historic refuge material identifies a private beach in this corridor, so the candidate needs exact public frontage, parking, and dry shoreline registration. Aerial imagery shows a sandy break at the 2024 spill response staging coordinate and road between the shore and wetlands. The Fish and Wildlife Service map distinguishes the public stop 8 parking area from the northern entrance to Center Road. The staging shoulder and private Hornstra Beach still need parcel reconciliation.",
+      "sourceUrls": [
+        "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/fishing",
+        "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/auto-tour",
+        "https://doifwsnextprod.prod.acquia-sites.com/sites/default/files/2026-11/jbh-auto-tour-guide.pdf",
+        "https://www.fws.gov/sites/default/files/documents/ccp-jbh-nwr_0.pdf#page=289"
+      ],
+      "checkedAt": "2026-12-12",
+      "artifacts": [
+        "wa-access-lead-aerial-jbh-refuge-wildlife-drive.jpg",
+        "wa-access-jbh-federal-map.jpg"
+      ],
+      "region": "Wahkiakum"
+    },
+    {
+      "name": "Julia Butler Hansen Refuge Brooks Slough pump pond and slough bank",
+      "county": "Wahkiakum",
+      "status": "unresolved",
+      "reason": "The refuge names both the pond beside the district pump and the adjoining mainland slough as fishing areas. Current public parking, route around the pump property, and keeper fishery at the pond need verification. The Center Road trail closes October through May.",
+      "sourceUrls": [
+        "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/fishing",
+        "https://www.fws.gov/refuge/julia-butler-hansen-columbian-white-tailed-deer/visit-us/trails"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Wahkiakum"
+    },
+    {
+      "name": "Old Naselle Bridge",
+      "county": "Pacific",
+      "status": "unresolved",
+      "reason": "WDFW lists year-round ramp access and county ownership of adjacent parking. The keeper season reopened in portions of the Naselle under emergency rules. Exact reach rules and the dry bank on each ramp side require separate review.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/old-naselle-bridge-503",
+        "https://wdfw.wa.gov/places-to-go/life-outdoors/coastal"
+      ],
+      "checkedAt": "2026-12-12",
+      "priorRouteMinutes": 131,
+      "region": "Pacific"
+    },
+    {
+      "name": "Moss Creek Campground bank",
+      "county": "Skamania",
+      "status": "duplicate",
+      "reason": "The Forest Service currently labels the campground temporarily closed. No separate lawful winter parking and creek route was verified for either approach.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/giffordpinchot/recreation/moss-creek-campground"
+      ],
+      "checkedAt": "2026-12-12",
+      "matchedSpotId": "little-white-moss-creek-bank",
+      "region": "Skamania"
+    },
+    {
+      "name": "Wind River and Drano county launch banks",
+      "county": "Skamania",
+      "status": "unresolved",
+      "reason": "County Code section 12.04.290 restricts ordinary single cars to designated signed areas. Launch lot access with a valid disability parking permit is an exception. Both candidates need a verified visitor approach from designated single-car parking.",
+      "sourceUrls": [
+        "https://ecode360.com/46464778",
+        "https://wdfw.wa.gov/places-to-go/alerts"
+      ],
+      "checkedAt": "2026-12-12",
+      "launchSides": {
+        "Wind River east and west": "No signed parking-to-dry-bank route for ordinary single cars was verified.",
+        "Drano east and west": "No signed parking-to-dry-bank route for ordinary single cars was verified."
+      },
+      "region": "Skamania"
+    },
+    {
+      "name": "Beacon Rock moorage gravel margin",
+      "county": "Skamania",
+      "status": "duplicate",
+      "reason": "The live park listing describes fishing prohibitions at this park for salmon, steelhead, bass, walleye, and sturgeon. The December 4 dock notice concerns loss of electric service. The existing listing remains inactive.",
+      "sourceUrls": [
+        "https://parks.wa.gov/find-parks/state-parks/beacon-rock-state-park",
+        "https://parks.wa.gov/find-activities/winter-schedule"
+      ],
+      "checkedAt": "2026-12-12",
+      "matchedSpotId": "beacon-rock-moorage-bank",
+      "region": "Skamania"
+    },
+    {
+      "name": "Fort Cascades public Columbia frontage",
+      "county": "Skamania",
+      "status": "duplicate",
+      "reason": "The Army Corps identifies a mile of intermittent gravel frontage between Fort Cascades and the visitor complex. The existing North Shore bank lies within this corridor. Separate legitimate entries need independent route evidence.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "checkedAt": "2026-12-12",
+      "matchedSpotId": "bonneville-north-shore-bank",
+      "region": "Skamania"
+    },
+    {
+      "name": "Avery Park launch-side land access",
+      "county": "Klickitat",
+      "status": "unresolved",
+      "reason": "Army Corps lists fishing, permits public ramp use outside treaty commercial fishing season, and closes the west area to vehicles while allowing day use. Exact permissions, current commercial dates, and a continuous bank route from an open lot require verification on both ramp sides.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Klickitat"
+    },
+    {
+      "name": "The Wall, Maryhill bank",
+      "county": "Klickitat",
+      "status": "unresolved",
+      "reason": "Army Corps identifies shore fishing and a shared wind-sport area. Check the site against the fixed 10-mile envelope, 150-minute road screen, legal parking, and the actual casting position.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "checkedAt": "2026-12-12",
+      "region": "Klickitat"
+    },
+    {
+      "name": "Buena Vista County Park boat ramp and bank",
+      "region": "Polk County and mid-Willamette",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "The county lists fishing and parking and the state confirms that the ramp is open. Aerials show paved parking and an open bank immediately south of the ramp. The public road screen is about 101 minutes.",
+      "sourceUrls": [
+        "https://www.polkcountyor.gov/712/Buena-Vista",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.youtube.com/watch?v=dBSMhVsBXbI"
+      ],
+      "marineBoardAssetIds": [
+        70
+      ],
+      "launchSides": {
+        "north": "Tree cover and dock activity limit evidence for an independent dry position.",
+        "south": "A grass-and-gravel margin is visible. Winter footing and current bank width need verification."
+      },
+      "remainingEvidence": "Need a precise dry casting position with slope and water-stage evidence after the launch rebuild. Fee signage is unconfirmed.",
+      "status": "deferred",
+      "reason": "The county lists fishing and parking and the state confirms that the ramp is open. Aerials show paved parking and an open bank immediately south of the ramp. The public road screen is about 101 minutes."
+    },
+    {
+      "name": "Buena Vista Ferry Ramp",
+      "region": "Polk County and mid-Willamette",
+      "pass": "state inventories",
+      "disposition": "excluded",
+      "checkedAt": "2026-12-12",
+      "evidence": "The GIS point serves the separate public ferry. The county developed the nearby Buena Vista Park for recreation, and local trail guidance identifies ferry operations at this landing.",
+      "sourceUrls": [
+        "https://www.polkcountyor.gov/712/Buena-Vista",
+        "https://willamettewatertrail.org/itineraries/buena-vista-to-wallace-marine-park/"
+      ],
+      "marineBoardAssetIds": [
+        529
+      ],
+      "launchSides": {
+        "north": "Potential ferry conflict. No independently supported park route.",
+        "south": "Potential ferry conflict. No independently supported park route."
+      },
+      "remainingEvidence": "No separate pedestrian casting area outside the ferry operation was established.",
+      "status": "excluded",
+      "reason": "The GIS point serves the separate public ferry. The county developed the nearby Buena Vista Park for recreation, and local trail guidance identifies ferry operations at this landing."
+    },
+    {
+      "name": "Green's Bridge",
+      "region": "Linn and Marion counties and North Santiam",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "The current Marine Board report opens the gate without a key through June 2027. Oregon Department of Fish and Wildlife owns the approach and documents public angler use and gate-side parking. The public drive estimate reaches the bridge vicinity in 95 minutes.",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.dfw.state.or.us/news/2023/05_May/052623b.asp"
+      ],
+      "marineBoardAssetIds": [
+        336
+      ],
+      "launchSides": {
+        "east": "Public approach likely from the southeast side. Exact gate and bank remain unresolved.",
+        "west": "Farm and greenhouse roads provide no established public approach."
+      },
+      "remainingEvidence": "Resolve the turn and gate parking in a clearer frame. Canopy hides a dry bank position and the router snapped to the bridge road.",
+      "status": "deferred",
+      "reason": "The current Marine Board report opens the gate without a key through June 2027. Oregon Department of Fish and Wildlife owns the approach and documents public angler use and gate-side parking. The public drive estimate reaches the bridge vicinity in 95 minutes."
+    },
+    {
+      "name": "Fishermen's Bend fishing overlook",
+      "region": "Marion County and North Santiam",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "The Bureau of Land Management lists limited day use at River Loop, a trail to the fishing overlook, legal parking, and a $5 car fee. Its brochure labels a fishing and river viewing area.",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/fishermens-bend",
+        "https://www.blm.gov/sites/default/files/documents/files/nwo_fishermensbend_brochure.pdf",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "marineBoardAssetIds": [
+        1262
+      ],
+      "remainingEvidence": "Tie the accessible fishing overlook to present-day legal parking and the exact continuous trail. Check the North Fork Santiam bloom notice that may apply here.",
+      "status": "deferred",
+      "reason": "The Bureau of Land Management lists limited day use at River Loop, a trail to the fishing overlook, legal parking, and a $5 car fee. Its brochure labels a fishing and river viewing area."
+    },
+    {
+      "name": "Cathedral Park upstream fishing pier",
+      "region": "Multnomah County and lower Willamette",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "Portland designates the upstream pier for fishing and light watercraft. The existing Cathedral Bank entry uses a different position. Bridge repair persists near North Crawford Street through December.",
+      "sourceUrls": [
+        "https://www.portland.gov/parks/fishing-portland-parks",
+        "https://stage.oregon.gov/odot/projects/pages/project-details.aspx?project=37899"
+      ],
+      "matchedSpotId": "cathedral-park-downstream-bank",
+      "marineBoardAssetIds": [
+        389
+      ],
+      "launchSides": {
+        "mapped bank": "Existing downstream bank approach has its own record.",
+        "upstream pier": "Separate permitted structure. Current construction-safe route needs verification."
+      },
+      "remainingEvidence": "Verify a current legal parking-to-pier route clear of construction. The existing downstream-bank record does not settle this pier.",
+      "status": "deferred",
+      "reason": "Portland designates the upstream pier for fishing and light watercraft. The existing Cathedral Bank entry uses a different position. Bridge repair persists near North Crawford Street through December."
+    },
+    {
+      "name": "Duckworth Memorial Dock signed area",
+      "region": "Multnomah County and lower Willamette",
+      "pass": "both",
+      "disposition": "duplicate",
+      "checkedAt": "2026-12-12",
+      "evidence": "Portland permits fishing from the marked south end. The existing Duckworth record covers that specific structure and approach.",
+      "sourceUrls": [
+        "https://www.portland.gov/parks/fishing-portland-parks",
+        "https://www.portland.gov/parks/docks"
+      ],
+      "matchedSpotId": "eastbank-duckworth-fishing",
+      "status": "existing",
+      "reason": "Portland permits fishing from the marked south end. The existing Duckworth record covers that specific structure and approach."
+    },
+    {
+      "name": "Kelley Point outer canoe launch",
+      "region": "Multnomah County and Columbia Slough",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "Portland's project notice closes the small canoe lot and launch area during trail construction. The Willamette bank record uses the open interior lot.",
+      "sourceUrls": [
+        "https://www.portland.gov/parks/construction/kelley-point-park-trail-project",
+        "https://www.portland.gov/parks/fishing-portland-parks",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "matchedSpotId": "kelley-point-willamette-bank",
+      "marineBoardAssetIds": [
+        36
+      ],
+      "launchSides": {
+        "pond-ward path": "No current separate legal dry position established during construction.",
+        "road-ward access": "The paved park path has open sections. Its approach to a dry slough stance was not confirmed."
+      },
+      "remainingEvidence": "Find a dated reopening, and establish casting access outside the active canoe lane.",
+      "status": "deferred",
+      "reason": "Portland's project notice closes the small canoe lot and launch area during trail construction. The Willamette bank record uses the open interior lot."
+    },
+    {
+      "name": "Roehr and Foothills docks",
+      "region": "Clackamas County and lower Willamette",
+      "pass": "both",
+      "disposition": "excluded",
+      "checkedAt": "2026-12-12",
+      "evidence": "City park rules prohibit fishing from both specified docks. A nearby permanent land-side bank would be a different access.",
+      "sourceUrls": [
+        "https://www.ci.oswego.or.us/parksrec/parks-rules",
+        "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland"
+      ],
+      "remainingEvidence": "No verified land route from the Greenway to a separate safe casting stance was found.",
+      "status": "excluded",
+      "reason": "City park rules prohibit fishing from both specified docks. A nearby permanent land-side bank would be a different access."
+    },
+    {
+      "name": "Small Fry Lake",
+      "region": "Clackamas County and upper Clackamas",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "Published fishing rules permit youth trout angling year-round. Portland General Electric closes Promontory Park seasonally. This is a separate children's pond rather than the reservoir at the campground-side dock.",
+      "sourceUrls": [
+        "https://portlandgeneral.com/about/parks-campgrounds/promontory-park",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland"
+      ],
+      "remainingEvidence": "Check the warm-season entrance route, legal public parking, and shore when the campground opens.",
+      "status": "deferred",
+      "reason": "Published fishing rules permit youth trout angling year-round. Portland General Electric closes Promontory Park seasonally. This is a separate children's pond rather than the reservoir at the campground-side dock."
+    },
+    {
+      "name": "Sauvie Island Big Eddy fishing platform",
+      "region": "Multnomah County and Gilbert River",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "Oregon Fish and Wildlife photographs identify the Gilbert River platform. Aerial imagery shows the parking area and deck. The named Gilbert River winter angling ban applies upstream of the confluence pier. The year-round wildlife-area exception names a disabled anglers pier, without confirming this upstream property can be reached legally in winter.",
+      "sourceUrls": [
+        "https://www.flickr.com/photos/odfw/16468173094",
+        "https://www.oregonhikers.org/field_guide/Big_Eddy_Trailhead",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sauvie-island-wildlife-area-visitors-guide"
+      ],
+      "remainingEvidence": "Confirm whether the upstream platform has seasonal access separate from the confluence pier, and verify who may fish from it.",
+      "status": "deferred",
+      "reason": "Oregon Fish and Wildlife photographs identify the Gilbert River platform. Aerial imagery shows the parking area and deck. The named Gilbert River winter angling ban applies upstream of the confluence pier. The year-round wildlife-area exception names a disabled anglers pier, without confirming this upstream property can be reached legally in winter."
+    },
+    {
+      "name": "Cheadle Lake Regional Park",
+      "region": "Linn County and Lebanon",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "The Marine Board's closure was expected through November. Lebanon's current improvements page lists paths and gates still under work. The city's original notice allows trail entry from River Road during the construction parking closure.",
+      "sourceUrls": [
+        "https://www.lebanonoregon.gov/635/Cheadle-Lake-Regional-Park-Improvements",
+        "https://www.lebanonoregon.gov/m/newsflash/Home/Detail/146",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "remainingEvidence": "Need a dated reopening of the main lot or confirmation of a usable legal fishing approach from River Road.",
+      "status": "deferred",
+      "reason": "The Marine Board's closure was expected through November. Lebanon's current improvements page lists paths and gates still under work. The city's original notice allows trail entry from River Road during the construction parking closure."
+    },
+    {
+      "name": "Sandpoint Park lake beach",
+      "region": "Lincoln County and Devils Lake",
+      "pass": "manager inventories",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "Lincoln City's independent inventory describes a public ramp-to-beach path. The park is separate from the Regatta and state east-side fishing entries.",
+      "sourceUrls": [
+        "https://www.lincolncityparksandrec.org/parks",
+        "https://www.lincolncityparksandrec.org/parks-trails-beach-accesses"
+      ],
+      "remainingEvidence": "Verify legal parking, allowed casting at the public beach, and a dry stance apart from normal beach visitors.",
+      "status": "deferred",
+      "reason": "Lincoln City's independent inventory describes a public ramp-to-beach path. The park is separate from the Regatta and state east-side fishing entries."
+    },
+    {
+      "name": "Knappa Docks and alternative banks",
+      "region": "Clatsop County and lower Columbia",
+      "pass": "state inventories",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "Prior documented drive screen is 103.1 minutes. The geometry falls within the established envelope. Current 2026 regulations list a Blind Slough and Knappa Slough select area with keeper hatchery fish.",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
+      ],
+      "marineBoardAssetIds": [
+        10
+      ],
+      "remainingEvidence": "Need both sides reviewed for public parking and a dry position clear of the dock and private frontage.",
+      "status": "deferred",
+      "reason": "Prior documented drive screen is 103.1 minutes. The geometry falls within the established envelope. Current 2026 regulations list a Blind Slough and Knappa Slough select area with keeper hatchery fish."
+    },
+    {
+      "name": "Cullaby Lake County Park",
+      "region": "Clatsop County and coastal ponds",
+      "pass": "state inventories",
+      "disposition": "excluded",
+      "checkedAt": "2026-12-12",
+      "evidence": "The state angling guide documents a keeper trout and panfish fishery. The facility coordinate falls outside the existing geographic band.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-northwest-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "remainingEvidence": "Expansion would require a separately approved geographic change.",
+      "status": "excluded",
+      "reason": "The state angling guide documents a keeper trout and panfish fishery. The facility coordinate falls outside the existing geographic band."
+    },
+    {
+      "name": "Hebo Lake",
+      "region": "Tillamook County and coastal ponds",
+      "pass": "both",
+      "disposition": "excluded",
+      "checkedAt": "2026-12-12",
+      "evidence": "Oregon Fish and Wildlife describes public trout banks and multiple platforms. The existing documented road screen is 155 minutes, outside the maintained range.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-northwest-zone"
+      ],
+      "remainingEvidence": "Update this disposition only if a verified route or authorized scope changes.",
+      "status": "excluded",
+      "reason": "Oregon Fish and Wildlife describes public trout banks and multiple platforms. The existing documented road screen is 155 minutes, outside the maintained range."
+    },
+    {
+      "name": "Hospital Hole",
+      "region": "Tillamook County and Trask River",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "Oregon Fish and Wildlife identifies this shore as privately owned with a paid bank access arrangement. Its use description supplies neither current entrance terms nor a published accessible parking route.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-northwest-zone",
+        "https://myodfw.com/recreation-report/fishing-report/northwest-zone"
+      ],
+      "remainingEvidence": "Confirm current owner permission, rate, parking boundaries, and remaining legal access for the seasonal fishery.",
+      "status": "deferred",
+      "reason": "Oregon Fish and Wildlife identifies this shore as privately owned with a paid bank access arrangement. Its use description supplies neither current entrance terms nor a published accessible parking route."
+    },
+    {
+      "name": "Spring Valley riverbank trails",
+      "region": "Polk County and mid-Willamette",
+      "pass": "manager inventories",
+      "disposition": "duplicate",
+      "checkedAt": "2026-12-12",
+      "evidence": "State Parks and the water trail identify the day-use greenway access. The existing Spring Valley record covers this same named riverbank approach.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/?do=park.profile&parkId=194",
+        "https://willamettewatertrail.org/destination_category/vehicle-access-parking/"
+      ],
+      "matchedSpotId": "or-spring-valley-bank",
+      "status": "existing",
+      "reason": "State Parks and the water trail identify the day-use greenway access. The existing Spring Valley record covers this same named riverbank approach."
+    },
+    {
+      "name": "Lower Deschutes park trail, east side",
+      "region": "Sherman County and lower Deschutes",
+      "pass": "both",
+      "disposition": "duplicate",
+      "checkedAt": "2026-12-12",
+      "evidence": "The state park and its official campground map show day-use parking and east-bank public trails. The family of nearby bank leads is independent of Heritage Landing on the west side.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=29"
+      ],
+      "matchedSpotId": "deschutes-state-recreation-east-bank",
+      "remainingEvidence": "Exact dry stance for the existing inactive candidate still needs visual confirmation.",
+      "status": "existing",
+      "reason": "The state park and its official campground map show day-use parking and east-bank public trails. The family of nearby bank leads is independent of Heritage Landing on the west side."
+    },
+    {
+      "name": "Timothy Lake dam and campground shore leads",
+      "region": "Clackamas County and Mt. Hood",
+      "pass": "both",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "The utility describes a northwest dam parking area and separate campground facilities. The Marine Board lists seasonal closure of several specific campground launches. The agency lists a named trout and kokanee fishery.",
+      "sourceUrls": [
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "remainingEvidence": "Establish current legal winter parking, which separate shore approaches remain usable, and individual drive times.",
+      "status": "deferred",
+      "reason": "The utility describes a northwest dam parking area and separate campground facilities. The Marine Board lists seasonal closure of several specific campground launches. The agency lists a named trout and kokanee fishery."
+    },
+    {
+      "name": "Wilson River Footbridge trail access",
+      "region": "Tillamook County and Wilson River",
+      "pass": "manager inventories",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "The forest agency's notice lists a landslide break in the Footbridge-to-Keenig trail and separate planned work beginning November 30 at Footbridge.",
+      "sourceUrls": [
+        "https://www.oregon.gov/ODF/Recreation/Pages/NonMotorizedTrails.aspx",
+        "https://myodfw.com/articles/easy-angling-northwest-zone"
+      ],
+      "remainingEvidence": "No dated reopening of the Footbridge entrance or independent safe dry footing was established from these records.",
+      "status": "deferred",
+      "reason": "The forest agency's notice lists a landslide break in the Footbridge-to-Keenig trail and separate planned work beginning November 30 at Footbridge."
+    },
+    {
+      "name": "Gnat Creek campground and walk-in bank",
+      "region": "Clatsop County and lower Columbia",
+      "pass": "manager inventories",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "Oregon Department of Forestry identifies an open public campground with fishing and day use. The older gate and fishery reach notes do not establish an exact access for keeper fish.",
+      "sourceUrls": [
+        "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
+      ],
+      "remainingEvidence": "Confirm the campground's public bank and regulation boundary independently of the nearby hatchery and downstream select fishery.",
+      "status": "deferred",
+      "reason": "Oregon Department of Forestry identifies an open public campground with fishing and day use. The older gate and fishery reach notes do not establish an exact access for keeper fish."
+    },
+    {
+      "name": "Oregon Fishing Club member properties",
+      "region": "Multiple Oregon counties and waters",
+      "pass": "manager inventories",
+      "disposition": "unresolved",
+      "checkedAt": "2026-12-12",
+      "evidence": "The operator advertises private stocked ponds and river properties and lists member-only locations. Existing access records retain their separate park or operator route constraints.",
+      "sourceUrls": [
+        "https://oregonfishingclub.com/map/",
+        "https://oregonfishingclub.com/"
+      ],
+      "remainingEvidence": "The public map provides no new permission or gate instructions. Obtain property-specific entrance, legal parking, and authorized fishing positions before adding a new member access.",
+      "status": "deferred",
+      "reason": "The operator advertises private stocked ponds and river properties and lists member-only locations. Existing access records retain their separate park or operator route constraints."
     }
   ],
   "researchReports": [
@@ -9085,9 +9892,10 @@
     "docs/research/2026-11-05-full-refresh.md",
     "docs/research/2026-11-15-expansion.md",
     "docs/research/2026-11-23-upper-clackamas.md",
-    "docs/research/2026-11-23-upper-clackamas-followup.md"
+    "docs/research/2026-11-23-upper-clackamas-followup.md",
+    "docs/research/2026-12-12-research-refresh.md"
   ],
-  "latestUpdateAt": "2026-11-23",
+  "latestUpdateAt": "2026-12-12",
   "latestExpansion": {
     "checkedAt": "2026-11-15",
     "report": "docs/research/2026-11-15-expansion.md",
@@ -9099,5 +9907,733 @@
     "bufferMiles": 10,
     "inventoryBandLeads": 106,
     "note": "Historical counts above describe the October audit. The new ledger separates mapped accesses from deferred facility leads and farther road estimates."
+  },
+  "latestResearchRefresh": {
+    "checkedAt": "2026-12-12",
+    "report": "docs/research/2026-12-12-research-refresh.md",
+    "ledger": "data/research-refresh-2026-12-12.json",
+    "totalLocations": 391,
+    "addedIds": [
+      "summit-lake-thurston-wdfw-bank",
+      "lorens-pond-east-fishing-pad"
+    ],
+    "scope": "The November 15 envelope remains in effect. Inventory screening and verified site decisions are distinct.",
+    "washington": {
+      "searches": [
+        {
+          "corridor": "Clark local waters",
+          "geographicBounds": "Clark County, Lake River, Vancouver Lake, Salmon Creek, lower Washougal and Columbia waterfront.",
+          "passNumber": 1,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0",
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2"
+          ],
+          "status": "partial",
+          "result": "Matched the launch and lake inventories, checked Clark County fishing and ramps, and rechecked the Washougal breakwater exclusion. Municipal access and refuge banks still need launch-by-launch follow-up."
+        },
+        {
+          "corridor": "Clark local waters",
+          "geographicBounds": "Clark County, Lake River, Vancouver Lake, Salmon Creek, lower Washougal and Columbia waterfront.",
+          "passNumber": 2,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://clark.wa.gov/public-works/fishing",
+            "https://clark.wa.gov/public-works/boat-launches",
+            "https://portcw.com/parks-trails/",
+            "https://www.estuarypartnership.org/water-trails/lewis-river-vancouver-lake-water-trail"
+          ],
+          "status": "partial",
+          "result": "Matched the launch and lake inventories, checked Clark County fishing and ramps, and rechecked the Washougal breakwater exclusion. Municipal access and refuge banks still need launch-by-launch follow-up."
+        },
+        {
+          "corridor": "Lewis River system",
+          "geographicBounds": "Clark, Cowlitz, and western Skamania, including both forks of the Lewis, Merwin, Yale, and Swift.",
+          "passNumber": 1,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0",
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2",
+            "https://wdfw.wa.gov/places-to-go/alerts"
+          ],
+          "status": "partial",
+          "result": "Reviewed PacifiCorp season and low-water notices and the Daybreak project update. Unresolved launch approaches and both sides of open ramps need separate checks."
+        },
+        {
+          "corridor": "Lewis River system",
+          "geographicBounds": "Clark, Cowlitz, and western Skamania, including both forks of the Lewis, Merwin, Yale, and Swift.",
+          "passNumber": 2,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://www.pacificorp.com/community/recreation/washington.html",
+            "https://clark.wa.gov/public-works/daybreak-regional-park",
+            "https://www.estuarypartnership.org/our-work/habitat-restoration/east-fork-lewis-river-reconnection-project"
+          ],
+          "status": "partial",
+          "result": "Reviewed PacifiCorp season and low-water notices and the Daybreak project update. Unresolved launch approaches and both sides of open ramps need separate checks."
+        },
+        {
+          "corridor": "Kalama and Cowlitz corridors",
+          "geographicBounds": "Cowlitz and Lewis, including Kalama, Coweeman, Toutle, lower and upper Cowlitz, and reservoirs.",
+          "passNumber": 1,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0",
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2",
+            "https://wdfw.wa.gov/places-to-go/alerts"
+          ],
+          "status": "partial",
+          "result": "Checked regional facilities, Wallace and Mayfield gates, Silver Lake Resort visitor permission, and the port shoreline and launch. Tributary and upper reservoir launch approaches still need individual checks."
+        },
+        {
+          "corridor": "Kalama and Cowlitz corridors",
+          "geographicBounds": "Cowlitz and Lewis, including Kalama, Coweeman, Toutle, lower and upper Cowlitz, and reservoirs.",
+          "passNumber": 2,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://portofkalama.com/recreation/",
+            "https://lewiscountywa.gov/departments/facilities/parks/",
+            "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/",
+            "https://silverlake-resort.com/faq"
+          ],
+          "status": "partial",
+          "result": "Checked regional facilities, Wallace and Mayfield gates, Silver Lake Resort visitor permission, and the port shoreline and launch. Tributary and upper reservoir launch approaches still need individual checks."
+        },
+        {
+          "corridor": "Lower Columbia west",
+          "geographicBounds": "Western Cowlitz, Wahkiakum, and in-envelope Pacific outer leads, from Willow Grove to Naselle.",
+          "passNumber": 1,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0",
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2",
+            "https://wdfw.wa.gov/places-to-go/alerts"
+          ],
+          "status": "partial",
+          "result": "Cross-checked the county and federal access directory and the lower water trail. Refuge shoreline permission is supported, with exact routes and parcel boundaries still open. Pacific County launch margins were not traced."
+        },
+        {
+          "corridor": "Lower Columbia west",
+          "geographicBounds": "Western Cowlitz, Wahkiakum, and in-envelope Pacific outer leads, from Willow Grove to Naselle.",
+          "passNumber": 2,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/fishing",
+            "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/auto-tour",
+            "https://www.estuarypartnership.org/explore/water-trail-trip-recommendations",
+            "https://co.wahkiakum.wa.us/216/Resources"
+          ],
+          "status": "partial",
+          "result": "Cross-checked the county and federal access directory and the lower water trail. Refuge shoreline permission is supported, with exact routes and parcel boundaries still open. Pacific County launch margins were not traced."
+        },
+        {
+          "corridor": "Columbia Gorge",
+          "geographicBounds": "Skamania and Klickitat, from Bonneville to the established eastern band and relevant tributary trails.",
+          "passNumber": 1,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0",
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2",
+            "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+          ],
+          "status": "partial",
+          "result": "Manager inventory includes gorge day-use banks, ramp controls, and Moss Creek closure. Big Cedars, the higher forest roads, and the broader port/county trail checks need further work."
+        },
+        {
+          "corridor": "Columbia Gorge",
+          "geographicBounds": "Skamania and Klickitat, from Bonneville to the established eastern band and relevant tributary trails.",
+          "passNumber": 2,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+            "https://www.fs.usda.gov/r06/giffordpinchot/recreation/moss-creek-campground",
+            "https://parks.wa.gov/find-activities/winter-schedule",
+            "https://ecode360.com/46464778"
+          ],
+          "status": "partial",
+          "result": "Manager inventory includes gorge day-use banks, ramp controls, and Moss Creek closure. Big Cedars, the higher forest roads, and the broader port/county trail checks need further work."
+        },
+        {
+          "corridor": "Centralia and South Sound outer waters",
+          "geographicBounds": "Lewis and Thurston, including Centralia?Chehalis, lake and Nisqually approaches, and the Chehalis extent into Grays Harbor.",
+          "passNumber": 1,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0",
+            "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2",
+            "https://wdfw.wa.gov/places-to-go/alerts"
+          ],
+          "status": "partial",
+          "result": "Matched lowland lakes and state facilities, checked county walk-in access, and produced the Summit Lake candidate. The Black Lake launch and park, Clear Lake, and multiple private approaches still need route checks."
+        },
+        {
+          "corridor": "Centralia and South Sound outer waters",
+          "geographicBounds": "Lewis and Thurston, including Centralia?Chehalis, lake and Nisqually approaches, and the Chehalis extent into Grays Harbor.",
+          "passNumber": 2,
+          "checkedAt": "2026-12-12",
+          "sourceUrls": [
+            "https://lewiscountywa.gov/departments/facilities/parks/",
+            "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails",
+            "https://www.cityofcentralia.com/Facilities/Facility/Details/Fort-Borst-Park-39",
+            "https://www.columbuspark.net/day-use/",
+            "https://offutlakeresort.com/day-use-boat-rentals/"
+          ],
+          "status": "partial",
+          "result": "Matched lowland lakes and state facilities, checked county walk-in access, and produced the Summit Lake candidate. The Black Lake launch and park, Clear Lake, and multiple private approaches still need route checks."
+        }
+      ],
+      "agencyExports": [
+        {
+          "inventory": "WDFW water access",
+          "rows": 100,
+          "insideFootprint": 61
+        },
+        {
+          "inventory": "WDFW lowland lakes",
+          "rows": 95,
+          "insideFootprint": 53
+        }
+      ],
+      "priorLeads": [
+        {
+          "name": "Fallen Leaf Lake",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Camas explicitly prohibits fishing at Fallen Leaf Lake Park. Attractive public shoreline does not create a legal fishing opportunity.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Merrill Lake",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Fishery is fly-fishing-only and catch-and-release. It fails the requested conventional bait/lure keeper purpose regardless of access reopening.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Love Lake",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Listed as closed waters in the current Washington rules.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Eagle Island Wildlife Area",
+          "historicalDisposition": "excluded",
+          "historicalReason": "WDFW describes boat-only access. The mainland Island launch has its own new bank record.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Ridgefield refuge interior ponds, Carty Lake and Bachelor Island shore",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Refuge rules prohibit fishing anywhere on the refuge. Public Lake River bank outside the refuge is separately represented.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Parker’s Landing marina launch",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Port prohibits fishing inside the marina and from its launch docks. The specifically allowed outer breakwater dock would be another Columbia pier, which remains excluded by the standing preference. Nearby Washougal public beach and Steamboat exception are represented.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Canyon Creek Healy Road / FR 54 put-in",
+          "historicalDisposition": "deferred",
+          "historicalReason": "American Whitewater reports private timber ownership and restricted access/parking at the traditional put-in. No lawful public parking-to-bank alternative was established for this exact entrance.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Canyon Creek former campground",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Former campground is decommissioned and access-road status is uncertain. Searches did not establish a currently lawful, maintained parking approach and bank within the requested drive range.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Cedar Creek Wildlife Area tributary banks",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Public wildlife land is documented, but no specific practical keepable-fish bank with a supported walking route was established. The excellent named Cedar Creek launch on the main North Fork is included separately.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Lacamas Creek lower trail",
+          "historicalDisposition": "deferred",
+          "historicalReason": "County trails are public, but searches did not establish a separate useful keeper-fishing bank outside falls, dam structures and dense vegetation. Round Lake and both Lacamas lake launches already cover the supported options.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Vancouver Lake Sailing Club and private moorages",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Private or membership docks do not establish a public land-fishing position. County and WDFW Vancouver Lake shores are already included.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Mineral Lake",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Deep River",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Mouth of Toutle",
+          "historicalDisposition": "excluded",
+          "historicalReason": "WDFW explicitly states no overland public access. A visible gravel bar does not establish lawful land access.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Riverside Park, Lexington",
+          "historicalDisposition": "excluded",
+          "historicalReason": "County comprehensive plan expressly says river fishing and boat access are not available. Riverfront park acreage does not establish a castable bank.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Woodbrook Park",
+          "historicalDisposition": "deferred",
+          "historicalReason": "County describes limited river access and no on-site parking. A lawful parking-to-casting route was not established after county plan and imagery review.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Winters Cowlitz access",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Official visitor inventory places this just east of I-5; older county inventory calls it a separate south-bank launch. Modern WDFW access inventory does not resolve its independent approach. I-5/Mandy access is included; no speculative private driveway pin added.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Mahaffey's Campground",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Port guide confirms campground fishing; current day-only permission and fee are described only by secondary sources. Owner terms and off-season access remain unresolved after the park/Port search. Nearby public Beginners' Hole is included with the fall fly-only restriction.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Camp Kalama RV Park",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Port guide says shore access is available to campers. Ordinary day-fishing permission was not found; this is an overnight-guest option, not an assumed public bank.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Kalama Falls Hatchery bank",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Official Port guide confirms shore fishing, but the river immediately around the hatchery is closed from roughly 1,400 feet below the fishway to 1,000 feet above. A distinct public path and parking-to-bank route outside those markers was not established in the inspected imagery. Avoid sending an angler to the hatchery entrance as a casting pin.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "North Toutle / Green River Hatchery",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Current WDFW confirms installed weir closures, but the public driving/walking route across private timber roads remains uncertain. Historical local access reports warn the owner can close the road. A hatchery address or permit record alone cannot establish public parking.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Germany Creek conservation land",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Conserved ownership is confirmed. Land Trust policy says site-specific permission is necessary for places outside its published visit map; no current public fishing route and parking designation were established.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Ryderwood Pond",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Local reports describe community-created quasi-public fishing access. Current nonresident permission and useful keeper species evidence were not established; weather/AI fishing pages are inadequate substitutes.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Silver Cove RV Resort",
+          "historicalDisposition": "deferred",
+          "historicalReason": "WDFW names the resort, but a visitor-access fishing dock or day-bank permission was not established. Existing Silver Lake Resort and newly added Streeter's provide owner-supported day-fishing alternatives.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Cowlitz Valley Wildlife League Silver Lake access",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Private club property. Public fishing permission was not established by a manager source; public-looking launch listings alone are insufficient.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Skamokawa Boat Ramp, creek-side",
+          "historicalDisposition": "deferred",
+          "historicalReason": "Public small ramp is established, but it is separate from Vista's Columbia beach and lies in a waterway with fall Skamokawa Creek closure/boundary questions. At a 96-minute non-live route it is outside the core 90-minute audit. Vista beach is populated; creek-ramp follow-up needs a precise mouth-rule boundary.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Julia Butler Hansen Refuge mainland banks",
+          "historicalDisposition": "deferred",
+          "historicalReason": "FWS explicitly permits bank fishing on named mainland shorelines. Exact legal parking and walking route to an open October bank were not resolved: Center Road is closed October-May and Steamboat Slough road routing has changed. The refuge is around/beyond the 90-minute boundary. Broad refuge coordinates are not an acceptable parking pin.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Schaefer County Park, Skookumchuck",
+          "historicalDisposition": "deferred",
+          "historicalReason": "County park fishing is documented, but seasonal vehicle gates close after Labor Day and a separate lawful outside-gate parking position was not established. Non-live route about 101 minutes.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Coldwater Lake",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "The SR-504 destination is beyond the core corridor and plausibly beyond 120 minutes; no padding with an outer-range lake. It has selective-gear and 18-inch trout minimum, rather than ordinary bait fishing.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Blue Lake, Cowlitz / Merrill Lake",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Merrill is fly-fishing-only and all fish must be released. Upper remote Blue Lake has unsuitable retention/method constraints for bank fishing's goal; public reservoir and trout-pond options were prioritized.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Kosmos / Taidnapam / Scanewa / upper Cowlitz",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Kidney Lake",
+          "historicalDisposition": "excluded",
+          "historicalReason": "WDFW says the lake was sold into private ownership, public access is unavailable and stocking stopped.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Franz Lake",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Washington regulations explicitly designate closed waters. Nearby refuge observation access does not create fishing permission.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Grizzly Lake",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Washington lake rules designate closed waters.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Dougan Falls / Naked Falls / upper Washougal above Salmon Falls bridge",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Mainstem Washougal above the Salmon Falls bridge and its tributaries are closed to fishing. Public recreation or paid swimming permission does not override that rule.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "West Fork Washougal mouth to hatchery intake",
+          "historicalDisposition": "excluded",
+          "historicalReason": "This reach is closed waters. The upper fork has a separate legal season but no independently supported public bank-and-parking route was located in this pass.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "West Fork Washougal above hatchery intake",
+          "historicalDisposition": "deferred",
+          "historicalReason": "A legal fishery exists above the intake. Agency access inventory, city water-trail map and targeted searches did not establish a named legal public parking and usable bank route above the closed hatchery reach.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Spring Creek Hatchery State Park shore",
+          "historicalDisposition": "excluded",
+          "historicalReason": "The inspected park shore is close to the hatchery ladder and within the permanent quarter-mile closed-water reach. Generic park-page fishing language does not support casting inside that boundary. No separate outside-boundary public shore route was established.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Lyle Point / Lyle tribal landing",
+          "historicalDisposition": "excluded",
+          "historicalReason": "The former private point was conveyed to the Yakama Nation; treaty fishing access is not general public fishing permission. No nontribal shore entry is assumed.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Klickitat Trail Lyle trailhead / Fisher Hill",
+          "historicalDisposition": "deferred",
+          "historicalReason": "A public trail lot is documented and drive time is about 114 minutes. WDFW warns that shore ownership is patchy and boundary markings scarce. The inspected lower canyon has steep banks; a specific public standing area connected to the trail was not resolved. The point is retained for a parcel-level follow-up rather than using nearby tribal shore.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Lower White Salmon below former powerhouse / mouth",
+          "historicalDisposition": "deferred",
+          "historicalReason": "A useful hatchery fishery exists, but investigated mouth approaches include tribal facilities and private businesses. Northwestern Park provides the independently supported public bank addition.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Rock Creek stream beside county campground",
+          "historicalDisposition": "deferred",
+          "historicalReason": "The county park and legal stream fishery are supported. Aerial review did not resolve an independent usable stream bank near the campground; existing Rock Cove remains available. Add a separate stream record once a public bank opening is supported.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Hamilton Creek / Evergreen Drive crossing",
+          "historicalDisposition": "deferred",
+          "historicalReason": "City shoreline inventory identifies informal public access but calls the steep loose-bank descent hazardous. Lure-only trout and salmon seasons exist. This is retained as a lower-fit candidate needing a supported stable bank position, rather than treating the pedestrian bridge as a fishing platform.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Bass Lake, North Bonneville",
+          "historicalDisposition": "deferred",
+          "historicalReason": "City confirms public recreation nearby, but available catch evidence centered on largemouth bass. A useful accepted-species bank fishery was not established; smallmouth were not substituted from nearby Greenleaf records.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Blue Lake and Little Blue Lake near Bonneville / PCT",
+          "historicalDisposition": "deferred",
+          "historicalReason": "WDFW lists trout and 2026 fry stocking at Big Blue, but public legal approach from the PCT through adjoining timberland was not established. The nearby road is a working private/quarry route. Fry releases do not establish current dinner-size fish.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Wauna Lake",
+          "historicalDisposition": "deferred",
+          "historicalReason": "A named lake appears on local maps, but agency fishing-access listings and public-trail searches did not establish a legal parking-to-bank route. Not used as a random map pin.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Wind River Shipherd Falls approaches",
+          "historicalDisposition": "excluded",
+          "historicalReason": "Signed fish-ladder exclusion waters and a reported trail closure make the falls approach unsuitable as a new public fishing pin. The county lower launch and High Bridge alternatives have independent access support.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Wind River old St. Martins Hill takeout",
+          "historicalDisposition": "excluded",
+          "historicalReason": "American Whitewater reports the hot-springs resort bought the takeout and closed it to public use. Use the county launch where permitted.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Wind River above Moore Bridge",
+          "historicalDisposition": "excluded",
+          "historicalReason": "The checked Washington rule closes these waters to fishing. Public campground or trail access does not create a keeper fishery.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Wind River tributaries including Trout Creek and Panther Creek",
+          "historicalDisposition": "excluded",
+          "historicalReason": "The checked Washington rule closes these waters to fishing. Public campground or trail access does not create a keeper fishery.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Wind River Mile 7 public access",
+          "historicalDisposition": "deferred",
+          "historicalReason": "WDFW historical inventory identifies public bank approaches. Some upper sections are fall release-only, while spring retention boundaries vary around Coffer Dam and Carson hatchery. Exact section, parking and bank approach were not independently resolved. High Bridge preserves one useful seasonal upper-Wind access now.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Wind River Stabler Guard Rail / S curves",
+          "historicalDisposition": "deferred",
+          "historicalReason": "WDFW historical inventory identifies public bank approaches. Some upper sections are fall release-only, while spring retention boundaries vary around Coffer Dam and Carson hatchery. Exact section, parking and bank approach were not independently resolved. High Bridge preserves one useful seasonal upper-Wind access now.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Wind River Old Blaisdell Road / 29 Hole",
+          "historicalDisposition": "deferred",
+          "historicalReason": "WDFW historical inventory identifies public bank approaches. Some upper sections are fall release-only, while spring retention boundaries vary around Coffer Dam and Carson hatchery. Exact section, parking and bank approach were not independently resolved. High Bridge preserves one useful seasonal upper-Wind access now.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Wind River PCT crossing / Stabler Bend",
+          "historicalDisposition": "deferred",
+          "historicalReason": "WDFW historical inventory identifies public bank approaches. Some upper sections are fall release-only, while spring retention boundaries vary around Coffer Dam and Carson hatchery. Exact section, parking and bank approach were not independently resolved. High Bridge preserves one useful seasonal upper-Wind access now.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Beaver Campground Wind River",
+          "historicalDisposition": "deferred",
+          "historicalReason": "WDFW historical inventory identifies public bank approaches. Some upper sections are fall release-only, while spring retention boundaries vary around Coffer Dam and Carson hatchery. Exact section, parking and bank approach were not independently resolved. High Bridge preserves one useful seasonal upper-Wind access now.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Goose Lake",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "Prior checked route exceeded two hours. Useful public trout lake retained in the geographic inventory rather than mislabeled local.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Council Lake",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "Northwest Mount Adams approach is beyond the 120-minute map scope in normal travel; stocked trout and campground access are established.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Takhlakh Lake",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "Mount Adams forest-road drive lies beyond the current two-hour scope; public launch and bank fishing are established.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Trout Lake Creek campground",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "The drive continues north and west beyond Trout Lake, already beyond the ordinary 90-minute region and generally beyond the two-hour limit.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Indian Heaven Clear / Deer / Bear / Elk / Cultus / Deep / Lemei lakes",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "The Cultus Creek or other wilderness trailhead drive is beyond two hours in normal travel, before the hike. These are not rejected because of walking distance.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Forlorn Lakes / Guler Ice Cave / Peterson Prairie lakes",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "Remote forest-road approaches lie beyond the current two-hour scope; retain for a future expanded-radius inventory.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Blue Lake high-elevation Skamania",
+          "historicalDisposition": "outside-range",
+          "historicalReason": "This 4,557-foot lake is a different site from low-elevation Blue near Bonneville; access drive is beyond two hours.",
+          "currentDisposition": "follow-up pending"
+        },
+        {
+          "name": "Oklahoma Campground upper Little White Salmon",
+          "historicalDisposition": "deferred",
+          "historicalReason": "An upper Little White Salmon public campground that may fall within the 120-minute edge. A route check and the exact public bank approach remain unresolved; it is not an established outside-range exclusion.",
+          "currentDisposition": "follow-up pending"
+        }
+      ]
+    },
+    "oregon": {
+      "searches": [
+        {
+          "counties": "Multnomah and Columbia",
+          "bounds": "Portland, Sauvie Island, Columbia Slough, Scappoose, Clatskanie, and lower Columbia",
+          "checkedAt": "2026-12-12",
+          "passOneSources": [
+            "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+            "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+          ],
+          "passTwoSources": [
+            "https://www.portland.gov/parks/fishing-portland-parks",
+            "https://www.portland.gov/parks/docks",
+            "https://www.portland.gov/parks/construction/kelley-point-park-trail-project",
+            "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/beaver-boat-ramp-and-park",
+            "https://myodfw.com/sauvie-island-wildlife-area-visitors-guide"
+          ],
+          "status": "partial"
+        },
+        {
+          "counties": "Washington and western Multnomah",
+          "bounds": "Tualatin, Hagg and Scoggins, Forest Grove, Gales Creek, and western suburban ponds",
+          "checkedAt": "2026-12-12",
+          "passOneSources": [
+            "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+            "https://myodfw.com/articles/easy-angling-willamette-zone",
+            "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+          ],
+          "passTwoSources": [
+            "https://tualatinwatertrail.org/access-site/",
+            "https://www.oregonmetro.gov/places/farmington-paddle-launch",
+            "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park",
+            "https://www.oregon.gov/odf/recreation/pages/camp.aspx"
+          ],
+          "status": "partial"
+        },
+        {
+          "counties": "Clackamas and eastern Multnomah",
+          "bounds": "Sandy, Clackamas, Molalla, Pudding, and the Mt. Hood approaches",
+          "checkedAt": "2026-12-12",
+          "passOneSources": [
+            "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+            "https://myodfw.com/articles/easy-angling-willamette-zone",
+            "https://myodfw.com/articles/easy-angling-central-zone",
+            "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+          ],
+          "passTwoSources": [
+            "https://www.oregonmetro.gov/places/oxbow-regional-park",
+            "https://portlandgeneral.com/about/parks-campgrounds",
+            "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+            "https://www.fs.usda.gov/media/158201",
+            "https://rainbowtroutfarm.com/plan-your-visit/"
+          ],
+          "status": "partial"
+        },
+        {
+          "counties": "Yamhill, Polk and Marion",
+          "bounds": "Yamhill, mid-Willamette, Salem and Keizer, North Santiam and Detroit",
+          "checkedAt": "2026-12-12",
+          "passOneSources": [
+            "https://myodfw.com/articles/easy-angling-willamette-zone",
+            "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+            "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+          ],
+          "passTwoSources": [
+            "https://www.polkcountyor.gov/416/Parks",
+            "https://willamettewatertrail.org/destination_category/vehicle-access-parking/",
+            "https://www.blm.gov/visit/fishermens-bend",
+            "https://www.ci.independence.or.us/parks/",
+            "https://oregonfishingclub.com/map/"
+          ],
+          "status": "partial"
+        },
+        {
+          "counties": "Linn and Benton edge",
+          "bounds": "Albany, Lebanon, Foster Reservoir, and the South Santiam",
+          "checkedAt": "2026-12-12",
+          "passOneSources": [
+            "https://myodfw.com/articles/easy-angling-willamette-zone",
+            "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+          ],
+          "passTwoSources": [
+            "https://www.lebanonoregon.gov/635/Cheadle-Lake-Regional-Park-Improvements",
+            "https://linnparks.com/parks/sunnyside-county-park/",
+            "https://traveloregon.com/things-to-do/outdoor-recreation/boating-jet-boating/waterloo-park/"
+          ],
+          "status": "partial"
+        },
+        {
+          "counties": "Clatsop, Tillamook, and nearby headwaters",
+          "bounds": "Lower Columbia estuary and Wilson, Nehalem, Trask, Tillamook, and Nestucca",
+          "checkedAt": "2026-12-12",
+          "passOneSources": [
+            "https://myodfw.com/articles/easy-angling-northwest-zone",
+            "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+          ],
+          "passTwoSources": [
+            "https://www.tillamookcounty.gov/parks/page/boat-launches",
+            "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
+            "https://www.oregon.gov/ODF/Recreation/Pages/NonMotorizedTrails.aspx",
+            "https://oregonfishingclub.com/map/"
+          ],
+          "status": "partial"
+        },
+        {
+          "counties": "Lincoln and southwest Tillamook",
+          "bounds": "Lincoln City, Devils Lake, lower Salmon River, and Siletz edge",
+          "checkedAt": "2026-12-12",
+          "passOneSources": [
+            "https://myodfw.com/articles/easy-angling-northwest-zone",
+            "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+          ],
+          "passTwoSources": [
+            "https://www.lincolncityparksandrec.org/parks-trails-beach-accesses",
+            "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=155",
+            "https://www.fws.gov/refuge/siletz_bay/"
+          ],
+          "status": "partial"
+        },
+        {
+          "counties": "Hood River, Wasco and Sherman edge",
+          "bounds": "Gorge, Hood River, The Dalles, and lower Deschutes",
+          "checkedAt": "2026-12-12",
+          "passOneSources": [
+            "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+            "https://myodfw.com/articles/easy-angling-central-zone",
+            "https://myodfw.com/recreation-report/fishing-report/columbia-zone",
+            "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+          ],
+          "passTwoSources": [
+            "https://www.portofhoodriver.com/waterfront-parking",
+            "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=29",
+            "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=126",
+            "https://www.estuarypartnership.org/locations/launch-point/dalton-point"
+          ],
+          "status": "partial"
+        }
+      ],
+      "agencyExport": {
+        "sourceUrl": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query",
+        "queryCount": 747,
+        "countInExistingEnvelope": 617,
+        "inputCountyCount": 15,
+        "priorExpansionNameMatches": 85,
+        "siteScopeLimitation": "Point comparison covers the existing geometry. Individual road screening and both launch sides for all candidates are incomplete."
+      },
+      "sourceAttempts": [
+        {
+          "url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Recreation_ORCA/FeatureServer/0",
+          "date": "2026-12-12",
+          "result": "The browser research service reported an internal access error. Individual local manager sources supplied alternate access information."
+        },
+        {
+          "url": "https://www.tillamookcounty.gov/parks/page/boat-launches",
+          "date": "2026-12-12",
+          "result": "Search returned indexed official list material. Direct opening of the county list returned an internal browser research error. The county day-use fee document and state report supplied alternate sources."
+        }
+      ]
+    }
   }
 }
