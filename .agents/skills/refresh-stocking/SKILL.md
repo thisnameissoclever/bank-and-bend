@@ -24,4 +24,6 @@ Read AGENTS.md, docs/STOCKING.md and docs/UPDATE-PROTOCOL.md. Start with the lat
 
 Inventory every existing stocked or planned water, including inactive, club-managed and river/canal entries. Sweep agency releases for matches to previously unlisted stocking at existing spots. Match county, waterbody, aliases and operator; two Turner Lakes are distinct. Group accesses only after matching the actual water.
 
+Compare the latest agency delivery at each named water with its saved events, including deliveries before the statewide search window. Retrieve the batch details for any missing date. Read the year heading for each annual-plan figure. When multiple offices list the same scheduled week, preserve each entry and leave the combined count unknown until the agency explains how the entries relate.
+
 Retain historical batches. Deduplicate by water, date/window, species, size class and hatchery where available. Record quantity, life stage, source IDs and date precision. Never invent a delivery day for a reported week. Past plans stay scheduled until confirmed. Small fish do not immediately improve dinner prospects. Apply shared facts to every matching access. Report distinct waters and accesses reviewed, new batches, and failed sources separately. Follow the protocol's tests, deployment and production readback.
