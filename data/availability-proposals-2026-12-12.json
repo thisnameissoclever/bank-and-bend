@@ -24,14 +24,16 @@
     {
       "spotId": "offut-lake-resort",
       "expectedRevision": 0,
+      "kind": "dinner-suitability",
       "availability": {
         "active": false,
+        "reason": "Thurston County still lists a toxic-algae warning and advises catch and release at Offutt Lake. Defer fishing for dinner until the county lifts the warning. The resort offers paid dock fishing under its posted rules.",
         "checkedAt": "2026-12-12",
         "nextReviewAt": "2026-12-19",
-        "reason": "Thurston County still lists a toxic-algae warning and recommends catch and release. The December 1 sample measured microcystin below detection. Wait for the county to lift the warning before choosing Offutt Lake for a meal.",
         "sourceUrls": [
           "https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/water/water-recreation",
-          "https://www.nwtoxicalgae.org/Data.aspx?SiteID=63"
+          "https://www.nwtoxicalgae.org/Data.aspx?SiteID=63",
+          "https://offutlakeresort.com/day-use-boat-rentals/"
         ]
       },
       "applied": false
@@ -41,16 +43,18 @@
       "expectedRevision": 0,
       "availability": {
         "active": true,
+        "reason": "Tacoma Power closes Mayfield Lake Park day use from December 20 through January 1. This bank uses the day-use lot and path. Confirm the gate reopened before restoring the listing.",
         "checkedAt": "2026-12-12",
-        "inactiveFrom": "2026-12-20",
         "nextReviewAt": "2027-01-02",
-        "reason": "Tacoma Power closes Mayfield Lake Park from December 20 through January 1. The bank uses the park lot and day-use path. Check the park manager before restoring this listing in January.",
         "sourceUrls": [
           "https://www.mytpu.org/community-environment-parks/parks-recreation/mayfield-lake-park/",
+          "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/",
           "https://www.mytpu.org/community-environment-parks/parks-recreation/reservations-fees/"
-        ]
+        ],
+        "inactiveFrom": "2026-12-20"
       },
-      "applied": false
+      "applied": false,
+      "kind": "seasonal-day-use-closure"
     },
     {
       "spotId": "or-bonnie-bank",
@@ -130,7 +134,32 @@
         ]
       },
       "applied": false
+    },
+    {
+      "spotId": "vancouver-lake-wdfw-south-bank",
+      "expectedRevision": 4,
+      "kind": "shore-access-verification",
+      "availability": {
+        "active": false,
+        "reason": "The paved public lot serves the primitive launch. The previous fishing point lies on the traveled approach. Verify a lawful dry casting position clear of launch traffic before restoring the fishing listing.",
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2026-12-19",
+        "sourceUrls": [
+          "https://www.estuarypartnership.org/locations/launch-point/vancouver-lake-wdfw-shore-launch",
+          "https://wdfw.wa.gov/places-to-go/water-access-sites/vancouver-lake-1708",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.71919%2C45.65993%2C-122.7144%2C45.66555&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=json"
+        ]
+      },
+      "applied": false
     }
   ],
-  "requiresFreshRead": true
+  "requiresFreshRead": true,
+  "closureAlreadyActive": [
+    {
+      "spotId": "east-fork-danger-park",
+      "revision": 3,
+      "source": "https://www.estuarypartnership.org/our-work/habitat-restoration/east-fork-lewis-river-reconnection-project",
+      "reason": "The project partner restricts access to the river and greenway through winter 2027."
+    }
+  ]
 }

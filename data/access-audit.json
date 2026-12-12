@@ -456,7 +456,7 @@
       "yamhill-wennerberg",
       "zeek-creek"
     ],
-    "availabilityProposals": 3,
+    "availabilityProposals": 9,
     "availabilityWritesVerified": 0,
     "withdrawnPins": [
       {
@@ -791,7 +791,8 @@
         "sourceUrls": [
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13661039.71%2C5941732.24%2C-13660753.02%2C5941942.24&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
           "https://wdfw.wa.gov/fishing/locations/lowland-lakes/st.-clair-lake"
-        ]
+        ],
+        "resolution": "The same-day centered imagery and WDFW parcel review support a different point on the dry grass verge south of the west-facing launch lanes. See recoveredPins."
       },
       {
         "id": "chinook-landing-north-beach",
@@ -977,9 +978,205 @@
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13668252.33%2C5663229.71%2C-13667965.63%2C5663439.71&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
           "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland"
         ]
+      },
+      {
+        "id": "hicks-lake-wdfw-bank",
+        "checkedAt": "2026-12-12",
+        "pinKind": "fishing",
+        "sourceIds": [
+          "thurston-hicks-unit-dec12",
+          "thurston-hicks-frame-dec12",
+          "thurston-hicks-centered-dec12"
+        ],
+        "sourceUrls": [
+          "https://wdfw.wa.gov/places-to-go/water-access-sites/hicks-lake-396",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.8052%2C47.0201%2C-122.7994%2C47.0243&bboxSR=4326&imageSR=4326&size=850%2C700&format=jpg&f=json",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.805366%2C47.020139%2C-122.800366%2C47.024139&bboxSR=4326&imageSR=4326&size=900%2C700&format=jpg&adjustAspectRatio=true&f=json"
+        ],
+        "previousPin": {
+          "lat": 47.021327,
+          "lng": -122.802214,
+          "label": "Bank at Hicks Lake · WDFW launch bank",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "Park in the WDFW access lot and use the short bank beside the launch. Keep the ramp and boat approach clear; adjacent docks are private.",
+          "sourceIds": [
+            "access-manager",
+            "expansion-aerial"
+          ]
+        },
+        "evidence": "The former fishing point lies inland from the public ramp. A dry casting point clear of the launch approach needs a shoreline check."
+      },
+      {
+        "id": "offut-lake-resort",
+        "checkedAt": "2026-12-12",
+        "pinKind": "parking",
+        "sourceIds": [
+          "thurston-offutt-resort-dec12",
+          "offutt-resort-access-frame-dec12"
+        ],
+        "sourceUrls": [
+          "https://offutlakeresort.com/day-use-boat-rentals/",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.83466%2C46.91178%2C-122.82984%2C46.91549&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=json"
+        ],
+        "previousPin": {
+          "lat": 46.91328,
+          "lng": -122.83184,
+          "label": "Offut Lake Resort visitor parking",
+          "confidence": "Approximate, operator-map and imagery supported",
+          "notes": "Check in at the store on 120th Avenue before using the visitor lot and dock. The operator’s map distinguishes this lot from reserved campsites.",
+          "sourceIds": [
+            "paid-operator",
+            "paid-site-map",
+            "paid-aerial"
+          ]
+        },
+        "evidence": "The former vehicle pin is at the driveway junction. Check in at the resort store for an assigned visitor space. The exact customer lot coordinate needs confirmation."
+      },
+      {
+        "id": "vancouver-lake-wdfw-south-bank",
+        "checkedAt": "2026-12-12",
+        "pinKind": "fishing",
+        "sourceIds": [
+          "vancouver-south-frame-dec12",
+          "vancouver-south-dec12"
+        ],
+        "sourceUrls": [
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.71919%2C45.65993%2C-122.7144%2C45.66555&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=json",
+          "https://www.estuarypartnership.org/locations/launch-point/vancouver-lake-wdfw-shore-launch"
+        ],
+        "previousPin": {
+          "lat": 45.66405,
+          "lng": -122.71719,
+          "label": "Dry gravel beside the south launch",
+          "confidence": "Approximate imagery-mapped point",
+          "notes": "Approximate dry casting position on the gravel launch edge. Keep boats and launching traffic clear; do not wade onto submerged ramp ground. Water level can move the usable edge.",
+          "sourceIds": [
+            "vancouver-layout-20261101",
+            "vancouver-boundary-20261101",
+            "vancouver-watertrail-20261101",
+            "vancouver-unit-20261101",
+            "vancouver-bank-close-20261101"
+          ]
+        },
+        "evidence": "The old fishing point is on the launch approach inland of the lake edge. Seasonal flooding and launch traffic can cover the narrow landing. A separate dry casting position needs a shoreline check."
       }
     ],
-    "scope": "Partial research refresh. Original audits and older inspections retain their original scope and dates."
+    "scope": "December 12 review of the maintained inventory. Earlier audits retain their original dates. Withdrawn historical positions remain in this record when a later check supports a replacement.",
+    "recoveredPins": [
+      {
+        "id": "saint-clair-lake-wdfw-bank",
+        "checkedAt": "2026-12-12",
+        "pinKind": "fishing",
+        "sourceIds": [
+          "thurston-st-clair-frame-dec12",
+          "thurston-wdfw-parcels-dec12",
+          "thurston-st-clair-fish-dec12"
+        ],
+        "sourceUrls": [
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.720232%2C46.996421%2C-122.715232%2C47.000421&bboxSR=4326&imageSR=4326&size=900%2C700&format=jpg&adjustAspectRatio=true&f=json",
+          "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WaterAccessSites/FeatureServer/0",
+          "https://wdfw.wa.gov/fishing/locations/lowland-lakes/st.-clair-lake"
+        ],
+        "pin": {
+          "lat": 46.998421,
+          "lng": -122.717732,
+          "label": "Grass verge beside the WDFW west launch",
+          "confidence": "Approximate imagery-mapped point",
+          "notes": "From the public lot, follow the edge south to the grass verge beside the west-facing ramps. Keep the concrete launch lanes clear.",
+          "sourceIds": [
+            "thurston-st-clair-unit-dec12",
+            "pin-manager-20261212-saint-clair-lake-wdfw-bank",
+            "thurston-st-clair-frame-dec12",
+            "thurston-wdfw-parcels-dec12"
+          ]
+        },
+        "evidence": "The WDFW lot connects to a dry grass verge beside the west-facing launch lanes. The centered aerial and WDFW parcel support the new fishing point."
+      }
+    ],
+    "correctedPins": [
+      {
+        "id": "hicks-lake-wdfw-bank",
+        "checkedAt": "2026-12-12",
+        "pinKind": "parking",
+        "sourceIds": [
+          "thurston-hicks-unit-dec12",
+          "thurston-hicks-frame-dec12",
+          "thurston-hicks-parcel-dec12",
+          "thurston-hicks-centered-dec12"
+        ],
+        "sourceUrls": [
+          "https://wdfw.wa.gov/places-to-go/water-access-sites/hicks-lake-396",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.8052%2C47.0201%2C-122.7994%2C47.0243&bboxSR=4326&imageSR=4326&size=850%2C700&format=jpg&f=json",
+          "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WaterAccessSites/FeatureServer/0/query?where=WaterAccessSiteName%20LIKE%20%27%25Hicks%25%27&outFields=*&returnGeometry=true&outSR=4326&f=json",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.805366%2C47.020139%2C-122.800366%2C47.024139&bboxSR=4326&imageSR=4326&size=900%2C700&format=jpg&adjustAspectRatio=true&f=json"
+        ],
+        "previousPin": {
+          "lat": 47.021597,
+          "lng": -122.802354,
+          "label": "Public parking for Hicks Lake · WDFW launch bank",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "Park in the WDFW access lot and use the short bank beside the launch. Keep the ramp and boat approach clear; adjacent docks are private.",
+          "sourceIds": [
+            "access-manager",
+            "expansion-aerial"
+          ]
+        },
+        "pin": {
+          "lat": 47.022139,
+          "lng": -122.802866,
+          "label": "WDFW Hicks Lake gravel lot",
+          "confidence": "Approximate imagery-mapped point",
+          "notes": "Use the signed gravel lot when WDFW opens this facility. Keep the launch approach and accessible stall clear.",
+          "sourceIds": [
+            "thurston-hicks-unit-dec12",
+            "thurston-hicks-frame-dec12",
+            "thurston-hicks-parcel-dec12",
+            "thurston-hicks-centered-dec12"
+          ]
+        },
+        "evidence": "The selected point is in the dry gravel of the WDFW lot. The fishing route remains unresolved."
+      },
+      {
+        "id": "kalama-sportsmans-club-bank",
+        "checkedAt": "2026-12-12",
+        "pinKind": "parking",
+        "sourceIds": [
+          "kalama-sportsmans-dec12",
+          "kalama-sportsmans-club-bank-audit-boundary",
+          "kalama-club-centered-dec12"
+        ],
+        "sourceUrls": [
+          "https://wdfw.wa.gov/places-to-go/water-access-sites/sportsmans-club-1533",
+          "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WaterAccessSites/FeatureServer/0",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.876506%2C46.036919%2C-122.871506%2C46.040919&bboxSR=4326&imageSR=4326&size=900%2C700&format=jpg&adjustAspectRatio=true&f=json"
+        ],
+        "previousPin": {
+          "lat": 46.038959,
+          "lng": -122.874195,
+          "label": "Sportsman's Club WDFW access lot",
+          "confidence": "visually located; public access supported",
+          "notes": "Walk a few steps from the WDFW lot to the dry river edge at the parcel's west corner. Keep launch operations clear. The wider bar north of the parcel is not included in this access finding.",
+          "sourceIds": [
+            "kalama-sportsmans-club-bank-audit-manager",
+            "kalama-sportsmans-club-bank-audit-boundary",
+            "kalama-sportsmans-club-bank-audit-aerial"
+          ]
+        },
+        "pin": {
+          "lat": 46.038919,
+          "lng": -122.874006,
+          "label": "Gravel area in the WDFW Sportsman's Club lot",
+          "confidence": "visually located; public access supported",
+          "notes": "Park in the open WDFW gravel lot. Follow its west edge to the dry public river margin and leave the launch lane clear.",
+          "sourceIds": [
+            "kalama-sportsmans-dec12",
+            "kalama-sportsmans-club-bank-audit-boundary",
+            "kalama-club-centered-dec12"
+          ]
+        },
+        "evidence": "The new vehicle point is in open dry gravel within the WDFW parcel. The established dry fishing point is at the public west edge, separate from the neighboring private bar."
+      }
+    ]
   },
   "latestExpansion": {
     "checkedAt": "2026-11-15",
