@@ -25,6 +25,42 @@ test('partial updates retain earlier estimates only for the same origin and dest
 });
 function deferred<T>(){let resolve!:(value:T)=>void;const promise=new Promise<T>(r=>{resolve=r});return {promise,resolve}}
 function response(count:number){return new Response(JSON.stringify({code:'Ok',durations:[Array(count).fill(600)],distances:[Array(count).fill(1609)],sources:[{distance:0}],destinations:Array(count).fill({distance:0})}),{status:200})}
+test('road times work without AbortSignal.any and a location change still cancels fetch',async t=>{
+ t.mock.method(AbortSignal,'any',()=>{throw new TypeError('AbortSignal.any is unavailable')});
+ const controller=new AbortController();
+ let delivered=0,cancelled=false;
+ const load=createRouteLoader(async (_url,init)=>{
+  if(delivered===0)return response(99);
+  const signal=init!.signal!;
+  controller.abort();
+  cancelled=signal.aborted;
+  throw new Error('Request aborted');
+ },0);
+ await load(origin,spots,controller.signal,batch=>{delivered+=batch.length});
+ assert.equal(delivered,99);
+ assert.equal(cancelled,true);
+});
+test('a response body that stalls times out and the next batch can succeed',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const reading=deferred<void>();
+ let calls=0,delivered=0;
+ const load=createRouteLoader(async (_url,init)=>{
+  if(++calls>1)return response(1);
+  const stream=new ReadableStream<Uint8Array>({
+   start(body){
+    init!.signal!.addEventListener('abort',()=>body.error(new Error('Timed out')),{once:true});
+    reading.resolve();
+   }
+  });
+  return new Response(stream);
+ },0);
+ const work=load(origin,spots.slice(0,100),new AbortController().signal,batch=>{delivered+=batch.length});
+ await reading.promise;
+ t.mock.timers.tick(20_000);
+ await work;
+ assert.equal(calls,2);
+ assert.equal(delivered,1);
+});
 async function until(check:()=>boolean){for(let i=0;i<100&&!check();i++)await new Promise(r=>setTimeout(r,2));assert.ok(check(),'request did not start')}
 
 test('publishes each successful batch before the next response and continues after failure',async()=>{

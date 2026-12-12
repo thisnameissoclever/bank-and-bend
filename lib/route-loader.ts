@@ -30,8 +30,21 @@ export function applyRouteBatch(saved:SavedRoutes,origin:string,batch:Spot[],res
 // runs that have been cancelled while another request is still in flight.
 export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
  let queue=Promise.resolve(),lastRequestAt=0;
- async function start(url:string,signal:AbortSignal) {
-  let response:Promise<Response>|undefined;
+ async function fetchBatch(url:string,batch:Spot[],signal:AbortSignal) {
+  const controller=new AbortController();
+  const abort=()=>controller.abort();
+  signal.addEventListener('abort',abort,{once:true});
+  const timer=setTimeout(abort,20_000);
+  try {
+   const response=await request(url,{signal:controller.signal,referrerPolicy:'origin'});
+   if(response.ok)return readRoutes(await response.json(),batch);
+  } finally {
+   clearTimeout(timer);
+   signal.removeEventListener('abort',abort);
+  }
+ }
+ async function start(url:string,batch:Spot[],signal:AbortSignal) {
+  let result:ReturnType<typeof fetchBatch>|undefined;
   const turn=queue.then(async()=>{
    if(signal.aborted)return;
    const delay=Math.max(0,interval-(Date.now()-lastRequestAt));
@@ -43,21 +56,20 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
    });
    if(signal.aborted)return;
    lastRequestAt=Date.now();
-   response=request(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(20000)]),referrerPolicy:'origin'});
+   result=fetchBatch(url,batch,signal);
   });
   queue=turn.catch(()=>{});
   await turn;
-  return response;
+  return result;
  }
  return async function load(origin:Origin,spots:Spot[],signal:AbortSignal,onBatch:(batch:Spot[],routes:Record<string,TravelEstimate>)=>void) {
   for(let i=0;i<spots.length&&!signal.aborted;i+=99){
    const batch=spots.slice(i,i+99);
+   let routes;
    try {
-    const response=await start(routeUrl(origin,batch),signal);
-    if(!response?.ok)continue;
-    const routes=readRoutes(await response.json(),batch);
-    if(!signal.aborted)onBatch(batch,routes);
-   } catch { /* Leave this batch on its direct-distance fallback. */ }
+    routes=await start(routeUrl(origin,batch),batch,signal);
+   } catch { continue }
+   if(routes&&!signal.aborted)onBatch(batch,routes);
   }
  };
 }
