@@ -39,7 +39,7 @@ export default function useTravel(spots:Spot[]){
   const point={lat,lng};
   return (spot:Spot)=>comparisonMinutes(spot,point,routes);
  },[lat,lng,minutes,routes]);
- const hint=origin?(unknown?'Where a road time is unavailable, the limit uses straight-line distance.':'Road estimates from your location, without live traffic.'):'Enable location to calculate road times. Spots remain visible while travel time is unknown.';
+ const hint=origin?(unknown?'Spots without a road time are filtered and sorted by straight-line distance.':'Road estimates from your location, without live traffic.'):'Enable location to calculate road times. Spots remain visible while travel time is unknown.';
  const description=useCallback((spot:Spot)=>{const min=minutes(spot);if(!origin)return 'Drive time unavailable';const route=routes[spot.id];if(min!==null&&route)return `${min} min · ${route.miles!.toFixed(1)} mi${route.approximate?' · area est.':''}`;return `${directMiles(origin,destination(spot)).toFixed(1)} mi direct · ${routingBusy?'calculating drive':'drive unavailable'}`},[minutes,origin,routes,routingBusy]);
  return useMemo(()=>({origin,label,locationState,reason,hint,minutes,comparison,description,routingBusy,unknown,watching,routeTime,locateNow,retry:()=>{if(origin){const point={lat:origin.lat,lng:origin.lng},now=Date.now();lastRouting.current={origin:point,at:now};setRouteOrigin(point);setRouteTime(now)}setAttempt(n=>n+1)}}),[origin,label,locationState,reason,hint,minutes,comparison,description,routingBusy,unknown,watching,routeTime,locateNow]);
 }

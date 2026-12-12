@@ -36,8 +36,15 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
   signal.addEventListener('abort',abort,{once:true});
   const timer=setTimeout(abort,20_000);
   try {
-   const response=await request(url,{signal:controller.signal,referrerPolicy:'origin'});
-   if(response.ok)return readRoutes(await response.json(),batch);
+   let response:Response;
+   try { response=await request(url,{signal:controller.signal,referrerPolicy:'origin'}) }
+   catch { return {retry:!signal.aborted} }
+   if(!response.ok)return {retry:!signal.aborted&&(response.status===408||response.status>=500&&response.status<600)};
+   let table;
+   try { table=await response.json() }
+   catch(error) { return {retry:!signal.aborted&&!(error instanceof SyntaxError)} }
+   try { return {routes:readRoutes(table,batch),retry:false} }
+   catch { return {retry:false} }
   } finally {
    clearTimeout(timer);
    signal.removeEventListener('abort',abort);
@@ -63,13 +70,17 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
   return result;
  }
  return async function load(origin:Origin,spots:Spot[],signal:AbortSignal,onBatch:(batch:Spot[],routes:Record<string,TravelEstimate>)=>void) {
+  const retries:Spot[][]=[];
   for(let i=0;i<spots.length&&!signal.aborted;i+=99){
    const batch=spots.slice(i,i+99);
-   let routes;
-   try {
-    routes=await start(routeUrl(origin,batch),batch,signal);
-   } catch { continue }
-   if(routes&&!signal.aborted)onBatch(batch,routes);
+   const result=await start(routeUrl(origin,batch),batch,signal);
+   if(result?.retry&&!signal.aborted)retries.push(batch);
+   if(result?.routes&&!signal.aborted)onBatch(batch,result.routes);
+  }
+  for(const batch of retries){
+   if(signal.aborted)break;
+   const result=await start(routeUrl(origin,batch),batch,signal);
+   if(result?.routes&&!signal.aborted)onBatch(batch,result.routes);
   }
  };
 }

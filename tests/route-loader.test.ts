@@ -45,7 +45,7 @@ test('a response body that stalls times out and the next batch can succeed',asyn
  const reading=deferred<void>();
  let calls=0,delivered=0;
  const load=createRouteLoader(async (_url,init)=>{
-  if(++calls>1)return response(1);
+  if(++calls>1)return response(calls===2?1:99);
   const stream=new ReadableStream<Uint8Array>({
    start(body){
     init!.signal!.addEventListener('abort',()=>body.error(new Error('Timed out')),{once:true});
@@ -58,8 +58,8 @@ test('a response body that stalls times out and the next batch can succeed',asyn
  await reading.promise;
  t.mock.timers.tick(20_000);
  await work;
- assert.equal(calls,2);
- assert.equal(delivered,1);
+ assert.equal(calls,3);
+ assert.equal(delivered,100);
 });
 async function until(check:()=>boolean){for(let i=0;i<100&&!check();i++)await new Promise(r=>setTimeout(r,2));assert.ok(check(),'request did not start')}
 
@@ -71,8 +71,11 @@ test('publishes each successful batch before the next response and continues aft
  await until(()=>pending.length===1);pending[0].resolve(response(99));
  await until(()=>pending.length===2);assert.equal(delivered.length,1);assert.equal(delivered[0].length,99);
  pending[1].resolve(new Response('',{status:503}));await until(()=>pending.length===3);
- pending[2].resolve(response(2));await work;
+ pending[2].resolve(response(2));await until(()=>pending.length===4);
  assert.deepEqual(delivered.map(batch=>batch.length),[99,2]);
+ pending[3].resolve(response(99));await work;
+ assert.deepEqual(delivered.map(batch=>batch.length),[99,2,99]);
+ assert.equal(delivered[2][0],'99');
 });
 
 test('a failed run can recover and cancelled work cannot publish a late response',async()=>{
@@ -82,11 +85,54 @@ test('a failed run can recover and cancelled work cannot publish a late response
  const stale=load(origin,spots.slice(0,1),old.signal,()=>delivered.push('old'));
  await until(()=>pending.length===1);old.abort();
  const next=load({lat:46,lng:-122},spots.slice(0,1),new AbortController().signal,()=>delivered.push('new'));
- await until(()=>pending.length===2);pending[1].resolve(new Response('',{status:503}));await next;
+ await until(()=>pending.length===2);pending[1].resolve(new Response('',{status:400}));await next;
  const retry=load({lat:46,lng:-122},spots.slice(0,1),new AbortController().signal,()=>delivered.push('retry'));
  await until(()=>pending.length===3);pending[2].resolve(response(1));await retry;
  pending[0].resolve(response(1));await stale;
  assert.deepEqual(delivered,['retry']);
+});
+
+test('retries transport failures and HTTP 408 after every initial batch',async()=>{
+ const calls:number[]=[];const delivered:string[]=[];
+ const load=createRouteLoader(async()=>{
+  calls.push(calls.length);
+  if(calls.length===1)throw new TypeError('Network error');
+  if(calls.length===2)return new Response('',{status:408});
+  return response(calls.length===3?2:99);
+ },0);
+ await load(origin,spots,new AbortController().signal,batch=>delivered.push(batch[0].id));
+ assert.equal(calls.length,5);
+ assert.deepEqual(delivered,['198','0','99']);
+});
+
+test('does not retry permanent HTTP or malformed routing responses',async()=>{
+ for(const failed of [new Response('',{status:400}),new Response('',{status:429}),new Response('{'),new Response(JSON.stringify({code:'NoRoute'}))]){
+  let calls=0,delivered=0;
+  const load=createRouteLoader(async()=>{calls++;return failed},0);
+  await load(origin,spots.slice(0,1),new AbortController().signal,()=>delivered++);
+  assert.equal(calls,1);
+  assert.equal(delivered,0);
+ }
+});
+
+test('a repeatedly unavailable batch receives only one retry',async()=>{
+ let calls=0,delivered=0;
+ const load=createRouteLoader(async()=>{calls++;return new Response('',{status:503})},0);
+ await load(origin,spots.slice(0,1),new AbortController().signal,()=>delivered++);
+ assert.equal(calls,2);
+ assert.equal(delivered,0);
+});
+
+test('cancellation discards retries queued by earlier batches',async()=>{
+ const controller=new AbortController();let calls=0,delivered=0;
+ const load=createRouteLoader(async()=>{
+  if(++calls===1)return new Response('',{status:503});
+  controller.abort();
+  throw new Error('Cancelled');
+ },0);
+ await load(origin,spots.slice(0,100),controller.signal,()=>delivered++);
+ assert.equal(calls,2);
+ assert.equal(delivered,0);
 });
 
 test('overlapping runs space request starts even when the first run is cancelled',async()=>{
