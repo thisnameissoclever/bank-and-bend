@@ -7856,7 +7856,8 @@
       "2026-11-27: Clark County explicitly reports no current advisory at Battle Ground Lake. Routine bacteria monitoring resumes in May 2027.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Battle Ground Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-04: Water review: Clark County explicitly reports no current advisory at Battle Ground Lake. Routine bacteria monitoring resumes in May 2027.",
-      "2026-12-12 Clark County reports no current water advisory for Battle Ground Lake. Routine E. coli monitoring resumes in May 2027."
+      "2026-12-12 Clark County reports no current water advisory for Battle Ground Lake. Routine E. coli monitoring resumes in May 2027.",
+      "2026-12-12 stocking review. The annual plan allocates 2,100 jumbo rainbow trout across November and December. The remaining planned quantity is unknown. The November 20 and 23 deliveries remain confirmed."
     ],
     "generalAreaName": "Battle Ground Lake",
     "seasonalCheckedAt": "2026-10-27",
@@ -7953,7 +7954,7 @@
     "stocking": {
       "waterbody": "Battle Ground Lake",
       "status": "confirmed-record",
-      "summary": "WDFW confirmed 2,000 rainbow trout on November 20 and 1,000 on November 23. The annual plan covers November and December and gives no remaining December count. A December delivery remains unconfirmed.",
+      "summary": "WDFW confirmed 2,000 rainbow trout on November 20 and 1,000 on November 23. The annual plan allocates 2,100 jumbo rainbow trout across November and December. WDFW gives no remaining quantity or confirmed December delivery.",
       "limitation": "Published month windows give no delivery day. Completed release records give no count of fish remaining.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
@@ -8137,12 +8138,12 @@
           "through": "2026-12-31",
           "status": "scheduled",
           "species": "Rainbow",
-          "quantity": 2100,
+          "quantity": null,
           "size": "jumbo rainbow, at least 1 lb",
           "sourceIds": [
             "wa-annual-plan-2026-rechecked-20261101"
           ],
-          "notes": "The annual plan allocates 2,100 jumbos to November-December. These are month windows, not announced delivery dates."
+          "notes": "The annual plan allocates 2,100 jumbo rainbow trout across November and December. The remaining quantity and any December delivery date are unknown."
         },
         {
           "date": "2026-11-01",
@@ -130867,7 +130868,7 @@
       "2026-12-04: Water review: Offutt: Nov 17 microcystin was 1.5 µg/L at the public launch, below the 8 µg/L guideline. Thurston County still lists an advisory and recommends catch-and-release only during a bloom. Defer fishing for dinner.",
       "2026-12-12 water-quality review. Thurston County still warns of toxic algae at Offutt Lake and recommends catch and release. The December 1 sample reported microcystin below 0.160 µg/L.",
       "2026-12-12 Confirmed the operator's dock access and rates. Withheld the vehicle coordinate at the driveway junction and assessed the shared dock's visible setting.",
-      "2026-12-12: Withheld the current dinner-fishing score through the December 19 review. The ordinary monthly profile retains its original evidence and review date."
+      "2026-12-12: The short assessment ends December 19. The dinner-fishing score remains unknown while the county's catch-and-release advice is active. The ordinary monthly profile retains its original evidence and review date."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -131041,6 +131042,7 @@
     "waterQuality": {
       "category": "cyanobacteria",
       "status": "active",
+      "mealAdvice": "catch-and-release",
       "summary": "Thurston County still warns of toxic algae at Offutt Lake and recommends catch and release. The December 1 sample reported microcystin below 0.160 µg/L.",
       "limitation": "The sample does not identify a collection position. Thurston County has yet to lift the warning. Defer fishing for dinner.",
       "checkedAt": "2026-12-12",
@@ -131061,7 +131063,8 @@
         "thurston-water-20261212",
         "ecology-hab-site63-20261212"
       ],
-      "reason": "Thurston County advises catch and release during the active toxic-algae warning at Offutt Lake. Defer fishing for dinner until the county lifts the warning."
+      "reason": "Thurston County advises catch and release during the active toxic-algae warning at Offutt Lake. Defer fishing for dinner until the county lifts the warning.",
+      "mealAdviceOnly": true
     }
   },
   {
@@ -134733,7 +134736,7 @@
       "2026-12-04: Water review: Pattison: Nov 17 microcystin was 121 µg/L on the east side, above the 8 µg/L guideline. Thurston County still lists an advisory and recommends catch-and-release only during a bloom. Defer fishing for dinner.",
       "2026-12-12 water-quality review. Thurston County still warns of toxic algae at Pattison Lake and recommends catch and release. The December 1 sample reported microcystin below 0.160 µg/L.",
       "2026-12-12 Recorded the difference between Ecology's Pattison home index and the detailed sample row. The county's active catch-and-release advice remains in effect.",
-      "2026-12-12: Withheld the current dinner-fishing score through the December 19 review. The ordinary monthly profile retains its original evidence and review date."
+      "2026-12-12: The short assessment ends December 19. The dinner-fishing score remains unknown while the county's catch-and-release advice is active. The ordinary monthly profile retains its original evidence and review date."
     ],
     "overallReason": "A public trout, crappie and perch access with a small casting area. An active toxic-algae advisory currently makes this a poor keeper-fishing choice.",
     "checkedAt": "2026-11-15",
@@ -134867,6 +134870,7 @@
     "waterQuality": {
       "category": "cyanobacteria",
       "status": "active",
+      "mealAdvice": "catch-and-release",
       "summary": "Thurston County still warns of toxic algae at Pattison Lake and recommends catch and release. The December 1 sample reported microcystin below 0.160 µg/L.",
       "limitation": "Ecology's home index flags Pattison above guidance, while the same-date detail row is below detection and has no collection location. Thurston County still advises catch and release.",
       "checkedAt": "2026-12-12",
@@ -134889,7 +134893,8 @@
         "ecology-hab-site64-20261212",
         "washington-algae-home-discrepancy-dec12"
       ],
-      "reason": "Thurston County advises catch and release during the active toxic-algae warning at Pattison Lake. Defer fishing for dinner until the county lifts the warning."
+      "reason": "Thurston County advises catch and release during the active toxic-algae warning at Pattison Lake. Defer fishing for dinner until the county lifts the warning.",
+      "mealAdviceOnly": true
     }
   },
   {

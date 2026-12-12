@@ -1,9 +1,13 @@
+import type {Source,WaterQuality} from './model.ts';
+
 export type Seasonality={monthlyScores:(number|null)[];rationale:string;sourceIds:string[];reviewedAt:string};
-export type SeasonalOverride={score:number|null;from:string;through:string;reason:string;sourceIds:string[];checkedAt:string};
+export type SeasonalOverride={score:number|null;from:string;through:string;reason:string;sourceIds:string[];checkedAt:string;mealAdviceOnly?:true};
 export type SeasonalSpotLike={
  seasonality?:Seasonality|null;
  seasonalOverride?:SeasonalOverride|null;
  seasonalCheckedAt?:string;
+ waterQuality?:Pick<WaterQuality,'status'|'mealAdvice'|'checkedAt'|'sourceIds'>|null;
+ sources?:readonly Pick<Source,'id'|'title'|'url'>[];
  scores?:{seasonalProspects?:number|null};
  scoreReasons?:{seasonalProspects?:string};
 };
@@ -54,7 +58,9 @@ export function validSeasonality(value:unknown):value is Seasonality{
 export function validSeasonalOverride(value:unknown):value is SeasonalOverride{
  if(!value||typeof value!=='object')return false;
  const override=value as Partial<SeasonalOverride>;
- return validScore(override.score)&&validSeasonDate(override.from)&&validSeasonDate(override.through)&&override.from<=override.through&&validSeasonDate(override.checkedAt)&&override.checkedAt<=override.through&&validText(override.reason)&&validSources(override.sourceIds);
+ return validScore(override.score)&&validSeasonDate(override.from)&&validSeasonDate(override.through)&&override.from<=override.through
+  &&validSeasonDate(override.checkedAt)&&override.checkedAt<=override.through&&validText(override.reason)&&validSources(override.sourceIds)
+  &&(override.mealAdviceOnly===undefined||override.mealAdviceOnly===true);
 }
 export function seasonalCalendar(spot:SeasonalSpotLike):(number|null)[]{
  return validSeasonality(spot.seasonality)?[...spot.seasonality.monthlyScores]:Array<number|null>(12).fill(null);
@@ -68,8 +74,18 @@ function unknown(asOf:string,reason:string,reviewedAt:string|null=null):SeasonAs
 export function seasonAssessment(spot:SeasonalSpotLike,date:SeasonDate=new Date()):SeasonAssessment{
  const asOf=assessmentDate(date);
  if(!asOf)return unknown('','The assessment date is invalid.');
+ const advisory=spot.waterQuality;
+ if(advisory?.status==='active'&&advisory.mealAdvice==='catch-and-release'
+  &&validSeasonDate(advisory.checkedAt)&&advisory.checkedAt<=asOf
+  &&validSources(advisory.sourceIds)&&advisory.sourceIds.length>0
+  &&advisory.sourceIds.every(id=>spot.sources?.some(source=>source.id===id))){
+  return {
+   score:null,basis:'unknown',asOf,reviewedAt:advisory.checkedAt,sourceIds:[...advisory.sourceIds],
+   reason:'The active water advisory recommends catch and release. Defer fishing for dinner until the issuing authority lifts that advice.',
+  };
+ }
  const override=spot.seasonalOverride;
- if(validSeasonalOverride(override)&&override.checkedAt<=asOf&&override.from<=asOf&&asOf<=override.through){
+ if(validSeasonalOverride(override)&&override.mealAdviceOnly!==true&&override.checkedAt<=asOf&&override.from<=asOf&&asOf<=override.through){
   return {score:override.score,basis:'recent',reason:override.reason,asOf,reviewedAt:override.checkedAt,sourceIds:[...override.sourceIds],from:override.from,through:override.through};
  }
  if(spot.seasonality!==undefined&&spot.seasonality!==null){

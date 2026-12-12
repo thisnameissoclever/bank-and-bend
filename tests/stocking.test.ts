@@ -55,3 +55,14 @@ test('distinct neighboring ponds retain separate stocking evidence',()=>{
  assert.notDeepEqual(byId('east-pond-klineline').events,byId('klineline-pond').events);
  assert.notDeepEqual(byId('east-salish-pond-north-bank').events,byId('west-salish-pond-northwest-platform').events);
 });
+
+test('Battle Ground keeps the jumbo allocation separate from pending and delivered counts',()=>{
+ const events=spots.find(s=>s.id==='battle-ground-lake')!.stocking!.events;
+ const pending=events.find(e=>e.date==='2026-11-01'&&e.through==='2026-12-31'&&e.status==='scheduled'&&e.size?.startsWith('jumbo'))!;
+ assert.equal(pending.quantity,null);
+ assert.match(pending.notes??'',/2,100 jumbo rainbow trout across November and December/);
+ const delivery=events.find(e=>e.date==='2026-11-20'&&e.status==='confirmed'&&e.quantity===2000)!;
+ assert.equal(delivery.species,'Rainbow');
+ assert.equal(delivery.fishPerPound,0.8);
+ assert.ok(delivery.sourceIds.includes('wdfw-fish-plants-data-20261126'));
+});

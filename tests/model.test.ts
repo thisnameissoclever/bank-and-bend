@@ -2,7 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color} from '../lib/model.ts';
-import {pacificDate,validSeasonality,validSeasonalOverride} from '../lib/seasonality.ts';
+import {pacificDate,seasonAssessment,validSeasonality,validSeasonalOverride} from '../lib/seasonality.ts';
+import {publicSpot} from '../lib/public-research.ts';
 import type {Spot,Journal,Filters} from '../lib/model.ts';
 const data=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
 const sample:Spot={accessAudit:{status:'supported',checkedAt:'2026-10-28',summary:'Public test access',parkingVerified:false,fishingVerified:false,routeVerified:true,sourceIds:[],findings:['Test route']},seasonalCheckedAt:pacificDate(),id:'sample',name:'Sample lake',state:'WA',waterType:'lake',waterSpeed:['still'],region:'Clark',lat:45.8,lng:-122.7,driveMinutes:[60,80],species:['trout'],walk:{minutes:[5,10],description:''},scores:{bankQuantity:8,bankQuality:8,accessEase:8,seclusion:8,waterManageability:8,seasonalProspects:8,scenery:8,evidence:8},scoreReasons:{} as Spot['scoreReasons'],sources:[],parking:null,fishing:null,visualVerification:{status:'not available',method:'',notes:'',sourceIds:[]},description:'',accessNotes:'',currentStatus:{label:'check before trip',summary:'',checkedAt:'2026-10-24'},retentionNotes:'',seasonNotes:'',crowdNotes:'',history:{visited:false,notes:''},unknowns:[],researchLog:[]};
@@ -25,6 +26,37 @@ test('confidence stays separate while seasonal prospects affect fit and remain f
  assert.deepEqual(filterSpots([sample,weaker],f({minScores:{seasonalProspects:7}}),{}).map(s=>s.id),['sample']);
  assert.deepEqual(filterSpots([sample,weaker],f({minScores:{evidence:7}}),{}).map(s=>s.id),['sample']);
  assert.equal(sortSpots([weaker,sample],'score:seasonalProspects',{})[0].id,'sample');
+});
+test('saved Thurston County advice still withholds public keeper scores the day after the override expires',t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-20T08:00:00Z')});
+ const weights={...WEIGHTS,seasonalProspects:100};
+ const cases=[['pattison-lake-wdfw-bank',5],['offut-lake-resort',null]] as const;
+ for(const [id,december] of cases){
+  const raw=data.find(s=>s.id===id)!;
+  const spot=publicSpot(raw);
+  const advice=spot.waterQuality!;
+  assert.equal(advice.mealAdvice,'catch-and-release');
+  assert.ok(advice.sourceIds.every(id=>spot.sources.some(source=>source.id===id)));
+  assert.equal(spot.seasonality?.monthlyScores[11],december);
+  assert.equal(spot.seasonalOverride?.from,'2026-12-12');
+  assert.equal(spot.seasonalOverride?.through,'2026-12-19');
+  assert.equal(spot.seasonalOverride?.mealAdviceOnly,true);
+  assert.equal(seasonAssessment(spot,'2026-12-11').score,december);
+  for(const date of ['2026-12-12','2026-12-19','2026-12-20']){
+   const assessment=seasonAssessment(spot,date);
+   assert.equal(assessment.score,null,`${id} on ${date}`);
+   assert.deepEqual(assessment.sourceIds,advice.sourceIds);
+   assert.equal(assessment.through,undefined);
+  }
+  assert.equal(scoresFor(spot).seasonalProspects,null);
+  assert.equal(effectiveWeightShare(spot,weights,'seasonalProspects'),0);
+  assert.deepEqual(fitAssessment(spot,weights),fitAssessment(spot,{...weights,seasonalProspects:0}));
+  const lifted:Spot={...spot,waterQuality:{...advice,status:'none-reported',checkedAt:'2026-12-20'}};
+  assert.equal(seasonAssessment(lifted).basis,'calendar');
+  assert.equal(scoresFor(lifted).seasonalProspects,december);
+  const replaced:Spot={...spot,waterQuality:{...advice,mealAdvice:undefined,checkedAt:'2026-12-18'}};
+  assert.equal(seasonAssessment(replaced,'2026-12-18').score,december);
+ }
 });
 test('retired scores cannot affect fit or impose a cap',()=>{
  const noisy={...sample,scores:{...sample.scores,quietness:2}};

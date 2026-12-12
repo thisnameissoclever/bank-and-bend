@@ -38,7 +38,7 @@ Record the exact failed source request and its result, the alternatives checked,
 
 ## Integrate and verify once
 
-For a changed closure, route, or keeper advisory, check what visitors would see with the candidate data and the current shared availability record. Verify parking directions, fishing directions, the closure reason, and the effective keeper score. For dated changes, repeat the check at the start and end of the affected period. Record any discrepancy that still needs an owner write.
+For a changed closure, route, or keeper advisory, check what visitors would see with the candidate data and the current shared availability record. Verify parking directions, fishing directions, the closure reason, and the effective keeper score. For dated changes, repeat the check on the first day, the last day, and the day after expiry in Pacific time. Verify that a still-active catch-and-release advisory keeps the keeper score unknown after a short override expires. Record any discrepancy that still needs an owner write.
 
 Combine accepted research from the four procedures. Check stable IDs, duplicate accesses, sibling consistency, date changes, scores, pin evidence, and private-data exclusion. Compare imported spot names and date ranges with their sources after saving the JSON. For example, the March 15 to 19 stocking window at Loren's Pond once appeared as `March 15?19` in the saved record. Follow the update protocol and repository checks for one integrated verification and Vercel publication. Reread the changed public records after deployment before reporting them live.
 

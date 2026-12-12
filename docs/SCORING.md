@@ -81,7 +81,7 @@ Round overall badges and filter thresholds to one decimal place; sort using the 
 
 ## Seasonal changes
 
-`lib/seasonality.ts` selects the current Pacific month from twelve monthly judgments. A dated recent-evidence override applies only within its stated interval, then expires back to the calendar. The interface recalculates at date changes and on returning to the tab. Scheduled stocking remains labeled scheduled. A seasonal score never reopens an inactive access point.
+`lib/seasonality.ts` selects the current Pacific month from twelve monthly judgments. A dated recent-evidence override applies only within its stated interval. An active, sourced catch-and-release advisory keeps keeper prospects unknown from its checked date until the advisory is lifted or replaced. The interface recalculates at date changes and on returning to the tab. Scheduled stocking remains labeled scheduled. A seasonal score never reopens an inactive access point.
 
 ## Maintenance
 

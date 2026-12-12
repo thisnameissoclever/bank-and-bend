@@ -36,6 +36,26 @@ test('recent evidence overrides both boundary dates and then returns to the cale
  const after=seasonAssessment(spot,'2026-11-03');
  assert.equal(after.score,4);assert.equal(after.basis,'calendar');assert.equal(after.through,undefined);
 });
+test('only dated, sourced catch-and-release advice supersedes the seasonal assessment',()=>{
+ const waterQuality={status:'active',mealAdvice:'catch-and-release',checkedAt:'2026-10-25',sourceIds:['meal-advisory']} satisfies NonNullable<SeasonalSpotLike['waterQuality']>;
+ const spot={seasonality:profile,seasonalOverride:override,waterQuality,sources:[{id:'meal-advisory',title:'Water advisory',url:'https://example.com/advisory'}]};
+ assert.equal(seasonAssessment(spot,'2026-10-24').score,9);
+ const first=seasonAssessment(spot,'2026-10-25');
+ assert.equal(first.score,null);
+ assert.equal(first.basis,'unknown');
+ assert.equal(first.reviewedAt,'2026-10-25');
+ assert.deepEqual(first.sourceIds,['meal-advisory']);
+ assert.equal(seasonAssessment(spot,'2026-11-03').score,null);
+ for(const ordinary of [
+  {...waterQuality,mealAdvice:undefined},
+  {...waterQuality,status:'none-reported' as const},
+  {...waterQuality,status:'caution' as const},
+  {...waterQuality,checkedAt:'2026-02-30'},
+  {...waterQuality,sourceIds:[]},
+  {...waterQuality,sourceIds:[' ']},
+  {...waterQuality,sourceIds:['missing-advisory']},
+ ])assert.equal(seasonAssessment({...spot,waterQuality:ordinary},'2026-11-03').score,4);
+});
 test('explicit unknown ratings remain unknown even when another stored score exists',()=>{
  const months=[...profile.monthlyScores];months[9]=null;
  const spot={seasonality:{...profile,monthlyScores:months},seasonalCheckedAt:'2026-10-24',scores:{seasonalProspects:10}};
