@@ -456,7 +456,7 @@
       "yamhill-wennerberg",
       "zeek-creek"
     ],
-    "availabilityProposals": 9,
+    "availabilityProposals": 10,
     "availabilityWritesVerified": 0,
     "withdrawnPins": [
       {
@@ -921,7 +921,7 @@
             "nav-20261101-or-oswego-bank-image"
           ]
         },
-        "evidence": "The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match.",
+        "evidence": "The former point was inland. Lake Oswego identifies the platforms as an entrance to the water. Permission and a safe dry place to cast still need confirmation.",
         "imageExtent": {
           "xmin": -13655009.539999995,
           "ymin": 5687401.9884076435,
@@ -939,7 +939,9 @@
         "checkedAt": "2026-12-12",
         "sourceUrls": [
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13655009.54%2C5687401.99%2C-13654722.84%2C5687611.99&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
-          "https://www.ci.oswego.or.us/citymanager/oswego-lake"
+          "https://www.ci.oswego.or.us/citymanager/oswego-lake",
+          "https://www.ci.oswego.or.us/parksrec/parks-rules",
+          "https://www.ci.oswego.or.us/sites/default/files/fileattachments/10.21.2025%20-%20Report%20on%20Lake%20Access%20at%20Lower%20Millennium%20Plaza%20Park%20for%20Summer%202025.pdf#page=4"
         ]
       },
       {
@@ -1059,6 +1061,121 @@
           ]
         },
         "evidence": "The old fishing point is on the launch approach inland of the lake edge. Seasonal flooding and launch traffic can cover the narrow landing. A separate dry casting position needs a shoreline check."
+      },
+      {
+        "id": "tualatin-rood-bridge",
+        "pinKind": "fishing",
+        "previousPin": {
+          "lat": 45.49017,
+          "lng": -122.95128,
+          "label": "Shore access: Rood Bridge Park ramp",
+          "confidence": "access audited",
+          "notes": "The old parking pin was in the park pond. Corrected it to the six-space river parking area. The public paved approach reaches a concrete ramp and seasonal dock beside Rood Bridge.",
+          "sourceIds": [
+            "rood-bridge-manager",
+            "access-audit-20261028-19-aerial",
+            "access-audit-20261028-19-aerial-wide"
+          ]
+        },
+        "evidence": "The seasonal launch is closed, and brush and canopy obscure both adjoining banks. A separate dry casting position still needs verification.",
+        "imageExtent": {
+          "xmin": -13687128.025869567,
+          "ymin": 5698961.649999999,
+          "xmax": -13686693.204130437,
+          "ymax": 5699280.149999999,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "imageSize": [
+          628,
+          460
+        ],
+        "checkedAt": "2026-12-12",
+        "sourceUrls": [
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+          "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13687128.02%2C5698961.65%2C-13686693.21%2C5699280.15&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true"
+        ]
+      },
+      {
+        "id": "east-fork-cd-hale-road-bank",
+        "pinKind": "parking",
+        "previousPin": {
+          "lat": 45.8656,
+          "lng": -122.71561,
+          "label": "C.D. Hale Road public right-of-way parking",
+          "confidence": "access audit supported",
+          "notes": "The water-trail inventory describes informal road-end parking. Follow any posted vehicle or pedestrian-only restrictions. The gated road leads to private property.",
+          "sourceIds": [
+            "access",
+            "water-trail-plan",
+            "audit-aerial-20261028",
+            "audit-aerial-20261028-1",
+            "ef-cd-hale-dec12"
+          ]
+        },
+        "evidence": "The inventory describes informal parking for nonmotorized boaters. The pedestrian-only sign leaves legal parking for shore anglers unresolved.",
+        "imageExtent": {
+          "xmin": -13660793.142826084,
+          "ymin": 5758741.410000001,
+          "xmax": -13660506.44717391,
+          "ymax": 5758951.410000001,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "imageSize": [
+          628,
+          460
+        ],
+        "checkedAt": "2026-12-12",
+        "sourceUrls": [
+          "https://www.estuarypartnership.org/locations/launch-point/cd-hale-road-shore-launch",
+          "https://ridgefieldwa.us/DocumentCenter/View/437/Water-Trail-Report-PDF",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13660793.14%2C5758741.41%2C-13660506.45%2C5758951.41&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true"
+        ]
+      },
+      {
+        "id": "east-fork-cd-hale-road-bank",
+        "pinKind": "fishing",
+        "previousPin": {
+          "lat": 45.86571,
+          "lng": -122.7158,
+          "label": "Dry shore at C.D. Hale Road, lower Lewis River",
+          "confidence": "access audit supported",
+          "notes": "The public road end reaches a small natural bank on the lower Lewis River below the East Fork confluence. Check winter footing and leave the launch clear.",
+          "sourceIds": [
+            "access",
+            "water-trail-plan",
+            "audit-aerial-20261028",
+            "audit-aerial-20261028-1",
+            "ef-cd-hale-dec12"
+          ]
+        },
+        "evidence": "Canopy hides the last steps to the natural launch shore. A dry casting position outside the launch route still needs verification.",
+        "imageExtent": {
+          "xmin": -13660793.142826084,
+          "ymin": 5758741.410000001,
+          "xmax": -13660506.44717391,
+          "ymax": 5758951.410000001,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "imageSize": [
+          628,
+          460
+        ],
+        "checkedAt": "2026-12-12",
+        "sourceUrls": [
+          "https://www.estuarypartnership.org/locations/launch-point/cd-hale-road-shore-launch",
+          "https://ridgefieldwa.us/DocumentCenter/View/437/Water-Trail-Report-PDF",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13660793.14%2C5758741.41%2C-13660506.45%2C5758951.41&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true"
+        ]
       }
     ],
     "scope": "December 12 review of the maintained inventory. Earlier audits retain their original dates. Withdrawn historical positions remain in this record when a later check supports a replacement.",
@@ -1175,6 +1292,75 @@
           ]
         },
         "evidence": "The new vehicle point is in open dry gravel within the WDFW parcel. The established dry fishing point is at the public west edge, separate from the neighboring private bar."
+      }
+    ],
+    "routeCorrections": [
+      {
+        "id": "tualatin-rood-bridge",
+        "checkedAt": "2026-12-12",
+        "previousAuditStatus": "supported",
+        "previousAuditDate": "2026-10-28",
+        "accessAuditStatus": "unresolved",
+        "evidence": "Rood Bridge Park remains open. The former fishing pin used the seasonal launch, which the Oregon State Marine Board lists as closed. A separate winter bank route still needs verification.",
+        "remainingEvidence": "Verify a lawful dry winter casting route independent of the seasonal launch, or confirm that the seasonal launch approach has reopened.",
+        "sourceUrls": [
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+          "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park"
+        ]
+      },
+      {
+        "id": "east-fork-cd-hale-road-bank",
+        "checkedAt": "2026-12-12",
+        "previousAuditStatus": "supported",
+        "previousAuditDate": "2026-10-28",
+        "accessAuditStatus": "unresolved",
+        "evidence": "The water-trail inventory shows a pedestrian-only sign on C.D. Hale Road and describes a vehicle exception for nonmotorized boaters. Legal parking for shore anglers and a public walk to dry footing still need verification.",
+        "remainingEvidence": "Check current signs or confirm access with Clark County. Verify legal parking for shore anglers and a public foot route to stable casting footing.",
+        "sourceUrls": [
+          "https://www.estuarypartnership.org/locations/launch-point/cd-hale-road-shore-launch",
+          "https://ridgefieldwa.us/DocumentCenter/View/437/Water-Trail-Report-PDF"
+        ]
+      },
+      {
+        "id": "or-oswego-bank",
+        "checkedAt": "2026-12-12",
+        "previousAuditStatus": "supported",
+        "previousAuditDate": "2026-12-12",
+        "accessAuditStatus": "unresolved",
+        "evidence": "Lower Millennium Plaza Park provides public water entry. A permitted dry casting position clear of people entering or leaving the lake still needs confirmation from city staff or posted signs.",
+        "remainingEvidence": "Check posted fishing rules or ask Lake Oswego Parks & Recreation where shore casting is permitted. Verify a safe dry stance and nearby legal parking.",
+        "sourceUrls": [
+          "https://www.ci.oswego.or.us/citymanager/oswego-lake",
+          "https://www.ci.oswego.or.us/parksrec/parks-rules",
+          "https://www.ci.oswego.or.us/sites/default/files/fileattachments/10.21.2025%20-%20Report%20on%20Lake%20Access%20at%20Lower%20Millennium%20Plaza%20Park%20for%20Summer%202025.pdf#page=4"
+        ]
+      },
+      {
+        "id": "tualatin-cook",
+        "checkedAt": "2026-12-12",
+        "previousAuditStatus": "supported",
+        "previousAuditDate": "2026-10-28",
+        "accessAuditStatus": "unresolved",
+        "evidence": "Tigard removes the launch boarding dock each winter and lists a fishing area near Shelter 3. The winter casting position and final approach still need verification.",
+        "remainingEvidence": "Ask Tigard which position near Shelter 3 is open for winter shore fishing and how to walk there from the upper public lot. Check lower-lot reopening separately.",
+        "sourceUrls": [
+          "https://www.tigard-or.gov/Home/Components/FacilityDirectory/FacilityDirectory/159/384?fsiteid=1",
+          "https://www.tigard-or.gov/your-government/departments/public-works/parks-recreation/reserve-a-park-facility",
+          "https://www.tigard-or.gov/home/showpublisheddocument/4214/638472412535330000#page=25"
+        ]
+      },
+      {
+        "id": "nehalem-big-eddy",
+        "checkedAt": "2026-12-12",
+        "evidence": "Big Eddy Park is open year-round. The upper Nehalem River closes to all fishing September 1 through November 30. A legal day-use parking space and the winter walk to a usable bank still need verification.",
+        "sourceUrls": [
+          "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/big-eddy",
+          "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        ],
+        "previousAuditStatus": "supported",
+        "previousAuditDate": "2026-10-28",
+        "accessAuditStatus": "unresolved",
+        "remainingEvidence": "Verify signed day-use parking and the walk to usable winter footing."
       }
     ]
   },

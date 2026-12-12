@@ -38895,7 +38895,7 @@
     "scores": {
       "bankQuantity": 3,
       "bankQuality": 4,
-      "accessEase": 6,
+      "accessEase": null,
       "seclusion": 6,
       "waterManageability": 9,
       "scenery": 7,
@@ -38905,11 +38905,11 @@
     "scoreReasons": {
       "bankQuantity": "The road-end access reaches a small natural opening surrounded by vegetation.",
       "bankQuality": "The narrow opening permits controlled casts; shrubs and the sloped approach constrain movement.",
-      "accessEase": "The single-lane public approach descends from the fork at the private gate. Follow posted vehicle or pedestrian restrictions and keep the road and gate clear.",
+      "accessEase": "The wooded route passes a pedestrian-only sign. Legal angler parking and the last steps to the bank still need verification.",
       "seclusion": "Judgment: The wooded downhill approach screens the small road-end clearing from much of the surrounding area. Anyone arriving at the same launch opening will see an angler, and the narrow bank provides little separation once another group joins.",
       "waterManageability": "The shore at this lower Lewis River road end has a relatively gentle margin in ordinary conditions. Depth and current vary with flow.",
       "scenery": "The shore has river or lake views and vegetation; developed infrastructure remains visible.",
-      "evidence": "Manager/access descriptions and inspected aerial geometry agree. Pins remain approximate.",
+      "evidence": "The water-trail inventory identifies the lower Lewis site and the aerial shows the clearing. Present angler parking, the final route, and winter footing still need confirmation.",
       "seasonalProspects": "Available lower Lewis catch evidence does not isolate this small, shared road-end bank."
     },
     "sources": [
@@ -39016,7 +39016,7 @@
         "title": "Lower Columbia Estuary Partnership C.D. Hale Road launch",
         "url": "https://www.estuarypartnership.org/locations/launch-point/cd-hale-road-shore-launch",
         "kind": "manager",
-        "supports": "The county right of way reaches the main Lewis River downstream of the East Fork. The page distinguishes the public downhill lane and the private gate and includes April 2017 access photos."
+        "supports": "Documents the lower Lewis road-end launch, the pedestrian-only sign, the nonmotorized-boater exception, and April 2017 access photos."
       },
       {
         "id": "wa-sw-wac-dec12",
@@ -39043,38 +39043,12 @@
         "supports": "Regional winter fish runs and stocked winter trout opportunities."
       }
     ],
-    "parking": {
-      "lat": 45.8656,
-      "lng": -122.71561,
-      "label": "C.D. Hale Road public right-of-way parking",
-      "confidence": "access audit supported",
-      "notes": "The water-trail inventory describes informal road-end parking. Follow any posted vehicle or pedestrian-only restrictions. The gated road leads to private property.",
-      "sourceIds": [
-        "access",
-        "water-trail-plan",
-        "audit-aerial-20261028",
-        "audit-aerial-20261028-1",
-        "ef-cd-hale-dec12"
-      ]
-    },
-    "fishing": {
-      "lat": 45.86571,
-      "lng": -122.7158,
-      "label": "Dry shore at C.D. Hale Road, lower Lewis River",
-      "confidence": "access audit supported",
-      "notes": "The public road end reaches a small natural bank on the lower Lewis River below the East Fork confluence. Check winter footing and leave the launch clear.",
-      "sourceIds": [
-        "access",
-        "water-trail-plan",
-        "audit-aerial-20261028",
-        "audit-aerial-20261028-1",
-        "ef-cd-hale-dec12"
-      ]
-    },
+    "parking": null,
+    "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Fresh Esri aerial inspection, actual export extents, manager access descriptions and applicable public-land maps",
-      "notes": "Both old pins were in the wooded approach. The water-trail inventory identifies this county road-end right of way, parking and a natural shore. Corrected points use the visible terminal clearing and dry bank; the private gate at Norstar Rand Road is not the access. Imagery establishes physical layout. Current manager information establishes legal access; waterlines can change.",
+      "notes": "The aerial shows the terminal clearing and natural launch shore. Canopy hides much of the vehicle lane and the last steps to the water. The water-trail inventory documents a pedestrian-only sign and describes an exception for nonmotorized boaters.",
       "sourceIds": [
         "access",
         "water-trail-plan",
@@ -39083,17 +39057,14 @@
       ]
     },
     "walk": {
-      "minutes": [
-        2,
-        6
-      ],
-      "description": "At the private gate where paved Hale Road ends, take the left public single-lane road downhill to the shore clearing described in the county water-trail inventory. Leave gates and the narrow approach clear. Continue on foot if posted vehicle restrictions are in force; do not enter the private gated road."
+      "minutes": null,
+      "description": "Check current signs or confirm access with Clark County. Verify legal parking for shore anglers and a public foot route to stable casting footing."
     },
-    "accessNotes": "Both old pins were in the wooded approach. The water-trail inventory identifies this county road-end right of way, parking and a natural shore. Corrected points use the visible terminal clearing and dry bank; the private gate at Norstar Rand Road is not the access. At the private gate where paved Hale Road ends, take the left public single-lane road downhill to the shore clearing described in the county water-trail inventory. Leave gates and the narrow approach clear. Continue on foot if posted vehicle restrictions are in force; do not enter the private gated road.",
+    "accessNotes": "Check current signs or confirm access with Clark County. Verify legal parking for shore anglers and a public foot route to stable casting footing.",
     "currentStatus": {
-      "label": "Available candidate",
-      "summary": "The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "checkedAt": "2026-11-05"
+      "label": "Shore approach needs verification",
+      "summary": "The water-trail inventory shows a pedestrian-only sign on C.D. Hale Road and describes a vehicle exception for nonmotorized boaters. Legal parking for shore anglers and a public walk to dry footing still need verification.",
+      "checkedAt": "2026-12-12"
     },
     "retentionNotes": "The lower Lewis game-fish season is open year-round. Trout have a 14-inch minimum and a daily limit of two. Through December 31, keep only Chinook and hatchery coho, six salmon daily with up to three adults, of which at most one may be Chinook. Carry the required Columbia River Basin Endorsement and catch record card. Check emergency rules and posted boundaries.",
     "seasonNotes": "The lower Lewis has year-round game fishing and several salmon seasons. The narrow road-end bank has no recent site-specific keeper catch estimate.",
@@ -39103,7 +39074,7 @@
       "notes": ""
     },
     "unknowns": [
-      "Current signed roadside parking extent needs a field check.",
+      "Check current signs or confirm access with Clark County. Verify legal parking for shore anglers and a public foot route to stable casting footing.",
       "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
     ],
     "researchLog": [
@@ -39116,7 +39087,8 @@
       "2026-10-31 privacy review: Judgment: The wooded downhill approach screens the small road-end clearing from much of the surrounding area. Anyone arriving at the same launch opening will see an angler, and the narrow bank provides little separation once another group joins. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "2026-12-12 The water-trail inventory places the C.D. Hale Road shore below the East Fork confluence. Updated the applicable lower Lewis rules and withheld the old East Fork monthly scores. The mapped points stayed on the same approach and bank."
+      "2026-12-12: The water-trail inventory places this shore below the East Fork confluence. Applied lower Lewis River rules and withheld the former East Fork monthly scores.",
+      "2026-12-12: Withheld both pins. The pedestrian-only sign, boater exception, and canopy leave angler parking and the final walk unresolved."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -39154,10 +39126,10 @@
       ]
     },
     "availability": {
-      "active": true,
-      "reason": "2026-11-05: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "checkedAt": "2026-11-05",
-      "nextReviewAt": "2026-11-12",
+      "active": false,
+      "reason": "The water-trail inventory shows a pedestrian-only sign on C.D. Hale Road and describes a vehicle exception for nonmotorized boaters. Legal parking for shore anglers and a public walk to dry footing still need verification.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceUrls": [
         "https://www.estuarypartnership.org/locations/launch-point/cd-hale-road-shore-launch",
         "https://ridgefieldwa.us/DocumentCenter/View/437/Water-Trail-Report-PDF",
@@ -39166,23 +39138,23 @@
     },
     "checkedAt": "2026-10-28",
     "accessAudit": {
-      "status": "supported",
-      "checkedAt": "2026-10-28",
-      "summary": "Both old pins were in the wooded approach. The water-trail inventory identifies this county road-end right of way, parking and a natural shore. Corrected points use the visible terminal clearing and dry bank; the private gate at Norstar Rand Road is not the access.",
-      "parkingVerified": true,
-      "fishingVerified": true,
-      "routeVerified": true,
+      "status": "unresolved",
+      "checkedAt": "2026-12-12",
+      "summary": "The water-trail inventory shows a pedestrian-only sign on C.D. Hale Road and describes a vehicle exception for nonmotorized boaters. Legal parking for shore anglers and a public walk to dry footing still need verification.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
       "sourceIds": [
         "access",
         "water-trail-plan",
         "audit-aerial-20261028",
-        "audit-aerial-20261028-1"
+        "audit-aerial-20261028-1",
+        "ef-cd-hale-dec12"
       ],
       "findings": [
-        "Both old pins were in the wooded approach. The water-trail inventory identifies this county road-end right of way, parking and a natural shore. Corrected points use the visible terminal clearing and dry bank; the private gate at Norstar Rand Road is not the access.",
-        "At the private gate where paved Hale Road ends, take the left public single-lane road downhill to the shore clearing described in the county water-trail inventory. Leave gates and the narrow approach clear. Continue on foot if posted vehicle restrictions are in force; do not enter the private gated road."
-      ],
-      "coordinateMethod": "Returned ArcGIS export extent in EPSG:4326, visual pixel selection, rounded to five decimal places; retained supported original points and explicit manager coordinates where noted."
+        "The natural launch sits at the end of the Clark County right of way below the East Fork confluence. The adjacent gated road is private.",
+        "The water-trail inventory describes informal road-end parking and a vehicle exception for nonmotorized boaters. Bank-angler parking and the final walk still need verification."
+      ]
     },
     "privacyReview": {
       "checkedAt": "2026-10-31",
@@ -39198,7 +39170,11 @@
       "physicalSpaceScore": 3,
       "physicalSpaceReason": "A small group can fill the opening, leaving little practical room for 50-100-foot spacing."
     },
-    "fishingBackground": "The documented fishery supports these keeper targets, with the rating based on species, habitat and ordinary tackle reach."
+    "fishingBackground": "The documented fishery supports these keeper targets, with the rating based on species, habitat and ordinary tackle reach.",
+    "pinGaps": {
+      "parking": "The inventory describes informal parking for nonmotorized boaters. The pedestrian-only sign leaves legal parking for shore anglers unresolved.",
+      "fishing": "Canopy hides the last steps to the natural launch shore. A dry casting position outside the launch route still needs verification."
+    }
   },
   {
     "id": "east-fork-john-pollock-bank",
@@ -66282,7 +66258,7 @@
       "accessEase": 8,
       "waterManageability": 7,
       "scenery": 9,
-      "seasonalProspects": 6,
+      "seasonalProspects": 2,
       "evidence": 8
     },
     "scoreReasons": {
@@ -66407,7 +66383,7 @@
         "url": "https://wdfw.wa.gov/sites/default/files/2026-11/swwa-fishing-reports-oct-26-nov-1-2026.pdf",
         "checkedAt": "2026-11-05",
         "kind": "agency",
-        "supports": "Judgment: Columbia Section 1 at Bonneville produced 4 kept coho for 12 surveyed bank anglers during October 26-November 1, 0.33 keeper per angler. This supports a useful coho attempt where public bank access is established. November rules require releasing Chinook and using the applicable hatchery-coho/steelhead limits.",
+        "supports": "The Bonneville survey section had four kept coho among 12 bank anglers from October 26 through November 1, 2026. The section-wide sample does not identify either Hamilton Island site.",
         "publishedAt": "2026-11-02"
       },
       {
@@ -66416,7 +66392,7 @@
         "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
         "checkedAt": "2026-11-05",
         "kind": "agency",
-        "supports": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries."
+        "supports": "WAC 220-312-060 closes salmon and steelhead angling from November 1 through December 31 in the Beacon Rock to Hamilton Island ramp reach. The November hatchery coho and steelhead retention language applies upstream of that boundary."
       },
       {
         "id": "wa-columbia-dec12",
@@ -66518,7 +66494,8 @@
       "2026-11-05: Access/status review: The Corps operational-status table, updated October 30, lists Hamilton Island and North Shore open. The previously audited public parking and dry-shore path remain supported. Stay downstream of dam exclusion markers.",
       "2026-11-05: Replaced the expired October 19-25 survey override with the October 26-November 1 Bonneville-section sample, keeping bank and boat counts separate.",
       "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
-      "2026-12-12 Mapped bank lies downstream of the Hamilton Island ramp line. Corrected the November and December salmon and steelhead closure and winter keeper estimate."
+      "2026-12-12 Mapped bank lies downstream of the Hamilton Island ramp line. Corrected the November and December salmon and steelhead closure and winter keeper estimate.",
+      "2026-12-12: Withdrew the November 5 through 9 keeper score of 6.5. WDFW recorded four kept coho from 12 bank anglers in the Bonneville survey section from October 26 to November 1, 2026. The survey does not locate those catches at either Hamilton Island bank. Both pins lie downstream of the ramp boundary, where WAC 220-312-060 closes salmon and steelhead fishing November 1 through December 31."
     ],
     "overallReason": "A free public ramp with nearby shore fishing and slower edge water below Bonneville.",
     "checkedAt": "2026-10-27",
@@ -66586,16 +66563,6 @@
         "Imagery identifies the layout; manager sources establish legal public access. Capture date and present waterline were not established."
       ]
     },
-    "seasonalOverride": {
-      "score": 6.5,
-      "from": "2026-11-05",
-      "through": "2026-11-09",
-      "checkedAt": "2026-11-05",
-      "sourceIds": [
-        "swwa-creel-20261102"
-      ],
-      "reason": "Judgment: Columbia Section 1 at Bonneville produced 4 kept coho for 12 surveyed bank anglers during October 26-November 1, 0.33 keeper per angler. This supports a useful coho attempt where public bank access is established. November rules require releasing Chinook and using the applicable hatchery-coho/steelhead limits."
-    },
     "privacyReview": {
       "checkedAt": "2026-10-31",
       "sourceIds": [
@@ -66609,7 +66576,7 @@
       "physicalSpaceReason": "Anglers can move along the public shore beyond the busy ramp. Boat traffic and peak fishing days can occupy the nearest easy positions."
     },
     "fishingBackground": "The Corps and WDFW identify this bank-fishing corridor. Smallmouth use rocky margins and salmon pass the reach, although nearby shad popularity is not counted as an angler's target-fish evidence.",
-    "seasonalCheckedAt": "2026-11-05"
+    "seasonalCheckedAt": "2026-12-12"
   },
   {
     "id": "hamilton-island-west-bank",
@@ -66639,7 +66606,7 @@
       "accessEase": 7,
       "waterManageability": 7,
       "scenery": 9,
-      "seasonalProspects": 6,
+      "seasonalProspects": 2,
       "evidence": 8
     },
     "scoreReasons": {
@@ -66756,7 +66723,7 @@
         "url": "https://wdfw.wa.gov/sites/default/files/2026-11/swwa-fishing-reports-oct-26-nov-1-2026.pdf",
         "checkedAt": "2026-11-05",
         "kind": "agency",
-        "supports": "Judgment: Columbia Section 1 at Bonneville produced 4 kept coho for 12 surveyed bank anglers during October 26-November 1, 0.33 keeper per angler. This supports a useful coho attempt where public bank access is established. November rules require releasing Chinook and using the applicable hatchery-coho/steelhead limits.",
+        "supports": "The Bonneville survey section had four kept coho among 12 bank anglers from October 26 through November 1, 2026. The section-wide sample does not identify either Hamilton Island site.",
         "publishedAt": "2026-11-02"
       },
       {
@@ -66765,7 +66732,7 @@
         "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
         "checkedAt": "2026-11-05",
         "kind": "agency",
-        "supports": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries."
+        "supports": "WAC 220-312-060 closes salmon and steelhead angling from November 1 through December 31 in the Beacon Rock to Hamilton Island ramp reach. The November hatchery coho and steelhead retention language applies upstream of that boundary."
       },
       {
         "id": "wa-columbia-dec12",
@@ -66863,7 +66830,8 @@
       "2026-11-05: Access/status review: The Corps operational-status table, updated October 30, lists Hamilton Island and North Shore open. The previously audited public parking and dry-shore path remain supported. Stay downstream of dam exclusion markers.",
       "2026-11-05: Replaced the expired October 19-25 survey override with the October 26-November 1 Bonneville-section sample, keeping bank and boat counts separate.",
       "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
-      "2026-12-12 Mapped bank lies downstream of the Hamilton Island ramp line. Corrected the November and December salmon and steelhead closure and winter keeper estimate."
+      "2026-12-12 Mapped bank lies downstream of the Hamilton Island ramp line. Corrected the November and December salmon and steelhead closure and winter keeper estimate.",
+      "2026-12-12: Withdrew the November 5 through 9 keeper score of 6.5. WDFW recorded four kept coho from 12 bank anglers in the Bonneville survey section from October 26 to November 1, 2026. The survey does not locate those catches at either Hamilton Island bank. Both pins lie downstream of the ramp boundary, where WAC 220-312-060 closes salmon and steelhead fishing November 1 through December 31."
     ],
     "overallReason": "A long open public shoreline with room to spread out farther from the launch activity.",
     "checkedAt": "2026-10-27",
@@ -66930,16 +66898,6 @@
         "Imagery identifies the layout; manager sources establish legal public access. Capture date and present waterline were not established."
       ]
     },
-    "seasonalOverride": {
-      "score": 6.5,
-      "from": "2026-11-05",
-      "through": "2026-11-09",
-      "checkedAt": "2026-11-05",
-      "sourceIds": [
-        "swwa-creel-20261102"
-      ],
-      "reason": "Judgment: Columbia Section 1 at Bonneville produced 4 kept coho for 12 surveyed bank anglers during October 26-November 1, 0.33 keeper per angler. This supports a useful coho attempt where public bank access is established. November rules require releasing Chinook and using the applicable hatchery-coho/steelhead limits."
-    },
     "privacyReview": {
       "checkedAt": "2026-10-31",
       "sourceIds": [
@@ -66953,7 +66911,7 @@
       "physicalSpaceReason": "The long continuous bank offers much more room to separate than the ramp or a small dock. A few anglers can readily spread along this reach."
     },
     "fishingBackground": "This extends the documented Hamilton bank fishery into a quieter stretch with rocky smallmouth habitat and passing salmon. Catch prospects remain seasonal and current-dependent.",
-    "seasonalCheckedAt": "2026-11-05"
+    "seasonalCheckedAt": "2026-12-12"
   },
   {
     "id": "bonneville-north-shore-bank",
@@ -70945,7 +70903,7 @@
       "seclusion": "Judgment: The launch is immediately beside Rood Bridge and a small river parking area. Vegetation screens the wider park, but launch users, nearby bridge users, and paddlers can see the compact ramp margin directly.",
       "bankQuantity": "One compact ramp opening supplies the useful bank, despite the larger park.",
       "bankQuality": "Open casting lanes exist at the chosen entry; the description identifies vegetation and footing limits.",
-      "accessEase": "From the small river lot, follow the paved path about 100 feet downhill to the concrete launch. Use a dry edge and keep boat access open.",
+      "accessEase": "The ordinary-season rating describes the paved approach from the small river lot to the seasonal ramp. A winter bank route still needs verification.",
       "waterManageability": "At this near-bank position, a light weighted rig or float should remain controllable in ordinary flows. Boat wakes and high runoff can change that.",
       "scenery": "The rating reflects the visible river, trees and surrounding development.",
       "evidence": "Manager access information, the fishing inventory and inspected imagery support this candidate. Its scores remain judgments that can change with experience.",
@@ -71126,25 +71084,14 @@
       "lng": -122.95194,
       "label": "Parking: Rood Bridge Park ramp",
       "confidence": "access audited",
-      "notes": "The old parking pin was in the park pond. Corrected it to the six-space river parking area. The public paved approach reaches a concrete ramp and seasonal dock beside Rood Bridge.",
+      "notes": "The earlier audit identified this small public river lot. The winter launch closure interrupts the route to the former fishing position.",
       "sourceIds": [
         "rood-bridge-manager",
         "access-audit-20261028-19-aerial",
         "access-audit-20261028-19-aerial-wide"
       ]
     },
-    "fishing": {
-      "lat": 45.49017,
-      "lng": -122.95128,
-      "label": "Shore access: Rood Bridge Park ramp",
-      "confidence": "access audited",
-      "notes": "The old parking pin was in the park pond. Corrected it to the six-space river parking area. The public paved approach reaches a concrete ramp and seasonal dock beside Rood Bridge.",
-      "sourceIds": [
-        "rood-bridge-manager",
-        "access-audit-20261028-19-aerial",
-        "access-audit-20261028-19-aerial-wide"
-      ]
-    },
+    "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery exported with actual image bounds, plus the cited manager maps and access descriptions.",
@@ -71156,16 +71103,13 @@
       ]
     },
     "walk": {
-      "minutes": [
-        2,
-        4
-      ],
-      "description": "In season, the small river lot connects by a 100-foot paved path to the concrete launch. That launch is closed for winter. Do not use this route for a December trip."
+      "minutes": null,
+      "description": "The winter launch closure interrupts the audited path to the former fishing position. A separate public route to a dry casting position still needs verification."
     },
-    "accessNotes": "The Marine Board lists Rood Bridge boating access closed. Hillsboro identifies this seasonal launch as the only public river entry in the park. The mapped fishing position uses that launch. A separate winter bank route has not been established.",
+    "accessNotes": "The winter launch closure interrupts the audited path to the former fishing position. A separate public route to a dry casting position still needs verification.",
     "currentStatus": {
       "label": "Seasonal river launch closed",
-      "summary": "Rood Bridge Park remains open. The mapped fishing position uses the seasonal river launch, which the Marine Board lists as closed. A separate winter casting route has not been verified.",
+      "summary": "Rood Bridge Park remains open. The former fishing pin used the seasonal launch, which the Oregon State Marine Board lists as closed. A separate winter bank route still needs verification.",
       "checkedAt": "2026-12-12"
     },
     "retentionNotes": "Crappie may be retained under Willamette Zone warmwater rules. Mainstem Tualatin coho season is August 1 through October 31; bait is allowed below Highway 47. Wild steelhead must be released. Trout are a weak target in this lower reach.",
@@ -71176,7 +71120,8 @@
       "notes": ""
     },
     "unknowns": [
-      "Exact shoreline footing depends on water level."
+      "Exact shoreline footing depends on water level.",
+      "Verify a lawful dry winter casting route independent of the seasonal launch, or confirm that the seasonal launch approach has reopened."
     ],
     "researchLog": [
       "2026-10-27: Cross-checked the complete Marine Board launch inventory, manager pages and regional fishing sources.",
@@ -71189,7 +71134,8 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-04: The Marine Board lists Rood Bridge boating access closed. Hillsboro identifies this seasonal launch as the only public river entry in the park. The mapped fishing position uses that launch. A separate winter bank route has not been established.",
       "2026-12-12 access notice. Rood Bridge Park remains open. The mapped fishing position uses the seasonal river launch, which the Marine Board lists as closed. A separate winter casting route has not been verified.",
-      "2026-12-12: Rood Bridge Park remains open. The Marine Board lists the seasonal river launch closed, and the mapped fishing position uses that launch. A separate winter casting route has not been verified."
+      "2026-12-12: Rood Bridge Park remains open. The Marine Board lists the seasonal river launch closed, and the mapped fishing position uses that launch. A separate winter casting route has not been verified.",
+      "2026-12-12: Withheld the seasonal launch fishing pin until the launch approach reopens or a separate winter route is verified."
     ],
     "overallReason": "A quiet wooded bend with a compact paved ramp. Crappie provide the main keeper chance; the park's large footprint does not mean continuous open riverbank.",
     "checkedAt": "2026-10-27",
@@ -71221,7 +71167,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Rood Bridge Park remains open. The Marine Board lists the seasonal river launch closed, and the mapped fishing position uses that launch. A separate winter casting route has not been verified.",
+      "reason": "Rood Bridge Park remains open. The former fishing pin used the seasonal launch, which the Oregon State Marine Board lists as closed. A separate winter bank route still needs verification.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2027-04-23",
       "sourceUrls": [
@@ -71245,21 +71191,22 @@
       ]
     },
     "accessAudit": {
-      "status": "supported",
-      "checkedAt": "2026-10-28",
-      "summary": "The old parking pin was in the park pond. Corrected it to the six-space river parking area. The public paved approach reaches a concrete ramp and seasonal dock beside Rood Bridge.",
+      "status": "unresolved",
+      "checkedAt": "2026-12-12",
+      "summary": "Rood Bridge Park remains open. The former fishing pin used the seasonal launch, which the Oregon State Marine Board lists as closed. A separate winter bank route still needs verification.",
       "parkingVerified": true,
-      "fishingVerified": true,
-      "routeVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
       "sourceIds": [
         "rood-bridge-manager",
         "access-audit-20261028-19-aerial",
-        "access-audit-20261028-19-aerial-wide"
+        "access-audit-20261028-19-aerial-wide",
+        "osmb-rood-20261212",
+        "hillsboro-rood-20261212"
       ],
       "findings": [
-        "The old parking pin was in the park pond. Corrected it to the six-space river parking area. The public paved approach reaches a concrete ramp and seasonal dock beside Rood Bridge.",
-        "parking pin corrected",
-        "fishing pin corrected"
+        "The earlier audit located the river lot and paved path to the seasonal ramp. The Marine Board lists this boating access as closed.",
+        "Hillsboro identifies the seasonal launch as the public river access. Brush and canopy obscure both adjoining banks in the reviewed aerial frame."
       ]
     },
     "privacyReview": {
@@ -71275,7 +71222,10 @@
       "physicalSpaceScore": 5,
       "physicalSpaceReason": "The small ramp clearing offers limited separation if another party is using it; nearby trees prevent easy spreading along most of the bank."
     },
-    "fishingBackground": "A quiet wooded bend with a compact paved ramp. Crappie provide the main keeper chance; the park's large footprint does not mean continuous open riverbank."
+    "fishingBackground": "A quiet wooded bend with a compact paved ramp. Crappie provide the main keeper chance; the park's large footprint does not mean continuous open riverbank.",
+    "pinGaps": {
+      "fishing": "The seasonal launch is closed, and brush and canopy obscure both adjoining banks. A separate dry casting position still needs verification."
+    }
   },
   {
     "id": "tualatin-farmington",
@@ -73290,12 +73240,12 @@
       "crappie",
       "salmon"
     ],
-    "description": "A documented crappie access on a slow Tualatin bend. The ramp and dock remain open on foot while their parking lot is rebuilt.",
+    "description": "A slow Tualatin River bend with a city-listed fishing area near Shelter 3. The launch boarding dock is removed each winter.",
     "scores": {
       "seclusion": 4,
       "bankQuantity": 4,
-      "bankQuality": 7,
-      "accessEase": 7,
+      "bankQuality": null,
+      "accessEase": null,
       "waterManageability": 9,
       "scenery": 8,
       "evidence": 9,
@@ -73304,11 +73254,11 @@
     "scoreReasons": {
       "seclusion": "Judgment: The fishing area beside Shelter 3 shares the river approach with park visitors and paddlers. Trees screen some views from the sports fields, but the designated landing concentrates people and offers little visual separation from others using it.",
       "bankQuantity": "The ramp, dock and nearby short edge supply useful but limited frontage.",
-      "bankQuality": "Open casting lanes exist at the chosen entry; the description identifies vegetation and footing limits.",
-      "accessEase": "Park in the upper Cook Family Park lot near the sports fields. Follow the paved park paths to Shelter 3 and the designated river fishing area. The lower parking lot is closed through mid-November; keep out of work fencing and give launch users room.",
+      "bankQuality": "The former point was offshore. Casting room at the city-listed fishing area still needs verification.",
+      "accessEase": "The upper public lot is identified. The final walk to a winter casting position near Shelter 3 still needs verification.",
       "waterManageability": "At this near-bank position, a light weighted rig or float should remain controllable in ordinary flows. Boat wakes and high runoff can change that.",
       "scenery": "The rating reflects the visible river, trees and surrounding development.",
-      "evidence": "Manager access information, the fishing inventory and inspected imagery support this candidate. Its scores remain judgments that can change with experience.",
+      "evidence": "The upper lot and river layout are documented. The winter casting position and final approach still need verification.",
       "seasonalProspects": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable."
     },
     "sources": [
@@ -73406,7 +73356,7 @@
         "url": "https://www.tigard-or.gov/your-government/departments/public-works/parks-recreation/reserve-a-park-facility",
         "kind": "agency",
         "checkedAt": "2026-10-28",
-        "supports": "Moved parking from the lawn into the upper park lot. The Marine Board confirms that the ramp and dock remain open on foot during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance."
+        "supports": "Moved parking from the lawn into the upper park lot. The October 2026 Marine Board notice allowed foot access to the ramp and dock during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance."
       },
       {
         "id": "access-audit-20261028-26-source-3",
@@ -73414,7 +73364,7 @@
         "url": "https://ecode360.com/43651865",
         "kind": "guide",
         "checkedAt": "2026-10-28",
-        "supports": "Moved parking from the lawn into the upper park lot. The Marine Board confirms that the ramp and dock remain open on foot during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance."
+        "supports": "Moved parking from the lawn into the upper park lot. The October 2026 Marine Board notice allowed foot access to the ramp and dock during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance."
       },
       {
         "id": "access-audit-20261028-26-source-4",
@@ -73422,7 +73372,7 @@
         "url": "https://www.tigard-or.gov/Home/Components/News/News/1828/",
         "kind": "agency",
         "checkedAt": "2026-10-28",
-        "supports": "Moved parking from the lawn into the upper park lot. The Marine Board confirms that the ramp and dock remain open on foot during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance."
+        "supports": "Moved parking from the lawn into the upper park lot. The October 2026 Marine Board notice allowed foot access to the ramp and dock during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance."
       },
       {
         "id": "access-audit-20261028-26-aerial",
@@ -73430,7 +73380,7 @@
         "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.77673326%2C45.392996%2C-122.76922874%2C45.3976&bboxSR=4326&imageSR=4326&size=900%2C650&format=jpg&f=image",
         "kind": "map",
         "checkedAt": "2026-10-28",
-        "supports": "Inspected both old pins and the connecting physical layout. Moved parking from the lawn into the upper park lot. The Marine Board confirms that the ramp and dock remain open on foot during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance."
+        "supports": "Inspected both old pins and the connecting physical layout. Moved parking from the lawn into the upper park lot. The October 2026 Marine Board notice allowed foot access to the ramp and dock during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance."
       },
       {
         "id": "odfw-crappie-season-reviewed-20261030",
@@ -73486,15 +73436,31 @@
         "url": "https://www.tigard-or.gov/Home/Components/FacilityDirectory/FacilityDirectory/159/384?fsiteid=1",
         "checkedAt": "2026-12-12",
         "kind": "agency",
-        "supports": "Tigard identifies an accessible designated fishing area near Shelter 3 and says it removes the new boarding dock every winter. The Marine Board anticipated lower-lot work through mid-November. Use the upper lot and park paths to Shelter 3 while the lower lot reopening is uncertain."
+        "supports": "Describes seasonal removal of the launch boarding dock and a separate accessible dock project downstream."
+      },
+      {
+        "id": "cook-shelter3-20261212",
+        "title": "City of Tigard Shelter 3 and fishing-area inventory",
+        "url": "https://www.tigard-or.gov/your-government/departments/public-works/parks-recreation/reserve-a-park-facility",
+        "checkedAt": "2026-12-12",
+        "kind": "manager",
+        "supports": "Identifies a nearby accessible fishing area. The inventory gives no casting coordinate or winter route."
+      },
+      {
+        "id": "cook-dock-plans-20261212",
+        "title": "City of Tigard Cook Park river access project drawings",
+        "url": "https://www.tigard-or.gov/home/showpublisheddocument/4214/638472412535330000#page=25",
+        "checkedAt": "2026-12-12",
+        "kind": "manager",
+        "supports": "Distinguishes the existing launch and boarding dock from the separate accessible dock site. The drawings describe planned work."
       }
     ],
     "parking": {
       "lat": 45.397166,
       "lng": -122.773256,
-      "label": "Parking: Cook Family Park ramp and dock",
+      "label": "Upper public lot near Cook Family Park sports fields",
       "confidence": "access audited",
-      "notes": "Park in the upper lot by the sports fields and follow the paved path to the designated fishing area near Shelter 3. Tigard removes the launch boarding dock each winter. The lower lot reopening and exact casting pin remain unverified.",
+      "notes": "This pin identifies the upper public lot by the sports fields. The final approach to a winter casting position still needs verification.",
       "sourceIds": [
         "cook-manager",
         "access-report",
@@ -73509,7 +73475,7 @@
     "visualVerification": {
       "status": "partial",
       "method": "Esri World Imagery exported with actual image bounds, plus the cited manager maps and access descriptions.",
-      "notes": "Moved parking from the lawn into the upper park lot. The Marine Board confirms that the ramp and dock remain open on foot during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance. Imagery capture date was unavailable; this is a layout check.",
+      "notes": "The earlier Esri frame places the parking pin in the upper park lot and the former fishing point offshore. Tigard’s drawings show a separate accessible dock site downstream from the launch. The winter casting position and final approach still need verification.",
       "sourceIds": [
         "cook-manager",
         "access-report",
@@ -73521,16 +73487,13 @@
       ]
     },
     "walk": {
-      "minutes": [
-        5,
-        10
-      ],
-      "description": "Park in the upper lot by the sports fields and follow the paved path to the designated fishing area near Shelter 3. Tigard removes the launch boarding dock each winter. The lower lot reopening and exact casting pin remain unverified."
+      "minutes": null,
+      "description": "Ask Tigard which position near Shelter 3 is open for winter shore fishing and how to walk there from the upper public lot. Check lower-lot reopening separately."
     },
-    "accessNotes": "Park in the upper lot by the sports fields and follow the paved path to the designated fishing area near Shelter 3. Tigard removes the launch boarding dock each winter. The lower lot reopening and exact casting pin remain unverified.",
+    "accessNotes": "Ask Tigard which position near Shelter 3 is open for winter shore fishing and how to walk there from the upper public lot. Check lower-lot reopening separately.",
     "currentStatus": {
-      "label": "Use the upper park lot",
-      "summary": "Park in the upper lot by the sports fields and follow the paved path to the designated fishing area near Shelter 3. Tigard removes the launch boarding dock each winter. The lower lot reopening and exact casting pin remain unverified.",
+      "label": "Winter fishing route needs verification",
+      "summary": "Tigard removes the launch boarding dock each winter and lists a fishing area near Shelter 3. The winter casting position and final approach still need verification.",
       "checkedAt": "2026-12-12"
     },
     "retentionNotes": "Crappie may be retained under Willamette Zone warmwater rules. Mainstem Tualatin coho season is August 1 through October 31; bait is allowed below Highway 47. Wild steelhead must be released. Trout are a weak target in this lower reach.",
@@ -73542,7 +73505,7 @@
     },
     "unknowns": [
       "Exact shoreline footing depends on water level.",
-      "The previous fishing coordinate was withdrawn. A precise stand-here point has not been established."
+      "Ask Tigard which position near Shelter 3 is open for winter shore fishing and how to walk there from the upper public lot. Check lower-lot reopening separately."
     ],
     "researchLog": [
       "2026-10-27: Cross-checked the complete Marine Board launch inventory, manager pages and regional fishing sources.",
@@ -73555,9 +73518,9 @@
       "2026-11-01: Reinspected area imagery for roads, shoreline, vegetation and physical obstacles. Pin-gap explanations distinguish closures, missing legal routes and unresolved coordinates. This image review alone does not refresh fishing rules or advisory dates.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: The Marine Board still closes the lower boat-launch parking lot through mid-November. Pedestrian and bicycle access to the ramp remains open. Use the existing upper-lot parking pin and walk down the park path; do not drive into the construction area.",
-      "2026-12-12 winter access review. Park in the upper lot by the sports fields and follow the paved path to the designated fishing area near Shelter 3. Tigard removes the launch boarding dock each winter. The lower lot reopening and exact casting pin remain unverified."
+      "2026-12-12: Tigard removes the launch boarding dock in winter and lists a fishing area near Shelter 3. The earlier fishing point was offshore. The winter casting position and final approach still need confirmation."
     ],
-    "overallReason": "A documented crappie access on a slow Tualatin bend. The ramp and dock remain open on foot while their parking lot is rebuilt.",
+    "overallReason": "A slow Tualatin River bend with a city-listed fishing area near Shelter 3. The launch boarding dock is removed each winter.",
     "checkedAt": "2026-10-27",
     "seasonalCheckedAt": "2026-10-27",
     "seasonality": {
@@ -73586,13 +73549,15 @@
       "reviewedAt": "2026-10-30"
     },
     "availability": {
-      "active": true,
-      "reason": "The ramp and dock remain open on foot during lower-lot construction. Use upper parking and the designated fishing area beside Shelter 3.",
-      "checkedAt": "2026-10-28",
-      "nextReviewAt": "2026-11-16",
+      "active": false,
+      "reason": "Tigard removes the launch boarding dock each winter and lists a fishing area near Shelter 3. The winter casting position and final approach still need verification.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceUrls": [
-        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-        "https://www.tigard-or.gov/your-government/departments/public-works/parks-recreation/reserve-a-park-facility"
+        "https://www.tigard-or.gov/Home/Components/FacilityDirectory/FacilityDirectory/159/384?fsiteid=1",
+        "https://www.tigard-or.gov/your-government/departments/public-works/parks-recreation/reserve-a-park-facility",
+        "https://www.tigard-or.gov/home/showpublisheddocument/4214/638472412535330000#page=25",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
       ]
     },
     "waterQuality": {
@@ -73608,24 +73573,26 @@
       ]
     },
     "accessAudit": {
-      "status": "supported",
-      "checkedAt": "2026-10-28",
-      "summary": "Moved parking from the lawn into the upper park lot. The Marine Board confirms that the ramp and dock remain open on foot during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance.",
+      "status": "unresolved",
+      "checkedAt": "2026-12-12",
+      "summary": "Tigard removes the launch boarding dock each winter and lists a fishing area near Shelter 3. The winter casting position and final approach still need verification.",
       "parkingVerified": true,
       "fishingVerified": false,
-      "routeVerified": true,
+      "routeVerified": false,
       "sourceIds": [
         "cook-manager",
         "access-report",
         "access-audit-20261028-26-source-2",
         "access-audit-20261028-26-source-3",
         "access-audit-20261028-26-source-4",
-        "access-audit-20261028-26-aerial"
+        "access-audit-20261028-26-aerial",
+        "winter-access-20261212-tualatin-cook",
+        "cook-shelter3-20261212",
+        "cook-dock-plans-20261212"
       ],
       "findings": [
-        "Moved parking from the lawn into the upper park lot. The Marine Board confirms that the ramp and dock remain open on foot during lower-lot construction. Tigard identifies an accessible fishing area beside Shelter 3, but the old offshore fishing pin and changing dock layout do not support an exact stance.",
-        "parking pin corrected",
-        "fishing pin withheld"
+        "The parking pin remains in the upper public lot by the sports fields. The lower-lot notice gave an anticipated end date for construction.",
+        "Tigard lists fishing near Shelter 3 and removes the launch boarding dock each winter. The drawings show a separate accessible dock project downstream. The exact winter casting stance still needs confirmation."
       ]
     },
     "privacyReview": {
@@ -73641,9 +73608,9 @@
       "physicalSpaceScore": 6,
       "physicalSpaceReason": "The dock and ramp offer some choice of position, although regular paddling activity can concentrate people."
     },
-    "fishingBackground": "A documented crappie access on a slow Tualatin bend. The ramp and dock remain open on foot while their parking lot is rebuilt.",
+    "fishingBackground": "The slow Tualatin bend supports crappie. Tigard lists a fishing area near Shelter 3.",
     "pinGaps": {
-      "fishing": "The ramp and dock remain reachable on foot during lower-lot construction. The designated fishing area beside Shelter 3 has not yet been mapped accurately."
+      "fishing": "The former fishing point was offshore. Tigard lists a fishing area near Shelter 3. Its exact winter casting position still needs confirmation."
     }
   },
   {
@@ -85458,7 +85425,7 @@
       "seclusion": "Judgment: The wooded bend offers screening from the road and wider surroundings. The usable pool bank is close to campground clearings and a shared recreation area, so campers and people visiting the river can see the same open waterline.",
       "bankQuantity": "The rating counts accessible casting frontage, rather than total park acreage.",
       "bankQuality": "Open casting lanes exist at the chosen entry; the description identifies vegetation and footing limits.",
-      "accessEase": "Use the signed day-use parking inside Big Eddy Park, then follow the park paths west to the open river bend. Avoid occupied campsites. The exact parking coordinate is withheld.",
+      "accessEase": "The ordinary-season rating describes paths inside Big Eddy Park. Signed day-use parking and the walk to usable winter footing still need verification.",
       "waterManageability": "The chosen pool margin is more controllable than the channel riffles; high winter runoff can change it.",
       "scenery": "The rating reflects the visible river, trees and surrounding development.",
       "evidence": "Manager access information, the fishing inventory and inspected imagery support this candidate. Its scores remain judgments that can change with experience.",
@@ -85648,7 +85615,7 @@
         "url": "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/big-eddy",
         "checkedAt": "2026-12-12",
         "kind": "agency",
-        "supports": "Columbia County lists Big Eddy open for fishing year-round. The field still needs a legal day-use space and a usable winter connection to the river bank."
+        "supports": "Columbia County lists park access year-round. A legal day-use parking space and a usable winter walk to the riverbank still need verification. The upper Nehalem fishing season is listed separately in the Northwest Zone rules."
       },
       {
         "id": "or-20261212-northwest-zone",
@@ -85684,16 +85651,13 @@
       ]
     },
     "walk": {
-      "minutes": [
-        3,
-        8
-      ],
-      "description": "Use the signed day-use parking inside Big Eddy Park, then follow the park paths west to the open river bend. Avoid occupied campsites. The exact parking coordinate is withheld."
+      "minutes": null,
+      "description": "Verify signed day-use parking and the walk to usable winter footing."
     },
-    "accessNotes": "Columbia County explicitly provides fishing and river access at Big Eddy. The bank opening is visible and connected within the park. The parking coordinate falls under trees and does not reliably identify a designated day-use space. Use the signed day-use parking inside Big Eddy Park, then follow the park paths west to the open river bend. Avoid occupied campsites. The exact parking coordinate is withheld.",
+    "accessNotes": "Verify signed day-use parking and the walk to usable winter footing.",
     "currentStatus": {
       "label": "Winter route needs verification",
-      "summary": "Columbia County lists Big Eddy open for fishing year-round. A legal day-use parking space and the usable winter connection to the riverbank still need verification.",
+      "summary": "Big Eddy Park is open year-round. The upper Nehalem River closes to all fishing September 1 through November 30. A legal day-use parking space and the winter walk to a usable bank still need verification.",
       "checkedAt": "2026-12-12"
     },
     "retentionNotes": "The Nehalem above Highway 26 at Elsie closes September 1 through November 30. Summer trout harvest is May 22 through August 31, two per day with an eight-inch minimum; artificial lures are required then. Salmon fishing is closed. Hatchery steelhead opens December through March.",
@@ -85718,7 +85682,8 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Angling remains closed through November 30 under the Upper Nehalem or Rock Creek exception. Current follow-up could not retrieve 1 linked source; the existing obstacle remains unaddressed.",
       "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. Use the signed day-use parking inside Big Eddy Park, then follow the park paths west to the open river bend. Avoid occupied campsites. The exact parking coordinate is withheld.",
-      "2026-12-12: Columbia County lists Big Eddy open for fishing year-round. A legal day-use parking space and the usable winter connection to the riverbank still need verification."
+      "2026-12-12: Big Eddy Park is open year-round. The upper Nehalem River closes to all fishing September 1 through November 30. A legal day-use parking space and the winter walk to a usable bank still need verification.",
+      "2026-12-12: Marked the winter route unresolved until signed day-use parking and a usable walk to the bank are verified."
     ],
     "overallReason": "A wooded county park beside a slower Nehalem pool. A strong atmosphere fit for the legal summer trout season, with the autumn river closure shown explicitly.",
     "checkedAt": "2026-10-27",
@@ -85749,7 +85714,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Columbia County lists Big Eddy open for fishing year-round. A legal day-use parking space and the usable winter connection to the riverbank still need verification.",
+      "reason": "Big Eddy Park is open year-round. The upper Nehalem River closes to all fishing September 1 through November 30. A legal day-use parking space and the winter walk to a usable bank still need verification.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
       "sourceUrls": [
@@ -85771,20 +85736,22 @@
       ]
     },
     "accessAudit": {
-      "status": "supported",
-      "checkedAt": "2026-10-28",
-      "summary": "Columbia County explicitly provides fishing and river access at Big Eddy. The bank opening is visible and connected within the park. The parking coordinate falls under trees and does not reliably identify a designated day-use space.",
+      "status": "unresolved",
+      "checkedAt": "2026-12-12",
+      "summary": "Big Eddy Park is open year-round. The upper Nehalem River closes to all fishing September 1 through November 30. A legal day-use parking space and the winter walk to a usable bank still need verification.",
       "parkingVerified": false,
       "fishingVerified": true,
-      "routeVerified": true,
+      "routeVerified": false,
       "sourceIds": [
         "bigeddy",
         "county-rules",
-        "access-audit-20261028-58-aerial"
+        "access-audit-20261028-58-aerial",
+        "or-20261212-nehalem-big-eddy-status",
+        "or-20261212-northwest-zone"
       ],
       "findings": [
-        "Columbia County explicitly provides fishing and river access at Big Eddy. The bank opening is visible and connected within the park. The parking coordinate falls under trees and does not reliably identify a designated day-use space.",
-        "parking pin withheld"
+        "The county park is open year-round. Oregon closes the upper Nehalem to all fishing from September 1 through November 30.",
+        "The earlier aerial shows the bank opening by the bend. The day-use parking space and winter connection to usable footing still need verification."
       ]
     },
     "privacyReview": {
@@ -109531,12 +109498,12 @@
       "crappie",
       "perch"
     ],
-    "description": "Public lake access at Lower Millennium Plaza Park uses the concrete platforms beside N State Street. Follow posted fishing restrictions and keep the shared entry clear.",
+    "description": "The concrete platforms at Lower Millennium Plaza Park provide public entry to Oswego Lake. Shore casting from the platforms still needs confirmation.",
     "scores": {
       "seclusion": 2,
       "bankQuantity": 3,
-      "bankQuality": 8,
-      "accessEase": 9,
+      "bankQuality": null,
+      "accessEase": null,
       "waterManageability": 10,
       "scenery": 8,
       "evidence": 7,
@@ -109545,11 +109512,11 @@
     "scoreReasons": {
       "seclusion": "Judgment: The Lower Millennium platforms form part of an open downtown lakefront used by pedestrians and visitors. The public steps and neighboring marina offer direct sightlines to an angler, and the limited platform area provides little separation.",
       "bankQuantity": "Public land access is confined to the small Lower Millennium concrete platforms. The neighboring marina and private shoreline add no usable bank.",
-      "bankQuality": "The developed edge or open gravel provides a clear forward cast.",
-      "accessEase": "Use public downtown Lake Oswego parking and the park paths to the designated concrete water-access platforms. Adjacent private shoreline is off limits.",
+      "bankQuality": "The former pin was inland. Casting room at a permitted dry shore position still needs verification.",
+      "accessEase": "Park paths reach the water-entry platforms. A permitted dry casting position and the walk to it still need verification.",
       "waterManageability": "The protected lake basin is still, suitable for a float and small warmwater lures.",
       "scenery": "Wooded water, natural shore and river or lake views make this especially attractive.",
-      "evidence": "Public manager or water-trail information, current rules and an aerial inspection support this access. Fish evidence is identified separately and does not prove an exact-position catch rate.",
+      "evidence": "City rules and the lake-entry report verify public water entry. The location and permission for shore casting still need verification.",
       "seasonalProspects": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable."
     },
     "sources": [
@@ -109826,6 +109793,14 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The city and ground photos identify the public Lower Millennium concrete steps. Exact destination coordinates remain withheld until the platforms and lawful downtown parking are verified."
+      },
+      {
+        "id": "or-20261212-oswego-lake-entry-report",
+        "title": "City of Lake Oswego 2025 report on Lower Millennium lake entry",
+        "url": "https://www.ci.oswego.or.us/sites/default/files/fileattachments/10.21.2025%20-%20Report%20on%20Lake%20Access%20at%20Lower%20Millennium%20Plaza%20Park%20for%20Summer%202025.pdf#page=4",
+        "checkedAt": "2026-12-12",
+        "kind": "manager",
+        "supports": "Counts fishing among people entering the lake from May 26 to October 12. Safe dry casting from the platforms needs separate confirmation."
       }
     ],
     "parking": null,
@@ -109833,7 +109808,7 @@
     "visualVerification": {
       "status": "checked",
       "method": "Esri satellite imagery, manager access descriptions and public-land mapping",
-      "notes": "The full frame places the fishing marker on an open paved or gravel area between roads, inland of the visible lake edge. The intended public waterfront platform is not apparent at the pin. No parking marker is supplied. The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match. The aerial capture date is unknown.",
+      "notes": "The December Esri frame places the former fishing point inland of the lake-entry platforms. Safe dry casting space clear of people entering or leaving the water still needs verification.",
       "sourceIds": [
         "or-oswego-bank-owner",
         "or-oswego-bank-audit-public-boundary",
@@ -109852,19 +109827,16 @@
       ]
     },
     "walk": {
-      "minutes": [
-        3,
-        8
-      ],
-      "description": "Use signed public downtown parking and the public pedestrian approach to the Lower Millennium steps. Follow the city's lake-entry signs. Stay out of hotel parking and the private marina."
+      "minutes": null,
+      "description": "Check posted fishing rules or ask Lake Oswego Parks & Recreation where shore casting is permitted. Verify a safe dry stance and nearby legal parking."
     },
-    "accessNotes": "Use signed public downtown parking. Follow the pedestrian approach to Lower Millennium Plaza beside N State Street, immediately north of Lakeshore Inn. Use the public steps and follow the posted fishing rules. Avoid hotel parking and private marina slips.",
+    "accessNotes": "Check posted fishing rules or ask Lake Oswego Parks & Recreation where shore casting is permitted. Verify a safe dry stance and nearby legal parking.",
     "currentStatus": {
-      "label": "Cyanobacteria precaution lifted",
-      "summary": "OHA lifted the Oswego Lake algae precaution on November 23. Follow the access directions for the public steps and statewide bass consumption advice.",
+      "label": "Shore casting needs confirmation",
+      "summary": "Lower Millennium Plaza Park provides public water entry. A permitted dry casting position clear of people entering or leaving the lake still needs confirmation from city staff or posted signs.",
       "checkedAt": "2026-12-12"
     },
-    "retentionNotes": "Use the Willamette Zone limits for Oswego Lake. The city identifies Lower Millennium's concrete platforms as the public shoreline access. Follow posted fishing restrictions and keep the shared entry clear.",
+    "retentionNotes": "Willamette Zone fishing limits apply. Lake Oswego can restrict fishing by posted sign. Confirm a permitted dry casting position at Lower Millennium before planning a shore trip.",
     "seasonNotes": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable.",
     "crowdNotes": "The Lower Millennium platforms provide public access to Oswego Lake. The selected access concentrates anglers, so a second party can reduce the available buffer. Peak summer weekends bring more swimmers, paddlers and anglers.",
     "history": {
@@ -109873,7 +109845,7 @@
     },
     "unknowns": [
       "The exact legal parking coordinate remains unresolved after the manager, map and imagery checks. Use the named public entrance and its posted parking rules; no parking pin is asserted.",
-      "The shore-access pin is approximate. Water level can change the final dry casting position."
+      "Check posted fishing rules or ask Lake Oswego Parks & Recreation where shore casting is permitted. Verify a safe dry stance and nearby legal parking."
     ],
     "researchLog": [
       "2026-10-27: Added after a geographic review of agency fishing, county and city park inventories, Oregon Marine Board launch records, local water-trail access descriptions, and aerial imagery.",
@@ -109893,7 +109865,8 @@
       "2026-11-27: OHA records the Oswego Lake algae precaution as lifted November 23. This changes the water notice only.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Oswego Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-12 water-quality review. OHA lifted the Oswego Lake algae precaution on November 23. Statewide bass consumption advice still applies.",
-      "2026-12-12: The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match."
+      "2026-12-12: The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match.",
+      "2026-12-12: The city’s 2025 report counted 253 fishing entries into the lake. Shore casting from the entrance platforms still needs confirmation."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -109935,24 +109908,26 @@
       "sourceUpdatedAt": "2026-11-23"
     },
     "availability": {
-      "active": true,
-      "reason": "Public access remains available for the described bank fishery.",
-      "checkedAt": "2026-10-27",
-      "nextReviewAt": "2026-11-10",
+      "active": false,
+      "reason": "Lower Millennium Plaza Park provides public water entry. A permitted dry casting position clear of people entering or leaving the lake still needs confirmation from city staff or posted signs.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceUrls": [
+        "https://www.ci.oswego.or.us/citymanager/oswego-lake",
         "https://www.ci.oswego.or.us/parksrec/parks-rules",
+        "https://www.ci.oswego.or.us/sites/default/files/fileattachments/10.21.2025%20-%20Report%20on%20Lake%20Access%20at%20Lower%20Millennium%20Plaza%20Park%20for%20Summer%202025.pdf#page=4",
         "https://myodfw.com/articles/regulation-updates",
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
       ]
     },
     "checkedAt": "2026-10-27",
     "accessAudit": {
-      "status": "supported",
+      "status": "unresolved",
       "checkedAt": "2026-12-12",
-      "summary": "The city and ground photos identify the public Lower Millennium concrete steps. Exact destination coordinates remain withheld until the platforms and lawful downtown parking are verified.",
+      "summary": "Lower Millennium Plaza Park provides public water entry. A permitted dry casting position clear of people entering or leaving the lake still needs confirmation from city staff or posted signs.",
       "parkingVerified": false,
       "fishingVerified": false,
-      "routeVerified": true,
+      "routeVerified": false,
       "sourceIds": [
         "or-oswego-bank-owner",
         "or-oswego-bank-audit-public-boundary",
@@ -109966,16 +109941,12 @@
         "nav-20261101-or-oswego-bank-3",
         "nav-20261101-or-oswego-bank-image",
         "or-20261212-or-oswego-bank-imagery",
-        "or-20261212-or-oswego-bank-manager"
+        "or-20261212-or-oswego-bank-manager",
+        "or-20261212-oswego-lake-entry-report"
       ],
       "findings": [
-        "Lake Oswego now permits public entry at the Lower Millennium concrete platforms and documents fishing use. The old fishing pin was beside private marina slips, outside that public entry. The exact concrete platform and a lawful nearby parking space were not resolved tightly enough for coordinate navigation.",
-        "Use public downtown parking and the signed pedestrian approach to Lower Millennium Plaza Park. Fish only from the public concrete platforms where permitted by posted signs. Do not enter the neighboring marina, private shoreline or Sundeleaf access.",
-        "Exact parking coordinate withheld. A public park name or general vehicle-access inventory does not identify a legal individual parking space.",
-        "Exact fishing coordinate withheld because a specific dry bank or connected fishing-platform position was not resolved.",
-        "The city identifies Lower Millennium concrete platforms as the public lake-entry point and documents fishing use. County park geometry and newly centered imagery align the replacement pin with the public lower platform approach north of Lakeshore Inn. The former general marker beside private marina slips has also been corrected.",
-        "This is a coordinate recovery for an already supported route. It does not reopen a closed location or refresh fishing rules or water-quality findings.",
-        "The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match."
+        "The city counted fishing among people entering the lake through Lower Millennium Plaza Park during its 2025 study.",
+        "City rules allow posted fishing restrictions. The former fishing pin was inland of the public entry platforms. The adjacent marina is outside the public entry."
       ]
     },
     "privacyReview": {
@@ -109994,7 +109965,7 @@
     "fishingBackground": "City planning material documents crappie and yellow perch in Oswego Lake, and a dated angler report supports crappie catches from a boat. Public platform access is new, so its bank success is less established.",
     "pinGaps": {
       "parking": "Public downtown parking is available. A specific lawful nearby space still needs verification.",
-      "fishing": "The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match."
+      "fishing": "The former point was inland. Lake Oswego identifies the platforms as an entrance to the water. Permission and a safe dry place to cast still need confirmation."
     },
     "stocking": {
       "waterbody": "Oswego Lake",
@@ -130872,7 +130843,7 @@
     "accessNotes": "Check in at the resort store. Follow staff directions to visitor parking and the paid fishing dock.",
     "currentStatus": {
       "label": "Defer fishing for dinner",
-      "summary": "Thurston County still lists a toxic-algae warning and advises catch and release at Offutt Lake. Defer fishing for dinner until the county lifts the warning. The resort offers paid dock fishing under its posted rules.",
+      "summary": "Thurston County advises catch and release during the active toxic-algae warning at Offutt Lake. Defer fishing for dinner until the county lifts the warning. Offut Lake Resort offers paid dock fishing under its posted rules.",
       "checkedAt": "2026-12-12"
     },
     "retentionNotes": "Washington fishing rules and the resort’s dock rules apply. Thurston County recommends catch and release while the toxic-algae warning is in effect. Defer keeping fish for a meal.",
@@ -130895,7 +130866,8 @@
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Offutt Lake (Thurston), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-04: Water review: Offutt: Nov 17 microcystin was 1.5 µg/L at the public launch, below the 8 µg/L guideline. Thurston County still lists an advisory and recommends catch-and-release only during a bloom. Defer fishing for dinner.",
       "2026-12-12 water-quality review. Thurston County still warns of toxic algae at Offutt Lake and recommends catch and release. The December 1 sample reported microcystin below 0.160 µg/L.",
-      "2026-12-12 Confirmed the operator's dock access and rates. Withheld the vehicle coordinate at the driveway junction and assessed the shared dock's visible setting."
+      "2026-12-12 Confirmed the operator's dock access and rates. Withheld the vehicle coordinate at the driveway junction and assessed the shared dock's visible setting.",
+      "2026-12-12: Withheld the current dinner-fishing score through the December 19 review. The ordinary monthly profile retains its original evidence and review date."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -130920,7 +130892,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Thurston County still lists a toxic-algae warning and advises catch and release at Offutt Lake. Defer fishing for dinner until the county lifts the warning. The resort offers paid dock fishing under its posted rules.",
+      "reason": "Thurston County advises catch and release during the active toxic-algae warning at Offutt Lake. Defer fishing for dinner until the county lifts the warning. Offut Lake Resort offers paid dock fishing under its posted rules.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
       "sourceUrls": [
@@ -131079,6 +131051,17 @@
         "ecology-hab-site63-20261212"
       ],
       "lastSampleDate": "2026-12-01"
+    },
+    "seasonalOverride": {
+      "score": null,
+      "from": "2026-12-12",
+      "through": "2026-12-19",
+      "checkedAt": "2026-12-12",
+      "sourceIds": [
+        "thurston-water-20261212",
+        "ecology-hab-site63-20261212"
+      ],
+      "reason": "Thurston County advises catch and release during the active toxic-algae warning at Offutt Lake. Defer fishing for dinner until the county lifts the warning."
     }
   },
   {
@@ -134681,7 +134664,7 @@
         "id": "washington-algae-home-discrepancy-dec12",
         "checkedAt": "2026-12-12",
         "title": "Washington Ecology harmful algae home index",
-        "url": "https://www.nwtoxicalgae.org/Default.aspx",
+        "url": "https://www.nwtoxicalgae.org/",
         "kind": "agency",
         "supports": "Lists Pattison under above-guidance lakes for December 1, in conflict with the same-date detailed below-detection row. County warning controls the trip advice."
       }
@@ -134727,10 +134710,10 @@
     "accessNotes": "Use the signed WDFW access from 58th Avenue SE. The small bank adjoins the launch; do not spread into residential waterfront.",
     "currentStatus": {
       "label": "Defer fishing for dinner",
-      "summary": "Thurston County still lists a toxic-algae warning and recommends catch and release at Pattison Lake. Defer fishing for dinner until the county lifts the warning. WDFW continues to list the public launch.",
+      "summary": "Thurston County advises catch and release during the active toxic-algae warning at Pattison Lake. Defer fishing for dinner until the county lifts the warning. WDFW continues to list public launch access.",
       "checkedAt": "2026-12-12"
     },
-    "retentionNotes": "Washington fishing license required where applicable. Follow the linked lake exceptions and statewide species limits. A parking pass does not replace a fishing license.",
+    "retentionNotes": "Washington fishing license required where applicable. Follow the linked lake exceptions and statewide species limits. A parking pass does not replace a fishing license. Thurston County recommends catch and release during the toxic-algae warning. Defer keeping fish for a meal.",
     "seasonNotes": "Cool spring water and trout stocking favor the bank. Summer fish move deeper; cooler fall water can bring fish near shore again. This is a seasonal judgment, not a current catch report.",
     "crowdNotes": "The inspected bank is open to visitors on nearby paths, launching areas or residential waterfront. Limited screening makes being seen likely.",
     "history": {
@@ -134749,13 +134732,14 @@
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Pattison Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-04: Water review: Pattison: Nov 17 microcystin was 121 µg/L on the east side, above the 8 µg/L guideline. Thurston County still lists an advisory and recommends catch-and-release only during a bloom. Defer fishing for dinner.",
       "2026-12-12 water-quality review. Thurston County still warns of toxic algae at Pattison Lake and recommends catch and release. The December 1 sample reported microcystin below 0.160 µg/L.",
-      "2026-12-12 Recorded the difference between Ecology's Pattison home index and the detailed sample row. The county's active catch-and-release advice remains in effect."
+      "2026-12-12 Recorded the difference between Ecology's Pattison home index and the detailed sample row. The county's active catch-and-release advice remains in effect.",
+      "2026-12-12: Withheld the current dinner-fishing score through the December 19 review. The ordinary monthly profile retains its original evidence and review date."
     ],
     "overallReason": "A public trout, crappie and perch access with a small casting area. An active toxic-algae advisory currently makes this a poor keeper-fishing choice.",
     "checkedAt": "2026-11-15",
     "availability": {
       "active": false,
-      "reason": "Thurston County still lists a toxic-algae warning and recommends catch and release at Pattison Lake. Defer fishing for dinner until the county lifts the warning. WDFW continues to list the public launch.",
+      "reason": "Thurston County advises catch and release during the active toxic-algae warning at Pattison Lake. Defer fishing for dinner until the county lifts the warning. WDFW continues to list public launch access.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
       "sourceUrls": [
@@ -134894,6 +134878,18 @@
         "washington-algae-home-discrepancy-dec12"
       ],
       "lastSampleDate": "2026-12-01"
+    },
+    "seasonalOverride": {
+      "score": null,
+      "from": "2026-12-12",
+      "through": "2026-12-19",
+      "checkedAt": "2026-12-12",
+      "sourceIds": [
+        "thurston-water-20261212",
+        "ecology-hab-site64-20261212",
+        "washington-algae-home-discrepancy-dec12"
+      ],
+      "reason": "Thurston County advises catch and release during the active toxic-algae warning at Pattison Lake. Defer fishing for dinner until the county lifts the warning."
     }
   },
   {

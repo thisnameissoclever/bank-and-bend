@@ -10,7 +10,7 @@
         "active": false,
         "checkedAt": "2026-12-12",
         "nextReviewAt": "2027-04-23",
-        "reason": "Rood Bridge Park remains open. The Marine Board lists the seasonal river launch closed, and the mapped fishing position uses that launch. A separate winter casting route has not been verified.",
+        "reason": "Rood Bridge Park remains open. The former fishing pin used the seasonal launch, which the Oregon State Marine Board lists as closed. A separate winter bank route still needs verification.",
         "sourceUrls": [
           "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
           "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park",
@@ -27,7 +27,7 @@
       "kind": "dinner-suitability",
       "availability": {
         "active": false,
-        "reason": "Thurston County still lists a toxic-algae warning and advises catch and release at Offutt Lake. Defer fishing for dinner until the county lifts the warning. The resort offers paid dock fishing under its posted rules.",
+        "reason": "Thurston County advises catch and release during the active toxic-algae warning at Offutt Lake. Defer fishing for dinner until the county lifts the warning. Offut Lake Resort offers paid dock fishing under its posted rules.",
         "checkedAt": "2026-12-12",
         "nextReviewAt": "2026-12-19",
         "sourceUrls": [
@@ -93,7 +93,7 @@
       "expectedRevision": 2,
       "availability": {
         "active": false,
-        "reason": "Columbia County lists Big Eddy open for fishing year-round. A legal day-use parking space and the usable winter connection to the riverbank still need verification.",
+        "reason": "Big Eddy Park is open year-round. The upper Nehalem River closes to all fishing September 1 through November 30. A legal day-use parking space and the winter walk to a usable bank still need verification.",
         "checkedAt": "2026-12-12",
         "nextReviewAt": "2026-12-19",
         "sourceUrls": [
@@ -148,6 +148,23 @@
           "https://www.estuarypartnership.org/locations/launch-point/vancouver-lake-wdfw-shore-launch",
           "https://wdfw.wa.gov/places-to-go/water-access-sites/vancouver-lake-1708",
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.71919%2C45.65993%2C-122.7144%2C45.66555&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=json"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "east-fork-cd-hale-road-bank",
+      "expectedRevision": 1,
+      "kind": "unverified-shore-access",
+      "availability": {
+        "active": false,
+        "reason": "The water-trail inventory shows a pedestrian-only sign on C.D. Hale Road and describes a vehicle exception for nonmotorized boaters. Legal parking for shore anglers and a public walk to dry footing still need verification.",
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2026-12-19",
+        "sourceUrls": [
+          "https://www.estuarypartnership.org/locations/launch-point/cd-hale-road-shore-launch",
+          "https://ridgefieldwa.us/DocumentCenter/View/437/Water-Trail-Report-PDF",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
         ]
       },
       "applied": false
