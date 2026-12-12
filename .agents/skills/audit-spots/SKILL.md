@@ -7,6 +7,8 @@ description: Audit all details of existing Bank & Bend locations, including pins
 
 Use `$audit-spots` to review existing access records.
 
+During a full update, return evidence, proposed research edits, and any revision-checked availability proposals to the coordinator. The coordinator owns publication, deployment verification, and shared availability writes. Follow the publication and write steps below when running this skill on its own.
+
 Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
 
 Read AGENTS.md and docs/{MIGRATION-STATUS,UPDATE-PROTOCOL,ACCESS,IMAGERY,SCORING}.md. Start from current main, production /api/corpus and /api/availability. Build a checklist keyed by every stable ID, including inactive and paid properties. Resume from a checkpoint, starting with outstanding IDs. A successful URL fetch alone does not complete a review.
@@ -18,5 +20,3 @@ Read AGENTS.md and docs/{MIGRATION-STATUS,UPDATE-PROTOCOL,ACCESS,IMAGERY,SCORING
 5. Check duplicate IDs, aliases, shared-water consistency, source links and review dates. Preserve journals, filters, reviews, sharing and schedules. Account for each ID as verified, corrected or incomplete with its exact blocker. Publish tested public research per protocol; verify changed public records.
 
 At every launch or launch-adjacent park, apply the boat-launch checklist in docs/ACCESS.md. Check for omitted fishing banks on both sides, even when one shore already has a record. Add distinct verified approaches and record the outcome of the others.
-
-When running within `$tw-refresh-fishing-research`, give the findings and proposed changes to the combined update for verification and publication.

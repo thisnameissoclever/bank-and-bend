@@ -7,6 +7,8 @@ description: Refresh stocking history, confirmed deliveries and scheduled plants
 
 Use `$refresh-stocking` to review confirmed releases and planned stocking.
 
+During a full update, return evidence, proposed research edits, and any revision-checked availability proposals to the coordinator. The coordinator owns publication, deployment verification, and shared availability writes. Follow the publication and write steps below when running this skill on its own.
+
 Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
 
 Read AGENTS.md, docs/STOCKING.md and docs/UPDATE-PROTOCOL.md. Start with the latest stocking audit. Generate the full list of already cited stocking and event URLs with `python scripts/research-sources.py stocking --state WA` and again with OR. Add `--spot ID` for a single access. Read each distinct water's sources once.
@@ -23,5 +25,3 @@ Read AGENTS.md, docs/STOCKING.md and docs/UPDATE-PROTOCOL.md. Start with the lat
 Inventory every existing stocked or planned water, including inactive, club-managed and river/canal entries. Sweep agency releases for matches to previously unlisted stocking at existing spots. Match county, waterbody, aliases and operator; two Turner Lakes are distinct. Group accesses only after matching the actual water.
 
 Retain historical batches. Deduplicate by water, date/window, species, size class and hatchery where available. Record quantity, life stage, source IDs and date precision. Never invent a delivery day for a reported week. Past plans stay scheduled until confirmed. Small fish do not immediately improve dinner prospects. Apply shared facts to every matching access. Report distinct waters and accesses reviewed, new batches, and failed sources separately. Follow the protocol's tests, deployment and production readback.
-
-When running within `$tw-refresh-fishing-research`, give the findings and proposed changes to the combined update for verification and publication.

@@ -13,11 +13,11 @@ Use T1 or T2 for research exploration, investigation, source analysis, judgments
 
 Read [AGENTS.md](../../../AGENTS.md), the [update protocol](../../../docs/UPDATE-PROTOCOL.md), and [migration status](../../../docs/MIGRATION-STATUS.md). Read current `main`, [the public corpus](../../../data/spots.json), and production `/api/corpus` and `/api/availability` on `bankandbend.com`. Record the baseline commit, lists of stable IDs by state, effective availability, the shared availability revision, and per-record revisions for proposed writes. Reconcile differences between the source and live records in the review inventory. If production is unreachable, continue source research and record which live facts remain unverified.
 
-Include every original ID in Washington and Oregon, including open, inactive, temporarily or seasonally closed, paid, and unresolved locations. Track candidate decisions as omissions research proceeds. Add each new spot ID to the same review inventory and take it through the same applicable checks. Adopt a new ID for a materially distinct access and retain the original ID when correcting an existing access or matching an alias.
+Include every original ID in Washington and Oregon, including open, inactive, temporarily or seasonally closed, paid, and unresolved locations. Before searching for omissions, list the in-scope counties and corridors in each state and the inventories to search there, including agency angling lists, boating inventories, land-manager trail maps, and paid fisheries where applicable. For each planned search, record the date, geographic bounds, source, and leads found, including zero results or the precise blocker. Reconcile both search passes against this list before reporting coverage. Track candidate decisions as omissions research proceeds. Add each new spot ID to the same review inventory and take it through the same applicable checks. Adopt a new ID for a materially distinct access and retain the original ID when correcting an existing access or matching an alias.
 
 ## Run the four existing procedures
 
-Read and apply all four specialist skills in both states. Carry their findings and proposed changes into one update. Each specialist supplies its evidence for the combined verification and publication.
+Read and apply all four specialist skills in both states. Carry their findings and proposed changes into one update. During a combined run, specialists collect evidence and prepare edits and availability proposals. The coordinator alone publishes the integrated research and applies authorized shared availability changes. Verify any prerequisite access correction in the deployed corpus before reopening its shared status.
 
 | Procedure | Required work |
 | --- | --- |
