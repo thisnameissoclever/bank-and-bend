@@ -3,6 +3,14 @@ name: refresh-stocking
 description: Refresh stocking history, confirmed deliveries and scheduled plants for existing Bank & Bend waters in Oregon and Washington.
 ---
 
+# TW Refresh Fish Stocking
+
+Use `$refresh-stocking` to review confirmed releases and planned stocking.
+
+During a full update, return evidence, proposed research edits, and any revision-checked availability proposals to the coordinator. The coordinator owns publication, deployment verification, and shared availability writes. Follow the publication and write steps below when running this skill on its own.
+
+Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
+
 Read AGENTS.md, docs/STOCKING.md and docs/UPDATE-PROTOCOL.md. Start with the latest stocking audit. Generate the full list of already cited stocking and event URLs with `python scripts/research-sources.py stocking --state WA` and again with OR. Add `--spot ID` for a single access. Read each distinct water's sources once.
 
 | Start here | What it establishes |

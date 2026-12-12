@@ -22,6 +22,10 @@ pnpm build
 
 Tests use an isolated PostgreSQL runtime and do not require production credentials.
 
+## Research maintenance
+
+Run `TW Refresh Bank & Bend Research` with `$tw-refresh-fishing-research` to review every existing access and search for omissions within the current Washington and Oregon coverage area.
+
 ## Deployment
 
 Vercel deploys the `main` branch. Set server environment variables from `.env.example` in Vercel. Run `node --experimental-strip-types scripts/migrate.mjs` against the target database before serving authenticated requests. Schema changes are additive and must preserve records and revisions.

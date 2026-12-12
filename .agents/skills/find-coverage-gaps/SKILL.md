@@ -3,9 +3,17 @@ name: find-coverage-gaps
 description: Find omitted Bank & Bend access points inside the existing Washington and Oregon coverage envelope without enlarging it.
 ---
 
+# TW Find Fishing Coverage Gaps
+
+Use `$find-coverage-gaps` to look for omitted bank access within the current coverage area.
+
+During a full update, return evidence, proposed research edits, and any revision-checked availability proposals to the coordinator. The coordinator owns publication, deployment verification, and shared availability writes. Follow the publication and write steps below when running this skill on its own.
+
+Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
+
 Read docs/COVERAGE.md, docs/ACCESS.md and the latest dated coverage inventory. Reuse the documented envelope, public screening origin and road-time method. Prioritize interior gaps within 90 minutes, then the existing outer range. Do not add another buffer merely because the last expansion used one. A drive filter is not a coverage polygon.
 
-Compare existing IDs, coordinates, aliases and unresolved/excluded leads with WDFW water-access sites, ODFW fishing inventories, Oregon Marine Board launches, parks, ports, utilities, land trusts, easements and paid operators. Use the source URLs in data/coverage-audit.json and prior expansion files. Search by corridor and county in all directions, including east and west along the Columbia. Check launches for a legal adjacent bank; distinguish a pier fishing the mainstem from access to a tributary. Run a second independent inventory across gaps.
+Compare existing IDs, coordinates, aliases and unresolved/excluded leads with WDFW water-access sites, ODFW fishing inventories, Oregon Marine Board launches, parks, ports, utilities, land trusts, easements and paid operators. Use the source URLs in data/coverage-audit.json and prior expansion files. Search by corridor and county in all directions, including east and west along the Columbia. Check launches for a legal adjacent bank; distinguish a pier fishing the mainstem from access to a tributary. Check land-manager trail maps and walk-in banks independently of boating inventories. Record the planned counties, corridors, and sources in each state. Run a second independent inventory across those areas, then reconcile every planned search with dated leads, zero results, or a specific blocker.
 
 For each lead, record included, duplicate, excluded or unresolved with a reason and evidence. Separate banks only if they offer materially different access. Verify keeper species, manager, legal parking, walk, dry casting position, rules, fees and imagery. Do not guess pins. Keep unresolved access inactive and explain it. Use the existing spot schema and stable IDs, assess every applicable score, and update coverage/access audits and research notes. Follow docs/UPDATE-PROTOCOL.md through tests and live readback.
 

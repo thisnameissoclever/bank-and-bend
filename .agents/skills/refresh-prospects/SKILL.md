@@ -3,6 +3,14 @@ name: refresh-prospects
 description: Reassess current-season keeper prospects and monthly profiles for every existing Bank & Bend fishing access.
 ---
 
+# TW Refresh Fishing Prospects
+
+Use `$refresh-prospects` to review current and monthly keeper prospects.
+
+During a full update, return evidence, proposed research edits, and any revision-checked availability proposals to the coordinator. The coordinator owns publication, deployment verification, and shared availability writes. Follow the publication and write steps below when running this skill on its own.
+
+Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
+
 Read docs/SCORING.md and docs/UPDATE-PROTOCOL.md. Enumerate every spot ID including null ratings and inactive locations. Check expiring overrides first. Use `python scripts/research-sources.py prospects --state OR` and WA for existing profile, override and stocking links. For a spot's wider evidence, use `all --spot ID` instead.
 
 Start with [WDFW Southwest bank and boat creel reports](https://wdfw.wa.gov/fishing/reports/creel/southwest), [WDFW stocking](https://wdfw.wa.gov/fishing/reports/stocking/trout-plants), [WA emergency rules](https://wdfw.wa.gov/fishing/regulations/emergency-rules), [ODFW regional reports](https://myodfw.com/recreation-report), [ODFW rule updates](https://myodfw.com/articles/regulation-updates), and [ODFW stocking](https://myodfw.com/fishing/species/trout/stocking-schedule). Follow saved hatchery, fishway, dam count and local angler sources. Check warmwater species separately using agency species guidance, seasonal patterns and dated catches. A salmon survey cannot measure perch catches.
