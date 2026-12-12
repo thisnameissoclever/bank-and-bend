@@ -14,7 +14,7 @@ export type SeasonalSpotLike={
 export type SeasonDate=string|Date;
 export type SeasonAssessment={
  score:number|null;
- basis:'recent'|'calendar'|'unknown';
+ basis:'advisory'|'recent'|'calendar'|'unknown';
  reason:string;
  asOf:string;
  reviewedAt:string|null;
@@ -80,7 +80,7 @@ export function seasonAssessment(spot:SeasonalSpotLike,date:SeasonDate=new Date(
   &&validSources(advisory.sourceIds)&&advisory.sourceIds.length>0
   &&advisory.sourceIds.every(id=>spot.sources?.some(source=>source.id===id))){
   return {
-   score:null,basis:'unknown',asOf,reviewedAt:advisory.checkedAt,sourceIds:[...advisory.sourceIds],
+   score:null,basis:'advisory',asOf,reviewedAt:advisory.checkedAt,sourceIds:[...advisory.sourceIds],
    reason:'The active water advisory recommends catch and release. Defer fishing for dinner until the issuing authority lifts that advice.',
   };
  }

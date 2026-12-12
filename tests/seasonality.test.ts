@@ -37,15 +37,18 @@ test('recent evidence overrides both boundary dates and then returns to the cale
  assert.equal(after.score,4);assert.equal(after.basis,'calendar');assert.equal(after.through,undefined);
 });
 test('only dated, sourced catch-and-release advice supersedes the seasonal assessment',()=>{
- const waterQuality={status:'active',mealAdvice:'catch-and-release',checkedAt:'2026-10-25',sourceIds:['meal-advisory']} satisfies NonNullable<SeasonalSpotLike['waterQuality']>;
+ const waterQuality={status:'active',mealAdvice:'catch-and-release',checkedAt:'2026-10-25',nextReviewAt:'2026-11-03',sourceIds:['meal-advisory']} satisfies NonNullable<SeasonalSpotLike['waterQuality']> & {nextReviewAt:string};
  const spot={seasonality:profile,seasonalOverride:override,waterQuality,sources:[{id:'meal-advisory',title:'Water advisory',url:'https://example.com/advisory'}]};
- assert.equal(seasonAssessment(spot,'2026-10-24').score,9);
- const first=seasonAssessment(spot,'2026-10-25');
- assert.equal(first.score,null);
- assert.equal(first.basis,'unknown');
- assert.equal(first.reviewedAt,'2026-10-25');
- assert.deepEqual(first.sourceIds,['meal-advisory']);
- assert.equal(seasonAssessment(spot,'2026-11-03').score,null);
+ assert.equal(seasonAssessment(spot,'2026-10-24').basis,'recent');
+ for(const date of ['2026-10-25',waterQuality.nextReviewAt,'2026-11-04']){
+  const assessment=seasonAssessment(spot,date);
+  assert.equal(assessment.score,null);
+  assert.equal(assessment.basis,'advisory');
+  assert.equal(assessment.reviewedAt,'2026-10-25');
+  assert.deepEqual(assessment.sourceIds,['meal-advisory']);
+  assert.equal(assessment.from,undefined);
+  assert.equal(assessment.through,undefined);
+ }
  for(const ordinary of [
   {...waterQuality,mealAdvice:undefined},
   {...waterQuality,status:'none-reported' as const},
@@ -54,7 +57,12 @@ test('only dated, sourced catch-and-release advice supersedes the seasonal asses
   {...waterQuality,sourceIds:[]},
   {...waterQuality,sourceIds:[' ']},
   {...waterQuality,sourceIds:['missing-advisory']},
- ])assert.equal(seasonAssessment({...spot,waterQuality:ordinary},'2026-11-03').score,4);
+ ]){
+  const assessment=seasonAssessment({...spot,waterQuality:ordinary},'2026-11-04');
+  assert.equal(assessment.score,4);
+  assert.equal(assessment.basis,'calendar');
+  assert.deepEqual(assessment.sourceIds,['fishery']);
+ }
 });
 test('explicit unknown ratings remain unknown even when another stored score exists',()=>{
  const months=[...profile.monthlyScores];months[9]=null;
