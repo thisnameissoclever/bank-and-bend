@@ -792,6 +792,191 @@
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13661039.71%2C5941732.24%2C-13660753.02%2C5941942.24&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
           "https://wdfw.wa.gov/fishing/locations/lowland-lakes/st.-clair-lake"
         ]
+      },
+      {
+        "id": "chinook-landing-north-beach",
+        "pinKind": "fishing",
+        "previousPin": {
+          "lat": 45.561882,
+          "lng": -122.44092,
+          "label": "Supported shore position at Chinook Landing north beach",
+          "confidence": "supported",
+          "notes": "From the west end car spaces, walk north along the park path and onto the gravel shoreline.",
+          "sourceIds": [
+            "odfw-local",
+            "chinook-manager-audit",
+            "audit-aerial-parking",
+            "audit-aerial-fishing"
+          ]
+        },
+        "evidence": "The old fishing marker is inland in the woods behind the north beach. A supported coordinate at the dry river edge still needs a centered or ground check.",
+        "imageExtent": {
+          "xmin": -13630279.36,
+          "ymin": 5710241.375541402,
+          "xmax": -13629958.59,
+          "ymax": 5710476.334458599,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "imageSize": [
+          628,
+          460
+        ],
+        "checkedAt": "2026-12-12",
+        "sourceUrls": [
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13630279.36%2C5710241.38%2C-13629958.59%2C5710476.33&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+          "https://www.oregonmetro.gov/places/chinook-landing-marine-park"
+        ]
+      },
+      {
+        "id": "hagg-a-bank",
+        "pinKind": "fishing",
+        "previousPin": {
+          "lat": 45.483895,
+          "lng": -123.212073,
+          "label": "Shore access: Hagg Lake Eagle Point A banks",
+          "confidence": "access audited",
+          "notes": "The old parking point was on the wooded access road. Corrected it to the Eagle Point paved lot. The county map and aerial establish a public route to the open bank north of the ramp.",
+          "sourceIds": [
+            "hagg-map",
+            "access-audit-20261028-30-source-1",
+            "access-audit-20261028-30-aerial",
+            "access-audit-20261028-30-aerial-wide"
+          ]
+        },
+        "evidence": "The saved point lands among trees above the exposed bank. Use the public Eagle Point route and choose only firm, reachable shoreline. An exact casting coordinate needs a separate check.",
+        "imageExtent": {
+          "xmin": -13716021.404478261,
+          "ymin": 5697792.690000001,
+          "xmax": -13715621.95552174,
+          "ymax": 5698085.280000001,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "imageSize": [
+          628,
+          460
+        ],
+        "checkedAt": "2026-12-12",
+        "sourceUrls": [
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13716021.40%2C5697792.69%2C-13715621.96%2C5698085.28&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+          "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf"
+        ]
+      },
+      {
+        "id": "or-mciver-upper-bank",
+        "pinKind": "fishing",
+        "previousPin": {
+          "lat": 45.29936,
+          "lng": -122.36094,
+          "label": "McIver upper ramp riverbank verified bank or fishing platform",
+          "confidence": "visually checked",
+          "notes": "The state-park map and current Marine Board report identify the upper launch. The former parking point was grass and the fishing point was inland trees. The corrected lot and dry gravel edge are connected through the public launch area.",
+          "sourceIds": [
+            "or-mciver-upper-bank-owner",
+            "or-mciver-upper-bank-audit-marine-board",
+            "or-mciver-upper-bank-audit-imagery-o"
+          ]
+        },
+        "evidence": "The mapped fishing point appears at or in the water beside the riffle. Keep to dry ground outside the ramp and use a verified stance before navigating to a bank coordinate.",
+        "imageExtent": {
+          "xmin": -13621285.207347825,
+          "ymin": 5668603.839999999,
+          "xmax": -13620971.862652173,
+          "ymax": 5668833.359999999,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "imageSize": [
+          628,
+          460
+        ],
+        "checkedAt": "2026-12-12",
+        "sourceUrls": [
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13621285.20%2C5668603.84%2C-13620971.87%2C5668833.36&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        ]
+      },
+      {
+        "id": "or-oswego-bank",
+        "pinKind": "fishing",
+        "previousPin": {
+          "lat": 45.41761,
+          "lng": -122.66375,
+          "label": "Approximate Lower Millennium public concrete platform access",
+          "confidence": "approximate supported shore access",
+          "notes": "Use public downtown parking and the signed pedestrian route to Lower Millennium Plaza beside N State Street, immediately north of Lakeshore Inn. The pin marks the public lower concrete platform approach within the mapped park. Follow the short steps to a dry casting position, keeping the shared lake-entry route clear. Do not enter hotel parking or private marina slips.",
+          "sourceIds": [
+            "nav-20261101-or-oswego-bank-0",
+            "nav-20261101-or-oswego-bank-1",
+            "nav-20261101-or-oswego-bank-2",
+            "nav-20261101-or-oswego-bank-3",
+            "nav-20261101-or-oswego-bank-image"
+          ]
+        },
+        "evidence": "The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match.",
+        "imageExtent": {
+          "xmin": -13655009.539999995,
+          "ymin": 5687401.9884076435,
+          "xmax": -13654722.839999996,
+          "ymax": 5687611.991592356,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "imageSize": [
+          628,
+          460
+        ],
+        "checkedAt": "2026-12-12",
+        "sourceUrls": [
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13655009.54%2C5687401.99%2C-13654722.84%2C5687611.99&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+          "https://www.ci.oswego.or.us/citymanager/oswego-lake"
+        ]
+      },
+      {
+        "id": "or-wilsonville-pond-bank",
+        "pinKind": "parking",
+        "previousPin": {
+          "lat": 45.264984,
+          "lng": -122.782712,
+          "label": "Wilsonville Pond bank openings public parking",
+          "confidence": "visually checked",
+          "notes": "Reach the pond on Boones Ferry Road from Charbonneau or Arndt Road. Use the small off-road public pond pull-in, then follow the bank path to an opening. Do not stop on I-5 or drive through the barriers onto pond land.",
+          "sourceIds": [
+            "or-wilsonville-pond-bank-owner",
+            "or-wilsonville-pond-bank-audit-marine-board",
+            "or-wilsonville-pond-bank-audit-source-1",
+            "or-wilsonville-pond-bank-audit-imagery-o"
+          ]
+        },
+        "evidence": "The old point is beside the frontage road on an unmarked narrow verge. Verify signed off-road public parking before using coordinate directions.",
+        "imageExtent": {
+          "xmin": -13668252.329999996,
+          "ymin": 5663229.708407644,
+          "xmax": -13667965.629999997,
+          "ymax": 5663439.711592357,
+          "spatialReference": {
+            "wkid": 102100,
+            "latestWkid": 3857
+          }
+        },
+        "imageSize": [
+          628,
+          460
+        ],
+        "checkedAt": "2026-12-12",
+        "sourceUrls": [
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13668252.33%2C5663229.71%2C-13667965.63%2C5663439.71&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+          "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland"
+        ]
       }
     ],
     "scope": "Partial research refresh. Original audits and older inspections retain their original scope and dates."

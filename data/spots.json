@@ -3491,6 +3491,22 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The schedule associates this row with HENRY HAGG LK in the Willamette / Clackamas area."
+      },
+      {
+        "id": "or-20261212-oha-fish-meals",
+        "title": "Oregon fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal advice and named-water advisories."
+      },
+      {
+        "id": "or-20261212-oha-bass",
+        "title": "Oregon statewide bass advisory",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mercury-in-bass-faqs.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal limits and population guidance."
       }
     ],
     "parking": {
@@ -3574,7 +3590,8 @@
       "2026-11-26 stocking finding: Added the November 23-27 plan for 190 brood trout. The current report does not expressly confirm delivery, so the entry remains scheduled.",
       "2026-11-27: OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Henry Hagg Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status."
+      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status.",
+      "2026-12-12: Applied OHA’s statewide bass consumption guidance. The November 27 recreational review remains documented under its original source."
     ],
     "ratingBasis": "Subjective fit estimate for bank fishing, assessed 2026-10-24. Reasons are interpretations to reconsider on every update, not objective facts.",
     "updateProtocol": "Re-open owner access notices, regulations, emergency changes, stocking delivery evidence and advisories. Look for at least one additional relevant source type, compare conflicting evidence, and reconsider every score rather than carrying reasoning forward as fact.",
@@ -3868,16 +3885,18 @@
       ]
     },
     "waterQuality": {
-      "status": "none-found",
-      "summary": "OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2026-12-04",
-      "nextReviewAction": "Check the named water and local manager for a later sample, posting or restriction.",
+      "status": "active",
+      "summary": "OHA’s statewide mercury advisory recommends up to six bass meals per month for the general public. It recommends up to two for children under six and people who are pregnant, might become pregnant, or are nursing.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "nextReviewAction": "Check the named water for newer recreational sampling and keep current bass meal guidance.",
       "sourceIds": [
-        "check-1127-1ac7f370d"
+        "check-1127-1ac7f370d",
+        "or-20261212-oha-fish-meals",
+        "or-20261212-oha-bass"
       ],
       "category": "fish-consumption",
-      "limitation": "The OHA record concerns recreational exposure. It does not establish testing at this bank today."
+      "limitation": "The November 27 review records an earlier recreational toxin result below the guideline. A current bank-specific sample remains unavailable."
     }
   },
   {
@@ -16470,6 +16489,22 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The schedule associates this row with TRILLIUM LK in the Willamette / The Dalles area."
+      },
+      {
+        "id": "or-20261212-trillium-lake-dam-bank-status",
+        "title": "Current manager or fishery status",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The Marine Board reports that Trillium Lake boating access remains open through December 1."
+      },
+      {
+        "id": "or-20261212-trillium-winter-map",
+        "title": "Mount Hood National Forest winter map",
+        "url": "https://www.fs.usda.gov/media/158201",
+        "checkedAt": "2026-12-12",
+        "kind": "map",
+        "supports": "Shows the separate Sno-Park winter approach."
       }
     ],
     "parking": {
@@ -16515,9 +16550,9 @@
     },
     "accessNotes": "Day use is listed open through December 1, sunrise to sunset. The day-use pass is $10; winter access differs when the road closes.",
     "currentStatus": {
-      "label": "restricted",
-      "summary": "The official day-use page lists the site open for October 24 within its seasonal schedule. Mountain snow and road gates can change access. The October 24 state advisory list contains no notice for this water. Recent local toxin sampling was not established.",
-      "checkedAt": "2026-10-24"
+      "label": "Seasonal dam parking unavailable",
+      "summary": "The mapped day-use vehicle approach closed for winter after December 1. The separate Sno-Park approach needs its own confirmed walk and casting position.",
+      "checkedAt": "2026-12-12"
     },
     "retentionNotes": "Oregon license required. Under the current Willamette lake rules, keep up to five trout daily, minimum 8 inches, with only one over 20 inches. Bait and conventional lures are allowed. The October 24 update check found no Trillium-specific change.",
     "seasonNotes": "The June 10 agency report records over 6,000 rainbows already stocked. The secondary plant index lists August 24. Current October bank catch rates and fish sizes remain uncertain.",
@@ -16547,7 +16582,8 @@
       "2026-11-19 stocking review: Rechecked the ODFW water-specific schedule and current regional recreation report for Trillium Lake. Plans remain scheduled unless the report expressly confirms stocking. Missing rows do not prove fish are absent. Access, advisory and availability dates are unchanged. See docs/research/2026-11-19-stocking.md.",
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Trillium Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Trillium Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-12 stocking review. Added 3 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status."
+      "2026-12-12 stocking review. Added 3 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status.",
+      "2026-12-12: The Marine Board gives December 1 as the seasonal launch end. The Forest Service winter map identifies a separate Sno-Park approach that needs its own parking-to-bank review."
     ],
     "overallReason": "A repeatedly stocked trout lake with legal fish, larger trout in its established stocking program and accessible deeper water near the dam gives this bank a strong meal-fish case. Bait, spinners and spoons fit the fishery. The open lake-facing dam has several casting positions and offers more separation than one dock. Sightseeing and fishing crowds can occupy those positions on pleasant weekends.",
     "availability": {
@@ -26940,6 +26976,22 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries."
+      },
+      {
+        "id": "or-20261212-chinook-landing-north-beach-imagery",
+        "title": "December aerial position review",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13630279.36%2C5710241.38%2C-13629958.59%2C5710476.33&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+        "checkedAt": "2026-12-12",
+        "kind": "map",
+        "supports": "The parking marker lies at the edge of the large striped lot. The fishing marker is in the wooded strip landward of the gravel fringe. Follow up for a clear route and dry gravel location."
+      },
+      {
+        "id": "or-20261212-chinook-landing-north-beach-manager",
+        "title": "Land manager access",
+        "url": "https://www.oregonmetro.gov/places/chinook-landing-marine-park",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Metro documents public park access. The aerial separates the inland marker from the open Columbia beach."
       }
     ],
     "parking": {
@@ -26955,28 +27007,18 @@
         "audit-aerial-fishing"
       ]
     },
-    "fishing": {
-      "lat": 45.561882,
-      "lng": -122.44092,
-      "label": "Supported shore position at Chinook Landing north beach",
-      "confidence": "supported",
-      "notes": "From the west end car spaces, walk north along the park path and onto the gravel shoreline.",
-      "sourceIds": [
-        "odfw-local",
-        "chinook-manager-audit",
-        "audit-aerial-parking",
-        "audit-aerial-fishing"
-      ]
-    },
+    "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Fresh Esri aerial exports inspected at each original parking and fishing point, cross-checked with manager maps and access descriptions. Corrections were placed on visible land using the export extent.",
-      "notes": "The former parking pin was among trailer-oriented spaces. Move it to the west end car-parking area; select a dry shoreline opening away from launch lanes.",
+      "notes": "The parking marker lies at the edge of the large striped lot. The fishing marker is in the wooded strip landward of the gravel fringe. Follow up for a clear route and dry gravel location. The old fishing marker is inland in the woods behind the north beach. A supported coordinate at the dry river edge still needs a centered or ground check. The aerial capture date is unknown.",
       "sourceIds": [
         "odfw-local",
         "chinook-manager-audit",
         "audit-aerial-parking",
-        "audit-aerial-fishing"
+        "audit-aerial-fishing",
+        "or-20261212-chinook-landing-north-beach-imagery",
+        "or-20261212-chinook-landing-north-beach-manager"
       ]
     },
     "walk": {
@@ -27011,7 +27053,8 @@
       "2026-10-31 privacy review: Judgment: the north beach has a strip of trees between the shore and parking complex, which interrupts some inland views. The narrow public bank remains exposed to walkers along the water and frequent launch traffic, with only moderate visual separation. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The public north-beach approach remains supported. The Marine Board reports intermittent ramp/dock maintenance October 27-November 13; keep clear of the work area. That notice does not close the separate north beach.",
-      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank."
+      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
+      "2026-12-12: The old fishing marker is inland in the woods behind the north beach. A supported coordinate at the dry river edge still needs a centered or ground check."
     ],
     "checkedAt": "2026-10-28",
     "seasonalCheckedAt": "2026-10-27",
@@ -27064,21 +27107,24 @@
     },
     "accessAudit": {
       "status": "supported",
-      "checkedAt": "2026-10-28",
-      "summary": "Metro public parking and the north shoreline provide a continuous bank route.",
+      "checkedAt": "2026-12-12",
+      "summary": "Metro documents public park access. The aerial separates the inland marker from the open Columbia beach.",
       "parkingVerified": true,
-      "fishingVerified": true,
+      "fishingVerified": false,
       "routeVerified": true,
       "sourceIds": [
         "odfw-local",
         "chinook-manager-audit",
         "audit-aerial-parking",
-        "audit-aerial-fishing"
+        "audit-aerial-fishing",
+        "or-20261212-chinook-landing-north-beach-imagery",
+        "or-20261212-chinook-landing-north-beach-manager"
       ],
       "findings": [
         "The former parking pin was among trailer-oriented spaces. Move it to the west end car-parking area; select a dry shoreline opening away from launch lanes.",
         "From the west end car spaces, walk north along the park path and onto the gravel shoreline.",
-        "Open 4:30 a.m. to sunset. Cars use either end of the lot; the central spaces serve trailers and buses. Keep all launch lanes clear."
+        "Open 4:30 a.m. to sunset. Cars use either end of the lot; the central spaces serve trailers and buses. Keep all launch lanes clear.",
+        "The old fishing marker is inland in the woods behind the north beach. A supported coordinate at the dry river edge still needs a centered or ground check."
       ]
     },
     "privacyReview": {
@@ -27097,7 +27143,10 @@
       "physicalSpaceScore": 8,
       "physicalSpaceReason": "The beach offers room to separate beyond launch activity, though popular fishing periods can fill easy entries."
     },
-    "fishingBackground": "A documented bank-salmon location offers seasonal dinner opportunity, with current reach rules controlling retention."
+    "fishingBackground": "A documented bank-salmon location offers seasonal dinner opportunity, with current reach rules controlling retention.",
+    "pinGaps": {
+      "fishing": "The old fishing marker is inland in the woods behind the north beach. A supported coordinate at the dry river edge still needs a centered or ground check."
+    }
   },
   {
     "id": "rooster-rock-slough-bank",
@@ -27584,6 +27633,14 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "Read current advisory-status records, including Blue Lake, Clackamas Cove, Oswego Lake and the lifted Portland Willamette precaution. Absence of a named record does not establish recent testing or clearance."
+      },
+      {
+        "id": "or-20261212-lewis-clark-sandy-north-bank-parking",
+        "title": "Published park parking policy",
+        "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=116",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The manager identifies the park and requires a day-use parking permit."
       }
     ],
     "parking": {
@@ -27627,7 +27684,7 @@
       ],
       "description": "From the park lot, follow the river access path toward the ramp and turn north along the bank."
     },
-    "accessNotes": "Do not cross or walk along the railroad. The selected bank lies between the railroad and I-84.",
+    "accessNotes": "A state day-use parking permit is required. Follow the park path to the bank between the railroad and I-84. Stay off and away from the railroad tracks.",
     "currentStatus": {
       "label": "Public bank candidate",
       "summary": "Access and rules reviewed October 27, 2026. Read the dated limitations and latest agency notices before leaving.",
@@ -27651,7 +27708,8 @@
       "2026-10-30: Reviewed the agency run pattern and the dated same-river catch report. Applied a temporary 6 consistent with the existing Dabney estimate; retained annual scores and the original report-age limit.",
       "2026-10-31 privacy review: Judgment: the lower Sandy bank is near the bridge, launch and easy park entrance. Trees screen parts of the approach, but the shared beach and short access route leave you readily visible to paddlers, swimmers and nearby anglers. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Judgment: the October 31 Sandy report describes fair middle-river and fair-to-good upper-river fishing after a rise in flow, with most lower-river coho moving upstream. This supports moderate expectations at the lower public banks. It is a river report, with no catch-per-bank-angler sample for this access.",
-      "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance."
+      "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
+      "2026-12-12: Oregon State Parks lists a day-use parking permit. The mapped bank uses the park approach on the river side of the railroad corridor."
     ],
     "checkedAt": "2026-10-28",
     "seasonalCheckedAt": "2026-11-05",
@@ -69907,6 +69965,14 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "Identifies the seasonal launch as the park’s Tualatin River entry."
+      },
+      {
+        "id": "or-20261212-rood-seasonal-launch",
+        "title": "City of Hillsboro Rood Bridge Park",
+        "url": "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Seasonal launch schedule and public park access."
       }
     ],
     "parking": {
@@ -69976,7 +70042,8 @@
       "2026-10-31 privacy review: Judgment: The launch is immediately beside Rood Bridge and a small river parking area. Vegetation screens the wider park, but launch users, nearby bridge users, and paddlers can see the compact ramp margin directly. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-04: The Marine Board lists Rood Bridge boating access closed. Hillsboro identifies this seasonal launch as the only public river entry in the park. The mapped fishing position uses that launch. A separate winter bank route has not been established.",
-      "2026-12-12 access notice. Rood Bridge Park remains open. The mapped fishing position uses the seasonal river launch, which the Marine Board lists as closed. A separate winter casting route has not been verified."
+      "2026-12-12 access notice. Rood Bridge Park remains open. The mapped fishing position uses the seasonal river launch, which the Marine Board lists as closed. A separate winter casting route has not been verified.",
+      "2026-12-12: Rood Bridge Park remains open. The Marine Board lists the seasonal river launch closed, and the mapped fishing position uses that launch. A separate winter casting route has not been verified."
     ],
     "overallReason": "A quiet wooded bend with a compact paved ramp. Crappie provide the main keeper chance; the park's large footprint does not mean continuous open riverbank.",
     "checkedAt": "2026-10-27",
@@ -70007,14 +70074,16 @@
       "reviewedAt": "2026-10-30"
     },
     "availability": {
-      "active": true,
-      "reason": "Public access and a lawful keeper opportunity are supported by the cited sources.",
-      "checkedAt": "2026-10-27",
-      "nextReviewAt": "2026-11-10",
+      "active": false,
+      "reason": "Rood Bridge Park remains open. The Marine Board lists the seasonal river launch closed, and the mapped fishing position uses that launch. A separate winter casting route has not been verified.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2027-04-23",
       "sourceUrls": [
-        "https://tualatinwatertrail.org/access-site/rood-bridge-park/",
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://tualatinvalley.tu.org/about-us/area-fishing/"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park",
+        "https://www.accesstrails.org/overview/rood-bridge/maintenance",
+        "https://www.hillsboro-oregon.gov/Home/Components/News/News/15564/4300",
+        "https://www.hillsboro-oregon.gov/home/showpublisheddocument/2071/638563131870170000"
       ]
     },
     "waterQuality": {
@@ -73500,23 +73569,23 @@
     ],
     "description": "Openings around the wooded Eagle Point peninsula offer stocked trout and warmwater fish, with room to leave the launch crowd.",
     "scores": {
-      "seclusion": 8,
+      "seclusion": 5,
       "bankQuantity": 8,
-      "bankQuality": 8,
+      "bankQuality": null,
       "accessEase": 8,
       "waterManageability": 9,
       "scenery": 9,
-      "evidence": 9,
+      "evidence": 7,
       "seasonalProspects": 8
     },
     "scoreReasons": {
-      "seclusion": "Judgment: the selected Eagle Point opening is recessed against a wooded peninsula, with substantial tree cover between the bank and the parking and picnic area. Separate openings let anglers spread out without sharing the same sightline, giving a strong practical chance of fishing out of view of most land visitors.",
+      "seclusion": "The exposed drawdown bench is visible from the ramp and across the cove.",
       "bankQuantity": "The peninsula trail connects several usable bank sections beyond the launch apron.",
-      "bankQuality": "Open casting lanes exist at the chosen entry; the description identifies vegetation and footing limits.",
+      "bankQuality": "The stored position is above the exposed bank. Current slope and footing where a person can cast still need verification.",
       "accessEase": "From the Eagle Point lot, walk north beside the boat ramp onto the exposed public bank. Continue toward the water on firm ground; autumn drawdown can lengthen the walk.",
       "waterManageability": "At this near-bank position, a light weighted rig or float should remain controllable in ordinary flows. Boat wakes and high runoff can change that.",
       "scenery": "The rating reflects the visible river, trees and surrounding development.",
-      "evidence": "Manager access information, the fishing inventory and inspected imagery support this candidate. Its scores remain judgments that can change with experience.",
+      "evidence": "County maps support public parking and an established bank approach. The current dry casting position and drawdown footing remain unresolved.",
       "seasonalProspects": "Stocked trout and resident smallmouth, crappie and perch give this bank more than one useful season. Cool spring and autumn water brings trout within bank range; summer shifts the emphasis toward warmwater fish."
     },
     "sources": [
@@ -73720,6 +73789,38 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The schedule associates this row with HENRY HAGG LK in the Willamette / Clackamas area."
+      },
+      {
+        "id": "or-20261212-hagg-a-bank-imagery",
+        "title": "December aerial position review",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13716021.40%2C5697792.69%2C-13715621.96%2C5698085.28&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+        "checkedAt": "2026-12-12",
+        "kind": "map",
+        "supports": "The parking marker is in a paved ramp lot. A closer view places the fishing marker inside the tree edge inland of the drawdown bank, apart from the open shoreline named in the directions. Check the exact stance and the water level."
+      },
+      {
+        "id": "or-20261212-hagg-a-bank-manager",
+        "title": "Land manager access",
+        "url": "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The county map confirms parking and the trail at Eagle Point. The stored fishing point falls inside the tree edge above the drawdown bank."
+      },
+      {
+        "id": "or-20261212-oha-fish-meals",
+        "title": "Oregon fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal advice and named-water advisories."
+      },
+      {
+        "id": "or-20261212-oha-bass",
+        "title": "Oregon statewide bass advisory",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mercury-in-bass-faqs.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal limits and population guidance."
       }
     ],
     "parking": {
@@ -73735,28 +73836,18 @@
         "access-audit-20261028-30-aerial-wide"
       ]
     },
-    "fishing": {
-      "lat": 45.483895,
-      "lng": -123.212073,
-      "label": "Shore access: Hagg Lake Eagle Point A banks",
-      "confidence": "access audited",
-      "notes": "The old parking point was on the wooded access road. Corrected it to the Eagle Point paved lot. The county map and aerial establish a public route to the open bank north of the ramp.",
-      "sourceIds": [
-        "hagg-map",
-        "access-audit-20261028-30-source-1",
-        "access-audit-20261028-30-aerial",
-        "access-audit-20261028-30-aerial-wide"
-      ]
-    },
+    "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery exported with actual image bounds, plus the cited manager maps and access descriptions.",
-      "notes": "The old parking point was on the wooded access road. Corrected it to the Eagle Point paved lot. The county map and aerial establish a public route to the open bank north of the ramp. Imagery capture date was unavailable; this is a layout check.",
+      "notes": "The parking marker is in a paved ramp lot. A closer view places the fishing marker inside the tree edge inland of the drawdown bank, apart from the open shoreline named in the directions. Check the exact stance and the water level. The saved point lands among trees above the exposed bank. Use the public Eagle Point route and choose only firm, reachable shoreline. An exact casting coordinate needs a separate check. The aerial capture date is unknown.",
       "sourceIds": [
         "hagg-map",
         "access-audit-20261028-30-source-1",
         "access-audit-20261028-30-aerial",
-        "access-audit-20261028-30-aerial-wide"
+        "access-audit-20261028-30-aerial-wide",
+        "or-20261212-hagg-a-bank-imagery",
+        "or-20261212-hagg-a-bank-manager"
       ]
     },
     "walk": {
@@ -73800,7 +73891,10 @@
       "2026-11-26 stocking finding: Added the November 23-27 plan for 190 brood trout. The current report does not expressly confirm delivery, so the entry remains scheduled.",
       "2026-11-27: OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Henry Hagg Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status."
+      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status.",
+      "2026-12-12: Applied OHA’s statewide bass consumption guidance. The November 27 recreational review remains documented under its original source.",
+      "2026-12-12: Revised privacy and research confidence for the exposed bench. Casting quality is unknown pending a dry footing check. The physical-space judgment retains its October basis.",
+      "2026-12-12: The saved point lands among trees above the exposed bank. Use the public Eagle Point route and choose only firm, reachable shoreline. An exact casting coordinate needs a separate check."
     ],
     "overallReason": "Openings around the wooded Eagle Point peninsula offer stocked trout and warmwater fish, with room to leave the launch crowd.",
     "checkedAt": "2026-10-27",
@@ -73841,48 +73935,56 @@
       ]
     },
     "waterQuality": {
-      "status": "none-found",
-      "summary": "OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2026-12-04",
-      "nextReviewAction": "Check the named water and local manager for a later sample, posting or restriction.",
+      "status": "active",
+      "summary": "OHA’s statewide mercury advisory recommends up to six bass meals per month for the general public. It recommends up to two for children under six and people who are pregnant, might become pregnant, or are nursing.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "nextReviewAction": "Check the named water for newer recreational sampling and keep current bass meal guidance.",
       "sourceIds": [
-        "check-1127-1ac7f370d"
+        "check-1127-1ac7f370d",
+        "or-20261212-oha-fish-meals",
+        "or-20261212-oha-bass"
       ],
       "category": "fish-consumption",
-      "limitation": "The OHA record concerns recreational exposure. It does not establish testing at this bank today."
+      "limitation": "The November 27 review records an earlier recreational toxin result below the guideline. A current bank-specific sample remains unavailable."
     },
     "accessAudit": {
       "status": "supported",
-      "checkedAt": "2026-10-28",
-      "summary": "The old parking point was on the wooded access road. Corrected it to the Eagle Point paved lot. The county map and aerial establish a public route to the open bank north of the ramp.",
+      "checkedAt": "2026-12-12",
+      "summary": "The county map confirms parking and the trail at Eagle Point. The stored fishing point falls inside the tree edge above the drawdown bank.",
       "parkingVerified": true,
-      "fishingVerified": true,
+      "fishingVerified": false,
       "routeVerified": true,
       "sourceIds": [
         "hagg-map",
         "access-audit-20261028-30-source-1",
         "access-audit-20261028-30-aerial",
-        "access-audit-20261028-30-aerial-wide"
+        "access-audit-20261028-30-aerial-wide",
+        "or-20261212-hagg-a-bank-imagery",
+        "or-20261212-hagg-a-bank-manager"
       ],
       "findings": [
         "The old parking point was on the wooded access road. Corrected it to the Eagle Point paved lot. The county map and aerial establish a public route to the open bank north of the ramp.",
-        "parking pin corrected"
+        "parking pin corrected",
+        "The saved point lands among trees above the exposed bank. Use the public Eagle Point route and choose only firm, reachable shoreline. An exact casting coordinate needs a separate check."
       ]
     },
     "privacyReview": {
-      "checkedAt": "2026-10-31",
+      "checkedAt": "2026-12-12",
       "sourceIds": [
         "privacy-layout-20261031",
         "hagg-map",
         "access-audit-20261028-30-source-1",
         "access-audit-20261028-30-aerial",
         "access-audit-20261028-30-aerial-wide",
-        "privacy-hagg-amenities-20261031"
+        "privacy-hagg-amenities-20261031",
+        "or-20261212-hagg-a-bank-imagery",
+        "or-20261212-hagg-a-bank-manager"
       ],
       "limitations": [
         "A walker entering this same opening or a nearby boat can still see you. Drawdown can move the waterline farther from the wooded screen.",
-        "The rating estimates ordinary privacy from the observed bank layout; it does not require complete invisibility."
+        "The rating estimates ordinary privacy from the observed bank layout; it does not require complete invisibility.",
+        "Aerials show likely sightlines. Current visitor frequency and the dry standing position still need a ground check. The October physical-separation estimate remains the basis for the cap."
       ],
       "physicalSpaceScore": 8,
       "physicalSpaceReason": "Walking around the peninsula spreads anglers across multiple openings; the ramp itself is busier."
@@ -74107,6 +74209,9 @@
           "notes": "ODFW water-specific schedule. Dates and amounts may change."
         }
       ]
+    },
+    "pinGaps": {
+      "fishing": "The saved point lands among trees above the exposed bank. Use the public Eagle Point route and choose only firm, reachable shoreline. An exact casting coordinate needs a separate check."
     }
   },
   {
@@ -74345,6 +74450,22 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The schedule associates this row with HENRY HAGG LK in the Willamette / Clackamas area."
+      },
+      {
+        "id": "or-20261212-oha-fish-meals",
+        "title": "Oregon fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal advice and named-water advisories."
+      },
+      {
+        "id": "or-20261212-oha-bass",
+        "title": "Oregon statewide bass advisory",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mercury-in-bass-faqs.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal limits and population guidance."
       }
     ],
     "parking": {
@@ -74422,7 +74543,8 @@
       "2026-11-26 stocking finding: Added the November 23-27 plan for 190 brood trout. The current report does not expressly confirm delivery, so the entry remains scheduled.",
       "2026-11-27: OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Henry Hagg Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status."
+      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status.",
+      "2026-12-12: Applied OHA’s statewide bass consumption guidance. The November 27 recreational review remains documented under its original source."
     ],
     "overallReason": "A fishing pier, broad points and shoreline paths make C Ramp one of the lake's most flexible bank accesses.",
     "checkedAt": "2026-10-27",
@@ -74463,16 +74585,18 @@
       ]
     },
     "waterQuality": {
-      "status": "none-found",
-      "summary": "OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2026-12-04",
-      "nextReviewAction": "Check the named water and local manager for a later sample, posting or restriction.",
+      "status": "active",
+      "summary": "OHA’s statewide mercury advisory recommends up to six bass meals per month for the general public. It recommends up to two for children under six and people who are pregnant, might become pregnant, or are nursing.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "nextReviewAction": "Check the named water for newer recreational sampling and keep current bass meal guidance.",
       "sourceIds": [
-        "check-1127-1ac7f370d"
+        "check-1127-1ac7f370d",
+        "or-20261212-oha-fish-meals",
+        "or-20261212-oha-bass"
       ],
       "category": "fish-consumption",
-      "limitation": "The OHA record concerns recreational exposure. It does not establish testing at this bank today."
+      "limitation": "The November 27 review records an earlier recreational toxin result below the guideline. A current bank-specific sample remains unavailable."
     },
     "accessAudit": {
       "status": "supported",
@@ -74973,6 +75097,22 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The schedule associates this row with HENRY HAGG LK in the Willamette / Clackamas area."
+      },
+      {
+        "id": "or-20261212-oha-fish-meals",
+        "title": "Oregon fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal advice and named-water advisories."
+      },
+      {
+        "id": "or-20261212-oha-bass",
+        "title": "Oregon statewide bass advisory",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mercury-in-bass-faqs.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal limits and population guidance."
       }
     ],
     "parking": {
@@ -75053,7 +75193,8 @@
       "2026-11-26 stocking finding: Added the November 23-27 plan for 190 brood trout. The current report does not expressly confirm delivery, so the entry remains scheduled.",
       "2026-11-27: OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Henry Hagg Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status."
+      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status.",
+      "2026-12-12: Applied OHA’s statewide bass consumption guidance. The November 27 recreational review remains documented under its original source."
     ],
     "overallReason": "A sloping public bank near the north end of Scoggins Dam gives trout and smallmouth access close to parking.",
     "checkedAt": "2026-10-27",
@@ -75094,16 +75235,18 @@
       ]
     },
     "waterQuality": {
-      "status": "none-found",
-      "summary": "OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2026-12-04",
-      "nextReviewAction": "Check the named water and local manager for a later sample, posting or restriction.",
+      "status": "active",
+      "summary": "OHA’s statewide mercury advisory recommends up to six bass meals per month for the general public. It recommends up to two for children under six and people who are pregnant, might become pregnant, or are nursing.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "nextReviewAction": "Check the named water for newer recreational sampling and keep current bass meal guidance.",
       "sourceIds": [
-        "check-1127-1ac7f370d"
+        "check-1127-1ac7f370d",
+        "or-20261212-oha-fish-meals",
+        "or-20261212-oha-bass"
       ],
       "category": "fish-consumption",
-      "limitation": "The OHA record concerns recreational exposure. It does not establish testing at this bank today."
+      "limitation": "The November 27 review records an earlier recreational toxin result below the guideline. A current bank-specific sample remains unavailable."
     },
     "accessAudit": {
       "status": "supported",
@@ -75599,6 +75742,22 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The schedule associates this row with HENRY HAGG LK in the Willamette / Clackamas area."
+      },
+      {
+        "id": "or-20261212-oha-fish-meals",
+        "title": "Oregon fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal advice and named-water advisories."
+      },
+      {
+        "id": "or-20261212-oha-bass",
+        "title": "Oregon statewide bass advisory",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mercury-in-bass-faqs.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Statewide bass meal limits and population guidance."
       }
     ],
     "parking": {
@@ -75676,7 +75835,8 @@
       "2026-11-26 stocking finding: Added the November 23-27 plan for 190 brood trout. The current report does not expressly confirm delivery, so the entry remains scheduled.",
       "2026-11-27: OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Henry Hagg Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status."
+      "2026-12-12 stocking review. Added 13 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status.",
+      "2026-12-12: Applied OHA’s statewide bass consumption guidance. The November 27 recreational review remains documented under its original source."
     ],
     "overallReason": "Easy parking beside open coves and rocky dam-side water. A practical bank choice for trout, with smallmouth and panfish alternatives.",
     "checkedAt": "2026-10-27",
@@ -75717,16 +75877,18 @@
       ]
     },
     "waterQuality": {
-      "status": "none-found",
-      "summary": "OHA lists Henry Hagg Lake below its human recreational guideline, with toxin reported as non-detect.",
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2026-12-04",
-      "nextReviewAction": "Check the named water and local manager for a later sample, posting or restriction.",
+      "status": "active",
+      "summary": "OHA’s statewide mercury advisory recommends up to six bass meals per month for the general public. It recommends up to two for children under six and people who are pregnant, might become pregnant, or are nursing.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "nextReviewAction": "Check the named water for newer recreational sampling and keep current bass meal guidance.",
       "sourceIds": [
-        "check-1127-1ac7f370d"
+        "check-1127-1ac7f370d",
+        "or-20261212-oha-fish-meals",
+        "or-20261212-oha-bass"
       ],
       "category": "fish-consumption",
-      "limitation": "The OHA record concerns recreational exposure. It does not establish testing at this bank today."
+      "limitation": "The November 27 review records an earlier recreational toxin result below the guideline. A current bank-specific sample remains unavailable."
     },
     "accessAudit": {
       "status": "supported",
@@ -81026,6 +81188,14 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries."
+      },
+      {
+        "id": "or-20261212-columbia-mayger-bank-status",
+        "title": "Current manager or fishery status",
+        "url": "https://www.columbiacountyor.gov/media/Board/BOC/BOC%20Hearings/11-2024%20In%20the%20Matter%20of%20the%20Vacation%20of%20a%20Portion%20of%20Mayger%20Fill%20Road%20located%20in%20Section%2019%2C%20Township%208%20North%2C%20Range%203%20West%20of%20the%20Willamette%20Meridian%2C%20near%20Clatskanie%20in%20Columbia%20County%2C%20Oregon.pdf#page=4",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The county preserves access through ODFW land. The straight road past the former fire hall leads to private property. A specific legal parking coordinate and a visibly dry winter bank still need verification."
       }
     ],
     "parking": null,
@@ -81062,9 +81232,9 @@
     },
     "accessNotes": "The 2024 county survey preserves access into ODFW land west of Mayger Fill Road. The straight continuation past the old fire hall became private. The former parking pin was outside a recognizable parking area; no replacement space can be placed reliably. The western public beach remains supported. At the end of the remaining public road, use the signed ODFW entrance to the west. Do not continue straight past the old fire hall toward the river. Use established public parking off the access, then walk onto the western beach.",
     "currentStatus": {
-      "label": "Available candidate",
-      "summary": "Access and fishing rules reviewed October 27, 2026.",
-      "checkedAt": "2026-10-27"
+      "label": "Use the ODFW shoreline approach",
+      "summary": "The county preserves access through ODFW land. The straight road past the former fire hall leads to private property. A specific legal parking coordinate and a visibly dry winter bank still need verification.",
+      "checkedAt": "2026-12-12"
     },
     "retentionNotes": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries. Oregon shore requires an Oregon license and salmon validation. Use barbless salmon hooks. The October 16 through 31, 2026 lower-Columbia opening allows hatchery coho and requires Chinook and steelhead release; recheck the next opening after October 31.",
     "seasonNotes": "Spring Chinook and late-summer to autumn salmon runs shape the bank-fishing calendar. Annual openings and the October 2026 hatchery-coho restriction must be applied separately.",
@@ -81086,7 +81256,8 @@
       "2026-10-31 privacy review: Judgment: the western Mayger beach has woodland behind it and room to walk away from the entry. That screens much of the inland approach, though the open beach still exposes you to people along the shore and on the river. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-01: Reinspected area imagery for roads, shoreline, vegetation and physical obstacles. Pin-gap explanations distinguish closures, missing legal routes and unresolved coordinates. This image review alone does not refresh fishing rules or advisory dates.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
-      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank."
+      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
+      "2026-12-12: The county road-vacation record preserves access through ODFW land. Exact legal parking and dry winter footing need verification."
     ],
     "overallReason": "A broad ODFW Columbia beach with room to walk away from other anglers. The lawful approach turns west before the private road-end frontage.",
     "checkedAt": "2026-10-27",
@@ -83522,6 +83693,22 @@
         "checkedAt": "2026-12-04",
         "kind": "agency",
         "supports": "The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. Park in the signed Anderson Park day-use area. Walk south past the field toward the river and use the established bank opening. Do not cross occupied campsites."
+      },
+      {
+        "id": "or-20261212-nehalem-anderson-status",
+        "title": "Current manager or fishery status",
+        "url": "https://www.vernonia-or.gov/departments/parks/",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The state permits hatchery steelhead again in December. The public route through Anderson Park is documented. Tree cover hides the last step to the winter riverbank."
+      },
+      {
+        "id": "or-20261212-northwest-zone",
+        "title": "2026 Oregon Northwest Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "December hatchery-steelhead opening dates for the named upper Nehalem and Rock Creek reaches."
       }
     ],
     "parking": {
@@ -83567,9 +83754,9 @@
     },
     "accessNotes": "The old parking point was on a ball field. Corrected it to the public park parking approach. City park access and the aerial connect the lot to the open north river bank. Existing seasonal fishing restrictions remain unchanged. Park in the signed Anderson Park day-use area. Walk south past the field toward the river and use the established bank opening. Do not cross occupied campsites.",
     "currentStatus": {
-      "label": "Seasonally inactive",
-      "summary": "Upper Nehalem fishing is closed September 1 through November 30. Review the winter hatchery-steelhead opportunity and park access before reactivation.",
-      "checkedAt": "2026-10-27"
+      "label": "Winter route needs verification",
+      "summary": "The upper Nehalem hatchery-steelhead season reopened December 1. Tree cover hides the last steps from Anderson Park to the winter bank.",
+      "checkedAt": "2026-12-12"
     },
     "retentionNotes": "The Nehalem above Highway 26 at Elsie closes September 1 through November 30. Summer trout harvest is May 22 through August 31, two per day with an eight-inch minimum; artificial lures are required then. Salmon fishing is closed. Hatchery steelhead opens December through March.",
     "seasonNotes": "Hatchery steelhead are the December keeper target. ODFW reports early returns at the North Fork hatchery. Those returns do not establish a bite on this upper reach.",
@@ -83590,7 +83777,8 @@
       "2026-10-31 privacy review: Judgment: The tree belt between the river and the park's open field provides partial screening. The bank is still reached by shared paths near camping and recreation areas, so visitors at the same opening and people across the narrow river may see an angler. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Angling remains closed through November 30 under the Upper Nehalem or Rock Creek exception. Current follow-up could not retrieve 1 linked source; the existing obstacle remains unaddressed.",
-      "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. Park in the signed Anderson Park day-use area. Walk south past the field toward the river and use the established bank opening. Do not cross occupied campsites."
+      "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. Park in the signed Anderson Park day-use area. Walk south past the field toward the river and use the established bank opening. Do not cross occupied campsites.",
+      "2026-12-12: The upper Nehalem hatchery-steelhead season reopened December 1. Tree cover hides the last steps from Anderson Park to the winter bank."
     ],
     "overallReason": "A wooded town-park riverbank for the upper Nehalem's open trout season. Currently closed to fishing under the river's autumn rules.",
     "checkedAt": "2026-10-27",
@@ -83621,14 +83809,13 @@
     },
     "availability": {
       "active": false,
-      "reason": "2026-11-05: Angling remains closed through November 30 under the Upper Nehalem or Rock Creek exception. Current follow-up could not retrieve 1 linked source; the existing obstacle remains unaddressed.",
-      "checkedAt": "2026-11-05",
-      "nextReviewAt": "2026-11-12",
+      "reason": "The upper Nehalem hatchery-steelhead season reopened December 1. Tree cover hides the last steps from Anderson Park to the winter bank.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceUrls": [
-        "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates",
         "https://www.vernonia-or.gov/departments/parks/",
-        "https://www.americanwhitewater.org/content/River/view/river-detail/3690/main"
+        "https://waterdata.usgs.gov/monitoring-location/USGS-14299800/",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
       ]
     },
     "waterQuality": {
@@ -84264,6 +84451,22 @@
         "checkedAt": "2026-12-04",
         "kind": "agency",
         "supports": "The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. Use the signed day-use parking inside Big Eddy Park, then follow the park paths west to the open river bend. Avoid occupied campsites. The exact parking coordinate is withheld."
+      },
+      {
+        "id": "or-20261212-nehalem-big-eddy-status",
+        "title": "Current manager or fishery status",
+        "url": "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/big-eddy",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Columbia County lists Big Eddy open for fishing year-round. The field still needs a legal day-use space and a usable winter connection to the river bank."
+      },
+      {
+        "id": "or-20261212-northwest-zone",
+        "title": "2026 Oregon Northwest Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "December hatchery-steelhead opening dates for the named upper Nehalem and Rock Creek reaches."
       }
     ],
     "parking": null,
@@ -84299,9 +84502,9 @@
     },
     "accessNotes": "Columbia County explicitly provides fishing and river access at Big Eddy. The bank opening is visible and connected within the park. The parking coordinate falls under trees and does not reliably identify a designated day-use space. Use the signed day-use parking inside Big Eddy Park, then follow the park paths west to the open river bend. Avoid occupied campsites. The exact parking coordinate is withheld.",
     "currentStatus": {
-      "label": "Seasonally inactive",
-      "summary": "Upper Nehalem fishing is closed September 1 through November 30. Review the winter hatchery-steelhead opportunity and park access before reactivation.",
-      "checkedAt": "2026-10-27"
+      "label": "Winter route needs verification",
+      "summary": "Columbia County lists Big Eddy open for fishing year-round. A legal day-use parking space and the usable winter connection to the riverbank still need verification.",
+      "checkedAt": "2026-12-12"
     },
     "retentionNotes": "The Nehalem above Highway 26 at Elsie closes September 1 through November 30. Summer trout harvest is May 22 through August 31, two per day with an eight-inch minimum; artificial lures are required then. Salmon fishing is closed. Hatchery steelhead opens December through March.",
     "seasonNotes": "Hatchery steelhead are the December keeper target. ODFW reports early returns at the North Fork hatchery. Those returns do not establish a bite on this upper reach.",
@@ -84324,7 +84527,8 @@
       "2026-11-01: Reinspected area imagery for roads, shoreline, vegetation and physical obstacles. Pin-gap explanations distinguish closures, missing legal routes and unresolved coordinates. This image review alone does not refresh fishing rules or advisory dates.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Angling remains closed through November 30 under the Upper Nehalem or Rock Creek exception. Current follow-up could not retrieve 1 linked source; the existing obstacle remains unaddressed.",
-      "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. Use the signed day-use parking inside Big Eddy Park, then follow the park paths west to the open river bend. Avoid occupied campsites. The exact parking coordinate is withheld."
+      "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. Use the signed day-use parking inside Big Eddy Park, then follow the park paths west to the open river bend. Avoid occupied campsites. The exact parking coordinate is withheld.",
+      "2026-12-12: Columbia County lists Big Eddy open for fishing year-round. A legal day-use parking space and the usable winter connection to the riverbank still need verification."
     ],
     "overallReason": "A wooded county park beside a slower Nehalem pool. A strong atmosphere fit for the legal summer trout season, with the autumn river closure shown explicitly.",
     "checkedAt": "2026-10-27",
@@ -84355,15 +84559,13 @@
     },
     "availability": {
       "active": false,
-      "reason": "2026-11-05: Angling remains closed through November 30 under the Upper Nehalem or Rock Creek exception. Current follow-up could not retrieve 1 linked source; the existing obstacle remains unaddressed.",
-      "checkedAt": "2026-11-05",
-      "nextReviewAt": "2026-11-12",
+      "reason": "Columbia County lists Big Eddy open for fishing year-round. A legal day-use parking space and the usable winter connection to the riverbank still need verification.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceUrls": [
-        "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates",
-        "https://www.vernonia-or.gov/departments/parks/",
-        "https://www.americanwhitewater.org/content/River/view/river-detail/3690/main",
-        "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/big-eddy"
+        "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/big-eddy",
+        "https://www.columbiacountyor.gov/maps/location/BigEddyPark",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
       ]
     },
     "waterQuality": {
@@ -84606,6 +84808,22 @@
         "checkedAt": "2026-12-04",
         "kind": "agency",
         "supports": "The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. The city closes this park December 1 to April 1."
+      },
+      {
+        "id": "or-20261212-nehalem-nehalem-park-status",
+        "title": "Current manager or fishery status",
+        "url": "https://www.vernonia-or.gov/departments/parks/",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Vernonia closes Nehalem River Park and Campground from December 1 to April 1. The winter hatchery-steelhead season does not reopen this park."
+      },
+      {
+        "id": "or-20261212-northwest-zone",
+        "title": "2026 Oregon Northwest Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "December hatchery-steelhead opening dates for the named upper Nehalem and Rock Creek reaches."
       }
     ],
     "parking": {
@@ -84648,9 +84866,9 @@
     },
     "accessNotes": "City ownership, a public park road and an open bank position align in the aerial. The route stays on the city park side of the river. Seasonal park and fishing closures remain unchanged. When the park and fishery are open, use the public park parking area and follow the short path south to the bank. Avoid occupied campsite pads.",
     "currentStatus": {
-      "label": "Seasonally inactive",
-      "summary": "Upper Nehalem fishing is closed September 1 through November 30. Review the winter hatchery-steelhead opportunity and park access before reactivation.",
-      "checkedAt": "2026-10-27"
+      "label": "Park closed for winter",
+      "summary": "Vernonia closes Nehalem River Park and Campground from December 1 to April 1. The gate blocks the mapped approach during winter steelhead season.",
+      "checkedAt": "2026-12-12"
     },
     "retentionNotes": "The Nehalem above Highway 26 at Elsie closes September 1 through November 30. Summer trout harvest is May 22 through August 31, two per day with an eight-inch minimum; artificial lures are required then. Salmon fishing is closed. Hatchery steelhead opens December through March.",
     "seasonNotes": "Hatchery steelhead are the December keeper target. ODFW reports early returns at the North Fork hatchery. Those returns do not establish a bite on this upper reach.",
@@ -84671,7 +84889,8 @@
       "2026-10-31 privacy review: Judgment: The wooded river strip offers some cover from the surrounding fields and road. Campsites and access paths are close to the narrow bank, making privacy depend on campground use and which legal opening is available. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Angling remains closed through November 30 under the Upper Nehalem or Rock Creek exception. The city also closes Nehalem River Park and Campground December 1-April 1, so the winter fishery opening does not restore this approach. Current follow-up could not retrieve 1 linked source; the existing obstacle remains unaddressed.",
-      "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. The city closes this park December 1 to April 1."
+      "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. Salmon angling remains closed on the mainstem above Elsie. The city closes this park December 1 to April 1.",
+      "2026-12-12: Vernonia closes Nehalem River Park and Campground from December 1 to April 1. The gate blocks the mapped approach during winter steelhead season."
     ],
     "overallReason": "A small wooded river campground west of Vernonia. It adds another public upper-Nehalem bank for summer trout trips.",
     "checkedAt": "2026-10-27",
@@ -84702,14 +84921,12 @@
     },
     "availability": {
       "active": false,
-      "reason": "2026-11-05: Angling remains closed through November 30 under the Upper Nehalem or Rock Creek exception. The city also closes Nehalem River Park and Campground December 1-April 1, so the winter fishery opening does not restore this approach. Current follow-up could not retrieve 1 linked source; the existing obstacle remains unaddressed.",
-      "checkedAt": "2026-11-05",
-      "nextReviewAt": "2026-12-03",
+      "reason": "Vernonia closes Nehalem River Park and Campground from December 1 to April 1. The gate blocks the mapped approach during winter steelhead season.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2027-04-01",
       "sourceUrls": [
-        "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates",
         "https://www.vernonia-or.gov/departments/parks/",
-        "https://www.americanwhitewater.org/content/River/view/river-detail/3690/main"
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
       ]
     },
     "waterQuality": {
@@ -88298,6 +88515,22 @@
         "checkedAt": "2026-12-04",
         "kind": "agency",
         "supports": "The December hatchery steelhead season opened December 1 in this reach. This is Rock Creek. Use Hawkins Park parking and walk toward the open gravel bank beside Rock Creek. Give swimmers room when the seasonal swimming area is in use."
+      },
+      {
+        "id": "or-20261212-hawkins-rock-creek-bank-status",
+        "title": "Current manager or fishery status",
+        "url": "https://www.vernonia-or.gov/departments/parks/",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Rock Creek's hatchery-steelhead season reopened December 1. Confirm the last approach from Hawkins Park parking and current footing on the gravel bank."
+      },
+      {
+        "id": "or-20261212-northwest-zone",
+        "title": "2026 Oregon Northwest Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "December hatchery-steelhead opening dates for the named upper Nehalem and Rock Creek reaches."
       }
     ],
     "parking": {
@@ -88340,9 +88573,9 @@
     },
     "accessNotes": "The city park road and open gravel bank at Hawkins Park connect directly. Both existing points lie within the public recreation area. Existing stream-season restrictions remain unchanged. Use Hawkins Park parking and walk toward the open gravel bank beside Rock Creek. Give swimmers room when the seasonal swimming area is in use.",
     "currentStatus": {
-      "label": "Seasonally inactive",
-      "summary": "Rock Creek fishing is closed September 1 through November 30.",
-      "checkedAt": "2026-10-27"
+      "label": "Winter route needs verification",
+      "summary": "Rock Creek’s hatchery-steelhead season reopened December 1. The final approach from Hawkins Park parking and current footing on the gravel bank still need verification.",
+      "checkedAt": "2026-12-12"
     },
     "retentionNotes": "Rock Creek in Clatsop and Columbia counties is closed September 1 through November 30. Hatchery steelhead opens December through March. Trout retention is May 22 through August 31, two fish with an eight-inch minimum; use artificial lures during the trout season.",
     "seasonNotes": "Hatchery steelhead are the December keeper target. ODFW reports early returns at the North Fork hatchery. Those returns do not establish a bite on this upper reach.",
@@ -88363,7 +88596,8 @@
       "2026-10-31 privacy review: Judgment: The fishing bank is the open swimming-hole edge of a town park. People in the recreation area and anyone approaching the creek can see an angler easily; the lawn and gravel give room to stand but little concealment. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Angling remains closed through November 30 under the Upper Nehalem or Rock Creek exception. Current follow-up could not retrieve 1 linked source; the existing obstacle remains unaddressed.",
-      "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. This is Rock Creek. Use Hawkins Park parking and walk toward the open gravel bank beside Rock Creek. Give swimmers room when the seasonal swimming area is in use."
+      "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. This is Rock Creek. Use Hawkins Park parking and walk toward the open gravel bank beside Rock Creek. Give swimmers room when the seasonal swimming area is in use.",
+      "2026-12-12: Rock Creek’s hatchery-steelhead season reopened December 1. The final approach from Hawkins Park parking and current footing on the gravel bank still need verification."
     ],
     "overallReason": "A public creek-side park with an easy approach to the summer swimming hole. Seasonal trout are supported, though size and swimming activity make it a modest dinner option.",
     "checkedAt": "2026-10-27",
@@ -88394,14 +88628,13 @@
     },
     "availability": {
       "active": false,
-      "reason": "2026-11-05: Angling remains closed through November 30 under the Upper Nehalem or Rock Creek exception. Current follow-up could not retrieve 1 linked source; the existing obstacle remains unaddressed.",
-      "checkedAt": "2026-11-05",
-      "nextReviewAt": "2026-11-12",
+      "reason": "Rock Creek’s hatchery-steelhead season reopened December 1. The final approach from Hawkins Park parking and current footing on the gravel bank still need verification.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceUrls": [
-        "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates",
         "https://www.vernonia-or.gov/departments/parks/",
-        "https://www.americanwhitewater.org/content/River/view/river-detail/3690/main"
+        "https://apps.wrd.state.or.us/apps/sw/hydro_near_real_time/Default.aspx?recs_per_page=1000",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
       ]
     },
     "waterQuality": {
@@ -90079,6 +90312,14 @@
         "kind": "regulations",
         "checkedAt": "2026-11-23",
         "supports": "The mouth to SE Dowty Road Bridge reopened November 1 under normal rules."
+      },
+      {
+        "id": "or-20261212-or-bonnie-bank-status",
+        "title": "Current manager or fishery status",
+        "url": "https://myodfw.com/index.php/news/angling-closed-eagle-creek-oct-2-oct-31",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "ODFW reopened the lower fishery November 1. The last steps from the Bonnie Lure trail to a dry casting position still need verification."
       }
     ],
     "parking": {
@@ -90112,9 +90353,9 @@
     },
     "accessNotes": "Use the public Bonnie Lure trail from Dowty Road. Tree cover obscures the final approach to a dry casting position.",
     "currentStatus": {
-      "label": "Fishing rules restored. Bank route uncertain.",
-      "summary": "ODFW reopened lower Eagle Creek on November 1. Tree cover obscures the last steps from the public creek trail to a dry casting position.",
-      "checkedAt": "2026-11-23"
+      "label": "Bonnie Lure bank approach unverified",
+      "summary": "The temporary lower Eagle Creek closure ended October 31. A dry casting position and the final steps from the Bonnie Lure trail still need verification.",
+      "checkedAt": "2026-12-12"
     },
     "retentionNotes": "Target eligible hatchery salmon below the hatchery deadline. Bait is allowed; August through December leader restrictions and the marked fish-ladder closure apply. Wild resident trout must be released.",
     "seasonNotes": "Fall coho is the main accepted-species opportunity. The monthly profile is about salmon; steelhead reports are not counted as ordinary stocked trout.",
@@ -90136,7 +90377,8 @@
       "2026-11-01: Reinspected area imagery for roads, shoreline, vegetation and physical obstacles. Pin-gap explanations distinguish closures, missing legal routes and unresolved coordinates. This image review alone does not refresh fishing rules or advisory dates.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: ODFW’s October 1 notice closes lower Eagle Creek through December 31, while the temporary-rule listing describes an October 31 end date and the linked adopted receipt now returns HTTP 404. The contradictory official dates and missing precise creek-bank stance prevent reopening this entry.",
-      "2026-11-23: ODFW reopened lower Eagle Creek on November 1. Tree cover obscures the last steps from the public creek trail to a dry casting position."
+      "2026-11-23: ODFW reopened lower Eagle Creek on November 1. Tree cover obscures the last steps from the public creek trail to a dry casting position.",
+      "2026-12-12: The temporary lower Eagle Creek closure ended October 31. A dry casting position and the final steps from the Bonnie Lure trail still need verification."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -90177,14 +90419,12 @@
     },
     "availability": {
       "active": false,
-      "reason": "2026-11-05: ODFW’s October 1 notice closes lower Eagle Creek through December 31, while the temporary-rule listing describes an October 31 end date and the linked adopted receipt now returns HTTP 404. The contradictory official dates and missing precise creek-bank stance prevent reopening this entry.",
-      "checkedAt": "2026-11-05",
-      "nextReviewAt": "2026-11-12",
+      "reason": "The temporary lower Eagle Creek closure ended October 31. A dry casting position and the final steps from the Bonnie Lure trail still need verification.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceUrls": [
-        "https://secure.sos.state.or.us/oard/viewReceipt.action?filingRsn=63629",
-        "https://www.dfw.state.or.us/OARs/rulemaking_temporary.html",
-        "https://myodfw.com/articles/regulation-updates",
-        "https://myodfw.com/news/angling-closed-eagle-creek-oct-2-dec-31",
+        "https://myodfw.com/index.php/news/angling-closed-eagle-creek-oct-2-oct-31",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=100"
       ]
     },
@@ -100713,48 +100953,59 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "Read current advisory-status records, including Blue Lake, Clackamas Cove, Oswego Lake and the lifted Portland Willamette precaution. Absence of a named record does not establish recent testing or clearance."
+      },
+      {
+        "id": "or-20261212-or-wilsonville-pond-bank-imagery",
+        "title": "December aerial position review",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13668252.33%2C5663229.71%2C-13667965.63%2C5663439.71&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+        "checkedAt": "2026-12-12",
+        "kind": "map",
+        "supports": "The parking marker sits on a small cleared edge along the road parallel to the interstate. The full frame shows no marked stall and no fishing marker. Verify the off-road pull-in and the bank route before giving exact directions."
+      },
+      {
+        "id": "or-20261212-or-wilsonville-pond-bank-manager",
+        "title": "Land manager access",
+        "url": "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "ODFW identifies this as a public fishing pond. The December aerial does not show a designated stall at the saved marker."
+      },
+      {
+        "id": "or-20261212-willamette-rulebook",
+        "title": "2026 Oregon sport fishing regulations",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Named Willamette Zone pond rules for warmwater fish and opening hours."
       }
     ],
-    "parking": {
-      "lat": 45.264984,
-      "lng": -122.782712,
-      "label": "Wilsonville Pond bank openings public parking",
-      "confidence": "visually checked",
-      "notes": "Reach the pond on Boones Ferry Road from Charbonneau or Arndt Road. Use the small off-road public pond pull-in, then follow the bank path to an opening. Do not stop on I-5 or drive through the barriers onto pond land.",
-      "sourceIds": [
-        "or-wilsonville-pond-bank-owner",
-        "or-wilsonville-pond-bank-audit-marine-board",
-        "or-wilsonville-pond-bank-audit-source-1",
-        "or-wilsonville-pond-bank-audit-imagery-o"
-      ]
-    },
+    "parking": null,
     "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Esri satellite imagery, manager access descriptions and public-land mapping",
-      "notes": "The former parking pin was on an I-5 traffic lane. ODFW documents public pond access from Boones Ferry Road and protection against unauthorized vehicle entry. The corrected point is a small roadside pull-in visible beside that local road. Dense bank growth prevents a precise casting pin.",
+      "notes": "The parking marker sits on a small cleared edge along the road parallel to the interstate. The full frame shows no marked stall and no fishing marker. Verify the off-road pull-in and the bank route before giving exact directions. The old point is beside the frontage road on an unmarked narrow verge. Verify signed off-road public parking before using coordinate directions. The aerial capture date is unknown.",
       "sourceIds": [
         "or-wilsonville-pond-bank-owner",
         "or-wilsonville-pond-bank-audit-marine-board",
         "or-wilsonville-pond-bank-audit-source-1",
         "or-wilsonville-pond-bank-audit-imagery-o",
-        "area-imagery-20261101"
+        "area-imagery-20261101",
+        "or-20261212-or-wilsonville-pond-bank-imagery",
+        "or-20261212-or-wilsonville-pond-bank-manager"
       ]
     },
     "walk": {
-      "minutes": [
-        2,
-        6
-      ],
-      "description": "Reach the pond on Boones Ferry Road from Charbonneau or Arndt Road. Use the small off-road public pond pull-in, then follow the bank path to an opening. Do not stop on I-5 or drive through the barriers onto pond land."
+      "minutes": null,
+      "description": "The pond path starts from the Boones Ferry Road approach. The walk duration and exact dry casting position need verification from a confirmed off-road parking space."
     },
-    "accessNotes": "Reach the pond on Boones Ferry Road from Charbonneau or Arndt Road. Use the small off-road public pond pull-in, then follow the bank path to an opening. Do not stop on I-5 or drive through the barriers onto pond land.",
+    "accessNotes": "ODFW lists access from Boones Ferry Road. Confirm signed off-road public parking before starting the walk. The road verge, I-5, and gated pond tracks are unsuitable for parking.",
     "currentStatus": {
       "label": "Public fishing access supported",
       "summary": "The public park or landing route is supported by manager information and map review. Exact coordinate links are provided only where the parking or standing position was resolved.",
       "checkedAt": "2026-10-28"
     },
-    "retentionNotes": "The named pond exception allows ten crappie per day. Bait and conventional lures are allowed. Other species have separate limits.",
+    "retentionNotes": "Daily limits are one bass, ten crappie, and two channel catfish, with no minimum length for those species. Bait and conventional lures are allowed under the published pond rules.",
     "seasonNotes": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable.",
     "crowdNotes": "A small public fishing pond beside I-5, with crappie and several vegetation gaps. The selected access concentrates anglers, so a second party can reduce the available buffer. Peak summer weekends bring more swimmers, paddlers and anglers.",
     "history": {
@@ -100778,7 +101029,9 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-19 stocking review: Rechecked the ODFW water-specific schedule and current regional recreation report for Wilsonville Pond. Plans remain scheduled unless the report expressly confirms stocking. Missing rows do not prove fish are absent. Access, advisory and availability dates are unchanged. See docs/research/2026-11-19-stocking.md.",
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Wilsonville Pond, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
-      "2026-12-03 stocking review: Rechecked the cited stocking sources for Wilsonville Pond, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md."
+      "2026-12-03 stocking review: Rechecked the cited stocking sources for Wilsonville Pond, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
+      "2026-12-12: Confirmed the named pond limits for bass, crappie, and channel catfish in the 2026 Willamette Zone rulebook.",
+      "2026-12-12: The old point is beside the frontage road on an unmarked narrow verge. Verify signed off-road public parking before using coordinate directions."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -100832,21 +101085,24 @@
     "checkedAt": "2026-10-27",
     "accessAudit": {
       "status": "supported",
-      "checkedAt": "2026-10-28",
-      "summary": "The former parking pin was on an I-5 traffic lane. ODFW documents public pond access from Boones Ferry Road and protection against unauthorized vehicle entry. The corrected point is a small roadside pull-in visible beside that local road. Dense bank growth prevents a precise casting pin.",
-      "parkingVerified": true,
+      "checkedAt": "2026-12-12",
+      "summary": "ODFW identifies this as a public fishing pond. The December aerial does not show a designated stall at the saved marker.",
+      "parkingVerified": false,
       "fishingVerified": false,
       "routeVerified": true,
       "sourceIds": [
         "or-wilsonville-pond-bank-owner",
         "or-wilsonville-pond-bank-audit-marine-board",
         "or-wilsonville-pond-bank-audit-source-1",
-        "or-wilsonville-pond-bank-audit-imagery-o"
+        "or-wilsonville-pond-bank-audit-imagery-o",
+        "or-20261212-or-wilsonville-pond-bank-imagery",
+        "or-20261212-or-wilsonville-pond-bank-manager"
       ],
       "findings": [
         "The former parking pin was on an I-5 traffic lane. ODFW documents public pond access from Boones Ferry Road and protection against unauthorized vehicle entry. The corrected point is a small roadside pull-in visible beside that local road. Dense bank growth prevents a precise casting pin.",
         "Reach the pond on Boones Ferry Road from Charbonneau or Arndt Road. Use the small off-road public pond pull-in, then follow the bank path to an opening. Do not stop on I-5 or drive through the barriers onto pond land.",
-        "Exact fishing coordinate withheld because a specific dry bank or connected fishing-platform position was not resolved."
+        "Exact fishing coordinate withheld because a specific dry bank or connected fishing-platform position was not resolved.",
+        "The old point is beside the frontage road on an unmarked narrow verge. Verify signed off-road public parking before using coordinate directions."
       ]
     },
     "privacyReview": {
@@ -100864,7 +101120,8 @@
     },
     "fishingBackground": "ODFW lists crappie in this public warmwater pond. It is an exploratory dinner option with a less certain size mix than a stocked trout lake.",
     "pinGaps": {
-      "fishing": "Dense pond-edge vegetation hides the final casting opening. The former coordinate did not identify a standable bank."
+      "fishing": "Dense pond-edge vegetation hides the final casting opening. The former coordinate did not identify a standable bank.",
+      "parking": "The old point is beside the frontage road on an unmarked narrow verge. Verify signed off-road public parking before using coordinate directions."
     },
     "stocking": {
       "waterbody": "Wilsonville Pond",
@@ -101048,6 +101305,14 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "Read current advisory-status records, including Blue Lake, Clackamas Cove, Oswego Lake and the lifted Portland Willamette precaution. Absence of a named record does not establish recent testing or clearance."
+      },
+      {
+        "id": "or-20261212-willamette-rulebook",
+        "title": "2026 Oregon sport fishing regulations",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Named Willamette Zone pond rules for warmwater fish and opening hours."
       }
     ],
     "parking": {
@@ -101097,7 +101362,7 @@
       "summary": "The public park or landing route is supported by manager information and map review. Exact coordinate links are provided only where the parking or standing position was resolved.",
       "checkedAt": "2026-10-28"
     },
-    "retentionNotes": "The named pond exception allows ten crappie per day. Bait and conventional lures are allowed. Other species have separate limits.",
+    "retentionNotes": "Daily limits are one bass, ten crappie, and two channel catfish, with no minimum length for those species. Woodburn Pond closes from one hour after sunset to one hour before sunrise. Bait and conventional lures are allowed under the published pond rules.",
     "seasonNotes": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable.",
     "crowdNotes": "A roadside warmwater pond with crappie and usable gaps in the vegetation. The selected access concentrates anglers, so a second party can reduce the available buffer. Peak summer weekends bring more swimmers, paddlers and anglers.",
     "history": {
@@ -101118,7 +101383,8 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-19 stocking review: Rechecked the ODFW water-specific schedule and current regional recreation report for Woodburn Pond. Plans remain scheduled unless the report expressly confirms stocking. Missing rows do not prove fish are absent. Access, advisory and availability dates are unchanged. See docs/research/2026-11-19-stocking.md.",
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Woodburn Pond, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
-      "2026-12-03 stocking review: Rechecked the cited stocking sources for Woodburn Pond, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md."
+      "2026-12-03 stocking review: Rechecked the cited stocking sources for Woodburn Pond, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
+      "2026-12-12: Confirmed the named pond limits for bass, crappie, and channel catfish in the 2026 Willamette Zone rulebook."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -105843,6 +106109,14 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The schedule associates this row with SILVER CR RES in the Willamette / Clackamas area."
+      },
+      {
+        "id": "or-20261212-or-silverton-bank-parking",
+        "title": "Published park parking policy",
+        "url": "https://www.silverton.or.us/media/16656#page=20",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The city fee schedule lists $5 for day use at Silverton Marine Park."
       }
     ],
     "parking": {
@@ -105895,7 +106169,7 @@
       ],
       "description": "Follow Silver Lake Drive to the public reservoir park and use its marked paved parking. Take the park path toward the lake and the dry opening beside the launch approach. Winter hours begin at 7 a.m. and end at dusk."
     },
-    "accessNotes": "Follow Silver Lake Drive to the public reservoir park and use its marked paved parking. Take the park path toward the lake and the dry opening beside the launch approach. Winter hours begin at 7 a.m. and end at dusk.",
+    "accessNotes": "Use the marked Silverton Marine Park lot off Silver Lake Drive. Day use costs $5 under the city’s July 2026 fee schedule. Winter hours begin at 7 a.m. and end at dusk. Follow the park path and posted gate and dock signs.",
     "currentStatus": {
       "label": "Public fishing access supported",
       "summary": "The public park or landing route is supported by manager information and map review. Exact coordinate links are provided only where the parking or standing position was resolved.",
@@ -105922,7 +106196,8 @@
       "2026-11-19: The current regional table lists 170 trophy trout for the week of November 16. The page does not expressly confirm completion for Silver Creek Reservoir. Retained it as scheduled. Current-season score, access, advisory and availability dates are unchanged.",
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Silverton Reservoir, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Silverton Reservoir, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-12 stocking review. Added 4 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status."
+      "2026-12-12 stocking review. Added 4 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status.",
+      "2026-12-12: The city fee schedule lists $5 for day use. The earlier marked lot and bank path remain the documented approach."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -107874,6 +108149,22 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "Read current advisory-status records, including Blue Lake, Clackamas Cove, Oswego Lake and the lifted Portland Willamette precaution. Absence of a named record does not establish recent testing or clearance."
+      },
+      {
+        "id": "or-20261212-or-mciver-upper-bank-imagery",
+        "title": "December aerial position review",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13621285.20%2C5668603.84%2C-13620971.87%2C5668833.36&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+        "checkedAt": "2026-12-12",
+        "kind": "map",
+        "supports": "The parking marker lies inside the paved park lot. The fishing marker appears at or slightly waterward of the visible near-bank edge beside riffles. Confirm the dry stance and current waterline using a closer independent frame and park evidence."
+      },
+      {
+        "id": "or-20261212-or-mciver-upper-bank-manager",
+        "title": "Land manager access",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The Marine Board lists the upper river ramp open. The nearest dry casting point beside the mapped riffle needs verification."
       }
     ],
     "parking": {
@@ -107888,26 +108179,17 @@
         "or-mciver-upper-bank-audit-imagery-o"
       ]
     },
-    "fishing": {
-      "lat": 45.29936,
-      "lng": -122.36094,
-      "label": "McIver upper ramp riverbank verified bank or fishing platform",
-      "confidence": "visually checked",
-      "notes": "The state-park map and current Marine Board report identify the upper launch. The former parking point was grass and the fishing point was inland trees. The corrected lot and dry gravel edge are connected through the public launch area.",
-      "sourceIds": [
-        "or-mciver-upper-bank-owner",
-        "or-mciver-upper-bank-audit-marine-board",
-        "or-mciver-upper-bank-audit-imagery-o"
-      ]
-    },
+    "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Esri satellite imagery, manager access descriptions and public-land mapping",
-      "notes": "The state-park map and current Marine Board report identify the upper launch. The former parking point was grass and the fishing point was inland trees. The corrected lot and dry gravel edge are connected through the public launch area.",
+      "notes": "The parking marker lies inside the paved park lot. The fishing marker appears at or slightly waterward of the visible near-bank edge beside riffles. Confirm the dry stance and current waterline using a closer independent frame and park evidence. The mapped fishing point appears at or in the water beside the riffle. Keep to dry ground outside the ramp and use a verified stance before navigating to a bank coordinate. The aerial capture date is unknown.",
       "sourceIds": [
         "or-mciver-upper-bank-owner",
         "or-mciver-upper-bank-audit-marine-board",
-        "or-mciver-upper-bank-audit-imagery-o"
+        "or-mciver-upper-bank-audit-imagery-o",
+        "or-20261212-or-mciver-upper-bank-imagery",
+        "or-20261212-or-mciver-upper-bank-manager"
       ]
     },
     "walk": {
@@ -107938,7 +108220,8 @@
       "2026-10-30: Reviewed the recurring agency run pattern and the current accessible river report. Kept the annual profile and applied the same dated temporary 4 as the other Clackamas bank entries. The old report expiry was not extended.",
       "2026-10-31 privacy review: Judgment: Trees behind the gravel edge partly conceal anglers from the larger day-use area. The selected position is close to the launch and lies on an open river margin, where boat users and other bank anglers can see it. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Judgment: North Fork trap records for October 26-30 show 376 early coho and 9 late coho, but no fish recycled downstream in those rows. Passage confirms fish movement, not bank catches or keeper availability. Combined with the latest dated lower-river report, a modest 4/10 remains reasonable; the October 31 guide repeats its previous Clackamas report and is not fresh catch evidence.",
-      "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance."
+      "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
+      "2026-12-12: The mapped fishing point appears at or in the water beside the riffle. Keep to dry ground outside the ramp and use a verified stance before navigating to a bank coordinate."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -107991,19 +108274,22 @@
     "checkedAt": "2026-10-27",
     "accessAudit": {
       "status": "supported",
-      "checkedAt": "2026-10-28",
-      "summary": "The state-park map and current Marine Board report identify the upper launch. The former parking point was grass and the fishing point was inland trees. The corrected lot and dry gravel edge are connected through the public launch area.",
+      "checkedAt": "2026-12-12",
+      "summary": "The Marine Board lists the upper river ramp open. The nearest dry casting point beside the mapped riffle needs verification.",
       "parkingVerified": true,
-      "fishingVerified": true,
+      "fishingVerified": false,
       "routeVerified": true,
       "sourceIds": [
         "or-mciver-upper-bank-owner",
         "or-mciver-upper-bank-audit-marine-board",
-        "or-mciver-upper-bank-audit-imagery-o"
+        "or-mciver-upper-bank-audit-imagery-o",
+        "or-20261212-or-mciver-upper-bank-imagery",
+        "or-20261212-or-mciver-upper-bank-manager"
       ],
       "findings": [
         "The state-park map and current Marine Board report identify the upper launch. The former parking point was grass and the fishing point was inland trees. The corrected lot and dry gravel edge are connected through the public launch area.",
-        "Use the upper McIver day-use launch parking. Walk down the park approach to the dry gravel beside the launch, then stand clear of boat traffic. The main current can be strong even when the near-bank edge is slower."
+        "Use the upper McIver day-use launch parking. Walk down the park approach to the dry gravel beside the launch, then stand clear of boat traffic. The main current can be strong even when the near-bank edge is slower.",
+        "The mapped fishing point appears at or in the water beside the riffle. Keep to dry ground outside the ramp and use a verified stance before navigating to a bank coordinate."
       ]
     },
     "seasonalOverride": {
@@ -108030,7 +108316,10 @@
       "physicalSpaceScore": 8,
       "physicalSpaceReason": "The upper McIver river access has distinct gravel and rocky banks, separate from the lower Riverbend launch.. The usable edge can provide separate fishing positions beyond the entrance."
     },
-    "fishingBackground": "Hatchery salmon runs give the lower Clackamas a credible keeper fishery, with fin-clipped trout a secondary opportunity. Spring salmon and fall coho make seasonal fishing more promising than midsummer."
+    "fishingBackground": "Hatchery salmon runs give the lower Clackamas a credible keeper fishery, with fin-clipped trout a secondary opportunity. Spring salmon and fall coho make seasonal fishing more promising than midsummer.",
+    "pinGaps": {
+      "fishing": "The mapped fishing point appears at or in the water beside the riffle. Keep to dry ground outside the ramp and use a verified stance before navigating to a bank coordinate."
+    }
   },
   {
     "id": "or-oswego-bank",
@@ -108052,7 +108341,7 @@
       "crappie",
       "perch"
     ],
-    "description": "Public fishing access uses the Lower Millennium concrete platforms beside N State Street. The approximate shore-access pin follows the public plaza approach. The dated OHA cyanobacteria precaution below still applies.",
+    "description": "Public lake access at Lower Millennium Plaza Park uses the concrete platforms beside N State Street. Follow posted fishing restrictions and keep the shared entry clear.",
     "scores": {
       "seclusion": 2,
       "bankQuantity": 3,
@@ -108331,27 +108620,30 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "Separate fish-consumption guidance includes statewide bass and waterbody-specific advice."
+      },
+      {
+        "id": "or-20261212-or-oswego-bank-imagery",
+        "title": "December aerial position review",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13655009.54%2C5687401.99%2C-13654722.84%2C5687611.99&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+        "checkedAt": "2026-12-12",
+        "kind": "map",
+        "supports": "The full frame places the fishing marker on an open paved or gravel area between roads, inland of the visible lake edge. The intended public waterfront platform is not apparent at the pin. No parking marker is supplied."
+      },
+      {
+        "id": "or-20261212-or-oswego-bank-manager",
+        "title": "Land manager access",
+        "url": "https://www.ci.oswego.or.us/citymanager/oswego-lake",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The city and ground photos identify the public Lower Millennium concrete steps. Exact destination coordinates remain withheld until the platforms and lawful downtown parking are verified."
       }
     ],
     "parking": null,
-    "fishing": {
-      "lat": 45.41761,
-      "lng": -122.66375,
-      "label": "Approximate Lower Millennium public concrete platform access",
-      "confidence": "approximate supported shore access",
-      "notes": "Use public downtown parking and the signed pedestrian route to Lower Millennium Plaza beside N State Street, immediately north of Lakeshore Inn. The pin marks the public lower concrete platform approach within the mapped park. Follow the short steps to a dry casting position, keeping the shared lake-entry route clear. Do not enter hotel parking or private marina slips.",
-      "sourceIds": [
-        "nav-20261101-or-oswego-bank-0",
-        "nav-20261101-or-oswego-bank-1",
-        "nav-20261101-or-oswego-bank-2",
-        "nav-20261101-or-oswego-bank-3",
-        "nav-20261101-or-oswego-bank-image"
-      ]
-    },
+    "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Esri satellite imagery, manager access descriptions and public-land mapping",
-      "notes": "The city identifies Lower Millennium concrete platforms as the public lake-entry point and documents fishing use. County park geometry and newly centered imagery align the replacement pin with the public lower platform approach north of Lakeshore Inn. The former general marker beside private marina slips has also been corrected. A newly centered image was inspected November 1; capture date is unknown.",
+      "notes": "The full frame places the fishing marker on an open paved or gravel area between roads, inland of the visible lake edge. The intended public waterfront platform is not apparent at the pin. No parking marker is supplied. The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match. The aerial capture date is unknown.",
       "sourceIds": [
         "or-oswego-bank-owner",
         "or-oswego-bank-audit-public-boundary",
@@ -108364,7 +108656,9 @@
         "nav-20261101-or-oswego-bank-2",
         "nav-20261101-or-oswego-bank-3",
         "nav-20261101-or-oswego-bank-image",
-        "area-imagery-20261101"
+        "area-imagery-20261101",
+        "or-20261212-or-oswego-bank-imagery",
+        "or-20261212-or-oswego-bank-manager"
       ]
     },
     "walk": {
@@ -108372,15 +108666,15 @@
         3,
         8
       ],
-      "description": "From a legal public downtown parking space, walk to Lower Millennium Plaza beside N State Street, immediately north of Lakeshore Inn. Stay on the public pedestrian approach and concrete platforms. Leave lake-entry users room to pass."
+      "description": "Use signed public downtown parking and the public pedestrian approach to the Lower Millennium steps. Follow the city's lake-entry signs. Stay out of hotel parking and the private marina."
     },
-    "accessNotes": "Use public downtown parking and the signed pedestrian route to Lower Millennium Plaza beside N State Street, immediately north of Lakeshore Inn. The pin marks the public lower concrete platform approach within the mapped park. Follow the short steps to a dry casting position, keeping the shared lake-entry route clear. Do not enter hotel parking or private marina slips.",
+    "accessNotes": "Use signed public downtown parking. Follow the pedestrian approach to Lower Millennium Plaza beside N State Street, immediately north of Lakeshore Inn. Use the public steps and follow the posted fishing rules. Avoid hotel parking and private marina slips.",
     "currentStatus": {
       "label": "Cyanobacteria precaution lifted",
       "summary": "OHA lifted the Oswego Lake algae precaution on November 23. Follow the access directions for the public steps and statewide bass consumption advice.",
       "checkedAt": "2026-12-12"
     },
-    "retentionNotes": "Warmwater retention is allowed, subject to the named waterbody exception and Willamette Zone limits. Bait and small conventional lures are suitable.",
+    "retentionNotes": "Use the Willamette Zone limits for Oswego Lake. The city identifies Lower Millennium's concrete platforms as the public shoreline access. Follow posted fishing restrictions and keep the shared entry clear.",
     "seasonNotes": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable.",
     "crowdNotes": "The Lower Millennium platforms provide public access to Oswego Lake. The selected access concentrates anglers, so a second party can reduce the available buffer. Peak summer weekends bring more swimmers, paddlers and anglers.",
     "history": {
@@ -108408,7 +108702,8 @@
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Oswego Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-11-27: OHA records the Oswego Lake algae precaution as lifted November 23. This changes the water notice only.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Oswego Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-12 water-quality review. OHA lifted the Oswego Lake algae precaution on November 23. Statewide bass consumption advice still applies."
+      "2026-12-12 water-quality review. OHA lifted the Oswego Lake algae precaution on November 23. Statewide bass consumption advice still applies.",
+      "2026-12-12: The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -108463,10 +108758,10 @@
     "checkedAt": "2026-10-27",
     "accessAudit": {
       "status": "supported",
-      "checkedAt": "2026-10-28",
-      "summary": "The city identifies Lower Millennium concrete platforms as the public lake-entry point and documents fishing use. County park geometry and newly centered imagery align the replacement pin with the public lower platform approach north of Lakeshore Inn. The former general marker beside private marina slips has also been corrected.",
+      "checkedAt": "2026-12-12",
+      "summary": "The city and ground photos identify the public Lower Millennium concrete steps. Exact destination coordinates remain withheld until the platforms and lawful downtown parking are verified.",
       "parkingVerified": false,
-      "fishingVerified": true,
+      "fishingVerified": false,
       "routeVerified": true,
       "sourceIds": [
         "or-oswego-bank-owner",
@@ -108479,7 +108774,9 @@
         "nav-20261101-or-oswego-bank-1",
         "nav-20261101-or-oswego-bank-2",
         "nav-20261101-or-oswego-bank-3",
-        "nav-20261101-or-oswego-bank-image"
+        "nav-20261101-or-oswego-bank-image",
+        "or-20261212-or-oswego-bank-imagery",
+        "or-20261212-or-oswego-bank-manager"
       ],
       "findings": [
         "Lake Oswego now permits public entry at the Lower Millennium concrete platforms and documents fishing use. The old fishing pin was beside private marina slips, outside that public entry. The exact concrete platform and a lawful nearby parking space were not resolved tightly enough for coordinate navigation.",
@@ -108487,7 +108784,8 @@
         "Exact parking coordinate withheld. A public park name or general vehicle-access inventory does not identify a legal individual parking space.",
         "Exact fishing coordinate withheld because a specific dry bank or connected fishing-platform position was not resolved.",
         "The city identifies Lower Millennium concrete platforms as the public lake-entry point and documents fishing use. County park geometry and newly centered imagery align the replacement pin with the public lower platform approach north of Lakeshore Inn. The former general marker beside private marina slips has also been corrected.",
-        "This is a coordinate recovery for an already supported route. It does not reopen a closed location or refresh fishing rules or water-quality findings."
+        "This is a coordinate recovery for an already supported route. It does not reopen a closed location or refresh fishing rules or water-quality findings.",
+        "The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match."
       ]
     },
     "privacyReview": {
@@ -108505,7 +108803,8 @@
     },
     "fishingBackground": "City planning material documents crappie and yellow perch in Oswego Lake, and a dated angler report supports crappie catches from a boat. Public platform access is new, so its bank success is less established.",
     "pinGaps": {
-      "parking": "Public downtown parking is available, but a specific lawful nearby space has not yet been mapped."
+      "parking": "Public downtown parking is available. A specific lawful nearby space still needs verification.",
+      "fishing": "The saved point is inland of the public Lower Millennium platforms. The exact dry casting position needs a corrected landmark match."
     },
     "stocking": {
       "waterbody": "Oswego Lake",
@@ -111297,6 +111596,14 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "Read current advisory-status records, including Blue Lake, Clackamas Cove, Oswego Lake and the lifted Portland Willamette precaution. Absence of a named record does not establish recent testing or clearance."
+      },
+      {
+        "id": "or-20261212-sandy-glenn-otto-beach-parking",
+        "title": "Published park parking policy",
+        "url": "https://www.troutdaleoregon.gov/431/Paid-Parking-at-Glenn-Otto-Park",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Park from 8 a.m. to 6 p.m. October through March. Friday through Sunday parking costs $2 per hour, up to $10 per day. Pre-registered Troutdale residents are exempt. Parking is free Monday through Thursday. Follow the public beach trail and stay clear of homes at the south end."
       }
     ],
     "parking": {
@@ -111340,7 +111647,7 @@
       ],
       "description": "Walk from the public lot past the park facilities to the open beach below the road bridge."
     },
-    "accessNotes": "October through March hours are 8 a.m. to 6 p.m. Keep to the park beach; homes border its southern end.",
+    "accessNotes": "Park from 8 a.m. to 6 p.m. October through March. Friday through Sunday parking costs $2 per hour, up to $10 per day. Pre-registered Troutdale residents are exempt. Parking is free Monday through Thursday. Follow the public beach trail and stay clear of homes at the south end.",
     "currentStatus": {
       "label": "Available candidate",
       "summary": "The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
@@ -111363,7 +111670,8 @@
       "2026-11-01 area-link review: Existing generalAreaName names only the entire river. Use the specific access-area identity while retaining the current coordinate-centered area destination. Area identity review only. Preserve access, availability, parking and fishing pins.",
       "2026-11-05: Judgment: the October 31 Sandy report describes fair middle-river and fair-to-good upper-river fishing after a rise in flow, with most lower-river coho moving upstream. This supports moderate expectations at the lower public banks. It is a river report, with no catch-per-bank-angler sample for this access.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
-      "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route."
+      "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
+      "2026-12-12: Troutdale documents the Friday through Sunday parking fee and the exemption for registered residents."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -113492,6 +113800,22 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The operator documents visitor parking and staff-directed fishing at its ponds. The old marker beside the driveway did not identify a pond-side stance."
+      },
+      {
+        "id": "or-20261212-rainbow-trout-farm-sandy-imagery",
+        "title": "December aerial position review",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-13594964.86%2C5680998.84%2C-13594678.17%2C5681208.84&bboxSR=3857&imageSR=3857&size=628%2C460&format=jpg&adjustAspectRatio=true",
+        "checkedAt": "2026-12-12",
+        "kind": "map",
+        "supports": "The parking marker is in a paved compound. The fishing marker falls at the edge of a paved drive beside long light-colored structures, with no identifiable fishable water at the pin. The operator map or ground view could identify the guest pond."
+      },
+      {
+        "id": "or-20261212-rainbow-trout-farm-sandy-manager",
+        "title": "Land manager access",
+        "url": "https://traveloregon.com/things-to-do/destinations/parks-forests-wildlife-areas/rainbow-trout-farm/",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The operator and state tourism listing confirm public catch-and-keep at the farm. The inland marker does not identify a customer pond."
       }
     ],
     "parking": {
@@ -113615,7 +113939,7 @@
     "accessAudit": {
       "status": "supported",
       "checkedAt": "2026-12-12",
-      "summary": "The operator documents visitor parking and staff-directed fishing at its ponds. The old marker beside the driveway did not identify a pond-side stance.",
+      "summary": "The operator and state tourism listing confirm public catch-and-keep at the farm. The inland marker does not identify a customer pond.",
       "parkingVerified": true,
       "fishingVerified": false,
       "routeVerified": true,
@@ -113626,13 +113950,16 @@
         "audit-aerial-parking",
         "audit-aerial-fishing",
         "pin-recheck-20261212-rainbow-trout-farm-sandy",
-        "pin-manager-20261212-rainbow-trout-farm-sandy"
+        "pin-manager-20261212-rainbow-trout-farm-sandy",
+        "or-20261212-rainbow-trout-farm-sandy-imagery",
+        "or-20261212-rainbow-trout-farm-sandy-manager"
       ],
       "findings": [
         "The former parking pin was on a building. Move it into the visible customer approach beside the pond complex, and use a dry grass pond edge after check-in.",
         "Enter at 52560 E Sylvan Drive, park in the customer area and check in before using the pond paths.",
         "Private paid visitor access. Use the customer area and check in before fishing; follow the operator’s current opening days.",
-        "The old marker falls beside internal pavement. Check in for staff directions to the fishing ponds. The exact casting position is withheld."
+        "The old marker falls beside internal pavement. Check in for staff directions to the fishing ponds. The exact casting position is withheld.",
+        "The marked position is beside a drive among the farm structures. Check in with the operator to reach an assigned customer pond."
       ]
     },
     "privacyReview": {
@@ -113683,7 +114010,7 @@
       ]
     },
     "pinGaps": {
-      "fishing": "The old marker falls beside internal pavement. Check in for staff directions to the fishing ponds. The exact casting position is withheld."
+      "fishing": "The marked position is beside a drive among the farm structures. Check in with the operator to reach an assigned customer pond."
     }
   },
   {
@@ -114577,6 +114904,30 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "Read current advisory-status records, including Blue Lake, Clackamas Cove, Oswego Lake and the lifted Portland Willamette precaution. Absence of a named record does not establish recent testing or clearance."
+      },
+      {
+        "id": "or-20261212-col-rule",
+        "title": "Oregon 2026 Columbia fall sport fishery order",
+        "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=339843",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Cascade Locks single-point hook requirement and period-specific retention rules."
+      },
+      {
+        "id": "or-20261212-col-zone",
+        "title": "Oregon Columbia River Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Permanent barbless-hook rules and the Columbia River Basin Endorsement."
+      },
+      {
+        "id": "or-20261212-odfw-rule-updates",
+        "title": "ODFW in-season regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Daily adult salmon and steelhead limits in the named December mainstem reaches."
       }
     ],
     "parking": {
@@ -114638,7 +114989,7 @@
       "summary": "The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "checkedAt": "2026-11-05"
     },
-    "retentionNotes": "Oregon license required from shore. Smallmouth and other warmwater fish are open year-round. Salmon need a tag, Columbia Basin endorsement and barbless hooks. For October 16 to 31, 2026, retain up to two hatchery coho adults and release Chinook and steelhead; verify the emergency schedule for other dates. Only single-point hooks are allowed between the lower boat ramp and upstream end of the lock wall.",
+    "retentionNotes": "Through December 31, 2026, keep up to two adult hatchery coho and hatchery steelhead combined per day. Release Chinook and wild coho. Use only single-point hooks from the lower boat ramp to the upstream end of the lock wall. For salmon and steelhead, use barbless hooks and a gap of three quarters of an inch or less on nonbuoyant lures. Follow posted public and reserved fishing boundaries. Salmon and steelhead require the applicable harvest tag and Columbia River Basin Endorsement. Smallmouth and other warmwater fish are open year-round under the Columbia River Zone rules.",
     "seasonNotes": "Smallmouth improve in warm water; salmon are seasonal. October low water and milfoil can restrict lure depth and clean casting lanes.",
     "crowdNotes": "Longer canal edges offer options, but favored corners concentrate anglers. Trains, town activity and boats are nearby.",
     "history": {
@@ -114654,7 +115005,8 @@
       "2026-10-30: Compared the monthly pattern with the October 29 agency report and the applicable seasonal transition. Retained the ordinary seasonal estimate: late coho and autumn smallmouth remain possible, with declining winter activity. Boat catches and unmeasured bank temperature provide no basis for a new local override.",
       "2026-10-31 privacy review: Judgment: The concrete canal edge sits in the open Marine Park waterfront beside public walking areas and boating facilities. Anglers can move along it, but they remain visible across the canal and from the park. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
-      "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route."
+      "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
+      "2026-12-12: Reviewed the Oregon fall sport fishery order, the permanent barbless-hook rule, and the daily limits for the mapped Columbia reach. The October judgment remains in earlier research."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -114947,6 +115299,30 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries."
+      },
+      {
+        "id": "or-20261212-col-rule",
+        "title": "Oregon 2026 Columbia fall sport fishery order",
+        "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=339843",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Reach-specific December limits and single-point hook rule above Bonneville."
+      },
+      {
+        "id": "or-20261212-col-zone",
+        "title": "Oregon Columbia River Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Permanent barbless-hook rules and the Columbia River Basin Endorsement."
+      },
+      {
+        "id": "or-20261212-odfw-rule-updates",
+        "title": "ODFW in-season regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Daily adult salmon and steelhead limits in the named December mainstem reaches."
       }
     ],
     "parking": {
@@ -115002,7 +115378,7 @@
       "summary": "The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "checkedAt": "2026-11-05"
     },
-    "retentionNotes": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries. Oregon license required from shore. Smallmouth and other warmwater fish are open year-round. Salmon need a tag, Columbia Basin endorsement and barbless hooks. For October 16 to 31, 2026, retain up to two hatchery coho adults and release Chinook and steelhead; verify the emergency schedule for other dates.",
+    "retentionNotes": "In this mainstem reach below the Hood River Bridge, through December 31, 2026, keep up to two adult hatchery coho and hatchery steelhead combined per day. Release Chinook and wild coho. Use barbless hooks for salmon and steelhead. Nonbuoyant lures for either need a single-point hook with a gap of three quarters of an inch or less. Salmon and steelhead require the applicable harvest tag and Columbia River Basin Endorsement. Smallmouth and other warmwater fish are open year-round under the Columbia River Zone rules.",
     "seasonNotes": "Late spring through early fall favors smallmouth. October can still fish on mild days, with coho as a seasonal second target.",
     "crowdNotes": "Several beach openings around the point allow separation outside busy watersport periods. The industrial park is nearby, but the point is set back from I-84.",
     "history": {
@@ -115018,7 +115394,8 @@
       "2026-10-31 privacy review: Judgment: The east-facing beach is partly screened from the parking approach by shrubs and trees, with several distinct openings around the point. People on the beach, trail and water can still see the open shore, especially during windsurfing and kiteboarding use. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank."
+      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
+      "2026-12-12: Reviewed the Oregon fall sport fishery order, the permanent barbless-hook rule, and the daily limits for the mapped Columbia reach. The October judgment remains in earlier research."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -115683,6 +116060,30 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries."
+      },
+      {
+        "id": "or-20261212-col-rule",
+        "title": "Oregon 2026 Columbia fall sport fishery order",
+        "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=339843",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Reach-specific December limits and single-point hook rule above Bonneville."
+      },
+      {
+        "id": "or-20261212-col-zone",
+        "title": "Oregon Columbia River Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Permanent barbless-hook rules and the Columbia River Basin Endorsement."
+      },
+      {
+        "id": "or-20261212-odfw-rule-updates",
+        "title": "ODFW in-season regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Daily adult salmon and steelhead limits in the named December mainstem reaches."
       }
     ],
     "parking": {
@@ -115735,7 +116136,7 @@
       "summary": "The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "checkedAt": "2026-11-05"
     },
-    "retentionNotes": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries. Oregon license required from shore. Smallmouth and other warmwater fish are open year-round. Salmon need a tag, Columbia Basin endorsement and barbless hooks. For October 16 to 31, 2026, retain up to two hatchery coho adults and release Chinook and steelhead; verify the emergency schedule for other dates.",
+    "retentionNotes": "In this mainstem reach below the Hood River Bridge, through December 31, 2026, keep up to two adult hatchery coho and hatchery steelhead combined per day. Release Chinook and wild coho. Use barbless hooks for salmon and steelhead. Nonbuoyant lures for either need a single-point hook with a gap of three quarters of an inch or less. Salmon and steelhead require the applicable harvest tag and Columbia River Basin Endorsement. Smallmouth and other warmwater fish are open year-round under the Columbia River Zone rules.",
     "seasonNotes": "Smallmouth are best from late spring through early fall. Autumn salmon are possible, though this is a broad mainstem reach rather than a concentrated hatchery return bank.",
     "crowdNotes": "The shore extends beyond the launch, allowing room on quiet weekdays. Rail and highway noise are prominent.",
     "history": {
@@ -115751,7 +116152,8 @@
       "2026-10-31 privacy review: Judgment: Trees behind the beach screen much of the day-use parking and inland park. The selected hand-launch shore remains a common arrival point with open water-facing views, so partial privacy improves only when other beach and launch users are sparse. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank."
+      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
+      "2026-12-12: Reviewed the Oregon fall sport fishery order, the permanent barbless-hook rule, and the daily limits for the mapped Columbia reach. The October judgment remains in earlier research."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -116360,6 +116762,30 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The Hook lot opens 7 a.m. to 10 p.m. Paid parking applies daily from 8 a.m. to 6 p.m. It costs $2.75 per hour with a $15 maximum and $0.40 processing. The Port bans vehicles over 20 feet and all trailers, RVs, and campers. The 2027 annual waterfront parking pass excludes the Hook."
+      },
+      {
+        "id": "or-20261212-col-rule",
+        "title": "Oregon 2026 Columbia fall sport fishery order",
+        "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=339843",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Reach-specific December limits and single-point hook rule above Bonneville."
+      },
+      {
+        "id": "or-20261212-col-zone",
+        "title": "Oregon Columbia River Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Permanent barbless-hook rules and the Columbia River Basin Endorsement."
+      },
+      {
+        "id": "or-20261212-odfw-rule-updates",
+        "title": "ODFW in-season regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Daily adult salmon and steelhead limits in the named December mainstem reaches."
       }
     ],
     "parking": {
@@ -116412,7 +116838,7 @@
       "summary": "The Hook lot is open 7 a.m. to 10 p.m. The Port charges $2.75 per hour from 8 a.m. to 6 p.m., with a $15 maximum and $0.40 processing fee. The 2027 waterfront annual pass excludes this lot.",
       "checkedAt": "2026-12-12"
     },
-    "retentionNotes": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries. Oregon license required from shore. Smallmouth and other warmwater fish are open year-round. Salmon need a tag, Columbia Basin endorsement and barbless hooks. For October 16 to 31, 2026, retain up to two hatchery coho adults and release Chinook and steelhead; verify the emergency schedule for other dates.",
+    "retentionNotes": "In this mainstem reach below the Hood River Bridge, through December 31, 2026, keep up to two adult hatchery coho and hatchery steelhead combined per day. Release Chinook and wild coho. Use barbless hooks for salmon and steelhead. Nonbuoyant lures for either need a single-point hook with a gap of three quarters of an inch or less. Salmon and steelhead require the applicable harvest tag and Columbia River Basin Endorsement. Smallmouth and other warmwater fish are open year-round under the Columbia River Zone rules.",
     "seasonNotes": "Smallmouth and perch are more active in late spring through early fall. Shallow winter water offers weaker prospects; summer recreation reduces usable casting room.",
     "crowdNotes": "The long rock arm gives space when lessons are quiet, but summer launch activity occupies sections. Waterfront traffic and recreation are audible.",
     "history": {
@@ -116429,7 +116855,8 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
-      "2026-12-12 winter access review. The Hook lot is open 7 a.m. to 10 p.m. The Port charges $2.75 per hour from 8 a.m. to 6 p.m., with a $15 maximum and $0.40 processing fee. The 2027 waterfront annual pass excludes this lot."
+      "2026-12-12 winter access review. The Hook lot is open 7 a.m. to 10 p.m. The Port charges $2.75 per hour from 8 a.m. to 6 p.m., with a $15 maximum and $0.40 processing fee. The 2027 waterfront annual pass excludes this lot.",
+      "2026-12-12: Reviewed the Oregon fall sport fishery order, the permanent barbless-hook rule, and the daily limits for the mapped Columbia reach. The October judgment remains in earlier research."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -116707,6 +117134,30 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries."
+      },
+      {
+        "id": "or-20261212-col-rule",
+        "title": "Oregon 2026 Columbia fall sport fishery order",
+        "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=339843",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Reach-specific December limits and single-point hook rule above Bonneville."
+      },
+      {
+        "id": "or-20261212-col-zone",
+        "title": "Oregon Columbia River Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Permanent barbless-hook rules and the Columbia River Basin Endorsement."
+      },
+      {
+        "id": "or-20261212-odfw-rule-updates",
+        "title": "ODFW in-season regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Daily adult salmon and steelhead limits in the named December mainstem reaches."
       }
     ],
     "parking": {
@@ -116759,7 +117210,7 @@
       "summary": "The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "checkedAt": "2026-11-05"
     },
-    "retentionNotes": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain hatchery coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries. Oregon license required from shore. Smallmouth and other warmwater fish are open year-round. Salmon need a tag, Columbia Basin endorsement and barbless hooks. For October 16 to 31, 2026, retain up to two hatchery coho adults and release Chinook and steelhead; verify the emergency schedule for other dates.",
+    "retentionNotes": "In this mainstem reach below the Hood River Bridge, through December 31, 2026, keep up to two adult hatchery coho and hatchery steelhead combined per day. Release Chinook and wild coho. Use barbless hooks for salmon and steelhead. Nonbuoyant lures for either need a single-point hook with a gap of three quarters of an inch or less. Salmon and steelhead require the applicable harvest tag and Columbia River Basin Endorsement. Smallmouth and other warmwater fish are open year-round under the Columbia River Zone rules.",
     "seasonNotes": "Warm-water species favor late spring through early autumn. October cooling makes the shallow basin less promising for a dinner catch.",
     "crowdNotes": "Beach and paddling use can fill the best opening; the footpath provides alternatives. The developed waterfront has road and recreation noise.",
     "history": {
@@ -116775,7 +117226,8 @@
       "2026-10-31 privacy review: Judgment: Blackwater Beach is directly beside the landscaped waterfront trail, street parking and paddle-launch activity. The open shoreline makes an angler conspicuous to walkers, drivers and water users even when casting space is available. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank."
+      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
+      "2026-12-12: Reviewed the Oregon fall sport fishery order, the permanent barbless-hook rule, and the daily limits for the mapped Columbia reach. The October judgment remains in earlier research."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -119738,6 +120190,30 @@
         "checkedAt": "2026-11-05",
         "kind": "agency",
         "supports": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries. This mainstem position is upstream of the Hood River Bridge, where the coho marking exception differs from downstream water."
+      },
+      {
+        "id": "or-20261212-col-rule",
+        "title": "Oregon 2026 Columbia fall sport fishery order",
+        "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=339843",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Reach-specific December limits and single-point hook rule above Bonneville."
+      },
+      {
+        "id": "or-20261212-col-zone",
+        "title": "Oregon Columbia River Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Permanent barbless-hook rules and the Columbia River Basin Endorsement."
+      },
+      {
+        "id": "or-20261212-odfw-rule-updates",
+        "title": "ODFW in-season regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Daily adult salmon and steelhead limits in the named December mainstem reaches."
       }
     ],
     "parking": {
@@ -119790,7 +120266,7 @@
       "summary": "The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "checkedAt": "2026-11-05"
     },
-    "retentionNotes": "November 1-December 31: adult salmon/steelhead limit 2 combined; retain coho and hatchery steelhead. Release all Chinook. Follow barbless-hook rules and local closed-water boundaries. This mainstem position is upstream of the Hood River Bridge, where the coho marking exception differs from downstream water. Oregon license required from shore. Smallmouth and other warmwater fish are open year-round. Salmon need a tag, Columbia Basin endorsement and barbless hooks. For October 16 to 31, 2026, retain up to two hatchery coho adults and release Chinook and steelhead; verify the emergency schedule for other dates.",
+    "retentionNotes": "At the Columbia bank upstream of the Hood River Bridge, through December 31, 2026, keep up to two adult coho and hatchery steelhead combined per day. Release Chinook. Use barbless hooks for salmon and steelhead. Nonbuoyant lures for either need a single-point hook with a gap of three quarters of an inch or less. Salmon and steelhead require the applicable harvest tag and Columbia River Basin Endorsement. Smallmouth and other warmwater fish are open year-round under the Columbia River Zone rules.",
     "seasonNotes": "Smallmouth improve from late spring through early autumn. The wind-exposed beach offers less dependable late-October salmon fishing than a tributary return point.",
     "crowdNotes": "The beach offers space outside windy summer launch periods. I-84 and the railway are very close.",
     "history": {
@@ -119806,7 +120282,8 @@
       "2026-10-31 privacy review: Judgment: The gravel beach gives room to spread out, but it is open beside the freeway corridor with only patchy trees. Beach users and watersports visitors can see much of the fishing area, even on a day with few anglers. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank."
+      "2026-11-05: Reviewed November mainstem salmon rules. Tributary fisheries retain their separate rules; no tributary survey is substituted for this Columbia bank.",
+      "2026-12-12: Reviewed the Oregon fall sport fishery order, the permanent barbless-hook rule, and the daily limits for the mapped Columbia reach. The October judgment remains in earlier research."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -134388,6 +134865,14 @@
         "supports": "OHA’s Foster Lake record is below the human recreation guideline, with toxin reported as non-detect. The record does not establish today’s conditions.",
         "checkedAt": "2026-11-27",
         "kind": "agency"
+      },
+      {
+        "id": "or-20261212-foster-reservoir-sunnyside-bank-status",
+        "title": "Current manager or fishery status",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The November 18 report lists Sunnyside County Park open and Foster Reservoir at 11% storage. The report describes the ramp and reservoir."
       }
     ],
     "parking": {
@@ -134430,9 +134915,9 @@
     },
     "accessNotes": "Use Sunnyside Park day-use parking and the short approach to the bank beside the park launch. Stay out of Sunnyside Marina, where fishing is prohibited.",
     "currentStatus": {
-      "label": "Available bank access",
-      "summary": "The checked manager/agency description and inspected park approach support this bank access. Recheck posted restrictions and conditions before a trip.",
-      "checkedAt": "2026-11-15"
+      "label": "Sunnyside open at low water",
+      "summary": "The Marine Board’s November 18 report listed Sunnyside County Park open and Foster Reservoir at 11% storage. Use the public day-use bank outside Sunnyside Marina. Lower water can lengthen the walk.",
+      "checkedAt": "2026-12-12"
     },
     "retentionNotes": "Oregon fishing license required where applicable. Follow current zone limits and any named-water exceptions; a parking fee does not replace a license. Use reservoir rules, not the rules for the South Santiam below the dam. Fishing and fish cleaning are prohibited inside Sunnyside Marina.",
     "seasonNotes": "Cool spring water and trout stocking favor the bank. Summer fish move deeper; cooler fall water can bring fish near shore again. This is a seasonal judgment, not a current catch report.",
@@ -134450,7 +134935,8 @@
       "2026-11-19 stocking review: Rechecked the ODFW water-specific schedule and current regional recreation report for Foster Reservoir. Plans remain scheduled unless the report expressly confirms stocking. Missing rows do not prove fish are absent. Access, advisory and availability dates are unchanged. See docs/research/2026-11-19-stocking.md.",
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Foster Reservoir, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-11-27: OHA’s Foster Lake record is below the human recreation guideline, with toxin reported as non-detect. The record does not establish today’s conditions.",
-      "2026-12-03 stocking review: Rechecked the cited stocking sources for Foster Reservoir, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md."
+      "2026-12-03 stocking review: Rechecked the cited stocking sources for Foster Reservoir, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
+      "2026-12-12: The November 18 Marine Board report lists Sunnyside County Park open and Foster Reservoir at 11% storage. Current bank footing needs a separate check."
     ],
     "overallReason": "A reservoir bank access beside Sunnyside Park, with spring trout and warmwater fish. Winter drawdown changes the distance to the water.",
     "checkedAt": "2026-11-15",
@@ -135386,6 +135872,30 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "Lower Columbia creel resumes in February 2027 and the upstream survey resumes in April 2027."
+      },
+      {
+        "id": "or-20261212-col-rule",
+        "title": "Oregon 2026 Columbia fall sport fishery order",
+        "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=339843",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Reach-specific December limits and single-point hook rule above Bonneville."
+      },
+      {
+        "id": "or-20261212-col-zone",
+        "title": "Oregon Columbia River Zone rules",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Permanent barbless-hook rules and the Columbia River Basin Endorsement."
+      },
+      {
+        "id": "or-20261212-odfw-rule-updates",
+        "title": "ODFW in-season regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "Daily adult salmon and steelhead limits in the named December mainstem reaches."
       }
     ],
     "parking": {
@@ -135432,7 +135942,7 @@
       "summary": "The checked manager/agency description and inspected park approach support this bank access. Recheck posted restrictions and conditions before a trip.",
       "checkedAt": "2026-11-15"
     },
-    "retentionNotes": "Follow current Columbia River warmwater rules for smallmouth. Through December 31, release all Chinook and steelhead. The daily adult salmon limit is two coho. Steelhead angling is closed January 1 through March 31, 2027, from The Dalles Dam upstream to Highway 730.",
+    "retentionNotes": "At Celilo above The Dalles Dam, the December 2026 adult limit is two coho per day. Release Chinook and steelhead. Use barbless hooks for salmon and steelhead. A nonbuoyant lure for either species requires a single-point hook with a gap of three quarters of an inch or less. Steelhead angling closes January 1 through March 31, 2027, from The Dalles Dam upstream to Highway 730. Salmon and steelhead require the applicable harvest tag and Columbia River Basin Endorsement. Smallmouth and other warmwater fish are open year-round under the Columbia River Zone rules.",
     "seasonNotes": "Smallmouth bank opportunity rises as water warms and fish use shallower habitat, then declines in winter as fish move deeper. This does not rate salmon retention.",
     "crowdNotes": "The inspected bank is open to visitors on nearby paths, launching areas or residential waterfront. Limited screening makes being seen likely.",
     "history": {
@@ -135445,7 +135955,8 @@
     ],
     "researchLog": [
       "2026-11-15: Added during the ten-mile perimeter review. Checked manager/agency sources, inspected the individual aerial frame and reconsidered access, privacy and seasonal opportunity. Parking and shore-entry coordinates are approximate and lie on visible land or a designated fishing dock.",
-      "2026-12-12 retention review. ODFW confirms December rules above The Dalles Dam. A separate order closes steelhead angling January 1 through March 31. Smallmouth remains the target at the mapped bank."
+      "2026-12-12 retention review. ODFW confirms December rules above The Dalles Dam. A separate order closes steelhead angling January 1 through March 31. Smallmouth remains the target at the mapped bank.",
+      "2026-12-12: Reviewed the Oregon fall sport fishery order, the permanent barbless-hook rule, and the daily limits for the mapped Columbia reach. The October judgment remains in earlier research."
     ],
     "overallReason": "A public Columbia River park bank east of The Dalles. The sheltered park edge offers a smallmouth option outside the launch lane.",
     "checkedAt": "2026-11-15",

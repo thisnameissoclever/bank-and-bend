@@ -13,7 +13,10 @@
         "reason": "Rood Bridge Park remains open. The Marine Board lists the seasonal river launch closed, and the mapped fishing position uses that launch. A separate winter casting route has not been verified.",
         "sourceUrls": [
           "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
-          "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park"
+          "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park",
+          "https://www.accesstrails.org/overview/rood-bridge/maintenance",
+          "https://www.hillsboro-oregon.gov/Home/Components/News/News/15564/4300",
+          "https://www.hillsboro-oregon.gov/home/showpublisheddocument/2071/638563131870170000"
         ]
       },
       "applied": false
@@ -48,6 +51,86 @@
         ]
       },
       "applied": false
+    },
+    {
+      "spotId": "or-bonnie-bank",
+      "expectedRevision": 4,
+      "availability": {
+        "active": false,
+        "reason": "The temporary lower Eagle Creek closure ended October 31. A dry casting position and the final steps from the Bonnie Lure trail still need verification.",
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2026-12-19",
+        "sourceUrls": [
+          "https://myodfw.com/index.php/news/angling-closed-eagle-creek-oct-2-oct-31",
+          "https://www.eregulations.com/oregon/fishing/willamette-zone",
+          "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=100"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "nehalem-anderson",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "The upper Nehalem hatchery-steelhead season reopened December 1. Tree cover hides the last steps from Anderson Park to the winter bank.",
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2026-12-19",
+        "sourceUrls": [
+          "https://www.vernonia-or.gov/departments/parks/",
+          "https://waterdata.usgs.gov/monitoring-location/USGS-14299800/",
+          "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "nehalem-big-eddy",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "Columbia County lists Big Eddy open for fishing year-round. A legal day-use parking space and the usable winter connection to the riverbank still need verification.",
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2026-12-19",
+        "sourceUrls": [
+          "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/big-eddy",
+          "https://www.columbiacountyor.gov/maps/location/BigEddyPark",
+          "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "nehalem-nehalem-park",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "Vernonia closes Nehalem River Park and Campground from December 1 to April 1. The gate blocks the mapped approach during winter steelhead season.",
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2027-04-01",
+        "sourceUrls": [
+          "https://www.vernonia-or.gov/departments/parks/",
+          "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "hawkins-rock-creek-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "Rock Creek’s hatchery-steelhead season reopened December 1. The final approach from Hawkins Park parking and current footing on the gravel bank still need verification.",
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2026-12-19",
+        "sourceUrls": [
+          "https://www.vernonia-or.gov/departments/parks/",
+          "https://apps.wrd.state.or.us/apps/sw/hydro_near_real_time/Default.aspx?recs_per_page=1000",
+          "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        ]
+      },
+      "applied": false
     }
-  ]
+  ],
+  "requiresFreshRead": true
 }
