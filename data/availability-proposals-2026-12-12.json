@@ -1,0 +1,53 @@
+{
+  "applied": false,
+  "checkedAt": "2026-12-12",
+  "baseGlobalRevision": 305,
+  "records": [
+    {
+      "spotId": "tualatin-rood-bridge",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2027-04-23",
+        "reason": "Rood Bridge Park remains open. The Marine Board lists the seasonal river launch closed, and the mapped fishing position uses that launch. A separate winter casting route has not been verified.",
+        "sourceUrls": [
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+          "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "offut-lake-resort",
+      "expectedRevision": 0,
+      "availability": {
+        "active": false,
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2026-12-19",
+        "reason": "Thurston County still lists a toxic-algae warning and recommends catch and release. The December 1 sample measured microcystin below detection. Wait for the county to lift the warning before choosing Offutt Lake for a meal.",
+        "sourceUrls": [
+          "https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/water/water-recreation",
+          "https://www.nwtoxicalgae.org/Data.aspx?SiteID=63"
+        ]
+      },
+      "applied": false
+    },
+    {
+      "spotId": "mayfield-lake-park-bank",
+      "expectedRevision": 0,
+      "availability": {
+        "active": true,
+        "checkedAt": "2026-12-12",
+        "inactiveFrom": "2026-12-20",
+        "nextReviewAt": "2027-01-02",
+        "reason": "Tacoma Power closes Mayfield Lake Park from December 20 through January 1. The bank uses the park lot and day-use path. Check the park manager before restoring this listing in January.",
+        "sourceUrls": [
+          "https://www.mytpu.org/community-environment-parks/parks-recreation/mayfield-lake-park/",
+          "https://www.mytpu.org/community-environment-parks/parks-recreation/reservations-fees/"
+        ]
+      },
+      "applied": false
+    }
+  ]
+}
