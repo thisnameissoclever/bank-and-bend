@@ -12,6 +12,8 @@ Every access requires visual inspection, a supported shore-entry or fishing pin,
 
 Use current visitor location only in browser memory for road estimates. No location means unknown drive time. Never restore a private home origin. GPS fixes and movement history must not enter the database or exports. Device-local viewport, panel sizes, detail style and open detail survive refresh. Explicit shared links take precedence.
 
+When a visitor has shared their location, use straight-line distance to filter and sort each spot until its road time is available. Apply each road estimate as it arrives. Keep straight-line miles labeled separately from road times in both Explore and Stocking.
+
 Public research is stored in data/spots.json and related audit files. Private records live in PostgreSQL. Source files must already be anonymized before committing; runtime redaction is an extra precaution. Old explanations are judgments to reconsider, not independent evidence.
 
 Bank & Bend research requires a T1 or T2 model for exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. T3 and T4 models may carry out precisely specified mechanical work with no authorship, such as comparing two supplied ID lists or validating JSON against an existing schema. This rule applies to research workers and reviewers.
