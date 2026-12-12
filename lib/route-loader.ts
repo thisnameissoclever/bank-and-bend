@@ -21,7 +21,9 @@ export function applyRouteBatch(saved:SavedRoutes,origin:string,batch:Spot[],res
  if(saved.origin!==origin)return saved;
  const routes={...saved.routes};
  for(const spot of batch){
-  routes[spot.id]={destination:JSON.stringify(destination(spot)),estimate:result[spot.id]};
+  const key=JSON.stringify(destination(spot)),previous=routes[spot.id],estimate=result[spot.id];
+  if(estimate.minutes===null&&previous?.destination===key&&previous.estimate.minutes!==null)continue;
+  routes[spot.id]={destination:key,estimate};
  }
  return {origin,routes};
 }
@@ -29,7 +31,7 @@ export function applyRouteBatch(saved:SavedRoutes,origin:string,batch:Spot[],res
 // The scheduler spaces request starts across all runs in this page, including
 // runs that have been cancelled while another request is still in flight.
 export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
- let queue=Promise.resolve(),lastRequestAt=0;
+ let queue=Promise.resolve(),lastRequestAt=0,resumeAt=0;
  async function fetchBatch(url:string,batch:Spot[],signal:AbortSignal) {
   const controller=new AbortController();
   const abort=()=>controller.abort();
@@ -39,7 +41,15 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
    let response:Response;
    try { response=await request(url,{signal:controller.signal,referrerPolicy:'origin'}) }
    catch { return {retry:!signal.aborted} }
-   if(!response.ok)return {retry:!signal.aborted&&(response.status===408||response.status>=500&&response.status<600)};
+   if(!response.ok){
+    if(response.status===429||response.status===503){
+     const header=response.headers.get('Retry-After')?.trim(),now=Date.now();
+     const requested=header&&/^\d+$/.test(header)?now+Number(header)*1000:Date.parse(header??'');
+     const fallback=response.status===429?now+5000:now;
+     resumeAt=Math.max(resumeAt,Number.isFinite(requested)?requested:fallback);
+    }
+    return {retry:!signal.aborted&&(response.status===408||response.status===429||response.status>=500&&response.status<600)};
+   }
    let table;
    try { table=await response.json() }
    catch(error) { return {retry:!signal.aborted&&!(error instanceof SyntaxError)} }
@@ -54,9 +64,9 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
   let result:ReturnType<typeof fetchBatch>|undefined;
   const turn=queue.then(async()=>{
    if(signal.aborted)return;
-   const delay=Math.max(0,interval-(Date.now()-lastRequestAt));
-   if(delay)await new Promise<void>(resolve=>{
-    const timer=setTimeout(done,delay);
+   let delay:number;
+   while(!signal.aborted&&(delay=Math.max(lastRequestAt+interval,resumeAt)-Date.now())>0)await new Promise<void>(resolve=>{
+    const timer=setTimeout(done,Math.min(delay,2_147_483_647));
     function done(){clearTimeout(timer);signal.removeEventListener('abort',done);resolve()}
     signal.addEventListener('abort',done,{once:true});
     if(signal.aborted)done();

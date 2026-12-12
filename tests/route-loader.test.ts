@@ -16,6 +16,12 @@ test('partial updates retain earlier estimates only for the same origin and dest
  const initial=applyRouteBatch({origin:key,routes:{}},key,[first],{first:short});
  const complete=applyRouteBatch(initial,key,[second],{second:long});
  assert.deepEqual(estimatesFor(complete,key,pair),{first:short,second:long});
+ const missing={minutes:null,miles:null,approximate:true};
+ const partial=applyRouteBatch(complete,key,pair,{first:missing,second:short});
+ assert.deepEqual(estimatesFor(partial,key,pair),{first:short,second:short});
+ const changed={...first,lat:46};
+ const changedResult=applyRouteBatch(partial,key,[changed],{first:missing});
+ assert.deepEqual(estimatesFor(changedResult,key,[changed]),{first:missing});
  const retry=applyRouteBatch(complete,key,[first],{first:long});
  assert.deepEqual(estimatesFor(retry,key,pair),{first:long,second:long});
  assert.deepEqual(estimatesFor(retry,key,[{...first,lat:46},second]),{second:long});
@@ -106,13 +112,25 @@ test('retries transport failures and HTTP 408 after every initial batch',async()
 });
 
 test('does not retry permanent HTTP or malformed routing responses',async()=>{
- for(const failed of [new Response('',{status:400}),new Response('',{status:429}),new Response('{'),new Response(JSON.stringify({code:'NoRoute'}))]){
+ for(const failed of [new Response('',{status:400}),new Response('{'),new Response(JSON.stringify({code:'NoRoute'}))]){
   let calls=0,delivered=0;
   const load=createRouteLoader(async()=>{calls++;return failed},0);
   await load(origin,spots.slice(0,1),new AbortController().signal,()=>delivered++);
   assert.equal(calls,1);
   assert.equal(delivered,0);
  }
+});
+
+test('rate limiting delays remaining traffic and the failed batch receives a second turn',async()=>{
+ const starts:number[]=[],delivered:string[]=[];
+ const load=createRouteLoader(async()=>{
+  starts.push(Date.now());
+  if(starts.length===1)return new Response('',{status:429,headers:{'Retry-After':'1'}});
+  return response(starts.length===2?1:99);
+ },0);
+ await load(origin,spots.slice(0,100),new AbortController().signal,batch=>delivered.push(batch[0].id));
+ assert.ok(starts[1]-starts[0]>=1000);
+ assert.deepEqual(delivered,['99','0']);
 });
 
 test('a repeatedly unavailable batch receives only one retry',async()=>{
