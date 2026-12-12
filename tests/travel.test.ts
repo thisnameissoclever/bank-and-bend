@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {destination,directMiles,readRoutes,routeUrl,travelMinutes} from '../lib/travel.ts';
+import {comparisonMinutes,destination,directMiles,DIRECT_MILES_PER_MINUTE,readRoutes,routeUrl,travelMinutes} from '../lib/travel.ts';
 import {clearedFilters,filterSpots,sortSpots,WEIGHTS} from '../lib/model.ts';
 import type {Spot} from '../lib/model.ts';
 const spots=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
@@ -30,4 +30,30 @@ test('current-location filtering and sorting never borrow another person’s tra
 });
 test('unsupported parking uses a labeled area destination without enabling directions',()=>{
  const spot={...pair[0],accessAudit:undefined};assert.deepEqual(destination(spot),{lat:spot.lat,lng:spot.lng,approximate:true});assert.equal(directMiles(origin,origin),0);assert.ok(directMiles(origin,{lat:46.7098,lng:origin.lng})>69);
+});
+test('comparison uses current routes or unrounded direct distance for filtering and sorting',()=>{
+ const near={...pair[0],id:'near',lat:origin.lat+0.1,lng:origin.lng,accessAudit:undefined};
+ const far={...pair[1],id:'far',lat:origin.lat+0.5,lng:origin.lng,accessAudit:undefined};
+ const candidates=[far,near],filter={...clearedFilters(),drive:30};
+ const lookup=(routes:Parameters<typeof comparisonMinutes>[2],point:typeof origin|null=origin)=>(spot:Spot)=>comparisonMinutes(spot,point,routes);
+ const pending=lookup({});
+ assert.equal(pending(near),directMiles(origin,destination(near))/DIRECT_MILES_PER_MINUTE);
+ assert.deepEqual(filterSpots(candidates,filter,{},WEIGHTS,pending).map(s=>s.id),['near']);
+ assert.deepEqual(sortSpots(candidates,'drive',{},WEIGHTS,pending).map(s=>s.id),['near','far']);
+ const partial=lookup({near:{minutes:50,miles:20,approximate:false},far:{minutes:null,miles:null,approximate:false}});
+ assert.deepEqual(filterSpots(candidates,filter,{},WEIGHTS,partial).map(s=>s.id),[]);
+ assert.deepEqual(sortSpots(candidates,'drive',{},WEIGHTS,partial).map(s=>s.id),['near','far']);
+ const routed=lookup({near:{minutes:50,miles:20,approximate:false},far:{minutes:20,miles:10,approximate:false}});
+ assert.deepEqual(filterSpots(candidates,filter,{},WEIGHTS,routed).map(s=>s.id),['far']);
+ assert.deepEqual(sortSpots(candidates,'drive',{},WEIGHTS,routed).map(s=>s.id),['far','near']);
+ const noLocation=lookup({near:{minutes:50,miles:20,approximate:false}},null);
+ assert.equal(noLocation(near),null);
+ assert.equal(filterSpots(candidates,filter,{},WEIGHTS,noLocation).length,2);
+});
+test('comparison measures to supported parking rather than the waterbody center',()=>{
+ const base=spots.find(s=>s.parking&&s.accessAudit?.status==='supported'&&s.accessAudit.routeVerified&&s.accessAudit.parkingVerified)!;
+ assert.ok(base);
+ const spot={...base,lat:origin.lat+1,lng:origin.lng,parking:{...base.parking!,lat:origin.lat+0.1,lng:origin.lng}};
+ assert.equal(comparisonMinutes(spot,origin,{}),directMiles(origin,spot.parking)/DIRECT_MILES_PER_MINUTE);
+ assert.ok(comparisonMinutes(spot,origin,{})!<30);
 });
