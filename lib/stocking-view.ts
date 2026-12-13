@@ -22,8 +22,9 @@ export function stockingSpecies(species:string):string{
 }
 export function stockingSize(event:StockingEvent):StockingSize{
  const text=`${event.lifeStage??''} ${event.size??''}`.toLowerCase();
- if(/fry|fingerling|smolt|juvenile|yearling/.test(text))return 'young';
+ if(/fry|fingerling|smolt|juvenile/.test(text))return 'young';
  if(/legal|catchable|jumbo|brood|adult|trophy/.test(text))return 'catchable';
+ if(/yearling/.test(text))return 'young';
  return 'unknown';
 }
 function matchesEvent(event:StockingEvent,options:StockingOptions):boolean{
@@ -54,7 +55,8 @@ export function stockingSummary(review:StockingReview|undefined,options:Stocking
  const latest=confirmed.filter(sameWindow);
  const plans=events.filter(e=>e.status==='scheduled'&&(e.through??e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
  const earliestDays=first?earliestConfirmedAge(first,today):null;
- const days=first?.through&&first.through!==first.date?null:earliestDays;
+ const imprecise=first?.datePrecision==='month'||(first?.through&&first.through!==first.date);
+ const days=imprecise?null:earliestDays;
  const qualifies=activelyStocked(review,today)&&(options.days?earliestDays!==null&&earliestDays<=options.days:confirmed.some(e=>(earliestConfirmedAge(e,today)??Infinity)<=365)||plans.length>0);
  return {date,days,latest,plans,previous:confirmed.find(e=>!sameWindow(e))??null,qualifies};
 }

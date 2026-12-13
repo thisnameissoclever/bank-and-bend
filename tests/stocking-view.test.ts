@@ -19,6 +19,13 @@ test('confirmed windows keep their range in cards and maps, and yearlings count 
  assert.equal(stockingFlag(r,DEFAULT_STOCKING,today),'4/13-17');
  assert.equal(stockingSummary(r,DEFAULT_STOCKING,'2026-04-14').latest.length,0);
  assert.equal(stockingSize(event({lifeStage:'Yearling',size:'17 fish per pound'})),'young');
+ assert.equal(stockingSize(event({lifeStage:'Yearling',size:'Legals'})),'catchable');
+ for(const through of [undefined,'2026-04-01']){
+  const monthly=review([event({date:'2026-04-01',through,datePrecision:'month'})]);
+  const summary=stockingSummary(monthly,DEFAULT_STOCKING,today);
+  assert.equal(summary.days,null);
+  assert.equal(stockingRecency(summary),'April 2026');
+ }
 });
 test('plans do not become deliveries when their dates pass',()=>{
  const r=review([event({status:'scheduled',date:'2026-11-01',through:'2026-11-30'})],'schedule-only');
