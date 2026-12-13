@@ -6,7 +6,7 @@ import type {Spot} from '../lib/model.ts';
 
 const sample=(JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[])[0];
 const origin={lat:45,lng:-122};
-const spots=Array.from({length:416},(_,i)=>({...sample,id:String(i),lat:45+i/1000,lng:-122,accessAudit:undefined,parking:undefined}));
+const spots:Spot[]=Array.from({length:416},(_,i)=>({...sample,id:String(i),lat:45+i/1000,lng:-122,accessAudit:undefined,parking:null}));
 function deferred<T>(){let resolve!:(value:T)=>void;const promise=new Promise<T>(r=>{resolve=r});return {promise,resolve}}
 function response(count:number){return new Response(JSON.stringify({code:'Ok',durations:[Array(count).fill(600)],distances:[Array(count).fill(1609)],sources:[{distance:0}],destinations:Array(count).fill({distance:0})}),{status:200})}
 function count(url:RequestInfo|URL){return new URL(String(url)).searchParams.get('destinations')!.split(';').length}
@@ -17,6 +17,8 @@ test('retains confirmed estimates for the same origin and destination',()=>{
  const initial=applyRouteBatch({origin:key,routes:{}},key,[first],{[first.id]:confirmed});
  const retained=applyRouteBatch(initial,key,[first],{[first.id]:missing});
  assert.deepEqual(estimatesFor(retained,key,[first]),{[first.id]:confirmed});
+ const updated={...confirmed,minutes:12};
+ assert.deepEqual(estimatesFor(applyRouteBatch(retained,key,[first],{[first.id]:updated}),key,[first]),{[first.id]:updated});
  assert.deepEqual(estimatesFor(retained,'other',[first]),{});
  const changed={...first,lat:46};
  assert.deepEqual(estimatesFor(applyRouteBatch(retained,key,[changed],{[first.id]:missing}),key,[changed]),{[first.id]:missing});
@@ -49,12 +51,13 @@ test('rechecks priorities at dispatch after the preceding response',async()=>{
  assert.equal(new Set(batches.flat()).size,416);
 });
 
-test('splits only a rejected large batch and preserves every destination',async()=>{
+test('smaller requests honor new priorities and preserve every destination after a size rejection',async()=>{
  for(const failure of [()=>new Response('',{status:414}),()=>new Response(JSON.stringify({code:'TooBig'}),{status:400}),()=>new Response(JSON.stringify({code:'NoSegment'}),{status:400})]){
   const sizes:number[]=[],delivered:string[]=[];
   const load=createRouteLoader(async url=>{sizes.push(count(url));return sizes.length===1?failure():response(count(url))},0);
-  await load(origin,spots,new AbortController().signal,b=>delivered.push(...b.map(s=>s.id)));
-  assert.deepEqual(sizes,[220,99,99,22,196]);
+  await load(origin,spots,new AbortController().signal,b=>delivered.push(...b.map(s=>s.id)),()=>sizes.length?['415']:[]);
+  assert.deepEqual(sizes,[220,99,99,99,99,20]);
+  assert.equal(delivered[0],'415');
   assert.equal(delivered.length,416);assert.equal(new Set(delivered).size,416);
  }
 });
@@ -84,6 +87,19 @@ test('retries transient failures once after initial batches',async()=>{
  let calls=0;
  await createRouteLoader(async()=>{calls++;return new Response('',{status:503})},0)(origin,spots.slice(0,1),new AbortController().signal,()=>{});
  assert.equal(calls,2);
+});
+
+test('a smaller request gets its own retry after a larger retry was rejected',async()=>{
+ const sizes:number[]=[],delivered:string[]=[];
+ const load=createRouteLoader(async url=>{
+  sizes.push(count(url));
+  if(sizes.length===1||sizes.length===3)return new Response('',{status:503});
+  if(sizes.length===2)return new Response('',{status:414});
+  return response(count(url));
+ },0);
+ await load(origin,spots.slice(0,220),new AbortController().signal,b=>delivered.push(...b.map(s=>s.id)));
+ assert.deepEqual(sizes,[220,220,99,99,22,99]);
+ assert.equal(delivered.length,220);assert.equal(new Set(delivered).size,220);
 });
 
 test('honors Retry-After before continuing',async()=>{

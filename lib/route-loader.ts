@@ -92,24 +92,22 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
   const retries:Spot[][]=[];
   const nearest=spots.map(spot=>({spot,miles:directMiles(origin,destination(spot))})).sort((a,b)=>a.miles-b.miles);
   const remaining=new Map(nearest.map(({spot})=>[spot.id,spot]));
+  let batchSize=220;
   const next=()=>{
    const ranked:Spot[]=[],seen=new Set<string>();
    for(const id of priority()){const spot=remaining.get(id);if(spot&&!seen.has(id)){ranked.push(spot);seen.add(id)}}
-   const rest=[...remaining.values()].filter(spot=>!seen.has(spot.id));
-   const batch=ranked.concat(rest).slice(0,220);
+   const rest=nearest.map(item=>item.spot).filter(spot=>remaining.has(spot.id)&&!seen.has(spot.id));
+   const batch=ranked.concat(rest).slice(0,batchSize);
    for(const spot of batch)remaining.delete(spot.id);
    return batch;
   };
-  const splitQueue:Spot[][]=[];
-  let retrying=false;
-  while(!signal.aborted&&(splitQueue.length||remaining.size||retries.length)){
-   if(!splitQueue.length&&!remaining.size)retrying=true;
-   const result=await start(()=>splitQueue.shift()??(retrying?retries.shift()??[]:next()),origin,signal);
+  while(!signal.aborted&&(remaining.size||retries.length)){
+   const retrying=remaining.size===0;
+   const result=await start(()=>retrying?retries.shift()??[]:next(),origin,signal);
    if(!result)break;
    if(result.split&&!signal.aborted){
-    const parts:Spot[][]=[];
-    for(let i=0;i<result.batch.length;i+=99)parts.push(result.batch.slice(i,i+99));
-    splitQueue.unshift(...parts);
+    batchSize=99;
+    for(const spot of result.batch)remaining.set(spot.id,spot);
    } else if(result.retry&&!signal.aborted&&!retrying)retries.push(result.batch);
    if(result.routes&&!signal.aborted)onBatch(result.batch,result.routes);
   }
