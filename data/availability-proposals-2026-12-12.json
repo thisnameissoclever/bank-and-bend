@@ -1,5 +1,5 @@
 {
-  "applied": false,
+  "applied": true,
   "checkedAt": "2026-12-12",
   "baseGlobalRevision": 305,
   "records": [
@@ -19,7 +19,8 @@
           "https://www.hillsboro-oregon.gov/home/showpublisheddocument/2071/638563131870170000"
         ]
       },
-      "applied": false
+      "applied": true,
+      "appliedRevision": 3
     },
     {
       "spotId": "offut-lake-resort",
@@ -37,7 +38,8 @@
           "https://offutlakeresort.com/resort-policies/"
         ]
       },
-      "applied": false
+      "applied": true,
+      "appliedRevision": 1
     },
     {
       "spotId": "mayfield-lake-park-bank",
@@ -54,8 +56,9 @@
         ],
         "inactiveFrom": "2026-12-20"
       },
-      "applied": false,
-      "kind": "seasonal-day-use-closure"
+      "applied": true,
+      "kind": "seasonal-day-use-closure",
+      "appliedRevision": 1
     },
     {
       "spotId": "or-bonnie-bank",
@@ -71,7 +74,8 @@
           "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=100"
         ]
       },
-      "applied": false
+      "applied": true,
+      "appliedRevision": 5
     },
     {
       "spotId": "nehalem-anderson",
@@ -87,7 +91,8 @@
           "https://www.eregulations.com/oregon/fishing/northwest-zone"
         ]
       },
-      "applied": false
+      "applied": true,
+      "appliedRevision": 3
     },
     {
       "spotId": "nehalem-big-eddy",
@@ -103,7 +108,8 @@
           "https://www.eregulations.com/oregon/fishing/northwest-zone"
         ]
       },
-      "applied": false
+      "applied": true,
+      "appliedRevision": 3
     },
     {
       "spotId": "nehalem-nehalem-park",
@@ -118,7 +124,8 @@
           "https://www.eregulations.com/oregon/fishing/northwest-zone"
         ]
       },
-      "applied": false
+      "applied": true,
+      "appliedRevision": 3
     },
     {
       "spotId": "hawkins-rock-creek-bank",
@@ -134,7 +141,8 @@
           "https://www.eregulations.com/oregon/fishing/northwest-zone"
         ]
       },
-      "applied": false
+      "applied": true,
+      "appliedRevision": 3
     },
     {
       "spotId": "vancouver-lake-wdfw-south-bank",
@@ -151,7 +159,8 @@
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.71919%2C45.65993%2C-122.7144%2C45.66555&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=json"
         ]
       },
-      "applied": false
+      "applied": true,
+      "appliedRevision": 5
     },
     {
       "spotId": "east-fork-cd-hale-road-bank",
@@ -168,7 +177,8 @@
           "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
         ]
       },
-      "applied": false
+      "applied": true,
+      "appliedRevision": 2
     }
   ],
   "requiresFreshRead": true,
@@ -179,5 +189,9 @@
       "source": "https://www.estuarypartnership.org/our-work/habitat-restoration/east-fork-lewis-river-reconnection-project",
       "reason": "The project partner restricts access to the river and greenway through winter 2027."
     }
-  ]
+  ],
+  "readback": {
+    "verifiedAt": "2026-12-13T16:31:31.079Z",
+    "globalRevision": 315
+  }
 }
