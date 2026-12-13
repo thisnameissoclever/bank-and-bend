@@ -1,5 +1,5 @@
 'use client';
-import {useState,useEffect,useRef,useMemo} from 'react';
+import {useState,useEffect,useRef,useMemo,useLayoutEffect,useCallback} from 'react';
 import {Fish,Link as LinkIcon,Settings2,MapPin,SlidersHorizontal,Search,ChevronDown,ChevronLeft,ChevronRight,X,Car,Footprints,Check,Heart,ArrowUpRight,ParkingCircle,Navigation,Layers,LocateFixed,Expand,BookOpen,Download,Cloud,CloudOff,RefreshCw,ShieldCheck,Info,Menu,Waves,Trees,NotebookPen,ArrowDownWideNarrow,CheckCircle2,ExternalLink,Map as MapIcon} from 'lucide-react';
 import FishingMap from './FishingMap';
 import useTravel from './useTravel';
@@ -31,7 +31,9 @@ export default function FishingFinder({spots:seedSpots}:{spots:Spot[]}){
  const [view,setView]=useState<'explore'|'stocking'>('explore');
  const stockingView=view==='stocking';
  const scoring=useScoringSettings();
- const travel=useTravel(seedSpots);
+ const routePriority=useRef<readonly string[]>([]);
+ const getRoutePriority=useCallback(()=>routePriority.current,[]);
+ const travel=useTravel(seedSpots,getRoutePriority);
  const panels=usePanelLayout();
  const [settingsOpen,setSettingsOpen]=useState(false),[displaySettingsOpen,setDisplaySettingsOpen]=useState(false);
  const [mapRestored,setMapRestored]=useState(false);
@@ -53,6 +55,7 @@ export default function FishingFinder({spots:seedSpots}:{spots:Spot[]}){
  useDialogFocus(displayRef,displaySettingsOpen,()=>setDisplaySettingsOpen(false));
  useDialogFocus(shareRef,!!shareUrl,()=>setShareUrl(''));
  const visible=useMemo(()=>{let result=filterSpots(spots,prefs.filters,journal,scoring.weights,travel.comparison);if(stockingView)result=result.filter(s=>stockingSummary(s.stocking,prefs.stocking,scoreDay).qualifies);return stockingView&&prefs.stocking.sort==='recent'?recentStockingFirst(result,prefs.stocking,scoreDay):sortSpots(result,stockingView?prefs.stocking.sort:prefs.sort,journal,scoring.weights,travel.comparison)},[spots,prefs,journal,scoreDay,scoring.weights,travel.comparison,stockingView]);
+ useLayoutEffect(()=>{routePriority.current=[...(selectedId?[selectedId]:[]),...visible.map(spot=>spot.id)]},[selectedId,visible]);
  const stockingSpeciesOptions=useMemo(()=>[...new Set(spots.flatMap(s=>(s.stocking?.events??[]).map(e=>stockingSpecies(e.species))))].sort(),[spots]);
  const visitedCount=spots.filter(s=>recordFor(s,journal).visited).length;
  const filterCount=activeFilterCount(prefs.filters)+(stockingView?stockingFilterCount(prefs.stocking):0);
