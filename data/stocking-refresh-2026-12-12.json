@@ -12640,8 +12640,8 @@
         ],
         "historicalAccessIds": [],
         "status": "reviewed with open claims",
-        "evidence": "ODFW reported a plant in the week of April 13 and an unscheduled transfer by June 19. The published schedules give separate plans.",
-        "remaining": "Obtain day, count, and size for the April delivery and retrospective details for the June transfer. Confirm unverified plan rows separately.",
+        "evidence": "ODFW confirmed a trout delivery the week of April 13. Its June 19 report confirms an unscheduled trout transfer from the Cedar Creek Hatchery show pond. The transfer date, count, and measured size are unknown. The first 2027 plan is March 15 to 19 for 2,770 legal-size trout.",
+        "remaining": "Obtain the day, count, and size for the April delivery and the undated transfer documented on June 19. Confirm the remaining scheduled plants separately.",
         "events": [
           {
             "date": "2026-03-16",
@@ -12675,14 +12675,6 @@
             "species": "trout",
             "quantity": 1250,
             "size": "legal-size"
-          },
-          {
-            "date": "2026-06-19",
-            "status": "confirmed",
-            "species": "trout",
-            "quantity": null,
-            "size": null,
-            "notes": "June 19 is the report date. The agency gave no exact delivery day, count, or length."
           },
           {
             "date": "2026-09-14",
@@ -12753,6 +12745,17 @@
           {
             "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
             "checkedAt": "2026-12-12"
+          }
+        ],
+        "undatedDeliveries": [
+          {
+            "status": "confirmed",
+            "reportedAt": "2026-06-19",
+            "species": "trout",
+            "quantity": null,
+            "size": null,
+            "notes": "ODFW reported an unscheduled transfer from the Cedar Creek Hatchery show pond. The delivery date is unknown.",
+            "sourceUrl": "https://www.oregonfishreports.com/fish_reports/239473/odfw-recreation-report.php"
           }
         ]
       }
@@ -15597,7 +15600,8 @@
         "disposition": "reviewed with open claims",
         "stockingDate": "2026-12-12",
         "observedStockingStatus": "confirmed-record",
-        "eventCount": 11
+        "eventCount": 10,
+        "undatedDeliveryCount": 1
       },
       "willamette-buena-vista-park-bank": {
         "evidenceKey": "OR | Willamette River above the Falls",

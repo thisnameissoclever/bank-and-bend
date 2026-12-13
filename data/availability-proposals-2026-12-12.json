@@ -24,16 +24,17 @@
     {
       "spotId": "offut-lake-resort",
       "expectedRevision": 0,
-      "kind": "dinner-suitability",
+      "kind": "unverified-visitor-parking-and-route",
       "availability": {
         "active": false,
-        "reason": "Thurston County advises catch and release during the active toxic-algae warning at Offutt Lake. Defer fishing for dinner until the county lifts the warning. Offut Lake Resort offers paid dock fishing under its posted rules.",
+        "reason": "The former parking pin marks a driveway junction. Check in at the resort store for the assigned visitor parking and confirm the walking route from that space to the paid fishing dock.",
         "checkedAt": "2026-12-12",
         "nextReviewAt": "2026-12-19",
         "sourceUrls": [
-          "https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/water/water-recreation",
-          "https://www.nwtoxicalgae.org/Data.aspx?SiteID=63",
-          "https://offutlakeresort.com/day-use-boat-rentals/"
+          "https://offutlakeresort.com/day-use-boat-rentals/",
+          "https://offutlakeresort.com/wp-content/uploads/2026/04/boat-rates.jpg",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.83466%2C46.91178%2C-122.82984%2C46.91549&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=json",
+          "https://offutlakeresort.com/resort-policies/"
         ]
       },
       "applied": false

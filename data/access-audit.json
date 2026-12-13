@@ -1316,6 +1316,96 @@
           ]
         },
         "evidence": "The new vehicle point is in open dry gravel within the WDFW parcel. The established dry fishing point is at the public west edge, separate from the neighboring private bar."
+      },
+      {
+        "id": "pattison-lake-wdfw-bank",
+        "checkedAt": "2026-12-12",
+        "pinKind": "parking",
+        "sourceIds": [
+          "access-manager",
+          "pattison-wdfw-site-20261212",
+          "pattison-ramp-imagery-20261212",
+          "pattison-wdfw-boundary-20261212",
+          "pattison-ramp-crosscheck-20261212"
+        ],
+        "sourceUrls": [
+          "https://wdfw.wa.gov/fishing/locations/lowland-lakes/pattison-lake",
+          "https://wdfw.wa.gov/places-to-go/water-access-sites/pattison-lake-529",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.77257%2C46.994122%2C-122.7684%2C46.997352&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=image",
+          "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WaterAccessSites/FeatureServer/0/query?where=WaterAccessSiteName%20LIKE%20%27%25Pattison%25%27&outFields=WaterAccessSiteName&returnGeometry=true&outSR=4326&f=json",
+          "https://openboatlaunch.org/launch/pattison-lake-boat-launch-wa/"
+        ],
+        "previousPin": {
+          "lat": 46.995852,
+          "lng": -122.7704,
+          "label": "Public parking for Pattison Lake · WDFW bank",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "Use the signed WDFW access from 58th Avenue SE. The small bank adjoins the launch; do not spread into residential waterfront.",
+          "sourceIds": [
+            "access-manager",
+            "expansion-aerial"
+          ]
+        },
+        "pin": {
+          "lat": 46.996362,
+          "lng": -122.770421,
+          "label": "Pattison Lake WDFW public parking lot",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "Use the signed WDFW entrance near Henslin Drive SE and 58th Avenue SE. Park in the public lot and follow the short approach southwest to the public ramp. Cast from the dry ramp-side edge only when clear of boat traffic. Keep off neighboring docks.",
+          "sourceIds": [
+            "access-manager",
+            "pattison-wdfw-site-20261212",
+            "pattison-ramp-imagery-20261212",
+            "pattison-wdfw-boundary-20261212",
+            "pattison-ramp-crosscheck-20261212"
+          ]
+        },
+        "evidence": "The former parking pin was south of the public lot, and the former fishing pin was beside a neighboring dock. Both were outside the mapped state access. WDFW opens the public lot and ramp year-round and identifies bank angling at that ramp. The public lot and dry ramp-side edge connect within the state access."
+      },
+      {
+        "id": "pattison-lake-wdfw-bank",
+        "checkedAt": "2026-12-12",
+        "pinKind": "fishing",
+        "sourceIds": [
+          "access-manager",
+          "pattison-wdfw-site-20261212",
+          "pattison-ramp-imagery-20261212",
+          "pattison-wdfw-boundary-20261212",
+          "pattison-ramp-crosscheck-20261212"
+        ],
+        "sourceUrls": [
+          "https://wdfw.wa.gov/fishing/locations/lowland-lakes/pattison-lake",
+          "https://wdfw.wa.gov/places-to-go/water-access-sites/pattison-lake-529",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.77257%2C46.994122%2C-122.7684%2C46.997352&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=image",
+          "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WaterAccessSites/FeatureServer/0/query?where=WaterAccessSiteName%20LIKE%20%27%25Pattison%25%27&outFields=WaterAccessSiteName&returnGeometry=true&outSR=4326&f=json",
+          "https://openboatlaunch.org/launch/pattison-lake-boat-launch-wa/"
+        ],
+        "previousPin": {
+          "lat": 46.995622,
+          "lng": -122.77057,
+          "label": "Bank at Pattison Lake · WDFW bank",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "Use the signed WDFW access from 58th Avenue SE. The small bank adjoins the launch; do not spread into residential waterfront.",
+          "sourceIds": [
+            "access-manager",
+            "expansion-aerial"
+          ]
+        },
+        "pin": {
+          "lat": 46.995937,
+          "lng": -122.770919,
+          "label": "Pattison Lake WDFW ramp-side bank",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "Use the signed WDFW entrance near Henslin Drive SE and 58th Avenue SE. Park in the public lot and follow the short approach southwest to the public ramp. Cast from the dry ramp-side edge only when clear of boat traffic. Keep off neighboring docks.",
+          "sourceIds": [
+            "access-manager",
+            "pattison-wdfw-site-20261212",
+            "pattison-ramp-imagery-20261212",
+            "pattison-wdfw-boundary-20261212",
+            "pattison-ramp-crosscheck-20261212"
+          ]
+        },
+        "evidence": "The former parking pin was south of the public lot, and the former fishing pin was beside a neighboring dock. Both were outside the mapped state access. WDFW opens the public lot and ramp year-round and identifies bank angling at that ramp. The public lot and dry ramp-side edge connect within the state access."
       }
     ],
     "routeCorrections": [
@@ -1385,6 +1475,49 @@
         "previousAuditDate": "2026-10-28",
         "accessAuditStatus": "unresolved",
         "remainingEvidence": "Verify signed day-use parking and the walk to usable winter footing."
+      },
+      {
+        "id": "pattison-lake-wdfw-bank",
+        "checkedAt": "2026-12-12",
+        "previousAuditStatus": "supported",
+        "previousAuditDate": "2026-11-15",
+        "accessAuditStatus": "supported",
+        "evidence": "Use the signed WDFW entrance near Henslin Drive SE and 58th Avenue SE. Park in the public lot and follow the short approach southwest to the public ramp. Cast from the dry ramp-side edge only when clear of boat traffic. Keep off neighboring docks.",
+        "remainingEvidence": "Confirm the dry ramp-side footing, boat clearance, and posted instructions at the time of the visit.",
+        "sourceUrls": [
+          "https://wdfw.wa.gov/fishing/locations/lowland-lakes/pattison-lake",
+          "https://wdfw.wa.gov/places-to-go/water-access-sites/pattison-lake-529",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.77257%2C46.994122%2C-122.7684%2C46.997352&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=image",
+          "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_RealEstate/WaterAccessSites/FeatureServer/0/query?where=WaterAccessSiteName%20LIKE%20%27%25Pattison%25%27&outFields=WaterAccessSiteName&returnGeometry=true&outSR=4326&f=json",
+          "https://openboatlaunch.org/launch/pattison-lake-boat-launch-wa/"
+        ]
+      },
+      {
+        "id": "cowlitz-barrier-dam-bank",
+        "checkedAt": "2026-12-12",
+        "previousAuditStatus": "supported",
+        "previousAuditDate": "2026-10-28",
+        "accessAuditStatus": "supported",
+        "evidence": "Fish downstream of the posted Barrier Dam boundary. If the marker cannot be located, stay more than 400 feet downstream of the dam and outside any posted closure.",
+        "remainingEvidence": "The saved launch-side pin is downstream of the dam. The aerial does not locate the posted fishing boundary or establish its exact position relative to the pin. Check the posted line before casting and use the more-than-400-foot fallback if the marker cannot be located.",
+        "sourceUrls": [
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      },
+      {
+        "id": "offut-lake-resort",
+        "checkedAt": "2026-12-12",
+        "previousAuditStatus": "unresolved",
+        "previousAuditDate": "2026-12-12",
+        "accessAuditStatus": "unresolved",
+        "evidence": "The former parking pin marks a driveway junction. Check in at the resort store for the assigned visitor parking and confirm the walking route from that space to the paid fishing dock.",
+        "remainingEvidence": "The former parking pin marks a driveway junction. Check in at the resort store for the assigned visitor parking and confirm the walking route from that space to the paid fishing dock.",
+        "sourceUrls": [
+          "https://offutlakeresort.com/day-use-boat-rentals/",
+          "https://offutlakeresort.com/wp-content/uploads/2026/04/boat-rates.jpg",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.83466%2C46.91178%2C-122.82984%2C46.91549&bboxSR=4326&imageSR=4326&size=1000%2C760&format=jpg&adjustAspectRatio=true&f=json",
+          "https://offutlakeresort.com/resort-policies/"
+        ]
       }
     ],
     "baselineVisualAccessCount": 391,
@@ -1396,8 +1529,8 @@
     },
     "currentSourceAvailabilityByState": {
       "WA": {
-        "active": 116,
-        "inactive": 53
+        "active": 117,
+        "inactive": 52
       },
       "OR": {
         "active": 164,
