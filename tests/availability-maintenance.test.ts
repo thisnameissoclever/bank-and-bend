@@ -97,14 +97,17 @@ test('the PostgreSQL driver verifies writes and replays without a second audit',
   assert.deepEqual(await runWithDriver(initial, false), [{spotId: 'a-bank', revision: 0, status: 'would-write'}]);
   assert.deepEqual((await pg.query('SELECT spot_id FROM availability_overrides')).rows, []);
 
-  const reverseKeyOrder = {sourceUrls: closed.sourceUrls, checkedAt: closed.checkedAt, reason: closed.reason, active: closed.active};
+  const legacyClosure = {...closed, reason: 'The access road\u0000 is closed.'};
+  const updatedAccess = {...reopened, reason: 'The park reopened\u0000 and the bank route was verified.'};
+  const {sourceUrls, checkedAt, reason, active} = legacyClosure;
+  const reverseKeyOrder = {sourceUrls, checkedAt, reason, active};
   await pg.query('INSERT INTO availability_overrides VALUES ($1,$2,1,$3,$4,$5)',
     ['b-bank', JSON.stringify(reverseKeyOrder), '2026-12-12', 'existing-actor', 'existing-change']);
-  const samePayload = proposal([{spotId: 'b-bank', expectedRevision: 0, availability: closed}]);
+  const samePayload = proposal([{spotId: 'b-bank', expectedRevision: 0, availability: legacyClosure}]);
   assert.deepEqual(await runWithDriver(samePayload, true), [{spotId: 'b-bank', revision: 1, status: 'identical'}]);
   assert.deepEqual((await pg.query('SELECT spot_id FROM availability_audit')).rows, []);
 
-  const batch = proposal([...initial, {spotId: 'b-bank', expectedRevision: 1, availability: reopened}]);
+  const batch = proposal([...initial, {spotId: 'b-bank', expectedRevision: 1, availability: updatedAccess}]);
   assert.deepEqual(await runWithDriver(batch, true), [
     {spotId: 'a-bank', revision: 1, status: 'written'},
     {spotId: 'b-bank', revision: 2, status: 'written'},
@@ -113,10 +116,11 @@ test('the PostgreSQL driver verifies writes and replays without a second audit',
     {spotId: 'a-bank', revision: 1, status: 'identical'},
     {spotId: 'b-bank', revision: 2, status: 'identical'},
   ]);
-  assert.deepEqual((await pg.query(`
-    SELECT spot_id, revision, actor_id, payload::jsonb AS payload FROM availability_audit ORDER BY id`)).rows, [
+  const audit = await pg.query<{payload: string}>(`
+    SELECT spot_id, revision, actor_id, payload FROM availability_audit ORDER BY id`);
+  assert.deepEqual(audit.rows.map(row => ({...row, payload: JSON.parse(row.payload)})), [
     {spot_id: 'a-bank', revision: 1, actor_id: AVAILABILITY_MAINTENANCE_ACTOR, payload: closed},
-    {spot_id: 'b-bank', revision: 2, actor_id: AVAILABILITY_MAINTENANCE_ACTOR, payload: reopened},
+    {spot_id: 'b-bank', revision: 2, actor_id: AVAILABILITY_MAINTENANCE_ACTOR, payload: updatedAccess},
   ]);
 });
 

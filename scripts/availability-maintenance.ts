@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {isDeepStrictEqual} from 'node:util';
 import {z} from 'zod';
 import {availabilityWriteSchema} from '../lib/availability.ts';
 import {accessIsSupported, type Spot} from '../lib/model.ts';
@@ -37,7 +38,7 @@ type ProposalRecords = ReturnType<typeof validateAvailabilityProposal>;
 type Query = <Row extends Record<string, unknown>>(text: string, params: string[]) => Promise<readonly Row[]>;
 type Result = {spotId: string; revision: number; status: 'identical' | 'would-write' | 'written'};
 
-// Payload parameters arrive as JSON text. Bind them as text before casting to jsonb for comparison.
+// Stored JSON text can contain escapes that PostgreSQL jsonb cannot represent.
 const insertOverride = `
   INSERT INTO availability_overrides(spot_id,payload,revision,updated_at,updated_by,change_id)
   VALUES($1,$2,1,$3,$4,$5) ON CONFLICT(spot_id) DO NOTHING
@@ -62,13 +63,16 @@ async function writeAvailability(query: Query, spotId: string, payload: string, 
     SELECT spot_id,payload,revision,updated_by,updated_at,change_id FROM availability_overrides
     WHERE spot_id=$1 AND change_id=$2`, [spotId, changeId]);
 
-  const [saved] = await query<{revision: number}>(`
-    SELECT o.revision FROM availability_overrides AS o
+  const [saved] = await query<{revision: number; override_payload: string; audit_payload: string}>(`
+    SELECT o.revision, o.payload AS override_payload, a.payload AS audit_payload
+    FROM availability_overrides AS o
     JOIN availability_audit AS a USING (spot_id, revision, change_id)
-    WHERE o.spot_id=$1 AND o.change_id=$2 AND o.payload::jsonb=$3::text::jsonb
-      AND a.payload::jsonb=o.payload::jsonb AND a.actor_id=$4 AND o.updated_by=$4
-      AND a.changed_at=o.updated_at`, [spotId, changeId, payload, AVAILABILITY_MAINTENANCE_ACTOR]);
-  if (saved?.revision !== expectedRevision + 1) {
+    WHERE o.spot_id=$1 AND o.change_id=$2 AND a.actor_id=$3 AND o.updated_by=$3
+      AND a.changed_at=o.updated_at`, [spotId, changeId, AVAILABILITY_MAINTENANCE_ACTOR]);
+  const expectedPayload: unknown = JSON.parse(payload);
+  if (saved?.revision !== expectedRevision + 1 ||
+      !isDeepStrictEqual(JSON.parse(saved.override_payload), expectedPayload) ||
+      !isDeepStrictEqual(JSON.parse(saved.audit_payload), expectedPayload)) {
     throw new AvailabilityMaintenanceError(`The saved availability and audit could not be verified for ${spotId}.`);
   }
   return saved.revision;
@@ -79,12 +83,12 @@ export async function processAvailabilityProposal(query: Query, records: Proposa
   const results: Result[] = [];
   for (const {spotId, expectedRevision, availability} of records) {
     const payload = JSON.stringify(availability);
-    const [current] = await query<{revision: number; identical: boolean}>(`
-      SELECT revision, payload::jsonb=$2::text::jsonb AS identical FROM availability_overrides WHERE spot_id=$1
-      ${apply ? 'FOR UPDATE' : ''}`, [spotId, payload]);
+    const [current] = await query<{revision: number; payload: string}>(`
+      SELECT revision, payload FROM availability_overrides WHERE spot_id=$1
+      ${apply ? 'FOR UPDATE' : ''}`, [spotId]);
     const revision = current?.revision ?? 0;
 
-    if (current?.identical && revision >= expectedRevision) {
+    if (current && revision >= expectedRevision && isDeepStrictEqual(JSON.parse(current.payload), JSON.parse(payload))) {
       results.push({spotId, revision, status: 'identical'});
       continue;
     }
