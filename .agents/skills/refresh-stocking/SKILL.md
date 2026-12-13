@@ -26,4 +26,6 @@ Inventory every existing stocked or planned water, including inactive, club-mana
 
 Compare the latest agency delivery at each named water with its saved events, including deliveries before the statewide search window. Retrieve the batch details for any missing date. Read the year heading for each annual-plan figure. When multiple offices list the same scheduled week, preserve each entry and leave the combined count unknown until the agency explains how the entries relate.
 
+Compare every agency schedule row for each reviewed water and year with the saved plans. Include past scheduled weeks and rows with a blank district or office. Track the publication date separately when a bulletin confirms a transfer without a delivery date.
+
 Retain historical batches. Deduplicate by water, date/window, species, size class and hatchery where available. Record quantity, life stage, source IDs and date precision. Never invent a delivery day for a reported week. Past plans stay scheduled until confirmed. Small fish do not immediately improve dinner prospects. Apply shared facts to every matching access. Report distinct waters and accesses reviewed, new batches, and failed sources separately. Follow the protocol's tests, deployment and production readback.
