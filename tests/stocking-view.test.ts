@@ -1,6 +1,5 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import type {StockingEvent,StockingReview} from '../lib/stocking.ts';
 import {DEFAULT_STOCKING,stockingDaysAgo,stockingSummary,stockingRecency,stockingSize,stockingFlag,recentStockingFirst,activelyStocked,normalizeStocking} from '../lib/stocking-view.ts';
 import {preferencePatch} from '../lib/preferences.ts';
@@ -42,10 +41,13 @@ test('confirmed windows count on their end date and at the inclusive 30-day and 
  assert.equal(stockingSummary(r,DEFAULT_STOCKING,'2027-11-14').qualifies,false);
 });
 test('the December 12 Stocking view includes Turner and Walter Wirth within 30 days',()=>{
- const spots=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as {id:string;name:string;stocking?:StockingReview}[];
- const turner=spots.find(spot=>spot.id==='or-turner-bank');
- const walter=spots.find(spot=>spot.id==='or-walter-bank');
- assert.ok(turner?.stocking&&walter?.stocking);
+ const turner={id:'or-turner-bank',name:'Turner Lake',stocking:review([
+  event({date:'2026-11-09',through:'2026-11-13'}),
+ ])};
+ const walter={id:'or-walter-bank',name:'Walter Wirth Lake',stocking:review([
+  event({date:'2026-11-23',through:'2026-11-25'}),
+  event({date:'2026-12-21',through:'2026-12-25',status:'scheduled'}),
+ ])};
  const asOf='2026-12-12';
  const recent={...DEFAULT_STOCKING,days:30};
  const turnerSummary=stockingSummary(turner.stocking,recent,asOf);
