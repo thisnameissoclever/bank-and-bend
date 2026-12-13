@@ -27,9 +27,12 @@ export function stockingEventLabel(event:StockingEvent):string{
  return event.status==='confirmed'?'Confirmed delivery':'Scheduled';
 }
 
+export function stockingQuantityText(event:StockingEvent,species=event.species):string{
+ return event.quantity===null?species+' · Quantity not reported':event.quantity.toLocaleString('en-US')+' '+species;
+}
+
 export function stockingEventText(event:StockingEvent):string{
- const quantity=event.quantity===null?'Quantity not reported':event.quantity.toLocaleString('en-US');
- return `${quantity} ${event.species}${event.size?' · '+event.size:''}`;
+ return stockingQuantityText(event)+(event.size?' · '+event.size:'');
 }
 
 export function stockingMonthLabel(event:StockingEvent,month:'long'|'short'='long'):string|null{

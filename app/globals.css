@@ -124,7 +124,8 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .stocking-controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 22px 12px;align-items:start}
 .stocking-controls>label,.stocking-choice{flex:1 1 130px;font-size:12px}
 .stocking-controls>label{display:flex;align-items:center;gap:6px;white-space:nowrap;background:#17251f;border:1px solid var(--line);border-radius:7px;padding:8px 10px}
-.stocking-controls select{min-width:0;width:100%;background:transparent;border:0;font-size:12px;color:var(--ink)}
+.stocking-controls>label{min-width:max-content}
+.stocking-controls select{flex:1 0 auto;width:auto;background:transparent;border:0;font-size:12px;color:var(--ink)}
 .stocking-choice summary{cursor:pointer;border:1px solid var(--line);background:#17251f;border-radius:7px;padding:10px;text-transform:capitalize}
 .stocking-choice[open]{flex-basis:100%}
 .stocking-choice fieldset{margin:5px 0 0;padding:10px;display:flex;flex-wrap:wrap;gap:10px;border:1px solid var(--line);border-radius:7px}
