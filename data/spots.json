@@ -146130,6 +146130,15 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the named-water advisories for Timothy Lake trout and kokanee."
+      },
+      {
+        "id": "timothy-june-report",
+        "title": "ODFW June 11 Timothy Lake report, archived copy",
+        "url": "https://www.oregonfishreports.com/fish_reports/239347/regular-trout-stockings.php",
+        "checkedAt": "2026-12-12",
+        "kind": "agency report archive",
+        "supports": "ODFW says regular trout stocking began in May 2026. The report gives no exact delivery date, batch, or quantity.",
+        "publishedAt": "2026-06-11"
       }
     ],
     "parking": {
@@ -146188,7 +146197,8 @@
       "Catch rates and the depth of castable water after winter drawdown."
     ],
     "researchLog": [
-      "December 12, 2026. Verified the Forest Service public shore use, the marked day-use lot, and the inside-cove shoreline in separately centered images. The fixed public-origin road screen to the visitor lot was approximately 133 minutes via US 26 and Skyline Road."
+      "December 12, 2026. Verified the Forest Service public shore use, the marked day-use lot, and the inside-cove shoreline in separately centered images. The fixed public-origin road screen to the visitor lot was approximately 133 minutes via US 26 and Skyline Road.",
+      "December 12, 2026. The print schedule supplies four Clackamas weeks in May 2026 and a separate 1,400-trophy row for May 18 to 22. ODFW’s June 11 report confirms the regular plants began in May. Individual delivered counts and dates are unknown."
     ],
     "overallReason": "The sheltered, short-walk bank offers a spring trout trip when forest roads are clear. Trees and the narrow shore limit casting space.",
     "seasonality": {
@@ -146265,20 +146275,21 @@
     },
     "stocking": {
       "waterbody": "Timothy Lake",
-      "status": "schedule-only",
+      "status": "confirmed-record",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2027-01-08",
-      "summary": "ODFW lists spring stocking weeks for Timothy Lake. The 2027 schedule begins the week of May 3 with 2,100 legal-size and 1,670 trophy trout.",
-      "limitation": "The site-specific listing shows planned quantities. The December 7 report lists other waters and provides no new Timothy Lake delivery. July and later 2026 trout plants were absent from the retrieved Timothy Lake schedule.",
+      "summary": "ODFW reported that regular Timothy Lake trout stocking began in May 2026. The agency lists four May 2026 Clackamas planning weeks and a separate May 18 to 22 trophy row with no office named. The 2027 schedule begins May 3 to 7 with a plan for 2,100 legal-size and 1,670 trophy trout.",
+      "limitation": "ODFW gives no delivery date, batch, or count in its June report. The dated quantities are plans. Where the Clackamas and no-office rows share a week, their combined planned quantity is unknown. The December report identifies no new Timothy Lake delivery.",
       "sourceIds": [
         "timothy-stocking",
         "timothy-dec-report",
-        "timothy-odfw"
+        "timothy-odfw",
+        "timothy-june-report"
       ],
       "events": [
         {
-          "date": "2026-06-01",
-          "through": "2026-06-05",
+          "date": "2026-05-04",
+          "through": "2026-05-08",
           "status": "scheduled",
           "species": "trout",
           "quantity": 2100,
@@ -146288,8 +146299,88 @@
           ]
         },
         {
-          "date": "2026-06-01",
-          "through": "2026-06-05",
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1950,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1400,
+          "size": "trophy, separate schedule row",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
           "status": "scheduled",
           "species": "trout",
           "quantity": 550,
@@ -146303,11 +146394,36 @@
           "through": "2026-06-05",
           "status": "scheduled",
           "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
           "quantity": 1000,
           "size": "trophy, separate schedule row",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-03",
@@ -146362,7 +146478,8 @@
           "size": "legal-size",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-17",
@@ -146373,7 +146490,8 @@
           "size": "trophy",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-17",
@@ -146384,7 +146502,8 @@
           "size": "trophy, separate schedule row",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-24",
@@ -146417,7 +146536,8 @@
           "size": "legal-size",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-31",
@@ -146428,7 +146548,8 @@
           "size": "trophy",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-31",
@@ -146439,7 +146560,8 @@
           "size": "trophy, separate schedule row",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
         }
       ]
     },
@@ -146630,6 +146752,15 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the named-water advisories for Timothy Lake trout and kokanee."
+      },
+      {
+        "id": "timothy-june-report",
+        "title": "ODFW June 11 Timothy Lake report, archived copy",
+        "url": "https://www.oregonfishreports.com/fish_reports/239347/regular-trout-stockings.php",
+        "checkedAt": "2026-12-12",
+        "kind": "agency report archive",
+        "supports": "ODFW says regular trout stocking began in May 2026. The report gives no exact delivery date, batch, or quantity.",
+        "publishedAt": "2026-06-11"
       }
     ],
     "parking": {
@@ -146689,7 +146820,8 @@
       "Current snow, ice, drawdown and dock footing, and trout catches at the deck."
     ],
     "researchLog": [
-      "December 12, 2026. County and agency records establish a distinct day-use fishing dock west of the launch. Centered aerials establish the passenger lot and deck. The road estimate to the lot is 133.7 minutes."
+      "December 12, 2026. County and agency records establish a distinct day-use fishing dock west of the launch. Centered aerials establish the passenger lot and deck. The road estimate to the lot is 133.7 minutes.",
+      "December 12, 2026. The print schedule supplies four Clackamas weeks in May 2026 and a separate 1,400-trophy row for May 18 to 22. ODFW’s June 11 report confirms the regular plants began in May. Individual delivered counts and dates are unknown."
     ],
     "overallReason": "Firm casting access to the spring trout fishery, with limited frontage and seasonal forest-road conditions.",
     "seasonality": {
@@ -146766,20 +146898,21 @@
     },
     "stocking": {
       "waterbody": "Timothy Lake",
-      "status": "schedule-only",
+      "status": "confirmed-record",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2027-01-08",
-      "summary": "ODFW lists spring stocking weeks for Timothy Lake. The 2027 schedule begins the week of May 3 with 2,100 legal-size and 1,670 trophy trout.",
-      "limitation": "The site-specific listing shows planned quantities. The December 7 report lists other waters and provides no new Timothy Lake delivery. July and later 2026 trout plants were absent from the retrieved Timothy Lake schedule.",
+      "summary": "ODFW reported that regular Timothy Lake trout stocking began in May 2026. The agency lists four May 2026 Clackamas planning weeks and a separate May 18 to 22 trophy row with no office named. The 2027 schedule begins May 3 to 7 with a plan for 2,100 legal-size and 1,670 trophy trout.",
+      "limitation": "ODFW gives no delivery date, batch, or count in its June report. The dated quantities are plans. Where the Clackamas and no-office rows share a week, their combined planned quantity is unknown. The December report identifies no new Timothy Lake delivery.",
       "sourceIds": [
         "timothy-stocking",
         "timothy-dec-report",
-        "timothy-odfw"
+        "timothy-odfw",
+        "timothy-june-report"
       ],
       "events": [
         {
-          "date": "2026-06-01",
-          "through": "2026-06-05",
+          "date": "2026-05-04",
+          "through": "2026-05-08",
           "status": "scheduled",
           "species": "trout",
           "quantity": 2100,
@@ -146789,8 +146922,88 @@
           ]
         },
         {
-          "date": "2026-06-01",
-          "through": "2026-06-05",
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1950,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1400,
+          "size": "trophy, separate schedule row",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
           "status": "scheduled",
           "species": "trout",
           "quantity": 550,
@@ -146804,11 +147017,36 @@
           "through": "2026-06-05",
           "status": "scheduled",
           "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
           "quantity": 1000,
           "size": "trophy, separate schedule row",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-03",
@@ -146863,7 +147101,8 @@
           "size": "legal-size",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-17",
@@ -146874,7 +147113,8 @@
           "size": "trophy",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-17",
@@ -146885,7 +147125,8 @@
           "size": "trophy, separate schedule row",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-24",
@@ -146918,7 +147159,8 @@
           "size": "legal-size",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-31",
@@ -146929,7 +147171,8 @@
           "size": "trophy",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-31",
@@ -146940,7 +147183,8 @@
           "size": "trophy, separate schedule row",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
         }
       ]
     },
@@ -147107,6 +147351,15 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the named-water advisories for Timothy Lake trout and kokanee."
+      },
+      {
+        "id": "timothy-june-report",
+        "title": "ODFW June 11 Timothy Lake report, archived copy",
+        "url": "https://www.oregonfishreports.com/fish_reports/239347/regular-trout-stockings.php",
+        "checkedAt": "2026-12-12",
+        "kind": "agency report archive",
+        "supports": "ODFW says regular trout stocking began in May 2026. The report gives no exact delivery date, batch, or quantity.",
+        "publishedAt": "2026-06-11"
       }
     ],
     "parking": {
@@ -147163,7 +147416,8 @@
       "On-site ice and the availability of the day-use road after storms."
     ],
     "researchLog": [
-      "December 12, 2026. Confirmed the manager access and checked the lot and dry apron in separately centered imagery. The public-origin road route to the verified visitor lot was approximately 135 minutes via US 26, Skyline Road, and Forest Road 57."
+      "December 12, 2026. Confirmed the manager access and checked the lot and dry apron in separately centered imagery. The public-origin road route to the verified visitor lot was approximately 135 minutes via US 26, Skyline Road, and Forest Road 57.",
+      "December 12, 2026. The print schedule supplies four Clackamas weeks in May 2026 and a separate 1,400-trophy row for May 18 to 22. ODFW’s June 11 report confirms the regular plants began in May. Individual delivered counts and dates are unknown."
     ],
     "overallReason": "The short walk and unobstructed dry opening suit a spring trout trip. Winter forest roads and lake exposure require attention.",
     "seasonality": {
@@ -147238,20 +147492,21 @@
     },
     "stocking": {
       "waterbody": "Timothy Lake",
-      "status": "schedule-only",
+      "status": "confirmed-record",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2027-01-08",
-      "summary": "ODFW lists spring stocking weeks for Timothy Lake. The 2027 schedule begins the week of May 3 with 2,100 legal-size and 1,670 trophy trout.",
-      "limitation": "The site-specific listing shows planned quantities. The December 7 report lists other waters and provides no new Timothy Lake delivery. July and later 2026 trout plants were absent from the retrieved Timothy Lake schedule.",
+      "summary": "ODFW reported that regular Timothy Lake trout stocking began in May 2026. The agency lists four May 2026 Clackamas planning weeks and a separate May 18 to 22 trophy row with no office named. The 2027 schedule begins May 3 to 7 with a plan for 2,100 legal-size and 1,670 trophy trout.",
+      "limitation": "ODFW gives no delivery date, batch, or count in its June report. The dated quantities are plans. Where the Clackamas and no-office rows share a week, their combined planned quantity is unknown. The December report identifies no new Timothy Lake delivery.",
       "sourceIds": [
         "timothy-stocking",
         "timothy-dec-report",
-        "timothy-odfw"
+        "timothy-odfw",
+        "timothy-june-report"
       ],
       "events": [
         {
-          "date": "2026-06-01",
-          "through": "2026-06-05",
+          "date": "2026-05-04",
+          "through": "2026-05-08",
           "status": "scheduled",
           "species": "trout",
           "quantity": 2100,
@@ -147261,8 +147516,88 @@
           ]
         },
         {
-          "date": "2026-06-01",
-          "through": "2026-06-05",
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1950,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1400,
+          "size": "trophy, separate schedule row",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ]
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
           "status": "scheduled",
           "species": "trout",
           "quantity": 550,
@@ -147276,11 +147611,36 @@
           "through": "2026-06-05",
           "status": "scheduled",
           "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "timothy-stocking"
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
           "quantity": 1000,
           "size": "trophy, separate schedule row",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-03",
@@ -147335,7 +147695,8 @@
           "size": "legal-size",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-17",
@@ -147346,7 +147707,8 @@
           "size": "trophy",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-17",
@@ -147357,7 +147719,8 @@
           "size": "trophy, separate schedule row",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-24",
@@ -147390,7 +147753,8 @@
           "size": "legal-size",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-31",
@@ -147401,7 +147765,8 @@
           "size": "trophy",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
         },
         {
           "date": "2027-05-31",
@@ -147412,7 +147777,8 @@
           "size": "trophy, separate schedule row",
           "sourceIds": [
             "timothy-stocking"
-          ]
+          ],
+          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
         }
       ]
     },
@@ -151508,6 +151874,641 @@
       "physicalSpaceScore": 4,
       "physicalSpaceReason": "Only the short pier head provides extra casting room. The lake-side approach is narrow along the road.",
       "physicalSpaceReviewedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "cape-meares-lake-bayocean-fishing-dock",
+    "name": "Cape Meares Lake · Bayocean fishing dock",
+    "generalAreaName": "Cape Meares Lake",
+    "state": "OR",
+    "region": "Cape Meares, Tillamook County",
+    "lat": 45.5068477,
+    "lng": -123.9444106,
+    "driveMinutes": null,
+    "waterType": "lake",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-12",
+    "waterSpeedNote": "The dock reaches still lake water. Wind and summer aquatic vegetation can narrow usable casting lanes.",
+    "species": [
+      "trout"
+    ],
+    "description": "A public T-shaped deck at Bayocean Dike Road on a coastal lake stocked with rainbow trout. The best shore windows are spring and early fall.",
+    "fishingBackground": "ODFW sampled largemouth bass up to five pounds in this lake. Warm-month bass are a separate fishery from the trout stocking program.",
+    "scores": {
+      "seclusion": 3,
+      "bankQuantity": 4,
+      "bankQuality": 7,
+      "accessEase": null,
+      "waterManageability": 6,
+      "scenery": 8,
+      "seasonalProspects": 3,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "The outer dock has open sightlines from the road junction, the dike, and boats on the lake. Trees beside the roadway screen part of the gangway.",
+      "bankQuantity": "The short crosspiece provides two ends to cast from. The narrow gangway serves as access.",
+      "bankQuality": "The T-shaped platform reaches deeper water and gives more casting clearance than the shore. Current deck condition and waterline need a field check.",
+      "accessEase": "The route from the county lot to the gangway lacks a confirmed final walking segment.",
+      "waterManageability": "Still water suits a simple presentation in calm weather. Wind on the exposed lake and nearshore weeds can restrict control and retrieval.",
+      "scenery": "The dock faces a broad coastal lake framed by woods and low dunes, with the dike and road visible behind it.",
+      "seasonalProspects": "Spring and early fall stocking create the strongest trout windows. The September trophies show useful keeper size. December catch and a fresh winter delivery lack evidence.",
+      "evidence": "The agency confirms the dock and fishery, and dated aerials locate the two pins. Current footing, shoreline use, and December catch still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "cape-odfw-bank",
+        "title": "ODFW Cape Meares Lake angling guide",
+        "url": "https://myodfw.com/articles/easy-angling-northwest-zone#cape-meares-lake",
+        "checkedAt": "2026-12-12",
+        "kind": "agency guide",
+        "supports": "Describes bank fishing along the road and dike, spring and September trout plants, summer bass, and occasional surplus steelhead."
+      },
+      {
+        "id": "cape-lake-guide",
+        "title": "ODFW Tillamook County lake guide",
+        "url": "https://www.dfw.state.or.us/resources/fishing/docs/Lake%20Fishing%20Guide%20Tillamook%20County.pdf#page=1",
+        "checkedAt": "2026-12-12",
+        "kind": "agency guide",
+        "supports": "Identifies the public dock and the dike-end parking with a walk back toward the lake. Advises against parking on the narrow dike road."
+      },
+      {
+        "id": "cape-dock-project",
+        "title": "ODFW public fishing dock project location",
+        "url": "https://nrimp.dfw.state.or.us/RE/pdf/1691.pdf#page=3",
+        "checkedAt": "2026-12-12",
+        "kind": "agency facility record",
+        "supports": "Documents full public angler access and identifies the county parcel near the Bayocean Dike Road junction."
+      },
+      {
+        "id": "cape-dock-design",
+        "title": "ODFW public fishing dock design",
+        "url": "https://nrimp.dfw.state.or.us/RE/pdf/1691.pdf#page=6",
+        "checkedAt": "2026-12-12",
+        "kind": "agency facility record",
+        "supports": "Describes the two-part floating dock, the exposed winter setting, and a plan for some parking without an official accessible stall."
+      },
+      {
+        "id": "cape-manager",
+        "title": "ODFW Cape Meares Lake management and treatment record",
+        "url": "https://nrimp.dfw.state.or.us/RE/temp/2879.pdf#page=2",
+        "checkedAt": "2026-12-12",
+        "kind": "agency facility record",
+        "supports": "Identifies the county as owner and ODFW as lake manager and establishes public angler access."
+      },
+      {
+        "id": "cape-dock-construction",
+        "title": "ODFW fishing dock announcement, archived copy",
+        "url": "https://www.tillamookcountypioneer.net/odfw-and-partners-building-fishing-dock-at-cape-meares-lake/",
+        "checkedAt": "2026-12-12",
+        "kind": "agency report archive",
+        "supports": "Confirms construction of a public fishing dock away from the road shoulder to reach deeper lake water.",
+        "publishedAt": "2018-03-20"
+      },
+      {
+        "id": "cape-dock-current",
+        "title": "Oregon Discovery Cape Meares lake and beach guide",
+        "url": "https://oregondiscovery.com/cape-meares-beach",
+        "checkedAt": "2026-12-12",
+        "kind": "independent guide",
+        "supports": "Identifies the public dock at the Bayocean Road and Bayocean Dike Road junction."
+      },
+      {
+        "id": "cape-ramp",
+        "title": "Tillamook County boat launch directory",
+        "url": "https://www.tillamookcounty.gov/1500/Boat-Launches",
+        "checkedAt": "2026-12-12",
+        "kind": "manager",
+        "supports": "Lists the separate unimproved boat ramp at the Cape Meares Loop junction, with no pass required."
+      },
+      {
+        "id": "cape-ramp-directory",
+        "title": "Tillamook County facilities directory",
+        "url": "https://www2.co.tillamook.or.us/Various/FacilitiesAndLocations.htm",
+        "checkedAt": "2026-12-12",
+        "kind": "manager",
+        "supports": "Describes the launch’s limited roadside parking and unimproved boat ramp."
+      },
+      {
+        "id": "cape-osmb",
+        "title": "Oregon State Marine Board Cape Meares Lake site",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/257",
+        "checkedAt": "2026-12-12",
+        "kind": "agency inventory",
+        "supports": "Reports the ramp open and warns launching can encroach on Bayocean Road."
+      },
+      {
+        "id": "cape-dike-lot",
+        "title": "Tillamook County day-use and parking information",
+        "url": "https://tillamookcounty.gov/1496/Day-Use-Areas",
+        "checkedAt": "2026-12-12",
+        "kind": "manager",
+        "supports": "Lists Bayocean Peninsula as a day-use parking site, with a $10 single-day parking pass and card payment."
+      },
+      {
+        "id": "cape-dike-road",
+        "title": "Tillamook County Bayocean Peninsula ordinance",
+        "url": "https://www.tillamookcounty.gov/sites/default/files/fileattachments/ordinance/22693/ordinance42-bayoceanpeninsula.pdf#page=2",
+        "checkedAt": "2026-12-12",
+        "kind": "manager",
+        "supports": "Locates public parking at the end of the dike road about one mile north of Bayocean Road."
+      },
+      {
+        "id": "cape-road-status",
+        "title": "Tillamook County road status",
+        "url": "https://www.tillamookcounty.gov/1531/Road-Status-Information",
+        "checkedAt": "2026-12-12",
+        "kind": "manager",
+        "supports": "Identifies the county’s current road-notice channel. The page itself gives no site-specific dock status."
+      },
+      {
+        "id": "cape-route-safety",
+        "title": "Cape Meares community plan",
+        "url": "https://capemeares.org/wp-content/uploads/2023/08/Cape-Meares-Community-Plan-August-2023Final.pdf#page=6",
+        "checkedAt": "2026-12-12",
+        "kind": "community plan",
+        "supports": "Identifies pedestrian safety concerns on the narrow road and proposes alternate parking near the fishing dock."
+      },
+      {
+        "id": "cape-dock-aerial",
+        "title": "Oregon summer 2024 aerial imagery",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13797558.004%2C5701527.473%2C-13797248.004%2C5701759.973&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "checkedAt": "2026-12-12",
+        "kind": "aerial imagery",
+        "supports": "The dated aerial shows the T-shaped fishing platform, gangway, dike junction, and narrow Bayocean Road verge."
+      },
+      {
+        "id": "cape-walk-aerial",
+        "title": "Oregon summer 2024 aerial imagery",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13797557.967%2C5701493.412%2C-13797207.967%2C5701755.912&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "checkedAt": "2026-12-12",
+        "kind": "aerial imagery",
+        "supports": "The dated aerial shows the dike ending beside the road, brush around the gangway landing, and a narrow roadside verge."
+      },
+      {
+        "id": "cape-fishing-pin",
+        "title": "Oregon summer 2024 aerial imagery",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13797463.831%2C5701644.317%2C-13797393.831%2C5701696.817&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "checkedAt": "2026-12-12",
+        "kind": "aerial imagery",
+        "supports": "The dated aerial centers the supported point on the outer dock crosspiece."
+      },
+      {
+        "id": "cape-dike-aerial",
+        "title": "Oregon summer 2024 aerial imagery",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13798724.474%2C5701847.808%2C-13796464.474%2C5703542.808&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "checkedAt": "2026-12-12",
+        "kind": "aerial imagery",
+        "supports": "The dated aerial shows the gravel dike corridor and the arm of the lake alongside it."
+      },
+      {
+        "id": "cape-lot-aerial",
+        "title": "Oregon summer 2024 aerial imagery",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13797937.019%2C5703611.573%2C-13797597.019%2C5703866.573&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "checkedAt": "2026-12-12",
+        "kind": "aerial imagery",
+        "supports": "The dated aerial shows the county parking lot and the two lanes running south toward the lake."
+      },
+      {
+        "id": "cape-parking-pin",
+        "title": "Oregon summer 2024 aerial imagery",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13797841.074%2C5703667.034%2C-13797751.074%2C5703734.534&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "checkedAt": "2026-12-12",
+        "kind": "aerial imagery",
+        "supports": "The dated aerial centers the supported public parking point inside the west row of the lot."
+      },
+      {
+        "id": "cape-ramp-aerial",
+        "title": "Oregon summer 2024 aerial imagery",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13797938.357%2C5701248.840%2C-13797838.357%2C5701323.840&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "checkedAt": "2026-12-12",
+        "kind": "aerial imagery",
+        "supports": "The dated aerial shows the separate ramp apron, narrow roadside parking, and riprap immediately beside the launch."
+      },
+      {
+        "id": "cape-rules",
+        "title": "2026 Oregon Northwest Zone regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "regulation",
+        "supports": "States the general lake trout rules and the Cape Meares Lake one-bass exception."
+      },
+      {
+        "id": "cape-next-rules",
+        "title": "2027 Oregon Northwest Zone regulations",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=30",
+        "checkedAt": "2026-12-12",
+        "kind": "regulation",
+        "supports": "Continues the one-bass limit and Northwest lake fishing rules."
+      },
+      {
+        "id": "cape-emergency",
+        "title": "ODFW fishing regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates#northwest-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency regulation update",
+        "supports": "The Northwest update has no Cape Meares Lake exception."
+      },
+      {
+        "id": "cape-stock",
+        "title": "ODFW Cape Meares Lake stocking schedule",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CAPE+MEARES+LK&field_zone_value=All",
+        "checkedAt": "2026-12-12",
+        "kind": "stocking schedule",
+        "supports": "Gives five Tillamook office schedule rows in each of 2026 and 2027, with dates and size classes."
+      },
+      {
+        "id": "cape-april",
+        "title": "ODFW April 23 Northwest report, archived copy",
+        "url": "https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php",
+        "checkedAt": "2026-12-12",
+        "kind": "agency report archive",
+        "supports": "Names the lake’s second stocking in the week of April 13, 2026.",
+        "publishedAt": "2026-04-23"
+      },
+      {
+        "id": "cape-september",
+        "title": "ODFW September 24 Northwest report, archived copy",
+        "url": "https://www.oregonfishreports.com/fish_reports/244029/odfw-recreation-report.php",
+        "checkedAt": "2026-12-12",
+        "kind": "agency report archive",
+        "supports": "Confirms September trophy trout, described as 2 to 3 pounds, and extra event fish at Cape Meares.",
+        "publishedAt": "2026-09-24"
+      },
+      {
+        "id": "cape-december",
+        "title": "ODFW Northwest fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-12",
+        "kind": "agency report",
+        "supports": "The December entry names no new Cape Meares delivery or bank catch."
+      },
+      {
+        "id": "cape-bass-survey",
+        "title": "ODFW 2026 summer fishing outlook",
+        "url": "https://myodfw.com/articles/summer-fishing-outlook-dry-year",
+        "checkedAt": "2026-12-12",
+        "kind": "agency report",
+        "supports": "Reports largemouth bass of useful size, up to five pounds in the survey. It gives no winter dock catch."
+      },
+      {
+        "id": "cape-meals",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "The listed advisories give no specific Cape Meares Lake entry."
+      },
+      {
+        "id": "cape-bass-meals",
+        "title": "Oregon Health Authority statewide bass mercury guidance",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/Pages/mercury-in-bass-faqs.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "Recommends at most two bass meals per month for vulnerable people and six for the general population."
+      },
+      {
+        "id": "cape-blooms",
+        "title": "Oregon Health Authority active bloom advisories",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "The current list gives no active Cape Meares Lake bloom notice."
+      },
+      {
+        "id": "cape-contact",
+        "title": "Oregon Health Authority recreational advisories",
+        "url": "https://www.oregon.gov/oha/PH/NEWSADVISORIES/Pages/RecreationalAdvisories.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "The checked postings provide no named current freshwater water-contact notice for this lake."
+      },
+      {
+        "id": "cape-sample",
+        "title": "Oregon DEQ Cape Meares Lake Boat Dock monitoring results",
+        "url": "https://www.waterqualitydata.us/data/Result/search?siteid=OREGONDEQ-41256-ORDEQ&mimeType=csv&zip=no",
+        "checkedAt": "2026-12-12",
+        "kind": "monitoring data",
+        "supports": "The August 17, 2022 sample reported four tested cyanotoxins below reporting levels. The site query returned no later sample."
+      },
+      {
+        "id": "cape-milfoil",
+        "title": "Cape Meares Lake study and agency treatment notices",
+        "url": "https://capemeares.org/cape-meares-lake-wetland/",
+        "checkedAt": "2026-12-12",
+        "kind": "community and agency reports",
+        "supports": "Documents milfoil, a 2024 treatment, and an invasive-species sign. The past treatment does not establish December water quality."
+      }
+    ],
+    "parking": {
+      "lat": 45.5196281,
+      "lng": -123.9477093,
+      "label": "Bayocean Peninsula County Park gravel lot",
+      "confidence": "Approximate, imagery-supported",
+      "notes": "The signed day-use lot is at the end of Bayocean Dike Road. The dock’s final walking approach still needs confirmation.",
+      "sourceIds": [
+        "cape-dike-lot",
+        "cape-dike-road",
+        "cape-lot-aerial",
+        "cape-parking-pin"
+      ]
+    },
+    "fishing": {
+      "lat": 45.5068477,
+      "lng": -123.9444106,
+      "label": "Cape Meares Lake public dock crosspiece",
+      "confidence": "Approximate, imagery-supported",
+      "notes": "The public fishing deck is the T-shaped platform by the dike junction.",
+      "sourceIds": [
+        "cape-dock-project",
+        "cape-dock-current",
+        "cape-dock-aerial",
+        "cape-fishing-pin"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Oregon summer 2024 aerials retrieved December 12, 2026. The pin coordinates use the image service’s returned extents and separate centered checks.",
+      "notes": "The distinct ramp, dock crosspiece, dike, and county lot are visible. Vegetation and road shadow obscure the last walk to the gangway.",
+      "sourceIds": [
+        "cape-dock-aerial",
+        "cape-walk-aerial",
+        "cape-fishing-pin",
+        "cape-dike-aerial",
+        "cape-lot-aerial",
+        "cape-parking-pin",
+        "cape-ramp-aerial"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "The public dock and county lot are identifiable. The final approach from Bayocean Dike Road follows a narrow, vegetated roadside verge, and the evidence does not establish a continuous clear walk to the gangway."
+    },
+    "accessNotes": "The county day-use lot is at the far end of Bayocean Dike Road and requires a parking pass. The separate no-pass boat ramp is at Cape Meares Loop. The last walk to the dock needs confirmation.",
+    "currentStatus": {
+      "label": "Dock approach needs confirmation",
+      "summary": "The public dock and county lot are identifiable. The final approach from Bayocean Dike Road follows a narrow, vegetated roadside verge, and the evidence does not establish a continuous clear walk to the gangway.",
+      "checkedAt": "2026-12-12"
+    },
+    "retentionNotes": "Northwest Zone lake trout fishing is open year-round. Keep up to five trout per day at least 8 inches long, with no more than one over 20 inches. The limit at Cape Meares Lake is one bass per day. Oregon’s statewide bass meal guidance applies. ODFW treats surplus steelhead planted here as trout.",
+    "seasonNotes": "Rainbows offer the strongest keeper opportunity near spring and September plants. Boat traffic, wind, and summer vegetation can affect the deck. Largemouth bass are mainly a warm-weather option.",
+    "crowdNotes": "The platform is visible to road, dike, and boat users. A few anglers can share it if they keep the gangway open. Current use counts are unknown.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "checkedAt": "2026-12-12",
+    "seasonalCheckedAt": "2026-12-12",
+    "unknowns": [
+      "Confirm the public walk from the dike road to the dock gangway, including the narrow section beside Bayocean Road. Check any dock-side pullout signs and winter storm damage.",
+      "The dock station has one historical sample date. The retrieved records provide no recent cyanotoxin results, current contact bacteria result, or lake-specific fish-tissue result.",
+      "Current dock catch rates, remaining trout, and any winter surplus steelhead delivery are unknown."
+    ],
+    "researchLog": [
+      "December 12, 2026. The public fishing dock is a separate site from Marine Board asset 257. The nearby boat-ramp road screen was 122.8 minutes from the public Vancouver screening origin. Oregon aerials confirmed the dock crosspiece and peninsula lot. The dike margins and roadside approach need specific dry footing and route evidence."
+    ],
+    "overallReason": "The public deck reaches a stocked coastal lake. A narrow roadside segment leaves the legal, continuous walk to the gangway unresolved.",
+    "seasonality": {
+      "monthlyScores": [
+        2,
+        2,
+        6,
+        7,
+        6,
+        6,
+        4,
+        4,
+        7,
+        5,
+        3,
+        3
+      ],
+      "rationale": "Spring and early fall stocking create the strongest trout windows. The September trophies show useful keeper size. December catch and a fresh winter delivery lack evidence.",
+      "sourceIds": [
+        "cape-odfw-bank",
+        "cape-stock",
+        "cape-april",
+        "cape-september",
+        "cape-december",
+        "cape-bass-survey",
+        "cape-rules",
+        "cape-bass-meals"
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    "availability": {
+      "active": false,
+      "reason": "The public dock and county lot are identifiable. The final approach from Bayocean Dike Road follows a narrow, vegetated roadside verge, and the evidence does not establish a continuous clear walk to the gangway.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2027-01-08",
+      "sourceUrls": [
+        "https://nrimp.dfw.state.or.us/RE/pdf/1691.pdf#page=3",
+        "https://www.dfw.state.or.us/resources/fishing/docs/Lake%20Fishing%20Guide%20Tillamook%20County.pdf#page=1",
+        "https://capemeares.org/wp-content/uploads/2023/08/Cape-Meares-Community-Plan-August-2023Final.pdf#page=6",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13797443.325%2C5701592.589%2C-13797349.325%2C5701663.089&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg"
+      ]
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-12",
+      "summary": "The public dock and county lot are identifiable. The final approach from Bayocean Dike Road follows a narrow, vegetated roadside verge, and the evidence does not establish a continuous clear walk to the gangway.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": false,
+      "sourceIds": [
+        "cape-lake-guide",
+        "cape-dock-project",
+        "cape-dock-current",
+        "cape-dike-lot",
+        "cape-dike-road",
+        "cape-route-safety",
+        "cape-dock-aerial",
+        "cape-walk-aerial",
+        "cape-fishing-pin",
+        "cape-dike-aerial",
+        "cape-lot-aerial",
+        "cape-parking-pin"
+      ],
+      "findings": [
+        "The marked fishing position is on the outer crosspiece. The separate boat ramp is southwest beyond the dock.",
+        "Public day-use parking is inside the county lot at the north end of the dike road. A short verge at the lake end needs a current field or manager check.",
+        "The road shoulder at the boat ramp borders the launch lane and is not a verified walk to the fishing dock."
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-12",
+      "sourceIds": [
+        "cape-dock-aerial",
+        "cape-fishing-pin",
+        "cape-dock-design"
+      ],
+      "limitations": [
+        "Aerials support sightlines. Angler, road, and boat visitor counts are unavailable."
+      ],
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "The compact T ends give a few anglers separation. The single gangway must stay clear.",
+      "physicalSpaceReviewedAt": "2026-12-12"
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "summary": "Oregon’s statewide mercury advice applies to bass. The listed advisories give no Cape Meares Lake-specific trout, current bloom, or freshwater contact notice. The 2022 dock sample reported four cyanotoxins below reporting levels.",
+      "limitation": "The dock station has one historical sample date. The retrieved records provide no recent cyanotoxin results, current contact bacteria result, or lake-specific fish-tissue result.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check Oregon Health Authority notices and new Oregon DEQ dock samples.",
+      "sourceIds": [
+        "cape-meals",
+        "cape-bass-meals",
+        "cape-blooms",
+        "cape-contact",
+        "cape-sample",
+        "cape-milfoil"
+      ],
+      "lastSampleDate": "2022-08-17"
+    },
+    "stocking": {
+      "waterbody": "Cape Meares Lake",
+      "status": "confirmed-record",
+      "summary": "ODFW confirmed trout stocking in the week of April 13 and trophy trout in September 2026, including extra fish left from a family fishing event. The next posted plan begins March 8 to 12, 2027, with 3,000 legal-size trout.",
+      "limitation": "The April delivery count is unknown. The September bulletin gives no individual dates or counts. A scheduled week and the September delivery month can overlap. The December report names no new plant.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "sourceIds": [
+        "cape-stock",
+        "cape-april",
+        "cape-september",
+        "cape-december",
+        "cape-odfw-bank"
+      ],
+      "events": [
+        {
+          "date": "2026-03-16",
+          "through": "2026-03-20",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 3000,
+          "size": "legal-size",
+          "sourceIds": [
+            "cape-stock"
+          ]
+        },
+        {
+          "date": "2026-04-13",
+          "through": "2026-04-17",
+          "status": "confirmed",
+          "species": "trout",
+          "quantity": null,
+          "size": null,
+          "sourceIds": [
+            "cape-april",
+            "cape-stock"
+          ],
+          "notes": "ODFW confirms the week. The schedule listed 3,000 legal-size trout. The agency gives no actual delivery count or size for this batch."
+        },
+        {
+          "date": "2026-04-27",
+          "through": "2026-05-01",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2000,
+          "size": "legal-size",
+          "sourceIds": [
+            "cape-stock"
+          ]
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 3500,
+          "size": "legal-size",
+          "sourceIds": [
+            "cape-stock"
+          ]
+        },
+        {
+          "date": "2026-09-01",
+          "through": "2026-09-24",
+          "status": "confirmed",
+          "species": "trout",
+          "quantity": null,
+          "size": "trophy, about 2 to 3 lb",
+          "sourceIds": [
+            "cape-september"
+          ],
+          "notes": "The September 24 report confirms stocking in September and mentions extra event fish. Individual delivery dates and quantities are unknown."
+        },
+        {
+          "date": "2026-09-14",
+          "through": "2026-09-18",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 300,
+          "size": "trophy",
+          "sourceIds": [
+            "cape-stock"
+          ]
+        },
+        {
+          "date": "2027-03-08",
+          "through": "2027-03-12",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 3000,
+          "size": "legal-size",
+          "sourceIds": [
+            "cape-stock"
+          ]
+        },
+        {
+          "date": "2027-04-19",
+          "through": "2027-04-23",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 3000,
+          "size": "legal-size",
+          "sourceIds": [
+            "cape-stock"
+          ]
+        },
+        {
+          "date": "2027-05-03",
+          "through": "2027-05-07",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2250,
+          "size": "legal-size",
+          "sourceIds": [
+            "cape-stock"
+          ]
+        },
+        {
+          "date": "2027-05-24",
+          "through": "2027-05-28",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 3500,
+          "size": "legal-size",
+          "sourceIds": [
+            "cape-stock"
+          ]
+        },
+        {
+          "date": "2027-09-13",
+          "through": "2027-09-17",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 300,
+          "size": "trophy",
+          "sourceIds": [
+            "cape-stock"
+          ]
+        }
+      ]
     }
   }
 ]

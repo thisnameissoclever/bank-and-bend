@@ -58,7 +58,7 @@
     "allMissingPinsExplained": true,
     "report": "docs/research/2026-11-01-access-and-score-update.md"
   },
-  "currentCorpusCount": 415,
+  "currentCorpusCount": 416,
   "latestResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
@@ -478,7 +478,8 @@
       "lake-lawrence-wdfw-west-ramp-bank",
       "riffe-lake-taidnapam-fishing-bridge",
       "skookumchuck-schaefer-county-park-bank",
-      "wallace-pond-ray-road-north-pier"
+      "wallace-pond-ray-road-north-pier",
+      "cape-meares-lake-bayocean-fishing-dock"
     ],
     "availabilityProposals": 10,
     "availabilityWritesVerified": 0,
@@ -1202,7 +1203,7 @@
         ]
       }
     ],
-    "scope": "December 12 review of the 389 original Washington and Oregon access records, two additions from the initial review, and 24 further additions from the omissions search. The production read describes the original 389. The candidate ledger covers 415 and records open claims whether or not the listing changed.",
+    "scope": "December 12 review of the 389 original Washington and Oregon access records, two additions from the initial review, and 25 further additions from the omissions search. The production read describes the original 389. The candidate ledger covers 416 and records open claims on changed, unchanged, and added listings.",
     "recoveredPins": [
       {
         "id": "saint-clair-lake-wdfw-bank",
@@ -1521,10 +1522,10 @@
       }
     ],
     "baselineVisualAccessCount": 391,
-    "continuationVisualAccessCount": 24,
+    "continuationVisualAccessCount": 25,
     "latestAccessAuditStatusCounts": {
       "supported": 318,
-      "unresolved": 85,
+      "unresolved": 86,
       "blocked": 12
     },
     "currentSourceAvailabilityByState": {
@@ -1534,7 +1535,7 @@
       },
       "OR": {
         "active": 164,
-        "inactive": 82
+        "inactive": 83
       }
     },
     "currentMissingParking": 117,
@@ -1542,24 +1543,248 @@
     "allMissingPinsExplained": true,
     "continuation": {
       "ledger": "data/coverage-omissions-2026-12-12.json",
-      "count": 24,
+      "count": 25,
       "coordinatesPresent": {
-        "parking": 22,
-        "fishing": 24
+        "parking": 23,
+        "fishing": 25
       },
       "activeCount": 20,
       "inactiveIds": [
         "gilbert-river-big-eddy-fishing-pier",
-        "town-lake-tillamook-fishing-dock",
         "skookumchuck-schaefer-county-park-bank",
-        "wallace-pond-ray-road-north-pier"
+        "town-lake-tillamook-fishing-dock",
+        "wallace-pond-ray-road-north-pier",
+        "cape-meares-lake-bayocean-fishing-dock"
       ],
       "accessAuditStatusCounts": {
         "supported": 23,
-        "unresolved": 1
+        "unresolved": 2
+      },
+      "capeMeares": {
+        "id": "cape-meares-lake-bayocean-fishing-dock",
+        "accessAudit": {
+          "status": "unresolved",
+          "checkedAt": "2026-12-12",
+          "summary": "The public dock and county lot are identifiable. The final approach from Bayocean Dike Road follows a narrow, vegetated roadside verge, and the evidence does not establish a continuous clear walk to the gangway.",
+          "parkingVerified": true,
+          "fishingVerified": true,
+          "routeVerified": false,
+          "sourceIds": [
+            "cape-lake-guide",
+            "cape-dock-project",
+            "cape-dock-current",
+            "cape-dike-lot",
+            "cape-dike-road",
+            "cape-route-safety",
+            "cape-dock-aerial",
+            "cape-walk-aerial",
+            "cape-fishing-pin",
+            "cape-dike-aerial",
+            "cape-lot-aerial",
+            "cape-parking-pin"
+          ],
+          "findings": [
+            "The marked fishing position is on the outer crosspiece. The separate boat ramp is southwest beyond the dock.",
+            "Public day-use parking is inside the county lot at the north end of the dike road. A short verge at the lake end needs a current field or manager check.",
+            "The road shoulder at the boat ramp borders the launch lane and is not a verified walk to the fishing dock."
+          ]
+        },
+        "parkingPin": {
+          "lat": 45.5196281,
+          "lng": -123.9477093,
+          "label": "Bayocean Peninsula County Park gravel lot",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "The signed day-use lot is at the end of Bayocean Dike Road. The dock’s final walking approach still needs confirmation.",
+          "sourceIds": [
+            "cape-dike-lot",
+            "cape-dike-road",
+            "cape-lot-aerial",
+            "cape-parking-pin"
+          ]
+        },
+        "fishingPin": {
+          "lat": 45.5068477,
+          "lng": -123.9444106,
+          "label": "Cape Meares Lake public dock crosspiece",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "The public fishing deck is the T-shaped platform by the dike junction.",
+          "sourceIds": [
+            "cape-dock-project",
+            "cape-dock-current",
+            "cape-dock-aerial",
+            "cape-fishing-pin"
+          ]
+        },
+        "rampPulloutObservation": {
+          "lat": 45.5045785,
+          "lng": -123.9482354,
+          "label": "Lake-side roadside pullout at the Cape Meares boat ramp",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "County records confirm limited roadside parking. Current signs and launch clearance need a ground check before directing anglers here.",
+          "sourceIds": [
+            "cape-ramp-directory",
+            "cape-ramp-aerial"
+          ]
+        },
+        "localRoadScreen": {
+          "minutes": 122.76,
+          "seconds": 7365.8,
+          "scope": "Marine Board ramp, about 0.42 km southwest of the dock"
+        },
+        "inspection": {
+          "checkedAt": "2026-12-12",
+          "imageryAcquired": "June to August 2024",
+          "frames": [
+            {
+              "name": "cape-dock",
+              "sourceUrl": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13797558.004%2C5701527.473%2C-13797248.004%2C5701759.973&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+              "extent": {
+                "xmin": -13797558.004,
+                "ymin": 5701527.473,
+                "xmax": -13797248.004,
+                "ymax": 5701759.973,
+                "spatialReference": {
+                  "wkid": 102100,
+                  "latestWkid": 3857
+                }
+              },
+              "width": 960,
+              "height": 720
+            },
+            {
+              "name": "cape-pin",
+              "sourceUrl": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13797463.831%2C5701644.317%2C-13797393.831%2C5701696.817&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+              "extent": {
+                "xmin": -13797463.831,
+                "ymin": 5701644.317,
+                "xmax": -13797393.831,
+                "ymax": 5701696.817,
+                "spatialReference": {
+                  "wkid": 102100,
+                  "latestWkid": 3857
+                }
+              },
+              "width": 960,
+              "height": 720
+            },
+            {
+              "name": "cape-dock-park",
+              "sourceUrl": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13797443.325%2C5701592.589%2C-13797349.325%2C5701663.089&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+              "extent": {
+                "xmin": -13797443.325,
+                "ymin": 5701592.589,
+                "xmax": -13797349.325,
+                "ymax": 5701663.089,
+                "spatialReference": {
+                  "wkid": 102100,
+                  "latestWkid": 3857
+                }
+              },
+              "width": 960,
+              "height": 720
+            },
+            {
+              "name": "cape-walk",
+              "sourceUrl": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13797557.967%2C5701493.412%2C-13797207.967%2C5701755.912&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+              "extent": {
+                "xmin": -13797557.967,
+                "ymin": 5701493.412,
+                "xmax": -13797207.967,
+                "ymax": 5701755.912,
+                "spatialReference": {
+                  "wkid": 102100,
+                  "latestWkid": 3857
+                }
+              },
+              "width": 960,
+              "height": 720
+            },
+            {
+              "name": "cape-lot",
+              "sourceUrl": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13797937.019%2C5703611.573%2C-13797597.019%2C5703866.573&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+              "extent": {
+                "xmin": -13797937.019,
+                "ymin": 5703611.573,
+                "xmax": -13797597.019,
+                "ymax": 5703866.573,
+                "spatialReference": {
+                  "wkid": 102100,
+                  "latestWkid": 3857
+                }
+              },
+              "width": 960,
+              "height": 720
+            },
+            {
+              "name": "cape-parking-pin",
+              "sourceUrl": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13797841.074%2C5703667.034%2C-13797751.074%2C5703734.534&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+              "extent": {
+                "xmin": -13797841.074,
+                "ymin": 5703667.034,
+                "xmax": -13797751.074,
+                "ymax": 5703734.534,
+                "spatialReference": {
+                  "wkid": 102100,
+                  "latestWkid": 3857
+                }
+              },
+              "width": 960,
+              "height": 720
+            },
+            {
+              "name": "cape-dike-full",
+              "sourceUrl": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13798724.474%2C5701847.808%2C-13796464.474%2C5703542.808&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+              "extent": {
+                "xmin": -13798724.474,
+                "ymin": 5701847.808,
+                "xmax": -13796464.474,
+                "ymax": 5703542.808,
+                "spatialReference": {
+                  "wkid": 102100,
+                  "latestWkid": 3857
+                }
+              },
+              "width": 960,
+              "height": 720
+            },
+            {
+              "name": "cape-dike",
+              "sourceUrl": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13797682.967%2C5701858.722%2C-13797082.967%2C5702308.722&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+              "extent": {
+                "xmin": -13797682.967,
+                "ymin": 5701858.722,
+                "xmax": -13797082.967,
+                "ymax": 5702308.722,
+                "spatialReference": {
+                  "wkid": 102100,
+                  "latestWkid": 3857
+                }
+              },
+              "width": 960,
+              "height": 720
+            },
+            {
+              "name": "cape-ramp-tight",
+              "sourceUrl": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13797938.357%2C5701248.840%2C-13797838.357%2C5701323.840&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+              "extent": {
+                "xmin": -13797938.357,
+                "ymin": 5701248.84,
+                "xmax": -13797838.357,
+                "ymax": 5701323.84,
+                "spatialReference": {
+                  "wkid": 102100,
+                  "latestWkid": 3857
+                }
+              },
+              "width": 960,
+              "height": 720
+            }
+          ]
+        },
+        "remainingEvidence": "Confirm the public walk from the dike road to the dock gangway, including the narrow section beside Bayocean Road. Check any dock-side pullout signs and winter storm damage."
       }
     },
-    "freshVisualAccessCount": 415
+    "freshVisualAccessCount": 416
   },
   "latestExpansion": {
     "checkedAt": "2026-11-15",
