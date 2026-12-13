@@ -17,7 +17,7 @@ Inspect every parking and fishing coordinate against current available imagery a
 
 ## Application behavior
 
-For a closure with a confirmed start and end, record the inclusive Pacific dates, checked date, reason, and supporting source IDs in the spot's `scheduledClosures`. Directions close for that period even when the shared record is active. After the last posted day, the access audit and shared availability still determine whether visitors can get directions. Use the existing open-ended closure when reopening needs a new notice or field check.
+For a closure with a confirmed start and end, record the inclusive Pacific dates, checked date, reason, and supporting source IDs in the spot's `scheduledClosures`. Directions close for that period even when the shared record is active. After the last posted day, the access audit and shared availability still determine whether visitors can get directions. Use the existing open-ended closure when reopening needs a new notice or field check. For recurring holidays, record each supported occurrence as a dated closure and recheck the manager notice annually. For North Netul Landing, verify the current National Park Service compendium and roll the Thanksgiving and December 24 to 25 dates forward before November each year.
 
 Check published dates and directions before applying a shared pause. If a closed route still offers directions before publication, save its previous status, apply the revision-checked pause, and read it back. After deployment, verify the closed dates and underlying route. Restore the prior status only when the current evidence supports it and the current revision matches the one returned when the pause was saved. Investigate intervening changes before writing.
 

@@ -25832,7 +25832,7 @@
           },
           {
             "checkedAt": "2026-12-12",
-            "outcome": "PacifiCorp's 2026 day-use season ended Nov 22. Keep inactive.",
+            "outcome": "PacifiCorp closed Swift Forest Camp to day use after November 22. The day-use lot and path to this bank are closed for the season. Fishing in this reach also closed after November 30.",
             "sources": [
               "https://www.pacificorp.com/community/recreation/washington.html",
               "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
@@ -26024,7 +26024,8 @@
         "parking": "disabled-as-expected",
         "fishing": "disabled-as-expected",
         "generalArea": "matches-published-area"
-      }
+      },
+      "availabilityReason": "PacifiCorp closed Swift Forest Camp to day use after November 22. The day-use lot and path to this bank are closed for the season. Fishing in this reach also closed after November 30."
     },
     {
       "id": "swift-eagle-cliff-bridge-bank",
@@ -92636,7 +92637,7 @@
         "manager_hours_fees_restrictions_closures": [
           {
             "checkedAt": "2026-12-12",
-            "outcome": "North Netul Landing is ordinarily open 9 a.m. to 5 p.m. in winter. The National Park Service closes the unit on Thanksgiving, Christmas Eve, and Christmas Day.",
+            "outcome": "North Netul Landing is ordinarily open 9 a.m. to 5 p.m. in winter. The National Park Service closes the unit on Thanksgiving, Christmas Eve, and Christmas Day. The listing records the holiday dates through 2028 under the current compendium. Recheck the compendium before November each year and extend or correct the dated schedule.",
             "sourceIds": [
               "netul-nps-hours",
               "netul-nps-fee",
@@ -92815,8 +92816,53 @@
       },
       "scheduledClosures": [
         {
+          "from": "2026-11-26",
+          "through": "2026-11-26",
+          "checkedAt": "2026-12-12",
+          "reason": "The National Park Service closes North Netul Landing on Thanksgiving.",
+          "sourceIds": [
+            "netul-nps-hours"
+          ]
+        },
+        {
           "from": "2026-12-24",
           "through": "2026-12-25",
+          "checkedAt": "2026-12-12",
+          "reason": "The National Park Service closes North Netul Landing on Christmas Eve and Christmas Day.",
+          "sourceIds": [
+            "netul-nps-hours"
+          ]
+        },
+        {
+          "from": "2027-11-25",
+          "through": "2027-11-25",
+          "checkedAt": "2026-12-12",
+          "reason": "The National Park Service closes North Netul Landing on Thanksgiving.",
+          "sourceIds": [
+            "netul-nps-hours"
+          ]
+        },
+        {
+          "from": "2027-12-24",
+          "through": "2027-12-25",
+          "checkedAt": "2026-12-12",
+          "reason": "The National Park Service closes North Netul Landing on Christmas Eve and Christmas Day.",
+          "sourceIds": [
+            "netul-nps-hours"
+          ]
+        },
+        {
+          "from": "2028-11-23",
+          "through": "2028-11-23",
+          "checkedAt": "2026-12-12",
+          "reason": "The National Park Service closes North Netul Landing on Thanksgiving.",
+          "sourceIds": [
+            "netul-nps-hours"
+          ]
+        },
+        {
+          "from": "2028-12-24",
+          "through": "2028-12-25",
           "checkedAt": "2026-12-12",
           "reason": "The National Park Service closes North Netul Landing on Christmas Eve and Christmas Day.",
           "sourceIds": [
@@ -93130,7 +93176,7 @@
         "stocking_actual_and_plans": [
           {
             "checkedAt": "2026-12-12",
-            "outcome": "ODFW confirmed trout stocking the week of March 30, 2026. ODFW confirmed September 2026 trophy trout stocking in its September 24 report. The first 2027 plan is the week of March 22 for 2,700 legal-size trout.",
+            "outcome": "ODFW confirmed trout stocking the week of March 30, 2026. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The first 2027 plan is the week of March 22 for 2,700 legal-size trout.",
             "ledger": "data/stocking-refresh-2026-12-12.json",
             "evidenceKey": "OR | Lost Lake (Clatsop)",
             "sourceIds": [
@@ -95308,7 +95354,7 @@
         "stocking_actual_and_plans": [
           {
             "checkedAt": "2026-12-12",
-            "outcome": "ODFW confirmed trout stocking the week of April 13. Its June 19 report confirms a separate transfer from the Cedar Creek Hatchery show pond. ODFW confirmed September 2026 trophy trout stocking in its September 24 report. The first 2027 plan is March 15 to 19 for 2,770 legal-size trout.",
+            "outcome": "ODFW confirmed trout stocking the week of April 13. Its June 19 report confirms a separate transfer from the Cedar Creek Hatchery show pond. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The first 2027 plan is March 15 to 19 for 2,770 legal-size trout.",
             "ledger": "data/stocking-refresh-2026-12-12.json",
             "evidenceKey": "OR | Town Lake, Tillamook County",
             "sourceIds": [
@@ -97556,7 +97602,7 @@
         "stocking_actual_and_plans": [
           {
             "checkedAt": "2026-12-12",
-            "outcome": "ODFW confirmed trout stocking the week of April 13. ODFW confirmed September 2026 trophy trout stocking in its September 24 report. The report also mentions extra fish from a family fishing event at Cape Meares. The first 2027 plan is March 8 to 12 for 3,000 legal-size trout.",
+            "outcome": "ODFW confirmed trout stocking the week of April 13. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The report also mentions extra fish from a family fishing event at Cape Meares. The first 2027 plan is March 8 to 12 for 3,000 legal-size trout.",
             "sourceIds": [
               "cape-stock",
               "cape-april",
@@ -104283,10 +104329,10 @@
     "addedCount": 25,
     "namedCountsByState": {
       "WA": {
-        "duplicate": 12,
+        "duplicate": 11,
         "excluded": 17,
         "included": 6,
-        "unresolved": 46
+        "unresolved": 47
       },
       "OR": {
         "duplicate": 19,

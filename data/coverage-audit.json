@@ -2402,7 +2402,8 @@
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
       ],
-      "auditRegion": "wa-east"
+      "auditRegion": "wa-east",
+      "followupDecision": "Fort Cascades frontage"
     },
     {
       "name": "Kidney Lake",
@@ -9467,14 +9468,23 @@
     {
       "name": "Fort Cascades public Columbia frontage",
       "county": "Skamania",
-      "status": "duplicate",
-      "reason": "The Army Corps identifies a mile of intermittent gravel frontage between Fort Cascades and the visitor complex. The existing North Shore bank lies within this corridor. Separate legitimate entries need independent route evidence.",
+      "status": "unresolved",
+      "reason": "The Corps maps the Fort Cascades historic trail, Hamilton Island ramp, and North Shore fishing frontage separately. The 1997 Fort Cascades ramp point is about 300 meters north of the current Hamilton Island ramp. A historical ramp name or nearby fishing corridor leaves a distinct lawful parking-to-bank route and dry casting position unresolved.",
       "sourceUrls": [
-        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
+        "https://repository.library.noaa.gov/view/noaa/42050/noaa_42050_DS1.pdf#page=151",
+        "https://www.portofskamania.org/files/01f19b700/Mf_CBP-Action-Plan-Memo.pdf#page=48",
+        "https://openboatlaunch.org/launch/columbia-river-boat-launch-near-north-bonneville-wa/"
       ],
       "checkedAt": "2026-12-12",
-      "matchedSpotId": "bonneville-north-shore-bank",
-      "region": "Skamania"
+      "region": "Skamania",
+      "historicalDisposition": "duplicate",
+      "historicalReason": "The Army Corps identifies a mile of intermittent gravel frontage between Fort Cascades and the visitor complex. The existing North Shore bank lies within this corridor. Separate legitimate entries need independent route evidence.",
+      "relatedSpotIds": [
+        "hamilton-island-launch-bank",
+        "bonneville-north-shore-bank"
+      ]
     },
     {
       "name": "Avery Park launch-side land access",
@@ -10404,16 +10414,22 @@
     {
       "name": "Fort Cascades frontage",
       "region": "Columbia Gorge",
-      "status": "existing",
-      "matchedSpotId": "bonneville-north-shore-bank",
-      "reason": "USACE identifies the historic trail and adjacent water frontage. The candidate already covers the separately authorized North Shore access. The historic ramp inventory point does not establish a separate casting position or lawful lot-to-bank route.",
+      "status": "unresolved",
+      "reason": "The Corps maps the Fort Cascades historic trail, Hamilton Island ramp, and North Shore fishing frontage separately. The 1997 Fort Cascades ramp point is about 300 meters north of the current Hamilton Island ramp. A historical ramp name or nearby fishing corridor leaves a distinct lawful parking-to-bank route and dry casting position unresolved.",
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
-        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
+        "https://repository.library.noaa.gov/view/noaa/42050/noaa_42050_DS1.pdf#page=151",
+        "https://www.portofskamania.org/files/01f19b700/Mf_CBP-Action-Plan-Memo.pdf#page=48",
+        "https://openboatlaunch.org/launch/columbia-river-boat-launch-near-north-bonneville-wa/"
       ],
       "auditRegion": "Columbia Gorge",
       "checkedAt": "2026-12-12",
-      "state": "WA"
+      "state": "WA",
+      "relatedSpotIds": [
+        "hamilton-island-launch-bank",
+        "bonneville-north-shore-bank"
+      ]
     },
     {
       "name": "Columbia Hills Horsethief Lake ramp",
@@ -11631,7 +11647,7 @@
       "region": "or-north-coast",
       "status": "added",
       "matchedSpotId": "lewis-clark-river-north-netul-bank",
-      "reason": "NPS recommends fishing at Netul, provides a fishing photo, and lists the north landing open for day use. Section 1.5 of the compendium closes the Netul Landing unit on Thanksgiving and December 24 and 25. This listing records the closure on December 24 and 25 and ordinary December 26 hours. Separate centered views show visitor parking and the bank beside the paddle approach. The road estimate is 139.8 minutes with a 50-meter snap in the park.",
+      "reason": "NPS recommends fishing at Netul, provides a fishing photo, and lists the north landing open for day use. Section 1.5 of the compendium closes the Netul Landing unit on Thanksgiving and December 24 and 25. The listing records those holidays through 2028 under the current compendium. Ordinary winter hours apply December 26. Separate centered views show visitor parking and the bank beside the paddle approach. The road screen estimated about 140 minutes.",
       "sourceUrls": [
         "https://home.nps.gov/lewi/planyourvisit/fishing.htm",
         "https://www.nps.gov/lewi/planyourvisit/conditions.htm",
@@ -13170,10 +13186,10 @@
     },
     "namedCountsByState": {
       "WA": {
-        "duplicate": 12,
+        "duplicate": 11,
         "excluded": 17,
         "included": 6,
-        "unresolved": 46
+        "unresolved": 47
       },
       "OR": {
         "duplicate": 19,
@@ -13229,10 +13245,10 @@
     "totalLocations": 416,
     "namedCountsByState": {
       "WA": {
-        "duplicate": 12,
+        "duplicate": 11,
         "excluded": 17,
         "included": 6,
-        "unresolved": 46
+        "unresolved": 47
       },
       "OR": {
         "duplicate": 19,

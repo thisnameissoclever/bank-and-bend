@@ -43428,7 +43428,7 @@
       ],
       "description": "From Swift Forest Camp day-use parking, walk toward the launch and use the dry shore immediately east of it. Stay outside the launch lane and avoid soft exposed lakebed. Manager day-use access currently extends through November 22."
     },
-    "accessNotes": "The old fishing point was in the middle of the boat-trailer lot. The corrected point is on the dry shore east of the launch, linked directly to public day-use parking. Reservoir levels can move the waterline substantially. From Swift Forest Camp day-use parking, walk toward the launch and use the dry shore immediately east of it. Stay outside the launch lane and avoid soft exposed lakebed. Manager day-use access currently extends through November 22.",
+    "accessNotes": "The old fishing point was in the middle of the boat-trailer lot. The corrected point is on the dry shore east of the launch, linked directly to public day-use parking. Reservoir levels can move the waterline substantially. From Swift Forest Camp day-use parking, walk toward the launch and use the dry shore immediately east of it. Stay outside the launch lane and avoid soft exposed lakebed. PacifiCorp’s 2026 day-use season ended November 22.",
     "currentStatus": {
       "label": "closed",
       "summary": "Swift Forest Camp day use is closed for the season. Fishing in this reservoir reach closed after November 30.",
@@ -43489,9 +43489,9 @@
     },
     "availability": {
       "active": true,
-      "reason": "Legal land access is supported at this named access. The old fishing point was in the middle of the boat-trailer lot. The corrected point is on the dry shore east of the launch, linked directly to public day-use parking. Reservoir levels can move the waterline substantially.",
-      "checkedAt": "2026-10-28",
-      "nextReviewAt": "2026-11-15",
+      "reason": "PacifiCorp closed Swift Forest Camp to day use after November 22. The day-use lot and path to this bank are closed for the season. Fishing in this reach also closed after November 30.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2027-04-30",
       "sourceUrls": [
         "https://www.pacificorp.com/community/recreation/washington.html",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
@@ -144342,8 +144342,53 @@
     },
     "scheduledClosures": [
       {
+        "from": "2026-11-26",
+        "through": "2026-11-26",
+        "checkedAt": "2026-12-12",
+        "reason": "The National Park Service closes North Netul Landing on Thanksgiving.",
+        "sourceIds": [
+          "netul-nps-hours"
+        ]
+      },
+      {
         "from": "2026-12-24",
         "through": "2026-12-25",
+        "checkedAt": "2026-12-12",
+        "reason": "The National Park Service closes North Netul Landing on Christmas Eve and Christmas Day.",
+        "sourceIds": [
+          "netul-nps-hours"
+        ]
+      },
+      {
+        "from": "2027-11-25",
+        "through": "2027-11-25",
+        "checkedAt": "2026-12-12",
+        "reason": "The National Park Service closes North Netul Landing on Thanksgiving.",
+        "sourceIds": [
+          "netul-nps-hours"
+        ]
+      },
+      {
+        "from": "2027-12-24",
+        "through": "2027-12-25",
+        "checkedAt": "2026-12-12",
+        "reason": "The National Park Service closes North Netul Landing on Christmas Eve and Christmas Day.",
+        "sourceIds": [
+          "netul-nps-hours"
+        ]
+      },
+      {
+        "from": "2028-11-23",
+        "through": "2028-11-23",
+        "checkedAt": "2026-12-12",
+        "reason": "The National Park Service closes North Netul Landing on Thanksgiving.",
+        "sourceIds": [
+          "netul-nps-hours"
+        ]
+      },
+      {
+        "from": "2028-12-24",
+        "through": "2028-12-25",
         "checkedAt": "2026-12-12",
         "reason": "The National Park Service closes North Netul Landing on Christmas Eve and Christmas Day.",
         "sourceIds": [
@@ -144956,7 +145001,7 @@
     "stocking": {
       "waterbody": "Lost Lake (Clatsop)",
       "status": "confirmed-record",
-      "summary": "ODFW confirmed trout stocking the week of March 30, 2026. ODFW confirmed September 2026 trophy trout stocking in its September 24 report. The first 2027 plan is the week of March 22 for 2,700 legal-size trout.",
+      "summary": "ODFW confirmed trout stocking the week of March 30, 2026. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The first 2027 plan is the week of March 22 for 2,700 legal-size trout.",
       "limitation": "The report gives no delivery day or quantity. The scheduled September quantity remains a plan. ODFW lists a different Lost Lake in the Newport district. The December report names no new release here.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2027-01-08",
@@ -145002,6 +145047,19 @@
           "sourceIds": [
             "lost-schedule"
           ]
+        },
+        {
+          "date": "2026-09-01",
+          "through": "2026-09-24",
+          "datePrecision": "month",
+          "status": "confirmed",
+          "species": "trout",
+          "quantity": null,
+          "size": "trophy",
+          "sourceIds": [
+            "lost-september-actual"
+          ],
+          "notes": "The September 24 ODFW report confirms a September delivery. The delivery day and quantity are unknown."
         },
         {
           "date": "2026-09-14",
@@ -149085,7 +149143,7 @@
       "status": "confirmed-record",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2027-01-08",
-      "summary": "ODFW confirmed trout stocking the week of April 13. Its June 19 report confirms a separate transfer from the Cedar Creek Hatchery show pond. ODFW confirmed September 2026 trophy trout stocking in its September 24 report. The first 2027 plan is March 15 to 19 for 2,770 legal-size trout.",
+      "summary": "ODFW confirmed trout stocking the week of April 13. Its June 19 report confirms a separate transfer from the Cedar Creek Hatchery show pond. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The first 2027 plan is March 15 to 19 for 2,770 legal-size trout.",
       "limitation": "The June transfer date, quantity, and size are unknown. The report gives no delivery day or quantity. The scheduled September quantity remains a plan. The December report names no new Town Lake release.",
       "sourceIds": [
         "town-stock",
@@ -149141,6 +149199,19 @@
           "sourceIds": [
             "town-stock"
           ]
+        },
+        {
+          "date": "2026-09-01",
+          "through": "2026-09-24",
+          "datePrecision": "month",
+          "status": "confirmed",
+          "species": "trout",
+          "quantity": null,
+          "size": "trophy",
+          "sourceIds": [
+            "town-september-actual"
+          ],
+          "notes": "The September 24 ODFW report confirms a September delivery. The delivery day and quantity are unknown."
         },
         {
           "date": "2026-09-14",
@@ -153394,7 +153465,7 @@
     "stocking": {
       "waterbody": "Cape Meares Lake",
       "status": "confirmed-record",
-      "summary": "ODFW confirmed trout stocking the week of April 13. ODFW confirmed September 2026 trophy trout stocking in its September 24 report. The report also mentions extra fish from a family fishing event at Cape Meares. The first 2027 plan is March 8 to 12 for 3,000 legal-size trout.",
+      "summary": "ODFW confirmed trout stocking the week of April 13. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The report also mentions extra fish from a family fishing event at Cape Meares. The first 2027 plan is March 8 to 12 for 3,000 legal-size trout.",
       "limitation": "The April delivery count is unknown. The report gives no delivery day or quantity. The scheduled September quantity remains a plan. The December report names no new release.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
@@ -153451,6 +153522,19 @@
           "sourceIds": [
             "cape-stock"
           ]
+        },
+        {
+          "date": "2026-09-01",
+          "through": "2026-09-24",
+          "datePrecision": "month",
+          "status": "confirmed",
+          "species": "trout",
+          "quantity": null,
+          "size": "trophy",
+          "sourceIds": [
+            "cape-september"
+          ],
+          "notes": "The September 24 ODFW report confirms a September delivery. The delivery day and quantity are unknown. ODFW also reports extra fish from a family fishing event at this lake."
         },
         {
           "date": "2026-09-14",

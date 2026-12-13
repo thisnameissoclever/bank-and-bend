@@ -1,6 +1,7 @@
 export type StockingEvent={
  date:string;
  through?:string;
+ datePrecision?:'month';
  status:'confirmed'|'scheduled';
  species:string;
  quantity:number|null;
@@ -29,6 +30,11 @@ export function stockingEventLabel(event:StockingEvent):string{
 export function stockingEventText(event:StockingEvent):string{
  const quantity=event.quantity===null?'Quantity not reported':event.quantity.toLocaleString('en-US');
  return `${quantity} ${event.species}${event.size?' · '+event.size:''}`;
+}
+
+export function stockingMonthLabel(event:StockingEvent,month:'long'|'short'='long'):string|null{
+ if(event.datePrecision!=='month')return null;
+ return new Date(event.date+'T12:00:00Z').toLocaleDateString('en-US',{month,...(month==='long'?{year:'numeric' as const}:{}),timeZone:'UTC'});
 }
 
 /** Show upcoming plans first, then recent delivered or past planned events. */

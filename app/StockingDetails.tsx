@@ -1,6 +1,6 @@
 import type {Spot} from '../lib/model';
 import {pacificDate} from '../lib/seasonality';
-import {stockingEventLabel,stockingEventText,sortedStockingEvents} from '../lib/stocking';
+import {stockingEventLabel,stockingEventText,stockingMonthLabel,sortedStockingEvents} from '../lib/stocking';
 import type {StockingEvent} from '../lib/stocking';
 import styles from './StockingDetails.module.css';
 
@@ -13,7 +13,7 @@ export default function StockingDetails({spot}:{spot:Spot}){
  const eventRow=(event:StockingEvent,index:number)=><li key={`${event.status}-${event.date}-${event.species}-${index}`}>
   <div className={styles.eventHeader}>
    <b className={event.status==='confirmed'?styles.confirmed:styles.scheduled}>{stockingEventLabel(event)}</b>
-   <span>{event.date}{event.through&&event.through!==event.date?' to '+event.through:''}</span>
+   <span>{stockingMonthLabel(event)??(event.date+(event.through&&event.through!==event.date?' to '+event.through:''))}</span>
   </div>
   <p>{stockingEventText(event)}</p>
   {event.notes&&<p className={styles.muted}>{event.notes}</p>}

@@ -1,4 +1,4 @@
-import type {StockingEvent,StockingReview} from './stocking.ts';
+import {stockingMonthLabel,type StockingEvent,type StockingReview} from './stocking.ts';
 
 export type StockingSize='catchable'|'young'|'unknown';
 export type StockingOptions={days:number;sizes:StockingSize[];species:string[];sort:string};
@@ -29,29 +29,43 @@ export function stockingSize(event:StockingEvent):StockingSize{
 function matchesEvent(event:StockingEvent,options:StockingOptions):boolean{
  return (!options.sizes.length||options.sizes.includes(stockingSize(event)))&&(!options.species.length||options.species.includes(stockingSpecies(event.species)));
 }
+function earliestConfirmedAge(event:StockingEvent,today:string):number|null{
+ if(event.datePrecision==='month'&&event.through&&stockingDaysAgo(event.through,today)===null)return null;
+ return stockingDaysAgo(event.date,today);
+}
+
 /** A historical delivery alone never qualifies a discontinued stocking program. */
 export function activelyStocked(review:StockingReview|undefined,today:string):boolean{
  if(!review||review.status==='discontinued')return false;
  return review.events.some(event=>{
   if(event.quantity===0)return false;
-  if(event.status==='confirmed'){const days=stockingDaysAgo(event.date,today);return days!==null&&days<=365;}
+  if(event.status==='confirmed'){const days=earliestConfirmedAge(event,today);return days!==null&&days<=365;}
   return (event.through??event.date)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
  });
 }
 export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string){
  const events=(review?.events??[]).filter(e=>e.quantity!==0&&matchesEvent(e,options));
- const confirmed=events.filter(e=>e.status==='confirmed'&&stockingDaysAgo(e.date,today)!==null).sort((a,b)=>b.date.localeCompare(a.date));
+ const confirmed=events.filter(e=>e.status==='confirmed'&&earliestConfirmedAge(e,today)!==null).sort((a,b)=>b.date.localeCompare(a.date));
  const date=confirmed[0]?.date??null;
- // Multiple species or sizes delivered on the same day remain separate rows.
- const latest=confirmed.filter(e=>e.date===date);
+ // A month-only delivery and an exact delivery on its first possible day are distinct records.
+ const first=confirmed[0];
+ const sameWindow=(e:StockingEvent)=>e.date===date&&e.datePrecision===first?.datePrecision
+  &&(e.datePrecision!=='month'||e.through===first?.through);
+ const latest=confirmed.filter(sameWindow);
  const plans=events.filter(e=>e.status==='scheduled'&&(e.through??e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
- const days=date?stockingDaysAgo(date,today):null;
- const qualifies=activelyStocked(review,today)&&(options.days?days!==null&&days<=options.days:confirmed.some(e=>(stockingDaysAgo(e.date,today)??Infinity)<=365)||plans.length>0);
- return {date,days,latest,plans,previous:confirmed.find(e=>e.date!==date)??null,qualifies};
+ const earliestDays=first?earliestConfirmedAge(first,today):null;
+ const days=first?.datePrecision==='month'?null:earliestDays;
+ const qualifies=activelyStocked(review,today)&&(options.days?earliestDays!==null&&earliestDays<=options.days:confirmed.some(e=>(earliestConfirmedAge(e,today)??Infinity)<=365)||plans.length>0);
+ return {date,days,latest,plans,previous:confirmed.find(e=>!sameWindow(e))??null,qualifies};
 }
-export function stockingRecency(days:number|null):string{return days===null?'No confirmed date':days===0?'Today':days===1?'1 day ago':`${days} days ago`;}
+export function stockingRecency({days,latest}:ReturnType<typeof stockingSummary>):string{
+ const month=latest[0]&&stockingMonthLabel(latest[0]);
+ return month||(days===null?'No confirmed date':days===0?'Today':days===1?'1 day ago':`${days} days ago`);
+}
 export function stockingFlag(review:StockingReview|undefined,options:StockingOptions,today:string):string{
- const s=stockingSummary(review,options,today);return s.days===null?'Planned':s.days===0?'Today':`${s.days}d`;
+ const s=stockingSummary(review,options,today);
+ const month=s.latest[0]&&stockingMonthLabel(s.latest[0],'short');
+ return month||(s.days===null?'Planned':s.days===0?'Today':`${s.days}d`);
 }
 export function stockingFilterCount(options:StockingOptions):number{return Number(options.days>0)+Number(options.sizes.length>0)+Number(options.species.length>0);}
 export function recentStockingFirst<T extends {name:string;stocking?:StockingReview}>(spots:T[],options:StockingOptions,today:string):T[]{
