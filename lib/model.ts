@@ -73,9 +73,8 @@ export function editableAvailabilityFor(s:Spot):Availability{
 }
 export function availabilityFor(s:Spot,today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})):Availability{
  const a=editableAvailabilityFor(s);
- if(a.inactiveFrom&&today>=a.inactiveFrom)return {...a,active:false};
- const closure=a.active&&s.scheduledClosures?.find(period=>period.from<=today&&today<=period.through);
- if(!closure)return a;
+ const closure=s.scheduledClosures?.find(period=>period.from<=today&&today<=period.through);
+ if(!closure)return a.inactiveFrom&&today>=a.inactiveFrom?{...a,active:false}:a;
  const sourceUrls=s.sources.filter(source=>closure.sourceIds.includes(source.id)).map(source=>source.url);
  return {...a,active:false,reason:closure.reason,checkedAt:closure.checkedAt,sourceUrls};
 }

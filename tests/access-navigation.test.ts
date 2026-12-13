@@ -112,6 +112,28 @@ test('fresh pause reviews remain visible without overriding a failed route audit
  assert.equal(availabilityFor(stalePause).reason,audit.summary);
 });
 
+test('Mossyrock directions show the posted park closure before reverting to the swim beach pause',t=>{
+ const spot=records.find(s=>s.id==='riffe-mossyrock-park-bank')!;
+ const closure=spot.scheduledClosures![0];
+ const shared={active:false,reason:'Tacoma Power has closed the swim beach used by this approach.',checkedAt:'2026-12-12',inactiveFrom:'2026-12-12',sourceUrls:[],revision:7};
+ t.mock.timers.enable({apis:['Date']});
+ for(const candidate of [spot,{...spot,availability:shared}]){
+  const draft=editableAvailabilityFor(candidate);
+  assert.match(draft.reason,/swim/i);
+  for(const [date,closed] of [['2026-12-19',false],['2026-12-20',true],['2027-01-01',true],['2027-01-02',false]] as const){
+   t.mock.timers.setTime(Date.parse(`${date}T12:00:00Z`));
+   const reason=closed?closure.reason:draft.reason;
+   assert.equal(availabilityFor(candidate).reason,reason);
+   assert.equal(availabilityFor(candidate).revision,draft.revision);
+   assert.deepEqual(editableAvailabilityFor(candidate),draft);
+   for(const kind of ['parking','fishing'] as const){
+    assert.equal(navigationFor(candidate,kind).href,null);
+    assert.equal(navigationFor(candidate,kind).reason,reason);
+   }
+  }
+ }
+});
+
  test('every area link opens its own coordinate view without ambiguous place search',()=>{
   for(const spot of records){const url=new URL(mapsArea(spot));assert.equal(url.searchParams.get('map_action'),'map',spot.id);assert.equal(url.searchParams.get('center'),`${spot.lat},${spot.lng}`,spot.id);assert.equal(url.searchParams.has('query'),false,spot.id);}
   const county=records.find(s=>s.id==='washougal-county-line-hand-launch')!;assert.ok(mapsArea(county).includes('center=45.'));assert.equal(mapsArea({...county,generalAreaName:'Steamboat Landing Park'}),mapsArea(county));
