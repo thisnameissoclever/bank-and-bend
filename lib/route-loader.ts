@@ -42,6 +42,13 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
    try { response=await request(url,{signal:controller.signal,referrerPolicy:'origin'}) }
    catch { return {retry:!signal.aborted} }
    if(!response.ok){
+    if(batch.length>99&&response.status===414)return {retry:false,split:true};
+    if(batch.length>99&&response.status===400){
+     try {
+      const body=await response.json();
+      if(body?.code==='TooBig'||body?.code==='NoSegment')return {retry:false,split:true};
+     } catch { /* A malformed error response is not a compatibility signal. */ }
+    }
     if(response.status===429||response.status===503){
      const header=response.headers.get('Retry-After')?.trim(),now=Date.now();
      const requested=header&&/^\d+$/.test(header)?now+Number(header)*1000:Date.parse(header??'');
@@ -85,30 +92,26 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
   const retries:Spot[][]=[];
   const nearest=spots.map(spot=>({spot,miles:directMiles(origin,destination(spot))})).sort((a,b)=>a.miles-b.miles);
   const remaining=new Map(nearest.map(({spot})=>[spot.id,spot]));
-  const remainder=spots.length%99;
-  let size=spots.length<=24?spots.length:remainder>=12&&remainder<=24?remainder:12;
   const next=()=>{
    const ranked:Spot[]=[],seen=new Set<string>();
    for(const id of priority()){const spot=remaining.get(id);if(spot&&!seen.has(id)){ranked.push(spot);seen.add(id)}}
    const rest=[...remaining.values()].filter(spot=>!seen.has(spot.id));
-   const batch=ranked.concat(rest).slice(0,size);size=99;
+   const batch=ranked.concat(rest).slice(0,220);
    for(const spot of batch)remaining.delete(spot.id);
    return batch;
   };
-  async function worker(){
-   while(!signal.aborted&&remaining.size){
-    const result=await start(next,origin,signal);
-    if(!result)break;
-    if(result.retry&&!signal.aborted)retries.push(result.batch);
-    if(result.routes&&!signal.aborted)onBatch(result.batch,result.routes);
-   }
-  }
-  if(spots.length<=size)await worker();
-  else await Promise.all([worker(),worker()]);
-  for(const batch of retries){
-   if(signal.aborted)break;
-   const result=await start(()=>batch,origin,signal);
-   if(result?.routes&&!signal.aborted)onBatch(batch,result.routes);
+  const splitQueue:Spot[][]=[];
+  let retrying=false;
+  while(!signal.aborted&&(splitQueue.length||remaining.size||retries.length)){
+   if(!splitQueue.length&&!remaining.size)retrying=true;
+   const result=await start(()=>splitQueue.shift()??(retrying?retries.shift()??[]:next()),origin,signal);
+   if(!result)break;
+   if(result.split&&!signal.aborted){
+    const parts:Spot[][]=[];
+    for(let i=0;i<result.batch.length;i+=99)parts.push(result.batch.slice(i,i+99));
+    splitQueue.unshift(...parts);
+   } else if(result.retry&&!signal.aborted&&!retrying)retries.push(result.batch);
+   if(result.routes&&!signal.aborted)onBatch(result.batch,result.routes);
   }
  };
 }
