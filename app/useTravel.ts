@@ -8,7 +8,7 @@ import {watchForegroundLocation,shouldRefreshRoutes} from '../lib/location-watch
 import type {LocationFix} from '../lib/location-watch';
 
 // Precise location and routing results live in this page's memory only.
-export default function useTravel(spots:Spot[]){
+export default function useTravel(spots:Spot[],priority?:()=>readonly string[]){
  const [origin,setOrigin]=useState<LocationFix|null>(null),[routeOrigin,setRouteOrigin]=useState<Origin|null>(null),[locationState,setLocationState]=useState<'locating'|'current'|'fallback'>('locating'),[reason,setReason]=useState('Finding your location…'),[saved,setSaved]=useState<SavedRoutes>({origin:'',routes:{}}),[routingBusy,setRoutingBusy]=useState(false),[attempt,setAttempt]=useState(0),[watchAttempt,setWatchAttempt]=useState(0),[watching,setWatching]=useState(false),[routeTime,setRouteTime]=useState<number|null>(null);
  const originKey=routeOrigin?JSON.stringify(routeOrigin):'';
  const routes=useMemo(()=>estimatesFor(saved,originKey,spots),[spots,saved,originKey]);
@@ -27,9 +27,9 @@ export default function useTravel(spots:Spot[]){
   setRoutingBusy(true);
   void loadRoutes(routeOrigin,spots,controller.signal,(batch,result)=>{
    setSaved(previous=>controller.signal.aborted?previous:applyRouteBatch(previous,originKey,batch,result));
-  }).then(()=>{if(!controller.signal.aborted)setRoutingBusy(false)});
+  },priority).then(()=>{if(!controller.signal.aborted)setRoutingBusy(false)});
   return ()=>controller.abort();
- },[routeOrigin,originKey,spots,attempt]);
+ },[routeOrigin,originKey,spots,attempt,priority]);
  const minutes=useCallback((spot:Spot)=>travelMinutes(spot,routeOrigin,routes),[routeOrigin,routes]);
  const label='your location';
  const unknown=origin?spots.filter(s=>routes[s.id]?.minutes==null).length:0;

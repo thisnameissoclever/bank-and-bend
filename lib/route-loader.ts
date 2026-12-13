@@ -1,5 +1,5 @@
 import type {Spot} from './model.ts';
-import {destination,readRoutes,routeUrl} from './travel.ts';
+import {destination,directMiles,readRoutes,routeUrl} from './travel.ts';
 import type {Origin,TravelEstimate} from './travel.ts';
 
 export type SavedRoutes = {
@@ -42,6 +42,13 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
    try { response=await request(url,{signal:controller.signal,referrerPolicy:'origin'}) }
    catch { return {retry:!signal.aborted} }
    if(!response.ok){
+    if(batch.length>99&&response.status===414)return {retry:false,split:true};
+    if(batch.length>99&&response.status===400){
+     try {
+      const body=await response.json();
+      if(body?.code==='TooBig'||body?.code==='NoSegment')return {retry:false,split:true};
+     } catch { /* A malformed error response is not a compatibility signal. */ }
+    }
     if(response.status===429||response.status===503){
      const header=response.headers.get('Retry-After')?.trim(),now=Date.now();
      const requested=header&&/^\d+$/.test(header)?now+Number(header)*1000:Date.parse(header??'');
@@ -60,8 +67,8 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
    signal.removeEventListener('abort',abort);
   }
  }
- async function start(url:string,batch:Spot[],signal:AbortSignal) {
-  let result:ReturnType<typeof fetchBatch>|undefined;
+ async function start(next:()=>Spot[],origin:Origin,signal:AbortSignal) {
+  let result:Promise<Awaited<ReturnType<typeof fetchBatch>>&{batch:Spot[]}>|undefined;
   const turn=queue.then(async()=>{
    if(signal.aborted)return;
    let delay:number;
@@ -72,25 +79,37 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
     if(signal.aborted)done();
    });
    if(signal.aborted)return;
+   const batch=next();
+   if(!batch.length)return;
    lastRequestAt=Date.now();
-   result=fetchBatch(url,batch,signal);
+   result=fetchBatch(routeUrl(origin,batch),batch,signal).then(value=>({batch,...value}));
   });
   queue=turn.catch(()=>{});
   await turn;
   return result;
  }
- return async function load(origin:Origin,spots:Spot[],signal:AbortSignal,onBatch:(batch:Spot[],routes:Record<string,TravelEstimate>)=>void) {
+ return async function load(origin:Origin,spots:Spot[],signal:AbortSignal,onBatch:(batch:Spot[],routes:Record<string,TravelEstimate>)=>void,priority:()=>readonly string[]=()=>[]) {
   const retries:Spot[][]=[];
-  for(let i=0;i<spots.length&&!signal.aborted;i+=99){
-   const batch=spots.slice(i,i+99);
-   const result=await start(routeUrl(origin,batch),batch,signal);
-   if(result?.retry&&!signal.aborted)retries.push(batch);
-   if(result?.routes&&!signal.aborted)onBatch(batch,result.routes);
-  }
-  for(const batch of retries){
-   if(signal.aborted)break;
-   const result=await start(routeUrl(origin,batch),batch,signal);
-   if(result?.routes&&!signal.aborted)onBatch(batch,result.routes);
+  const nearest=spots.map(spot=>({spot,miles:directMiles(origin,destination(spot))})).sort((a,b)=>a.miles-b.miles);
+  const remaining=new Map(nearest.map(({spot})=>[spot.id,spot]));
+  let batchSize=220;
+  const next=()=>{
+   const ranked:Spot[]=[],seen=new Set<string>();
+   for(const id of priority()){const spot=remaining.get(id);if(spot&&!seen.has(id)){ranked.push(spot);seen.add(id)}}
+   const rest=nearest.map(item=>item.spot).filter(spot=>remaining.has(spot.id)&&!seen.has(spot.id));
+   const batch=ranked.concat(rest).slice(0,batchSize);
+   for(const spot of batch)remaining.delete(spot.id);
+   return batch;
+  };
+  while(!signal.aborted&&(remaining.size||retries.length)){
+   const retrying=remaining.size===0;
+   const result=await start(()=>retrying?retries.shift()??[]:next(),origin,signal);
+   if(!result)break;
+   if(result.split&&!signal.aborted){
+    batchSize=99;
+    for(const spot of result.batch)remaining.set(spot.id,spot);
+   } else if(result.retry&&!signal.aborted&&!retrying)retries.push(result.batch);
+   if(result.routes&&!signal.aborted)onBatch(result.batch,result.routes);
   }
  };
 }
