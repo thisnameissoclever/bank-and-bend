@@ -12,16 +12,27 @@ function response(count:number){return new Response(JSON.stringify({code:'Ok',du
 function count(url:RequestInfo|URL){return new URL(String(url)).searchParams.get('destinations')!.split(';').length}
 async function until(check:()=>boolean){for(let i=0;i<100&&!check();i++)await new Promise(r=>setTimeout(r,2));assert.ok(check(),'request did not start')}
 
-test('retains confirmed estimates for the same origin and destination',()=>{
- const first=spots[0],key=JSON.stringify(origin),confirmed={minutes:15,miles:8,approximate:true},missing={minutes:null,miles:null,approximate:true};
- const initial=applyRouteBatch({origin:key,routes:{}},key,[first],{[first.id]:confirmed});
- const retained=applyRouteBatch(initial,key,[first],{[first.id]:missing});
- assert.deepEqual(estimatesFor(retained,key,[first]),{[first.id]:confirmed});
- const updated={...confirmed,minutes:12};
- assert.deepEqual(estimatesFor(applyRouteBatch(retained,key,[first],{[first.id]:updated}),key,[first]),{[first.id]:updated});
- assert.deepEqual(estimatesFor(retained,'other',[first]),{});
+test('partial updates retain earlier estimates only for the same origin and destination',()=>{
+ const first={...sample,id:'first',lat:45,lng:-122,accessAudit:undefined};
+ const second={...first,id:'second',lng:-123};
+ const pair=[first,second],key=JSON.stringify(origin);
+ const short={minutes:15,miles:8,approximate:true};
+ const long={minutes:90,miles:60,approximate:true};
+ const initial=applyRouteBatch({origin:key,routes:{}},key,[first],{first:short});
+ const complete=applyRouteBatch(initial,key,[second],{second:long});
+ assert.deepEqual(estimatesFor(complete,key,pair),{first:short,second:long});
+ const missing={minutes:null,miles:null,approximate:true};
+ const partial=applyRouteBatch(complete,key,pair,{first:missing,second:short});
+ assert.deepEqual(estimatesFor(partial,key,pair),{first:short,second:short});
  const changed={...first,lat:46};
- assert.deepEqual(estimatesFor(applyRouteBatch(retained,key,[changed],{[first.id]:missing}),key,[changed]),{[first.id]:missing});
+ const changedResult=applyRouteBatch(partial,key,[changed],{first:missing});
+ assert.deepEqual(estimatesFor(changedResult,key,[changed]),{first:missing});
+ const retry=applyRouteBatch(complete,key,[first],{first:long});
+ assert.deepEqual(estimatesFor(retry,key,pair),{first:long,second:long});
+ assert.deepEqual(estimatesFor(retry,key,[{...first,lat:46},second]),{second:long});
+ const moved=JSON.stringify({...origin,lat:46});
+ assert.deepEqual(estimatesFor(retry,moved,pair),{});
+ assert.equal(applyRouteBatch(retry,moved,[first],{first:short}),retry);
 });
 
 test('dispatches 416 in sequential groups, prioritizing selected, visible, and nearest',async()=>{
