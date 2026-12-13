@@ -1,5 +1,5 @@
 import type {Spot} from './model.ts';
-import {destination,readRoutes,routeUrl} from './travel.ts';
+import {destination,directMiles,readRoutes,routeUrl} from './travel.ts';
 import type {Origin,TravelEstimate} from './travel.ts';
 
 export type SavedRoutes = {
@@ -60,8 +60,8 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
    signal.removeEventListener('abort',abort);
   }
  }
- async function start(url:string,batch:Spot[],signal:AbortSignal) {
-  let result:ReturnType<typeof fetchBatch>|undefined;
+ async function start(next:()=>Spot[],origin:Origin,signal:AbortSignal) {
+  let result:Promise<Awaited<ReturnType<typeof fetchBatch>>&{batch:Spot[]}>|undefined;
   const turn=queue.then(async()=>{
    if(signal.aborted)return;
    let delay:number;
@@ -72,24 +72,42 @@ export function createRouteLoader(request:typeof fetch=fetch, interval=1100) {
     if(signal.aborted)done();
    });
    if(signal.aborted)return;
+   const batch=next();
+   if(!batch.length)return;
    lastRequestAt=Date.now();
-   result=fetchBatch(url,batch,signal);
+   result=fetchBatch(routeUrl(origin,batch),batch,signal).then(value=>({batch,...value}));
   });
   queue=turn.catch(()=>{});
   await turn;
   return result;
  }
- return async function load(origin:Origin,spots:Spot[],signal:AbortSignal,onBatch:(batch:Spot[],routes:Record<string,TravelEstimate>)=>void) {
+ return async function load(origin:Origin,spots:Spot[],signal:AbortSignal,onBatch:(batch:Spot[],routes:Record<string,TravelEstimate>)=>void,priority:()=>readonly string[]=()=>[]) {
   const retries:Spot[][]=[];
-  for(let i=0;i<spots.length&&!signal.aborted;i+=99){
-   const batch=spots.slice(i,i+99);
-   const result=await start(routeUrl(origin,batch),batch,signal);
-   if(result?.retry&&!signal.aborted)retries.push(batch);
-   if(result?.routes&&!signal.aborted)onBatch(batch,result.routes);
+  const nearest=spots.map(spot=>({spot,miles:directMiles(origin,destination(spot))})).sort((a,b)=>a.miles-b.miles);
+  const remaining=new Map(nearest.map(({spot})=>[spot.id,spot]));
+  const remainder=spots.length%99;
+  let size=spots.length<=24?spots.length:remainder>=12&&remainder<=24?remainder:12;
+  const next=()=>{
+   const ranked:Spot[]=[],seen=new Set<string>();
+   for(const id of priority()){const spot=remaining.get(id);if(spot&&!seen.has(id)){ranked.push(spot);seen.add(id)}}
+   const rest=[...remaining.values()].filter(spot=>!seen.has(spot.id));
+   const batch=ranked.concat(rest).slice(0,size);size=99;
+   for(const spot of batch)remaining.delete(spot.id);
+   return batch;
+  };
+  async function worker(){
+   while(!signal.aborted&&remaining.size){
+    const result=await start(next,origin,signal);
+    if(!result)break;
+    if(result.retry&&!signal.aborted)retries.push(result.batch);
+    if(result.routes&&!signal.aborted)onBatch(result.batch,result.routes);
+   }
   }
+  if(spots.length<=size)await worker();
+  else await Promise.all([worker(),worker()]);
   for(const batch of retries){
    if(signal.aborted)break;
-   const result=await start(routeUrl(origin,batch),batch,signal);
+   const result=await start(()=>batch,origin,signal);
    if(result?.routes&&!signal.aborted)onBatch(batch,result.routes);
   }
  };

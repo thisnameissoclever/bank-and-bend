@@ -31,27 +31,30 @@ test('partial updates retain earlier estimates only for the same origin and dest
 });
 function deferred<T>(){let resolve!:(value:T)=>void;const promise=new Promise<T>(r=>{resolve=r});return {promise,resolve}}
 function response(count:number){return new Response(JSON.stringify({code:'Ok',durations:[Array(count).fill(600)],distances:[Array(count).fill(1609)],sources:[{distance:0}],destinations:Array(count).fill({distance:0})}),{status:200})}
+function responseFor(url:RequestInfo|URL){return response(new URL(String(url)).searchParams.get('destinations')!.split(';').length)}
 test('road times work without AbortSignal.any and a location change still cancels fetch',async t=>{
  t.mock.method(AbortSignal,'any',()=>{throw new TypeError('AbortSignal.any is unavailable')});
  const controller=new AbortController();
- let delivered=0,cancelled=false;
+ let delivered=0,cancelled=false,calls=0;
+ const published=deferred<void>();
  const load=createRouteLoader(async (_url,init)=>{
-  if(delivered===0)return response(99);
+  if(++calls===1)return response(12);
+  await published.promise;
   const signal=init!.signal!;
   controller.abort();
   cancelled=signal.aborted;
   throw new Error('Request aborted');
  },0);
- await load(origin,spots,controller.signal,batch=>{delivered+=batch.length});
- assert.equal(delivered,99);
+ await load(origin,spots,controller.signal,batch=>{delivered+=batch.length;published.resolve()});
+ assert.equal(delivered,12);
  assert.equal(cancelled,true);
 });
 test('a response body that stalls times out and the next batch can succeed',async t=>{
  t.mock.timers.enable({apis:['setTimeout']});
  const reading=deferred<void>();
  let calls=0,delivered=0;
- const load=createRouteLoader(async (_url,init)=>{
-  if(++calls>1)return response(calls===2?1:99);
+ const load=createRouteLoader(async (url,init)=>{
+  if(++calls>1)return responseFor(url);
   const stream=new ReadableStream<Uint8Array>({
    start(body){
     init!.signal!.addEventListener('abort',()=>body.error(new Error('Timed out')),{once:true});
@@ -69,19 +72,63 @@ test('a response body that stalls times out and the next batch can succeed',asyn
 });
 async function until(check:()=>boolean){for(let i=0;i<100&&!check();i++)await new Promise(r=>setTimeout(r,2));assert.ok(check(),'request did not start')}
 
+test('prioritizes selected and visible locations, then nearest remaining locations',async()=>{
+ const items=Array.from({length:30},(_,i)=>({...sample,id:String(i),lat:origin.lat+(30-i)/100,lng:origin.lng,accessAudit:undefined,parking:undefined}));
+ const batches:string[][]=[];
+ const load=createRouteLoader(async url=>responseFor(url),0);
+ await load(origin,items,new AbortController().signal,batch=>batches.push(batch.map(s=>s.id)),()=>['29','27','28']);
+ assert.deepEqual(batches[0].slice(0,5),['29','27','28','26','25']);
+ assert.deepEqual(batches.map(batch=>batch.length),[12,18]);
+ assert.equal(new Set(batches.flat()).size,30);
+});
+
+test('rechecks visible priorities when a queued request starts',async()=>{
+ const pending:ReturnType<typeof deferred<Response>>[]=[];
+ const batches:string[][]=[];let priority=['199'];
+ const load=createRouteLoader((()=>{const d=deferred<Response>();pending.push(d);return d.promise}) as typeof fetch,30);
+ const work=load(origin,spots,new AbortController().signal,batch=>batches.push(batch.map(s=>s.id)),()=>priority);
+ await until(()=>pending.length===1);priority=['198'];
+ await until(()=>pending.length===2);
+ pending[0].resolve(response(12));pending[1].resolve(response(99));
+ await until(()=>pending.length===3);pending[2].resolve(response(89));await work;
+ assert.equal(batches[0][0],'199');
+ assert.equal(batches[1][0],'198');
+ assert.equal(new Set(batches.flat()).size,200);
+});
+
+test('limits concurrent requests to two and keeps every initial destination',async()=>{
+ const pending:ReturnType<typeof deferred<Response>>[]=[],delivered:string[]=[];
+ let active=0,maximum=0;
+ const load=createRouteLoader((()=>{active++;maximum=Math.max(maximum,active);const d=deferred<Response>();pending.push(d);return d.promise.finally(()=>active--)}) as typeof fetch,0);
+ const work=load(origin,spots,new AbortController().signal,batch=>delivered.push(...batch.map(s=>s.id)));
+ await until(()=>pending.length===2);assert.equal(maximum,2);
+ pending[1].resolve(response(99));await until(()=>pending.length===3);
+ assert.equal(maximum,2);pending[2].resolve(response(89));pending[0].resolve(response(12));await work;
+ assert.equal(delivered.length,200);assert.equal(new Set(delivered).size,200);
+});
+
+test('uses a single small request and absorbs a suitable remainder into the first batch',async()=>{
+ for(const [count,expected] of [[24,[24]],[111,[12,99]],[120,[21,99]],[123,[24,99]],[124,[12,99,13]]] as const){
+  const sizes:number[]=[];
+  await createRouteLoader(async url=>responseFor(url),0)(origin,spots.slice(0,count),new AbortController().signal,batch=>sizes.push(batch.length));
+  assert.deepEqual(sizes,[...expected]);
+ }
+});
+
 test('publishes each successful batch before the next response and continues after failure',async()=>{
  const pending:ReturnType<typeof deferred<Response>>[]=[];
  const load=createRouteLoader((()=>{const d=deferred<Response>();pending.push(d);return d.promise}) as typeof fetch,0);
  const delivered:string[][]=[];
  const work=load(origin,spots,new AbortController().signal,(batch)=>delivered.push(batch.map(s=>s.id)));
- await until(()=>pending.length===1);pending[0].resolve(response(99));
- await until(()=>pending.length===2);assert.equal(delivered.length,1);assert.equal(delivered[0].length,99);
+ await until(()=>pending.length===2);
  pending[1].resolve(new Response('',{status:503}));await until(()=>pending.length===3);
- pending[2].resolve(response(2));await until(()=>pending.length===4);
- assert.deepEqual(delivered.map(batch=>batch.length),[99,2]);
+ pending[2].resolve(response(89));await until(()=>delivered.length===1);
+ assert.equal(delivered[0].length,89);
+ assert.equal(pending.length,3);
+ pending[0].resolve(response(12));await until(()=>pending.length===4);
  pending[3].resolve(response(99));await work;
- assert.deepEqual(delivered.map(batch=>batch.length),[99,2,99]);
- assert.equal(delivered[2][0],'99');
+ assert.deepEqual(delivered.map(batch=>batch.length),[89,12,99]);
+ assert.equal(new Set(delivered.flat()).size,200);
 });
 
 test('a failed run can recover and cancelled work cannot publish a late response',async()=>{
@@ -100,15 +147,15 @@ test('a failed run can recover and cancelled work cannot publish a late response
 
 test('retries transport failures and HTTP 408 after every initial batch',async()=>{
  const calls:number[]=[];const delivered:string[]=[];
- const load=createRouteLoader(async()=>{
+ const load=createRouteLoader(async url=>{
   calls.push(calls.length);
   if(calls.length===1)throw new TypeError('Network error');
   if(calls.length===2)return new Response('',{status:408});
-  return response(calls.length===3?2:99);
+  return responseFor(url);
  },0);
  await load(origin,spots,new AbortController().signal,batch=>delivered.push(batch[0].id));
  assert.equal(calls.length,5);
- assert.deepEqual(delivered,['198','0','99']);
+ assert.deepEqual(delivered,['111','0','12']);
 });
 
 test('does not retry permanent HTTP or malformed routing responses',async()=>{
@@ -123,14 +170,14 @@ test('does not retry permanent HTTP or malformed routing responses',async()=>{
 
 test('rate limiting delays remaining traffic and the failed batch receives a second turn',async()=>{
  const starts:number[]=[],delivered:string[]=[];
- const load=createRouteLoader(async()=>{
+ const load=createRouteLoader(async url=>{
   starts.push(Date.now());
   if(starts.length===1)return new Response('',{status:429,headers:{'Retry-After':'1'}});
-  return response(starts.length===2?1:99);
+  return responseFor(url);
  },0);
  await load(origin,spots.slice(0,100),new AbortController().signal,batch=>delivered.push(batch[0].id));
  assert.ok(starts[1]-starts[0]>=1000);
- assert.deepEqual(delivered,['99','0']);
+ assert.deepEqual(delivered,['12','0']);
 });
 
 test('a repeatedly unavailable batch receives only one retry',async()=>{
