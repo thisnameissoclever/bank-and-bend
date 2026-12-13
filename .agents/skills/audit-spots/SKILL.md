@@ -20,3 +20,5 @@ Read AGENTS.md and docs/{MIGRATION-STATUS,UPDATE-PROTOCOL,ACCESS,IMAGERY,SCORING
 5. Check duplicate IDs, aliases, shared-water consistency, source links and review dates. Preserve journals, filters, reviews, sharing and schedules. Account for each ID as verified, corrected or incomplete with its exact blocker. Publish tested public research per protocol; verify changed public records.
 
 At every launch or launch-adjacent park, apply the boat-launch checklist in docs/ACCESS.md. Check for omitted fishing banks on both sides, even when one shore already has a record. Add distinct verified approaches and record the outcome of the others.
+
+For a fixed-date closure, follow the [published-date and shared-pause procedure](../../../docs/ACCESS.md#application-behavior). Verify the first closed day, the last closed day, and the following day in Pacific time.

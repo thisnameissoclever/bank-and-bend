@@ -2,8 +2,8 @@
 import {useState} from 'react';
 import type {Availability} from '../lib/model';
 
-export default function AvailabilityPanel({status,editableStatus=status,canEdit,accessLocked=false,onSave}:{status:Availability;editableStatus?:Availability;canEdit:boolean;accessLocked?:boolean;onSave:(status:Availability)=>Promise<Availability>}){
- const [editing,setEditing]=useState(false),[draft,setDraft]=useState(status),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+export default function AvailabilityPanel({status,editableStatus,canEdit,accessLocked=false,onSave}:{status:Availability;editableStatus:Availability;canEdit:boolean;accessLocked?:boolean;onSave:(status:Availability)=>Promise<Availability>}){
+ const [editing,setEditing]=useState(false),[draft,setDraft]=useState(editableStatus),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  async function save(){setBusy(true);setMessage('');try{const result=await onSave(draft);setDraft(result);setEditing(false);setMessage('Availability saved.')}catch(e){setMessage(e instanceof Error?e.message:'Could not save availability.')}finally{setBusy(false)}}
  return <section className={'availability-panel '+(status.active?'':'is-inactive')} aria-label="Location availability">
   <div className="availability-heading"><b>{status.active?'Active candidate':'Inactive'}</b>{canEdit&&<button className="text-link" onClick={()=>{setDraft({...editableStatus,checkedAt:new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})});setEditing(!editing);setMessage('')}}>{editing?'Cancel':'Edit availability'}</button>}</div>

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {availabilityFor,visuallyInspected,missingPinReason,mapsArea,navigationFor,pinIsApproximate,supportedPin,filterSpots,DEFAULT_FILTERS} from '../lib/model.ts';
+import {availabilityFor,editableAvailabilityFor,visuallyInspected,missingPinReason,mapsArea,navigationFor,pinIsApproximate,supportedPin,filterSpots,DEFAULT_FILTERS} from '../lib/model.ts';
 import type {Spot} from '../lib/model.ts';
 import {validSeasonDate} from '../lib/seasonality.ts';
 
@@ -87,6 +87,16 @@ test('manager closure dates suspend a supported route through the final Pacific 
  assert.ok(navigationFor(spot,'fishing').href);
  const blocked={...spot,availability:{...sample.availability!,active:false,reason:'Gate under repair.'}};
  assert.equal(navigationFor(blocked,'fishing').reason,'Gate under repair.');
+ for(const availability of [undefined,{...sample.availability!,revision:7}]){
+  const beforeEdit={...spot,availability};
+  assert.equal(availabilityFor(beforeEdit,'2026-12-25').active,false);
+  const draft=editableAvailabilityFor(beforeEdit);
+  assert.equal(draft.active,true);
+  assert.equal(draft.revision??0,availability?.revision??0);
+  const afterSave={...beforeEdit,availability:{...draft,revision:(draft.revision??0)+1}};
+  assert.equal(availabilityFor(afterSave,'2026-12-25').active,false);
+  assert.equal(availabilityFor(afterSave,'2026-12-26').active,true);
+ }
 });
 
 

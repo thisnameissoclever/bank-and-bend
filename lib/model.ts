@@ -62,13 +62,17 @@ export function scoreInk(score:number|null){return score!==null&&score>=3.5&&sco
 export function coverage(spot:Spot,weights:ScoreWeights=WEIGHTS){const scores=scoresFor(spot);return FIT_KEYS.filter(k=>weights[k]>0&&scores[k]!==null).length;}
 export function color(score:number|null){if(score===null)return '#64736c';const colors=['#bd493d','#c25337','#c66032','#bc7426','#a68520','#8f922b','#679444','#3b8b55','#208260','#087b59'];const position=Math.max(0,Math.min(9,score-1)),lo=Math.floor(position),hi=Math.ceil(position),fraction=position-lo;const rgb=[1,3,5].map(i=>Math.round(parseInt(colors[lo].slice(i,i+2),16)*(1-fraction)+parseInt(colors[hi].slice(i,i+2),16)*fraction));return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('')}
 export function accessIsSupported(s:Spot):boolean{return s.accessAudit?.status==='supported'&&s.accessAudit.routeVerified===true;}
-export function availabilityFor(s:Spot,today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})):Availability{
+export function editableAvailabilityFor(s:Spot):Availability{
  const a=s.availability??{active:true,reason:'Included as a candidate. Review the dated access and fishing conditions below.',checkedAt:s.currentStatus.checkedAt,sourceUrls:[]};
  const audit=s.accessAudit;
  if(!accessIsSupported(s)){
   if(!a.active&&(!audit||a.checkedAt>=audit.checkedAt))return {...a,active:false};
   return {...a,active:false,reason:audit?.summary||'Legal parking, the walking route and a usable bank need an access review.',checkedAt:audit?.checkedAt||a.checkedAt,sourceUrls:audit?s.sources.filter(source=>audit.sourceIds.includes(source.id)).map(source=>source.url):a.sourceUrls};
  }
+ return a;
+}
+export function availabilityFor(s:Spot,today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})):Availability{
+ const a=editableAvailabilityFor(s);
  if(a.inactiveFrom&&today>=a.inactiveFrom)return {...a,active:false};
  const closure=a.active&&s.scheduledClosures?.find(period=>period.from<=today&&today<=period.through);
  if(!closure)return a;
