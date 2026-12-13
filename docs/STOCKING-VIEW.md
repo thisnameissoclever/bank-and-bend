@@ -1,6 +1,6 @@
 # Stocking view
 
-The Stocking tab uses the same filtered locations as its map. The score circle shows overall fit. Its green flag shows the age of an exact-day delivery or the reported month or date range when the delivery day is unknown. A scheduled release shows “Planned” until a source confirms delivery.
+The Stocking tab uses the same filtered locations as its map. The score circle shows overall fit. Its green flag shows the age of an exact-day delivery or the reported month or date range when the delivery day is unknown. A flag shows “Planned” when an eligible current or upcoming release is the only match. A matching confirmed delivery takes precedence. Past plans stay in stocking history with their scheduled status.
 
 ## Inclusion and filters
 
