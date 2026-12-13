@@ -2,14 +2,18 @@ import type {Spot,WaterQuality} from '../lib/model';
 import {isStale} from '../lib/model';
 
 const labels:Record<WaterQuality['status'],string>={
- 'none-reported':'County reports no advisory',
+ 'none-reported':'No active advisory reported',
  'none-found':'No active advisory found',
- caution:'Algae caution',
+ caution:'Water quality caution',
  active:'Active water advisory',
  unavailable:'Advisory status unavailable'
 };
 
-const labelFor=(review:WaterQuality)=>review.category==='fish-consumption'&&review.status==='active'?'Fish consumption limits':labels[review.status];
+function labelFor(review:WaterQuality){
+ if(review.category==='fish-consumption'&&review.status==='active')return 'Fish consumption limits';
+ if(review.category==='cyanobacteria'&&review.status==='caution')return 'Algae caution';
+ return labels[review.status];
+}
 
 export function WaterQualityBadge({review}:{review:WaterQuality}){
  return <div className={'water-review-badge '+(['active','caution'].includes(review.status)?'caution':'')}>{labelFor(review)} · {review.checkedAt}</div>;
@@ -26,7 +30,7 @@ export default function WaterQualityDetails({spot}:{spot:Spot}){
   {review.limitation&&<p className="water-review-limit">{review.limitation}</p>}
   <div className="water-review-dates">
    <span>Checked {review.checkedAt}{isStale(review.checkedAt)?' · Review is over 14 days old':''}</span>
-   {review.sourceUpdatedAt&&<span>County record updated {review.sourceUpdatedAt}</span>}
+   {review.sourceUpdatedAt&&<span>Source updated {review.sourceUpdatedAt}</span>}
    {review.lastSampleDate&&<span>Latest published sample {review.lastSampleDate}</span>}
    <span title={review.nextReviewAction}>Next review due {review.nextReviewAt}</span>
   </div>
