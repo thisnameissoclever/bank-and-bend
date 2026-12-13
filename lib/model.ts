@@ -8,10 +8,11 @@ export type Source={id:string;title:string;url:string;checkedAt:string;published
 export type Pin={lat:number;lng:number;label:string;confidence:string;notes:string;sourceIds:string[]};
 export type AccessAudit={status:'supported'|'unresolved'|'blocked';checkedAt:string;summary:string;parkingVerified:boolean;fishingVerified:boolean;routeVerified:boolean;sourceIds:string[];findings:string[]};
 export type Availability={active:boolean;reason:string;checkedAt:string;nextReviewAt?:string;inactiveFrom?:string;sourceUrls:string[];revision?:number};
+export type ScheduledClosure={from:string;through:string;checkedAt:string;reason:string;sourceIds:string[]};
 export type WaterQuality={category?:'fish-consumption'|'cyanobacteria'|'bacteria'|'combined';status:'none-reported'|'none-found'|'caution'|'active'|'unavailable';mealAdvice?:'catch-and-release';summary:string;limitation?:string;checkedAt:string;nextReviewAt:string;nextReviewAction:string;sourceIds:string[];sourceUpdatedAt?:string;lastSampleDate?:string};
 export type PrivacyReview={checkedAt:string;sourceIds:string[];limitations:string[];physicalSpaceScore:number|null;physicalSpaceReason:string;physicalSpaceReviewedAt?:string};
 export type PaidFishing={kind:"catch"|"day-access"|"membership"|"stay";summary:string;checkedAt:string;sourceIds:string[];licenseRequired?:boolean};
-export type Spot={paidFishing?:PaidFishing;stocking?:StockingReview;pinGaps?:{parking?:string;fishing?:string};fishingBackground?:string;privacyReview?:PrivacyReview;accessAudit?:AccessAudit;waterQuality?:WaterQuality;seasonality?:Seasonality;seasonalOverride?:SeasonalOverride;seasonalCheckedAt?:string;availability?:Availability;id:string;name:string;generalAreaName?:string;state:'WA'|'OR';waterType:string;waterSpeed:string[];waterSpeedNote?:string;waterSpeedBasis?:'observed'|'inferred';waterSpeedCheckedAt?:string;region:string;lat:number;lng:number;driveMinutes:[number,number]|null;species:string[];description:string;scores:ScoreValues;scoreReasons:Record<ScoreKey,string>;sources:Source[];parking:Pin|null;fishing:Pin|null;visualVerification:{status:string;method:string;notes:string;sourceIds:string[]};walk:{minutes:[number,number]|null;description:string};accessNotes:string;currentStatus:{label:string;summary:string;checkedAt:string};retentionNotes:string;seasonNotes:string;crowdNotes:string;history:{visited:boolean;notes:string;scope?:string};unknowns:string[];researchLog:string[];overallReason?:string;checkedAt?:string};
+export type Spot={scheduledClosures?:ScheduledClosure[];paidFishing?:PaidFishing;stocking?:StockingReview;pinGaps?:{parking?:string;fishing?:string};fishingBackground?:string;privacyReview?:PrivacyReview;accessAudit?:AccessAudit;waterQuality?:WaterQuality;seasonality?:Seasonality;seasonalOverride?:SeasonalOverride;seasonalCheckedAt?:string;availability?:Availability;id:string;name:string;generalAreaName?:string;state:'WA'|'OR';waterType:string;waterSpeed:string[];waterSpeedNote?:string;waterSpeedBasis?:'observed'|'inferred';waterSpeedCheckedAt?:string;region:string;lat:number;lng:number;driveMinutes:[number,number]|null;species:string[];description:string;scores:ScoreValues;scoreReasons:Record<ScoreKey,string>;sources:Source[];parking:Pin|null;fishing:Pin|null;visualVerification:{status:string;method:string;notes:string;sourceIds:string[]};walk:{minutes:[number,number]|null;description:string};accessNotes:string;currentStatus:{label:string;summary:string;checkedAt:string};retentionNotes:string;seasonNotes:string;crowdNotes:string;history:{visited:boolean;notes:string;scope?:string};unknowns:string[];researchLog:string[];overallReason?:string;checkedAt?:string};
 export type JournalRecord={visited:boolean;rating:number|null;notes:string;lastVisited:string;favorite:boolean;revision:number};
 export type Journal=Record<string,JournalRecord>;
 export type ScoreWeights=Record<ScoreKey,number>;
@@ -68,7 +69,11 @@ export function availabilityFor(s:Spot,today=new Date().toLocaleDateString('en-C
   if(!a.active&&(!audit||a.checkedAt>=audit.checkedAt))return {...a,active:false};
   return {...a,active:false,reason:audit?.summary||'Legal parking, the walking route and a usable bank need an access review.',checkedAt:audit?.checkedAt||a.checkedAt,sourceUrls:audit?s.sources.filter(source=>audit.sourceIds.includes(source.id)).map(source=>source.url):a.sourceUrls};
  }
- return a.inactiveFrom&&today>=a.inactiveFrom?{...a,active:false}:a;
+ if(a.inactiveFrom&&today>=a.inactiveFrom)return {...a,active:false};
+ const closure=a.active&&s.scheduledClosures?.find(period=>period.from<=today&&today<=period.through);
+ if(!closure)return a;
+ const sourceUrls=s.sources.filter(source=>closure.sourceIds.includes(source.id)).map(source=>source.url);
+ return {...a,active:false,reason:closure.reason,checkedAt:closure.checkedAt,sourceUrls};
 }
 export function supportedPin(s:Spot,kind:'parking'|'fishing'):Pin|null{
  const audit=s.accessAudit,pin=s[kind];

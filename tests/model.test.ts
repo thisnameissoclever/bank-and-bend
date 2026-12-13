@@ -27,24 +27,19 @@ test('confidence stays separate while seasonal prospects affect fit and remain f
  assert.deepEqual(filterSpots([sample,weaker],f({minScores:{evidence:7}}),{}).map(s=>s.id),['sample']);
  assert.equal(sortSpots([weaker,sample],'score:seasonalProspects',{})[0].id,'sample');
 });
-test('saved Thurston County advice still withholds public keeper scores the day after the override expires',t=>{
+test('meal advice still withholds public keeper scores the day after the override expires',t=>{
  t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-20T08:00:00Z')});
  const weights={...WEIGHTS,seasonalProspects:100};
- const cases=[['pattison-lake-wdfw-bank',5],['offut-lake-resort',null]] as const;
- for(const [id,december] of cases){
-  const raw=data.find(s=>s.id===id)!;
-  const spot=publicSpot(raw);
-  const advice=spot.waterQuality!;
-  assert.equal(advice.mealAdvice,'catch-and-release');
-  assert.ok(advice.sourceIds.every(id=>spot.sources.some(source=>source.id===id)));
-  assert.equal(spot.seasonality?.monthlyScores[11],december);
-  assert.equal(spot.seasonalOverride?.from,'2026-12-12');
-  assert.equal(spot.seasonalOverride?.through,'2026-12-19');
-  assert.equal(spot.seasonalOverride?.mealAdviceOnly,true);
+ const source={id:'advice',title:'County advisory',url:'https://example.org/advisory',kind:'agency',supports:'Catch and release',checkedAt:'2026-12-12'};
+ const advice:NonNullable<Spot['waterQuality']>={status:'active',mealAdvice:'catch-and-release',summary:'Defer keeper trips',checkedAt:'2026-12-12',nextReviewAt:'2026-12-19',nextReviewAction:'Read the county notice',sourceIds:[source.id]};
+ for(const december of [5,null]){
+  const spot=publicSpot({...sample,sources:[source],waterQuality:advice,
+   seasonalOverride:{from:'2026-12-12',through:'2026-12-19',checkedAt:'2026-12-12',score:null,reason:'County advice',sourceIds:[source.id],mealAdviceOnly:true},
+   seasonality:{reviewedAt:'2026-11-15',monthlyScores:Array(12).fill(december),rationale:'Typical monthly prospects',sourceIds:[]}});
   assert.equal(seasonAssessment(spot,'2026-12-11').score,december);
   for(const date of ['2026-12-12','2026-12-19','2026-12-20']){
    const assessment=seasonAssessment(spot,date);
-   assert.equal(assessment.score,null,`${id} on ${date}`);
+   assert.equal(assessment.score,null,date);
    assert.deepEqual(assessment.sourceIds,advice.sourceIds);
    assert.equal(assessment.through,undefined);
   }
@@ -56,6 +51,16 @@ test('saved Thurston County advice still withholds public keeper scores the day 
   assert.equal(scoresFor(lifted).seasonalProspects,december);
   const replaced:Spot={...spot,waterQuality:{...advice,mealAdvice:undefined,checkedAt:'2026-12-18'}};
   assert.equal(seasonAssessment(replaced,'2026-12-18').score,december);
+ }
+});
+test('published catch-and-release advice has an issuing source and withholds keeper scores',()=>{
+ for(const raw of data){
+  const advice=raw.waterQuality;
+  if(advice?.status!=='active'||advice.mealAdvice!=='catch-and-release')continue;
+  const spot=publicSpot(raw);
+  assert.ok(advice.sourceIds.length>0&&advice.sourceIds.every(id=>spot.sources.some(source=>source.id===id&&source.url)),raw.id);
+  assert.equal(seasonAssessment(spot,advice.checkedAt).basis,'advisory',raw.id);
+  assert.equal(seasonAssessment(spot,advice.checkedAt).score,null,raw.id);
  }
 });
 test('retired scores cannot affect fit or impose a cap',()=>{

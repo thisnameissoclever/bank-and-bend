@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {availabilityFor,visuallyInspected,missingPinReason,mapsArea,navigationFor,pinIsApproximate,supportedPin,filterSpots,DEFAULT_FILTERS} from '../lib/model.ts';
 import type {Spot} from '../lib/model.ts';
+import {validSeasonDate} from '../lib/seasonality.ts';
 
 const records=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
 const pin={lat:45.7,lng:-122.6,label:'Public bank',confidence:'Approximate supported access point',notes:'Bank visible on park map.',sourceIds:['park']};
@@ -47,6 +48,10 @@ test('inactive and date-closed locations retain research while directions are di
 });
 test('every published access has a dated individual audit and supported source references',()=>{
  for(const spot of records){
+  for(const closure of spot.scheduledClosures??[]){
+   assert.ok([closure.from,closure.through,closure.checkedAt].every(validSeasonDate)&&closure.from<=closure.through,spot.id+' closure dates');
+   assert.ok(closure.reason.trim()&&closure.sourceIds.length&&closure.sourceIds.every(id=>spot.sources.some(source=>source.id===id&&source.url)),spot.id+' closure evidence');
+  }
   const audit=spot.accessAudit;
   assert.ok(audit,spot.id+' access audit missing');
   if(spot.availability){assert.equal(typeof spot.availability.active,'boolean',spot.id+' explicit availability');assert.ok(spot.availability.reason&&spot.availability.checkedAt,spot.id+' availability details');}
@@ -64,6 +69,24 @@ test('every published access has a dated individual audit and supported source r
    assert.equal(navigationFor(spot,'fishing').href,null,spot.id+' unsupported bank link');
   }
  }
+});
+test('manager closure dates suspend a supported route through the final Pacific day',t=>{
+ const source={id:'park',url:'https://example.org/park',title:'Park calendar',checkedAt:'2026-12-12',kind:'agency',supports:'Holiday closure'};
+ const closure={from:'2026-12-24',through:'2026-12-25',reason:'Closed for the holidays.',checkedAt:source.checkedAt,sourceIds:[source.id]};
+ const spot={...sample,sources:[source],scheduledClosures:[closure]};
+ t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-24T07:59:59Z')});
+ assert.ok(navigationFor(spot,'fishing').href);
+ for(const instant of ['2026-12-24T08:00:00Z','2026-12-26T07:59:59Z']){
+  t.mock.timers.setTime(Date.parse(instant));
+  assert.deepEqual(availabilityFor(spot).sourceUrls,[source.url]);
+  assert.equal(navigationFor(spot,'parking').href,null);
+  assert.equal(navigationFor(spot,'fishing').reason,closure.reason);
+ }
+ t.mock.timers.setTime(Date.parse('2026-12-26T08:00:00Z'));
+ assert.ok(navigationFor(spot,'parking').href);
+ assert.ok(navigationFor(spot,'fishing').href);
+ const blocked={...spot,availability:{...sample.availability!,active:false,reason:'Gate under repair.'}};
+ assert.equal(navigationFor(blocked,'fishing').reason,'Gate under repair.');
 });
 
 

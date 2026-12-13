@@ -11,7 +11,7 @@ During a full update, return evidence, proposed research edits, and any revision
 
 Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
 
-Read AGENTS.md, docs/STOCKING.md and docs/UPDATE-PROTOCOL.md. Start with the latest stocking audit. Generate the full list of already cited stocking and event URLs with `python3 scripts/research-sources.py stocking --state WA` and again with OR. Add `--spot ID` for a single access. Read each distinct water's sources once.
+Read AGENTS.md, docs/STOCKING.md and docs/UPDATE-PROTOCOL.md. Start with the latest stocking audit. Generate the full list of already cited stocking and event URLs with `python3 scripts/research-sources.py stocking --state WA` and again with OR. Add `--spot ID` for a single access. Read each distinct water's sources once. On Windows, use the Python launcher `py -3` if `python3` is unavailable.
 
 | Start here | What it establishes |
 |---|---|
