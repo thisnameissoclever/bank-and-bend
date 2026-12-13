@@ -1,7 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {once} from 'node:events';
+import {createServer} from 'node:net';
 import {PGlite} from '@electric-sql/pglite';
+import postgres from 'postgres';
 import {type Spot} from '../lib/model.ts';
 import {
   AVAILABILITY_MAINTENANCE_ACTOR,
@@ -47,26 +50,66 @@ test('operator proposals require exact and unique IDs, supported active access, 
   assert.throws(() => proposal([{...record, expectedRevision: '0'}]), /records\.0\.expectedRevision/);
 });
 
-test('dry run is read-only and an applied proposal records a verified operator audit only once per change', async t => {
+test('the PostgreSQL driver verifies writes and replays without a second audit', {timeout: 15000}, async t => {
   const pg = await database();
   t.after(() => pg.close());
+  // Forward PostgreSQL messages to the isolated engine so postgres performs its real parameter binding.
+  const server = createServer(socket => {
+    let pending = Buffer.alloc(0);
+    let startup = true;
+    socket.on('data', chunk => {
+      pending = Buffer.concat([pending, chunk]);
+      while (pending.length >= (startup ? 4 : 5)) {
+        const length = startup ? pending.readUInt32BE(0) : 1 + pending.readUInt32BE(1);
+        if (pending.length < length) break;
+        const message = pending.subarray(0, length);
+        pending = pending.subarray(length);
+        if (startup) {
+          startup = false;
+          // AuthenticationOk, followed by ReadyForQuery in idle state.
+          socket.write(Buffer.from('5200000008000000005a0000000549', 'hex'));
+        } else if (message[0] === 88) {
+          socket.end();
+        } else {
+          const response = pg.execProtocolRawSync(message);
+          if (response.byteLength) socket.write(response);
+        }
+      }
+    });
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const address = server.address();
+  assert.ok(address && typeof address !== 'string');
+  const sql = postgres({
+    host: '127.0.0.1', port: address.port, user: 'test', database: 'test',
+    password: 'test', ssl: false, prepare: false, max: 1, connect_timeout: 2,
+  });
+  t.after(async () => {
+    await sql.end({timeout: 1});
+    await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  });
+  const runWithDriver = async (records: ReturnType<typeof proposal>, apply: boolean) =>
+    sql.begin(apply ? 'read write' : 'isolation level repeatable read read only', tx =>
+      processAvailabilityProposal((text, params) => tx.unsafe(text, params), records, apply));
+
   const initial = proposal([{spotId: 'a-bank', expectedRevision: 0, availability: closed, applied: false, kind: 'closure'}]);
-  assert.deepEqual(await run(pg, initial, false), [{spotId: 'a-bank', revision: 0, status: 'would-write'}]);
+  assert.deepEqual(await runWithDriver(initial, false), [{spotId: 'a-bank', revision: 0, status: 'would-write'}]);
   assert.deepEqual((await pg.query('SELECT spot_id FROM availability_overrides')).rows, []);
 
   const reverseKeyOrder = {sourceUrls: closed.sourceUrls, checkedAt: closed.checkedAt, reason: closed.reason, active: closed.active};
   await pg.query('INSERT INTO availability_overrides VALUES ($1,$2,1,$3,$4,$5)',
     ['b-bank', JSON.stringify(reverseKeyOrder), '2026-12-12', 'existing-actor', 'existing-change']);
   const samePayload = proposal([{spotId: 'b-bank', expectedRevision: 0, availability: closed}]);
-  assert.deepEqual(await run(pg, samePayload, true), [{spotId: 'b-bank', revision: 1, status: 'identical'}]);
+  assert.deepEqual(await runWithDriver(samePayload, true), [{spotId: 'b-bank', revision: 1, status: 'identical'}]);
   assert.deepEqual((await pg.query('SELECT spot_id FROM availability_audit')).rows, []);
 
   const batch = proposal([...initial, {spotId: 'b-bank', expectedRevision: 1, availability: reopened}]);
-  assert.deepEqual(await run(pg, batch, true), [
+  assert.deepEqual(await runWithDriver(batch, true), [
     {spotId: 'a-bank', revision: 1, status: 'written'},
     {spotId: 'b-bank', revision: 2, status: 'written'},
   ]);
-  assert.deepEqual(await run(pg, batch, true), [
+  assert.deepEqual(await runWithDriver(batch, true), [
     {spotId: 'a-bank', revision: 1, status: 'identical'},
     {spotId: 'b-bank', revision: 2, status: 'identical'},
   ]);

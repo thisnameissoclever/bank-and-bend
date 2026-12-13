@@ -37,6 +37,7 @@ type ProposalRecords = ReturnType<typeof validateAvailabilityProposal>;
 type Query = <Row extends Record<string, unknown>>(text: string, params: string[]) => Promise<readonly Row[]>;
 type Result = {spotId: string; revision: number; status: 'identical' | 'would-write' | 'written'};
 
+// Payload parameters arrive as JSON text. Bind them as text before casting to jsonb for comparison.
 const insertOverride = `
   INSERT INTO availability_overrides(spot_id,payload,revision,updated_at,updated_by,change_id)
   VALUES($1,$2,1,$3,$4,$5) ON CONFLICT(spot_id) DO NOTHING
@@ -64,7 +65,7 @@ async function writeAvailability(query: Query, spotId: string, payload: string, 
   const [saved] = await query<{revision: number}>(`
     SELECT o.revision FROM availability_overrides AS o
     JOIN availability_audit AS a USING (spot_id, revision, change_id)
-    WHERE o.spot_id=$1 AND o.change_id=$2 AND o.payload::jsonb=$3::jsonb
+    WHERE o.spot_id=$1 AND o.change_id=$2 AND o.payload::jsonb=$3::text::jsonb
       AND a.payload::jsonb=o.payload::jsonb AND a.actor_id=$4 AND o.updated_by=$4
       AND a.changed_at=o.updated_at`, [spotId, changeId, payload, AVAILABILITY_MAINTENANCE_ACTOR]);
   if (saved?.revision !== expectedRevision + 1) {
@@ -79,7 +80,7 @@ export async function processAvailabilityProposal(query: Query, records: Proposa
   for (const {spotId, expectedRevision, availability} of records) {
     const payload = JSON.stringify(availability);
     const [current] = await query<{revision: number; identical: boolean}>(`
-      SELECT revision, payload::jsonb=$2::jsonb AS identical FROM availability_overrides WHERE spot_id=$1
+      SELECT revision, payload::jsonb=$2::text::jsonb AS identical FROM availability_overrides WHERE spot_id=$1
       ${apply ? 'FOR UPDATE' : ''}`, [spotId, payload]);
     const revision = current?.revision ?? 0;
 
