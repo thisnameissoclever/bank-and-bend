@@ -17,4 +17,18 @@ Score definitions and anchors are in lib/score-definitions.ts and docs/SCORING.m
 
 Check boat launches and nearby banks when reviewing coverage. Evaluate separate access points individually. A public park address is insufficient when its shore is inaccessible. Give each missing pin and inactive record a specific, grammatical explanation.
 
-Keep weekly research schedules pointed at the authoritative deployment and authenticated update workflow. Change scheduled destinations only after the migration is verified. Report source-access failures precisely and leave unsupported changes unapplied.
+Keep weekly research schedules pointed at the authoritative deployment and use the operator procedure below for authorized shared writes. Change scheduled destinations only after the migration is verified. Report source-access failures precisely and leave unsupported changes unapplied.
+
+## Apply a shared availability proposal
+
+1. Read `/api/availability` for each affected spot's current revision. Use `0` for a spot with no override. Commit the reviewed `data/availability-proposals-YYYY-MM-DD.json` file with each spot's exact ID, expected revision, reason, dates, and sources. Publish any prerequisite corpus correction before restoring an access. For a pause before a dated closure reaches the live corpus, follow the [closure procedure](ACCESS.md#application-behavior).
+2. In the trusted deployment operator shell or task, check out the reviewed commit and install the locked dependencies. Use the existing secret configuration for the target database to supply `SUPABASE_DATABASE_URL` to the process. The command uses a verified TLS connection and records the operator maintenance actor. Browser sign-in is unnecessary.
+3. Dry-run the named proposal, then explicitly apply it after checking the current revisions in the output. Substitute the reviewed file's date in both commands.
+
+   ```sh
+   node --experimental-strip-types scripts/apply-availability.mjs data/availability-proposals-YYYY-MM-DD.json
+   node --experimental-strip-types scripts/apply-availability.mjs data/availability-proposals-YYYY-MM-DD.json --apply
+   ```
+
+4. The command reads the proposal and access evidence from the current commit. It checks per-spot revisions against the database and commits all changes and their audit records together. An identical stored payload keeps its existing revision and audit history. A different payload at an unexpected revision rolls back the batch. Read the affected record, reconcile the proposal, and commit the correction before retrying. The proposal's `baseGlobalRevision` is a research reference.
+5. Record the returned per-spot revisions and verify them through `/api/availability`. Check effective availability, the closure reason, and directions on the deployed map. Report corpus publication and persisted availability separately. The proposal file and dry-run output record intent. The database readback establishes what was saved, and the deployed map establishes what visitors see.

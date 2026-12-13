@@ -16,6 +16,8 @@ When a visitor has shared their location, use straight-line distance to filter a
 
 Public research is stored in data/spots.json and related audit files. Private records live in PostgreSQL. Source files must already be anonymized before committing; runtime redaction is an extra precaution. Old explanations are judgments to reconsider, not independent evidence.
 
+Authorized operators apply checked-in availability proposals from the trusted deployment environment using the command in docs/UPDATE-PROTOCOL.md. Reconcile revision conflicts and verify each saved revision and the live directions. Use the proposal file to record research and intended changes. Verify what took effect in the database and on the live map.
+
 Bank & Bend research requires a T1 or T2 model for exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. T3 and T4 models may carry out precisely specified mechanical work with no authorship, such as comparing two supplied ID lists or validating JSON against an existing schema. This rule applies to research workers and reviewers.
 
 Run the model, seasonal, privacy and storage tests, typecheck, and production build after relevant changes. Verify desktop and mobile interaction for UI changes. Confirm the saved Vercel deployment and reread changed research before reporting an update as live. Never claim research, authentication, data migration, or a deployment succeeded without checking its result.

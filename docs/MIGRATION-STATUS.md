@@ -18,7 +18,7 @@ Updated 2026-11-04 UTC. Bank & Bend is live at https://bankandbend.com on Vercel
 
 The Thursday stocking and Friday conditions schedules now identify bankandbend.com and this repository as authoritative. Their original cadence is unchanged. Public research updates should be committed here and published through Vercel.
 
-The legacy ChatGPT fishing connector still targets Sites. The new /mcp endpoint uses the owner's web session and has not been configured for external connector authentication. Do not send scheduled writes to the old connector or assume they update this deployment. Use the new /api/availability for current shared revisions. Until a new authenticated connector is verified, research can continue and public corpus changes can publish, but shared availability writes require the verified owner session. If that is unavailable, save proposed changes and report the specific blocker.
+The legacy ChatGPT fishing connector still targets Sites. The `/mcp` endpoint uses the owner's web session and has no external connector authentication. Use `/api/availability` on bankandbend.com for current shared revisions. Apply authorized shared updates from the trusted deployment environment using the [availability proposal procedure](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal). If the operator connection is unavailable, save the proposal and report the blocker. Keep scheduled writers off the legacy connector.
 
 The original Sites app is not a synchronized mirror. Its post-cutover writes do not reach Supabase. Retain it and previous database copies for recovery; do not delete them without a retention decision. Unused legacy provider variables and the previous provider project also remain pending deliberate cleanup.
 
