@@ -1,4 +1,4 @@
-import {stockingMonthLabel,type StockingEvent,type StockingReview} from './stocking.ts';
+import {stockingWindowLabel,type StockingEvent,type StockingReview} from './stocking.ts';
 
 export type StockingSize='catchable'|'young'|'unknown';
 export type StockingOptions={days:number;sizes:StockingSize[];species:string[];sort:string};
@@ -22,7 +22,7 @@ export function stockingSpecies(species:string):string{
 }
 export function stockingSize(event:StockingEvent):StockingSize{
  const text=`${event.lifeStage??''} ${event.size??''}`.toLowerCase();
- if(/fry|fingerling|smolt|juvenile/.test(text))return 'young';
+ if(/fry|fingerling|smolt|juvenile|yearling/.test(text))return 'young';
  if(/legal|catchable|jumbo|brood|adult|trophy/.test(text))return 'catchable';
  return 'unknown';
 }
@@ -30,7 +30,7 @@ function matchesEvent(event:StockingEvent,options:StockingOptions):boolean{
  return (!options.sizes.length||options.sizes.includes(stockingSize(event)))&&(!options.species.length||options.species.includes(stockingSpecies(event.species)));
 }
 function earliestConfirmedAge(event:StockingEvent,today:string):number|null{
- if(event.datePrecision==='month'&&event.through&&stockingDaysAgo(event.through,today)===null)return null;
+ if(event.through&&stockingDaysAgo(event.through,today)===null)return null;
  return stockingDaysAgo(event.date,today);
 }
 
@@ -50,22 +50,22 @@ export function stockingSummary(review:StockingReview|undefined,options:Stocking
  // A month-only delivery and an exact delivery on its first possible day are distinct records.
  const first=confirmed[0];
  const sameWindow=(e:StockingEvent)=>e.date===date&&e.datePrecision===first?.datePrecision
-  &&(e.datePrecision!=='month'||e.through===first?.through);
+  &&(e.through??e.date)===(first?.through??first?.date);
  const latest=confirmed.filter(sameWindow);
  const plans=events.filter(e=>e.status==='scheduled'&&(e.through??e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
  const earliestDays=first?earliestConfirmedAge(first,today):null;
- const days=first?.datePrecision==='month'?null:earliestDays;
+ const days=first?.through&&first.through!==first.date?null:earliestDays;
  const qualifies=activelyStocked(review,today)&&(options.days?earliestDays!==null&&earliestDays<=options.days:confirmed.some(e=>(earliestConfirmedAge(e,today)??Infinity)<=365)||plans.length>0);
  return {date,days,latest,plans,previous:confirmed.find(e=>!sameWindow(e))??null,qualifies};
 }
 export function stockingRecency({days,latest}:ReturnType<typeof stockingSummary>):string{
- const month=latest[0]&&stockingMonthLabel(latest[0]);
- return month||(days===null?'No confirmed date':days===0?'Today':days===1?'1 day ago':`${days} days ago`);
+ const window=latest[0]&&stockingWindowLabel(latest[0]);
+ return window||(days===null?'No confirmed date':days===0?'Today':days===1?'1 day ago':`${days} days ago`);
 }
 export function stockingFlag(review:StockingReview|undefined,options:StockingOptions,today:string):string{
  const s=stockingSummary(review,options,today);
- const month=s.latest[0]&&stockingMonthLabel(s.latest[0],'short');
- return month||(s.days===null?'Planned':s.days===0?'Today':`${s.days}d`);
+ const window=s.latest[0]&&stockingWindowLabel(s.latest[0],true);
+ return window||(s.days===null?'Planned':s.days===0?'Today':`${s.days}d`);
 }
 export function stockingFilterCount(options:StockingOptions):number{return Number(options.days>0)+Number(options.sizes.length>0)+Number(options.species.length>0);}
 export function recentStockingFirst<T extends {name:string;stocking?:StockingReview}>(spots:T[],options:StockingOptions,today:string):T[]{

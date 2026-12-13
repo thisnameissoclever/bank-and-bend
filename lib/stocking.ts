@@ -37,6 +37,20 @@ export function stockingMonthLabel(event:StockingEvent,month:'long'|'short'='lon
  return new Date(event.date+'T12:00:00Z').toLocaleDateString('en-US',{month,...(month==='long'?{year:'numeric' as const}:{}),timeZone:'UTC'});
 }
 
+/** Preserve the range reported for a confirmed delivery when its day is unknown. */
+export function stockingWindowLabel(event:StockingEvent,compact=false):string|null{
+ const month=stockingMonthLabel(event,compact?'short':'long');
+ if(month||event.status!=='confirmed'||!event.through||event.through===event.date)return month;
+ const start=new Date(event.date+'T12:00:00Z'), end=new Date(event.through+'T12:00:00Z');
+ const format=(date:Date,options:Intl.DateTimeFormatOptions)=>date.toLocaleDateString('en-US',{...options,timeZone:'UTC'});
+ const sameMonth=event.date.slice(0,7)===event.through.slice(0,7);
+ const sameYear=event.date.slice(0,4)===event.through.slice(0,4);
+ const startLabel=format(start,{month:compact?'numeric':'short',day:'numeric',...(!sameYear?{year:'numeric' as const}:{})});
+ const endLabel=format(end,{...(!sameMonth?{month:compact?'numeric' as const:'short' as const}:{}),day:'numeric'});
+ const year=compact&&sameYear?'':', '+event.through.slice(0,4);
+ return startLabel+(compact?'-':' to ')+endLabel+year;
+}
+
 /** Show upcoming plans first, then recent delivered or past planned events. */
 export function sortedStockingEvents(events:StockingEvent[],today:string):StockingEvent[]{
  return [...events].sort((a,b)=>{

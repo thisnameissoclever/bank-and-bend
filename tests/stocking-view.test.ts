@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import type {StockingEvent,StockingReview} from '../lib/stocking.ts';
-import {DEFAULT_STOCKING,stockingDaysAgo,stockingSummary,stockingFlag,recentStockingFirst,activelyStocked,normalizeStocking} from '../lib/stocking-view.ts';
+import {DEFAULT_STOCKING,stockingDaysAgo,stockingSummary,stockingRecency,stockingSize,stockingFlag,recentStockingFirst,activelyStocked,normalizeStocking} from '../lib/stocking-view.ts';
 import {preferencePatch} from '../lib/preferences.ts';
 import {readSharedView,shareLink} from '../lib/share-links.ts';
 const today='2026-11-03';
@@ -10,6 +10,15 @@ const review=(events:StockingEvent[],status:StockingReview['status']='confirmed-
 test('stocking ages use calendar days across DST and reject invalid or future dates',()=>{
  assert.equal(stockingDaysAgo('2026-10-27',today),7);assert.equal(stockingDaysAgo('2026-10-31','2026-11-02'),2);
  assert.equal(stockingDaysAgo('2026-11-04',today),null);assert.equal(stockingDaysAgo('2026-02-30',today),null);
+});
+test('confirmed windows keep their range in cards and maps, and yearlings count as young fish',()=>{
+ const r=review([event({date:'2026-04-13',through:'2026-04-17'})]);
+ const summary=stockingSummary(r,DEFAULT_STOCKING,today);
+ assert.equal(summary.days,null);
+ assert.equal(stockingRecency(summary),'Apr 13 to 17, 2026');
+ assert.equal(stockingFlag(r,DEFAULT_STOCKING,today),'4/13-17');
+ assert.equal(stockingSummary(r,DEFAULT_STOCKING,'2026-04-14').latest.length,0);
+ assert.equal(stockingSize(event({lifeStage:'Yearling',size:'17 fish per pound'})),'young');
 });
 test('plans do not become deliveries when their dates pass',()=>{
  const r=review([event({status:'scheduled',date:'2026-11-01',through:'2026-11-30'})],'schedule-only');
