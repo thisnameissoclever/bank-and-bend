@@ -76,7 +76,7 @@ export function availabilityFor(s:Spot,today=new Date().toLocaleDateString('en-C
  const closure=s.scheduledClosures?.find(period=>period.from<=today&&today<=period.through);
  if(!closure)return a.inactiveFrom&&today>=a.inactiveFrom?{...a,active:false}:a;
  const sourceUrls=s.sources.filter(source=>closure.sourceIds.includes(source.id)).map(source=>source.url);
- return {...a,active:false,reason:closure.reason,checkedAt:closure.checkedAt,sourceUrls};
+ return {active:false,reason:closure.reason,checkedAt:closure.checkedAt,sourceUrls,revision:a.revision};
 }
 export function supportedPin(s:Spot,kind:'parking'|'fishing'):Pin|null{
  const audit=s.accessAudit,pin=s[kind];

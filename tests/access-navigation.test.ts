@@ -124,6 +124,8 @@ test('Mossyrock directions show the posted park closure before reverting to the 
    t.mock.timers.setTime(Date.parse(`${date}T12:00:00Z`));
    const reason=closed?closure.reason:draft.reason;
    assert.equal(availabilityFor(candidate).reason,reason);
+   assert.equal(availabilityFor(candidate).nextReviewAt,closed?undefined:draft.nextReviewAt);
+   assert.equal(availabilityFor(candidate).inactiveFrom,closed?undefined:draft.inactiveFrom);
    assert.equal(availabilityFor(candidate).revision,draft.revision);
    assert.deepEqual(editableAvailabilityFor(candidate),draft);
    for(const kind of ['parking','fishing'] as const){

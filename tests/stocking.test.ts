@@ -9,6 +9,16 @@ import {validSeasonDate} from '../lib/seasonality.ts';
 const spots=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
 const plan:StockingEvent={date:'2026-10-19',through:'2026-10-23',status:'scheduled',species:'rainbow trout',quantity:1000,size:'Trophy',sourceIds:['schedule']};
 
+test('the November 2026 Turner and Walter Wirth delivery records retain their confirmed windows',()=>{
+ for(const [id,start,end] of [
+  ['or-turner-bank','2026-11-09','2026-11-13'],
+  ['or-walter-bank','2026-11-23','2026-11-25'],
+ ]){
+  const events=spots.find(spot=>spot.id===id)?.stocking?.events;
+  assert.ok(events?.some(event=>event.status==='confirmed'&&event.date===start&&event.through===end),id);
+ }
+});
+
 test('past scheduled dates never become confirmed deliveries',()=>{
  assert.equal(stockingEventLabel(plan),'Scheduled');
  assert.equal(stockingEventLabel({...plan,status:'confirmed'}),'Confirmed delivery');
