@@ -8,6 +8,19 @@
     "newStockingAccessIds": [
       "summit-lake-thurston-wdfw-bank",
       "lorens-pond-east-fishing-pad"
+    ],
+    "continuationAccessIdsWithStocking": [
+      "lake-lytle-highway-fishing-deck",
+      "lost-lake-clatsop-east-inlet-bank",
+      "timothy-lake-cove-day-use-bank",
+      "timothy-lake-pine-point-fishing-deck",
+      "timothy-lake-west-shore-day-use-bank",
+      "town-lake-tillamook-fishing-dock",
+      "black-lake-thurston-wdfw-bank",
+      "goose-lake-skamania-day-use-bank",
+      "lake-lawrence-wdfw-west-ramp-bank",
+      "riffe-lake-taidnapam-fishing-bridge",
+      "wallace-pond-ray-road-north-pier"
     ]
   },
   "completedPlantsAdded": [
@@ -3156,7 +3169,8 @@
     },
     "WA | Wallace Pond / South Lewis County Park Pond": {
       "ids": [
-        "wallace-pond-toledo"
+        "wallace-pond-toledo",
+        "wallace-pond-ray-road-north-pier"
       ],
       "originalEvents": {
         "wallace-pond-toledo": 8
@@ -3293,6 +3307,114 @@
           "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LEWIS+CO+PRK+PD-S+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
           "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
           "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-24T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000"
+        ]
+      },
+      "continuationReview": {
+        "accessIds": [
+          "wallace-pond-ray-road-north-pier"
+        ],
+        "historicalAccessIds": [
+          "wallace-pond-toledo"
+        ],
+        "status": "verified for documented scope",
+        "evidence": "The exact Lewis County release query confirms seven deliveries, including the three late-November rainbow batches. The annual 2,000-jumbo figure spans May and November.",
+        "remaining": null,
+        "annualPlan": "The Lewis County plan lists 8,000 catchable rainbows across March through May and 2,000 jumbos across May and November.",
+        "events": [
+          {
+            "date": "2026-11-27",
+            "through": "2026-11-27",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 850,
+            "size": "1.0 fish per pound. Legals.",
+            "notes": "MOSSYROCK HATCHERY"
+          },
+          {
+            "date": "2026-11-25",
+            "through": "2026-11-25",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 1000,
+            "size": "0.8 fish per pound. Legals.",
+            "notes": "MOSSYROCK HATCHERY"
+          },
+          {
+            "date": "2026-11-24",
+            "through": "2026-11-24",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 1000,
+            "size": "0.8 fish per pound. Legals.",
+            "notes": "MOSSYROCK HATCHERY"
+          },
+          {
+            "date": "2026-05-28",
+            "through": "2026-05-28",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 1080,
+            "size": "2.7 fish per pound. Legals.",
+            "notes": "MOSSYROCK HATCHERY"
+          },
+          {
+            "date": "2026-05-07",
+            "through": "2026-05-07",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 5000,
+            "size": "2.5 fish per pound. Legals.",
+            "notes": "MOSSYROCK HATCHERY"
+          },
+          {
+            "date": "2026-04-16",
+            "through": "2026-04-16",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 2000,
+            "size": "2.5 fish per pound. Legals.",
+            "notes": "MOSSYROCK HATCHERY"
+          },
+          {
+            "date": "2026-03-05",
+            "through": "2026-03-05",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 2400,
+            "size": "3.0 fish per pound. Legals.",
+            "notes": "MOSSYROCK HATCHERY"
+          },
+          {
+            "date": "2026-11-01",
+            "through": "2026-11-30",
+            "status": "scheduled",
+            "species": "Rainbow",
+            "quantity": null,
+            "size": "jumbo rainbow, at least 1 lb",
+            "notes": "2,000 jumbos are allocated across May and November; the November share is unspecified. These are month windows, not announced delivery dates."
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LEWIS+CO+PRK+PD-S+%28LEWI%29%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+            "checkedAt": "2026-12-03"
+          },
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-24T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000",
+            "checkedAt": "2026-12-03"
+          },
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LEWIS+CO+PRK+PD-S+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+            "checkedAt": "2026-12-03"
+          }
         ]
       }
     },
@@ -6168,7 +6290,8 @@
     "WA | Riffe Lake": {
       "ids": [
         "riffe-lake-north-shore",
-        "riffe-mossyrock-park-bank"
+        "riffe-mossyrock-park-bank",
+        "riffe-lake-taidnapam-fishing-bridge"
       ],
       "originalEvents": {
         "riffe-lake-north-shore": 8,
@@ -6217,6 +6340,102 @@
         "sources": [
           "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
           "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RIFFE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000"
+        ]
+      },
+      "continuationReview": {
+        "accessIds": [
+          "riffe-lake-taidnapam-fishing-bridge"
+        ],
+        "historicalAccessIds": [
+          "riffe-lake-north-shore",
+          "riffe-mossyrock-park-bank"
+        ],
+        "status": "verified for documented scope",
+        "evidence": "The Lewis County Riffe/Riffle query and existing water ledger agree on eight releases. The latest two are November 9 steelhead fingerlings and yearlings.",
+        "remaining": null,
+        "events": [
+          {
+            "date": "2026-11-09",
+            "through": "2026-11-09",
+            "status": "confirmed",
+            "species": "Steelhead",
+            "quantity": 11960,
+            "size": "26.0 fish per pound. Fingerling.",
+            "notes": "COWLITZ TROUT HATCHERY"
+          },
+          {
+            "date": "2026-11-09",
+            "through": "2026-11-09",
+            "status": "confirmed",
+            "species": "Steelhead",
+            "quantity": 28900,
+            "size": "17.0 fish per pound. Yearling.",
+            "notes": "COWLITZ TROUT HATCHERY"
+          },
+          {
+            "date": "2026-10-27",
+            "through": "2026-10-27",
+            "status": "confirmed",
+            "species": "Cutthroat",
+            "quantity": 14857,
+            "size": "200.0 fish per pound. Fry.",
+            "notes": "MOSSYROCK HATCHERY"
+          },
+          {
+            "date": "2026-10-01",
+            "through": "2026-10-01",
+            "status": "confirmed",
+            "species": "Steelhead",
+            "quantity": 37393,
+            "size": "95.0 fish per pound. Fingerling.",
+            "notes": "KALAMA FALLS HATCHERY"
+          },
+          {
+            "date": "2026-06-02",
+            "through": "2026-06-02",
+            "status": "confirmed",
+            "species": "Steelhead",
+            "quantity": 49076,
+            "size": "892.0 fish per pound. Fed fry.",
+            "notes": "COWLITZ TROUT HATCHERY"
+          },
+          {
+            "date": "2026-05-26",
+            "through": "2026-05-26",
+            "status": "confirmed",
+            "species": "Steelhead",
+            "quantity": 49076,
+            "size": "893.0 fish per pound. Fed fry.",
+            "notes": "COWLITZ TROUT HATCHERY"
+          },
+          {
+            "date": "2026-01-27",
+            "through": "2026-01-27",
+            "status": "confirmed",
+            "species": "Chinook",
+            "quantity": 508400,
+            "size": "1200.0 fish per pound. Emergent fry.",
+            "notes": "FALLERT CR HATCHERY"
+          },
+          {
+            "date": "2026-01-06",
+            "through": "2026-01-06",
+            "status": "confirmed",
+            "species": "Chinook",
+            "quantity": 410000,
+            "size": "1200.0 fish per pound. Emergent fry.",
+            "notes": "FALLERT CR HATCHERY"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=%28release_location+like+%27RIFFE%25%27+OR+release_location+like+%27RIFFLE%25%27%29+AND+county+like+%27Lewis%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RIFFE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+            "checkedAt": "2026-12-03"
+          }
         ]
       }
     },
@@ -10220,7 +10439,8 @@
       "ids": [
         "columbus-park",
         "salmon-shores",
-        "black-lake-grocery"
+        "black-lake-grocery",
+        "black-lake-thurston-wdfw-bank"
       ],
       "originalEvents": {
         "columbus-park": 4,
@@ -10350,6 +10570,80 @@
           "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
           "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-18T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000",
           "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000"
+        ]
+      },
+      "continuationReview": {
+        "accessIds": [
+          "black-lake-thurston-wdfw-bank"
+        ],
+        "historicalAccessIds": [
+          "columbus-park",
+          "salmon-shores",
+          "black-lake-grocery"
+        ],
+        "status": "verified for documented scope",
+        "evidence": "The Thurston County release query confirms four rainbow deliveries through November 23. The latest was 3,045 rainbows averaging about two thirds of a pound.",
+        "remaining": null,
+        "annualPlan": "The Thurston County annual plan lists 36,000 catchable rainbows across March through May and 3,100 jumbos across April and November. The event at Columbus Park Pond is in a separate row.",
+        "events": [
+          {
+            "date": "2026-11-23",
+            "through": "2026-11-23",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 3045,
+            "size": "1.5 fish per pound. Legals.",
+            "notes": "Lakewood Hatchery. Released fish are not a count of fish remaining."
+          },
+          {
+            "date": "2026-04-15",
+            "through": "2026-04-15",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 100,
+            "size": "1.25 fish per pound. Legals.",
+            "notes": "LAKEWOOD HATCHERY"
+          },
+          {
+            "date": "2026-03-23",
+            "through": "2026-03-23",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 14635,
+            "size": "2.37 fish per pound. Legals.",
+            "notes": "EELLS SPRINGS"
+          },
+          {
+            "date": "2026-03-17",
+            "through": "2026-03-17",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 7015,
+            "size": "2.5 fish per pound. Legals.",
+            "notes": "EELLS SPRINGS"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+            "checkedAt": "2026-12-03"
+          },
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-18T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000",
+            "checkedAt": "2026-12-03"
+          },
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+            "checkedAt": "2026-12-03"
+          }
         ]
       }
     },
@@ -11817,6 +12111,911 @@
           "https://myodfw.com/recreation-report/fishing-report/central-zone"
         ]
       }
+    },
+    "OR | Gilbert River": {
+      "ids": [
+        "gilbert-river-big-eddy-fishing-pier"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "gilbert-river-big-eddy-fishing-pier"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Lake Lytle": {
+      "ids": [
+        "lake-lytle-highway-fishing-deck"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "lake-lytle-highway-fishing-deck"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "ODFW confirmed stocking during the week of April 13. The actual day, count, and size are unknown. The December report names no new Lake Lytle delivery.",
+        "remaining": "Find batch details for the reported April week and confirmation for later schedule rows.",
+        "events": [
+          {
+            "date": "2026-03-16",
+            "through": "2026-03-20",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2500,
+            "size": "legal-size"
+          },
+          {
+            "date": "2026-04-13",
+            "through": "2026-04-17",
+            "status": "confirmed",
+            "species": "trout",
+            "quantity": null,
+            "size": null,
+            "notes": "The schedule listed 2,000 legal-size trout. The delivery report gives no day, count, or size."
+          },
+          {
+            "date": "2027-03-15",
+            "through": "2027-03-19",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2500,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-04-19",
+            "through": "2027-04-23",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2000,
+            "size": "legal-size"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=LYTLE%20LK&field_zone_value=3",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Lewis and Clark River": {
+      "ids": [
+        "lewis-clark-river-north-netul-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "lewis-clark-river-north-netul-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Little Nestucca River": {
+      "ids": [
+        "little-nestucca-refuge-highway-130-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "little-nestucca-refuge-highway-130-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Lost Lake (Clatsop)": {
+      "ids": [
+        "lost-lake-clatsop-east-inlet-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "lost-lake-clatsop-east-inlet-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "ODFW confirmed the week of March 30 at the Clatsop water. Other schedule rows retain their plan status. The Newport district Lost Lake is a separate water.",
+        "remaining": "Find actual batch date, quantity, and size for the spring week, and delivery confirmation for the other planned weeks.",
+        "events": [
+          {
+            "date": "2026-03-30",
+            "through": "2026-04-03",
+            "status": "confirmed",
+            "species": "trout",
+            "quantity": null,
+            "size": null,
+            "notes": "The schedule listed 2,700 legal-size trout for the week. The delivery report gives no day, count, or size."
+          },
+          {
+            "date": "2026-04-13",
+            "through": "2026-04-17",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 3000,
+            "size": "legal-size"
+          },
+          {
+            "date": "2026-06-01",
+            "through": "2026-06-05",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 1500,
+            "size": "legal-size"
+          },
+          {
+            "date": "2026-09-14",
+            "through": "2026-09-18",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 300,
+            "size": "trophy"
+          },
+          {
+            "date": "2027-03-22",
+            "through": "2027-03-26",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2700,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-04-19",
+            "through": "2027-04-23",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 3000,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-05-24",
+            "through": "2027-05-28",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 1500,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-09-13",
+            "through": "2027-09-17",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 300,
+            "size": "trophy"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=LOST+LK&field_zone_value=3",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/articles/easy-angling-northwest-zone",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Necanicum River": {
+      "ids": [
+        "necanicum-klootchy-creek-park-bank",
+        "necanicum-quatat-fishing-dock"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "necanicum-klootchy-creek-park-bank",
+          "necanicum-quatat-fishing-dock"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Nestucca Bay": {
+      "ids": [
+        "nestucca-bay-two-rivers-refuge-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "nestucca-bay-two-rivers-refuge-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Nestucca River": {
+      "ids": [
+        "nestucca-raines-resort-fishing-dock"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "nestucca-raines-resort-fishing-dock"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | North Santiam River": {
+      "ids": [
+        "north-santiam-stayton-riverfront-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "north-santiam-stayton-riverfront-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Tillamook River": {
+      "ids": [
+        "tillamook-brad-dawson-tidewater-fishing-platform"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "tillamook-brad-dawson-tidewater-fishing-platform"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Timothy Lake": {
+      "ids": [
+        "timothy-lake-cove-day-use-bank",
+        "timothy-lake-pine-point-fishing-deck",
+        "timothy-lake-west-shore-day-use-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "timothy-lake-cove-day-use-bank",
+          "timothy-lake-pine-point-fishing-deck",
+          "timothy-lake-west-shore-day-use-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "Fifteen Timothy Lake schedule rows retain their plan status. The December Willamette report names no new delivery at this lake.",
+        "remaining": "Seek a named completed Timothy Lake delivery and reconcile any overlapping schedule rows with ODFW.",
+        "events": [
+          {
+            "date": "2026-06-01",
+            "through": "2026-06-05",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2100,
+            "size": "legal-size"
+          },
+          {
+            "date": "2026-06-01",
+            "through": "2026-06-05",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 550,
+            "size": "trophy"
+          },
+          {
+            "date": "2026-06-01",
+            "through": "2026-06-05",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 1000,
+            "size": "trophy, separate schedule row"
+          },
+          {
+            "date": "2027-05-03",
+            "through": "2027-05-07",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2100,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-05-03",
+            "through": "2027-05-07",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 1670,
+            "size": "trophy"
+          },
+          {
+            "date": "2027-05-10",
+            "through": "2027-05-14",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2100,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-05-10",
+            "through": "2027-05-14",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 550,
+            "size": "trophy"
+          },
+          {
+            "date": "2027-05-17",
+            "through": "2027-05-21",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2100,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-05-17",
+            "through": "2027-05-21",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 550,
+            "size": "trophy"
+          },
+          {
+            "date": "2027-05-17",
+            "through": "2027-05-21",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 1120,
+            "size": "trophy, separate schedule row"
+          },
+          {
+            "date": "2027-05-24",
+            "through": "2027-05-28",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2100,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-05-24",
+            "through": "2027-05-28",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 550,
+            "size": "trophy"
+          },
+          {
+            "date": "2027-05-31",
+            "through": "2027-06-04",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2100,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-05-31",
+            "through": "2027-06-04",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 550,
+            "size": "trophy"
+          },
+          {
+            "date": "2027-05-31",
+            "through": "2027-06-04",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 800,
+            "size": "trophy, separate schedule row"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TIMOTHY%20LK&field_zone_value=All",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/articles/easy-angling-willamette-zone#timothy-lake",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Town Lake, Tillamook County": {
+      "ids": [
+        "town-lake-tillamook-fishing-dock"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "town-lake-tillamook-fishing-dock"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "ODFW reported a plant in the week of April 13 and an unscheduled transfer by June 19. The published schedules give separate plans.",
+        "remaining": "Obtain day, count, and size for the April delivery and retrospective details for the June transfer. Confirm unverified plan rows separately.",
+        "events": [
+          {
+            "date": "2026-03-16",
+            "through": "2026-03-20",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2770,
+            "size": "legal-size"
+          },
+          {
+            "date": "2026-04-13",
+            "through": "2026-04-17",
+            "status": "confirmed",
+            "species": "trout",
+            "quantity": null,
+            "size": null,
+            "notes": "The schedule listed 1,750 legal-size trout for the week. The delivery report gives no day, count, or size."
+          },
+          {
+            "date": "2026-04-27",
+            "through": "2026-05-01",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 1200,
+            "size": "legal-size"
+          },
+          {
+            "date": "2026-06-01",
+            "through": "2026-06-05",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 1250,
+            "size": "legal-size"
+          },
+          {
+            "date": "2026-06-19",
+            "status": "confirmed",
+            "species": "trout",
+            "quantity": null,
+            "size": null,
+            "notes": "June 19 is the report date. The agency gave no exact delivery day, count, or length."
+          },
+          {
+            "date": "2026-09-14",
+            "through": "2026-09-18",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 300,
+            "size": "trophy"
+          },
+          {
+            "date": "2027-03-15",
+            "through": "2027-03-19",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 2770,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-04-12",
+            "through": "2027-04-16",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 1750,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-05-03",
+            "through": "2027-05-07",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 950,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-05-24",
+            "through": "2027-05-28",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 1250,
+            "size": "legal-size"
+          },
+          {
+            "date": "2027-09-13",
+            "through": "2027-09-17",
+            "status": "scheduled",
+            "species": "trout",
+            "quantity": 300,
+            "size": "trophy"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TOWN%20LK&field_zone_value=3",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://www.oregon.gov/osmb/boater-info/Documents/OA%20Reports/OAR4.3.25.pdf#page=20",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://www.oregonfishreports.com/fish_reports/239473/odfw-recreation-report.php",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Willamette River above the Falls": {
+      "ids": [
+        "willamette-buena-vista-park-bank",
+        "willamette-social-security-hole-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "willamette-buena-vista-park-bank",
+          "willamette-social-security-hole-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/willamette-falls-fish-counts",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "OR | Wilson River": {
+      "ids": [
+        "wilson-mills-bridge-gravel-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "wilson-mills-bridge-gravel-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout sources contained no matching release or plan for the reviewed reach. Returning hatchery fish are a separate fishery.",
+        "remaining": "The searched trout schedule and report produced no matching plant. Site-specific historical release evidence remains unavailable.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "WA | Goose Lake (Skamania)": {
+      "ids": [
+        "goose-lake-skamania-day-use-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "goose-lake-skamania-day-use-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "verified for documented scope",
+        "evidence": "The county-filtered Skamania query confirms five legal rainbow deliveries and two younger cutthroat releases. The September 30 fry are distinct from catchable fish.",
+        "remaining": null,
+        "annualPlan": "The Skamania County annual plan lists 12,000 catchable rainbows across May and June. The Upper Goose Lake row is in another county section.",
+        "events": [
+          {
+            "date": "2026-09-30",
+            "through": "2026-09-30",
+            "status": "confirmed",
+            "species": "Cutthroat",
+            "quantity": 7000,
+            "size": "200.0 fish per pound. Fry.",
+            "notes": "GOLDENDALE HATCHERY"
+          },
+          {
+            "date": "2026-06-10",
+            "through": "2026-06-10",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 3000,
+            "size": "2.3 fish per pound. Legals.",
+            "notes": "GOLDENDALE HATCHERY"
+          },
+          {
+            "date": "2026-05-27",
+            "through": "2026-05-27",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 2000,
+            "size": "1.86 fish per pound. Legals.",
+            "notes": "VANCOUVER HATCHERY"
+          },
+          {
+            "date": "2026-05-27",
+            "through": "2026-05-27",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 3000,
+            "size": "2.5 fish per pound. Legals.",
+            "notes": "GOLDENDALE HATCHERY"
+          },
+          {
+            "date": "2026-05-26",
+            "through": "2026-05-26",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 3000,
+            "size": "2.44 fish per pound. Legals.",
+            "notes": "GOLDENDALE HATCHERY"
+          },
+          {
+            "date": "2026-05-21",
+            "through": "2026-05-21",
+            "status": "confirmed",
+            "species": "Cutthroat",
+            "quantity": 198,
+            "size": "1.0 fish per pound. Yearling.",
+            "notes": "SKAMANIA HATCHERY"
+          },
+          {
+            "date": "2026-05-11",
+            "through": "2026-05-11",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 3000,
+            "size": "2.4 fish per pound. Legals.",
+            "notes": "GOLDENDALE HATCHERY"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25GOOSE%25%27+AND+county+like+%27Skamania%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "WA | Lake Lawrence (Thurston)": {
+      "ids": [
+        "lake-lawrence-wdfw-west-ramp-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "lake-lawrence-wdfw-west-ramp-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "verified for documented scope",
+        "evidence": "The county-filtered Lake Lawrence query confirms six rainbow deliveries through November 23, including 1,260 fish on that date.",
+        "remaining": null,
+        "annualPlan": "The Thurston County plan lists 25,000 catchable rainbows across March through May and 1,300 jumbos across March and November.",
+        "events": [
+          {
+            "date": "2026-11-23",
+            "through": "2026-11-23",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 1260,
+            "size": "1.5 fish per pound. Legals.",
+            "notes": "LAKEWOOD HATCHERY"
+          },
+          {
+            "date": "2026-05-27",
+            "through": "2026-05-27",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 5000,
+            "size": "2.2 fish per pound. Legals.",
+            "notes": "PUYALLUP HATCHERY"
+          },
+          {
+            "date": "2026-02-24",
+            "through": "2026-02-25",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 20000,
+            "size": "2.5 fish per pound. Legals.",
+            "notes": "COLUMBIA BASIN HATCHERY"
+          },
+          {
+            "date": "2026-02-18",
+            "through": "2026-02-18",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 250,
+            "size": "0.23 fish per pound. Legals.",
+            "notes": "EELLS SPRINGS"
+          },
+          {
+            "date": "2026-02-12",
+            "through": "2026-02-12",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 236,
+            "size": "0.23 fish per pound. Legals.",
+            "notes": "EELLS SPRINGS"
+          },
+          {
+            "date": "2026-02-05",
+            "through": "2026-02-05",
+            "status": "confirmed",
+            "species": "Rainbow",
+            "quantity": 90,
+            "size": "0.23 fish per pound. Legals.",
+            "notes": "EELLS SPRINGS"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25LAWRENCE%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "WA | Skookumchuck River at Schaefer County Park": {
+      "ids": [
+        "skookumchuck-schaefer-county-park-bank"
+      ],
+      "continuationReview": {
+        "accessIds": [
+          "skookumchuck-schaefer-county-park-bank"
+        ],
+        "historicalAccessIds": [],
+        "status": "reviewed with open claims",
+        "evidence": "The named catchable-trout report and annual plan supplied no plant at this park. The Skookumchuck smolt figures describe juveniles in the basin.",
+        "remaining": "Obtain release details specific to this reach before treating basin hatchery output as a local plant.",
+        "events": [],
+        "sources": [
+          {
+            "url": "https://wdfw.wa.gov/fishing/reports/stocking/steelhead",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants",
+            "checkedAt": "2026-12-12"
+          },
+          {
+            "url": "https://wdfw.wa.gov/publications/02693",
+            "checkedAt": "2026-12-12"
+          }
+        ]
+      }
     }
   },
   "waterIdentityCorrection": [
@@ -12329,14 +13528,14 @@
   },
   "claimReview": {
     "checkedAt": "2026-12-12",
-    "scope": "Stocking releases and schedules for 389 original access records, Summit Lake, and Loren’s Pond. The per-water findings cover only the documented water, dates, and release or planning records. Fishing position, legal access, current catch, and keeper prospects require separate evidence.",
+    "scope": "All 415 release access records. The first 391 retain their original evidence and review coverage. The follow-up records a named release or schedule search for each of the 24 additions.",
     "earlierEvidence": "The saved requests, query results, original event counts, and prior schedule comparisons remain evidence from the initial December 12 capture. The review for each water records the reconciled findings and any correction. Failed source attempt indices are zero-based. The four overlapping office weeks retain both source rows in the schedule comparisons.",
     "originalAccessCount": 389,
-    "reviewedAccessCount": 391,
-    "groupsReviewed": 116,
+    "reviewedAccessCount": 415,
+    "groupsReviewed": 133,
     "dispositions": {
-      "reviewed with open claims": 317,
-      "verified for documented scope": 44,
+      "reviewed with open claims": 336,
+      "verified for documented scope": 49,
       "unresolved": 30
     },
     "accessClaims": {
@@ -12373,7 +13572,7 @@
       "wallace-pond-toledo": {
         "evidenceKey": "WA | Wallace Pond / South Lewis County Park Pond",
         "disposition": "verified for documented scope",
-        "stockingDate": "2026-12-03"
+        "stockingDate": "2026-12-12"
       },
       "mayfield-ike-kinswa": {
         "evidenceKey": "WA | Mayfield Reservoir",
@@ -12558,12 +13757,12 @@
       "riffe-lake-north-shore": {
         "evidenceKey": "WA | Riffe Lake",
         "disposition": "verified for documented scope",
-        "stockingDate": "2026-12-03"
+        "stockingDate": "2026-12-12"
       },
       "riffe-mossyrock-park-bank": {
         "evidenceKey": "WA | Riffe Lake",
         "disposition": "verified for documented scope",
-        "stockingDate": "2026-12-03"
+        "stockingDate": "2026-12-12"
       },
       "swofford-pond-northeast-bank": {
         "evidenceKey": "WA | Swofford Pond",
@@ -12933,17 +14132,17 @@
       "columbus-park": {
         "evidenceKey": "WA | Black Lake (Thurston)",
         "disposition": "verified for documented scope",
-        "stockingDate": "2026-12-03"
+        "stockingDate": "2026-12-12"
       },
       "salmon-shores": {
         "evidenceKey": "WA | Black Lake (Thurston)",
         "disposition": "verified for documented scope",
-        "stockingDate": "2026-12-03"
+        "stockingDate": "2026-12-12"
       },
       "black-lake-grocery": {
         "evidenceKey": "WA | Black Lake (Thurston)",
         "disposition": "verified for documented scope",
-        "stockingDate": "2026-12-03"
+        "stockingDate": "2026-12-12"
       },
       "hicks-lake-wanschers-bank": {
         "evidenceKey": "WA | Hicks Lake",
@@ -14294,7 +15493,249 @@
         "evidenceKey": "OR | Other flowing-water reaches",
         "disposition": "reviewed with open claims",
         "stockingDate": null
+      },
+      "gilbert-river-big-eddy-fishing-pier": {
+        "evidenceKey": "OR | Gilbert River",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "lake-lytle-highway-fishing-deck": {
+        "evidenceKey": "OR | Lake Lytle",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "confirmed-record",
+        "eventCount": 4
+      },
+      "lewis-clark-river-north-netul-bank": {
+        "evidenceKey": "OR | Lewis and Clark River",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "little-nestucca-refuge-highway-130-bank": {
+        "evidenceKey": "OR | Little Nestucca River",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "lost-lake-clatsop-east-inlet-bank": {
+        "evidenceKey": "OR | Lost Lake (Clatsop)",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "confirmed-record",
+        "eventCount": 8
+      },
+      "necanicum-klootchy-creek-park-bank": {
+        "evidenceKey": "OR | Necanicum River",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "necanicum-quatat-fishing-dock": {
+        "evidenceKey": "OR | Necanicum River",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "nestucca-bay-two-rivers-refuge-bank": {
+        "evidenceKey": "OR | Nestucca Bay",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "nestucca-raines-resort-fishing-dock": {
+        "evidenceKey": "OR | Nestucca River",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "north-santiam-stayton-riverfront-bank": {
+        "evidenceKey": "OR | North Santiam River",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "tillamook-brad-dawson-tidewater-fishing-platform": {
+        "evidenceKey": "OR | Tillamook River",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "timothy-lake-cove-day-use-bank": {
+        "evidenceKey": "OR | Timothy Lake",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "schedule-only",
+        "eventCount": 15
+      },
+      "timothy-lake-pine-point-fishing-deck": {
+        "evidenceKey": "OR | Timothy Lake",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "schedule-only",
+        "eventCount": 15
+      },
+      "timothy-lake-west-shore-day-use-bank": {
+        "evidenceKey": "OR | Timothy Lake",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "schedule-only",
+        "eventCount": 15
+      },
+      "town-lake-tillamook-fishing-dock": {
+        "evidenceKey": "OR | Town Lake, Tillamook County",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "confirmed-record",
+        "eventCount": 11
+      },
+      "willamette-buena-vista-park-bank": {
+        "evidenceKey": "OR | Willamette River above the Falls",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "willamette-social-security-hole-bank": {
+        "evidenceKey": "OR | Willamette River above the Falls",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "wilson-mills-bridge-gravel-bank": {
+        "evidenceKey": "OR | Wilson River",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "black-lake-thurston-wdfw-bank": {
+        "evidenceKey": "WA | Black Lake (Thurston)",
+        "disposition": "verified for documented scope",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "confirmed-record",
+        "eventCount": 4
+      },
+      "goose-lake-skamania-day-use-bank": {
+        "evidenceKey": "WA | Goose Lake (Skamania)",
+        "disposition": "verified for documented scope",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "confirmed-record",
+        "eventCount": 7
+      },
+      "lake-lawrence-wdfw-west-ramp-bank": {
+        "evidenceKey": "WA | Lake Lawrence (Thurston)",
+        "disposition": "verified for documented scope",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "confirmed-record",
+        "eventCount": 6
+      },
+      "riffe-lake-taidnapam-fishing-bridge": {
+        "evidenceKey": "WA | Riffe Lake",
+        "disposition": "verified for documented scope",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "confirmed-record",
+        "eventCount": 8
+      },
+      "skookumchuck-schaefer-county-park-bank": {
+        "evidenceKey": "WA | Skookumchuck River at Schaefer County Park",
+        "disposition": "reviewed with open claims",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "no-record",
+        "eventCount": 0
+      },
+      "wallace-pond-ray-road-north-pier": {
+        "evidenceKey": "WA | Wallace Pond / South Lewis County Park Pond",
+        "disposition": "verified for documented scope",
+        "stockingDate": "2026-12-12",
+        "observedStockingStatus": "confirmed-record",
+        "eventCount": 8
       }
+    },
+    "originalReviewScope": {
+      "originalAccessCount": 389,
+      "reviewedAccessCount": 391,
+      "groupsReviewed": 116,
+      "dispositions": {
+        "reviewed with open claims": 317,
+        "verified for documented scope": 44,
+        "unresolved": 30
+      },
+      "scope": "Stocking releases and schedules for 389 original access records, Summit Lake, and Loren’s Pond. The per-water findings cover only the documented water, dates, and release or planning records. Fishing position, legal access, current catch, and keeper prospects require separate evidence."
     }
+  },
+  "continuationReview": {
+    "checkedAt": "2026-12-12",
+    "priorAccessCount": 391,
+    "accessCount": 24,
+    "idsByState": {
+      "WA": [
+        "black-lake-thurston-wdfw-bank",
+        "goose-lake-skamania-day-use-bank",
+        "lake-lawrence-wdfw-west-ramp-bank",
+        "riffe-lake-taidnapam-fishing-bridge",
+        "skookumchuck-schaefer-county-park-bank",
+        "wallace-pond-ray-road-north-pier"
+      ],
+      "OR": [
+        "gilbert-river-big-eddy-fishing-pier",
+        "lake-lytle-highway-fishing-deck",
+        "lewis-clark-river-north-netul-bank",
+        "little-nestucca-refuge-highway-130-bank",
+        "lost-lake-clatsop-east-inlet-bank",
+        "necanicum-klootchy-creek-park-bank",
+        "necanicum-quatat-fishing-dock",
+        "nestucca-bay-two-rivers-refuge-bank",
+        "nestucca-raines-resort-fishing-dock",
+        "north-santiam-stayton-riverfront-bank",
+        "tillamook-brad-dawson-tidewater-fishing-platform",
+        "timothy-lake-cove-day-use-bank",
+        "timothy-lake-pine-point-fishing-deck",
+        "timothy-lake-west-shore-day-use-bank",
+        "town-lake-tillamook-fishing-dock",
+        "willamette-buena-vista-park-bank",
+        "willamette-social-security-hole-bank",
+        "wilson-mills-bridge-gravel-bank"
+      ]
+    },
+    "waterEvidenceKeys": [
+      "OR | Gilbert River",
+      "OR | Lake Lytle",
+      "OR | Lewis and Clark River",
+      "OR | Little Nestucca River",
+      "OR | Lost Lake (Clatsop)",
+      "OR | Necanicum River",
+      "OR | Nestucca Bay",
+      "OR | Nestucca River",
+      "OR | North Santiam River",
+      "OR | Tillamook River",
+      "OR | Timothy Lake",
+      "OR | Town Lake, Tillamook County",
+      "OR | Willamette River above the Falls",
+      "OR | Wilson River",
+      "WA | Black Lake (Thurston)",
+      "WA | Goose Lake (Skamania)",
+      "WA | Lake Lawrence (Thurston)",
+      "WA | Riffe Lake",
+      "WA | Skookumchuck River at Schaefer County Park",
+      "WA | Wallace Pond / South Lewis County Park Pond"
+    ],
+    "dispositions": {
+      "reviewed with open claims": 19,
+      "verified for documented scope": 5
+    },
+    "savedSourceAttempts": "data/coverage-omissions-2026-12-12.json",
+    "evidenceLimits": "A completed no-match search covers its listed source, water, and date. A scheduled week remains a plan until delivery is reported. Oregon archival recreation reports identify delivery windows without exact batch dates or counts. Current bank catch and keeper size have separate evidence."
   }
 }

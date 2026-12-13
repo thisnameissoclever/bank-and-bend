@@ -1916,6 +1916,38 @@
         "checkedAt": "2026-12-04",
         "kind": "agency",
         "supports": "Water review: Lewis County lists the park open year-round. No current Wallace Pond algae notice was found in county health notices; the newest published pond sample is July 20, 2010."
+      },
+      {
+        "id": "wallace-east-plants",
+        "title": "WDFW Fish Plants, exact South Lewis County Park Pond alias",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LEWIS+CO+PRK+PD-S+%28LEWI%29%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+        "checkedAt": "2026-12-12",
+        "kind": "stocking records",
+        "supports": "Seven legal-size 2026 rainbow trout deliveries, including three in late November."
+      },
+      {
+        "id": "wallace-east-toxins",
+        "title": "South County Pond lake-specific toxin records",
+        "url": "https://www.nwtoxicalgae.org/Data.aspx?SiteID=91",
+        "checkedAt": "2026-12-12",
+        "kind": "water monitoring",
+        "supports": "Retains the latest previously verified site sample date, July 20, 2010."
+      },
+      {
+        "id": "wallace-east-health",
+        "title": "Lewis County public health",
+        "url": "https://lewiscountywa.gov/departments/public-health/",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "Current county notices checked for a named active bloom warning."
+      },
+      {
+        "id": "wa-lake-retention-20261212",
+        "title": "Washington statewide freshwater possession and size limits",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Statewide lake trout and smallmouth bass limits."
       }
     ],
     "parking": {
@@ -1965,7 +1997,7 @@
       "summary": "Lewis County lists the park as open year-round. Toledo's adopted plan describes daylight access. The water-advisory review below distinguishes historical blooms from current notices.",
       "checkedAt": "2026-10-27"
     },
-    "retentionNotes": "Statewide pond trout/panfish retention applies; release protected grass carp.",
+    "retentionNotes": "Statewide rules allow five trout per day with no minimum size. Legal-size trout caught using bait count toward the daily limit even if released. Do not target or keep grass carp.",
     "seasonNotes": "The strongest trout periods follow cool-water plants. Late-October holdovers offer moderate potential; a planned or historical Black Friday plant is separate from a completed 2026 delivery.",
     "crowdNotes": "Multiple piers plus open bank allow movement. Fishing derbies and warm-weather park use can concentrate anglers. The selected bank avoids making one small pier the only option.",
     "history": {
@@ -2030,17 +2062,20 @@
     },
     "checkedAt": "2026-10-28",
     "waterQuality": {
+      "category": "combined",
       "status": "none-found",
-      "summary": "Lewis County lists the park open year-round. No current Wallace Pond algae notice was found in county health notices; the newest published pond sample is July 20, 2010.",
-      "limitation": "No newer sample was found in the lake-specific database. Historical measurements cannot establish present water quality.",
-      "checkedAt": "2026-12-04",
-      "nextReviewAt": "2026-12-11",
-      "nextReviewAction": "Check the named water and local manager for a later sample, posting or restriction.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "summary": "The checked county and state notices showed no current Wallace Pond bloom warning. The newest published pond sample located was from July 20, 2010.",
+      "limitation": "The 2010 sample describes historical conditions. Current water and fish tissue conditions remain unknown.",
+      "nextReviewAction": "Check current agency advisories and any posted restrictions.",
       "sourceIds": [
         "check-1127-14d2d57e3",
         "check-1127-c3358a502",
         "check-1127-c6f86cd92",
-        "check-1127-34902278f"
+        "check-1127-34902278f",
+        "wallace-east-toxins",
+        "wallace-east-health"
       ],
       "lastSampleDate": "2010-07-20"
     },
@@ -2084,15 +2119,16 @@
     "stocking": {
       "waterbody": "Wallace Pond / South Lewis County Park Pond",
       "status": "confirmed-record",
-      "summary": "WDFW confirms three recent Wallace Pond deliveries: 1,000 rainbow trout on November 24 at 0.80 fish per pound, 1,000 on November 25 at 0.80 fish per pound and 850 on November 27 at 1.00 fish per pound. The delivered total is 2,850. Annual-plan quantities remain separate.",
-      "limitation": "Delivery records do not establish fish remaining, catch rates, legal retention on a trip date or current access. Stocking does not clear an algae advisory.",
-      "checkedAt": "2026-12-03",
-      "nextReviewAt": "2026-12-10",
+      "summary": "WDFW confirms seven 2026 rainbow trout deliveries, including 1,000 fish on November 24, 1,000 on November 25, and 850 on November 27. The plan allocates 2,000 jumbos across May and November.",
+      "limitation": "The plan does not give a November-only quantity. Delivery records do not establish catch at either shore, current access, or water conditions.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceIds": [
         "wa-stocking-20261101-wallace-pond-toledo",
         "wa-annual-plan-2026-rechecked-20261101",
         "wdfw-completed-plants-20261203",
-        "wdfw-fish-plants-data-20261203"
+        "wdfw-fish-plants-data-20261203",
+        "wallace-east-plants"
       ],
       "events": [
         {
@@ -2100,90 +2136,111 @@
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 850,
-          "size": "1 fish per pound, approximately 1 lb each; legals",
+          "size": "1.0 fish per pound. Legals.",
           "fishPerPound": 1,
           "lifeStage": "Legals",
           "hatchery": "MOSSYROCK HATCHERY",
           "sourceIds": [
             "wdfw-completed-plants-20261203",
-            "wdfw-fish-plants-data-20261203"
-          ]
+            "wdfw-fish-plants-data-20261203",
+            "wallace-east-plants"
+          ],
+          "through": "2026-11-27",
+          "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-11-25",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 1000,
-          "size": "0.8 fish per pound, approximately 1.25 lb each; legals",
+          "size": "0.8 fish per pound. Legals.",
           "fishPerPound": 0.8,
           "lifeStage": "Legals",
           "hatchery": "MOSSYROCK HATCHERY",
           "sourceIds": [
             "wdfw-completed-plants-20261203",
-            "wdfw-fish-plants-data-20261203"
-          ]
+            "wdfw-fish-plants-data-20261203",
+            "wallace-east-plants"
+          ],
+          "through": "2026-11-25",
+          "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-11-24",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 1000,
-          "size": "0.8 fish per pound, approximately 1.25 lb each; legals",
+          "size": "0.8 fish per pound. Legals.",
           "fishPerPound": 0.8,
           "lifeStage": "Legals",
           "hatchery": "MOSSYROCK HATCHERY",
           "sourceIds": [
             "wdfw-completed-plants-20261203",
-            "wdfw-fish-plants-data-20261203"
-          ]
+            "wdfw-fish-plants-data-20261203",
+            "wallace-east-plants"
+          ],
+          "through": "2026-11-24",
+          "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-05-28",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 1080,
-          "size": "2.7 fish per pound, approximately 0.37 lb each; legals",
+          "size": "2.7 fish per pound. Legals.",
           "fishPerPound": 2.7,
           "lifeStage": "Legals",
           "sourceIds": [
-            "wa-stocking-20261101-wallace-pond-toledo"
-          ]
+            "wa-stocking-20261101-wallace-pond-toledo",
+            "wallace-east-plants"
+          ],
+          "through": "2026-05-28",
+          "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-05-07",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 5000,
-          "size": "2.5 fish per pound, approximately 0.4 lb each; legals",
+          "size": "2.5 fish per pound. Legals.",
           "fishPerPound": 2.5,
           "lifeStage": "Legals",
           "sourceIds": [
-            "wa-stocking-20261101-wallace-pond-toledo"
-          ]
+            "wa-stocking-20261101-wallace-pond-toledo",
+            "wallace-east-plants"
+          ],
+          "through": "2026-05-07",
+          "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-04-16",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 2000,
-          "size": "2.5 fish per pound, approximately 0.4 lb each; legals",
+          "size": "2.5 fish per pound. Legals.",
           "fishPerPound": 2.5,
           "lifeStage": "Legals",
           "sourceIds": [
-            "wa-stocking-20261101-wallace-pond-toledo"
-          ]
+            "wa-stocking-20261101-wallace-pond-toledo",
+            "wallace-east-plants"
+          ],
+          "through": "2026-04-16",
+          "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-03-05",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 2400,
-          "size": "3 fish per pound, approximately 0.333 lb each; legals",
+          "size": "3.0 fish per pound. Legals.",
           "fishPerPound": 3,
           "lifeStage": "Legals",
           "sourceIds": [
-            "wa-stocking-20261101-wallace-pond-toledo"
-          ]
+            "wa-stocking-20261101-wallace-pond-toledo",
+            "wallace-east-plants"
+          ],
+          "through": "2026-03-05",
+          "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-11-01",
@@ -17961,7 +18018,7 @@
         "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/"
       ]
     },
-    "retentionNotes": "Riffe is open year-round at this dam-side access. Landlocked coho and Chinook count with trout: five daily, with no minimum size under lake rules. Every legal trout caught while using bait counts toward the limit, including released fish. Smallmouth: 10 daily, only one over 14 inches. Washington advises limiting bass consumption to two meals per month. Targeted current-rule searches found no Riffe amendment.",
+    "retentionNotes": "Landlocked coho and Chinook count toward the five-fish daily trout limit, with no minimum length. Legal-size trout and landlocked salmon caught with bait count toward the daily limit even if released. Smallmouth bass are limited to 10 per day, with at most one over 14 inches.",
     "seasonNotes": "Sportsman’s Warehouse rated the lake Good on October 6, 2026 and included dam-bank shrimp or worm fishing under a sliding bobber. Its deep-water trolling advice describes a different method. Operator notices later reported low water and October ramp closures. No claim is made about current shoreline depth.",
     "crowdNotes": "This is a known dam-bank access beside a highway. A weekday may provide room along the trail; the best water-reaching positions can concentrate anglers during drawdown.",
     "unknowns": [
@@ -18178,6 +18235,62 @@
         "supports": "New November deliveries are recorded releases. Fish size and life stage are retained; no remaining-fish quantity is inferred.",
         "kind": "agency",
         "checkedAt": "2026-12-03"
+      },
+      {
+        "id": "riffe-mossyrock-park-bank-review-20261113-20",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RIFFE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+        "title": "WDFW confirmed fish deliveries, November 13 recheck",
+        "supports": "New November deliveries are recorded releases. Fish size and life stage are retained; no remaining-fish quantity is inferred.",
+        "kind": "agency",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "id": "taid-stocking",
+        "title": "WDFW Fish Plants, Riffe Lake in Lewis County",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=%28release_location+like+%27RIFFE%25%27+OR+release_location+like+%27RIFFLE%25%27%29+AND+county+like+%27Lewis%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+        "checkedAt": "2026-12-12",
+        "kind": "stocking records",
+        "supports": "Eight 2026 releases including the November 9 steelhead fingerling and yearling deliveries."
+      },
+      {
+        "id": "taid-bloom",
+        "title": "Washington Ecology toxic algae notices",
+        "url": "https://www.nwtoxicalgae.org/Default.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "water monitoring",
+        "supports": "Public current notice index reviewed for Riffe Lake."
+      },
+      {
+        "id": "taid-kosmos-cleanup",
+        "title": "Washington Ecology Kosmos cleanup site",
+        "url": "https://apps.ecology.wa.gov/cleanupsearch/site/9890",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "The former Kosmos mill area by Rainey Creek is closed to public access because of soil contamination."
+      },
+      {
+        "id": "wa-statewide-bass-mercury-20261212",
+        "title": "Washington State Department of Health statewide bass consumption advisory",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-12",
+        "kind": "health authority",
+        "supports": "The Washington statewide mercury advisory recommends a maximum of two largemouth or smallmouth bass meals per month."
+      },
+      {
+        "id": "riffe-water-retention-20261212",
+        "title": "Washington freshwater rules for Riffe Lake",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Riffe Lake uses landlocked salmon rules and observes the signed upstream dam exclusion."
+      },
+      {
+        "id": "wa-lake-retention-20261212",
+        "title": "Washington statewide freshwater possession and size limits",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Statewide lake trout and smallmouth bass limits."
       }
     ],
     "seasonality": {
@@ -18239,14 +18352,16 @@
     "stocking": {
       "waterbody": "Riffe Lake",
       "status": "confirmed-record",
-      "summary": "November 9 deliveries added 11,960 steelhead fingerlings at 26 fish per pound and 28,900 yearlings at 17 fish per pound, about 0.038 and 0.059 pound each. These small fish do not support an immediate keeper-fishing score increase.",
-      "limitation": "The November steelhead and October cutthroat plants need growth. Older resident fish remain a separate fishing opportunity.",
-      "checkedAt": "2026-12-03",
-      "nextReviewAt": "2026-12-10",
+      "summary": "WDFW records eight 2026 releases. On November 9, it released 11,960 steelhead fingerlings and 28,900 yearlings. The October 27 batch was cutthroat fry.",
+      "limitation": "The young fish need time to grow. The reservoir totals apply once across the listings. Resident fish and catch at each access require separate evidence.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceIds": [
         "wa-stocking-20261101-riffe-lake-north-shore",
         "wa-plan-scope-20261101",
-        "riffe-lake-north-shore-review-20261113-22"
+        "riffe-lake-north-shore-review-20261113-22",
+        "riffe-mossyrock-park-bank-review-20261113-20",
+        "taid-stocking"
       ],
       "events": [
         {
@@ -18257,10 +18372,13 @@
           "quantity": 11960,
           "fishPerPound": 26,
           "lifeStage": "Fingerling",
-          "size": "26 fish per pound, about 0.0385 lb each; fingerling",
+          "size": "26.0 fish per pound. Fingerling.",
           "sourceIds": [
-            "riffe-lake-north-shore-review-20261113-22"
-          ]
+            "riffe-lake-north-shore-review-20261113-22",
+            "riffe-mossyrock-park-bank-review-20261113-20",
+            "taid-stocking"
+          ],
+          "notes": "COWLITZ TROUT HATCHERY"
         },
         {
           "date": "2026-11-09",
@@ -18270,96 +18388,120 @@
           "quantity": 28900,
           "fishPerPound": 17,
           "lifeStage": "Yearling",
-          "size": "17 fish per pound, about 0.0588 lb each; yearling",
+          "size": "17.0 fish per pound. Yearling.",
           "sourceIds": [
-            "riffe-lake-north-shore-review-20261113-22"
-          ]
+            "riffe-lake-north-shore-review-20261113-22",
+            "riffe-mossyrock-park-bank-review-20261113-20",
+            "taid-stocking"
+          ],
+          "notes": "COWLITZ TROUT HATCHERY"
         },
         {
           "date": "2026-10-27",
           "status": "confirmed",
           "species": "Cutthroat",
           "quantity": 14857,
-          "size": "200 fish per pound, approximately 0.005 lb each; fry",
+          "size": "200.0 fish per pound. Fry.",
           "fishPerPound": 200,
           "lifeStage": "Fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "MOSSYROCK HATCHERY",
+          "through": "2026-10-27"
         },
         {
           "date": "2026-10-01",
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 37393,
-          "size": "95 fish per pound, approximately 0.0105 lb each; fingerling",
+          "size": "95.0 fish per pound. Fingerling.",
           "fishPerPound": 95,
           "lifeStage": "Fingerling",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "KALAMA FALLS HATCHERY",
+          "through": "2026-10-01"
         },
         {
           "date": "2026-06-02",
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 49076,
-          "size": "892 fish per pound, approximately 0.00112 lb each; fed fry",
+          "size": "892.0 fish per pound. Fed fry.",
           "fishPerPound": 892,
           "lifeStage": "Fed fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "COWLITZ TROUT HATCHERY",
+          "through": "2026-06-02"
         },
         {
           "date": "2026-05-26",
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 49076,
-          "size": "893 fish per pound, approximately 0.00112 lb each; fed fry",
+          "size": "893.0 fish per pound. Fed fry.",
           "fishPerPound": 893,
           "lifeStage": "Fed fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "COWLITZ TROUT HATCHERY",
+          "through": "2026-05-26"
         },
         {
           "date": "2026-01-27",
           "status": "confirmed",
           "species": "Chinook",
           "quantity": 508400,
-          "size": "1200 fish per pound, approximately 0.000833 lb each; emergent fry",
+          "size": "1200.0 fish per pound. Emergent fry.",
           "fishPerPound": 1200,
           "lifeStage": "Emergent fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "FALLERT CR HATCHERY",
+          "through": "2026-01-27"
         },
         {
           "date": "2026-01-06",
           "status": "confirmed",
           "species": "Chinook",
           "quantity": 410000,
-          "size": "1200 fish per pound, approximately 0.000833 lb each; emergent fry",
+          "size": "1200.0 fish per pound. Emergent fry.",
           "fishPerPound": 1200,
           "lifeStage": "Emergent fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "FALLERT CR HATCHERY",
+          "through": "2026-01-06"
         }
       ]
     },
     "waterQuality": {
-      "status": "none-found",
       "category": "combined",
-      "summary": "No named fish-consumption restriction or active site-specific algae alert was found in the agency and local-alert review.",
-      "limitation": "These checks do not establish recent toxin testing or certify fish from this exact bank.",
-      "checkedAt": "2026-11-05",
-      "nextReviewAt": "2026-11-12",
-      "nextReviewAction": "Recheck the local manager, county health notices, statewide toxin records and fish-consumption advisories.",
+      "status": "caution",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "summary": "The checked state notices did not list a Riffe Lake toxin advisory. Washington advises limiting largemouth and smallmouth bass to two meals per month.",
+      "limitation": "Ecology’s former Kosmos mill closure near Rainey Creek applies to that site. Current water and fish tissue conditions at the selected position were unavailable.",
+      "nextReviewAction": "Check current agency advisories and any posted restrictions.",
       "sourceIds": [
         "wa-doh",
-        "county-alerts"
+        "county-alerts",
+        "taid-bloom",
+        "taid-kosmos-cleanup",
+        "wa-statewide-bass-mercury-20261212"
       ]
     }
   },
@@ -60334,6 +60476,62 @@
         "url": "https://www.mytpu.org/community-environment-parks/parks-recreation/mossyrock-park/",
         "kind": "manager",
         "supports": "Day-use park and separate seasonal holiday closure."
+      },
+      {
+        "id": "riffe-lake-north-shore-review-20261113-22",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RIFFE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+        "title": "WDFW confirmed fish deliveries, November 13 recheck",
+        "supports": "New November deliveries are recorded releases. Fish size and life stage are retained; no remaining-fish quantity is inferred.",
+        "kind": "agency",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "id": "taid-stocking",
+        "title": "WDFW Fish Plants, Riffe Lake in Lewis County",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=%28release_location+like+%27RIFFE%25%27+OR+release_location+like+%27RIFFLE%25%27%29+AND+county+like+%27Lewis%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+        "checkedAt": "2026-12-12",
+        "kind": "stocking records",
+        "supports": "Eight 2026 releases including the November 9 steelhead fingerling and yearling deliveries."
+      },
+      {
+        "id": "taid-bloom",
+        "title": "Washington Ecology toxic algae notices",
+        "url": "https://www.nwtoxicalgae.org/Default.aspx",
+        "checkedAt": "2026-12-12",
+        "kind": "water monitoring",
+        "supports": "Public current notice index reviewed for Riffe Lake."
+      },
+      {
+        "id": "taid-kosmos-cleanup",
+        "title": "Washington Ecology Kosmos cleanup site",
+        "url": "https://apps.ecology.wa.gov/cleanupsearch/site/9890",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "The former Kosmos mill area by Rainey Creek is closed to public access because of soil contamination."
+      },
+      {
+        "id": "wa-statewide-bass-mercury-20261212",
+        "title": "Washington State Department of Health statewide bass consumption advisory",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-12",
+        "kind": "health authority",
+        "supports": "The Washington statewide mercury advisory recommends a maximum of two largemouth or smallmouth bass meals per month."
+      },
+      {
+        "id": "riffe-water-retention-20261212",
+        "title": "Washington freshwater rules for Riffe Lake",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Riffe Lake uses landlocked salmon rules and observes the signed upstream dam exclusion."
+      },
+      {
+        "id": "wa-lake-retention-20261212",
+        "title": "Washington statewide freshwater possession and size limits",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Statewide lake trout and smallmouth bass limits."
       }
     ],
     "parking": {
@@ -60373,7 +60571,7 @@
       "summary": "Tacoma Power continues to list the swim beach closed. The mapped fishing approach uses that beach. Mossyrock Park day use also closes December 20 through January 1.",
       "checkedAt": "2026-12-12"
     },
-    "retentionNotes": "Riffe game fish are open year-round. Landlocked salmon rules apply to coho in the reservoir. Follow species-specific limits; do not apply lower-Cowlitz returning adult salmon rules here.",
+    "retentionNotes": "Landlocked coho and Chinook count toward the five-fish daily trout limit, with no minimum length. Legal-size trout and landlocked salmon caught with bait count toward the daily limit even if released. Smallmouth bass are limited to 10 per day, with at most one over 14 inches. Follow posted access and swim-beach restrictions.",
     "seasonNotes": "Spring through early autumn is generally strongest. Cold months and drawdown reduce practical bank access. Landlocked salmon fishing differs from the returning adult salmon fishery below the dams.",
     "crowdNotes": "The broad shore offers excellent separation once anglers leave the central recreation area. Water-level changes can concentrate access at the firmer slopes.",
     "history": {
@@ -60444,16 +60642,19 @@
       ]
     },
     "waterQuality": {
-      "status": "none-found",
       "category": "combined",
-      "summary": "No named fish-consumption restriction or active site-specific algae alert was found in the agency and local-alert review.",
-      "limitation": "These checks do not establish recent toxin testing or certify fish from this exact bank.",
-      "checkedAt": "2026-11-05",
-      "nextReviewAt": "2026-11-12",
-      "nextReviewAction": "Recheck the local manager, county health notices, statewide toxin records and fish-consumption advisories.",
+      "status": "caution",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "summary": "The checked state notices did not list a Riffe Lake toxin advisory. Washington advises limiting largemouth and smallmouth bass to two meals per month.",
+      "limitation": "Ecology’s former Kosmos mill closure near Rainey Creek applies to that site. Current water and fish tissue conditions at the selected position were unavailable.",
+      "nextReviewAction": "Check current agency advisories and any posted restrictions.",
       "sourceIds": [
         "wa-doh",
-        "county-alerts"
+        "county-alerts",
+        "taid-bloom",
+        "taid-kosmos-cleanup",
+        "wa-statewide-bass-mercury-20261212"
       ]
     },
     "checkedAt": "2026-10-28",
@@ -60496,14 +60697,16 @@
     "stocking": {
       "waterbody": "Riffe Lake",
       "status": "confirmed-record",
-      "summary": "November 9 deliveries added 11,960 steelhead fingerlings at 26 fish per pound and 28,900 yearlings at 17 fish per pound, about 0.038 and 0.059 pound each. These small fish do not support an immediate keeper-fishing score increase.",
-      "limitation": "The November steelhead and October cutthroat plants need growth. Older resident fish remain a separate fishing opportunity.",
-      "checkedAt": "2026-12-03",
-      "nextReviewAt": "2026-12-10",
+      "summary": "WDFW records eight 2026 releases. On November 9, it released 11,960 steelhead fingerlings and 28,900 yearlings. The October 27 batch was cutthroat fry.",
+      "limitation": "The young fish need time to grow. The reservoir totals apply once across the listings. Resident fish and catch at each access require separate evidence.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceIds": [
         "wa-stocking-20261101-riffe-lake-north-shore",
         "wa-plan-scope-20261101",
-        "riffe-mossyrock-park-bank-review-20261113-20"
+        "riffe-mossyrock-park-bank-review-20261113-20",
+        "riffe-lake-north-shore-review-20261113-22",
+        "taid-stocking"
       ],
       "events": [
         {
@@ -60514,10 +60717,13 @@
           "quantity": 11960,
           "fishPerPound": 26,
           "lifeStage": "Fingerling",
-          "size": "26 fish per pound, about 0.0385 lb each; fingerling",
+          "size": "26.0 fish per pound. Fingerling.",
           "sourceIds": [
-            "riffe-mossyrock-park-bank-review-20261113-20"
-          ]
+            "riffe-lake-north-shore-review-20261113-22",
+            "riffe-mossyrock-park-bank-review-20261113-20",
+            "taid-stocking"
+          ],
+          "notes": "COWLITZ TROUT HATCHERY"
         },
         {
           "date": "2026-11-09",
@@ -60527,82 +60733,103 @@
           "quantity": 28900,
           "fishPerPound": 17,
           "lifeStage": "Yearling",
-          "size": "17 fish per pound, about 0.0588 lb each; yearling",
+          "size": "17.0 fish per pound. Yearling.",
           "sourceIds": [
-            "riffe-mossyrock-park-bank-review-20261113-20"
-          ]
+            "riffe-lake-north-shore-review-20261113-22",
+            "riffe-mossyrock-park-bank-review-20261113-20",
+            "taid-stocking"
+          ],
+          "notes": "COWLITZ TROUT HATCHERY"
         },
         {
           "date": "2026-10-27",
           "status": "confirmed",
           "species": "Cutthroat",
           "quantity": 14857,
-          "size": "200 fish per pound, approximately 0.005 lb each; fry",
+          "size": "200.0 fish per pound. Fry.",
           "fishPerPound": 200,
           "lifeStage": "Fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "MOSSYROCK HATCHERY",
+          "through": "2026-10-27"
         },
         {
           "date": "2026-10-01",
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 37393,
-          "size": "95 fish per pound, approximately 0.0105 lb each; fingerling",
+          "size": "95.0 fish per pound. Fingerling.",
           "fishPerPound": 95,
           "lifeStage": "Fingerling",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "KALAMA FALLS HATCHERY",
+          "through": "2026-10-01"
         },
         {
           "date": "2026-06-02",
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 49076,
-          "size": "892 fish per pound, approximately 0.00112 lb each; fed fry",
+          "size": "892.0 fish per pound. Fed fry.",
           "fishPerPound": 892,
           "lifeStage": "Fed fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "COWLITZ TROUT HATCHERY",
+          "through": "2026-06-02"
         },
         {
           "date": "2026-05-26",
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 49076,
-          "size": "893 fish per pound, approximately 0.00112 lb each; fed fry",
+          "size": "893.0 fish per pound. Fed fry.",
           "fishPerPound": 893,
           "lifeStage": "Fed fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "COWLITZ TROUT HATCHERY",
+          "through": "2026-05-26"
         },
         {
           "date": "2026-01-27",
           "status": "confirmed",
           "species": "Chinook",
           "quantity": 508400,
-          "size": "1200 fish per pound, approximately 0.000833 lb each; emergent fry",
+          "size": "1200.0 fish per pound. Emergent fry.",
           "fishPerPound": 1200,
           "lifeStage": "Emergent fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "FALLERT CR HATCHERY",
+          "through": "2026-01-27"
         },
         {
           "date": "2026-01-06",
           "status": "confirmed",
           "species": "Chinook",
           "quantity": 410000,
-          "size": "1200 fish per pound, approximately 0.000833 lb each; emergent fry",
+          "size": "1200.0 fish per pound. Emergent fry.",
           "fishPerPound": 1200,
           "lifeStage": "Emergent fry",
           "sourceIds": [
-            "wa-stocking-20261101-riffe-lake-north-shore"
-          ]
+            "wa-stocking-20261101-riffe-lake-north-shore",
+            "taid-stocking"
+          ],
+          "notes": "FALLERT CR HATCHERY",
+          "through": "2026-01-06"
         }
       ]
     }
@@ -126478,6 +126705,14 @@
         "checkedAt": "2026-11-06",
         "kind": "aerial imagery",
         "supports": "A river crossing and adjacent fields are visible, but no club parking or continuous authorized bank route can be identified. Image capture date is not supplied; imagery alone does not establish permission."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": null,
@@ -126501,7 +126736,7 @@
       "summary": "A river crossing and adjacent fields are visible, but no club parking or continuous authorized bank route can be identified. Obtain the operator’s entrance and parking instructions before using this access.",
       "checkedAt": "2026-11-06"
     },
-    "retentionNotes": "Current Wilson River seasons and hatchery/wild retention distinctions apply.",
+    "retentionNotes": "Current Wilson River seasons and hatchery/wild retention distinctions apply. Chinook targeting and retention are closed December 1 through 31, 2026.",
     "seasonNotes": "Current catch reports and a dependable month-by-month keeper assessment have not been established for this access.",
     "crowdNotes": "No current visitor counts or observer sightlines at an authorized fishing position have been established.",
     "history": {
@@ -131666,6 +131901,54 @@
         "url": "https://www.columbuspark.net/park-map/",
         "kind": "manager",
         "supports": "Access, route."
+      },
+      {
+        "id": "black-launch-plants",
+        "title": "WDFW Fish Plants, Black Lake in Thurston County",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+        "checkedAt": "2026-12-12",
+        "kind": "stocking records",
+        "supports": "Four confirmed rainbow trout releases through November 23, 2026."
+      },
+      {
+        "id": "black-launch-health",
+        "title": "Thurston County current water advisories",
+        "url": "https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/water/water-recreation",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "No named Black Lake bloom advisory in the county notice checked December 12."
+      },
+      {
+        "id": "black-launch-ecology",
+        "title": "Ecology Black Lake toxin samples",
+        "url": "https://www.nwtoxicalgae.org/Data.aspx?SiteID=142",
+        "checkedAt": "2026-12-12",
+        "kind": "water monitoring",
+        "supports": "October 12 sample at Kenneydell had 1.4 micrograms per liter of microcystin and undetected anatoxin-a."
+      },
+      {
+        "id": "wa-statewide-bass-mercury-20261212",
+        "title": "Washington State Department of Health statewide bass consumption advisory",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-12",
+        "kind": "health authority",
+        "supports": "The Washington statewide mercury advisory recommends a maximum of two largemouth or smallmouth bass meals per month."
+      },
+      {
+        "id": "black-lake-thurston-retention-20261212",
+        "title": "Washington freshwater fishing rules for Black Lake in Thurston County",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "The Black Lake crappie limit is 10 per day with a 9-inch minimum."
+      },
+      {
+        "id": "wa-lake-retention-20261212",
+        "title": "Washington statewide freshwater possession and size limits",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Statewide lake trout and smallmouth bass limits."
       }
     ],
     "parking": null,
@@ -131689,7 +131972,7 @@
       "summary": "Check in with the Columbus Park office for day use and parking. The park lists $10 per car and closes the waterfront at sunset or 8:30 p.m., whichever comes first. Confirm where day visitors may fish before paying.",
       "checkedAt": "2026-12-12"
     },
-    "retentionNotes": "Washington license and current Black Lake rules apply. Do not fish from a swimming dock without operator permission.",
+    "retentionNotes": "Lake trout limit is five per day with no minimum size. Legal-size trout caught using bait count toward the daily limit even if released. Black Lake crappie are limited to 10 per day with a 9-inch minimum. Get operator permission before fishing from a dock in the swimming area.",
     "seasonNotes": "Current catch reports and a dependable month-by-month keeper assessment have not been established for this access.",
     "crowdNotes": "No current visitor counts or observer sightlines at an authorized fishing position have been established.",
     "history": {
@@ -131781,70 +132064,94 @@
     "stocking": {
       "waterbody": "Black Lake (Thurston)",
       "status": "confirmed-record",
-      "summary": "WDFW confirms 3,045 rainbow trout delivered to Black Lake in Thurston County on November 23 at 1.50 fish per pound, about 0.67 pound each. The same waterbody delivery is attached to each Black Lake access record and must not be summed across access cards.",
-      "limitation": "The delivery applies to the lake, not a particular private or paid access. These access records remain inactive until their own legal bank or dock access is verified. Stocking does not establish fish remaining, catch rates or current access.",
-      "checkedAt": "2026-12-03",
-      "nextReviewAt": "2026-12-10",
+      "summary": "WDFW confirms four 2026 Thurston County Black Lake rainbow trout deliveries through November 23. The latest delivered 3,045 trout averaging about two thirds of a pound.",
+      "limitation": "Release counts cover one lake and must be counted once. Current catch and fish remaining near each shore are unknown. Check each access separately.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceIds": [
         "paid-lake-stocking",
         "wdfw-completed-plants-20261126",
-        "wdfw-fish-plants-data-20261126"
+        "wdfw-fish-plants-data-20261126",
+        "black-launch-plants"
       ],
       "events": [
-        {
-          "date": "2026-04-15",
-          "through": "2026-04-15",
-          "status": "confirmed",
-          "species": "rainbow trout",
-          "quantity": 100,
-          "size": "Legals",
-          "fishPerPound": 1.25,
-          "lifeStage": "Legals",
-          "sourceIds": [
-            "paid-lake-stocking"
-          ]
-        },
-        {
-          "date": "2026-03-23",
-          "through": "2026-03-23",
-          "status": "confirmed",
-          "species": "rainbow trout",
-          "quantity": 14635,
-          "size": "Legals",
-          "fishPerPound": 2.37,
-          "lifeStage": "Legals",
-          "sourceIds": [
-            "paid-lake-stocking"
-          ]
-        },
-        {
-          "date": "2026-03-17",
-          "through": "2026-03-17",
-          "status": "confirmed",
-          "species": "rainbow trout",
-          "quantity": 7015,
-          "size": "Legals",
-          "fishPerPound": 2.5,
-          "lifeStage": "Legals",
-          "sourceIds": [
-            "paid-lake-stocking"
-          ]
-        },
         {
           "date": "2026-11-23",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 3045,
-          "size": "1.50 fish per pound, approximately 0.667 lb each; legals",
+          "size": "1.5 fish per pound. Legals.",
           "fishPerPound": 1.5,
           "lifeStage": "Legals",
           "sourceIds": [
             "wdfw-completed-plants-20261126",
-            "wdfw-fish-plants-data-20261126"
+            "wdfw-fish-plants-data-20261126",
+            "black-launch-plants"
           ],
-          "notes": "Lakewood Hatchery. Released fish are not a count of fish remaining."
+          "notes": "Lakewood Hatchery. Released fish are not a count of fish remaining.",
+          "through": "2026-11-23"
+        },
+        {
+          "date": "2026-04-15",
+          "through": "2026-04-15",
+          "status": "confirmed",
+          "species": "Rainbow",
+          "quantity": 100,
+          "size": "1.25 fish per pound. Legals.",
+          "fishPerPound": 1.25,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "paid-lake-stocking",
+            "black-launch-plants"
+          ],
+          "notes": "LAKEWOOD HATCHERY"
+        },
+        {
+          "date": "2026-03-23",
+          "through": "2026-03-23",
+          "status": "confirmed",
+          "species": "Rainbow",
+          "quantity": 14635,
+          "size": "2.37 fish per pound. Legals.",
+          "fishPerPound": 2.37,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "paid-lake-stocking",
+            "black-launch-plants"
+          ],
+          "notes": "EELLS SPRINGS"
+        },
+        {
+          "date": "2026-03-17",
+          "through": "2026-03-17",
+          "status": "confirmed",
+          "species": "Rainbow",
+          "quantity": 7015,
+          "size": "2.5 fish per pound. Legals.",
+          "fishPerPound": 2.5,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "paid-lake-stocking",
+            "black-launch-plants"
+          ],
+          "notes": "EELLS SPRINGS"
         }
       ]
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "summary": "No Black Lake bloom warning appeared in the Thurston County notices checked. Washington advises limiting largemouth and smallmouth bass to two meals per month.",
+      "limitation": "The October 12 Kenneydell result and the July 29, 2025 WDFW launch sample represent different monitoring locations. Current water and fish tissue conditions at the selected position were unavailable.",
+      "nextReviewAction": "Check current agency advisories and any posted restrictions.",
+      "sourceIds": [
+        "black-launch-health",
+        "black-launch-ecology",
+        "wa-statewide-bass-mercury-20261212"
+      ],
+      "lastSampleDate": "2026-10-12"
     }
   },
   {
@@ -131946,6 +132253,54 @@
         "checkedAt": "2026-12-03",
         "kind": "agency",
         "supports": "The underlying completed-release row matches Black Lake in Thurston County. Same-name rows in other counties were excluded."
+      },
+      {
+        "id": "black-launch-plants",
+        "title": "WDFW Fish Plants, Black Lake in Thurston County",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+        "checkedAt": "2026-12-12",
+        "kind": "stocking records",
+        "supports": "Four confirmed rainbow trout releases through November 23, 2026."
+      },
+      {
+        "id": "black-launch-health",
+        "title": "Thurston County current water advisories",
+        "url": "https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/water/water-recreation",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "No named Black Lake bloom advisory in the county notice checked December 12."
+      },
+      {
+        "id": "black-launch-ecology",
+        "title": "Ecology Black Lake toxin samples",
+        "url": "https://www.nwtoxicalgae.org/Data.aspx?SiteID=142",
+        "checkedAt": "2026-12-12",
+        "kind": "water monitoring",
+        "supports": "October 12 sample at Kenneydell had 1.4 micrograms per liter of microcystin and undetected anatoxin-a."
+      },
+      {
+        "id": "wa-statewide-bass-mercury-20261212",
+        "title": "Washington State Department of Health statewide bass consumption advisory",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-12",
+        "kind": "health authority",
+        "supports": "The Washington statewide mercury advisory recommends a maximum of two largemouth or smallmouth bass meals per month."
+      },
+      {
+        "id": "black-lake-thurston-retention-20261212",
+        "title": "Washington freshwater fishing rules for Black Lake in Thurston County",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "The Black Lake crappie limit is 10 per day with a 9-inch minimum."
+      },
+      {
+        "id": "wa-lake-retention-20261212",
+        "title": "Washington statewide freshwater possession and size limits",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Statewide lake trout and smallmouth bass limits."
       }
     ],
     "parking": null,
@@ -131969,7 +132324,7 @@
       "summary": "Several private docks and RV sites are visible along this shore; the operator’s designated day-fishing dock and legal visitor parking cannot be distinguished. Obtain the operator’s entrance and parking instructions before using this access.",
       "checkedAt": "2026-11-06"
     },
-    "retentionNotes": "Washington license and current Black Lake fishing rules apply.",
+    "retentionNotes": "Lake trout limit is five per day with no minimum size. Legal-size trout caught using bait count toward the daily limit even if released. Black Lake crappie are limited to 10 per day with a 9-inch minimum.",
     "seasonNotes": "Current catch reports and a dependable month-by-month keeper assessment have not been established for this access.",
     "crowdNotes": "No current visitor counts or observer sightlines at an authorized fishing position have been established.",
     "history": {
@@ -132061,70 +132416,94 @@
     "stocking": {
       "waterbody": "Black Lake (Thurston)",
       "status": "confirmed-record",
-      "summary": "WDFW confirms 3,045 rainbow trout delivered to Black Lake in Thurston County on November 23 at 1.50 fish per pound, about 0.67 pound each. The same waterbody delivery is attached to each Black Lake access record and must not be summed across access cards.",
-      "limitation": "The delivery applies to the lake, not a particular private or paid access. These access records remain inactive until their own legal bank or dock access is verified. Stocking does not establish fish remaining, catch rates or current access.",
-      "checkedAt": "2026-12-03",
-      "nextReviewAt": "2026-12-10",
+      "summary": "WDFW confirms four 2026 Thurston County Black Lake rainbow trout deliveries through November 23. The latest delivered 3,045 trout averaging about two thirds of a pound.",
+      "limitation": "Release counts cover one lake and must be counted once. Current catch and fish remaining near each shore are unknown. Check each access separately.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceIds": [
         "paid-lake-stocking",
         "wdfw-completed-plants-20261126",
-        "wdfw-fish-plants-data-20261126"
+        "wdfw-fish-plants-data-20261126",
+        "black-launch-plants"
       ],
       "events": [
-        {
-          "date": "2026-04-15",
-          "through": "2026-04-15",
-          "status": "confirmed",
-          "species": "rainbow trout",
-          "quantity": 100,
-          "size": "Legals",
-          "fishPerPound": 1.25,
-          "lifeStage": "Legals",
-          "sourceIds": [
-            "paid-lake-stocking"
-          ]
-        },
-        {
-          "date": "2026-03-23",
-          "through": "2026-03-23",
-          "status": "confirmed",
-          "species": "rainbow trout",
-          "quantity": 14635,
-          "size": "Legals",
-          "fishPerPound": 2.37,
-          "lifeStage": "Legals",
-          "sourceIds": [
-            "paid-lake-stocking"
-          ]
-        },
-        {
-          "date": "2026-03-17",
-          "through": "2026-03-17",
-          "status": "confirmed",
-          "species": "rainbow trout",
-          "quantity": 7015,
-          "size": "Legals",
-          "fishPerPound": 2.5,
-          "lifeStage": "Legals",
-          "sourceIds": [
-            "paid-lake-stocking"
-          ]
-        },
         {
           "date": "2026-11-23",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 3045,
-          "size": "1.50 fish per pound, approximately 0.667 lb each; legals",
+          "size": "1.5 fish per pound. Legals.",
           "fishPerPound": 1.5,
           "lifeStage": "Legals",
           "sourceIds": [
             "wdfw-completed-plants-20261126",
-            "wdfw-fish-plants-data-20261126"
+            "wdfw-fish-plants-data-20261126",
+            "black-launch-plants"
           ],
-          "notes": "Lakewood Hatchery. Released fish are not a count of fish remaining."
+          "notes": "Lakewood Hatchery. Released fish are not a count of fish remaining.",
+          "through": "2026-11-23"
+        },
+        {
+          "date": "2026-04-15",
+          "through": "2026-04-15",
+          "status": "confirmed",
+          "species": "Rainbow",
+          "quantity": 100,
+          "size": "1.25 fish per pound. Legals.",
+          "fishPerPound": 1.25,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "paid-lake-stocking",
+            "black-launch-plants"
+          ],
+          "notes": "LAKEWOOD HATCHERY"
+        },
+        {
+          "date": "2026-03-23",
+          "through": "2026-03-23",
+          "status": "confirmed",
+          "species": "Rainbow",
+          "quantity": 14635,
+          "size": "2.37 fish per pound. Legals.",
+          "fishPerPound": 2.37,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "paid-lake-stocking",
+            "black-launch-plants"
+          ],
+          "notes": "EELLS SPRINGS"
+        },
+        {
+          "date": "2026-03-17",
+          "through": "2026-03-17",
+          "status": "confirmed",
+          "species": "Rainbow",
+          "quantity": 7015,
+          "size": "2.5 fish per pound. Legals.",
+          "fishPerPound": 2.5,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "paid-lake-stocking",
+            "black-launch-plants"
+          ],
+          "notes": "EELLS SPRINGS"
         }
       ]
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "summary": "No Black Lake bloom warning appeared in the Thurston County notices checked. Washington advises limiting largemouth and smallmouth bass to two meals per month.",
+      "limitation": "The October 12 Kenneydell result and the July 29, 2025 WDFW launch sample represent different monitoring locations. Current water and fish tissue conditions at the selected position were unavailable.",
+      "nextReviewAction": "Check current agency advisories and any posted restrictions.",
+      "sourceIds": [
+        "black-launch-health",
+        "black-launch-ecology",
+        "wa-statewide-bass-mercury-20261212"
+      ],
+      "lastSampleDate": "2026-10-12"
     }
   },
   {
@@ -132234,6 +132613,54 @@
         "checkedAt": "2026-12-03",
         "kind": "agency",
         "supports": "The underlying completed-release row matches Black Lake in Thurston County. Same-name rows in other counties were excluded."
+      },
+      {
+        "id": "black-launch-plants",
+        "title": "WDFW Fish Plants, Black Lake in Thurston County",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+        "checkedAt": "2026-12-12",
+        "kind": "stocking records",
+        "supports": "Four confirmed rainbow trout releases through November 23, 2026."
+      },
+      {
+        "id": "black-launch-health",
+        "title": "Thurston County current water advisories",
+        "url": "https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/water/water-recreation",
+        "checkedAt": "2026-12-12",
+        "kind": "public health",
+        "supports": "No named Black Lake bloom advisory in the county notice checked December 12."
+      },
+      {
+        "id": "black-launch-ecology",
+        "title": "Ecology Black Lake toxin samples",
+        "url": "https://www.nwtoxicalgae.org/Data.aspx?SiteID=142",
+        "checkedAt": "2026-12-12",
+        "kind": "water monitoring",
+        "supports": "October 12 sample at Kenneydell had 1.4 micrograms per liter of microcystin and undetected anatoxin-a."
+      },
+      {
+        "id": "wa-statewide-bass-mercury-20261212",
+        "title": "Washington State Department of Health statewide bass consumption advisory",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-12",
+        "kind": "health authority",
+        "supports": "The Washington statewide mercury advisory recommends a maximum of two largemouth or smallmouth bass meals per month."
+      },
+      {
+        "id": "black-lake-thurston-retention-20261212",
+        "title": "Washington freshwater fishing rules for Black Lake in Thurston County",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "The Black Lake crappie limit is 10 per day with a 9-inch minimum."
+      },
+      {
+        "id": "wa-lake-retention-20261212",
+        "title": "Washington statewide freshwater possession and size limits",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Statewide lake trout and smallmouth bass limits."
       }
     ],
     "parking": null,
@@ -132257,7 +132684,7 @@
       "summary": "Imagery shows a roadside commercial lot and multiple docks across Black Lake Boulevard; it does not establish the correct pay dock or an authorized safe road-crossing route. Obtain the operator’s entrance and parking instructions before using this access.",
       "checkedAt": "2026-11-06"
     },
-    "retentionNotes": "Washington license and current Black Lake rules apply.",
+    "retentionNotes": "Lake trout limit is five per day with no minimum size. Legal-size trout caught using bait count toward the daily limit even if released. Black Lake crappie are limited to 10 per day with a 9-inch minimum.",
     "seasonNotes": "Current catch reports and a dependable month-by-month keeper assessment have not been established for this access.",
     "crowdNotes": "No current visitor counts or observer sightlines at an authorized fishing position have been established.",
     "history": {
@@ -132349,70 +132776,94 @@
     "stocking": {
       "waterbody": "Black Lake (Thurston)",
       "status": "confirmed-record",
-      "summary": "WDFW confirms 3,045 rainbow trout delivered to Black Lake in Thurston County on November 23 at 1.50 fish per pound, about 0.67 pound each. The same waterbody delivery is attached to each Black Lake access record and must not be summed across access cards.",
-      "limitation": "The delivery applies to the lake, not a particular private or paid access. These access records remain inactive until their own legal bank or dock access is verified. Stocking does not establish fish remaining, catch rates or current access.",
-      "checkedAt": "2026-12-03",
-      "nextReviewAt": "2026-12-10",
+      "summary": "WDFW confirms four 2026 Thurston County Black Lake rainbow trout deliveries through November 23. The latest delivered 3,045 trout averaging about two thirds of a pound.",
+      "limitation": "Release counts cover one lake and must be counted once. Current catch and fish remaining near each shore are unknown. Check each access separately.",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
       "sourceIds": [
         "paid-lake-stocking",
         "wdfw-completed-plants-20261126",
-        "wdfw-fish-plants-data-20261126"
+        "wdfw-fish-plants-data-20261126",
+        "black-launch-plants"
       ],
       "events": [
-        {
-          "date": "2026-04-15",
-          "through": "2026-04-15",
-          "status": "confirmed",
-          "species": "rainbow trout",
-          "quantity": 100,
-          "size": "Legals",
-          "fishPerPound": 1.25,
-          "lifeStage": "Legals",
-          "sourceIds": [
-            "paid-lake-stocking"
-          ]
-        },
-        {
-          "date": "2026-03-23",
-          "through": "2026-03-23",
-          "status": "confirmed",
-          "species": "rainbow trout",
-          "quantity": 14635,
-          "size": "Legals",
-          "fishPerPound": 2.37,
-          "lifeStage": "Legals",
-          "sourceIds": [
-            "paid-lake-stocking"
-          ]
-        },
-        {
-          "date": "2026-03-17",
-          "through": "2026-03-17",
-          "status": "confirmed",
-          "species": "rainbow trout",
-          "quantity": 7015,
-          "size": "Legals",
-          "fishPerPound": 2.5,
-          "lifeStage": "Legals",
-          "sourceIds": [
-            "paid-lake-stocking"
-          ]
-        },
         {
           "date": "2026-11-23",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 3045,
-          "size": "1.50 fish per pound, approximately 0.667 lb each; legals",
+          "size": "1.5 fish per pound. Legals.",
           "fishPerPound": 1.5,
           "lifeStage": "Legals",
           "sourceIds": [
             "wdfw-completed-plants-20261126",
-            "wdfw-fish-plants-data-20261126"
+            "wdfw-fish-plants-data-20261126",
+            "black-launch-plants"
           ],
-          "notes": "Lakewood Hatchery. Released fish are not a count of fish remaining."
+          "notes": "Lakewood Hatchery. Released fish are not a count of fish remaining.",
+          "through": "2026-11-23"
+        },
+        {
+          "date": "2026-04-15",
+          "through": "2026-04-15",
+          "status": "confirmed",
+          "species": "Rainbow",
+          "quantity": 100,
+          "size": "1.25 fish per pound. Legals.",
+          "fishPerPound": 1.25,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "paid-lake-stocking",
+            "black-launch-plants"
+          ],
+          "notes": "LAKEWOOD HATCHERY"
+        },
+        {
+          "date": "2026-03-23",
+          "through": "2026-03-23",
+          "status": "confirmed",
+          "species": "Rainbow",
+          "quantity": 14635,
+          "size": "2.37 fish per pound. Legals.",
+          "fishPerPound": 2.37,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "paid-lake-stocking",
+            "black-launch-plants"
+          ],
+          "notes": "EELLS SPRINGS"
+        },
+        {
+          "date": "2026-03-17",
+          "through": "2026-03-17",
+          "status": "confirmed",
+          "species": "Rainbow",
+          "quantity": 7015,
+          "size": "2.5 fish per pound. Legals.",
+          "fishPerPound": 2.5,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "paid-lake-stocking",
+            "black-launch-plants"
+          ],
+          "notes": "EELLS SPRINGS"
         }
       ]
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "checkedAt": "2026-12-12",
+      "nextReviewAt": "2026-12-19",
+      "summary": "No Black Lake bloom warning appeared in the Thurston County notices checked. Washington advises limiting largemouth and smallmouth bass to two meals per month.",
+      "limitation": "The October 12 Kenneydell result and the July 29, 2025 WDFW launch sample represent different monitoring locations. Current water and fish tissue conditions at the selected position were unavailable.",
+      "nextReviewAction": "Check current agency advisories and any posted restrictions.",
+      "sourceIds": [
+        "black-launch-health",
+        "black-launch-ecology",
+        "wa-statewide-bass-mercury-20261212"
+      ],
+      "lastSampleDate": "2026-10-12"
     }
   },
   {
@@ -138694,6 +139145,14 @@
         "checkedAt": "2026-11-15",
         "kind": "regulations",
         "supports": "Private river access follows the same named-reach fishing rules."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": null,
@@ -138717,7 +139176,7 @@
       "summary": "The public marker is amid farm buildings and fields beside the river. The authorized member drive and parking area cannot be distinguished from private farm access.",
       "checkedAt": "2026-11-15"
     },
-    "retentionNotes": "State river-fishing license, applicable tags and current named-reach rules apply. Membership or an access pass does not authorize harvest during a closure.",
+    "retentionNotes": "State river-fishing license, applicable tags and current named-reach rules apply. Membership or an access pass does not authorize harvest during a closure. Chinook targeting and retention are closed December 1 through 31, 2026.",
     "seasonNotes": "Exact member bank position and present keeper opportunity remain unscored.",
     "crowdNotes": "Current observer sightlines and physical separation at an authorized bank remain unverified.",
     "history": {
@@ -138883,6 +139342,14 @@
         "checkedAt": "2026-11-15",
         "kind": "regulations",
         "supports": "Private river access follows the same named-reach fishing rules."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": null,
@@ -138906,7 +139373,7 @@
       "summary": "The river, a bridge and adjoining farm tracks are visible. A bridge shoulder or farm track is not verified member parking, and the public map supplies no continuous authorized bank route.",
       "checkedAt": "2026-11-15"
     },
-    "retentionNotes": "State river-fishing license, applicable tags and current named-reach rules apply. Membership or an access pass does not authorize harvest during a closure.",
+    "retentionNotes": "State river-fishing license, applicable tags and current named-reach rules apply. Membership or an access pass does not authorize harvest during a closure. Chinook targeting and retention are closed December 1 through 31, 2026.",
     "seasonNotes": "Exact member bank position and present keeper opportunity remain unscored.",
     "crowdNotes": "Current observer sightlines and physical separation at an authorized bank remain unverified.",
     "history": {
@@ -142585,10 +143052,11 @@
       "nextReviewAction": "Check current Oregon Health Authority consumption and recreation advisories.",
       "sourceIds": [
         "lewis-clark-river-north-netul-fish-health",
-        "lewis-clark-river-north-netul-blooms"
+        "lewis-clark-river-north-netul-blooms",
+        "netul-nps-hours"
       ],
       "status": "none-reported",
-      "summary": "Oregon Health Authority’s active recreation and consumption lists did not identify a site-specific limit for hatchery Chinook or steelhead at North Netul Landing.",
+      "summary": "Oregon Health Authority’s active recreation and consumption lists did not identify a site-specific limit for hatchery Chinook or steelhead at North Netul Landing. The National Park Service prohibits swimming and bathing in the park.",
       "limitation": "The listing review did not measure water or fish tissue at this bank. Regional migratory-fish advice remains applicable."
     },
     "driveMinutes": null,
@@ -142765,6 +143233,14 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the active recreational advisory listings for this reach."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": {
@@ -143486,6 +143962,14 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the active recreational advisory listings for this reach."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": {
@@ -143786,6 +144270,14 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the active recreational advisory listings for this reach."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": {
@@ -144092,6 +144584,14 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the active recreational advisory listings for this reach."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": {
@@ -144399,6 +144899,14 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the active recreational advisory listings for this reach."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": null,
@@ -145023,6 +145531,14 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the active recreational advisory listings for this reach."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": {
@@ -145465,7 +145981,8 @@
       "sourceIds": [
         "timothy-oha-bloom",
         "timothy-oha-fish"
-      ]
+      ],
+      "sourceUpdatedAt": "2026-07-21"
     },
     "stocking": {
       "waterbody": "Timothy Lake",
@@ -145965,7 +146482,8 @@
       "sourceIds": [
         "timothy-oha-bloom",
         "timothy-oha-fish"
-      ]
+      ],
+      "sourceUpdatedAt": "2026-07-21"
     },
     "stocking": {
       "waterbody": "Timothy Lake",
@@ -146436,7 +146954,8 @@
       "sourceIds": [
         "timothy-oha-bloom",
         "timothy-oha-fish"
-      ]
+      ],
+      "sourceUpdatedAt": "2026-07-21"
     },
     "stocking": {
       "waterbody": "Timothy Lake",
@@ -147888,6 +148407,14 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the active recreational advisory listings for this reach."
+      },
+      {
+        "id": "or-north-coast-chinook-20261212",
+        "title": "Oregon Department of Fish and Wildlife fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-12",
+        "kind": "state agency",
+        "supports": "The Necanicum, Tillamook, and Nestucca basins close to Chinook angling and retention December 1 through 31, 2026."
       }
     ],
     "parking": {
@@ -148115,7 +148642,7 @@
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
       ]
     },
-    "retentionNotes": "The daily trout limit is five with no minimum size. Legal-size trout caught with bait count toward the limit even if released. Black Lake crappie have a daily limit of 10 and a 9-inch minimum. Check other statewide species limits before keeping fish.",
+    "retentionNotes": "Lake trout limit is five per day with no minimum size. Legal-size trout caught using bait count toward the daily limit even if released. Black Lake crappie are limited to 10 per day with a 9-inch minimum.",
     "seasonNotes": "The lake is open year-round. Shore trout fishing is usually best after spring plants and again after the fall release. This access has no dedicated fishing platform.",
     "crowdNotes": "The gravel margin shares views with the parking lot and loading area. Passing anglers and boaters can see the casting position.",
     "unknowns": [
@@ -148228,7 +148755,55 @@
         "url": "https://doh.wa.gov/community-and-environment/food/fish/mercury-advisories",
         "checkedAt": "2026-12-12",
         "kind": "public health",
-        "supports": "Statewide limits for bass consumption in sensitive groups."
+        "supports": "The Washington statewide mercury advisory recommends a maximum of two largemouth or smallmouth bass meals per month."
+      },
+      {
+        "id": "wdfw-completed-plants-20261126",
+        "title": "WDFW completed catchable trout plants through November 25, 2026",
+        "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+        "checkedAt": "2026-12-03",
+        "kind": "agency",
+        "supports": "Confirms 3,045 rainbow trout delivered to Black Lake, Thurston County, on November 23 at 1.50 fish per pound from Lakewood Hatchery. The Pacific County Black Lake row is a different waterbody."
+      },
+      {
+        "id": "wdfw-fish-plants-data-20261126",
+        "title": "WDFW Fish Plants data, November 18-26 regional query",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-18T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000",
+        "checkedAt": "2026-12-03",
+        "kind": "agency",
+        "supports": "The underlying completed-release row matches Black Lake in Thurston County. Same-name rows in other counties were excluded."
+      },
+      {
+        "id": "paid-lake-stocking",
+        "title": "WDFW Fish Plants: Black Lake, Thurston County",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+        "checkedAt": "2026-12-03",
+        "kind": "agency",
+        "supports": "2026 delivery records filtered to the named Thurston County lake; other lakes with similar names excluded."
+      },
+      {
+        "id": "wa-statewide-bass-mercury-20261212",
+        "title": "Washington State Department of Health statewide bass consumption advisory",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-12",
+        "kind": "health authority",
+        "supports": "The Washington statewide mercury advisory recommends a maximum of two largemouth or smallmouth bass meals per month."
+      },
+      {
+        "id": "black-lake-thurston-retention-20261212",
+        "title": "Washington freshwater fishing rules for Black Lake in Thurston County",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "The Black Lake crappie limit is 10 per day with a 9-inch minimum."
+      },
+      {
+        "id": "wa-lake-retention-20261212",
+        "title": "Washington statewide freshwater possession and size limits",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Statewide lake trout and smallmouth bass limits."
       }
     ],
     "seasonality": {
@@ -148269,33 +148844,35 @@
     "waterQuality": {
       "category": "combined",
       "status": "caution",
-      "summary": "No Black Lake bloom warning appeared in the current Thurston County notices. Statewide advice limits bass consumption for children and people who are or may become pregnant or are nursing.",
-      "limitation": "Ecology’s October 12 Kenneydell sample was below state recreation thresholds. The public boat launch sample in the same database was from July 29, 2025.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
-      "nextReviewAction": "Check the current official water notices and posted signs before fishing.",
+      "summary": "No Black Lake bloom warning appeared in the Thurston County notices checked. Washington advises limiting largemouth and smallmouth bass to two meals per month.",
+      "limitation": "The October 12 Kenneydell result and the July 29, 2025 WDFW launch sample represent different monitoring locations. Current water and fish tissue conditions at the selected position were unavailable.",
+      "nextReviewAction": "Check current agency advisories and any posted restrictions.",
       "sourceIds": [
         "black-launch-health",
         "black-launch-ecology",
-        "black-launch-mercury"
+        "wa-statewide-bass-mercury-20261212"
       ],
       "lastSampleDate": "2026-10-12"
     },
     "stocking": {
       "waterbody": "Black Lake (Thurston)",
       "status": "confirmed-record",
-      "summary": "WDFW logged 3,045 rainbow trout on November 23 at 1.5 fish per pound, about 0.67 pound each. Three spring releases add 21,750 fish.",
-      "limitation": "These are lake-wide deliveries. Recent catch and fish remaining within reach of this bank were unavailable.",
+      "summary": "WDFW confirms four 2026 Thurston County Black Lake rainbow trout deliveries through November 23. The latest delivered 3,045 trout averaging about two thirds of a pound.",
+      "limitation": "Release counts cover one lake and must be counted once. Current catch and fish remaining near each shore are unknown. Check each access separately.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
       "sourceIds": [
         "black-launch-plants",
-        "black-launch-plan"
+        "black-launch-plan",
+        "wdfw-completed-plants-20261126",
+        "wdfw-fish-plants-data-20261126",
+        "paid-lake-stocking"
       ],
       "events": [
         {
           "date": "2026-11-23",
-          "through": "2026-11-23",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 3045,
@@ -148303,9 +148880,12 @@
           "fishPerPound": 1.5,
           "lifeStage": "Legals",
           "sourceIds": [
+            "wdfw-completed-plants-20261126",
+            "wdfw-fish-plants-data-20261126",
             "black-launch-plants"
           ],
-          "notes": "LAKEWOOD HATCHERY"
+          "notes": "Lakewood Hatchery. Released fish are not a count of fish remaining.",
+          "through": "2026-11-23"
         },
         {
           "date": "2026-04-15",
@@ -148317,6 +148897,7 @@
           "fishPerPound": 1.25,
           "lifeStage": "Legals",
           "sourceIds": [
+            "paid-lake-stocking",
             "black-launch-plants"
           ],
           "notes": "LAKEWOOD HATCHERY"
@@ -148331,6 +148912,7 @@
           "fishPerPound": 2.37,
           "lifeStage": "Legals",
           "sourceIds": [
+            "paid-lake-stocking",
             "black-launch-plants"
           ],
           "notes": "EELLS SPRINGS"
@@ -148345,6 +148927,7 @@
           "fishPerPound": 2.5,
           "lifeStage": "Legals",
           "sourceIds": [
+            "paid-lake-stocking",
             "black-launch-plants"
           ],
           "notes": "EELLS SPRINGS"
@@ -148615,6 +149198,14 @@
         "checkedAt": "2026-12-12",
         "kind": "water monitoring",
         "supports": "Current notices reviewed for a named local bloom."
+      },
+      {
+        "id": "goose-skamania-annual-plan-20261212",
+        "title": "WDFW 2026 Statewide Trout and Kokanee Stocking Plan, Skamania County",
+        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+        "checkedAt": "2026-12-12",
+        "kind": "state stocking plan",
+        "supports": "The Skamania County Goose Lake row plans 12,000 catchable rainbow trout across May and June."
       }
     ],
     "seasonality": {
@@ -148661,7 +149252,8 @@
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
       "sourceIds": [
-        "goose-plants"
+        "goose-plants",
+        "goose-skamania-annual-plan-20261212"
       ],
       "events": [
         {
@@ -148671,7 +149263,7 @@
           "species": "Cutthroat",
           "quantity": 7000,
           "size": "200.0 fish per pound. Fry.",
-          "fishPerPound": 200.0,
+          "fishPerPound": 200,
           "lifeStage": "Fry",
           "sourceIds": [
             "goose-plants"
@@ -148741,7 +149333,7 @@
           "species": "Cutthroat",
           "quantity": 198,
           "size": "1.0 fish per pound. Yearling.",
-          "fishPerPound": 1.0,
+          "fishPerPound": 1,
           "lifeStage": "Yearling",
           "sourceIds": [
             "goose-plants"
@@ -149335,7 +149927,7 @@
         "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/"
       ]
     },
-    "retentionNotes": "Landlocked coho and Chinook count toward the lake trout limit of five. Legal-size trout and landlocked salmon hooked on bait count toward the daily limit even if released. Check the current bass size and bag limits before keeping fish.",
+    "retentionNotes": "Landlocked coho and Chinook count toward the five-fish daily trout limit, with no minimum length. Legal-size trout and landlocked salmon caught with bait count toward the daily limit even if released. Smallmouth bass are limited to 10 per day, with at most one over 14 inches.",
     "seasonNotes": "The lake fishery is year-round. Tacoma Power closes day use December 20 through January 1. Lake levels can determine how much water is within reach of the bridge.",
     "crowdNotes": "People crossing the pedestrian bridge and travelers on the neighboring road bridge can see anglers. Shared rail space can fill during busy visits.",
     "unknowns": [
@@ -149457,6 +150049,54 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Statewide bass consumption advice for sensitive groups."
+      },
+      {
+        "id": "riffe-lake-north-shore-review-20261113-22",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RIFFE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+        "title": "WDFW confirmed fish deliveries, November 13 recheck",
+        "supports": "New November deliveries are recorded releases. Fish size and life stage are retained; no remaining-fish quantity is inferred.",
+        "kind": "agency",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "id": "riffe-mossyrock-park-bank-review-20261113-20",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RIFFE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+        "title": "WDFW confirmed fish deliveries, November 13 recheck",
+        "supports": "New November deliveries are recorded releases. Fish size and life stage are retained; no remaining-fish quantity is inferred.",
+        "kind": "agency",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "id": "wa-stocking-20261101-riffe-lake-north-shore",
+        "title": "WDFW Fish Plants: Riffe Lake",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RIFFE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+        "checkedAt": "2026-12-03",
+        "kind": "agency",
+        "supports": "Latest recorded delivery: 2026-10-27, 14,857 cutthroat (200 fish per pound, approximately 0.005 lb each; fry). The newest October 27 cutthroat release is fry at 200 fish per pound. October steelhead fingerlings also need growth; neither plant supports an immediate dinner-fishing boost."
+      },
+      {
+        "id": "wa-statewide-bass-mercury-20261212",
+        "title": "Washington State Department of Health statewide bass consumption advisory",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-12",
+        "kind": "health authority",
+        "supports": "The Washington statewide mercury advisory recommends a maximum of two largemouth or smallmouth bass meals per month."
+      },
+      {
+        "id": "riffe-water-retention-20261212",
+        "title": "Washington freshwater rules for Riffe Lake",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Riffe Lake uses landlocked salmon rules and observes the signed upstream dam exclusion."
+      },
+      {
+        "id": "wa-lake-retention-20261212",
+        "title": "Washington statewide freshwater possession and size limits",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Statewide lake trout and smallmouth bass limits."
       }
     ],
     "seasonality": {
@@ -149486,26 +150126,30 @@
     "waterQuality": {
       "category": "combined",
       "status": "caution",
-      "summary": "No Riffe Lake toxin advisory appeared in the state notice list checked. Ecology closes the former Kosmos mill area near Rainey Creek. Statewide bass consumption guidance applies.",
-      "limitation": "The Taidnapam bridge has a separate visitor approach. No recent water-quality measurement beneath the bridge was found.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
-      "nextReviewAction": "Check the current official water notices and posted signs before fishing.",
+      "summary": "The checked state notices did not list a Riffe Lake toxin advisory. Washington advises limiting largemouth and smallmouth bass to two meals per month.",
+      "limitation": "Ecology’s former Kosmos mill closure near Rainey Creek applies to that site. Current water and fish tissue conditions at the selected position were unavailable.",
+      "nextReviewAction": "Check current agency advisories and any posted restrictions.",
       "sourceIds": [
         "taid-kosmos-cleanup",
         "taid-bloom",
-        "taid-mercury"
+        "taid-mercury",
+        "wa-statewide-bass-mercury-20261212"
       ]
     },
     "stocking": {
       "waterbody": "Riffe Lake",
       "status": "confirmed-record",
-      "summary": "WDFW confirmed 11,960 steelhead fingerlings at 26 fish per pound and 28,900 yearlings at 17 fish per pound on November 9. The 2026 table includes eight releases in all.",
-      "limitation": "The recent steelhead and cutthroat releases need time to grow. This is a lake-wide release record, with no count of fish remaining at the bridge.",
+      "summary": "WDFW records eight 2026 releases. On November 9, it released 11,960 steelhead fingerlings and 28,900 yearlings. The October 27 batch was cutthroat fry.",
+      "limitation": "The young fish need time to grow. The reservoir totals apply once across the listings. Resident fish and catch at each access require separate evidence.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
       "sourceIds": [
-        "taid-stocking"
+        "taid-stocking",
+        "riffe-lake-north-shore-review-20261113-22",
+        "riffe-mossyrock-park-bank-review-20261113-20",
+        "wa-stocking-20261101-riffe-lake-north-shore"
       ],
       "events": [
         {
@@ -149514,10 +150158,12 @@
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 11960,
-          "size": "26.0 fish per pound. Fingerling.",
-          "fishPerPound": 26.0,
+          "fishPerPound": 26,
           "lifeStage": "Fingerling",
+          "size": "26.0 fish per pound. Fingerling.",
           "sourceIds": [
+            "riffe-lake-north-shore-review-20261113-22",
+            "riffe-mossyrock-park-bank-review-20261113-20",
             "taid-stocking"
           ],
           "notes": "COWLITZ TROUT HATCHERY"
@@ -149528,97 +150174,105 @@
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 28900,
-          "size": "17.0 fish per pound. Yearling.",
-          "fishPerPound": 17.0,
+          "fishPerPound": 17,
           "lifeStage": "Yearling",
+          "size": "17.0 fish per pound. Yearling.",
           "sourceIds": [
+            "riffe-lake-north-shore-review-20261113-22",
+            "riffe-mossyrock-park-bank-review-20261113-20",
             "taid-stocking"
           ],
           "notes": "COWLITZ TROUT HATCHERY"
         },
         {
           "date": "2026-10-27",
-          "through": "2026-10-27",
           "status": "confirmed",
           "species": "Cutthroat",
           "quantity": 14857,
           "size": "200.0 fish per pound. Fry.",
-          "fishPerPound": 200.0,
+          "fishPerPound": 200,
           "lifeStage": "Fry",
           "sourceIds": [
+            "wa-stocking-20261101-riffe-lake-north-shore",
             "taid-stocking"
           ],
-          "notes": "MOSSYROCK HATCHERY"
+          "notes": "MOSSYROCK HATCHERY",
+          "through": "2026-10-27"
         },
         {
           "date": "2026-10-01",
-          "through": "2026-10-01",
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 37393,
           "size": "95.0 fish per pound. Fingerling.",
-          "fishPerPound": 95.0,
+          "fishPerPound": 95,
           "lifeStage": "Fingerling",
           "sourceIds": [
+            "wa-stocking-20261101-riffe-lake-north-shore",
             "taid-stocking"
           ],
-          "notes": "KALAMA FALLS HATCHERY"
+          "notes": "KALAMA FALLS HATCHERY",
+          "through": "2026-10-01"
         },
         {
           "date": "2026-06-02",
-          "through": "2026-06-02",
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 49076,
           "size": "892.0 fish per pound. Fed fry.",
-          "fishPerPound": 892.0,
+          "fishPerPound": 892,
           "lifeStage": "Fed fry",
           "sourceIds": [
+            "wa-stocking-20261101-riffe-lake-north-shore",
             "taid-stocking"
           ],
-          "notes": "COWLITZ TROUT HATCHERY"
+          "notes": "COWLITZ TROUT HATCHERY",
+          "through": "2026-06-02"
         },
         {
           "date": "2026-05-26",
-          "through": "2026-05-26",
           "status": "confirmed",
           "species": "Steelhead",
           "quantity": 49076,
           "size": "893.0 fish per pound. Fed fry.",
-          "fishPerPound": 893.0,
+          "fishPerPound": 893,
           "lifeStage": "Fed fry",
           "sourceIds": [
+            "wa-stocking-20261101-riffe-lake-north-shore",
             "taid-stocking"
           ],
-          "notes": "COWLITZ TROUT HATCHERY"
+          "notes": "COWLITZ TROUT HATCHERY",
+          "through": "2026-05-26"
         },
         {
           "date": "2026-01-27",
-          "through": "2026-01-27",
           "status": "confirmed",
           "species": "Chinook",
           "quantity": 508400,
           "size": "1200.0 fish per pound. Emergent fry.",
-          "fishPerPound": 1200.0,
+          "fishPerPound": 1200,
           "lifeStage": "Emergent fry",
           "sourceIds": [
+            "wa-stocking-20261101-riffe-lake-north-shore",
             "taid-stocking"
           ],
-          "notes": "FALLERT CR HATCHERY"
+          "notes": "FALLERT CR HATCHERY",
+          "through": "2026-01-27"
         },
         {
           "date": "2026-01-06",
-          "through": "2026-01-06",
           "status": "confirmed",
           "species": "Chinook",
           "quantity": 410000,
           "size": "1200.0 fish per pound. Emergent fry.",
-          "fishPerPound": 1200.0,
+          "fishPerPound": 1200,
           "lifeStage": "Emergent fry",
           "sourceIds": [
+            "wa-stocking-20261101-riffe-lake-north-shore",
             "taid-stocking"
           ],
-          "notes": "FALLERT CR HATCHERY"
+          "notes": "FALLERT CR HATCHERY",
+          "through": "2026-01-06"
         }
       ]
     },
@@ -150124,7 +150778,7 @@
         "https://www.toledowa.us/DocumentCenter/View/352/Toledo-Comprehensive-Plan-Adopted-2025#page=67"
       ]
     },
-    "retentionNotes": "Statewide pond rules allow five trout per day with no minimum length. When using bait, legal trout count toward the daily limit even when released. Do not target or keep grass carp.",
+    "retentionNotes": "Statewide rules allow five trout per day with no minimum size. Legal-size trout caught using bait count toward the daily limit even if released. Do not target or keep grass carp.",
     "seasonNotes": "The pond is open to fishing year-round under state rules. Park vehicle access has a separate schedule. WDFW plants legal-size rainbow in spring and also stocked larger fish in November 2026.",
     "crowdNotes": "People in the east lot, on the road and on the nearby public shore can see the pier. The approach is open without screening.",
     "unknowns": [
@@ -150254,6 +150908,46 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Current county notices checked for a named active bloom warning."
+      },
+      {
+        "id": "wdfw-completed-plants-20261203",
+        "title": "WDFW current catchable trout plants",
+        "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+        "checkedAt": "2026-12-03",
+        "kind": "agency",
+        "supports": "Wallace Pond / South Lewis County Park Pond: 2026-11-27: 850 rainbow at 1.00 fish per pound; 2026-11-25: 1,000 rainbow at 0.80 fish per pound; 2026-11-24: 1,000 rainbow at 0.80 fish per pound. Retrieved 2026-12-03."
+      },
+      {
+        "id": "wdfw-fish-plants-data-20261203",
+        "title": "WDFW Fish Plants data, November 24 onward regional query",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-24T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000",
+        "checkedAt": "2026-12-03",
+        "kind": "agency",
+        "supports": "Wallace Pond / South Lewis County Park Pond: 2026-11-27: 850 rainbow at 1.00 fish per pound; 2026-11-25: 1,000 rainbow at 0.80 fish per pound; 2026-11-24: 1,000 rainbow at 0.80 fish per pound. Retrieved 2026-12-03."
+      },
+      {
+        "id": "wa-stocking-20261101-wallace-pond-toledo",
+        "title": "WDFW Fish Plants: Wallace Pond / South Lewis County Park Pond",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LEWIS+CO+PRK+PD-S+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+        "checkedAt": "2026-12-03",
+        "kind": "agency",
+        "supports": "Latest recorded delivery: 2026-05-28, 1,080 rainbow (2.7 fish per pound, approximately 0.37 lb each; legals). The 2026 annual plan includes an upcoming stocking window; delivery remains unconfirmed. Stocking does not clear an algae advisory or establish current public access."
+      },
+      {
+        "id": "wa-annual-plan-2026-rechecked-20261101",
+        "title": "WDFW 2026 annual trout and kokanee stocking plan",
+        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+        "checkedAt": "2026-12-03",
+        "kind": "agency",
+        "supports": "Upcoming monthly allocations are plans and may change. Exact delivery dates are not published. 2,000 jumbos are allocated across May and November; the November share is unspecified."
+      },
+      {
+        "id": "wa-lake-retention-20261212",
+        "title": "Washington statewide freshwater possession and size limits",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-12",
+        "kind": "state regulation",
+        "supports": "Statewide lake trout and smallmouth bass limits."
       }
     ],
     "seasonality": {
@@ -150281,12 +150975,12 @@
     },
     "waterQuality": {
       "category": "combined",
-      "status": "caution",
-      "summary": "No current named pond bloom notice was found in the checks. The newest previously confirmed published sample is from July 20, 2010.",
-      "limitation": "A historic sample cannot establish current conditions.",
+      "status": "none-found",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
-      "nextReviewAction": "Check the current official water notices and posted signs before fishing.",
+      "summary": "The checked county and state notices showed no current Wallace Pond bloom warning. The newest published pond sample located was from July 20, 2010.",
+      "limitation": "The 2010 sample describes historical conditions. Current water and fish tissue conditions remain unknown.",
+      "nextReviewAction": "Check current agency advisories and any posted restrictions.",
       "sourceIds": [
         "wallace-east-toxins",
         "wallace-east-health"
@@ -150296,60 +150990,72 @@
     "stocking": {
       "waterbody": "Wallace Pond / South Lewis County Park Pond",
       "status": "confirmed-record",
-      "summary": "WDFW reported seven rainbow releases totaling 13,330 legal-size fish in 2026. November 24 and 25 each added 1,000 fish at 0.8 fish per pound and November 27 added 850 at 1 fish per pound.",
-      "limitation": "These are pond-wide release counts. Recent pier catch and fish remaining were unavailable.",
+      "summary": "WDFW confirms seven 2026 rainbow trout deliveries, including 1,000 fish on November 24, 1,000 on November 25, and 850 on November 27. The plan allocates 2,000 jumbos across May and November.",
+      "limitation": "The plan does not give a November-only quantity. Delivery records do not establish catch at either shore, current access, or water conditions.",
       "checkedAt": "2026-12-12",
       "nextReviewAt": "2026-12-19",
       "sourceIds": [
         "wallace-east-plants",
-        "wallace-east-plan"
+        "wallace-east-plan",
+        "wdfw-completed-plants-20261203",
+        "wdfw-fish-plants-data-20261203",
+        "wa-stocking-20261101-wallace-pond-toledo",
+        "wa-annual-plan-2026-rechecked-20261101"
       ],
       "events": [
         {
           "date": "2026-11-27",
-          "through": "2026-11-27",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 850,
           "size": "1.0 fish per pound. Legals.",
-          "fishPerPound": 1.0,
+          "fishPerPound": 1,
           "lifeStage": "Legals",
+          "hatchery": "MOSSYROCK HATCHERY",
           "sourceIds": [
+            "wdfw-completed-plants-20261203",
+            "wdfw-fish-plants-data-20261203",
             "wallace-east-plants"
           ],
+          "through": "2026-11-27",
           "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-11-25",
-          "through": "2026-11-25",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 1000,
           "size": "0.8 fish per pound. Legals.",
           "fishPerPound": 0.8,
           "lifeStage": "Legals",
+          "hatchery": "MOSSYROCK HATCHERY",
           "sourceIds": [
+            "wdfw-completed-plants-20261203",
+            "wdfw-fish-plants-data-20261203",
             "wallace-east-plants"
           ],
+          "through": "2026-11-25",
           "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-11-24",
-          "through": "2026-11-24",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 1000,
           "size": "0.8 fish per pound. Legals.",
           "fishPerPound": 0.8,
           "lifeStage": "Legals",
+          "hatchery": "MOSSYROCK HATCHERY",
           "sourceIds": [
+            "wdfw-completed-plants-20261203",
+            "wdfw-fish-plants-data-20261203",
             "wallace-east-plants"
           ],
+          "through": "2026-11-24",
           "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-05-28",
-          "through": "2026-05-28",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 1080,
@@ -150357,13 +151063,14 @@
           "fishPerPound": 2.7,
           "lifeStage": "Legals",
           "sourceIds": [
+            "wa-stocking-20261101-wallace-pond-toledo",
             "wallace-east-plants"
           ],
+          "through": "2026-05-28",
           "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-05-07",
-          "through": "2026-05-07",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 5000,
@@ -150371,13 +151078,14 @@
           "fishPerPound": 2.5,
           "lifeStage": "Legals",
           "sourceIds": [
+            "wa-stocking-20261101-wallace-pond-toledo",
             "wallace-east-plants"
           ],
+          "through": "2026-05-07",
           "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-04-16",
-          "through": "2026-04-16",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 2000,
@@ -150385,23 +151093,38 @@
           "fishPerPound": 2.5,
           "lifeStage": "Legals",
           "sourceIds": [
+            "wa-stocking-20261101-wallace-pond-toledo",
             "wallace-east-plants"
           ],
+          "through": "2026-04-16",
           "notes": "MOSSYROCK HATCHERY"
         },
         {
           "date": "2026-03-05",
-          "through": "2026-03-05",
           "status": "confirmed",
           "species": "Rainbow",
           "quantity": 2400,
           "size": "3.0 fish per pound. Legals.",
-          "fishPerPound": 3.0,
+          "fishPerPound": 3,
           "lifeStage": "Legals",
           "sourceIds": [
+            "wa-stocking-20261101-wallace-pond-toledo",
             "wallace-east-plants"
           ],
+          "through": "2026-03-05",
           "notes": "MOSSYROCK HATCHERY"
+        },
+        {
+          "date": "2026-11-01",
+          "through": "2026-11-30",
+          "status": "scheduled",
+          "species": "Rainbow",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb",
+          "sourceIds": [
+            "wa-annual-plan-2026-rechecked-20261101"
+          ],
+          "notes": "2,000 jumbos are allocated across May and November; the November share is unspecified. These are month windows, not announced delivery dates."
         }
       ]
     },

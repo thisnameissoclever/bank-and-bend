@@ -12312,12 +12312,36 @@
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
     "ledger": "data/research-refresh-2026-12-12.json",
-    "totalLocations": 391,
+    "totalLocations": 415,
     "addedIds": [
       "summit-lake-thurston-wdfw-bank",
-      "lorens-pond-east-fishing-pad"
+      "lorens-pond-east-fishing-pad",
+      "black-lake-thurston-wdfw-bank",
+      "gilbert-river-big-eddy-fishing-pier",
+      "goose-lake-skamania-day-use-bank",
+      "lake-lawrence-wdfw-west-ramp-bank",
+      "lake-lytle-highway-fishing-deck",
+      "lewis-clark-river-north-netul-bank",
+      "little-nestucca-refuge-highway-130-bank",
+      "lost-lake-clatsop-east-inlet-bank",
+      "necanicum-klootchy-creek-park-bank",
+      "necanicum-quatat-fishing-dock",
+      "nestucca-bay-two-rivers-refuge-bank",
+      "nestucca-raines-resort-fishing-dock",
+      "north-santiam-stayton-riverfront-bank",
+      "riffe-lake-taidnapam-fishing-bridge",
+      "skookumchuck-schaefer-county-park-bank",
+      "tillamook-brad-dawson-tidewater-fishing-platform",
+      "timothy-lake-cove-day-use-bank",
+      "timothy-lake-pine-point-fishing-deck",
+      "timothy-lake-west-shore-day-use-bank",
+      "town-lake-tillamook-fishing-dock",
+      "wallace-pond-ray-road-north-pier",
+      "willamette-buena-vista-park-bank",
+      "willamette-social-security-hole-bank",
+      "wilson-mills-bridge-gravel-bank"
     ],
-    "scope": "The November 15 envelope remains in effect. Inventory screening and verified site decisions are distinct.",
+    "scope": "The November 15 envelope remains in effect. Initial agency screenings and the later paired corridor searches have separate results. Use the dated omissions ledger for final lead dispositions and outstanding source or route questions.",
     "washington": {
       "searches": [
         {
@@ -13020,7 +13044,16 @@
         "countInExistingEnvelope": 617,
         "inputCountyCount": 15,
         "priorExpansionNameMatches": 85,
-        "siteScopeLimitation": "Point comparison covers the existing geometry. Individual road screening and both launch sides for all candidates are incomplete."
+        "siteScopeLimitation": "Point comparison covers the existing geometry. Individual road screening and both launch sides for all candidates are incomplete.",
+        "followup": {
+          "facilityDecisions": {
+            "duplicate": 49,
+            "excluded": 236,
+            "included": 10,
+            "unresolved": 452
+          },
+          "scope": "All 617 in-envelope points received road and visual screens. Both dry launch margins and public rights could not be confirmed at every facility."
+        }
       },
       "sourceAttempts": [
         {
@@ -13034,7 +13067,43 @@
           "result": "Search returned indexed official list material. Direct opening of the county list returned an internal browser research error. The county day-use fee document and state report supplied alternate sources."
         }
       ]
-    }
+    },
+    "initialReviewLocationCount": 391,
+    "baselineLocations": 389,
+    "earlierAddedIds": [
+      "summit-lake-thurston-wdfw-bank",
+      "lorens-pond-east-fishing-pad"
+    ],
+    "omissionsReview": "data/coverage-omissions-2026-12-12.json",
+    "countsByState": {
+      "WA": {
+        "original": 162,
+        "earlierAdded": 1,
+        "omissionAdded": 6,
+        "total": 169
+      },
+      "OR": {
+        "original": 227,
+        "earlierAdded": 1,
+        "omissionAdded": 18,
+        "total": 246
+      }
+    },
+    "namedCountsByState": {
+      "WA": {
+        "duplicate": 12,
+        "excluded": 17,
+        "included": 6,
+        "unresolved": 46
+      },
+      "OR": {
+        "duplicate": 20,
+        "excluded": 11,
+        "included": 18,
+        "unresolved": 31
+      }
+    },
+    "currentCandidateDecisionRows": 992
   },
   "latestOmissionsReview": {
     "checkedAt": "2026-12-12",
@@ -13075,6 +13144,23 @@
       "oregonRoadScreens": 617,
       "oregonVisualNotes": 617,
       "washingtonMarginObservations": 94
-    }
+    },
+    "startingLocationCount": 391,
+    "totalLocations": 415,
+    "namedCountsByState": {
+      "WA": {
+        "duplicate": 12,
+        "excluded": 17,
+        "included": 6,
+        "unresolved": 46
+      },
+      "OR": {
+        "duplicate": 20,
+        "excluded": 11,
+        "included": 18,
+        "unresolved": 31
+      }
+    },
+    "searchOutcomes": "Zero matching rows describe a completed search in its named source and scope. Unresolved leads have a candidate location and a specific open evidence question."
   }
 }

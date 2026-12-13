@@ -58,7 +58,7 @@
     "allMissingPinsExplained": true,
     "report": "docs/research/2026-11-01-access-and-score-update.md"
   },
-  "currentCorpusCount": 391,
+  "currentCorpusCount": 415,
   "latestResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
@@ -454,7 +454,31 @@
       "yamhill-joe-dancer",
       "yamhill-lafayette",
       "yamhill-wennerberg",
-      "zeek-creek"
+      "zeek-creek",
+      "gilbert-river-big-eddy-fishing-pier",
+      "lake-lytle-highway-fishing-deck",
+      "lewis-clark-river-north-netul-bank",
+      "little-nestucca-refuge-highway-130-bank",
+      "lost-lake-clatsop-east-inlet-bank",
+      "necanicum-klootchy-creek-park-bank",
+      "necanicum-quatat-fishing-dock",
+      "nestucca-bay-two-rivers-refuge-bank",
+      "nestucca-raines-resort-fishing-dock",
+      "north-santiam-stayton-riverfront-bank",
+      "tillamook-brad-dawson-tidewater-fishing-platform",
+      "timothy-lake-cove-day-use-bank",
+      "timothy-lake-pine-point-fishing-deck",
+      "timothy-lake-west-shore-day-use-bank",
+      "town-lake-tillamook-fishing-dock",
+      "willamette-buena-vista-park-bank",
+      "willamette-social-security-hole-bank",
+      "wilson-mills-bridge-gravel-bank",
+      "black-lake-thurston-wdfw-bank",
+      "goose-lake-skamania-day-use-bank",
+      "lake-lawrence-wdfw-west-ramp-bank",
+      "riffe-lake-taidnapam-fishing-bridge",
+      "skookumchuck-schaefer-county-park-bank",
+      "wallace-pond-ray-road-north-pier"
     ],
     "availabilityProposals": 10,
     "availabilityWritesVerified": 0,
@@ -1178,7 +1202,7 @@
         ]
       }
     ],
-    "scope": "December 12 review of the maintained inventory. Earlier audits retain their original dates. Withdrawn historical positions remain in this record when a later check supports a replacement.",
+    "scope": "December 12 review of the 389 original Washington and Oregon access records, two additions from the initial review, and 24 further additions from the omissions search. The production read describes the original 389. The candidate ledger covers 415 and records open claims whether or not the listing changed.",
     "recoveredPins": [
       {
         "id": "saint-clair-lake-wdfw-bank",
@@ -1362,7 +1386,47 @@
         "accessAuditStatus": "unresolved",
         "remainingEvidence": "Verify signed day-use parking and the walk to usable winter footing."
       }
-    ]
+    ],
+    "baselineVisualAccessCount": 391,
+    "continuationVisualAccessCount": 24,
+    "latestAccessAuditStatusCounts": {
+      "supported": 318,
+      "unresolved": 85,
+      "blocked": 12
+    },
+    "currentSourceAvailabilityByState": {
+      "WA": {
+        "active": 116,
+        "inactive": 53
+      },
+      "OR": {
+        "active": 164,
+        "inactive": 82
+      }
+    },
+    "currentMissingParking": 117,
+    "currentMissingFishing": 129,
+    "allMissingPinsExplained": true,
+    "continuation": {
+      "ledger": "data/coverage-omissions-2026-12-12.json",
+      "count": 24,
+      "coordinatesPresent": {
+        "parking": 22,
+        "fishing": 24
+      },
+      "activeCount": 20,
+      "inactiveIds": [
+        "gilbert-river-big-eddy-fishing-pier",
+        "town-lake-tillamook-fishing-dock",
+        "skookumchuck-schaefer-county-park-bank",
+        "wallace-pond-ray-road-north-pier"
+      ],
+      "accessAuditStatusCounts": {
+        "supported": 23,
+        "unresolved": 1
+      }
+    },
+    "freshVisualAccessCount": 415
   },
   "latestExpansion": {
     "checkedAt": "2026-11-15",
