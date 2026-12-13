@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import type {StockingEvent,StockingReview} from '../lib/stocking.ts';
 import {DEFAULT_STOCKING,stockingDaysAgo,stockingSummary,stockingRecency,stockingSize,stockingFlag,recentStockingFirst,activelyStocked,normalizeStocking} from '../lib/stocking-view.ts';
 import {preferencePatch} from '../lib/preferences.ts';
@@ -26,6 +27,65 @@ test('confirmed windows keep their range in cards and maps, and yearlings count 
   assert.equal(summary.days,null);
   assert.equal(stockingRecency(summary),'April 2026');
  }
+});
+test('confirmed windows count on their end date and at the inclusive 30-day and 365-day cutoffs',()=>{
+ const r=review([event({date:'2026-11-09',through:'2026-11-13'})]);
+ const recent={...DEFAULT_STOCKING,days:30};
+ assert.equal(stockingSummary(r,recent,'2026-11-12').qualifies,false);
+ assert.equal(stockingSummary(r,recent,'2026-11-13').qualifies,true);
+ assert.equal(stockingSummary(r,recent,'2026-12-13').qualifies,true);
+ assert.equal(stockingSummary(r,recent,'2026-12-14').qualifies,false);
+ assert.equal(activelyStocked(r,'2027-11-13'),true);
+ assert.equal(stockingSummary(r,DEFAULT_STOCKING,'2027-11-13').qualifies,true);
+ assert.equal(stockingSummary(r,{...DEFAULT_STOCKING,days:365},'2027-11-13').qualifies,true);
+ assert.equal(activelyStocked(r,'2027-11-14'),false);
+ assert.equal(stockingSummary(r,DEFAULT_STOCKING,'2027-11-14').qualifies,false);
+});
+test('the December 12 Stocking view includes Turner and Walter Wirth within 30 days',()=>{
+ const spots=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as {id:string;name:string;stocking?:StockingReview}[];
+ const turner=spots.find(spot=>spot.id==='or-turner-bank');
+ const walter=spots.find(spot=>spot.id==='or-walter-bank');
+ assert.ok(turner?.stocking&&walter?.stocking);
+ const asOf='2026-12-12';
+ const recent={...DEFAULT_STOCKING,days:30};
+ const turnerSummary=stockingSummary(turner.stocking,recent,asOf);
+ assert.equal(turnerSummary.qualifies,true);
+ assert.equal(stockingRecency(turnerSummary),'Nov 9 to 13, 2026');
+ assert.equal(stockingFlag(turner.stocking,recent,asOf),'11/9-13');
+ const walterSummary=stockingSummary(walter.stocking,recent,asOf);
+ assert.equal(walterSummary.qualifies,true);
+ assert.equal(stockingRecency(walterSummary),'Nov 23 to 25, 2026');
+ assert.equal(walterSummary.plans[0]?.status,'scheduled');
+ assert.deepEqual(recentStockingFirst([turner,walter],recent,asOf).map(spot=>spot.id),[walter.id,turner.id]);
+});
+test('month-precision windows use the recorded end for recency and keep their month label',()=>{
+ const monthly=review([event({date:'2026-11-01',through:'2026-11-26',datePrecision:'month'})]);
+ const recent={...DEFAULT_STOCKING,days:30};
+ const atCutoff=stockingSummary(monthly,recent,'2026-12-26');
+ assert.equal(atCutoff.qualifies,true);
+ assert.equal(atCutoff.days,null);
+ assert.equal(stockingRecency(atCutoff),'November 2026');
+ assert.equal(stockingSummary(monthly,recent,'2026-12-27').qualifies,false);
+});
+test('matching deliveries use the latest end across overlapping ranges and exact dates',()=>{
+ const range=event({date:'2026-10-01',through:'2026-11-02'});
+ const point=event({date:'2026-10-25'});
+ const shorter=event({date:'2026-10-26',through:'2026-10-27'});
+ const young=event({date:today,lifeStage:'fry',size:'200/lb'});
+ const scheduled=event({date:'2026-11-05',status:'scheduled'});
+ const r=review([point,young,range,shorter,scheduled]);
+ const recent={...DEFAULT_STOCKING,days:7};
+ const s=stockingSummary(r,recent,today);
+ assert.equal(s.qualifies,true);
+ assert.deepEqual(s.latest,[range]);
+ assert.equal(s.previous,shorter);
+ assert.deepEqual(s.plans,[scheduled]);
+ const spots=[{name:'Earlier point',stocking:review([event({date:'2026-10-31'})])},
+  {name:'Mixed dates',stocking:r},{name:'Today',stocking:review([event({date:today})])}];
+ assert.deepEqual(recentStockingFirst(spots,recent,today).map(s=>s.name),['Today','Mixed dates','Earlier point']);
+ const otherSpecies=review([event({...range,species:'Brown'}),point]);
+ assert.equal(stockingSummary(otherSpecies,recent,today).qualifies,true);
+ assert.equal(stockingSummary(otherSpecies,{...recent,species:['rainbow trout']},today).qualifies,false);
 });
 test('plans do not become deliveries when their dates pass',()=>{
  const r=review([event({status:'scheduled',date:'2026-11-01',through:'2026-11-30'})],'schedule-only');

@@ -30,9 +30,11 @@ export function stockingSize(event:StockingEvent):StockingSize{
 function matchesEvent(event:StockingEvent,options:StockingOptions):boolean{
  return (!options.sizes.length||options.sizes.includes(stockingSize(event)))&&(!options.species.length||options.species.includes(stockingSpecies(event.species)));
 }
-function earliestConfirmedAge(event:StockingEvent,today:string):number|null{
- if(event.through&&stockingDaysAgo(event.through,today)===null)return null;
- return stockingDaysAgo(event.date,today);
+function confirmedAge(event:StockingEvent,today:string):number|null{
+ const startAge=stockingDaysAgo(event.date,today);
+ if(startAge===null||!event.through||event.through===event.date)return startAge;
+ if(event.through<event.date)return null;
+ return stockingDaysAgo(event.through,today);
 }
 
 /** A historical delivery alone never qualifies a discontinued stocking program. */
@@ -40,25 +42,30 @@ export function activelyStocked(review:StockingReview|undefined,today:string):bo
  if(!review||review.status==='discontinued')return false;
  return review.events.some(event=>{
   if(event.quantity===0)return false;
-  if(event.status==='confirmed'){const days=earliestConfirmedAge(event,today);return days!==null&&days<=365;}
+  if(event.status==='confirmed'){const days=confirmedAge(event,today);return days!==null&&days<=365;}
   return (event.through??event.date)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
  });
 }
 export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string){
  const events=(review?.events??[]).filter(e=>e.quantity!==0&&matchesEvent(e,options));
- const confirmed=events.filter(e=>e.status==='confirmed'&&earliestConfirmedAge(e,today)!==null).sort((a,b)=>b.date.localeCompare(a.date));
- const date=confirmed[0]?.date??null;
+ const confirmed=events.filter(event=>event.status==='confirmed')
+  .flatMap(event=>{
+   const age=confirmedAge(event,today);
+   return age===null?[]:[{event,age}];
+  })
+  .sort((a,b)=>a.age-b.age||b.event.date.localeCompare(a.event.date));
  // A month-only delivery and an exact delivery on its first possible day are distinct records.
- const first=confirmed[0];
+ const first=confirmed[0]?.event;
+ const date=first?.date??null;
  const sameWindow=(e:StockingEvent)=>e.date===date&&e.datePrecision===first?.datePrecision
   &&(e.through??e.date)===(first?.through??first?.date);
- const latest=confirmed.filter(sameWindow);
+ const latest=confirmed.filter(({event})=>sameWindow(event)).map(({event})=>event);
  const plans=events.filter(e=>e.status==='scheduled'&&(e.through??e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
- const earliestDays=first?earliestConfirmedAge(first,today):null;
  const imprecise=first?.datePrecision==='month'||(first?.through&&first.through!==first.date);
- const days=imprecise?null:earliestDays;
- const qualifies=activelyStocked(review,today)&&(options.days?earliestDays!==null&&earliestDays<=options.days:confirmed.some(e=>(earliestConfirmedAge(e,today)??Infinity)<=365)||plans.length>0);
- return {date,days,latest,plans,previous:confirmed.find(e=>!sameWindow(e))??null,qualifies};
+ const days=imprecise?null:confirmed[0]?.age??null;
+ const hasDelivery=confirmed.some(({age})=>age<=(options.days||365));
+ const qualifies=activelyStocked(review,today)&&(hasDelivery||(options.days===0&&plans.length>0));
+ return {date,days,latest,plans,previous:confirmed.find(({event})=>!sameWindow(event))?.event??null,qualifies};
 }
 export function stockingRecency({days,latest}:ReturnType<typeof stockingSummary>):string{
  const window=latest[0]&&stockingWindowLabel(latest[0]);
@@ -71,5 +78,9 @@ export function stockingFlag(review:StockingReview|undefined,options:StockingOpt
 }
 export function stockingFilterCount(options:StockingOptions):number{return Number(options.days>0)+Number(options.sizes.length>0)+Number(options.species.length>0);}
 export function recentStockingFirst<T extends {name:string;stocking?:StockingReview}>(spots:T[],options:StockingOptions,today:string):T[]{
- return [...spots].sort((a,b)=>(stockingSummary(a.stocking,options,today).date??'').localeCompare(stockingSummary(b.stocking,options,today).date??'')*-1||a.name.localeCompare(b.name));
+ return spots.map(spot=>{
+  const [delivery]=stockingSummary(spot.stocking,options,today).latest;
+  const lastPossibleDate=delivery?.through||delivery?.date||'';
+  return {spot,lastPossibleDate};
+ }).sort((a,b)=>b.lastPossibleDate.localeCompare(a.lastPossibleDate)||a.spot.name.localeCompare(b.spot.name)).map(({spot})=>spot);
 }

@@ -10,6 +10,8 @@ Catchable fish is the initial size filter. Agency labels including legals, catch
 
 Dates use Pacific calendar days. Same-day deliveries of different species or sizes remain separate. Multiple bank accesses at the same waterbody can display the same stocking record; quantities describe the waterbody delivery and must not be summed across access cards. Stocking history retains source links, checked dates, historical deliveries and plans.
 
+Any confirmed delivery that matches the size and species filters can satisfy a lookback. For a reported delivery range, the last day counts for inclusion and recent sorting, including the cutoff day. A range is eligible on or after its last day. The card and map still show the reported range or month.
+
 ## Persistence
 
 Stocking recency, size/species selections and sort live in the authenticated preference JSON under `stocking`. Explore sorting stays independent. Existing general filters apply in both views. Signed-out use saves locally; shared links can carry both sets of filters. The selected tab stays device-local. No schema migration or new service is required.
