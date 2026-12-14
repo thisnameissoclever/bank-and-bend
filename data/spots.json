@@ -127311,6 +127311,30 @@
         "checkedAt": "2026-11-06",
         "kind": "aerial imagery",
         "supports": "The river and developed grounds are visible; the public marker does not establish which entrance and bank trail belong to the club. Image capture date is not supplied; imagery alone does not establish permission."
+      },
+      {
+        "id": "ofc-north-santiam-park-bennett-dams-20261213",
+        "title": "Santiam Water Control District Bennett Dams",
+        "url": "https://www.santiamwater.gov/bennett-dams",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The mapped area of this river property is upstream of both Bennett dams."
+      },
+      {
+        "id": "ofc-north-santiam-park-oha-july-precaution",
+        "title": "OHA North Santiam River precaution",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/131",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA record 131 places the precaution from Bennett Dam below Camp Taloali upstream to Big Cliff Reservoir. The July 2 record remains marked Precaution and flags exposure for pets."
+      },
+      {
+        "id": "ofc-north-santiam-park-oha-bloom-guidance",
+        "title": "OHA cyanobacteria and fishing guidance",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/faqs.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA advises avoiding fish caught in areas with an active bloom."
       }
     ],
     "parking": null,
@@ -127346,7 +127370,8 @@
       "Current water advisories, posted fishing rules and fish availability need a trip-date check."
     ],
     "researchLog": [
-      "2026-11-06: Added in the paid-fishing coverage review. Inspected individual aerial imagery and operator information; retained concrete access gaps. No stocking delivery or catch rate inferred."
+      "2026-11-06: Added in the paid-fishing coverage review. Inspected individual aerial imagery and operator information; retained concrete access gaps. No stocking delivery or catch rate inferred.",
+      "2026-12-13: Added the OHA precaution for this North Santiam River stretch."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -127418,6 +127443,22 @@
         "club-property"
       ],
       "licenseRequired": true
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "caution",
+      "summary": "Oregon Health Authority’s July 2 cyanobacteria precaution remains in effect for this North Santiam River reach. Keep pets away from bloom material and release fish caught where a bloom is present.",
+      "limitation": "The agency record covers the named river reach. The presence of a bloom at this bank on the day of a visit remains unknown.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check whether OHA has lifted or changed the North Santiam River precaution.",
+      "sourceIds": [
+        "ofc-north-santiam-park-oha-july-precaution",
+        "ofc-north-santiam-park-oha-bloom-guidance",
+        "ofc-north-santiam-park-bennett-dams-20261213",
+        "club-property"
+      ],
+      "sourceUpdatedAt": "2026-07-02"
     }
   },
   {
@@ -129200,6 +129241,30 @@
         "checkedAt": "2026-11-06",
         "kind": "aerial imagery",
         "supports": "The public marker falls near a utility compound and fields; the river entry and club parking are not established by that point. Image capture date is not supplied; imagery alone does not establish permission."
+      },
+      {
+        "id": "ofc-north-santiam-river-bennett-dams-20261213",
+        "title": "Santiam Water Control District Bennett Dams",
+        "url": "https://www.santiamwater.gov/bennett-dams",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The mapped area of this river property is upstream of both Bennett dams."
+      },
+      {
+        "id": "ofc-north-santiam-river-oha-july-precaution",
+        "title": "OHA North Santiam River precaution",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/131",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA record 131 places the precaution from Bennett Dam below Camp Taloali upstream to Big Cliff Reservoir. The July 2 record remains marked Precaution and flags exposure for pets."
+      },
+      {
+        "id": "ofc-north-santiam-river-oha-bloom-guidance",
+        "title": "OHA cyanobacteria and fishing guidance",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/faqs.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA advises avoiding fish caught in areas with an active bloom."
       }
     ],
     "parking": null,
@@ -129235,7 +129300,8 @@
       "Current water advisories, posted fishing rules and fish availability need a trip-date check."
     ],
     "researchLog": [
-      "2026-11-06: Added in the paid-fishing coverage review. Inspected individual aerial imagery and operator information; retained concrete access gaps. No stocking delivery or catch rate inferred."
+      "2026-11-06: Added in the paid-fishing coverage review. Inspected individual aerial imagery and operator information; retained concrete access gaps. No stocking delivery or catch rate inferred.",
+      "2026-12-13: Added the OHA precaution for this North Santiam River stretch."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -129307,6 +129373,22 @@
         "club-property"
       ],
       "licenseRequired": true
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "caution",
+      "summary": "Oregon Health Authority’s July 2 cyanobacteria precaution remains in effect for this North Santiam River reach. Keep pets away from bloom material and release fish caught where a bloom is present.",
+      "limitation": "The agency record covers the named river reach. The presence of a bloom at this bank on the day of a visit remains unknown.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check whether OHA has lifted or changed the North Santiam River precaution.",
+      "sourceIds": [
+        "ofc-north-santiam-river-oha-july-precaution",
+        "ofc-north-santiam-river-oha-bloom-guidance",
+        "ofc-north-santiam-river-bennett-dams-20261213",
+        "club-property"
+      ],
+      "sourceUpdatedAt": "2026-07-02"
     }
   },
   {
@@ -146578,6 +146660,38 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Checked the active recreational advisory listings for this reach."
+      },
+      {
+        "id": "north-santiam-stayton-riverfront-bank-oha-reach-20261213",
+        "title": "OHA North Santiam River precaution boundary",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/131",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA record 131 places the precaution from Bennett Dam below Camp Taloali upstream to Big Cliff Reservoir. The July 2 record remains marked Precaution and flags exposure for pets."
+      },
+      {
+        "id": "north-santiam-stayton-riverfront-bank-bennett-dams-20261213",
+        "title": "Santiam Water Control District Bennett Dams",
+        "url": "https://www.santiamwater.gov/bennett-dams",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Upper Bennett Dam is at river mile 31.5. Lower Bennett Dam is farther downstream at river mile 29."
+      },
+      {
+        "id": "north-santiam-stayton-riverfront-bank-stayton-plan-dam-map-20261213",
+        "title": "City of Stayton Riverfront Park management plan, Figure C-1",
+        "url": "https://www.staytonoregon.gov/page/open/2896/0/867%20Stayton%20Riverfront%20Park%20Management%20Plan.pdf#page=110",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Shows the park river frontage west and downstream of Lower Bennett Dam."
+      },
+      {
+        "id": "north-santiam-stayton-riverfront-bank-usgs-two-dams-map-20261213",
+        "title": "USGS North Santiam map of the Bennett dams",
+        "url": "https://pubs.usgs.gov/of/2015/1220/ofr20151220.pdf#page=16",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Figure 3 distinguishes both dams and the Stayton Canal."
       }
     ],
     "parking": {
@@ -146637,7 +146751,8 @@
       "Exact dry shelf at the current river stage, present water clarity, and recent keeper catches at this bank."
     ],
     "researchLog": [
-      "December 12, 2026. City materials identify legal angling on the natural river, a prohibition on angling in the canal, and a public Florence Street lot. Two centered views establish the lot and main riverbank. The public-origin road estimate is 91.2 minutes."
+      "December 12, 2026. City materials identify legal angling on the natural river, a prohibition on angling in the canal, and a public Florence Street lot. Two centered views establish the lot and main riverbank. The public-origin road estimate is 91.2 minutes.",
+      "2026-12-13: Corrected the July 2 North Santiam River precaution coverage. The mapped bank at the east trail spur is downstream of both Bennett dams."
     ],
     "overallReason": "An established city trail reaches a dry casting shore when flow permits. Winter river conditions and weak keeper prospects lower the December appeal.",
     "seasonality": {
@@ -146716,17 +146831,20 @@
     },
     "waterQuality": {
       "category": "combined",
-      "checkedAt": "2026-12-12",
+      "status": "none-found",
+      "summary": "The July 2 OHA North Santiam River precaution starts upstream of this park bank. No current OHA bloom or fish consumption notice covering this bank was found.",
+      "limitation": "The bank is downstream of both Bennett dams. Recent testing at this bank remains unknown.",
+      "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
-      "nextReviewAction": "Check current Oregon Health Authority consumption and recreation advisories.",
+      "nextReviewAction": "Check the current OHA advisory reach and any new local notices.",
       "sourceIds": [
         "north-santiam-stayton-riverfront-fish-health",
-        "north-santiam-stayton-riverfront-blooms"
-      ],
-      "status": "caution",
-      "summary": "Oregon Health Authority continues to list a July 2 cyanobacteria precaution for the North Fork Santiam River in Marion County. Keep pets away from possible bloom material and follow posted guidance.",
-      "limitation": "The state listing does not provide a current sample at this park. The July posting does not determine conditions on the day of a visit.",
-      "sourceUpdatedAt": "2026-07-02"
+        "north-santiam-stayton-riverfront-blooms",
+        "north-santiam-stayton-riverfront-bank-oha-reach-20261213",
+        "north-santiam-stayton-riverfront-bank-bennett-dams-20261213",
+        "north-santiam-stayton-riverfront-bank-stayton-plan-dam-map-20261213",
+        "north-santiam-stayton-riverfront-bank-usgs-two-dams-map-20261213"
+      ]
     },
     "driveMinutes": null,
     "state": "OR",
@@ -153674,6 +153792,2005 @@
             "cape-stock"
           ]
         }
+      ]
+    }
+  },
+  {
+    "id": "small-fry-lake-promontory-youth-bank",
+    "name": "Small Fry Lake · Promontory Park youth bank",
+    "generalAreaName": "Small Fry Lake",
+    "state": "OR",
+    "waterType": "pond",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-13",
+    "waterSpeedNote": "This small pond has no visible through-current at the fishing bank.",
+    "region": "Estacada · Clackamas County",
+    "lat": 45.22197,
+    "lng": -122.24313,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "A small, seasonally stocked youth trout pond at PGE’s Promontory Park.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": 7,
+      "accessEase": null,
+      "waterManageability": 10,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Path sightlines and typical bank use are unknown.",
+      "bankQuantity": "Trees hide the length of the usable public bank.",
+      "bankQuality": "PGE’s photo shows dry grass and a stable rock at water level in one fishable opening.",
+      "accessEase": "The permitted parking-to-pond walk is unverified.",
+      "waterManageability": "This small pond has no visible through-current at the fishing bank.",
+      "scenery": "The pond sits among wooded banks below the park road.",
+      "seasonalProspects": "The regular summer stocking period supports a youth trout fishery. Confirm a current delivery and the public walk to the bank before rating keeper opportunity.",
+      "evidence": "The manager confirms the youth pond and usable grassy bank. The exact parking and entry route remain uncertain."
+    },
+    "sources": [
+      {
+        "id": "small-fry-lake-promontory-youth-bank-source-1",
+        "title": "Promontory Park",
+        "url": "https://portlandgeneral.com/about/parks-campgrounds/promontory-park",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "PGE describes the separate Small Fry pond, its early-summer stocking, age rule, and general park season."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-source-2",
+        "title": "5 activities at 5 parks",
+        "url": "https://portlandgeneral.com/5-activities-at-5-parks",
+        "checkedAt": "2026-12-13",
+        "kind": "photo",
+        "supports": "PGE depicts a youth angler at an ordinary grassy pond bank and identifies May or June as stocking time."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-source-3",
+        "title": "Oregon Sport Fishing Regulations, Willamette Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "Small Fry has all-year trout rules, two per day without a minimum length, and youth-only angling. Park access hours are governed separately."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-source-4",
+        "title": "ODFW fishing opportunities for youth and disabled anglers",
+        "url": "https://myodfw.com/articles/fishing-opportunities-youth-and-disabled-anglers",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Lists Small Fry as a one-acre dedicated youth fishery at Promontory Park."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-source-5",
+        "title": "PGE Promontory Park Campground map",
+        "url": "https://assets.ctfassets.net/416ywc1laqmd/4ZghLXyYMrNZb7HatrErg9/1958d83c8594fe51dffa744a35042723/11284_2024_Parks_Maps_Updates_PRB_Web_Promontory_Park_Campground.pdf",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The inspected map labels overflow campground parking and the reservoir fishing dock. It does not label Small Fry Lake or assign parking to its day-use visitors."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-source-6",
+        "title": "PGE Small Fry Lake ground photograph",
+        "url": "https://images.ctfassets.net/416ywc1laqmd/4jEEOY8SdsBGVyOV4bO6lx/d0a4342712f8e4230c54555e6929c427/C-Promontory-Park-Girl-Fishing.jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "photo",
+        "supports": "The inspected photo shows a dry grassy edge and rock beside quiet water. It gives no identifiable footpath or parking location."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-03-pond-focused",
+        "title": "Oregon 2024 aerial, 03-pond-focused",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13608231.407%2C5656354.993%2C-13607831.407%2C5656654.993&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The isolated pond is in dense shade south of a striped passenger-scale lot and the lower park road. A long paved access is visible. Tree cover prevents following the last steps to the bank."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-recheck-1",
+        "title": "ODFW 2026 Willamette Zone exceptions",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=50",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "Small Fry Lake is open year-round under state fishing rules, with two trout per day, no minimum length, and anglers ages 17 and younger only."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-recheck-2",
+        "title": "ODFW 2027 Willamette Zone exceptions",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=50",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The Small Fry Lake youth, season, and trout limits carry forward in 2027."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-recheck-3",
+        "title": "PGE park rules",
+        "url": "https://assets.ctfassets.net/416ywc1laqmd/7KfGJfPEWdY7p3PLtActVB/defeeaca2f2d3cbdd60f6ac78c9be907/PGE_Parks_and_Recreation_Rules_-_2023_-_FOR_PDF.pdf#page=2",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Names Small Fry Lake Day Use separately. The rules do not identify which lot serves the pond or show the route to the bank."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-oha-current-blooms",
+        "title": "OHA current cyanobacteria records",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked the current map layer for bloom notices covering this access."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-oha-fish-table",
+        "title": "OHA fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "The marked lot next to the pond is not identified as youth day-use parking on the available PGE map.",
+      "fishing": "Tree cover hides the path and the shoreline position shown in PGE’s fishing photo."
+    },
+    "walk": {
+      "minutes": null,
+      "description": "The pond sits down from the park road beside a marked lot. Use the operator’s designated day-use approach when it can be verified."
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-13",
+      "summary": "PGE and ODFW confirm youth bank fishing. The signed visitor lot and continuous walk to the pond still need confirmation.",
+      "sourceIds": [
+        "small-fry-lake-promontory-youth-bank-source-1",
+        "small-fry-lake-promontory-youth-bank-source-2",
+        "small-fry-lake-promontory-youth-bank-source-3",
+        "small-fry-lake-promontory-youth-bank-source-4",
+        "small-fry-lake-promontory-youth-bank-source-5",
+        "small-fry-lake-promontory-youth-bank-source-6",
+        "small-fry-lake-promontory-youth-bank-03-pond-focused"
+      ],
+      "findings": [
+        "PGE identifies a separate public youth trout pond at Promontory Park. Anglers 17 and younger may retain two trout. The general park opens seasonally, and the reservoir fishing dock serves a different waterbody.",
+        "The pond sits down from the park road beside a marked lot. Use the operator’s designated day-use approach when it can be verified.",
+        "The marked lot next to the pond is not identified as youth day-use parking on the available PGE map.",
+        "Tree cover hides the path and the shoreline position shown in PGE’s fishing photo."
+      ],
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false
+    },
+    "availability": {
+      "active": false,
+      "reason": "PGE and ODFW confirm youth bank fishing. The signed visitor lot and continuous walk to the pond still need confirmation.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "sourceUrls": [
+        "https://portlandgeneral.com/about/parks-campgrounds/promontory-park",
+        "https://portlandgeneral.com/5-activities-at-5-parks",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/fishing-opportunities-youth-and-disabled-anglers",
+        "https://assets.ctfassets.net/416ywc1laqmd/4ZghLXyYMrNZb7HatrErg9/1958d83c8594fe51dffa744a35042723/11284_2024_Parks_Maps_Updates_PRB_Web_Promontory_Park_Campground.pdf",
+        "https://images.ctfassets.net/416ywc1laqmd/4jEEOY8SdsBGVyOV4bO6lx/d0a4342712f8e4230c54555e6929c427/C-Promontory-Park-Girl-Fishing.jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13608231.407%2C5656354.993%2C-13607831.407%2C5656654.993&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg"
+      ]
+    },
+    "accessNotes": "PGE and ODFW confirm youth bank fishing. The signed visitor lot and continuous walk to the pond still need confirmation.",
+    "currentStatus": {
+      "label": "Access pending confirmation",
+      "summary": "PGE and ODFW confirm youth bank fishing. The signed visitor lot and continuous walk to the pond still need confirmation.",
+      "checkedAt": "2026-12-13"
+    },
+    "retentionNotes": "Fishing is limited to anglers 17 and younger. Two trout per day with no minimum length under the Small Fry Lake exception.",
+    "seasonNotes": "PGE generally opens Promontory Park from the Friday of Memorial Day weekend through the second full weekend in September. The state’s year-round youth trout rule applies when the park is open. ODFW describes early-summer to mid-September stocking.",
+    "crowdNotes": "The pond is small and serves families, especially near early-summer stocking. The photo shows an open shared bank beside tree cover.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+      "notes": "The isolated pond is in dense shade south of a striped passenger-scale lot and the lower park road. A long paved access is visible. Tree cover prevents following the last steps to the bank.",
+      "sourceIds": [
+        "small-fry-lake-promontory-youth-bank-03-pond-focused",
+        "small-fry-lake-promontory-youth-bank-source-2",
+        "small-fry-lake-promontory-youth-bank-source-6"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "small-fry-lake-promontory-youth-bank-03-pond-focused",
+        "small-fry-lake-promontory-youth-bank-source-2",
+        "small-fry-lake-promontory-youth-bank-source-6"
+      ],
+      "limitations": [
+        "Aerials show physical layout. Ordinary use and screening at the fishing position vary."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "The width and length of the usable public bank are not established.",
+      "physicalSpaceReviewedAt": "2026-12-13"
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "The regular summer stocking period supports a youth trout fishery. Confirm a current delivery and the public walk to the bank before rating keeper opportunity.",
+      "sourceIds": [
+        "small-fry-lake-promontory-youth-bank-source-1",
+        "small-fry-lake-promontory-youth-bank-source-3",
+        "small-fry-lake-promontory-youth-bank-recheck-1",
+        "small-fry-lake-promontory-youth-bank-recheck-2"
+      ],
+      "reviewedAt": "2026-12-13"
+    },
+    "seasonalCheckedAt": "2026-12-13",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm the small pond’s signed visitor parking and the approach past the park-road gates. The overflow lot labeled on the PGE camp map serves a separate part of the park. The striped lot beside the pond is visible but lacks a supported use designation."
+    ],
+    "researchLog": [
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. PGE and ODFW confirm youth bank fishing. The signed visitor lot and continuous walk to the pond still need confirmation."
+    ],
+    "checkedAt": "2026-12-13",
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
+      "limitation": "No recent OHA sample at this small pond was identified. The pond is a separate waterbody from North Fork Reservoir.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
+      "sourceIds": [
+        "small-fry-lake-promontory-youth-bank-oha-current-blooms",
+        "small-fry-lake-promontory-youth-bank-oha-fish-table"
+      ]
+    }
+  },
+  {
+    "id": "north-santiam-fishermens-bend-overlook",
+    "name": "North Santiam River · Fishermen’s Bend fishing overlook",
+    "generalAreaName": "Fishermen’s Bend Recreation Site",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "region": "Mill City · Marion County",
+    "lat": 44.75738,
+    "lng": -122.51957,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "A designated fishing overlook reached from the open River Loop day-use area. BLM charges a vehicle day-use fee.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "Trail and opposite-bank sightlines at the exact overlook remain uncertain.",
+      "bankQuantity": "Evidence identifies a dedicated overlook and leaves its usable length uncertain.",
+      "bankQuality": "Present footing, railing, and room to cast need a current ground view.",
+      "accessEase": "BLM establishes a walking route and leaves the exact current approach distance unclear.",
+      "waterManageability": "The river has visible riffles elsewhere in River Loop. The overlook’s own castable current is unverified.",
+      "scenery": "A wooded river bend and the opposite hillside dominate the view.",
+      "seasonalProspects": "The rules establish seasons on the North Santiam River. Keeper-size catches and the workable position at the overlook are unknown.",
+      "evidence": "Current BLM sites establish the overlook and trail. Current imagery confirms the recreation area and leaves both exact pins uncertain."
+    },
+    "sources": [
+      {
+        "id": "north-santiam-fishermens-bend-overlook-source-1",
+        "title": "Fishermen’s Bend Recreation Site",
+        "url": "https://www.blm.gov/visit/fishermens-bend",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "BLM identifies limited River Loop day use, parking, the overlook, and trails to that overlook."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-source-2",
+        "title": "Fishermen’s Bend expands day-use area",
+        "url": "https://www.blm.gov/press-release/fishermens-bend-expands-day-use-area",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "BLM ties opened parking and picnic areas to the River Loop Trail and Cottonwoods Shelter from June 2023."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-source-3",
+        "title": "Fishermen’s Bend Recreation Site Day Use Pass",
+        "url": "https://www.recreation.gov/activitypass/AP21399",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The federal recreation pass expressly covers trails, picnic areas, boat launch, and access to the North Santiam River overlook."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-source-4",
+        "title": "Fishermen’s Bend Recreation Site Brochure",
+        "url": "https://www.blm.gov/sites/blm.gov/files/documents/files/nwo_fishermensbend_brochure.pdf#page=2",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Labels the accessible fishing and river-viewing area west of the historic camp loop. The depiction predates the fire."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-source-5",
+        "title": "OHA Harmful Algae Bloom Advisories",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Use the named river-reach advisory and its exact upstream/downstream extent when determining whether it reaches this spot."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-source-6",
+        "title": "2026 Oregon Sport Fishing Regulations, Willamette Zone North Fork Santiam",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=49",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The park is on the Stayton-to-Packsaddle section downstream of the Mill City closure. Seasonal hatchery trout and salmon rules apply."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-source-7",
+        "title": "Archived OHA North Fork Santiam cyanobacteria precaution, July 2 2026",
+        "url": "https://dirtywaterwatch.org/event/or-oha-hab-advisories~3A131-20260702T0000/",
+        "checkedAt": "2026-12-13",
+        "kind": "independent",
+        "supports": "The archived agency GIS row states Bennett Dam below Camp Taloali upstream to Big Cliff Reservoir, which contains Fishermen’s Bend. The current OHA index inspection produced inconsistent search and full-page results, so current status requires direct layer readback."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-07-asset-1262",
+        "title": "Oregon 2024 aerial, 07-asset-1262",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13638474.390%2C5582599.040%2C-13637954.390%2C5582967.760&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The open loop, sparse post-fire vegetation, and shelters are recognizable. Trees at the river edge obscure the exact fishing surface."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-07-river-loop-wide",
+        "title": "Oregon 2024 aerial, 07-river-loop-wide",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13639329.672%2C5583180.481%2C-13638509.672%2C5583795.481&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The west bend and old camp approach agree with the pre-fire map. Paired aerials show thin undergrowth after the fire and tree cover over the bank. The open overlook surface cannot be distinguished."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-recheck-1",
+        "title": "OHA July 2 North Santiam River precaution",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/131",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA record 131 places the precaution from Bennett Dam below Camp Taloali upstream to Big Cliff Reservoir. The July 2 record remains marked Precaution and flags exposure for pets."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-recheck-2",
+        "title": "OHA guidance on fish during a bloom",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/faqs.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA recommends avoiding fish caught where a cyanobacteria bloom is present."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-recheck-3",
+        "title": "ODFW Willamette Zone in-season updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The 2026 two-rod validation applies through December 31 where coho retention is open above Willamette Falls, except for sturgeon."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-oha-july-precaution",
+        "title": "OHA North Santiam River precaution",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/131",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA record 131 places the precaution from Bennett Dam below Camp Taloali upstream to Big Cliff Reservoir. The July 2 record remains marked Precaution and flags exposure for pets."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-oha-bloom-guidance",
+        "title": "OHA cyanobacteria and fishing guidance",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/faqs.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA advises avoiding fish caught in areas with an active bloom."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "The current BLM notice identifies River Loop day-use parking. Individual visitor stalls are difficult to distinguish from former campground spurs in the aerial.",
+      "fishing": "The public trail to the overlook is open. Vegetation hides the precise platform footprint at the turn in the river."
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Follow open River Loop signs for the fishing overlook. BLM currently limits day use to River Loop and its open trails."
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-13",
+      "summary": "BLM confirms day-use parking and a trail to the fishing overlook. The exact open visitor stall and present fishing position still need confirmation.",
+      "sourceIds": [
+        "north-santiam-fishermens-bend-overlook-source-1",
+        "north-santiam-fishermens-bend-overlook-source-2",
+        "north-santiam-fishermens-bend-overlook-source-3",
+        "north-santiam-fishermens-bend-overlook-source-4",
+        "north-santiam-fishermens-bend-overlook-source-5",
+        "north-santiam-fishermens-bend-overlook-source-6",
+        "north-santiam-fishermens-bend-overlook-source-7",
+        "north-santiam-fishermens-bend-overlook-07-asset-1262",
+        "north-santiam-fishermens-bend-overlook-07-river-loop-wide"
+      ],
+      "findings": [
+        "BLM confirms limited fee day use, visitor parking, open trails leading to a designated fishing overlook, and a separate boat launch. The older site map depicts an accessible fishing/viewing facility.",
+        "Follow open River Loop signs for the fishing overlook. BLM currently limits day use to River Loop and its open trails.",
+        "The current BLM notice identifies River Loop day-use parking. Individual visitor stalls are difficult to distinguish from former campground spurs in the aerial.",
+        "The public trail to the overlook is open. Vegetation hides the precise platform footprint at the turn in the river."
+      ],
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false
+    },
+    "availability": {
+      "active": false,
+      "reason": "BLM confirms day-use parking and a trail to the fishing overlook. The exact open visitor stall and present fishing position still need confirmation.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/fishermens-bend",
+        "https://www.blm.gov/press-release/fishermens-bend-expands-day-use-area",
+        "https://www.recreation.gov/activitypass/AP21399",
+        "https://www.blm.gov/sites/blm.gov/files/documents/files/nwo_fishermensbend_brochure.pdf#page=2",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=49",
+        "https://dirtywaterwatch.org/event/or-oha-hab-advisories~3A131-20260702T0000/",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13638474.390%2C5582599.040%2C-13637954.390%2C5582967.760&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13639329.672%2C5583180.481%2C-13638509.672%2C5583795.481&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg"
+      ]
+    },
+    "accessNotes": "BLM confirms day-use parking and a trail to the fishing overlook. The exact open visitor stall and present fishing position still need confirmation.",
+    "currentStatus": {
+      "label": "Access pending confirmation",
+      "summary": "BLM confirms day-use parking and a trail to the fishing overlook. The exact open visitor stall and present fishing position still need confirmation.",
+      "checkedAt": "2026-12-13"
+    },
+    "retentionNotes": "The North Santiam River at Fishermen’s Bend is below the marked Mill City closure. Under the 2026 rules, keep up to five hatchery trout per day May 22 through October 31, with no minimum length. Coho and hatchery Chinook are open January 1 through August 31 and October 15 through December 31. Hatchery steelhead are open year-round, wild steelhead in July and August, and bait April 22 through October 31. Follow in-season rules and OHA bloom guidance.",
+    "seasonNotes": "Trout retention closes after October 31. The December coho and hatchery Chinook openings establish which fish can be kept. Keeper-size catches at this overlook remain unverified.",
+    "crowdNotes": "A signed overlook can concentrate anglers and other day visitors. Its near-bank sightlines and usable footprint remain obscured.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+      "notes": "The open loop, sparse post-fire vegetation, and shelters are recognizable. Trees at the river edge obscure the exact fishing surface. The west bend and old camp approach agree with the pre-fire map. Paired aerials show thin undergrowth after the fire and tree cover over the bank. The open overlook surface cannot be distinguished.",
+      "sourceIds": [
+        "north-santiam-fishermens-bend-overlook-07-asset-1262",
+        "north-santiam-fishermens-bend-overlook-07-river-loop-wide"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "north-santiam-fishermens-bend-overlook-07-asset-1262",
+        "north-santiam-fishermens-bend-overlook-07-river-loop-wide"
+      ],
+      "limitations": [
+        "Aerials show physical layout. Ordinary use and screening at the fishing position vary."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "The present overlook footprint and room for two anglers are unverified.",
+      "physicalSpaceReviewedAt": "2026-12-13"
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "The rules establish seasons on the North Santiam River. Keeper-size catches and the workable position at the overlook are unknown.",
+      "sourceIds": [
+        "north-santiam-fishermens-bend-overlook-source-6",
+        "north-santiam-fishermens-bend-overlook-recheck-3"
+      ],
+      "reviewedAt": "2026-12-13"
+    },
+    "seasonalCheckedAt": "2026-12-13",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Match authorized open River Loop parking and the overlook’s present footing and casting space to current signs or a ground view."
+    ],
+    "researchLog": [
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. BLM confirms day-use parking and a trail to the fishing overlook. The exact open visitor stall and present fishing position still need confirmation."
+    ],
+    "checkedAt": "2026-12-13",
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "caution",
+      "summary": "Oregon Health Authority’s July 2 cyanobacteria precaution remains in effect for this North Santiam River reach. Keep pets away from bloom material and release fish caught where a bloom is present.",
+      "limitation": "The agency record covers the named river reach. The presence of a bloom at this bank on the day of a visit remains unknown.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check whether OHA has lifted or changed the North Santiam River precaution.",
+      "sourceIds": [
+        "north-santiam-fishermens-bend-overlook-oha-july-precaution",
+        "north-santiam-fishermens-bend-overlook-oha-bloom-guidance"
+      ],
+      "sourceUpdatedAt": "2026-07-02"
+    }
+  },
+  {
+    "id": "cathedral-park-upstream-fishing-pier",
+    "name": "Willamette River · Cathedral Park upstream fishing pier",
+    "generalAreaName": "Cathedral Park upstream fishing pier",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "region": "North Portland · Multnomah County",
+    "lat": 45.58582,
+    "lng": -122.76224,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "crappie"
+    ],
+    "description": "A shared fishing and light-watercraft pier upstream of the St. Johns Bridge. Bridge work is underway near North Crawford Street.",
+    "scores": {
+      "seclusion": 2,
+      "bankQuantity": 4,
+      "bankQuality": 6,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "The pier extends into open water in view of park paths, bridge users, and other people on the deck.",
+      "bankQuantity": "The public deck offers a limited length of casting edge shared with other visitors.",
+      "bankQuality": "The floating surface is level. Railings and other visitors constrain casts.",
+      "accessEase": "Construction detours from passenger parking are unresolved.",
+      "waterManageability": "Wake and current vary by side of the pier. Available inspection does not establish ordinary casting control for a workable station.",
+      "scenery": "The bridge, forested opposite hillside, and open river frame the deck.",
+      "seasonalProspects": "Regional spring Chinook and warm-season black crappie evidence does not establish current keeper-size catches from this pier. Resident-fish meal limits apply year-round.",
+      "evidence": "City rules, an aerial, and a ground photo establish the fishing deck. The current pedestrian route is uncertain."
+    },
+    "sources": [
+      {
+        "id": "cathedral-park-upstream-fishing-pier-source-1",
+        "title": "Fishing in Portland Parks",
+        "url": "https://www.portland.gov/parks/fishing-portland-parks",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Names the upstream fishing and light-watercraft pier."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-source-2",
+        "title": "Cathedral Park",
+        "url": "https://www.portland.gov/parks/cathedral-park",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "City park status and the signed path detours during St. Johns Bridge repair; the park remains open overall."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-source-3",
+        "title": "Cathedral Park area map",
+        "url": "https://www.portland.gov/documents/pprparkareamapcathedralparkpdf/download#page=1",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "City recreation map locates N Crawford Street, park paths, and lot areas. The base map predates current fenced work."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-source-4",
+        "title": "St. Johns Bridge Repair construction postcard",
+        "url": "https://www.oregon.gov/odot/Projects/Project%20Documents/SJB%20Work%20Resumes%20Postcard%20WEB%20%282024%29.pdf#page=1",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The December 2026 to March 2027 footprint includes bridge columns on both sides of N Crawford. Park wayfinding can change."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-source-5",
+        "title": "River fest celebrates opening of new dock at Portland’s Cathedral Park",
+        "url": "https://www.opb.org/article/2024/06/30/cathedral-park-new-dock-swimming-celebration/",
+        "checkedAt": "2026-12-13",
+        "kind": "photo",
+        "supports": "Ground photos show the shared deck upstream of the bridge and its gangway from park land."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-source-6",
+        "title": "OHA Lower Willamette Fish Advisory",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/lower-willamette-fish-advisory.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Portland Harbor resident fish consumption advice differs by species, including a do-not-eat recommendation for smallmouth bass."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-source-7",
+        "title": "Portland Parking Guide for Parks, Cathedral Park Boat Ramp",
+        "url": "https://www.portland.gov/parks/parking-guide",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The City distinguishes the free lot by the boat ramp and the free dog off-leash area lot on North Crawford from paid trailer rows. It does not map a current walk to the pier."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-10-pier-approach",
+        "title": "Oregon 2024 aerial, 10-pier-approach",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13666352.287%2C5714316.457%2C-13665922.287%2C5714638.957&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The earlier frame centers the boat launch, boarding lanes, and long trailer stall area. The upstream/south fishing deck needs the park jetty frame for a safe coordinate."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-10-fishing-deck-focused",
+        "title": "Oregon 2024 aerial, 10-fishing-deck-focused",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13666024.554%2C5714227.271%2C-13665704.554%2C5714467.271&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The bridge-side frame separates the target deck from the boat launch. The deck begins just beyond the southern edge of this frame."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-10-pin-upper-dock",
+        "title": "Oregon 2024 aerial, 10-pin-upper-dock",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13665948.694%2C5714148.246%2C-13665733.694%2C5714309.496&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The approach frame shows the complete angled float upstream of the bridge and the gangway to park land. The originally centered point was open water."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-10-pin-verified-deck",
+        "title": "Oregon 2024 aerial, 10-pin-verified-deck",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13665879.369%2C5714184.276%2C-13665779.369%2C5714259.276&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "An independent centered export verifies the recomputed point squarely on the wide outer float, away from the narrow gangway."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-recheck-1",
+        "title": "ODFW 2026 lower Willamette rules",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=50",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The annual rule opens the mainstem below Willamette Falls year-round for hatchery salmon and hatchery steelhead."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-recheck-2",
+        "title": "OHA fish consumption advisory table",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "The lower Willamette PCB advisory covers Cathedral Park. The mercury guidance limits resident fish separately for young children and people who are pregnant, may become pregnant, or are nursing."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-recheck-3",
+        "title": "OHA Portland Willamette bloom record",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/138",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "OHA marked the Portland-reach cyanobacteria precaution lifted. Fish consumption advice remains current."
+      }
+    ],
+    "parking": null,
+    "fishing": {
+      "lat": 45.585811,
+      "lng": -122.7622339,
+      "label": "Cathedral Park upstream fishing pier",
+      "confidence": "Approximate, imagery-supported",
+      "notes": "The coordinate is on the designated outer float. The current construction detour must be verified before using the route.",
+      "sourceIds": [
+        "cathedral-park-upstream-fishing-pier-10-pin-verified-deck",
+        "cathedral-park-upstream-fishing-pier-source-1"
+      ]
+    },
+    "pinGaps": {
+      "parking": "Portland names free passenger-car lots by the ramp and North Crawford. The current work-zone approach still needs a signed match."
+    },
+    "walk": {
+      "minutes": null,
+      "description": "An aluminum gangway connects the pier to park land. Verify the open walk past the bridge work before visiting."
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-13",
+      "summary": "Portland designates fishing on the pier. The continuous walk from a public car lot during bridge work needs current confirmation.",
+      "sourceIds": [
+        "cathedral-park-upstream-fishing-pier-source-1",
+        "cathedral-park-upstream-fishing-pier-source-2",
+        "cathedral-park-upstream-fishing-pier-source-3",
+        "cathedral-park-upstream-fishing-pier-source-4",
+        "cathedral-park-upstream-fishing-pier-source-5",
+        "cathedral-park-upstream-fishing-pier-source-7",
+        "cathedral-park-upstream-fishing-pier-10-pier-approach",
+        "cathedral-park-upstream-fishing-pier-10-fishing-deck-focused",
+        "cathedral-park-upstream-fishing-pier-10-pin-upper-dock",
+        "cathedral-park-upstream-fishing-pier-10-pin-verified-deck"
+      ],
+      "findings": [
+        "Portland designates the upstream pier for both fishing and light watercraft. The city names two free passenger lots. ODOT documents December through March bridge work near North Crawford Street. The upstream deck is separate from the cataloged downstream bank.",
+        "An aluminum gangway connects the pier to park land. Verify the open walk past the bridge work before visiting.",
+        "Portland names free passenger-car lots by the ramp and North Crawford. The current work-zone approach still needs a signed match."
+      ],
+      "parkingVerified": false,
+      "fishingVerified": true,
+      "routeVerified": false
+    },
+    "availability": {
+      "active": false,
+      "reason": "Portland designates fishing on the pier. The continuous walk from a public car lot during bridge work needs current confirmation.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "sourceUrls": [
+        "https://www.portland.gov/parks/fishing-portland-parks",
+        "https://www.portland.gov/parks/cathedral-park",
+        "https://www.portland.gov/documents/pprparkareamapcathedralparkpdf/download#page=1",
+        "https://www.oregon.gov/odot/Projects/Project%20Documents/SJB%20Work%20Resumes%20Postcard%20WEB%20%282024%29.pdf#page=1",
+        "https://www.opb.org/article/2024/06/30/cathedral-park-new-dock-swimming-celebration/",
+        "https://www.portland.gov/parks/parking-guide",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13666352.287%2C5714316.457%2C-13665922.287%2C5714638.957&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13666024.554%2C5714227.271%2C-13665704.554%2C5714467.271&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13665948.694%2C5714148.246%2C-13665733.694%2C5714309.496&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13665879.369%2C5714184.276%2C-13665779.369%2C5714259.276&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg"
+      ]
+    },
+    "accessNotes": "Portland designates fishing on the pier. The continuous walk from a public car lot during bridge work needs current confirmation.",
+    "currentStatus": {
+      "label": "Access pending confirmation",
+      "summary": "Portland designates fishing on the pier. The continuous walk from a public car lot during bridge work needs current confirmation.",
+      "checkedAt": "2026-12-13"
+    },
+    "retentionNotes": "The 2026 lower Willamette exception allows hatchery salmon and hatchery steelhead year-round, subject to in-season limits. Follow OHA’s meal guidance for black crappie. OHA advises avoiding the other resident fish covered by the PCB advisory.",
+    "seasonNotes": "The lower Willamette has a spring Chinook fishery. The city designates fishing on this shared pier. A usable walk from parking during construction still needs confirmation.",
+    "crowdNotes": "The same exposed deck attracts fishing, swimming, and short craft. Peak warm-weather use can make casting difficult.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+      "notes": "The earlier frame centers the boat launch, boarding lanes, and long trailer stall area. The upstream/south fishing deck needs the park jetty frame for a safe coordinate. The bridge-side frame separates the target deck from the boat launch. The deck begins just beyond the southern edge of this frame. The approach frame shows the complete angled float upstream of the bridge and the gangway to park land. The originally centered point was open water. An independent centered export verifies the recomputed point squarely on the wide outer float, away from the narrow gangway.",
+      "sourceIds": [
+        "cathedral-park-upstream-fishing-pier-10-pier-approach",
+        "cathedral-park-upstream-fishing-pier-10-fishing-deck-focused",
+        "cathedral-park-upstream-fishing-pier-10-pin-upper-dock",
+        "cathedral-park-upstream-fishing-pier-10-pin-verified-deck",
+        "cathedral-park-upstream-fishing-pier-source-5"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "cathedral-park-upstream-fishing-pier-10-pier-approach",
+        "cathedral-park-upstream-fishing-pier-10-fishing-deck-focused",
+        "cathedral-park-upstream-fishing-pier-10-pin-upper-dock",
+        "cathedral-park-upstream-fishing-pier-10-pin-verified-deck",
+        "cathedral-park-upstream-fishing-pier-source-5"
+      ],
+      "limitations": [
+        "Aerials show physical layout. Ordinary use and screening at the fishing position vary."
+      ],
+      "physicalSpaceScore": 3,
+      "physicalSpaceReason": "A narrow shared deck constrains angler separation when swimmers, watercraft, or other anglers are using it.",
+      "physicalSpaceReviewedAt": "2026-12-13"
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Regional spring Chinook and warm-season black crappie evidence does not establish current keeper-size catches from this pier. Resident-fish meal limits apply year-round.",
+      "sourceIds": [
+        "cathedral-park-upstream-fishing-pier-recheck-1",
+        "cathedral-park-upstream-fishing-pier-source-6"
+      ],
+      "reviewedAt": "2026-12-13"
+    },
+    "seasonalCheckedAt": "2026-12-13",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Verify which free lot currently serves the upstream pier and trace the open walk around work fencing."
+    ],
+    "researchLog": [
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. Portland designates fishing on the pier. The continuous walk from a public car lot during bridge work needs current confirmation."
+    ],
+    "checkedAt": "2026-12-13",
+    "waterQuality": {
+      "category": "fish-consumption",
+      "status": "active",
+      "summary": "OHA recommends at most two whole-fish or four fillet-only black crappie meals per month under its PCB advisory. Avoid other resident fish covered by that advisory. The mercury limit is one resident-fish meal per month for children under six and people who are pregnant, may become pregnant, or are nursing.",
+      "limitation": "Migratory salmon and steelhead are outside the resident-fish advisories. OHA lifted the Portland-reach bloom precaution in October 2026.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check OHA’s lower Willamette meal guidance and any new bloom notices.",
+      "sourceIds": [
+        "cathedral-park-upstream-fishing-pier-source-6",
+        "cathedral-park-upstream-fishing-pier-recheck-2",
+        "cathedral-park-upstream-fishing-pier-recheck-3"
+      ]
+    }
+  },
+  {
+    "id": "columbia-tanner-creek-fishing-area",
+    "name": "Columbia River · Tanner Creek fishing area",
+    "generalAreaName": "Tanner Creek Fishing Area",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [
+      "fast"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-13",
+    "waterSpeedNote": "The mainstem below the dam shows strong flow and turbulence beside the approach. Near-mouth pockets can differ.",
+    "region": "Bonneville · Multnomah County",
+    "lat": 45.63262,
+    "lng": -121.96119,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "A Corps-managed gravel bank near Tanner Creek’s mouth. Two paths lead down from the visitor lot. Marked seasonal closures affect the water off the mouth.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": 5,
+      "bankQuality": null,
+      "accessEase": 6,
+      "waterManageability": 3,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "The gravel shore is exposed to passing anglers and boats. Trees screen parts of the approach.",
+      "bankQuantity": "Aerials show gravel openings on the Tanner side. Usable length varies with flow and the marked fishing limits.",
+      "bankQuality": "The exact bankside footing and overhead space have not been checked from ground level.",
+      "accessEase": "The visitor lot is close to the bank. The Corps identifies two trails down the slope.",
+      "waterManageability": "The mainstem below the dam shows strong flow and turbulence beside the approach. Near-mouth pockets can differ.",
+      "scenery": "The Columbia Gorge and dam tailwater are visible from an open shore.",
+      "seasonalProspects": "In-season rules confirm legal hatchery coho opportunity outside marked restrictions. The December report gives no recent Tanner Creek bank catch evidence.",
+      "evidence": "The managing agency establishes the lot and trails, and the state defines the relevant fishing closure. Exact marker and stance locations need ground confirmation."
+    },
+    "sources": [
+      {
+        "id": "columbia-tanner-creek-fishing-area-source-1",
+        "title": "U.S. Army Corps Columbia River Recreation",
+        "url": "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The indexed manager text lists March through September Tanner Creek hours and describes public recreation on Bradford Island. The public web opener could not fetch the page directly."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-source-2",
+        "title": "Bonneville Dam Area, Washington and Oregon",
+        "url": "https://usace.contentdm.oclc.org/digital/api/collection/p16021coll11/id/425/download#page=9",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Shows the dam and recreational fishing areas in relation to the islands and land approaches."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-source-3",
+        "title": "Oregon Columbia River Zone regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "Use the in-water Tanner Creek seasonal boundary and separate permanent Bradford Island marker lines. Several nearby listed restrictions apply to selected species or methods only."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-source-4",
+        "title": "OHA Bradford Island Superfund Site",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/TRACKINGASSESSMENT/ENVIRONMENTALHEALTHASSESSMENT/Pages/Bradford-Island-Superfund-Site.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Describes contamination and advice against eating resident fish in the affected reach. Such advice does not independently establish the legal status of migratory salmon fishing."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-source-5",
+        "title": "U.S. Army Corps Columbia River Recreation, Bonneville Lock & Dam",
+        "url": "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "A direct HTTPS fetch reopened the manager text. Tanner has two trails from the public lot and published hours throughout the year. Bradford has a separate signed approach via the guard station and closes Thanksgiving and December 24 through January 1."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-source-6",
+        "title": "OHA Bonneville Dam Fish Advisory",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/bonneville.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "The resident-fish advisory details the Bradford Island-to-Ruckel Creek reach and exempts salmon, steelhead, and shad from that particular advisory. It cannot be extended downstream to Tanner Creek from this wording."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-13-island",
+        "title": "Oregon 2024 aerial, 13-island",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13575937.277%2C5722936.074%2C-13575287.277%2C5723423.574&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "Rock armor fronts the island tip and utility grounds. Visible tracks and utility fencing do not identify authorized public passage."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-13-mouth-focused",
+        "title": "Oregon 2024 aerial, 13-mouth-focused",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13576901.977%2C5721463.813%2C-13576351.977%2C5721876.313&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The correctly centered image shows the Tanner Creek mouth, the separate toe of the opposite riprap, a striped lot by restrooms, and open gravel along the nearer left bank. Tree cover and lighting obscure the final descents. The downstream mainstem zone must be distinguished from Tanner Creek tributary water."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot",
+        "title": "Oregon 2024 aerial, 13-pin-dayuse-lot",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13576739.677%2C5721503.863%2C-13576639.677%2C5721578.863&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The centered view shows the coordinate in the paved public lot beside striped passenger stalls and the park landscape."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-recheck-1",
+        "title": "ODFW 2026 Columbia mainstem exceptions",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=76",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The river is closed from 150 feet above to 450 feet below the mouth of Tanner Creek out to midriver August 16 through October 15. Bradford and Robins islands have separate marked bank restrictions."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-recheck-2",
+        "title": "ODFW 2027 Columbia mainstem exceptions",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=76",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "Retains the August 16 through October 15 Tanner mainstem closure and the separate Bradford and Robins bank restrictions."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-recheck-3",
+        "title": "ODFW 2026 Tanner Creek tributary exception",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=77",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The creek mouth to the mainline railroad bridge follows adjacent Columbia salmon and steelhead seasons with an August 16 through November 30 closure and no wild coho retention."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-recheck-4",
+        "title": "ODFW Columbia in-season limits",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "November 1 through December 31 below Bonneville allows two adult hatchery coho or hatchery steelhead combined. All Chinook must be released."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-recheck-5",
+        "title": "ODFW December 10 Columbia fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/columbia-zone",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The lower Columbia creel program ended for the winter. The report gives no new shore-catch evidence specific to Tanner Creek."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-oha-current-blooms",
+        "title": "OHA current cyanobacteria records",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked the current map layer for bloom notices covering this access."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-oha-fish-table",
+        "title": "OHA fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+      }
+    ],
+    "parking": {
+      "lat": 45.6318088,
+      "lng": -121.9614784,
+      "label": "Tanner Creek Fishing Area lot",
+      "confidence": "Approximate, imagery-supported",
+      "notes": "Use the marked passenger lot at the public fishing area near the restrooms. The Corps identifies two trails from this lot.",
+      "sourceIds": [
+        "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot",
+        "columbia-tanner-creek-fishing-area-source-5"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Water level changes the exposed gravel. Verify the posted seasonal markers and exact footing before placing a fishing coordinate."
+    },
+    "walk": {
+      "minutes": null,
+      "description": "The Corps identifies two descents from the marked visitor lot to the fishing area. Follow current posted directions beside Tanner Creek."
+    },
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-12-13",
+      "summary": "Two Army Corps paths reach the fishing shore from the public lot. The exact dry casting point depends on the posted markers and river level.",
+      "sourceIds": [
+        "columbia-tanner-creek-fishing-area-source-1",
+        "columbia-tanner-creek-fishing-area-source-2",
+        "columbia-tanner-creek-fishing-area-source-3",
+        "columbia-tanner-creek-fishing-area-source-5",
+        "columbia-tanner-creek-fishing-area-13-island",
+        "columbia-tanner-creek-fishing-area-13-mouth-focused",
+        "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot"
+      ],
+      "findings": [
+        "The Army Corps designates a Tanner Creek fishing area with a public parking lot, restrooms, year-round hours that vary seasonally, and two trails down to the bank. The Corps separately designates Bradford Island shore fishing with steep banks and holiday closures. Exact Bradford fishing and parking positions remain unresolved.",
+        "The Corps identifies two descents from the marked visitor lot to the fishing area. Follow current posted directions beside Tanner Creek.",
+        "Water level changes the exposed gravel. Verify the posted seasonal markers and exact footing before placing a fishing coordinate."
+      ],
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": true
+    },
+    "availability": {
+      "active": true,
+      "reason": "Two Army Corps paths reach the fishing shore from the public lot. The exact dry casting point depends on the posted markers and river level.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://usace.contentdm.oclc.org/digital/api/collection/p16021coll11/id/425/download#page=9",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13575937.277%2C5722936.074%2C-13575287.277%2C5723423.574&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13576901.977%2C5721463.813%2C-13576351.977%2C5721876.313&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13576739.677%2C5721503.863%2C-13576639.677%2C5721578.863&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg"
+      ]
+    },
+    "accessNotes": "Two Army Corps paths reach the fishing shore from the public lot. The exact dry casting point depends on the posted markers and river level.",
+    "currentStatus": {
+      "label": "Access documented",
+      "summary": "Two Army Corps paths reach the fishing shore from the public lot. The exact dry casting point depends on the posted markers and river level.",
+      "checkedAt": "2026-12-13"
+    },
+    "retentionNotes": "This Oregon bank faces the Columbia mainstem below Bonneville. November 1 through December 31, 2026, the combined adult limit is two hatchery coho or hatchery steelhead, and all Chinook must be released. Oregon bank licensing, a Columbia River Basin Endorsement, and barbless hooks apply for salmon and steelhead.",
+    "seasonNotes": "The 2026 and 2027 rules close mainstem water from 150 feet above to 450 feet below the creek mouth out to midriver August 16 through October 15. Lower Tanner Creek itself closes August 16 through November 30 and prohibits keeping wild coho. Check the markers before casting.",
+    "crowdNotes": "The mouth has open sightlines from the trails and river. Present visitor traffic and usable bank length change with the river and season.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+      "notes": "The close aerial shows a striped passenger lot, restrooms, and open gravel beside the creek mouth. The Corps confirms two paths down to this shore. Shade obscures the final descent, and the fishing markers are unreadable.",
+      "sourceIds": [
+        "columbia-tanner-creek-fishing-area-13-island",
+        "columbia-tanner-creek-fishing-area-13-mouth-focused",
+        "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "columbia-tanner-creek-fishing-area-13-island",
+        "columbia-tanner-creek-fishing-area-13-mouth-focused",
+        "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot"
+      ],
+      "limitations": [
+        "Aerials show physical layout. Ordinary use and screening at the fishing position vary."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Available width and dry separation change with water levels and the shore area in use.",
+      "physicalSpaceReviewedAt": "2026-12-13"
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "In-season rules confirm legal hatchery coho opportunity outside marked restrictions. The December report gives no recent Tanner Creek bank catch evidence.",
+      "sourceIds": [
+        "columbia-tanner-creek-fishing-area-recheck-1",
+        "columbia-tanner-creek-fishing-area-recheck-2",
+        "columbia-tanner-creek-fishing-area-recheck-3",
+        "columbia-tanner-creek-fishing-area-recheck-4",
+        "columbia-tanner-creek-fishing-area-recheck-5"
+      ],
+      "reviewedAt": "2026-12-13"
+    },
+    "seasonalCheckedAt": "2026-12-13",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Identify the Tanner fishing markers and a dry stance at ordinary flow. At Bradford Island, verify parking, the walking route, and a dry cast outside the side-specific marked closures."
+    ],
+    "researchLog": [
+      "2026-12-13: Confirmed the Army Corps lot and both trails. The exact casting point still needs a marker and footing check."
+    ],
+    "checkedAt": "2026-12-13",
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
+      "limitation": "OHA’s Bonneville PCB advisory covers resident fish from Bradford Island one mile upstream to Ruckel Creek. Tanner Creek is on the downstream Oregon mainland.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
+      "sourceIds": [
+        "columbia-tanner-creek-fishing-area-oha-current-blooms",
+        "columbia-tanner-creek-fishing-area-oha-fish-table",
+        "columbia-tanner-creek-fishing-area-source-6"
+      ]
+    }
+  },
+  {
+    "id": "john-day-clatsop-county-park-fishing-dock",
+    "name": "John Day River · Clatsop County Park fishing dock",
+    "generalAreaName": "John Day County Park",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "region": "Astoria · Clatsop County",
+    "lat": 46.17795,
+    "lng": -123.75108,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "A county fishing and transit dock on the lower John Day River east of Astoria. Launch traffic shares the approach.",
+    "scores": {
+      "seclusion": 2,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 6,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "The dock and narrow margin are in plain view from parking and boat traffic.",
+      "bankQuantity": "The small dock is shared with boat traffic. The length of edge available for casting is unknown.",
+      "bankQuality": "The transiting boat lane leaves the usable position unsettled.",
+      "accessEase": "The public lot is nearby and the last cast approach remains unresolved.",
+      "waterManageability": "Tide influences this side channel. The ordinary current at the lawful casting edge is unknown.",
+      "scenery": "Open tidal water and a wooded far bank face the developed launch.",
+      "seasonalProspects": "The state provides a year-round hatchery opening. The exact casting space and keeper opportunity from the county dock still need confirmation.",
+      "evidence": "County sources and imagery establish the public facility. Posted signs or a manager map could identify the casting area."
+    },
+    "sources": [
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-source-1",
+        "title": "Clatsop County Recreational Lands Master Plan, county facilities table",
+        "url": "https://www.clatsopcounty.gov/media/11356#page=5",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The county inventory checks fishing area, fishing/transit dock, paved parking, and fee day use."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-source-2",
+        "title": "Clatsop County Recreational Lands Master Plan, John Day County Park",
+        "url": "https://www.clatsopcounty.gov/media/11356#page=20",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Names county taxlots and describes the 54/58-acre park and river frontage. The facility description notes the heavily used ramp and existing dock functions."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-source-3",
+        "title": "John Day Boat Ramp",
+        "url": "https://www.estuarypartnership.org/locations/launch-point/john-day-boat-ramp",
+        "checkedAt": "2026-12-13",
+        "kind": "independent",
+        "supports": "Regional water trail distinguishes the public lot, dock, tidal channel, and potential parking congestion."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-source-4",
+        "title": "Oregon State Marine Board Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/870",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The state boating point corresponds to the park ramp in Clatsop County."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-source-5",
+        "title": "Oregon Sport Fishing Regulations, Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The Clatsop County John Day River entry identifies fisheries for hatchery Chinook and hatchery steelhead and allows bait under the listed rules."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-24-asset-870",
+        "title": "Oregon 2024 aerial, 24-asset-870",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13776132.120%2C5808714.940%2C-13775612.120%2C5809083.660&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "Paved parking on both sides of the entrance drive surrounds a single long dock beside the ramp. The opposite bank has no land connection from the lot. A narrow grass strip near the dock abuts the active lane."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-24-pin-car-lot",
+        "title": "Oregon 2024 aerial, 24-pin-car-lot",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13776084.720%2C5808887.920%2C-13775976.720%2C5808968.920&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The centered frame shows shorter striped car stalls including an accessible bay near the restroom/entrance loop, separate from adjacent trailer lanes."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-recheck-1",
+        "title": "ODFW 2026 Clatsop County John Day River exception",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=30",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The Northwest Zone exception opens hatchery Chinook and hatchery steelhead year-round and allows bait."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-recheck-2",
+        "title": "Clatsop County park passes",
+        "url": "https://www.clatsopcounty.gov/561/Parks",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The county names John Day as a day-use pass location."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-oha-current-blooms",
+        "title": "OHA current cyanobacteria records",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked the current map layer for bloom notices covering this access."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-oha-fish-table",
+        "title": "OHA fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+      }
+    ],
+    "parking": {
+      "lat": 46.1780532,
+      "lng": -123.7521895,
+      "label": "John Day County Park passenger parking",
+      "confidence": "Approximate, imagery-supported",
+      "notes": "The short striped stalls near the restroom are separate from the trailer rows. A county day-use parking fee applies.",
+      "sourceIds": [
+        "john-day-clatsop-county-park-fishing-dock-24-pin-car-lot",
+        "john-day-clatsop-county-park-fishing-dock-source-1"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "The county lists a fishing and transit dock. Verify where anglers may stand clear of launch and mooring traffic before placing the fishing pin."
+    },
+    "walk": {
+      "minutes": null,
+      "description": "The paved visitor lot is next to the public boating facility. The shared dock approach passes an active launch."
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-13",
+      "summary": "Clatsop County documents fishing and public passenger parking. A current posted casting area clear of boat boarding still needs confirmation.",
+      "sourceIds": [
+        "john-day-clatsop-county-park-fishing-dock-source-1",
+        "john-day-clatsop-county-park-fishing-dock-source-2",
+        "john-day-clatsop-county-park-fishing-dock-source-3",
+        "john-day-clatsop-county-park-fishing-dock-source-4",
+        "john-day-clatsop-county-park-fishing-dock-source-5",
+        "john-day-clatsop-county-park-fishing-dock-24-asset-870",
+        "john-day-clatsop-county-park-fishing-dock-24-pin-car-lot"
+      ],
+      "findings": [
+        "Clatsop County specifically lists a fishing/transit dock and fishing area at the John Day County Park beside US 30. The park’s paved fee lot and marine launch serve a lower tributary of the Columbia, distinct from eastern Oregon’s John Day River.",
+        "The paved visitor lot is next to the public boating facility. The shared dock approach passes an active launch.",
+        "The county lists a fishing and transit dock. Verify where anglers may stand clear of launch and mooring traffic before placing the fishing pin."
+      ],
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false
+    },
+    "availability": {
+      "active": false,
+      "reason": "Clatsop County documents fishing and public passenger parking. A current posted casting area clear of boat boarding still needs confirmation.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "sourceUrls": [
+        "https://www.clatsopcounty.gov/media/11356#page=5",
+        "https://www.clatsopcounty.gov/media/11356#page=20",
+        "https://www.estuarypartnership.org/locations/launch-point/john-day-boat-ramp",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/870",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13776132.120%2C5808714.940%2C-13775612.120%2C5809083.660&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13776084.720%2C5808887.920%2C-13775976.720%2C5808968.920&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg"
+      ]
+    },
+    "accessNotes": "Clatsop County documents fishing and public passenger parking. A current posted casting area clear of boat boarding still needs confirmation.",
+    "currentStatus": {
+      "label": "Access pending confirmation",
+      "summary": "Clatsop County documents fishing and public passenger parking. A current posted casting area clear of boat boarding still needs confirmation.",
+      "checkedAt": "2026-12-13"
+    },
+    "retentionNotes": "The Oregon Northwest Zone Clatsop County John Day River exception allows hatchery Chinook and hatchery steelhead year-round. Bait is allowed. The Columbia River Basin Endorsement applies for these fish.",
+    "seasonNotes": "The hatchery openings are year-round. No recent report establishes keeper salmon from the county dock.",
+    "crowdNotes": "The paved lot can fill during fishing season. Dock users are exposed to people boarding boats and walking along the lot.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+      "notes": "Paved parking on both sides of the entrance drive surrounds a single long dock beside the ramp. The opposite bank has no land connection from the lot. A narrow grass strip near the dock abuts the active lane. The centered frame shows shorter striped car stalls including an accessible bay near the restroom/entrance loop, separate from adjacent trailer lanes.",
+      "sourceIds": [
+        "john-day-clatsop-county-park-fishing-dock-24-asset-870",
+        "john-day-clatsop-county-park-fishing-dock-24-pin-car-lot"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "john-day-clatsop-county-park-fishing-dock-24-asset-870",
+        "john-day-clatsop-county-park-fishing-dock-24-pin-car-lot"
+      ],
+      "limitations": [
+        "Aerials show physical layout. Ordinary use and screening at the fishing position vary."
+      ],
+      "physicalSpaceScore": 3,
+      "physicalSpaceReason": "Anglers share a narrow transit dock and staging area.",
+      "physicalSpaceReviewedAt": "2026-12-13"
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "The state provides a year-round hatchery opening. The exact casting space and keeper opportunity from the county dock still need confirmation.",
+      "sourceIds": [
+        "john-day-clatsop-county-park-fishing-dock-recheck-1"
+      ],
+      "reviewedAt": "2026-12-13"
+    },
+    "seasonalCheckedAt": "2026-12-13",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm via posted signs or current manager diagram where people may fish on the shared transit dock without blocking boarding. Withhold a fishing pin while exact casting limits are unknown."
+    ],
+    "researchLog": [
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. Clatsop County documents fishing and public passenger parking. A current posted casting area clear of boat boarding still needs confirmation."
+    ],
+    "checkedAt": "2026-12-13",
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
+      "limitation": "OHA’s John Day River record at Le Page Park concerns the eastern Oregon river. This access is on the separate Clatsop County tributary.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
+      "sourceIds": [
+        "john-day-clatsop-county-park-fishing-dock-oha-current-blooms",
+        "john-day-clatsop-county-park-fishing-dock-oha-fish-table"
+      ]
+    }
+  },
+  {
+    "id": "north-fork-nehalem-county-park-bank",
+    "name": "North Fork Nehalem River · county park bank",
+    "generalAreaName": "North Fork Nehalem County Park",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "region": "North Fork Nehalem · Clatsop County",
+    "lat": 45.81173,
+    "lng": -123.77256,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "A wooded county bank reached by a paved fishing path from OR 53. The nearby hatchery platform has its own permit requirements.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "The tree canopy does not establish sightlines from the fishing position.",
+      "bankQuantity": "Three hundred feet of legal frontage does not tell how much has dry casting footing.",
+      "bankQuality": "The county path end and casting surface are hidden.",
+      "accessEase": "The county describes a paved path from the lot. Canopy hides the final transition to dry casting ground.",
+      "waterManageability": "Bank-level flow and control at the hidden fishing position are unknown.",
+      "scenery": "The country road and wooded river corridor offer a generally natural setting.",
+      "seasonalProspects": "ODFW describes the reach’s runs and regulations. Exact fishing footing and keeper size at the county bank are unknown.",
+      "evidence": "The county and state independently identify the public unit, approach, and river. The exact footing is obscured."
+    },
+    "sources": [
+      {
+        "id": "north-fork-nehalem-county-park-bank-source-1",
+        "title": "Clatsop County Recreational Lands Master Plan, North Fork Nehalem County Park",
+        "url": "https://www.clatsopcounty.gov/media/11356#page=30",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The plan names taxlot 4N 9W Section 22 #1100, north-bank fishing, informal parking for about 12 cars, and a paved fishing access path to the river."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-source-2",
+        "title": "North Nehalem Hatchery Visitors’ Guide",
+        "url": "https://myodfw.com/north-nehalem-hatchery-visitors-guide",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The separate hatchery allows visitors and identifies credentials for its dedicated fishing platform."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-source-3",
+        "title": "Oregon Shoreline Access Inventory, North Fork Nehalem Park",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1277",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The state inventory locates the county park independently of the hatchery record 1276."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-source-4",
+        "title": "Oregon Sport Fishing Regulations, Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The hatchery platform carries a specific permit restriction. Tract access and river-wide keeper or emergency restrictions are separate."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-source-5",
+        "title": "Easy angling in the Northwest Zone",
+        "url": "https://myodfw.com/articles/easy-angling-northwest-zone",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "ODFW describes North Fork Nehalem bank and juvenile/adult target opportunities in the lower reach; fishery listing does not identify the specific deck or parking stall."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-source-6",
+        "title": "North Fork Nehalem River at Highway 53, Oregon DEQ Water Quality Portal",
+        "url": "https://waterqualitydata.us/provider/STORET/OREGONDEQ/OREGONDEQ-18802-ORDEQ/",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The station independently cross-checks the highway bridge near the county park. It is a station reference rather than a legal casting point."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-source-7",
+        "title": "ODFW fishing regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "December 2026 Chinook targeting and retention closure is listed through the Highway 53 bridge on the North Fork. Inspect the applicable marker and casting water before applying it to a pin."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-26-county",
+        "title": "Oregon 2024 aerial, 26-county",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13778350.008%2C5750212.461%2C-13778110.008%2C5750392.461&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "A small defined lot enters from OR 53 under trees. The parking is clearly separate from the hatchery campus. The county’s paved footpath and the bank terminus are covered by dense canopy."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-26-hatchery",
+        "title": "Oregon 2024 aerial, 26-hatchery",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13778695.169%2C5750305.619%2C-13778455.169%2C5750485.619&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "A separate maintained yard and drives border the raceways and water. This aerial cannot identify the eligible platform by itself."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-26-county-wide",
+        "title": "Oregon 2024 aerial, 26-county-wide",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13778524.504%2C5750047.483%2C-13778114.504%2C5750354.983&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The turnout and road lie east of the hatchery facilities, with forest and river corridor west of OR 53. Trees hide the paved trail’s final descent."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-26-pin-county-lot",
+        "title": "Oregon 2024 aerial, 26-pin-county-lot",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13778286.644%2C5750267.288%2C-13778191.644%2C5750338.538&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The centered coordinate lies within the widened gravel turnout used for county park parking."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-recheck-1",
+        "title": "ODFW 2026 North Fork Nehalem exception",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=31",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The mouth-to-Highway 53 reach allows hatchery steelhead all year and has separate Chinook provisions. The hatchery platform has a qualifying permit or license requirement."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-recheck-2",
+        "title": "ODFW hatchery site map",
+        "url": "https://www.dfw.state.or.us/fish/HGMP/docs/2024/Nehalem%20HPMP%202024.pdf#page=11",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The hatchery map and state shoreline inventory place county frontage downstream of the Highway 53 crossing."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-recheck-3",
+        "title": "Clatsop County North Fork Nehalem Park tree work bid",
+        "url": "https://www.clatsopcounty.gov/bids.aspx?bidID=8",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "A July 2026 bid calls for removing 17 trees beside Fish Hatchery Lane and Highway 53. The bid establishes neither completed work nor a park closure."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-recheck-4",
+        "title": "ODFW hatchery access grant",
+        "url": "https://nrimp.dfw.state.or.us/RE/temp/2850.pdf#page=2",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Independently locates the hatchery. The grant coordinates do not identify the platform or authorized visitor parking."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-oha-current-blooms",
+        "title": "OHA current cyanobacteria records",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked the current map layer for bloom notices covering this access."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank-oha-fish-table",
+        "title": "OHA fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+      }
+    ],
+    "parking": {
+      "lat": 45.8121867,
+      "lng": -123.7720281,
+      "label": "North Fork Nehalem County Park lot",
+      "confidence": "Approximate, imagery-supported",
+      "notes": "The gravel county turnout off OR 53 is separate from the hatchery parking farther west.",
+      "sourceIds": [
+        "north-fork-nehalem-county-park-bank-26-pin-county-lot",
+        "north-fork-nehalem-county-park-bank-source-1"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "The county’s paved path reaches the river. Dense trees obscure the end of the trail and the exact dry casting position."
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Use the paved county fishing path from the small gravel parking area off OR 53. The hatchery campus has separate access and rules."
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-13",
+      "summary": "Clatsop County establishes the public lot and paved path to the river. Tree cover hides the dry fishing positions and the current at the end of the path.",
+      "sourceIds": [
+        "north-fork-nehalem-county-park-bank-source-1",
+        "north-fork-nehalem-county-park-bank-source-2",
+        "north-fork-nehalem-county-park-bank-source-3",
+        "north-fork-nehalem-county-park-bank-source-4",
+        "north-fork-nehalem-county-park-bank-source-5",
+        "north-fork-nehalem-county-park-bank-source-6",
+        "north-fork-nehalem-county-park-bank-source-7",
+        "north-fork-nehalem-county-park-bank-26-county",
+        "north-fork-nehalem-county-park-bank-26-hatchery",
+        "north-fork-nehalem-county-park-bank-26-county-wide",
+        "north-fork-nehalem-county-park-bank-26-pin-county-lot"
+      ],
+      "findings": [
+        "Clatsop County identifies its own public bank with around 300 feet of stream frontage, informal parking, and a paved fishing path. ODFW’s platform at the separate hatchery is permit-restricted. ODFW describes general hatchery fishing separately.",
+        "Use the paved county fishing path from the small gravel parking area off OR 53. The hatchery campus has separate access and rules.",
+        "The county’s paved path reaches the river. Dense trees obscure the end of the trail and the exact dry casting position."
+      ],
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false
+    },
+    "availability": {
+      "active": false,
+      "reason": "Clatsop County establishes the public lot and paved path to the river. Tree cover hides the dry fishing positions and the current at the end of the path.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "sourceUrls": [
+        "https://www.clatsopcounty.gov/media/11356#page=30",
+        "https://myodfw.com/north-nehalem-hatchery-visitors-guide",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1277",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://myodfw.com/articles/easy-angling-northwest-zone",
+        "https://waterqualitydata.us/provider/STORET/OREGONDEQ/OREGONDEQ-18802-ORDEQ/",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13778350.008%2C5750212.461%2C-13778110.008%2C5750392.461&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13778695.169%2C5750305.619%2C-13778455.169%2C5750485.619&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13778524.504%2C5750047.483%2C-13778114.504%2C5750354.983&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13778286.644%2C5750267.288%2C-13778191.644%2C5750338.538&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg"
+      ]
+    },
+    "accessNotes": "Clatsop County establishes the public lot and paved path to the river. Tree cover hides the dry fishing positions and the current at the end of the path.",
+    "currentStatus": {
+      "label": "Access pending confirmation",
+      "summary": "Clatsop County establishes the public lot and paved path to the river. Tree cover hides the dry fishing positions and the current at the end of the path.",
+      "checkedAt": "2026-12-13"
+    },
+    "retentionNotes": "The county frontage is below the Highway 53 bridge. Apply Northwest Zone trout rules and the lower North Fork Nehalem salmon exception. Chinook angling and retention are closed December 1 through December 31, 2026. Release wild coho. The separate hatchery platform requires a qualifying license or permit.",
+    "seasonNotes": "Hatchery steelhead are open year-round. ODFW reports a waning hatchery coho run in December. The state order closes Chinook fishing through December 31, 2026.",
+    "crowdNotes": "The state highway adjoins the county property. Trees screen the general approach, and visibility at the exact bank and actual visitor use remain unknown.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+      "notes": "A small defined lot enters from OR 53 under trees. The parking is clearly separate from the hatchery campus. The county’s paved footpath and the bank terminus are covered by dense canopy. A separate maintained yard and drives border the raceways and water. This aerial cannot identify the eligible platform by itself. The turnout and road lie east of the hatchery facilities, with forest and river corridor west of OR 53. Trees hide the paved trail’s final descent. The centered coordinate lies within the widened gravel turnout used for county park parking.",
+      "sourceIds": [
+        "north-fork-nehalem-county-park-bank-26-county",
+        "north-fork-nehalem-county-park-bank-26-hatchery",
+        "north-fork-nehalem-county-park-bank-26-county-wide",
+        "north-fork-nehalem-county-park-bank-26-pin-county-lot"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "north-fork-nehalem-county-park-bank-26-county",
+        "north-fork-nehalem-county-park-bank-26-hatchery",
+        "north-fork-nehalem-county-park-bank-26-county-wide",
+        "north-fork-nehalem-county-park-bank-26-pin-county-lot"
+      ],
+      "limitations": [
+        "Aerials show physical layout. Ordinary use and screening at the fishing position vary."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "The acreage and mapped frontage do not establish how many dry casting positions are usable.",
+      "physicalSpaceReviewedAt": "2026-12-13"
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "ODFW describes the reach’s runs and regulations. Exact fishing footing and keeper size at the county bank are unknown.",
+      "sourceIds": [
+        "north-fork-nehalem-county-park-bank-source-4",
+        "north-fork-nehalem-county-park-bank-source-7",
+        "north-fork-nehalem-county-park-bank-recheck-1"
+      ],
+      "reviewedAt": "2026-12-13"
+    },
+    "seasonalCheckedAt": "2026-12-13",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Verify the dry stance and ordinary current below the county path, and the present condition after proposed tree work. Look for authorized hatchery visitor parking and identify the platform where the permit requirement applies."
+    ],
+    "researchLog": [
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. Clatsop County establishes the public lot and paved path to the river. Tree cover hides the dry fishing positions and the current at the end of the path."
+    ],
+    "checkedAt": "2026-12-13",
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
+      "limitation": "No recent OHA sample at the county bank was identified. The Highway 53 monitoring site helps locate the bridge.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
+      "sourceIds": [
+        "north-fork-nehalem-county-park-bank-oha-current-blooms",
+        "north-fork-nehalem-county-park-bank-oha-fish-table"
+      ]
+    }
+  },
+  {
+    "id": "nestucca-mugg-county-park-fishing-deck",
+    "name": "Nestucca River · Mugg County Park fishing deck",
+    "generalAreaName": "Mugg County Park",
+    "state": "OR",
+    "waterType": "river",
+    "waterSpeed": [],
+    "region": "Pacific City · Tillamook County",
+    "lat": 45.2063,
+    "lng": -123.96037,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "A small county fishing overlook off Brooten Road. The town-side deck and its roadside parking are separate from the adjacent commercial launch.",
+    "scores": {
+      "seclusion": 3,
+      "bankQuantity": 2,
+      "bankQuality": 5,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "The single railed platform is easy to see from the lawn, neighboring boating area, and river.",
+      "bankQuantity": "County imagery shows one short platform with a limited casting edge.",
+      "bankQuality": "The level platform has a rail and shoreline vegetation that can obstruct a useful cast.",
+      "accessEase": "A parking space for a practical fishing visit is unconfirmed.",
+      "waterManageability": "The river at Mugg is tidal. Tide-stage current and lure control at the deck remain unverified.",
+      "scenery": "The site looks across a broad lower-river bend and vegetation.",
+      "seasonalProspects": "The lower Nestucca Chinook closure limits December fishing. Available evidence does not establish keeper opportunity from the deck.",
+      "evidence": "County research documents the deck and parking history. Current sign terms and casting clearance are unresolved."
+    },
+    "sources": [
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-source-1",
+        "title": "Tillamook County Facilities and Locations",
+        "url": "https://www2.co.tillamook.or.us/Various/FacilitiesAndLocations.htm",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The county lists Mugg Park as a handicap fishing dock and picnicking site. The term applies to the county park, not its neighboring boat operator."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-source-2",
+        "title": "Tillamook County Day Use Areas",
+        "url": "https://www.tillamookcounty.gov/parks/page/day-use-areas",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Current list confirms Mugg is a no-pass day-use site with river access and gives its point on Brooten Road."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-source-3",
+        "title": "South County Parking Inventory, Mugg Park",
+        "url": "https://tillamookcoast.com/wp-content/uploads/2021/01/Final-TM1_Inventory_2018-03-15.pdf#page=17",
+        "checkedAt": "2026-12-13",
+        "kind": "photo",
+        "supports": "The archived ground image shows the fence opening, signed 15-minute parking, restroom path, and the railed deck."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-source-4",
+        "title": "Tillamook County Parking Management Plan",
+        "url": "https://www.tillamookcounty.gov/sites/default/files/fileattachments/community_development/page/8601/parking_management_plan_2019-10-30.pdf#page=11",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The plan describes about two unstriped gravel stalls at the county park."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-source-5",
+        "title": "ODFW fishing regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "Nestucca’s current December Chinook closure limits the fishery without closing the park."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-31-mugg",
+        "title": "Oregon 2024 aerial, 31-mugg",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13799270.795%2C5653993.140%2C-13799110.795%2C5654113.140&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
+        "checkedAt": "2026-12-13",
+        "kind": "aerial",
+        "supports": "The park is the narrow footprint with a path from Brooten Road to the small river structure. The larger parking and launch area north of it clearly serves separate improvements."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-recheck-1",
+        "title": "Tillamook County Mugg parking inventory",
+        "url": "https://www.tillamookcounty.gov/sites/default/files/fileattachments/community_development/page/8601/inventory_report_march_2018.pdf#page=17",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "The 2018 survey documents gravel parking, 15-minute signs, and the deck. The old signs do not establish current parking duration."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-recheck-2",
+        "title": "ODFW 2026 Northwest Zone Nestucca exception",
+        "url": "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=31",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "The annual rule allows hatchery steelhead year-round and has seasonal Chinook rules."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-recheck-3",
+        "title": "ODFW 2026 fall coastal salmon rules",
+        "url": "https://myodfw.com/articles/fall-coastal-salmon-management",
+        "checkedAt": "2026-12-13",
+        "kind": "regulations",
+        "supports": "ODFW identifies a complete December Chinook closure in the Nestucca Basin."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-recheck-4",
+        "title": "ODFW December Northwest Zone report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-13",
+        "kind": "agency",
+        "supports": "Confirms December targeting and retention closure for Chinook. The Nestucca winter steelhead run is usually slow until January."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-oha-current-blooms",
+        "title": "OHA current cyanobacteria records",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked the current map layer for bloom notices covering this access."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck-oha-fish-table",
+        "title": "OHA fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "The county’s ground photo shows two gravel spaces with 15-minute parking. The current signed limit and any alternate legal approach remain unverified.",
+      "fishing": "The county deck is identifiable from photographs. A usable casting position clear of bank vegetation still needs a site-specific ground check."
+    },
+    "walk": {
+      "minutes": null,
+      "description": "The county parking study depicts the fence opening and short path by the restroom. The site has no adjoining sidewalk along Brooten Road."
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-13",
+      "summary": "The county identifies a public fishing deck. The last documented signs allowed 15 minutes of parking. A longer lawful stay and a clear casting position at the railing still need confirmation.",
+      "sourceIds": [
+        "nestucca-mugg-county-park-fishing-deck-source-1",
+        "nestucca-mugg-county-park-fishing-deck-source-2",
+        "nestucca-mugg-county-park-fishing-deck-source-3",
+        "nestucca-mugg-county-park-fishing-deck-source-4",
+        "nestucca-mugg-county-park-fishing-deck-source-5",
+        "nestucca-mugg-county-park-fishing-deck-31-mugg"
+      ],
+      "findings": [
+        "The county lists Mugg Park as a public fishing-dock and day-use site. The small park has a path from the roadside area and a railed river-facing deck, separate from the adjoining commercial launch.",
+        "The county parking study depicts the fence opening and short path by the restroom. The site has no adjoining sidewalk along Brooten Road.",
+        "The county’s ground photo shows two gravel spaces with 15-minute parking. The current signed limit and any alternate legal approach remain unverified.",
+        "The county deck is identifiable from photographs. A usable casting position clear of bank vegetation still needs a site-specific ground check."
+      ],
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false
+    },
+    "availability": {
+      "active": false,
+      "reason": "The county identifies a public fishing deck. The last documented signs allowed 15 minutes of parking. A longer lawful stay and a clear casting position at the railing still need confirmation.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "sourceUrls": [
+        "https://www2.co.tillamook.or.us/Various/FacilitiesAndLocations.htm",
+        "https://www.tillamookcounty.gov/parks/page/day-use-areas",
+        "https://tillamookcoast.com/wp-content/uploads/2021/01/Final-TM1_Inventory_2018-03-15.pdf#page=17",
+        "https://www.tillamookcounty.gov/sites/default/files/fileattachments/community_development/page/8601/parking_management_plan_2019-10-30.pdf#page=11",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13799270.795%2C5653993.140%2C-13799110.795%2C5654113.140&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg"
+      ]
+    },
+    "accessNotes": "The county identifies a public fishing deck. The last documented signs allowed 15 minutes of parking. A longer lawful stay and a clear casting position at the railing still need confirmation.",
+    "currentStatus": {
+      "label": "Access pending confirmation",
+      "summary": "The county identifies a public fishing deck. The last documented signs allowed 15 minutes of parking. A longer lawful stay and a clear casting position at the railing still need confirmation.",
+      "checkedAt": "2026-12-13"
+    },
+    "retentionNotes": "The lower Nestucca follows Oregon Northwest Zone rules. Angling for and keeping Chinook are closed December 1 through December 31, 2026. The annual rule allows hatchery steelhead year-round.",
+    "seasonNotes": "Lower Nestucca fishing follows migration and in-season rules. The December 2026 Chinook closure applies to this reach.",
+    "crowdNotes": "The public railing is close to the restroom and lawn and visible from the river and neighboring commercial launch.",
+    "visualVerification": {
+      "status": "partial",
+      "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+      "notes": "The park is the narrow footprint with a path from Brooten Road to the small river structure. The larger parking and launch area north of it clearly serves separate improvements.",
+      "sourceIds": [
+        "nestucca-mugg-county-park-fishing-deck-31-mugg",
+        "nestucca-mugg-county-park-fishing-deck-source-3"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-13",
+      "sourceIds": [
+        "nestucca-mugg-county-park-fishing-deck-31-mugg",
+        "nestucca-mugg-county-park-fishing-deck-source-3"
+      ],
+      "limitations": [
+        "Aerials show physical layout. Ordinary use and screening at the fishing position vary."
+      ],
+      "physicalSpaceScore": 2,
+      "physicalSpaceReason": "The short railed deck has one small group of positions and limited separation.",
+      "physicalSpaceReviewedAt": "2026-12-13"
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "The lower Nestucca Chinook closure limits December fishing. Available evidence does not establish keeper opportunity from the deck.",
+      "sourceIds": [
+        "nestucca-mugg-county-park-fishing-deck-recheck-2",
+        "nestucca-mugg-county-park-fishing-deck-recheck-3",
+        "nestucca-mugg-county-park-fishing-deck-recheck-4"
+      ],
+      "reviewedAt": "2026-12-13"
+    },
+    "seasonalCheckedAt": "2026-12-13",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Verify contemporary parking duration or an authorized longer stay and trace the signed route. Identify the usable casting edge of the deck when shoreline plants are up and tides are ordinary."
+    ],
+    "researchLog": [
+      "2026-12-13: Rechecked the county deck, parking history, and in-season Chinook rules. The county identifies a public fishing deck. The last documented signs allowed 15 minutes of parking. A longer lawful stay and a clear casting position at the railing still need confirmation."
+    ],
+    "checkedAt": "2026-12-13",
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
+      "limitation": "No recent OHA sample at the fishing deck was identified.",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
+      "sourceIds": [
+        "nestucca-mugg-county-park-fishing-deck-oha-current-blooms",
+        "nestucca-mugg-county-park-fishing-deck-oha-fish-table"
       ]
     }
   }

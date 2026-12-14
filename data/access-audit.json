@@ -58,7 +58,7 @@
     "allMissingPinsExplained": true,
     "report": "docs/research/2026-11-01-access-and-score-update.md"
   },
-  "currentCorpusCount": 416,
+  "currentCorpusCount": 423,
   "latestResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
@@ -1817,5 +1817,343 @@
       ],
       "parkingUpdated": "upper-clackamas-big-eddy-bank"
     }
+  },
+  "latestOregonCoverageReview": {
+    "checkedAt": "2026-12-13",
+    "report": "docs/research/2026-12-13-oregon-access.md",
+    "ledger": "data/coverage-followup-2026-12-13-or.json",
+    "baselineCount": 416,
+    "addedCount": 7,
+    "statusCounts": {
+      "supported": 1,
+      "unresolved": 6,
+      "blocked": 0
+    },
+    "activeCount": 1,
+    "inactiveCount": 6,
+    "parkingVerifiedCount": 3,
+    "fishingVerifiedCount": 1,
+    "spots": [
+      {
+        "spotId": "small-fry-lake-promontory-youth-bank",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "PGE and ODFW confirm youth bank fishing. The signed visitor lot and continuous walk to the pond still need confirmation.",
+        "sourceIds": [
+          "small-fry-lake-promontory-youth-bank-source-1",
+          "small-fry-lake-promontory-youth-bank-source-2",
+          "small-fry-lake-promontory-youth-bank-source-3",
+          "small-fry-lake-promontory-youth-bank-source-4",
+          "small-fry-lake-promontory-youth-bank-source-5",
+          "small-fry-lake-promontory-youth-bank-source-6",
+          "small-fry-lake-promontory-youth-bank-03-pond-focused"
+        ],
+        "findings": [
+          "PGE identifies a separate public youth trout pond at Promontory Park. Anglers 17 and younger may retain two trout. The general park opens seasonally, and the reservoir fishing dock serves a different waterbody.",
+          "The pond sits down from the park road beside a marked lot. Use the operator’s designated day-use approach when it can be verified.",
+          "The marked lot next to the pond is not identified as youth day-use parking on the available PGE map.",
+          "Tree cover hides the path and the shoreline position shown in PGE’s fishing photo."
+        ],
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "The marked lot next to the pond is not identified as youth day-use parking on the available PGE map.",
+          "fishing": "Tree cover hides the path and the shoreline position shown in PGE’s fishing photo."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+          "notes": "The isolated pond is in dense shade south of a striped passenger-scale lot and the lower park road. A long paved access is visible. Tree cover prevents following the last steps to the bank.",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-03-pond-focused",
+            "small-fry-lake-promontory-youth-bank-source-2",
+            "small-fry-lake-promontory-youth-bank-source-6"
+          ]
+        }
+      },
+      {
+        "spotId": "north-santiam-fishermens-bend-overlook",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "BLM confirms day-use parking and a trail to the fishing overlook. The exact open visitor stall and present fishing position still need confirmation.",
+        "sourceIds": [
+          "north-santiam-fishermens-bend-overlook-source-1",
+          "north-santiam-fishermens-bend-overlook-source-2",
+          "north-santiam-fishermens-bend-overlook-source-3",
+          "north-santiam-fishermens-bend-overlook-source-4",
+          "north-santiam-fishermens-bend-overlook-source-5",
+          "north-santiam-fishermens-bend-overlook-source-6",
+          "north-santiam-fishermens-bend-overlook-source-7",
+          "north-santiam-fishermens-bend-overlook-07-asset-1262",
+          "north-santiam-fishermens-bend-overlook-07-river-loop-wide"
+        ],
+        "findings": [
+          "BLM confirms limited fee day use, visitor parking, open trails leading to a designated fishing overlook, and a separate boat launch. The older site map depicts an accessible fishing/viewing facility.",
+          "Follow open River Loop signs for the fishing overlook. BLM currently limits day use to River Loop and its open trails.",
+          "The current BLM notice identifies River Loop day-use parking. Individual visitor stalls are difficult to distinguish from former campground spurs in the aerial.",
+          "The public trail to the overlook is open. Vegetation hides the precise platform footprint at the turn in the river."
+        ],
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "The current BLM notice identifies River Loop day-use parking. Individual visitor stalls are difficult to distinguish from former campground spurs in the aerial.",
+          "fishing": "The public trail to the overlook is open. Vegetation hides the precise platform footprint at the turn in the river."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+          "notes": "The open loop, sparse post-fire vegetation, and shelters are recognizable. Trees at the river edge obscure the exact fishing surface. The west bend and old camp approach agree with the pre-fire map. Paired aerials show thin undergrowth after the fire and tree cover over the bank. The open overlook surface cannot be distinguished.",
+          "sourceIds": [
+            "north-santiam-fishermens-bend-overlook-07-asset-1262",
+            "north-santiam-fishermens-bend-overlook-07-river-loop-wide"
+          ]
+        }
+      },
+      {
+        "spotId": "cathedral-park-upstream-fishing-pier",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "Portland designates fishing on the pier. The continuous walk from a public car lot during bridge work needs current confirmation.",
+        "sourceIds": [
+          "cathedral-park-upstream-fishing-pier-source-1",
+          "cathedral-park-upstream-fishing-pier-source-2",
+          "cathedral-park-upstream-fishing-pier-source-3",
+          "cathedral-park-upstream-fishing-pier-source-4",
+          "cathedral-park-upstream-fishing-pier-source-5",
+          "cathedral-park-upstream-fishing-pier-source-7",
+          "cathedral-park-upstream-fishing-pier-10-pier-approach",
+          "cathedral-park-upstream-fishing-pier-10-fishing-deck-focused",
+          "cathedral-park-upstream-fishing-pier-10-pin-upper-dock",
+          "cathedral-park-upstream-fishing-pier-10-pin-verified-deck"
+        ],
+        "findings": [
+          "Portland designates the upstream pier for both fishing and light watercraft. The city names two free passenger lots. ODOT documents December through March bridge work near North Crawford Street. The upstream deck is separate from the cataloged downstream bank.",
+          "An aluminum gangway connects the pier to park land. Verify the open walk past the bridge work before visiting.",
+          "Portland names free passenger-car lots by the ramp and North Crawford. The current work-zone approach still needs a signed match."
+        ],
+        "parkingVerified": false,
+        "fishingVerified": true,
+        "routeVerified": false,
+        "parking": null,
+        "fishing": {
+          "lat": 45.585811,
+          "lng": -122.7622339,
+          "label": "Cathedral Park upstream fishing pier",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "The coordinate is on the designated outer float. The current construction detour must be verified before using the route.",
+          "sourceIds": [
+            "cathedral-park-upstream-fishing-pier-10-pin-verified-deck",
+            "cathedral-park-upstream-fishing-pier-source-1"
+          ]
+        },
+        "pinGaps": {
+          "parking": "Portland names free passenger-car lots by the ramp and North Crawford. The current work-zone approach still needs a signed match."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+          "notes": "The earlier frame centers the boat launch, boarding lanes, and long trailer stall area. The upstream/south fishing deck needs the park jetty frame for a safe coordinate. The bridge-side frame separates the target deck from the boat launch. The deck begins just beyond the southern edge of this frame. The approach frame shows the complete angled float upstream of the bridge and the gangway to park land. The originally centered point was open water. An independent centered export verifies the recomputed point squarely on the wide outer float, away from the narrow gangway.",
+          "sourceIds": [
+            "cathedral-park-upstream-fishing-pier-10-pier-approach",
+            "cathedral-park-upstream-fishing-pier-10-fishing-deck-focused",
+            "cathedral-park-upstream-fishing-pier-10-pin-upper-dock",
+            "cathedral-park-upstream-fishing-pier-10-pin-verified-deck",
+            "cathedral-park-upstream-fishing-pier-source-5"
+          ]
+        }
+      },
+      {
+        "spotId": "columbia-tanner-creek-fishing-area",
+        "status": "supported",
+        "checkedAt": "2026-12-13",
+        "summary": "Two Army Corps paths reach the fishing shore from the public lot. The exact dry casting point depends on the posted markers and river level.",
+        "sourceIds": [
+          "columbia-tanner-creek-fishing-area-source-1",
+          "columbia-tanner-creek-fishing-area-source-2",
+          "columbia-tanner-creek-fishing-area-source-3",
+          "columbia-tanner-creek-fishing-area-source-5",
+          "columbia-tanner-creek-fishing-area-13-island",
+          "columbia-tanner-creek-fishing-area-13-mouth-focused",
+          "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot"
+        ],
+        "findings": [
+          "The Army Corps designates a Tanner Creek fishing area with a public parking lot, restrooms, year-round hours that vary seasonally, and two trails down to the bank. The Corps separately designates Bradford Island shore fishing with steep banks and holiday closures. Exact Bradford fishing and parking positions remain unresolved.",
+          "The Corps identifies two descents from the marked visitor lot to the fishing area. Follow current posted directions beside Tanner Creek.",
+          "Water level changes the exposed gravel. Verify the posted seasonal markers and exact footing before placing a fishing coordinate."
+        ],
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": true,
+        "parking": {
+          "lat": 45.6318088,
+          "lng": -121.9614784,
+          "label": "Tanner Creek Fishing Area lot",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "Use the marked passenger lot at the public fishing area near the restrooms. The Corps identifies two trails from this lot.",
+          "sourceIds": [
+            "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot",
+            "columbia-tanner-creek-fishing-area-source-5"
+          ]
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "Water level changes the exposed gravel. Verify the posted seasonal markers and exact footing before placing a fishing coordinate."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+          "notes": "The close aerial shows a striped passenger lot, restrooms, and open gravel beside the creek mouth. The Corps confirms two paths down to this shore. Shade obscures the final descent, and the fishing markers are unreadable.",
+          "sourceIds": [
+            "columbia-tanner-creek-fishing-area-13-island",
+            "columbia-tanner-creek-fishing-area-13-mouth-focused",
+            "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot"
+          ]
+        }
+      },
+      {
+        "spotId": "john-day-clatsop-county-park-fishing-dock",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "Clatsop County documents fishing and public passenger parking. A current posted casting area clear of boat boarding still needs confirmation.",
+        "sourceIds": [
+          "john-day-clatsop-county-park-fishing-dock-source-1",
+          "john-day-clatsop-county-park-fishing-dock-source-2",
+          "john-day-clatsop-county-park-fishing-dock-source-3",
+          "john-day-clatsop-county-park-fishing-dock-source-4",
+          "john-day-clatsop-county-park-fishing-dock-source-5",
+          "john-day-clatsop-county-park-fishing-dock-24-asset-870",
+          "john-day-clatsop-county-park-fishing-dock-24-pin-car-lot"
+        ],
+        "findings": [
+          "Clatsop County specifically lists a fishing/transit dock and fishing area at the John Day County Park beside US 30. The park’s paved fee lot and marine launch serve a lower tributary of the Columbia, distinct from eastern Oregon’s John Day River.",
+          "The paved visitor lot is next to the public boating facility. The shared dock approach passes an active launch.",
+          "The county lists a fishing and transit dock. Verify where anglers may stand clear of launch and mooring traffic before placing the fishing pin."
+        ],
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "parking": {
+          "lat": 46.1780532,
+          "lng": -123.7521895,
+          "label": "John Day County Park passenger parking",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "The short striped stalls near the restroom are separate from the trailer rows. A county day-use parking fee applies.",
+          "sourceIds": [
+            "john-day-clatsop-county-park-fishing-dock-24-pin-car-lot",
+            "john-day-clatsop-county-park-fishing-dock-source-1"
+          ]
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "The county lists a fishing and transit dock. Verify where anglers may stand clear of launch and mooring traffic before placing the fishing pin."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+          "notes": "Paved parking on both sides of the entrance drive surrounds a single long dock beside the ramp. The opposite bank has no land connection from the lot. A narrow grass strip near the dock abuts the active lane. The centered frame shows shorter striped car stalls including an accessible bay near the restroom/entrance loop, separate from adjacent trailer lanes.",
+          "sourceIds": [
+            "john-day-clatsop-county-park-fishing-dock-24-asset-870",
+            "john-day-clatsop-county-park-fishing-dock-24-pin-car-lot"
+          ]
+        }
+      },
+      {
+        "spotId": "north-fork-nehalem-county-park-bank",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "Clatsop County establishes the public lot and paved path to the river. Tree cover hides the dry fishing positions and the current at the end of the path.",
+        "sourceIds": [
+          "north-fork-nehalem-county-park-bank-source-1",
+          "north-fork-nehalem-county-park-bank-source-2",
+          "north-fork-nehalem-county-park-bank-source-3",
+          "north-fork-nehalem-county-park-bank-source-4",
+          "north-fork-nehalem-county-park-bank-source-5",
+          "north-fork-nehalem-county-park-bank-source-6",
+          "north-fork-nehalem-county-park-bank-source-7",
+          "north-fork-nehalem-county-park-bank-26-county",
+          "north-fork-nehalem-county-park-bank-26-hatchery",
+          "north-fork-nehalem-county-park-bank-26-county-wide",
+          "north-fork-nehalem-county-park-bank-26-pin-county-lot"
+        ],
+        "findings": [
+          "Clatsop County identifies its own public bank with around 300 feet of stream frontage, informal parking, and a paved fishing path. ODFW’s platform at the separate hatchery is permit-restricted. ODFW describes general hatchery fishing separately.",
+          "Use the paved county fishing path from the small gravel parking area off OR 53. The hatchery campus has separate access and rules.",
+          "The county’s paved path reaches the river. Dense trees obscure the end of the trail and the exact dry casting position."
+        ],
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "parking": {
+          "lat": 45.8121867,
+          "lng": -123.7720281,
+          "label": "North Fork Nehalem County Park lot",
+          "confidence": "Approximate, imagery-supported",
+          "notes": "The gravel county turnout off OR 53 is separate from the hatchery parking farther west.",
+          "sourceIds": [
+            "north-fork-nehalem-county-park-bank-26-pin-county-lot",
+            "north-fork-nehalem-county-park-bank-source-1"
+          ]
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "The county’s paved path reaches the river. Dense trees obscure the end of the trail and the exact dry casting position."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+          "notes": "A small defined lot enters from OR 53 under trees. The parking is clearly separate from the hatchery campus. The county’s paved footpath and the bank terminus are covered by dense canopy. A separate maintained yard and drives border the raceways and water. This aerial cannot identify the eligible platform by itself. The turnout and road lie east of the hatchery facilities, with forest and river corridor west of OR 53. Trees hide the paved trail’s final descent. The centered coordinate lies within the widened gravel turnout used for county park parking.",
+          "sourceIds": [
+            "north-fork-nehalem-county-park-bank-26-county",
+            "north-fork-nehalem-county-park-bank-26-hatchery",
+            "north-fork-nehalem-county-park-bank-26-county-wide",
+            "north-fork-nehalem-county-park-bank-26-pin-county-lot"
+          ]
+        }
+      },
+      {
+        "spotId": "nestucca-mugg-county-park-fishing-deck",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "The county identifies a public fishing deck. The last documented signs allowed 15 minutes of parking. A longer lawful stay and a clear casting position at the railing still need confirmation.",
+        "sourceIds": [
+          "nestucca-mugg-county-park-fishing-deck-source-1",
+          "nestucca-mugg-county-park-fishing-deck-source-2",
+          "nestucca-mugg-county-park-fishing-deck-source-3",
+          "nestucca-mugg-county-park-fishing-deck-source-4",
+          "nestucca-mugg-county-park-fishing-deck-source-5",
+          "nestucca-mugg-county-park-fishing-deck-31-mugg"
+        ],
+        "findings": [
+          "The county lists Mugg Park as a public fishing-dock and day-use site. The small park has a path from the roadside area and a railed river-facing deck, separate from the adjoining commercial launch.",
+          "The county parking study depicts the fence opening and short path by the restroom. The site has no adjoining sidewalk along Brooten Road.",
+          "The county’s ground photo shows two gravel spaces with 15-minute parking. The current signed limit and any alternate legal approach remain unverified.",
+          "The county deck is identifiable from photographs. A usable casting position clear of bank vegetation still needs a site-specific ground check."
+        ],
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "The county’s ground photo shows two gravel spaces with 15-minute parking. The current signed limit and any alternate legal approach remain unverified.",
+          "fishing": "The county deck is identifiable from photographs. A usable casting position clear of bank vegetation still needs a site-specific ground check."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Site-specific Oregon 2024 aerials compared with public manager documents and available ground photographs.",
+          "notes": "The park is the narrow footprint with a path from Brooten Road to the small river structure. The larger parking and launch area north of it clearly serves separate improvements.",
+          "sourceIds": [
+            "nestucca-mugg-county-park-fishing-deck-31-mugg",
+            "nestucca-mugg-county-park-fishing-deck-source-3"
+          ]
+        }
+      }
+    ]
   }
 }
