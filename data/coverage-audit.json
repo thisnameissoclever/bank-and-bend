@@ -12617,20 +12617,20 @@
         "unresolved": 7
       },
       "OR": {
-        "included": 16,
-        "unresolved": 8
+        "included": 17,
+        "unresolved": 7
       }
     },
     "startingLocationCount": 440,
-    "totalLocations": 476,
+    "totalLocations": 480,
     "locationsByState": {
       "WA": 204,
-      "OR": 272
+      "OR": 276
     },
     "additions": {
-      "count": 36,
+      "count": 40,
       "active": 2,
-      "inactive": 34
+      "inactive": 38
     },
     "additionsByState": {
       "WA": {
@@ -12639,11 +12639,12 @@
         "inactive": 18
       },
       "OR": {
-        "count": 17,
+        "count": 21,
         "active": 1,
-        "inactive": 16
+        "inactive": 20
       }
-    }
+    },
+    "supplementalOregonAreas": 3
   },
   "latestExpansion": {
     "checkedAt": "2026-11-15",
@@ -13594,6 +13595,48 @@
       "count": 23,
       "active": 3,
       "inactive": 20
+    }
+  },
+  "previousShoreFishingAccessFollowup": {
+    "checkedAt": "2026-12-14",
+    "report": "docs/research/2026-12-14-shore-fishing-coverage.md",
+    "washingtonLedger": "data/coverage-followup-2026-12-14-wa.json",
+    "oregonLedger": "data/coverage-followup-2026-12-14-or.json",
+    "priorNamedRows": 53,
+    "decisionsByState": {
+      "WA": {
+        "included": 18,
+        "coveredFrontage": 2,
+        "excluded": 2,
+        "unresolved": 7
+      },
+      "OR": {
+        "included": 16,
+        "unresolved": 8
+      }
+    },
+    "startingLocationCount": 440,
+    "totalLocations": 476,
+    "locationsByState": {
+      "WA": 204,
+      "OR": 272
+    },
+    "additions": {
+      "count": 36,
+      "active": 2,
+      "inactive": 34
+    },
+    "additionsByState": {
+      "WA": {
+        "count": 19,
+        "active": 1,
+        "inactive": 18
+      },
+      "OR": {
+        "count": 17,
+        "active": 1,
+        "inactive": 16
+      }
     }
   }
 }

@@ -58,7 +58,7 @@
     "allMissingPinsExplained": true,
     "report": "docs/research/2026-11-01-access-and-score-update.md"
   },
-  "currentCorpusCount": 476,
+  "currentCorpusCount": 480,
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
@@ -2978,10 +2978,10 @@
   },
   "currentCorpusSummary": {
     "assessedAt": "2026-12-14",
-    "count": 476,
+    "count": 480,
     "statusCounts": {
       "supported": 323,
-      "unresolved": 133,
+      "unresolved": 137,
       "blocked": 20
     },
     "sourceAvailabilityByState": {
@@ -2991,7 +2991,7 @@
       },
       "OR": {
         "active": 167,
-        "inactive": 105
+        "inactive": 109
       }
     },
     "effectiveAvailabilityByState": {
@@ -3001,18 +3001,18 @@
       },
       "OR": {
         "active": 166,
-        "inactive": 106
+        "inactive": 110
       }
     },
     "effectiveAvailabilityBasis": "Applies dated closures and the access audit to the checked-in catalog on December 14. This count does not read live shared availability overrides.",
-    "recordedVisualReviewCount": 476,
-    "missingParking": 157,
-    "missingFishing": 186,
+    "recordedVisualReviewCount": 480,
+    "missingParking": 158,
+    "missingFishing": 190,
     "allMissingPinsExplained": true,
     "additions": {
-      "count": 37,
+      "count": 41,
       "active": 3,
-      "inactive": 34
+      "inactive": 38
     },
     "additionsSinceCount": 439
   },
@@ -3100,10 +3100,70 @@
         "inactive": 18
       },
       "OR": {
+        "count": 21,
+        "active": 1,
+        "inactive": 20
+      }
+    },
+    "priorNamedRows": 53,
+    "supplementalOregonAreas": 3
+  },
+  "previousShoreFishingFollowup": {
+    "checkedAt": "2026-12-14",
+    "report": "docs/research/2026-12-14-shore-fishing-coverage.md",
+    "washingtonLedger": "data/coverage-followup-2026-12-14-wa.json",
+    "oregonLedger": "data/coverage-followup-2026-12-14-or.json",
+    "additionsByState": {
+      "WA": {
+        "count": 19,
+        "active": 1,
+        "inactive": 18
+      },
+      "OR": {
         "count": 17,
         "active": 1,
         "inactive": 16
       }
     }
+  },
+  "previousShoreFishingCorpusSummary": {
+    "assessedAt": "2026-12-14",
+    "count": 476,
+    "statusCounts": {
+      "supported": 323,
+      "unresolved": 133,
+      "blocked": 20
+    },
+    "sourceAvailabilityByState": {
+      "WA": {
+        "active": 121,
+        "inactive": 83
+      },
+      "OR": {
+        "active": 167,
+        "inactive": 105
+      }
+    },
+    "effectiveAvailabilityByState": {
+      "WA": {
+        "active": 120,
+        "inactive": 84
+      },
+      "OR": {
+        "active": 166,
+        "inactive": 106
+      }
+    },
+    "effectiveAvailabilityBasis": "Applies dated closures and the access audit to the checked-in catalog on December 14. This count does not read live shared availability overrides.",
+    "recordedVisualReviewCount": 476,
+    "missingParking": 157,
+    "missingFishing": 186,
+    "allMissingPinsExplained": true,
+    "additions": {
+      "count": 37,
+      "active": 3,
+      "inactive": 34
+    },
+    "additionsSinceCount": 439
   }
 }

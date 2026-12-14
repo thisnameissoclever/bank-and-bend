@@ -171124,9 +171124,9 @@
     },
     "scoreReasons": {
       "seclusion": "The former platform sits in an open developed park. The completed path layout and its sightlines need confirmation.",
-      "bankQuantity": "The pre-construction platform is documented. The current walking approach around fencing and gates needs confirmation.",
-      "bankQuality": "The pre-construction platform is documented. The current walking approach around fencing and gates needs confirmation.",
-      "accessEase": "Historically the main lot led to the ramp and fishing platform. The city’s River Road notice grants trail access during construction and asks visitors to stay off the park grounds.",
+      "bankQuantity": "ODFW documents a public fishing platform. Match the platform to the current shoreline and resolve access from the open River Road trail around the Weirich work area.",
+      "bankQuality": "ODFW documents a public fishing platform. Match the platform to the current shoreline and resolve access from the open River Road trail around the Weirich work area.",
+      "accessEase": "The city permits designated trail use from the River Road lot during Weirich Drive construction. Use the signed trails and stay clear of the park work area. The trail connection to the documented fishing platform needs verification.",
       "waterManageability": "The primary casting position and reachable water need a closer inspection.",
       "scenery": "The view from the fishing position needs ground evidence.",
       "seasonalProspects": "Crappie are a warmwater target. The evidence establishes neither a current main-park fishing approach nor recent crappie catches.",
@@ -171236,35 +171236,70 @@
         "kind": "agency",
         "supports": "The current all-zone schedule returns no rows for Cheadle. ODFW identified a warmwater fishery and reported no trout stocking in 2012.",
         "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "city-river-road",
+        "title": "Lebanon Cheadle Lake Park construction notice",
+        "url": "https://lebanonoregon.gov/m/NewsFlash/Home/Detail/146",
+        "kind": "manager",
+        "supports": "The Weirich Drive lots close to vehicles and pedestrians during construction. The River Road parking area remains available for designated trails.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "river-road-trail",
+        "title": "Build Lebanon Trails North Shore trailhead",
+        "url": "https://buildlebanontrails.com/youre-invited-to-the-three-bridges-ribbon-cutting/",
+        "kind": "report",
+        "supports": "Identifies the North Shore parking lot off River Road as the starting point for the trail bridges.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "river-road-image",
+        "title": "Oregon Statewide Imagery Program 2024 mosaic",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13680329.860000001%2C5546252.919999999%2C-13680219.860000001%2C5546323.319999999&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg",
+        "kind": "aerial",
+        "supports": "Centered 2024 image shows the North Shore gravel lot off River Road, parking spaces, and the trail bridge approach.",
+        "checkedAt": "2026-12-14"
       }
     ],
-    "parking": null,
+    "parking": {
+      "lat": 44.520121,
+      "lng": -122.892,
+      "label": "Cheadle Lake River Road trailhead parking",
+      "confidence": "Approximate public parking area",
+      "notes": "The City of Lebanon identifies this public lot for designated trails during Weirich Drive work.",
+      "sourceIds": [
+        "city-river-road",
+        "river-road-trail",
+        "river-road-image"
+      ]
+    },
     "fishing": null,
     "pinGaps": {
-      "parking": "The main lot was rebuilt. Its public entrance needs a dated reopening notice or current signs.",
-      "fishing": "The pre-construction platform is documented. The current walking approach around fencing and gates needs confirmation."
+      "fishing": "ODFW documents a public fishing platform. Match the platform to the current shoreline and resolve access from the open River Road trail around the Weirich work area."
     },
     "visualVerification": {
       "status": "partial",
       "method": "Aerial and access-source inspection",
-      "notes": "The 2024 image shows the former main lot, the ramp, and a shore structure. The trail on the east shore also shows. The frame predates the rebuild and fence work.",
+      "notes": "The 2024 image shows the former main lot, the ramp, and a shore structure. The trail on the east shore also shows. The frame predates the rebuild and fence work. The centered export shows the separate gravel trailhead lot and the trail bridge.",
       "sourceIds": [
-        "area-image"
+        "area-image",
+        "river-road-image"
       ]
     },
     "walk": {
       "minutes": null,
-      "description": "Historically the main lot led to the ramp and fishing platform. The city’s River Road notice grants trail access during construction and asks visitors to stay off the park grounds."
+      "description": "The city permits designated trail use from the River Road lot during Weirich Drive construction. Use the signed trails and stay clear of the park work area. The trail connection to the documented fishing platform needs verification."
     },
-    "accessNotes": "Historically the main lot led to the ramp and fishing platform. The city’s River Road notice grants trail access during construction and asks visitors to stay off the park grounds.",
+    "accessNotes": "The city permits designated trail use from the River Road lot during Weirich Drive construction. Use the signed trails and stay clear of the park work area. The trail connection to the documented fishing platform needs verification.",
     "currentStatus": {
       "label": "Access needs confirmation",
-      "summary": "Lebanon directed visitors to stay off the main park grounds during construction. The public entrance and fishing-platform approach need confirmation after the work.",
+      "summary": "The River Road lot serves designated trails. The Weirich Drive work and the location of the public fishing platform leave the continuous bank-fishing route unconfirmed.",
       "checkedAt": "2026-12-14"
     },
     "availability": {
       "active": false,
-      "reason": "Lebanon directed visitors to stay off the main park grounds during construction. The public entrance and fishing-platform approach need confirmation after the work.",
+      "reason": "The River Road lot serves designated trails. The Weirich Drive work and the location of the public fishing platform leave the continuous bank-fishing route unconfirmed.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2027-01-15",
       "sourceUrls": [
@@ -171273,14 +171308,16 @@
         "https://www.coots.org/cootswateraccess/doku.php?id=cheadle_lake",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1363",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13680506.260%2C5546009.120%2C-13679986.260%2C5546377.840&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
-        "https://www.dfw.state.or.us/news/2012/June/062612.asp"
+        "https://www.dfw.state.or.us/news/2012/June/062612.asp",
+        "https://buildlebanontrails.com/youre-invited-to-the-three-bridges-ribbon-cutting/",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13680329.860000001%2C5546252.919999999%2C-13680219.860000001%2C5546323.319999999&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg"
       ]
     },
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-14",
-      "summary": "Lebanon directed visitors to stay off the main park grounds during construction. The public entrance and fishing-platform approach need confirmation after the work.",
-      "parkingVerified": false,
+      "summary": "The River Road lot serves designated trails. The Weirich Drive work and the location of the public fishing platform leave the continuous bank-fishing route unconfirmed.",
+      "parkingVerified": true,
       "fishingVerified": false,
       "routeVerified": false,
       "sourceIds": [
@@ -171289,11 +171326,16 @@
         "prior-3",
         "prior-4",
         "area-image",
-        "platform"
+        "platform",
+        "city-river-road",
+        "river-road-trail",
+        "river-road-image"
       ],
       "findings": [
         "ODFW documents public crappie fishing and a fishing platform at Cheadle Lake.",
-        "The River Road trail entrance remains a separate access question. The construction notice limits that approach to designated trails."
+        "The River Road trail entrance remains a separate access question. The construction notice limits that approach to designated trails.",
+        "The city closes the Weirich Drive lots during construction and directs trail visitors to River Road. The public trailhead and separate project areas can be distinguished.",
+        "The precise fishing-platform location and continuous public access still need current evidence."
       ]
     },
     "seasonalCheckedAt": "2026-12-14",
@@ -171329,13 +171371,14 @@
       "notes": ""
     },
     "unknowns": [
-      "The main lot was rebuilt. Its public entrance needs a dated reopening notice or current signs.",
-      "The pre-construction platform is documented. The current walking approach around fencing and gates needs confirmation."
+      "ODFW documents a public fishing platform. Match the platform to the current shoreline and resolve access from the open River Road trail around the Weirich work area."
     ],
     "researchLog": [
       "ODFW documents public crappie fishing and a fishing platform at Cheadle Lake.",
       "The River Road trail entrance remains a separate access question. The construction notice limits that approach to designated trails.",
-      "The 2024 image shows the former main lot, the ramp, and a shore structure. The trail on the east shore also shows. The frame predates the rebuild and fence work."
+      "The 2024 image shows the former main lot, the ramp, and a shore structure. The trail on the east shore also shows. The frame predates the rebuild and fence work.",
+      "The city closes the Weirich Drive lots during construction and directs trail visitors to River Road. The public trailhead and separate project areas can be distinguished.",
+      "The precise fishing-platform location and continuous public access still need current evidence."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -171349,7 +171392,7 @@
       "physicalSpaceReason": "Usable bank length and separation between fishing parties need confirmation.",
       "physicalSpaceReviewedAt": "2026-12-14"
     },
-    "overallReason": "Lebanon directed visitors to stay off the main park grounds during construction. The public entrance and fishing-platform approach need confirmation after the work.",
+    "overallReason": "The River Road lot serves designated trails. The Weirich Drive work and the location of the public fishing platform leave the continuous bank-fishing route unconfirmed.",
     "stocking": {
       "waterbody": "Cheadle Lake",
       "status": "no-record",
@@ -171589,7 +171632,7 @@
       ],
       "reviewedAt": "2026-12-14"
     },
-    "retentionNotes": "Smallmouth bass are a documented target. Follow the Willamette River fish-consumption advisory before keeping resident fish.",
+    "retentionNotes": "Smallmouth bass are a documented target in the Willamette mainstem. OHA recommends up to one resident-fish meal per month for children under six and people who are pregnant, may become pregnant, or are nursing, and four meals per month for everyone else.",
     "seasonNotes": "Smallmouth are more active in warm months. The river reports and wading accounts leave catch rates from a dry position unknown.",
     "crowdNotes": "The bank is screened in some places. Boat and ramp users may have a direct view of the nearest gaps.",
     "history": {
@@ -171602,7 +171645,8 @@
     "researchLog": [
       "Benton County identifies the park fishery and names smallmouth bass. The Marine Board lists Hyak Park open.",
       "The county lot can be located. Near-shore openings need an approach and ordinary-flow footing check.",
-      "The 2024 aerial shows the curving approach and small openings in a band of shoreline trees. A centered export confirms the paved lot with short passenger spaces and angled trailer spaces."
+      "The 2024 aerial shows the curving approach and small openings in a band of shoreline trees. A centered export confirms the paved lot with short passenger spaces and angled trailer spaces.",
+      "OHA’s mainstem mercury row covers this Albany-area bank. The statewide two- and six-meal bass guidance is superseded by the river-specific one- and four-meal guidance."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -171904,8 +171948,8 @@
     },
     "scoreReasons": {
       "seclusion": "Forest screens the setting. The view from the campsites and walking paths depends on which bank opening is usable.",
-      "bankQuantity": "The public lower trail reaches the fishing hole. Trees obscure the exact casting position from the aerial.",
-      "bankQuality": "The public lower trail reaches the fishing hole. Trees obscure the exact casting position from the aerial.",
+      "bankQuantity": "The lower trail reaches bank fishing before crossing Highway 30. The precise dry casting place is obscured by trees. The hatchery weir and ladder are farther upstream.",
+      "bankQuality": "The lower trail reaches bank fishing before crossing Highway 30. The precise dry casting place is obscured by trees. The hatchery weir and ladder are farther upstream.",
       "accessEase": "From the signed lower trailhead, pass the information board and take the trail up the steps, across the footbridges, and down the switchbacks to the creek before crossing Highway 30. Use the public trail and check for dry footing at the bank.",
       "waterManageability": "The lower creek photograph shows broken current. The legal casting position and current at fishable flows need a closer inspection.",
       "scenery": "The campground occupies a forested bend in a narrow coastal stream.",
@@ -172066,6 +172110,30 @@
         "kind": "aerial",
         "supports": "Public trailhead lot off Highway 30. Park in the signed area by the lower trailhead.",
         "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "fishway-rule",
+        "title": "Oregon statewide angling restrictions",
+        "url": "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "kind": "regulations",
+        "supports": "Angling is prohibited within the applicable 200-foot limits above and below a weir, fishway entrance or exit, or fish trap. A named rule or posted deadline can also apply.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "gnat-facility-plan",
+        "title": "ODFW Gnat Creek Hatchery management plan",
+        "url": "https://www.dfw.state.or.us/fish/HGMP/docs/2024/Gnat%20Creek%20HPMP%202024.pdf#page=2",
+        "kind": "agency",
+        "supports": "Locates the hatchery about a mile from the state forest campground. The hatchery approach is separate from the campground trail.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "gnat-fishway",
+        "title": "Gnat Creek hike and hatchery fishway description",
+        "url": "https://www.oregonhikers.org/field_guide/Gnat_Creek_Hike",
+        "kind": "report",
+        "supports": "Places the weir and ladder at the end of the hatchery road. The lower campground fishing approach is before the Highway 30 crossing.",
+        "checkedAt": "2026-12-14"
       }
     ],
     "parking": {
@@ -172084,7 +172152,7 @@
     },
     "fishing": null,
     "pinGaps": {
-      "fishing": "The public lower trail reaches the fishing hole. Trees obscure the exact casting position from the aerial."
+      "fishing": "The lower trail reaches bank fishing before crossing Highway 30. The precise dry casting place is obscured by trees. The hatchery weir and ladder are farther upstream."
     },
     "visualVerification": {
       "status": "partial",
@@ -172122,7 +172190,9 @@
         "https://apps.oregon.gov/application/PDFDownload/ODF/Clatsop/gnatcreekcampground.pdf",
         "https://www.oregonhikers.org/field_guide/Gnat_Creek_Hike",
         "https://wanderingyuncks.com/2025/05/18/beaver-falls-and-gnat-creek-05-11-2025/",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13748187.620001795%2C5808793.933373348%2C-13748135.620001795%2C5808832.933373348&bboxSR=3857&imageSR=3857&size=600%2C450&format=jpg"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13748187.620001795%2C5808793.933373348%2C-13748135.620001795%2C5808832.933373348&bboxSR=3857&imageSR=3857&size=600%2C450&format=jpg",
+        "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "https://www.dfw.state.or.us/fish/HGMP/docs/2024/Gnat%20Creek%20HPMP%202024.pdf#page=2"
       ]
     },
     "accessAudit": {
@@ -172142,11 +172212,15 @@
         "oldMap",
         "lower-trail",
         "lower-2025",
-        "parking-image"
+        "parking-image",
+        "fishway-rule",
+        "gnat-facility-plan",
+        "gnat-fishway"
       ],
       "findings": [
         "Oregon Forestry currently advertises fishing at the campground. The lower trail account traces a used bank-fishing approach before the highway crossing.",
-        "The campground and hatchery each have their own US 30 approach and parking. A geolocated view of the exact casting position is still needed."
+        "The campground and hatchery each have their own US 30 approach and parking. A geolocated view of the exact casting position is still needed.",
+        "The hatchery weir and ladder are on the separate hatchery approach, beyond the Highway 30 crossing. The lower campground fishing approach lies outside the hatchery structure’s 200-foot restriction."
       ]
     },
     "seasonalCheckedAt": "2026-12-14",
@@ -172177,7 +172251,7 @@
       ],
       "reviewedAt": "2026-12-14"
     },
-    "retentionNotes": "The reach from Aldrich Point Road bridge to the falls is open year-round for hatchery steelhead and hatchery Chinook under the permanent rules. A Columbia River Basin Endorsement applies to salmon and steelhead.",
+    "retentionNotes": "The reach from Aldrich Point Road bridge to the falls is open year-round for hatchery steelhead and hatchery Chinook under the permanent rules. A Columbia River Basin Endorsement applies to salmon and steelhead. The lower approach stays on the campground side of Highway 30, well downstream of the hatchery’s weir and ladder.",
     "seasonNotes": "ODFW identifies an early winter hatchery steelhead run and a May through July spring Chinook window. Creek levels can change the opportunity at the lower campground bank.",
     "crowdNotes": "Forest screens the setting. The view from the campsites and walking paths depends on which bank opening is usable.",
     "history": {
@@ -172185,12 +172259,13 @@
       "notes": ""
     },
     "unknowns": [
-      "The public lower trail reaches the fishing hole. Trees obscure the exact casting position from the aerial."
+      "The lower trail reaches bank fishing before crossing Highway 30. The precise dry casting place is obscured by trees. The hatchery weir and ladder are farther upstream."
     ],
     "researchLog": [
       "Oregon Forestry currently advertises fishing at the campground. The lower trail account traces a used bank-fishing approach before the highway crossing.",
       "The campground and hatchery each have their own US 30 approach and parking. A geolocated view of the exact casting position is still needed.",
-      "The centered 2024 aerial shows the open lower trailhead lot. The state map distinguishes it from campground parking. The archived state map marks four fishing approaches. The lower-trailhead photograph shows broken current and a wooded bank."
+      "The centered 2024 aerial shows the open lower trailhead lot. The state map distinguishes it from campground parking. The archived state map marks four fishing approaches. The lower-trailhead photograph shows broken current and a wooded bank.",
+      "The hatchery weir and ladder are on the separate hatchery approach, beyond the Highway 30 crossing. The lower campground fishing approach lies outside the hatchery structure’s 200-foot restriction."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -172238,8 +172313,8 @@
     },
     "scoreReasons": {
       "seclusion": "The creek is forested. The distance between the fishable bank and popular trail viewpoints is uncertain.",
-      "bankQuantity": "The interpretive trails reach the creek and falls. A dry casting position below the falls and any posted deadline needs an exact match.",
-      "bankQuality": "The interpretive trails reach the creek and falls. A dry casting position below the falls and any posted deadline needs an exact match.",
+      "bankQuantity": "The hatchery road reaches a weir and fish ladder. Locate a dry casting point outside the applicable 200-foot restrictions and below the falls and posted fishing deadline.",
+      "bankQuality": "The hatchery road reaches a weir and fish ladder. Locate a dry casting point outside the applicable 200-foot restrictions and below the falls and posted fishing deadline.",
       "accessEase": "Visitor and interpretive trails start near hatchery parking. The final connection to a dry position below the falls needs confirmation.",
       "waterManageability": "The primary casting position and reachable water need a closer inspection.",
       "scenery": "The hatchery opens to a wooded stream corridor with rock and falls.",
@@ -172342,13 +172417,37 @@
         "kind": "agency",
         "supports": "Current conditions and season timing on the north coast.",
         "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "fishway-rule",
+        "title": "Oregon statewide angling restrictions",
+        "url": "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "kind": "regulations",
+        "supports": "Angling is prohibited within the applicable 200-foot limits above and below a weir, fishway entrance or exit, or fish trap. A named rule or posted deadline can also apply.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "gnat-facility-plan",
+        "title": "ODFW Gnat Creek Hatchery management plan",
+        "url": "https://www.dfw.state.or.us/fish/HGMP/docs/2024/Gnat%20Creek%20HPMP%202024.pdf#page=2",
+        "kind": "agency",
+        "supports": "Locates the hatchery about a mile from the state forest campground. The hatchery approach is separate from the campground trail.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "gnat-fishway",
+        "title": "Gnat Creek hike and hatchery fishway description",
+        "url": "https://www.oregonhikers.org/field_guide/Gnat_Creek_Hike",
+        "kind": "report",
+        "supports": "Places the weir and ladder at the end of the hatchery road. The lower campground fishing approach is before the Highway 30 crossing.",
+        "checkedAt": "2026-12-14"
       }
     ],
     "parking": null,
     "fishing": null,
     "pinGaps": {
       "parking": "The hatchery advertises visitor parking. The signed passenger area needs an exact match outside the working yard.",
-      "fishing": "The interpretive trails reach the creek and falls. A dry casting position below the falls and any posted deadline needs an exact match."
+      "fishing": "The hatchery road reaches a weir and fish ladder. Locate a dry casting point outside the applicable 200-foot restrictions and below the falls and posted fishing deadline."
     },
     "visualVerification": {
       "status": "partial",
@@ -172365,12 +172464,12 @@
     "accessNotes": "Visitor and interpretive trails start near hatchery parking. The final connection to a dry position below the falls needs confirmation.",
     "currentStatus": {
       "label": "Access needs confirmation",
-      "summary": "The hatchery visitor grounds are open. The dry approach to the legal bank below the falls needs confirmation.",
+      "summary": "The hatchery visitor grounds are open. Confirm a dry approach and a legal casting point below the falls, beyond any posted deadline and the weir and fishway restrictions.",
       "checkedAt": "2026-12-14"
     },
     "availability": {
       "active": false,
-      "reason": "The hatchery visitor grounds are open. The dry approach to the legal bank below the falls needs confirmation.",
+      "reason": "The hatchery visitor grounds are open. Confirm a dry approach and a legal casting point below the falls, beyond any posted deadline and the weir and fishway restrictions.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2027-01-15",
       "sourceUrls": [
@@ -172379,13 +172478,16 @@
         "https://www.dfw.state.or.us/resources/visitors/gnat_creek_hatchery.asp",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13746733.168%2C5807287.721%2C-13746153.168%2C5807722.721&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
-        "https://myodfw.com/gnat-creek-hatchery-visitors-guide"
+        "https://myodfw.com/gnat-creek-hatchery-visitors-guide",
+        "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "https://www.dfw.state.or.us/fish/HGMP/docs/2024/Gnat%20Creek%20HPMP%202024.pdf#page=2",
+        "https://www.oregonhikers.org/field_guide/Gnat_Creek_Hike"
       ]
     },
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-14",
-      "summary": "The hatchery visitor grounds are open. The dry approach to the legal bank below the falls needs confirmation.",
+      "summary": "The hatchery visitor grounds are open. Confirm a dry approach and a legal casting point below the falls, beyond any posted deadline and the weir and fishway restrictions.",
       "parkingVerified": false,
       "fishingVerified": false,
       "routeVerified": false,
@@ -172395,11 +172497,15 @@
         "prior-3",
         "prior-4",
         "area-image",
-        "hatchery"
+        "hatchery",
+        "fishway-rule",
+        "gnat-facility-plan",
+        "gnat-fishway"
       ],
       "findings": [
         "ODFW describes fishing at the hatchery approach separately from the lower campground.",
-        "The falls bound the regulated reach. A trail to a viewing point does not establish usable dry footing on the legal side."
+        "The falls bound the regulated reach. A trail to a viewing point does not establish usable dry footing on the legal side.",
+        "The site account identifies a hatchery-road weir and fish ladder. Their restrictions concern the structures and their entrances or exits. The falls and foot trail alone do not establish legal casting distance."
       ]
     },
     "seasonalCheckedAt": "2026-12-14",
@@ -172427,7 +172533,7 @@
       ],
       "reviewedAt": "2026-12-14"
     },
-    "retentionNotes": "Hatchery steelhead and hatchery Chinook are open year-round between Aldrich Point Road bridge and the falls under the permanent rules. Stay below the falls and any posted fishing deadline. A Columbia River Basin Endorsement applies to salmon and steelhead.",
+    "retentionNotes": "Hatchery steelhead and hatchery Chinook are open year-round between Aldrich Point Road bridge and the falls under the permanent rules. Stay below the falls and any posted fishing deadline. A Columbia River Basin Endorsement applies to salmon and steelhead. Keep outside the applicable 200-foot restrictions at the hatchery weir, fishway, and trap.",
     "seasonNotes": "ODFW highlights December through February steelhead and May through July spring Chinook. These are creek-wide fishing windows.",
     "crowdNotes": "The creek is forested. The distance between the fishable bank and popular trail viewpoints is uncertain.",
     "history": {
@@ -172436,12 +172542,13 @@
     },
     "unknowns": [
       "The hatchery advertises visitor parking. The signed passenger area needs an exact match outside the working yard.",
-      "The interpretive trails reach the creek and falls. A dry casting position below the falls and any posted deadline needs an exact match."
+      "The hatchery road reaches a weir and fish ladder. Locate a dry casting point outside the applicable 200-foot restrictions and below the falls and posted fishing deadline."
     ],
     "researchLog": [
       "ODFW describes fishing at the hatchery approach separately from the lower campground.",
       "The falls bound the regulated reach. A trail to a viewing point does not establish usable dry footing on the legal side.",
-      "The 2024 aerial distinguishes the raceways and drives from the wooded creek margin. Brush and tree cover obscure the final foot access and water edge."
+      "The 2024 aerial distinguishes the raceways and drives from the wooded creek margin. Brush and tree cover obscure the final foot access and water edge.",
+      "The site account identifies a hatchery-road weir and fish ladder. Their restrictions concern the structures and their entrances or exits. The falls and foot trail alone do not establish legal casting distance."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -172455,7 +172562,7 @@
       "physicalSpaceReason": "Usable bank length and separation between fishing parties need confirmation.",
       "physicalSpaceReviewedAt": "2026-12-14"
     },
-    "overallReason": "The hatchery visitor grounds are open. The dry approach to the legal bank below the falls needs confirmation.",
+    "overallReason": "The hatchery visitor grounds are open. Confirm a dry approach and a legal casting point below the falls, beyond any posted deadline and the weir and fishway restrictions.",
     "checkedAt": "2026-12-14"
   },
   {
@@ -172486,8 +172593,8 @@
     },
     "scoreReasons": {
       "seclusion": "Trees screen views from the road. The documented hole draws anglers during open periods, and the trail sightline depends on the precise position.",
-      "bankQuantity": "The public hole is documented. The position needs to be located relative to the hatchery deadline and the posted private boundary.",
-      "bankQuality": "The public hole is documented. The position needs to be located relative to the hatchery deadline and the posted private boundary.",
+      "bankQuantity": "The public hole is documented. Locate the dry casting position below the posted deadline, away from the weir and fish ladder, and on the public side of the boundary.",
+      "bankQuality": "The public hole is documented. Locate the dry casting position below the posted deadline, away from the weir and fish ladder, and on the public side of the boundary.",
       "accessEase": "ODFW directs anglers to the hatchery. Follow the current parking restrictions. The route from the designated spaces to the public bank needs to be traced without crossing posted private land.",
       "waterManageability": "The primary casting position and reachable water need a closer inspection.",
       "scenery": "The view from the fishing position needs ground evidence.",
@@ -172591,13 +172698,29 @@
         "kind": "agency",
         "supports": "Current conditions and season timing on the north coast.",
         "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "fishway-rule",
+        "title": "Oregon statewide angling restrictions",
+        "url": "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "kind": "regulations",
+        "supports": "Angling is prohibited within the applicable 200-foot limits above and below a weir, fishway entrance or exit, or fish trap. A named rule or posted deadline can also apply.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "three-rivers-weir",
+        "title": "U.S. Fish and Wildlife Service Cedar Creek fish passage project",
+        "url": "https://www.fws.gov/story/2022-10/columbia-river-national-fish-passage-program-project-receives-state-land-board-award",
+        "kind": "agency",
+        "supports": "Confirms the Three Rivers hatchery site has a rebuilt inflatable weir and functional fish ladder.",
+        "checkedAt": "2026-12-14"
       }
     ],
     "parking": null,
     "fishing": null,
     "pinGaps": {
       "parking": "ODFW directs anglers to hatchery parking. A 2026 photograph shows a No Parking notice at the upgraded kiosk. The designated spaces and the boundary of the restriction need a location match.",
-      "fishing": "The public hole is documented. The position needs to be located relative to the hatchery deadline and the posted private boundary."
+      "fishing": "The public hole is documented. Locate the dry casting position below the posted deadline, away from the weir and fish ladder, and on the public side of the boundary."
     },
     "visualVerification": {
       "status": "partial",
@@ -172616,12 +172739,12 @@
     "accessNotes": "ODFW directs anglers to the hatchery. Follow the current parking restrictions. The route from the designated spaces to the public bank needs to be traced without crossing posted private land.",
     "currentStatus": {
       "label": "Access needs confirmation",
-      "summary": "ODFW identifies public fishing below the hatchery. The approach to the hole and the limit of the public bank next to posted private land need verification.",
+      "summary": "ODFW identifies public fishing below the Cedar Creek Hatchery. The route needs a current parking, property boundary, posted deadline, and fishway-distance check.",
       "checkedAt": "2026-12-14"
     },
     "availability": {
       "active": false,
-      "reason": "ODFW identifies public fishing below the hatchery. The approach to the hole and the limit of the public bank next to posted private land need verification.",
+      "reason": "ODFW identifies public fishing below the Cedar Creek Hatchery. The route needs a current parking, property boundary, posted deadline, and fishway-distance check.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2027-01-15",
       "sourceUrls": [
@@ -172632,13 +172755,15 @@
         "https://www.opb.org/article/2026/08/21/fishing-oregon-rivers-outdoors-trespassing/",
         "https://nrimp.dfw.state.or.us/RE/temp/2850.pdf#page=2",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13786779.410%2C5655151.422%2C-13786379.410%2C5655451.422&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
-        "https://hatchery-wild-coexist.com/wp-content/uploads/2026/03/HWC-Winter-2026-Backlash-FINAL-higher-res.pdf#page=1"
+        "https://hatchery-wild-coexist.com/wp-content/uploads/2026/03/HWC-Winter-2026-Backlash-FINAL-higher-res.pdf#page=1",
+        "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "https://www.fws.gov/story/2022-10/columbia-river-national-fish-passage-program-project-receives-state-land-board-award"
       ]
     },
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-14",
-      "summary": "ODFW identifies public fishing below the hatchery. The approach to the hole and the limit of the public bank next to posted private land need verification.",
+      "summary": "ODFW identifies public fishing below the Cedar Creek Hatchery. The route needs a current parking, property boundary, posted deadline, and fishway-distance check.",
       "parkingVerified": false,
       "fishingVerified": false,
       "routeVerified": false,
@@ -172651,11 +172776,14 @@
         "prior-6",
         "area-image",
         "ground",
-        "kiosk"
+        "kiosk",
+        "fishway-rule",
+        "three-rivers-weir"
       ],
       "findings": [
         "ODFW advertises the bank-only youth fishery and lists hatchery parking. OPB independently confirms public land and fishing at the nearby hole.",
-        "The 2026 project report documents a new kiosk and shows a parking restriction. Match the designated lot, public path, nearby private frontage, and fishing deadline before enabling directions."
+        "The 2026 project report documents a new kiosk and shows a parking restriction. Match the designated lot, public path, nearby private frontage, and fishing deadline before enabling directions.",
+        "The rebuilt weir and fish ladder are confirmed. Before enabling the casting pin, check the hole’s position against the statewide 200-foot rule, the posted hatchery deadline, and the private boundary."
       ]
     },
     "seasonalCheckedAt": "2026-12-14",
@@ -172682,7 +172810,7 @@
       ],
       "reviewedAt": "2026-12-14"
     },
-    "retentionNotes": "The reach from the hatchery deadline to the marker below Gauldy Mountain Road Bridge is open only to anglers age 17 and under from June 1 through July 15. The reach below the hatchery deadline closes July 16 through September 30. Floating-device angling is prohibited. ODFW closes Chinook targeting and retention December 1 through 31, 2026.",
+    "retentionNotes": "The reach from the hatchery deadline to the marker below Gauldy Mountain Road Bridge is open only to anglers age 17 and under from June 1 through July 15. The reach below the hatchery deadline closes July 16 through September 30. Floating-device angling is prohibited. ODFW closes Chinook targeting and retention December 1 through 31, 2026. The weir and fishway also have statewide 200-foot angling restrictions.",
     "seasonNotes": "Hatchery summer steelhead and spring Chinook serve the June and early July youth fishery. December Chinook targeting is closed. Steelhead are a separate opportunity when regulations and access allow.",
     "crowdNotes": "Trees screen views from the road. The documented hole draws anglers during open periods, and the trail sightline depends on the precise position.",
     "history": {
@@ -172691,12 +172819,13 @@
     },
     "unknowns": [
       "ODFW directs anglers to hatchery parking. A 2026 photograph shows a No Parking notice at the upgraded kiosk. The designated spaces and the boundary of the restriction need a location match.",
-      "The public hole is documented. The position needs to be located relative to the hatchery deadline and the posted private boundary."
+      "The public hole is documented. Locate the dry casting position below the posted deadline, away from the weir and fish ladder, and on the public side of the boundary."
     ],
     "researchLog": [
       "ODFW advertises the bank-only youth fishery and lists hatchery parking. OPB independently confirms public land and fishing at the nearby hole.",
       "The 2026 project report documents a new kiosk and shows a parking restriction. Match the designated lot, public path, nearby private frontage, and fishing deadline before enabling directions.",
-      "The aerial shows hatchery drives and dense canopy along Three Rivers. The July 30, 2026 ground photo shows the public hole’s rocky, shallow current and wooded edges."
+      "The aerial shows hatchery drives and dense canopy along Three Rivers. The July 30, 2026 ground photo shows the public hole’s rocky, shallow current and wooded edges.",
+      "The rebuilt weir and fish ladder are confirmed. Before enabling the casting pin, check the hole’s position against the statewide 200-foot rule, the posted hatchery deadline, and the private boundary."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -172712,7 +172841,7 @@
       "physicalSpaceReason": "Usable bank length and separation between fishing parties need confirmation.",
       "physicalSpaceReviewedAt": "2026-12-14"
     },
-    "overallReason": "ODFW identifies public fishing below the hatchery. The approach to the hole and the limit of the public bank next to posted private land need verification.",
+    "overallReason": "ODFW identifies public fishing below the Cedar Creek Hatchery. The route needs a current parking, property boundary, posted deadline, and fishway-distance check.",
     "checkedAt": "2026-12-14"
   },
   {
@@ -173498,7 +173627,7 @@
       "seclusion": "Trees and shrubs screen parts of the frontage. Campsites and the nearby bridge overlook some of the park, and the usable bank is unknown.",
       "bankQuantity": "Shrubs screen the county shore. The nearby over-water deck is separate from the county park, and the park’s dry bank access needs confirmation.",
       "bankQuality": "Shrubs screen the county shore. The nearby over-water deck is separate from the county park, and the park’s dry bank access needs confirmation.",
-      "accessEase": "The campground is directly west of Ferry Street Bridge. Confirm the current day-use parking terms and the access from the park to dry riverbank.",
+      "accessEase": "The park is immediately west of Ferry Street Bridge. Use designated day-use spaces and follow posted gate conditions. The continuous walk to a dry county-bank position still needs confirmation.",
       "waterManageability": "The primary casting position and reachable water need a closer inspection.",
       "scenery": "The view from the fishing position needs ground evidence.",
       "seasonalProspects": "The county lists camping from May through September. A 2018 study documents winter vehicle barriers. Current day-use access outside the camping season still needs confirmation.",
@@ -173600,12 +173729,28 @@
         "kind": "agency",
         "supports": "Current conditions and season timing on the north coast.",
         "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "county-day-use",
+        "title": "Tillamook County Day Use Areas",
+        "url": "https://tillamookcounty.gov/1496/Day-Use-Areas",
+        "kind": "manager",
+        "supports": "Lists Woods County Campground as a separate paid day-use site with limited parking and river access.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "county-day-hours",
+        "title": "Tillamook County Parks day-use parking FAQ",
+        "url": "https://tillamookcounty.gov/m/faq",
+        "kind": "manager",
+        "supports": "Lists general Woods day-use hours of 8 a.m. to 8 p.m. The listing gives no date when the winter driveway is passable.",
+        "checkedAt": "2026-12-14"
       }
     ],
     "parking": null,
     "fishing": null,
     "pinGaps": {
-      "parking": "The old county study identifies four non-camper spots. Current stall locations and day-use dates need confirmation.",
+      "parking": "The county identifies limited day-use parking. The historical inventory found about four non-camper spaces. Verify the signed spaces and current winter gate access.",
       "fishing": "Shrubs screen the county shore. The nearby over-water deck is separate from the county park, and the park’s dry bank access needs confirmation."
     },
     "visualVerification": {
@@ -173618,17 +173763,17 @@
     },
     "walk": {
       "minutes": null,
-      "description": "The campground is directly west of Ferry Street Bridge. Confirm the current day-use parking terms and the access from the park to dry riverbank."
+      "description": "The park is immediately west of Ferry Street Bridge. Use designated day-use spaces and follow posted gate conditions. The continuous walk to a dry county-bank position still needs confirmation."
     },
-    "accessNotes": "The campground is directly west of Ferry Street Bridge. Confirm the current day-use parking terms and the access from the park to dry riverbank.",
+    "accessNotes": "The park is immediately west of Ferry Street Bridge. Use designated day-use spaces and follow posted gate conditions. The continuous walk to a dry county-bank position still needs confirmation.",
     "currentStatus": {
       "label": "Access needs confirmation",
-      "summary": "The county advertises bank fishing. Current winter day-use access and the approach from a non-camper stall to the county bank need confirmation.",
+      "summary": "Tillamook County lists public day use and bank fishing at Woods. Current winter gate operation and a dry route from non-camper parking to the county bank need confirmation.",
       "checkedAt": "2026-12-14"
     },
     "availability": {
       "active": false,
-      "reason": "The county advertises bank fishing. Current winter day-use access and the approach from a non-camper stall to the county bank need confirmation.",
+      "reason": "Tillamook County lists public day use and bank fishing at Woods. Current winter gate operation and a dry route from non-camper parking to the county bank need confirmation.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2027-01-15",
       "sourceUrls": [
@@ -173639,13 +173784,15 @@
         "https://myodfw.com/articles/regulation-updates",
         "https://project-osrm.org/docs/v5.24.0/api/#route-service",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13798618.992%2C5654795.624%2C-13798428.992%2C5654938.124&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg",
-        "https://visittheoregoncoast.com/cities/cloverdale/accommodations/woods-county-campground/"
+        "https://visittheoregoncoast.com/cities/cloverdale/accommodations/woods-county-campground/",
+        "https://tillamookcounty.gov/1496/Day-Use-Areas",
+        "https://tillamookcounty.gov/m/faq"
       ]
     },
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-14",
-      "summary": "The county advertises bank fishing. Current winter day-use access and the approach from a non-camper stall to the county bank need confirmation.",
+      "summary": "Tillamook County lists public day use and bank fishing at Woods. Current winter gate operation and a dry route from non-camper parking to the county bank need confirmation.",
       "parkingVerified": false,
       "fishingVerified": false,
       "routeVerified": false,
@@ -173657,11 +173804,15 @@
         "prior-5",
         "prior-6",
         "area-image",
-        "visitor"
+        "visitor",
+        "county-day-use",
+        "county-day-hours"
       ],
       "findings": [
         "The county directory identifies bank fishing, and the 2018 supplementary study describes non-camper day use and seasonal rocks across the driveway.",
-        "The entrance lies 2.46 miles outside the old hull and within the 10-mile expanded geographic band. Its estimated road time is comparable to nearby mapped Raines Resort."
+        "The entrance lies 2.46 miles outside the old hull and within the 10-mile expanded geographic band. Its estimated road time is comparable to nearby mapped Raines Resort.",
+        "County day-use listings include Woods, with limited parking and river access. The general county day-use hours are 8 a.m. to 8 p.m. The May through September dates describe camping.",
+        "The older parking study reports seasonal rocks across the driveway. A current winter gate notice or observation and the safe walk to the county bank still need confirmation."
       ]
     },
     "seasonalCheckedAt": "2026-12-14",
@@ -173689,20 +173840,22 @@
       "reviewedAt": "2026-12-14"
     },
     "retentionNotes": "Nestucca tidewater has seasonal Chinook and a hatchery steelhead fishery under the permanent rules. ODFW closes all Chinook targeting and retention from December 1 through 31, 2026.",
-    "seasonNotes": "The county lists camping from May through September. A 2018 study documents winter vehicle barriers. Current day-use access outside the camping season still needs confirmation.",
+    "seasonNotes": "The county lists camping from May through September and lists day use separately. An older inventory describes a winter vehicle barrier. Confirm current gate operation before a winter trip.",
     "crowdNotes": "Trees and shrubs screen parts of the frontage. Campsites and the nearby bridge overlook some of the park, and the usable bank is unknown.",
     "history": {
       "visited": false,
       "notes": ""
     },
     "unknowns": [
-      "The old county study identifies four non-camper spots. Current stall locations and day-use dates need confirmation.",
+      "The county identifies limited day-use parking. The historical inventory found about four non-camper spaces. Verify the signed spaces and current winter gate access.",
       "Shrubs screen the county shore. The nearby over-water deck is separate from the county park, and the park’s dry bank access needs confirmation."
     ],
     "researchLog": [
       "The county directory identifies bank fishing, and the 2018 supplementary study describes non-camper day use and seasonal rocks across the driveway.",
       "The entrance lies 2.46 miles outside the old hull and within the 10-mile expanded geographic band. Its estimated road time is comparable to nearby mapped Raines Resort.",
-      "The focused 2024 image locates the campground drive and gravel clearing immediately west of the bridge. It shows campground use, shrub-covered banks, and a separate property and deck to the west."
+      "The focused 2024 image locates the campground drive and gravel clearing immediately west of the bridge. It shows campground use, shrub-covered banks, and a separate property and deck to the west.",
+      "County day-use listings include Woods, with limited parking and river access. The general county day-use hours are 8 a.m. to 8 p.m. The May through September dates describe camping.",
+      "The older parking study reports seasonal rocks across the driveway. A current winter gate notice or observation and the safe walk to the county bank still need confirmation."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -173716,7 +173869,7 @@
       "physicalSpaceReason": "Usable bank length and separation between fishing parties need confirmation.",
       "physicalSpaceReviewedAt": "2026-12-14"
     },
-    "overallReason": "The county advertises bank fishing. Current winter day-use access and the approach from a non-camper stall to the county bank need confirmation.",
+    "overallReason": "Tillamook County lists public day use and bank fishing at Woods. Current winter gate operation and a dry route from non-camper parking to the county bank need confirmation.",
     "checkedAt": "2026-12-14"
   },
   {
@@ -173805,7 +173958,7 @@
         "title": "April 23, 2026 ODFW Northwest Zone report archive",
         "url": "https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php",
         "kind": "agency",
-        "supports": "Confirms a second stocking at Nedonna Pond the week of April 13. The report gives no specific day or count.",
+        "supports": "Reports the second stocking of 2026 during the week of April 13. It gives no delivery day or count for either stocking and no date for the earlier delivery.",
         "checkedAt": "2026-12-14",
         "publishedAt": "2026-04-23"
       },
@@ -173972,7 +174125,8 @@
     "researchLog": [
       "ODFW’s public fishing event and confirmed 2026 release establish the shore fishery and named pond.",
       "The state inventory and aerial locate the west-side approach. Neither establishes ordinary-day visitor parking or the legal extent of a bank walk.",
-      "The 2024 aerial shows a narrow vegetated strip between the street and water and a small west-side opening. Other shores are brushy. There is no visible marked angler lot."
+      "The 2024 aerial shows a narrow vegetated strip between the street and water and a small west-side opening. Other shores are brushy. There is no visible marked angler lot.",
+      "The April report distinguishes the second confirmed 2026 stocking from an earlier undated one. The March and June schedule rows retain their planned status."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -173990,8 +174144,8 @@
     "stocking": {
       "waterbody": "Nedonna Pond",
       "status": "confirmed-record",
-      "summary": "ODFW confirmed a rainbow trout release the week of April 13, 2026. Its schedule lists three planned spring 2027 releases.",
-      "limitation": "The report omits the April delivery count and exact day. Past schedule entries without a delivery report are plans.",
+      "summary": "ODFW reported that the week of April 13, 2026, was Nedonna Pond’s second stocking of the year. The schedule lists three planned spring 2027 releases.",
+      "limitation": "The report gives no exact April delivery date or delivered count. It confirms an earlier stocking without giving a date or count. The schedule alone does not identify either delivery with a dated plan.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2027-03-12",
       "sourceIds": [
@@ -174021,7 +174175,7 @@
             "spring",
             "nedonna-schedule"
           ],
-          "notes": "ODFW reported a second delivery during this week. The schedule planned 300. The delivery count is unknown."
+          "notes": "ODFW reported a second delivery this week. The exact day, count, and date of the earlier stocking are unknown. The published plan for this week listed 300 fish."
         },
         {
           "date": "2026-06-01",
@@ -174103,9 +174257,9 @@
     },
     "scoreReasons": {
       "seclusion": "The compact shore opening is visible from the gravel lot, street, and launch. Vegetation screens portions away from the ramp.",
-      "bankQuantity": "The old frame shows a small structure against the ramp. The city’s proposed fishing dock is still conceptual, and today’s casting position needs confirmation.",
-      "bankQuality": "The old frame shows a small structure against the ramp. The city’s proposed fishing dock is still conceptual, and today’s casting position needs confirmation.",
-      "accessEase": "The city-managed lot lies across the inlet from the highway approach. Keep clear of active construction and the launch lane.",
+      "bankQuantity": "The old ramp-side structure is visible. The current permitted casting position still needs confirmation. The separate Phase 3 fishing dock is a proposal.",
+      "bankQuality": "The old ramp-side structure is visible. The current permitted casting position still needs confirmation. The separate Phase 3 fishing dock is a proposal.",
+      "accessEase": "Use the public North 12th Avenue lot as posted during restroom and parking work. Keep clear of the ramp and construction. The separate fishing dock is a Phase 3 concept.",
       "waterManageability": "The primary casting position and reachable water need a closer inspection.",
       "scenery": "The view from the fishing position needs ground evidence.",
       "seasonalProspects": "Stocking gives the best trout prospects in spring. Thick milfoil reduces some shallow-water casting opportunities, and the usable north-bank position needs confirmation.",
@@ -174279,6 +174433,14 @@
         "kind": "agency",
         "checkedAt": "2026-12-14",
         "supports": "The agency lists planned weeks and size classes for this water. Entries from different offices may describe the same stocking."
+      },
+      {
+        "id": "city-phases",
+        "title": "Rockaway Beach Lake Lytle Recreation Area project",
+        "url": "https://www.rockawaybeachoregon.gov/362/Lake-Lytle-Recreation-Area-Project",
+        "kind": "manager",
+        "supports": "Phase 1 restroom and parking work is underway. Phase 2 addresses invasive species. Phase 3 is the concept for a fishing dock and other in-water access improvements.",
+        "checkedAt": "2026-12-14"
       }
     ],
     "parking": {
@@ -174286,15 +174448,16 @@
       "lng": -123.938941,
       "label": "North 12th Avenue public gravel lot",
       "confidence": "Approximate public parking area",
-      "notes": "Open southern portion of the public gravel lot beyond the inlet. Follow current construction signs.",
+      "notes": "The Marine Board lists public parking during the restroom work. Use spaces open under the city’s work signs.",
       "sourceIds": [
         "parking-image",
-        "prior-1"
+        "prior-1",
+        "city-phases"
       ]
     },
     "fishing": null,
     "pinGaps": {
-      "fishing": "The old frame shows a small structure against the ramp. The city’s proposed fishing dock is still conceptual, and today’s casting position needs confirmation."
+      "fishing": "The old ramp-side structure is visible. The current permitted casting position still needs confirmation. The separate Phase 3 fishing dock is a proposal."
     },
     "visualVerification": {
       "status": "partial",
@@ -174307,17 +174470,17 @@
     },
     "walk": {
       "minutes": null,
-      "description": "The city-managed lot lies across the inlet from the highway approach. Keep clear of active construction and the launch lane."
+      "description": "Use the public North 12th Avenue lot as posted during restroom and parking work. Keep clear of the ramp and construction. The separate fishing dock is a Phase 3 concept."
     },
-    "accessNotes": "The city-managed lot lies across the inlet from the highway approach. Keep clear of active construction and the launch lane.",
+    "accessNotes": "Use the public North 12th Avenue lot as posted during restroom and parking work. Keep clear of the ramp and construction. The separate fishing dock is a Phase 3 concept.",
     "currentStatus": {
       "label": "Access needs confirmation",
-      "summary": "The 12th Avenue lot is open during restroom construction. The currently permitted casting area at its small shore opening or dock needs confirmation.",
+      "summary": "A permitted place to cast at the North 12th Avenue shore still needs confirmation. The Marine Board lists public parking during restroom work. The city is rebuilding parts of the lot.",
       "checkedAt": "2026-12-14"
     },
     "availability": {
       "active": false,
-      "reason": "The 12th Avenue lot is open during restroom construction. The currently permitted casting area at its small shore opening or dock needs confirmation.",
+      "reason": "A permitted place to cast at the North 12th Avenue shore still needs confirmation. The Marine Board lists public parking during restroom work. The city is rebuilding parts of the lot.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2027-01-15",
       "sourceUrls": [
@@ -174333,7 +174496,7 @@
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-14",
-      "summary": "The 12th Avenue lot is open during restroom construction. The currently permitted casting area at its small shore opening or dock needs confirmation.",
+      "summary": "A permitted place to cast at the North 12th Avenue shore still needs confirmation. The Marine Board lists public parking during restroom work. The city is rebuilding parts of the lot.",
       "parkingVerified": true,
       "fishingVerified": false,
       "routeVerified": false,
@@ -174344,11 +174507,13 @@
         "area-image",
         "olderDock",
         "waterAccess",
-        "parking-image"
+        "parking-image",
+        "city-phases"
       ],
       "findings": [
         "The visitor guide and a separate angling-dock description establish historical fishing at the north-end approach. The city and Marine Board document the same public lot.",
-        "The project site now identifies the fishing dock in Phase 3, at the community-engagement stage. The current Marine Board notice keeps the lot open during Phase 1."
+        "The project site now identifies the fishing dock in Phase 3, at the community-engagement stage. The current Marine Board notice keeps the lot open during Phase 1.",
+        "The city’s project overview describes Phase 1 parking and restroom work and a conceptual Phase 3 fishing dock. The Marine Board reports the parking area open during construction. Availability of individual spaces depends on the work and signs."
       ]
     },
     "seasonalCheckedAt": "2026-12-14",
@@ -174386,13 +174551,14 @@
       "notes": ""
     },
     "unknowns": [
-      "The old frame shows a small structure against the ramp. The city’s proposed fishing dock is still conceptual, and today’s casting position needs confirmation."
+      "The old ramp-side structure is visible. The current permitted casting position still needs confirmation. The separate Phase 3 fishing dock is a proposal."
     ],
     "researchLog": [
       "The visitor guide and a separate angling-dock description establish historical fishing at the north-end approach. The city and Marine Board document the same public lot.",
       "The project site now identifies the fishing dock in Phase 3, at the community-engagement stage. The current Marine Board notice keeps the lot open during Phase 1.",
       "The 2024 aerial and centered frame identify the public gravel lot beyond the inlet and a small structure beside the ramp. No separate designated fishing deck is visible.",
-      "The December 14 lake-wide stocking review applies to this access. Its opening and directions are assessed separately."
+      "The December 14 lake-wide stocking review applies to this access. Its opening and directions are assessed separately.",
+      "The city’s project overview describes Phase 1 parking and restroom work and a conceptual Phase 3 fishing dock. The Marine Board reports the parking area open during construction. Availability of individual spaces depends on the work and signs."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -174407,7 +174573,7 @@
       "physicalSpaceReason": "Usable bank length and separation between fishing parties need confirmation.",
       "physicalSpaceReviewedAt": "2026-12-14"
     },
-    "overallReason": "The 12th Avenue lot is open during restroom construction. The currently permitted casting area at its small shore opening or dock needs confirmation.",
+    "overallReason": "A permitted place to cast at the North 12th Avenue shore still needs confirmation. The Marine Board lists public parking during restroom work. The city is rebuilding parts of the lot.",
     "stocking": {
       "waterbody": "Lake Lytle",
       "status": "confirmed-record",
@@ -174968,7 +175134,8 @@
     "researchLog": [
       "ODFW describes paid access to a stretch of Trask tidewater at Hospital Hole. The Southern Flow Corridor map identifies the distinct bend downstream of the highway bridge.",
       "Current operator terms, entrance, lot and bank route cannot be reconstructed from farm tracks. Highway 101 and Steiner are separate approaches.",
-      "Tillamook County’s Figure 12B identifies the bend north of the Netarts Highway bridge. The April 17, 2024 Vantor frame shows the matching river bend, linked fields, and wooded slough."
+      "Tillamook County’s Figure 12B identifies the bend north of the Netarts Highway bridge. The April 17, 2024 Vantor frame shows the matching river bend, linked fields, and wooded slough.",
+      "ODFW expressly describes fee access to Hospital Hole. The archived angler discussion corroborates the historical arrangement and raises uncertainty about current terms. The river gauge provides water conditions."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -174990,7 +175157,7 @@
       "checkedAt": "2026-12-14",
       "sourceIds": [
         "prior-1",
-        "prior-4"
+        "angler"
       ]
     },
     "checkedAt": "2026-12-14"
@@ -175499,6 +175666,1192 @@
         "cape-milfoil"
       ],
       "lastSampleDate": "2022-08-17"
+    },
+    "checkedAt": "2026-12-14"
+  },
+  {
+    "id": "willamette-michaels-landing-bank",
+    "name": "Willamette River · Michael’s Landing bank",
+    "generalAreaName": "Michael’s Landing, North Riverfront Park",
+    "state": "OR",
+    "region": "Corvallis · Benton County",
+    "lat": 44.56975,
+    "lng": -123.25588,
+    "driveMinutes": null,
+    "waterType": "river",
+    "waterSpeed": [],
+    "species": [
+      "smallmouth bass"
+    ],
+    "description": "Corvallis identifies Michael’s Landing as North Riverfront Park. Anglers have reported fishing at the opening near Northwest First Street and Tyler Avenue.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "Trees screen the entrance. Visitors, launching boats, and people on the open gravel can see the shoreline.",
+      "bankQuantity": "The summer gravel bank appears in ground and aerial views. The public extent and usable dry position outside the launch lane need confirmation.",
+      "bankQuality": "The summer gravel bank appears in ground and aerial views. The public extent and usable dry position outside the launch lane need confirmation.",
+      "accessEase": "The city identifies North Riverfront Park beside Northwest First and Tyler. Its shoreline opens in low water. The dry walk from a legal space to a casting position clear of launching needs confirmation.",
+      "waterManageability": "The primary casting position and usable water need closer inspection.",
+      "scenery": "The view from the casting position needs ground evidence.",
+      "seasonalProspects": "Smallmouth are more active in warmer water. The exposed gravel and fishable position change with the river level.",
+      "evidence": "Corvallis identifies the public access as former Michael’s Landing. An angler names the same First and Tyler access, and another reports a smallmouth catch at the Corvallis launch north of town. The city project describes controlled shoreline access. The summer ground account and aerial identify a low-water gravel edge distinct from the developed Willamette Boat Landing and Riverfront Commemorative Park."
+    },
+    "sources": [
+      {
+        "id": "city",
+        "title": "Corvallis North Riverfront Park project",
+        "url": "https://www.corvallisoregon.gov/parksrec/page/north-riverfront-park-non-motorized-boat-launch-improvement-project",
+        "kind": "manager",
+        "supports": "Identifies North Riverfront Park as Michael’s Landing and describes the existing access, funding work, and proposed shoreline improvements.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "angler",
+        "title": "Historical Corvallis shore-fishing discussion",
+        "url": "https://www.oregonfishingforum.com/threads/quick-get-aways-around-corvallis.16800/",
+        "kind": "report",
+        "supports": "Names Michael’s Landing at First and Tyler. A separate reply reports a smallmouth caught at a Corvallis launch north of town.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "shore",
+        "title": "Visit Corvallis low-water shoreline photograph",
+        "url": "https://www.visitcorvallis.com/articles/3-splash-worthy-spots-to-take-your-dog-swimming-in-corvallis",
+        "kind": "photo",
+        "supports": "Shows recreational entry through a low-water rocky shore at Michael’s Landing.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "area-image",
+        "title": "Oregon Statewide Imagery Program 2024 mosaic",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13721033.2%2C5553851.769999998%2C-13720523.2%2C5554208.769999998&bboxSR=3857&imageSR=3857&size=1200%2C840&format=jpg",
+        "kind": "aerial",
+        "supports": "Shows the public riverfront corridor and gravel openings beside the existing access.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "willamette-rules",
+        "title": "ODFW Willamette Zone fishing regulations",
+        "url": "https://prod.eregulations.com/oregon/fishing/willamette-zone",
+        "kind": "regulations",
+        "supports": "The mainstem Willamette has a year-round bass season under the permanent rules.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "willamette-mercury",
+        "title": "Oregon Health Authority Willamette River fish consumption guidance",
+        "url": "https://www.oregon.gov/OHA/PH/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "kind": "agency",
+        "supports": "The Willamette River mainstem from its mouth to Eugene is under the resident-fish mercury advisory.",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Both the riverbank vehicle openings and developed parking are visible. Current public parking limits for this river access need a sign or city map.",
+      "fishing": "The summer gravel bank appears in ground and aerial views. The public extent and usable dry position outside the launch lane need confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Aerial and access-source inspection",
+      "notes": "The 2024 aerial shows two west-bank gravel openings, a tree belt, the approach road, and separate pavement inland. The tourism ground image documents the rocky shore in low water.",
+      "sourceIds": [
+        "area-image",
+        "shore"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "The city identifies North Riverfront Park beside Northwest First and Tyler. Its shoreline opens in low water. The dry walk from a legal space to a casting position clear of launching needs confirmation."
+    },
+    "accessNotes": "The city identifies North Riverfront Park beside Northwest First and Tyler. Its shoreline opens in low water. The dry walk from a legal space to a casting position clear of launching needs confirmation.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "Corvallis documents public river access at Michael’s Landing. Confirm lawful visitor parking and a dry bank position clear of launches at the current water level.",
+      "checkedAt": "2026-12-14"
+    },
+    "availability": {
+      "active": false,
+      "reason": "Corvallis documents public river access at Michael’s Landing. Confirm lawful visitor parking and a dry bank position clear of launches at the current water level.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-01-15",
+      "sourceUrls": [
+        "https://www.corvallisoregon.gov/parksrec/page/north-riverfront-park-non-motorized-boat-launch-improvement-project",
+        "https://www.oregonfishingforum.com/threads/quick-get-aways-around-corvallis.16800/",
+        "https://www.visitcorvallis.com/articles/3-splash-worthy-spots-to-take-your-dog-swimming-in-corvallis",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13721033.2%2C5553851.769999998%2C-13720523.2%2C5554208.769999998&bboxSR=3857&imageSR=3857&size=1200%2C840&format=jpg"
+      ]
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-14",
+      "summary": "Corvallis documents public river access at Michael’s Landing. Confirm lawful visitor parking and a dry bank position clear of launches at the current water level.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "city",
+        "angler",
+        "shore",
+        "area-image"
+      ],
+      "findings": [
+        "Corvallis identifies the public access as former Michael’s Landing. An angler names the same First and Tyler access, and another reports a smallmouth catch at the Corvallis launch north of town.",
+        "The city project describes controlled shoreline access. The summer ground account and aerial identify a low-water gravel edge distinct from the developed Willamette Boat Landing and Riverfront Commemorative Park."
+      ]
+    },
+    "seasonalCheckedAt": "2026-12-14",
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Smallmouth are more active in warmer water. The exposed gravel and fishable position change with the river level.",
+      "sourceIds": [
+        "willamette-rules",
+        "angler"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    "retentionNotes": "The Willamette mainstem allows bass fishing year-round. OHA recommends up to one resident-fish meal per month for children under six and people who are pregnant, may become pregnant, or are nursing, and four meals per month for everyone else.",
+    "seasonNotes": "Smallmouth are more active in warmer water. The exposed gravel and fishable position change with the river level.",
+    "crowdNotes": "Trees screen the entrance. Visitors, launching boats, and people on the open gravel can see the shoreline.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Both the riverbank vehicle openings and developed parking are visible. Current public parking limits for this river access need a sign or city map.",
+      "The summer gravel bank appears in ground and aerial views. The public extent and usable dry position outside the launch lane need confirmation."
+    ],
+    "researchLog": [
+      "Corvallis identifies the public access as former Michael’s Landing. An angler names the same First and Tyler access, and another reports a smallmouth catch at the Corvallis launch north of town.",
+      "The city project describes controlled shoreline access. The summer ground account and aerial identify a low-water gravel edge distinct from the developed Willamette Boat Landing and Riverfront Commemorative Park.",
+      "The 2024 aerial shows two west-bank gravel openings, a tree belt, the approach road, and separate pavement inland. The tourism ground image documents the rocky shore in low water."
+    ],
+    "privacyReview": {
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "area-image",
+        "shore"
+      ],
+      "limitations": [
+        "Trees screen the entrance. Visitors, launching boats, and people on the open gravel can see the shoreline."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Room to spread out depends on the legal dry casting position.",
+      "physicalSpaceReviewedAt": "2026-12-14"
+    },
+    "overallReason": "Corvallis documents public river access at Michael’s Landing. Confirm lawful visitor parking and a dry bank position clear of launches at the current water level.",
+    "waterQuality": {
+      "category": "fish-consumption",
+      "status": "caution",
+      "summary": "OHA recommends up to one resident-fish meal per month for children under six and people who are pregnant, may become pregnant, or are nursing, and four meals per month for everyone else.",
+      "limitation": "The mainstem mercury advisory applies to resident fish such as bass. Migratory salmon and steelhead are outside this resident-fish advice.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-01-14",
+      "nextReviewAction": "Check the Oregon Health Authority fish consumption advisory for this river reach.",
+      "sourceIds": [
+        "willamette-mercury"
+      ]
+    },
+    "checkedAt": "2026-12-14"
+  },
+  {
+    "id": "columbia-river-mid-mayer-bank",
+    "name": "Columbia River · Mid Mayer bank",
+    "generalAreaName": "Mid Mayer State Park",
+    "state": "OR",
+    "region": "Rowena · Wasco County",
+    "lat": 45.679502,
+    "lng": -121.287312,
+    "driveMinutes": null,
+    "waterType": "river",
+    "waterSpeed": [],
+    "species": [
+      "smallmouth bass"
+    ],
+    "description": "Oregon State Parks identifies Mid Mayer as a fishing and picnic area beside a rock-and-sand spit on the Columbia River.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "The picnic trees screen the approach. Anglers on the open shore can be seen from the day-use area and the water.",
+      "bankQuantity": "The aerial shows open shoreline and a narrow spit. A usable dry position away from swimmers and sheltered-water launches needs confirmation.",
+      "bankQuality": "The aerial shows open shoreline and a narrow spit. A usable dry position away from swimmers and sheltered-water launches needs confirmation.",
+      "accessEase": "From the Mid Mayer picnic lot, the park shore extends east to the spit. Check the dry approach and space to cast away from swimming and hand launching.",
+      "waterManageability": "The primary casting position and usable water need closer inspection.",
+      "scenery": "The view from the casting position needs ground evidence.",
+      "seasonalProspects": "Smallmouth are most active during the warmer months. River level and swimming use affect which shore is fishable.",
+      "evidence": "The state park profile expressly offers fishing at Mid Mayer. The independent park guide identifies smallmouth on its rocky shore. The aerial separates the picnic peninsula and parking from West Mayer’s launch. Its open beach also serves swimmers and paddlers."
+    },
+    "sources": [
+      {
+        "id": "park",
+        "title": "Oregon State Parks Mayer State Park profile",
+        "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=117",
+        "kind": "manager",
+        "supports": "Describes shore fishing and picnicking at Mid Mayer, fishing at the West Mayer cove, and a separately managed East Mayer. A day-use parking permit applies.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "notices",
+        "title": "Oregon State Parks Mayer notices",
+        "url": "https://stateparks.oregon.gov/index.cfm?do=v.notices&parkId=117",
+        "kind": "manager",
+        "supports": "The East Mayer restoration notice ends access at the far east end and describes improved water access at the western end.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "marine",
+        "title": "Oregon State Marine Board access and opportunities report",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "kind": "agency",
+        "supports": "Reports Mayer State Park open and describes launch improvements after the Rowena Fire.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "mayer-bass",
+        "title": "Mayer State Park angler reports",
+        "url": "https://www.oregonfishingforum.com/threads/mayer-state-park-bass-fishing.34135/",
+        "kind": "report",
+        "supports": "Anglers describe smallmouth and shore fishing at Mayer State Park. The posts cover the park as a whole.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "mid-bass",
+        "title": "America’s State Parks Mayer State Park guide",
+        "url": "https://www.americasstateparks.org/state-park/mayer/",
+        "kind": "report",
+        "supports": "Identifies smallmouth bass off the rocky Mid Mayer shore and describes bank fishing at the two sheltered areas.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "mid-layout",
+        "title": "Mayer State Park independent day-use access description",
+        "url": "https://www.travelpacificnw.com/accessible-travel-blog/columbia-gorge-or-i-84",
+        "kind": "report",
+        "supports": "Describes separate day-use areas and parking at the middle picnic approach.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "mid-shore-image",
+        "title": "Oregon Statewide Imagery Program 2024 mosaic",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13501961.864172032%2C5728932.301053612%2C-13501321.864172032%2C5729341.901053611&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg",
+        "kind": "aerial",
+        "supports": "Matches the rock-and-sand spit, picnic peninsula, and riverbank.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "mid-lot-image",
+        "title": "Oregon Statewide Imagery Program 2024 mosaic",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13501784.664172035%2C5729184.567720278%2C-13501684.664172035%2C5729248.567720278&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg",
+        "kind": "aerial",
+        "supports": "Centered inspection shows a paved day-use parking area adjacent to the picnic grounds.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "columbia-rules",
+        "title": "ODFW Columbia River Zone fishing regulations",
+        "url": "https://prod.eregulations.com/oregon/fishing/columbia-river-zone",
+        "kind": "regulations",
+        "supports": "Smallmouth bass are a Columbia River Zone target. Check current area and species rules before retaining fish.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "middle-columbia-mercury",
+        "title": "Oregon Health Authority Mid-Columbia River fish advisory",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mid-columbia.aspx",
+        "kind": "agency",
+        "supports": "OHA recommends up to four meals per month of resident fish from Ruckel Creek to McNary Dam.",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "parking": {
+      "lat": 45.680001,
+      "lng": -121.288146,
+      "label": "Mid Mayer day-use parking area",
+      "confidence": "Approximate public parking area",
+      "notes": "Use designated spaces by the Mid Mayer picnic area. A state park day-use parking permit applies.",
+      "sourceIds": [
+        "mid-lot-image",
+        "park",
+        "mid-layout"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "The aerial shows open shoreline and a narrow spit. A usable dry position away from swimmers and sheltered-water launches needs confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Aerial and access-source inspection",
+      "notes": "The 2024 aerial places the small paved lot inland of the picnic peninsula. A rock-and-sand spit and an open shore are visible along its east side.",
+      "sourceIds": [
+        "mid-shore-image",
+        "mid-lot-image"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "From the Mid Mayer picnic lot, the park shore extends east to the spit. Check the dry approach and space to cast away from swimming and hand launching."
+    },
+    "accessNotes": "From the Mid Mayer picnic lot, the park shore extends east to the spit. Check the dry approach and space to cast away from swimming and hand launching.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "Mid Mayer is open for day use. A casting position clear of swimming and paddle traffic still needs confirmation at normal river levels.",
+      "checkedAt": "2026-12-14"
+    },
+    "availability": {
+      "active": false,
+      "reason": "Mid Mayer is open for day use. A casting position clear of swimming and paddle traffic still needs confirmation at normal river levels.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-01-15",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=117",
+        "https://stateparks.oregon.gov/index.cfm?do=v.notices&parkId=117",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.oregonfishingforum.com/threads/mayer-state-park-bass-fishing.34135/",
+        "https://www.americasstateparks.org/state-park/mayer/",
+        "https://www.travelpacificnw.com/accessible-travel-blog/columbia-gorge-or-i-84",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13501961.864172032%2C5728932.301053612%2C-13501321.864172032%2C5729341.901053611&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13501784.664172035%2C5729184.567720278%2C-13501684.664172035%2C5729248.567720278&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg"
+      ]
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-14",
+      "summary": "Mid Mayer is open for day use. A casting position clear of swimming and paddle traffic still needs confirmation at normal river levels.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "park",
+        "notices",
+        "marine",
+        "mayer-bass",
+        "mid-bass",
+        "mid-layout",
+        "mid-shore-image",
+        "mid-lot-image"
+      ],
+      "findings": [
+        "The state park profile expressly offers fishing at Mid Mayer. The independent park guide identifies smallmouth on its rocky shore.",
+        "The aerial separates the picnic peninsula and parking from West Mayer’s launch. Its open beach also serves swimmers and paddlers."
+      ]
+    },
+    "seasonalCheckedAt": "2026-12-14",
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Smallmouth are most active during the warmer months. River level and swimming use affect which shore is fishable.",
+      "sourceIds": [
+        "columbia-rules",
+        "mid-bass"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    "retentionNotes": "Columbia River Zone bass rules apply. Oregon Health Authority recommends up to four resident-fish meals per month in this reach.",
+    "seasonNotes": "Smallmouth are most active during the warmer months. River level and swimming use affect which shore is fishable.",
+    "crowdNotes": "The picnic trees screen the approach. Anglers on the open shore can be seen from the day-use area and the water.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "The aerial shows open shoreline and a narrow spit. A usable dry position away from swimmers and sheltered-water launches needs confirmation."
+    ],
+    "researchLog": [
+      "The state park profile expressly offers fishing at Mid Mayer. The independent park guide identifies smallmouth on its rocky shore.",
+      "The aerial separates the picnic peninsula and parking from West Mayer’s launch. Its open beach also serves swimmers and paddlers.",
+      "The 2024 aerial places the small paved lot inland of the picnic peninsula. A rock-and-sand spit and an open shore are visible along its east side."
+    ],
+    "privacyReview": {
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "mid-shore-image",
+        "mid-lot-image"
+      ],
+      "limitations": [
+        "The picnic trees screen the approach. Anglers on the open shore can be seen from the day-use area and the water."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Room to spread out depends on the legal dry casting position.",
+      "physicalSpaceReviewedAt": "2026-12-14"
+    },
+    "overallReason": "Mid Mayer is open for day use. A casting position clear of swimming and paddle traffic still needs confirmation at normal river levels.",
+    "waterQuality": {
+      "category": "fish-consumption",
+      "status": "caution",
+      "summary": "Oregon Health Authority recommends up to four resident-fish meals per month in the Mid-Columbia River. This includes smallmouth bass.",
+      "limitation": "The advisory covers the Columbia River from Ruckel Creek to McNary Dam.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-01-14",
+      "nextReviewAction": "Check the Oregon Health Authority fish consumption advisory for this river reach.",
+      "sourceIds": [
+        "middle-columbia-mercury"
+      ]
+    },
+    "checkedAt": "2026-12-14"
+  },
+  {
+    "id": "columbia-river-west-mayer-salisbury-slough-bank",
+    "name": "Columbia River · West Mayer, Salisbury Slough",
+    "generalAreaName": "West Mayer State Park cove",
+    "state": "OR",
+    "region": "Rowena · Wasco County",
+    "lat": 45.68138,
+    "lng": -121.28862,
+    "driveMinutes": null,
+    "waterType": "river",
+    "waterSpeed": [],
+    "species": [
+      "smallmouth bass"
+    ],
+    "description": "West Mayer has a public bank fishery on Salisbury Slough, a sheltered inlet connected to the Columbia River.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "The cove is open to views from the road, boat traffic, and park visitors. Trees screen parts of the uphill approach.",
+      "bankQuantity": "Park sources identify the cove bank fishery. The visible shore beside the launch has riprap and variable water level. Verify a dry casting point outside loading and boarding.",
+      "bankQuality": "Park sources identify the cove bank fishery. The visible shore beside the launch has riprap and variable water level. Verify a dry casting point outside loading and boarding.",
+      "accessEase": "West Mayer’s marked passenger spaces are inland of the launch. Check which cove bank can be reached with stable footing clear of boats and the working ramp.",
+      "waterManageability": "The primary casting position and usable water need closer inspection.",
+      "scenery": "The view from the casting position needs ground evidence.",
+      "seasonalProspects": "Smallmouth are most active in warmer water. The fishable slope and reachable depth vary with river level.",
+      "evidence": "Oregon State Parks and its adopted plan explicitly document bank fishing at West Mayer. NOAA places the facility on Salisbury Slough. Park angler reports support smallmouth as a target in the connected river reach. The Marine Board lists Mayer open and reports launch improvements after the Rowena Fire. West Mayer’s paved lot and ramp are distinct from the picnic peninsula and Bikini Pond."
+    },
+    "sources": [
+      {
+        "id": "park",
+        "title": "Oregon State Parks Mayer State Park profile",
+        "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=117",
+        "kind": "manager",
+        "supports": "Describes shore fishing and picnicking at Mid Mayer, fishing at the West Mayer cove, and a separately managed East Mayer. A day-use parking permit applies.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "notices",
+        "title": "Oregon State Parks Mayer notices",
+        "url": "https://stateparks.oregon.gov/index.cfm?do=v.notices&parkId=117",
+        "kind": "manager",
+        "supports": "The East Mayer restoration notice ends access at the far east end and describes improved water access at the western end.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "west-plan",
+        "title": "Columbia River Gorge Management Units Plan, page 119",
+        "url": "https://www.oregon.gov/oprd/PRP/Documents/PLA-Adopted-Gorge-2015-Ch-1-6.pdf#page=119",
+        "kind": "manager",
+        "supports": "Describes bank fishing and other uses beside the West Mayer ramp, with a photograph facing the cove.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "marine",
+        "title": "Oregon State Marine Board access and opportunities report",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "kind": "agency",
+        "supports": "Reports Mayer State Park open and describes launch improvements after the Rowena Fire.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "mayer-bass",
+        "title": "Mayer State Park angler reports",
+        "url": "https://www.oregonfishingforum.com/threads/mayer-state-park-bass-fishing.34135/",
+        "kind": "report",
+        "supports": "An angler reports four smallmouth bass in the cove beside the park boat ramp. Another describes fishing from shore and by kayak.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "mid-bass",
+        "title": "America’s State Parks Mayer State Park guide",
+        "url": "https://www.americasstateparks.org/state-park/mayer/",
+        "kind": "report",
+        "supports": "Identifies smallmouth bass off the rocky Mid Mayer shore and describes bank fishing at the two sheltered areas.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "west-project",
+        "title": "Oregon Parks and Recreation Commission West Mayer launch plan",
+        "url": "https://www.oregon.gov/oprd/CAC/Documents/2023-06-8c.pdf#page=3",
+        "kind": "manager",
+        "supports": "Locates the established parking and launch at the separated West Mayer facility.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "salisbury",
+        "title": "NOAA Mayer State Park launch project map",
+        "url": "https://repository.library.noaa.gov/view/noaa/33408/noaa_33408_DS1.pdf#page=10",
+        "kind": "agency",
+        "supports": "Defines the launch project location on Salisbury Slough on the Oregon shore.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "west-shore-image",
+        "title": "Oregon Statewide Imagery Program 2024 mosaic",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13502214.246621676%2C5729177.618219059%2C-13501534.246621676%2C5729653.618219059&bboxSR=3857&imageSR=3857&size=1200%2C840&format=jpg",
+        "kind": "aerial",
+        "supports": "Shows current shoreline shape, renovated lot, and the separated cove.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "west-car-image",
+        "title": "Oregon Statewide Imagery Program 2024 mosaic",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13501894.179955008%2C5729475.25821906%2C-13501836.179955008%2C5729512.378219059&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg",
+        "kind": "aerial",
+        "supports": "Centered frame shows short car spaces apart from trailer lanes.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "columbia-rules",
+        "title": "ODFW Columbia River Zone fishing regulations",
+        "url": "https://prod.eregulations.com/oregon/fishing/columbia-river-zone",
+        "kind": "regulations",
+        "supports": "Smallmouth bass are a Columbia River Zone target. Check current area and species rules before retaining fish.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "middle-columbia-mercury",
+        "title": "Oregon Health Authority Mid-Columbia River fish advisory",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mid-columbia.aspx",
+        "kind": "agency",
+        "supports": "OHA recommends up to four meals per month of resident fish from Ruckel Creek to McNary Dam.",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "parking": {
+      "lat": 45.681741,
+      "lng": -121.289319,
+      "label": "West Mayer passenger parking",
+      "confidence": "Approximate public parking area",
+      "notes": "Use the marked short car spaces in the paved public lot. A state park day-use parking permit applies.",
+      "sourceIds": [
+        "west-car-image",
+        "west-project",
+        "park"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Park sources identify the cove bank fishery. The visible shore beside the launch has riprap and variable water level. Verify a dry casting point outside loading and boarding."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Aerial and access-source inspection",
+      "notes": "The 2024 aerial shows the rebuilt lot, separated car and trailer spaces, launch lane, rock shore, and sheltered cove. The adopted plan photograph shows shore vegetation beside the ramp.",
+      "sourceIds": [
+        "west-shore-image",
+        "west-car-image",
+        "west-plan"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "West Mayer’s marked passenger spaces are inland of the launch. Check which cove bank can be reached with stable footing clear of boats and the working ramp."
+    },
+    "accessNotes": "West Mayer’s marked passenger spaces are inland of the launch. Check which cove bank can be reached with stable footing clear of boats and the working ramp.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "West Mayer is open for day use. A dry casting position around the slough away from boat traffic and steep rock still needs confirmation.",
+      "checkedAt": "2026-12-14"
+    },
+    "availability": {
+      "active": false,
+      "reason": "West Mayer is open for day use. A dry casting position around the slough away from boat traffic and steep rock still needs confirmation.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-01-15",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=117",
+        "https://stateparks.oregon.gov/index.cfm?do=v.notices&parkId=117",
+        "https://www.oregon.gov/oprd/PRP/Documents/PLA-Adopted-Gorge-2015-Ch-1-6.pdf#page=119",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.oregonfishingforum.com/threads/mayer-state-park-bass-fishing.34135/",
+        "https://www.americasstateparks.org/state-park/mayer/",
+        "https://www.oregon.gov/oprd/CAC/Documents/2023-06-8c.pdf#page=3",
+        "https://repository.library.noaa.gov/view/noaa/33408/noaa_33408_DS1.pdf#page=10",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13502214.246621676%2C5729177.618219059%2C-13501534.246621676%2C5729653.618219059&bboxSR=3857&imageSR=3857&size=1200%2C840&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13501894.179955008%2C5729475.25821906%2C-13501836.179955008%2C5729512.378219059&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg"
+      ]
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-14",
+      "summary": "West Mayer is open for day use. A dry casting position around the slough away from boat traffic and steep rock still needs confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "park",
+        "notices",
+        "west-plan",
+        "marine",
+        "mayer-bass",
+        "mid-bass",
+        "west-project",
+        "salisbury",
+        "west-shore-image",
+        "west-car-image"
+      ],
+      "findings": [
+        "Oregon State Parks and its adopted plan document bank fishing at West Mayer. NOAA places the facility on Salisbury Slough. An angler reported smallmouth bass from the cove beside the ramp.",
+        "The Marine Board lists Mayer open and reports launch improvements after the Rowena Fire. West Mayer’s paved lot and ramp are distinct from the picnic peninsula and Bikini Pond."
+      ]
+    },
+    "seasonalCheckedAt": "2026-12-14",
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Smallmouth are most active in warmer water. The fishable slope and reachable depth vary with river level.",
+      "sourceIds": [
+        "columbia-rules",
+        "mayer-bass"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    "retentionNotes": "Columbia River Zone bass rules apply. Oregon Health Authority recommends up to four resident-fish meals per month in this reach.",
+    "seasonNotes": "Smallmouth are most active in warmer water. The fishable slope and reachable depth vary with river level.",
+    "crowdNotes": "The cove is open to views from the road, boat traffic, and park visitors. Trees screen parts of the uphill approach.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Park sources identify the cove bank fishery. The visible shore beside the launch has riprap and variable water level. Verify a dry casting point outside loading and boarding."
+    ],
+    "researchLog": [
+      "Oregon State Parks and its adopted plan explicitly document bank fishing at West Mayer. NOAA places the facility on Salisbury Slough. Park angler reports support smallmouth as a target in the connected river reach.",
+      "The Marine Board lists Mayer open and reports launch improvements after the Rowena Fire. West Mayer’s paved lot and ramp are distinct from the picnic peninsula and Bikini Pond.",
+      "The 2024 aerial shows the rebuilt lot, separated car and trailer spaces, launch lane, rock shore, and sheltered cove. The adopted plan photograph shows shore vegetation beside the ramp."
+    ],
+    "privacyReview": {
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "west-shore-image",
+        "west-car-image",
+        "west-plan"
+      ],
+      "limitations": [
+        "The cove is open to views from the road, boat traffic, and park visitors. Trees screen parts of the uphill approach."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Room to spread out depends on the legal dry casting position.",
+      "physicalSpaceReviewedAt": "2026-12-14"
+    },
+    "overallReason": "West Mayer is open for day use. A dry casting position around the slough away from boat traffic and steep rock still needs confirmation.",
+    "waterQuality": {
+      "category": "fish-consumption",
+      "status": "caution",
+      "summary": "Oregon Health Authority recommends up to four resident-fish meals per month in the Mid-Columbia River. This includes smallmouth bass.",
+      "limitation": "The advisory covers the Columbia River from Ruckel Creek to McNary Dam.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-01-14",
+      "nextReviewAction": "Check the Oregon Health Authority fish consumption advisory for this river reach.",
+      "sourceIds": [
+        "middle-columbia-mercury"
+      ]
+    },
+    "checkedAt": "2026-12-14"
+  },
+  {
+    "id": "bikini-pond-mayer-state-park-bank",
+    "name": "Bikini Pond · Mayer State Park bank",
+    "generalAreaName": "Bikini Pond, west of the Rowena launch",
+    "state": "OR",
+    "region": "Rowena · Wasco County",
+    "lat": 45.684363,
+    "lng": -121.290763,
+    "driveMinutes": null,
+    "waterType": "pond",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-14",
+    "waterSpeedNote": "Standing water in the pond.",
+    "species": [
+      "trout"
+    ],
+    "description": "Bikini Pond is the small stocked trout pond west of the Rowena boat launch. ODFW has held public bank-fishing events here.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "The west opening is visible from the access track and pond shoreline. Brush screens portions of the remaining shore.",
+      "bankQuantity": "The west-side opening is visible in the centered aerial. The precise dry casting place accessible from the signed route needs confirmation.",
+      "bankQuality": "The west-side opening is visible in the centered aerial. The precise dry casting place accessible from the signed route needs confirmation.",
+      "accessEase": "A local fishing account identifies a boulder-lined walk-in west of the Rowena boat launch. Confirm current signs and the lawful approach from public parking.",
+      "waterManageability": "The primary casting position and usable water need closer inspection.",
+      "scenery": "The view from the casting position needs ground evidence.",
+      "seasonalProspects": "Hatchery trout plans cluster in early spring and early fall. Actual delivery and usable bank conditions determine current prospects.",
+      "evidence": "ODFW identifies Bikini Pond as the separate Rowena youth-event trout fishery, and a local writer describes fishing from its bank. The pond and walk-in opening appear west of the West Mayer launch. The boulder-lined approach needs a current parking and sign check."
+    },
+    "sources": [
+      {
+        "id": "park",
+        "title": "Oregon State Parks Mayer State Park profile",
+        "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=117",
+        "kind": "manager",
+        "supports": "Describes shore fishing and picnicking at Mid Mayer, fishing at the West Mayer cove, and a separately managed East Mayer. A day-use parking permit applies.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "notices",
+        "title": "Oregon State Parks Mayer notices",
+        "url": "https://stateparks.oregon.gov/index.cfm?do=v.notices&parkId=117",
+        "kind": "manager",
+        "supports": "The East Mayer restoration notice ends access at the far east end and describes improved water access at the western end.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "odfw-event",
+        "title": "ODFW youth fishing event at Bikini Pond",
+        "url": "https://dfw.state.or.us/news/2024/05_May/050124c.asp",
+        "kind": "agency",
+        "supports": "Identifies Bikini Pond at Mayer State Park as a public youth-event shore fishery.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "bank-report",
+        "title": "Independent Bikini Pond bank and approach report",
+        "url": "https://nowaoutdoors.com/2020/01/29/spring-trout-fishing-explore-the-dalles/",
+        "kind": "report",
+        "supports": "Describes bank fishing for trout and a boulder-lined walk-in west of the Rowena boat launch.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "pond-image",
+        "title": "Oregon Statewide Imagery Program 2024 mosaic",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13502822.260686692%2C5729565.972844755%2C-13501772.260686692%2C5730300.972844755&bboxSR=3857&imageSR=3857&size=1200%2C840&format=jpg",
+        "kind": "aerial",
+        "supports": "Shows the distinct pond and surrounding park roads.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "bank-image",
+        "title": "Oregon Statewide Imagery Program 2024 mosaic",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13502106.010686692%2C5729860.397844753%2C-13501946.010686692%2C5729962.797844754&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg",
+        "kind": "aerial",
+        "supports": "Shows the opening to the west pond bank.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "central-rules",
+        "title": "ODFW Central Zone fishing regulations",
+        "url": "https://prod.eregulations.com/oregon/fishing/central-zone",
+        "kind": "regulations",
+        "supports": "Central Zone lake and pond trout rules.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "bikini-schedule",
+        "title": "ODFW Central Zone spring trout stocking schedule",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule?field_zone_value=1&page=0",
+        "kind": "agency",
+        "supports": "Lists March 15 to 19 and March 29 to April 2, 2027, as planned weeks for 350 legal-size trout each at Bikini Pond.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "bikini-archive",
+        "title": "ODFW Bikini Pond stocking and fishing report archive",
+        "url": "https://www.oregonfishreports.com/lakes/1427/bikini-pond.php",
+        "kind": "report",
+        "supports": "The archive links ODFW reports for Bikini Pond. The separate Fish Plants table does not say whether all posted weeks were completed.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "bikini-fall-plan",
+        "title": "ODFW Central Zone fall 2027 stocking schedule",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule?field_zone_value=1&page=2",
+        "kind": "agency",
+        "supports": "Lists a planned 650 legal-size trout for the week of September 27, 2027.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "bikini-2026-plans",
+        "title": "Bikini Pond archive of the ODFW stocking schedule",
+        "url": "https://stockingrecord.com/oregon/central-zone/bikini-pond/",
+        "kind": "report",
+        "supports": "Preserves the published March and September 2026 plans.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "bikini-march-2025",
+        "title": "ODFW Bikini Pond report for March 26, 2025",
+        "url": "https://www.oregonfishreports.com/fish_reports/222486/stocked-recently.php",
+        "kind": "agency",
+        "supports": "Confirms the March 17, 2025 delivery of 350 legal-size trout and 15 brood trout.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "bikini-april-2025",
+        "title": "ODFW Bikini Pond report for April 28, 2025",
+        "url": "https://www.oregonfishreports.com/fish_reports/223826/bikini-pond-has-been-stocked-a-few-times-already-this-spring.php",
+        "kind": "agency",
+        "supports": "Confirms 325 legal-size trout and 15 brood trout during the week of March 30.",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "bikini-june-2025",
+        "title": "ODFW Bikini Pond report for June 3, 2025",
+        "url": "https://www.oregonfishreports.com/fish_reports/225436/bikini-pond-updates.php",
+        "kind": "agency",
+        "supports": "Confirms 1,400 legal-size trout and 200 trophy trout during the week of April 27.",
+        "checkedAt": "2026-12-14"
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "The aerial shows gravel by the pond. The old fishing account identifies a walk-in and gives no current designated parking location.",
+      "fishing": "The west-side opening is visible in the centered aerial. The precise dry casting place accessible from the signed route needs confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Aerial and access-source inspection",
+      "notes": "The 2024 aerial separates this small west-side pond from Salisbury Slough and the Columbia River. A closer frame shows a track near a narrow western shore opening.",
+      "sourceIds": [
+        "pond-image",
+        "bank-image"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "A local fishing account identifies a boulder-lined walk-in west of the Rowena boat launch. Confirm current signs and the lawful approach from public parking."
+    },
+    "accessNotes": "A local fishing account identifies a boulder-lined walk-in west of the Rowena boat launch. Confirm current signs and the lawful approach from public parking.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "ODFW documents public fishing at Bikini Pond. The current legal stopping area and ordinary-day walking approach around the roadside barrier need confirmation.",
+      "checkedAt": "2026-12-14"
+    },
+    "availability": {
+      "active": false,
+      "reason": "ODFW documents public fishing at Bikini Pond. The current legal stopping area and ordinary-day walking approach around the roadside barrier need confirmation.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-01-15",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=117",
+        "https://stateparks.oregon.gov/index.cfm?do=v.notices&parkId=117",
+        "https://dfw.state.or.us/news/2024/05_May/050124c.asp",
+        "https://nowaoutdoors.com/2020/01/29/spring-trout-fishing-explore-the-dalles/",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13502822.260686692%2C5729565.972844755%2C-13501772.260686692%2C5730300.972844755&bboxSR=3857&imageSR=3857&size=1200%2C840&format=jpg",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13502106.010686692%2C5729860.397844753%2C-13501946.010686692%2C5729962.797844754&bboxSR=3857&imageSR=3857&size=1200%2C768&format=jpg",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule?field_zone_value=1&page=0",
+        "https://www.oregonfishreports.com/lakes/1427/bikini-pond.php"
+      ]
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-14",
+      "summary": "ODFW documents public fishing at Bikini Pond. The current legal stopping area and ordinary-day walking approach around the roadside barrier need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "park",
+        "notices",
+        "odfw-event",
+        "bank-report",
+        "pond-image",
+        "bank-image",
+        "bikini-schedule",
+        "bikini-archive"
+      ],
+      "findings": [
+        "ODFW identifies Bikini Pond as the separate Rowena youth-event trout fishery, and a local writer describes fishing from its bank.",
+        "The pond and walk-in opening appear west of the West Mayer launch. The boulder-lined approach needs a current parking and sign check."
+      ]
+    },
+    "seasonalCheckedAt": "2026-12-14",
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Hatchery trout plans cluster in early spring and early fall. Actual delivery and usable bank conditions determine current prospects.",
+      "sourceIds": [
+        "central-rules",
+        "bikini-schedule",
+        "bank-report"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    "retentionNotes": "Central Zone pond trout rules apply. Check ODFW’s current rules and the park signs for the fishery.",
+    "seasonNotes": "Hatchery trout plans cluster in early spring and early fall. Actual delivery and usable bank conditions determine current prospects.",
+    "crowdNotes": "The west opening is visible from the access track and pond shoreline. Brush screens portions of the remaining shore.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "The aerial shows gravel by the pond. The old fishing account identifies a walk-in and gives no current designated parking location.",
+      "The west-side opening is visible in the centered aerial. The precise dry casting place accessible from the signed route needs confirmation."
+    ],
+    "researchLog": [
+      "ODFW identifies Bikini Pond as the separate Rowena youth-event trout fishery, and a local writer describes fishing from its bank.",
+      "The pond and walk-in opening appear west of the West Mayer launch. The boulder-lined approach needs a current parking and sign check.",
+      "The 2024 aerial separates this small west-side pond from Salisbury Slough and the Columbia River. A closer frame shows a track near a narrow western shore opening."
+    ],
+    "privacyReview": {
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "pond-image",
+        "bank-image"
+      ],
+      "limitations": [
+        "The west opening is visible from the access track and pond shoreline. Brush screens portions of the remaining shore."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Room to spread out depends on the legal dry casting position.",
+      "physicalSpaceReviewedAt": "2026-12-14"
+    },
+    "overallReason": "ODFW documents public fishing at Bikini Pond. The current legal stopping area and ordinary-day walking approach around the roadside barrier need confirmation.",
+    "stocking": {
+      "waterbody": "Bikini Pond",
+      "status": "confirmed-record",
+      "summary": "ODFW confirmed spring trout deliveries in 2025. The schedule lists legal-size trout in March, late March, and late September 2027.",
+      "limitation": "The 2026 entries are plans. The 2025 reports give an exact day for the March 17 delivery and date ranges for the later deliveries.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-03-12",
+      "sourceIds": [
+        "bikini-schedule",
+        "bikini-fall-plan",
+        "bikini-2026-plans",
+        "bikini-march-2025",
+        "bikini-april-2025",
+        "bikini-june-2025"
+      ],
+      "events": [
+        {
+          "date": "2025-03-17",
+          "through": "2025-03-17",
+          "quantity": 350,
+          "size": "Legals",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-march-2025"
+          ]
+        },
+        {
+          "date": "2025-03-17",
+          "through": "2025-03-17",
+          "quantity": 15,
+          "size": "Brood",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-march-2025"
+          ]
+        },
+        {
+          "date": "2025-03-30",
+          "through": "2025-04-05",
+          "quantity": 325,
+          "size": "Legals",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-april-2025"
+          ]
+        },
+        {
+          "date": "2025-03-30",
+          "through": "2025-04-05",
+          "quantity": 15,
+          "size": "Brood",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-april-2025"
+          ]
+        },
+        {
+          "date": "2025-04-27",
+          "through": "2025-05-03",
+          "quantity": 1400,
+          "size": "Legals",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-june-2025"
+          ]
+        },
+        {
+          "date": "2025-04-27",
+          "through": "2025-05-03",
+          "quantity": 200,
+          "size": "Trophy",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-june-2025"
+          ]
+        },
+        {
+          "date": "2026-03-16",
+          "through": "2026-03-20",
+          "quantity": 350,
+          "size": "Legals",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-2026-plans"
+          ]
+        },
+        {
+          "date": "2026-03-16",
+          "through": "2026-03-20",
+          "quantity": 10,
+          "size": "Brood",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-2026-plans"
+          ]
+        },
+        {
+          "date": "2026-03-30",
+          "through": "2026-04-03",
+          "quantity": 350,
+          "size": "Legals",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-2026-plans"
+          ]
+        },
+        {
+          "date": "2026-03-30",
+          "through": "2026-04-03",
+          "quantity": 10,
+          "size": "Brood",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-2026-plans"
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "through": "2026-10-02",
+          "quantity": 650,
+          "size": "Legals",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-2026-plans"
+          ]
+        },
+        {
+          "date": "2027-03-15",
+          "through": "2027-03-19",
+          "quantity": 350,
+          "size": "Legals",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-schedule"
+          ]
+        },
+        {
+          "date": "2027-03-29",
+          "through": "2027-04-02",
+          "quantity": 350,
+          "size": "Legals",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-schedule"
+          ]
+        },
+        {
+          "date": "2027-09-27",
+          "through": "2027-10-01",
+          "quantity": 650,
+          "size": "Legals",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "sourceIds": [
+            "bikini-fall-plan"
+          ]
+        }
+      ]
     },
     "checkedAt": "2026-12-14"
   }
