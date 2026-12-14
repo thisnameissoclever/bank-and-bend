@@ -10,6 +10,8 @@ The parking lot is within the existing geographic screen, about 2.3 miles from t
 
 The [Willamette Zone report](https://myodfw.com/recreation-report/fishing-report/willamette-zone) confirms recent stocking at Timber Linn without a date or count. The [Corvallis schedule](https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TIMBER+LINN&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31) has 17 planned weeks in 2026 and 16 in 2027. The December 21 through 25 plan calls for 900 legal-size trout. No specific scheduled week has been marked delivered on the strength of the regional report.
 
+The [Willamette Zone trout table](https://www.eregulations.com/oregon/fishing/willamette-zone#:~:text=Only%201%20trout%20over%2020%20inches) limits lake anglers to one trout over 20 inches per day. The [Cox Creek exception](https://www.eregulations.com/oregon/fishing/willamette-zone#:~:text=Within%20the%20boundaries%20of%20Timber%20Linn%20Park) covers the creek within the park. Centered imagery confirms the car row and dry gravel. The dated review records the returned bounds and dimensions.
+
 ## Dinner prospects
 
 The [Washington survey for November 30 through December 6](https://wdfw.wa.gov/sites/default/files/2026-12/swwa-fishing-reports-nov-30-dec-6-2026.pdf) recorded one kept coho among 45 bank anglers above I-5 on the Cowlitz. The three released coho are separate. On the Lewis, nine bank anglers reported no catch. Boat anglers kept three coho. The sample is too old and sparse to extend a short rating into this week. [Oregon reported December 10](https://myodfw.com/recreation-report/fishing-report/columbia-zone) that its Columbia survey had ended for the year.
@@ -18,11 +20,11 @@ The [Washington survey for November 30 through December 6](https://wdfw.wa.gov/s
 
 ## Stocking
 
-The [stocking audit](../../data/stocking-refresh-2026-12-14.json) covers the 439 existing accesses. The review changed 42 records at 30 waters. The Timber Linn figures above are separate.
+The [stocking audit](../../data/stocking-refresh-2026-12-14.json) covers the 439 existing accesses. The initial comparison changed 42 records at 30 waters. Grouping the May 2027 plans at all three Timothy Lake accesses brought the total to 45 records at 31 waters. The Timber Linn figures above are separate.
 
 The [April 23 Oregon report](https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php) confirms a second rainbow trout delivery at Loren’s Pond during the week of April 13. The [August 6 report](https://www.oregonfishreports.com/fish_reports/242304/odfw-recreation-report.php) confirms spring stocking at Devils Lake in Lincoln City. Neither report gives the number delivered. At Blue Lake and St. Louis Ponds, the channel catfish delivery dates are known only to July.
 
-Comparing [Oregon’s trout schedules](https://myodfw.com/fishing/species/trout/stocking-schedule) with the saved weeks restored 90 earlier entries. Eight office entries replace four future placeholders. The offices may cover overlapping batches, so the combined quantities remain unknown.
+Comparing [Oregon’s trout schedules](https://myodfw.com/fishing/species/trout/stocking-schedule) with the saved weeks restored 90 earlier entries. Four future weeks now show both office entries in the notes, with no combined count. At Timothy Lake, May 3, 10, and 24 have single-office totals. The May 17 and 31 plans have additional entries without a named office. The offices may cover overlapping batches, so the combined quantities remain unknown.
 
 The [Washington release records](https://data.wa.gov/resource/6fex-3r7d.json) show 49,921 kokanee at Lake Merwin on December 8. Four summaries now reflect the existing record. Two identical May 5 rows for Klineline Pond leave its total unresolved. Releases identified only by river cannot establish delivery at a particular bank. Some private operators’ pages refused access. The comparison found no additional December delivery at an existing access.
 
@@ -32,14 +34,14 @@ The public research and live map had the same 439 IDs, 254 in Oregon and 185 in 
 
 ## What changed
 
-The [per-access review](../../data/research-refresh-2026-12-14.json) covers 440 locations. Seven Washington and 44 Oregon records changed. Timber Linn adds one Oregon bank. The remaining 178 Washington and 210 Oregon records each have at least one unresolved claim. The review found no reason to change an existing numerical rating. The [prospects source list](../../data/prospects-sources-2026-12-14.json) records 368 successful and 164 failed requests by distinct URL.
+The [per-access review](../../data/research-refresh-2026-12-14.json) covers 440 locations. Seven Washington and 47 Oregon records changed. Timber Linn adds one Oregon bank. The remaining 178 Washington and 207 Oregon records each have at least one unresolved claim. The review found no reason to change an existing numerical rating. The [prospects source list](../../data/prospects-sources-2026-12-14.json) records 368 successful and 164 failed requests by distinct URL.
 
 The aerial review covered all 439 original positions. All published directions matched their stored coordinates. The review recorded 74 specific findings and observations on both sides of 24 launches. Of 305 distinct initial source requests for access, 58 failed. Some pages addressed health or fishing rules only. Aerial views cannot confirm current signs or dry footing.
 
-- [Portland’s parking guide](https://www.portland.gov/parks/parking-guide) identifies passenger spaces at Cathedral Park. Check the signs near the ramp for trailer rows and pay zones. At Estacada Lake, the fishing deck sits northeast of the boat ramp.
+- [Portland’s parking guide](https://www.portland.gov/parks/parking-guide) identifies passenger spaces at Cathedral Park. The old parking point landed in the trailer rows. Parking directions are withheld until the passenger spaces can be pinned. The bank directions remain available. At Estacada Lake, the fishing deck sits northeast of the boat ramp.
 - [Clatsop County](https://clatsopcounty.gov/m/newsflash/Home/Detail/108) increases day parking to $10 on January 1, 2027. Westport and John Day now list the change. Klootchy Creek already did. John Day still needs a verified casting position clear of boarding.
-- At Frog Lake and Lower Twin Lake, the [forest alerts](https://www.fs.usda.gov/r06/mthood/alerts) and [December 1 regional update](https://www.hood-gorge.com/updates) support removing the old fire notice. Winter conditions still affect the walk. The [Frog Lake proposal](../../data/availability-proposals-2026-12-14.json) updates the shared note and keeps access active.
-- At Pine Point, the [Marine Board map](https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1117) and [written report](https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx) disagree about the ramp. [Portland General Electric](https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/) describes the campground season. Winter access to the day-use lot and separate fishing deck remains unconfirmed.
+- At Frog Lake and Lower Twin Lake, the [forest alerts](https://www.fs.usda.gov/r06/mthood/alerts) and [December 1 regional update](https://www.hood-gorge.com/updates) support removing the old fire notice. Winter conditions still affect the walk. The [shared availability proposal](../../data/availability-proposals-2026-12-14.json) updates the Frog Lake note and replaces the retired link at Frog Lake, Lower Twin Lake, and Mirror Lake. All three routes remain active.
+- At Pine Point, the [Marine Board map](https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1117) and [written report](https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx) disagree about the ramp. [Portland General Electric](https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/) describes the campground season. Directions are paused until the operator confirms winter access to the day-use lot and separate fishing deck. The catalog now has 284 active and 156 inactive accesses.
 
 ## Search for missing banks
 

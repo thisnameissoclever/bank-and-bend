@@ -3067,7 +3067,9 @@
         "sources",
         "parking",
         "accessNotes",
-        "researchLog"
+        "researchLog",
+        "accessAudit",
+        "pinGaps"
       ],
       "activeAtBaseline": true,
       "revision": 0,
@@ -3120,7 +3122,7 @@
           "observation": "The north beach and nearby boat lot are visible. The parking point appears within the large ramp lot near trailer rows. Portland identifies a separate free passenger lot. Confirm the exact signed passenger parking before substituting a pin."
         },
         "directionCheck": "matching snapshot",
-        "remaining": "Verify the exact signed passenger space before moving the coordinate. Direct anglers to a signed passenger stall, then the downstream bank.",
+        "remaining": "The old point falls in the trailer rows. Use signed passenger spaces in the small lot by the ramp. The exact passenger stalls could not be verified.",
         "launch": {
           "catalogTextFlagged": false,
           "sides": {
@@ -3129,6 +3131,35 @@
           }
         },
         "ratings": "Aerial shows gross exposure, obstacles, and available space; current observer traffic, casting clearance, and footing require targeted evidence. Retain existing score dates."
+      },
+      "supersededParking": {
+        "lat": 45.588244,
+        "lng": -122.7631,
+        "label": "Parking: Cathedral Park downstream bank",
+        "confidence": "access audited",
+        "notes": "Use a signed passenger stall near the ramp. Portland lists free spaces in the small lot beside the ramp and by the dog area on North Crawford. Check the signs for pay zones and trailer restrictions.",
+        "sourceIds": [
+          "cathedral",
+          "city-fishing",
+          "access-audit-20261028-9-aerial",
+          "portland-parking-20261214"
+        ]
+      },
+      "centeredCheck": {
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.76445000,45.58723150,-122.76175000,45.58925650&bboxSR=4326&imageSR=4326&size=600,450&format=jpg&f=json",
+        "width": 600,
+        "height": 450,
+        "extent": {
+          "xmin": -122.76445000000001,
+          "ymin": 45.58723150000001,
+          "xmax": -122.76175000000002,
+          "ymax": 45.589256500000005,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "scale": 1893.304088286566
       }
     },
     {
@@ -17079,8 +17110,11 @@
     {
       "id": "mirror-lake-loop-bank",
       "state": "OR",
-      "disposition": "unresolved",
-      "changedFields": [],
+      "disposition": "changed",
+      "changedFields": [
+        "researchLog",
+        "availability"
+      ],
       "activeAtBaseline": true,
       "revision": 1,
       "december": 1,
@@ -17138,6 +17172,7 @@
         "parking",
         "accessNotes",
         "researchLog",
+        "availability",
         "accessAudit"
       ],
       "activeAtBaseline": true,
@@ -21754,8 +21789,11 @@
     {
       "id": "timothy-lake-cove-day-use-bank",
       "state": "OR",
-      "disposition": "unresolved",
-      "changedFields": [],
+      "disposition": "changed",
+      "changedFields": [
+        "researchLog",
+        "stocking"
+      ],
       "activeAtBaseline": true,
       "revision": 0,
       "december": 2,
@@ -21766,7 +21804,7 @@
         "or"
       ],
       "name": "Timothy Lake · The Cove day-use bank",
-      "stockingReview": "reviewed with open claims",
+      "stockingReview": "changed",
       "prospectsReview": "unresolved",
       "remaining": "Bank-specific keeper catches and current physical conditions still need confirmation.",
       "access": {
@@ -21814,6 +21852,8 @@
         "parking",
         "currentStatus",
         "researchLog",
+        "accessAudit",
+        "stocking",
         "availability"
       ],
       "activeAtBaseline": true,
@@ -21826,7 +21866,7 @@
         "or"
       ],
       "name": "Timothy Lake · Pine Point fishing deck",
-      "stockingReview": "reviewed with open claims",
+      "stockingReview": "changed",
       "prospectsReview": "unresolved",
       "remaining": "Bank-specific keeper catches and current physical conditions still need confirmation.",
       "access": {
@@ -21876,8 +21916,11 @@
     {
       "id": "timothy-lake-west-shore-day-use-bank",
       "state": "OR",
-      "disposition": "unresolved",
-      "changedFields": [],
+      "disposition": "changed",
+      "changedFields": [
+        "researchLog",
+        "stocking"
+      ],
       "activeAtBaseline": true,
       "revision": 0,
       "december": 2,
@@ -21888,7 +21931,7 @@
         "or"
       ],
       "name": "Timothy Lake · West Shore day-use bank",
-      "stockingReview": "reviewed with open claims",
+      "stockingReview": "changed",
       "prospectsReview": "unresolved",
       "remaining": "Bank-specific keeper catches and current physical conditions still need confirmation.",
       "access": {
@@ -23852,7 +23895,80 @@
         "Current catch rates and trout sizes from the north bank.",
         "Conditions at the gravel edge after rain and any event parking charges."
       ],
-      "name": "Timber Linn Lake · North gravel bank"
+      "name": "Timber Linn Lake · North gravel bank",
+      "regulationCheck": {
+        "checkedAt": "2026-12-14",
+        "updatedAt": "2026-01-06",
+        "directRequest": "HTTP 403",
+        "alternative": "Read the rendered regulation through the search index. The zone table and site exception are separate.",
+        "lakeRule": "https://www.eregulations.com/oregon/fishing/willamette-zone#:~:text=Only%201%20trout%20over%2020%20inches",
+        "parkException": "https://www.eregulations.com/oregon/fishing/willamette-zone#:~:text=Within%20the%20boundaries%20of%20Timber%20Linn%20Park",
+        "finding": "Willamette Zone Regulations, Trout row. Lakes allow five trout per day with an eight-inch minimum and one over 20 inches. The Cox Creek entry within Timber Linn Park allows bait and five trout daily with an eight-inch minimum year-round."
+      },
+      "pinInspection": {
+        "provider": "Esri World Imagery",
+        "date": "2026-12-14",
+        "captureDate": null,
+        "placement": {
+          "sourceId": "lot",
+          "width": 1000,
+          "height": 702,
+          "extent": {
+            "xmin": -123.0565,
+            "ymin": 44.637848500000004,
+            "xmax": -123.055,
+            "ymax": 44.638901499999996,
+            "spatialReference": {
+              "wkid": 4326,
+              "latestWkid": 4326
+            }
+          },
+          "scale": 631.1013627615243
+        },
+        "parkingPixel": [
+          480,
+          305
+        ],
+        "fishingPixel": [
+          560,
+          350
+        ],
+        "centeredChecks": {
+          "parking": {
+            "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.05625000,44.63809150,-123.05531000,44.63879650&bboxSR=4326&imageSR=4326&size=600,450&format=jpg&f=json",
+            "width": 600,
+            "height": 450,
+            "extent": {
+              "xmin": -123.05624999999996,
+              "ymin": 44.638091499999994,
+              "xmax": -123.05530999999996,
+              "ymax": 44.63879649999999,
+              "spatialReference": {
+                "wkid": 4326,
+                "latestWkid": 4326
+              }
+            },
+            "scale": 659.1503122206481
+          },
+          "fishing": {
+            "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.05613000,44.63802400,-123.05519000,44.63872900&bboxSR=4326&imageSR=4326&size=600,450&format=jpg&f=json",
+            "width": 600,
+            "height": 450,
+            "extent": {
+              "xmin": -123.05612999999998,
+              "ymin": 44.638024,
+              "xmax": -123.05518999999998,
+              "ymax": 44.638729,
+              "spatialReference": {
+                "wkid": 4326,
+                "latestWkid": 4326
+              }
+            },
+            "scale": 659.1503122206481
+          }
+        },
+        "finding": "Center pixel 300,225 is in the lake-facing car row on the first image and on dry gravel behind the waterline on the second. A short strip of grass connects them. No canopy hides this crossing. Image age leaves current footing and event signs unknown."
+      }
     }
   ],
   "dispositionsByState": {
@@ -23861,8 +23977,8 @@
       "changed": 7
     },
     "OR": {
-      "changed": 44,
-      "unresolved": 210,
+      "changed": 47,
+      "unresolved": 207,
       "added": 1
     }
   },
@@ -24060,5 +24176,10 @@
   "availabilityProposal": "data/availability-proposals-2026-12-14.json",
   "accessLimits": "Overview images support comparison with the saved positions and broad sightlines. Capture dates, present signs, footing, and visitor traffic are often unknown. Retain earlier score dates. Candidate URLs include health and agency pages. Retrieval by itself cannot verify a route, hours, or fees. Where a supplementary review is absent, these local details remain unresolved.",
   "requestScope": "The initial 305 distinct candidate URLs cover 436 accesses. The results count URLs once. The state breakdown counts affected accesses. Other candidate links are leads. The reviewed findings identify additional evidence.",
-  "liveComparison": "All original navigation links matched on December 14. Shared availability and dates determine whether visitors see directions. Public responses omit personal history and travel estimates and compute current ratings."
+  "liveComparison": "All original navigation links matched on December 14. Shared availability and dates determine whether visitors see directions. Public responses omit personal history and travel estimates and compute current ratings.",
+  "directionChanges": {
+    "cathedral-park-downstream-bank": "Parking point withheld. The verified fishing bank remains available.",
+    "timothy-lake-pine-point-fishing-deck": "Both links withheld pending winter gate confirmation. The pins document the usual route.",
+    "timber-linn-lake-north-bank": "New parking and fishing pins."
+  }
 }

@@ -4171,24 +4171,12 @@
           "through": "2027-04-30",
           "status": "scheduled",
           "species": "Rainbow trout",
-          "quantity": 3535,
-          "size": "2,335 legal-size, 1,200 trophy",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
-          "notes": "ODFW office: Clackamas. The combined quantity for this week is unknown."
-        },
-        {
-          "date": "2027-04-26",
-          "through": "2027-04-30",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 5500,
-          "size": "4,000 legal-size, 1,500 trophy",
-          "sourceIds": [
-            "odfw-schedule-20261214-8eb929afb7"
-          ],
-          "notes": "ODFW office: N Willamette Watershed District. The combined quantity for this week is unknown."
+          "notes": "Clackamas lists 2,335 legal-size, 1,200 trophy trout. N Willamette Watershed District lists 4,000 legal-size, 1,500 trophy trout. The entries may overlap. The combined quantity is unknown."
         }
       ]
     },
@@ -5231,24 +5219,12 @@
           "through": "2027-04-23",
           "status": "scheduled",
           "species": "Rainbow trout",
-          "quantity": 750,
-          "size": "750 trophy",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "odfw-schedule-20261214-89d7358c98"
           ],
-          "notes": "ODFW office: Clackamas. The combined quantity for this week is unknown."
-        },
-        {
-          "date": "2027-04-19",
-          "through": "2027-04-23",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 1200,
-          "size": "1,200 legal-size",
-          "sourceIds": [
-            "odfw-schedule-20261214-89d7358c98"
-          ],
-          "notes": "ODFW office: N Willamette Watershed District. The combined quantity for this week is unknown."
+          "notes": "Clackamas lists 750 trophy trout. N Willamette Watershed District lists 1,200 legal-size trout. The entries may overlap. The combined quantity is unknown."
         }
       ]
     },
@@ -23413,48 +23389,24 @@
           "through": "2027-05-07",
           "status": "scheduled",
           "species": "Rainbow trout",
-          "quantity": 800,
-          "size": "800 trophy",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "odfw-schedule-20261214-473127c9e6"
           ],
-          "notes": "ODFW gives no office for this row. The combined quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-03",
-          "through": "2027-05-07",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 566,
-          "size": "566 legal-size",
-          "sourceIds": [
-            "odfw-schedule-20261214-473127c9e6"
-          ],
-          "notes": "ODFW office: Clackamas. The combined quantity for this week is unknown."
+          "notes": "The entry without an office lists 800 trophy trout. Clackamas lists 566 legal-size trout. The entries may overlap. The combined quantity is unknown."
         },
         {
           "date": "2027-05-31",
           "through": "2027-06-04",
           "status": "scheduled",
           "species": "Rainbow trout",
-          "quantity": 800,
-          "size": "800 trophy",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "odfw-schedule-20261214-473127c9e6"
           ],
-          "notes": "ODFW gives no office for this row. The combined quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-31",
-          "through": "2027-06-04",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 998,
-          "size": "998 legal-size",
-          "sourceIds": [
-            "odfw-schedule-20261214-473127c9e6"
-          ],
-          "notes": "ODFW office: Clackamas. The combined quantity for this week is unknown."
+          "notes": "The entry without an office lists 800 trophy trout. Clackamas lists 998 legal-size trout. The entries may overlap. The combined quantity is unknown."
         }
       ],
       "limitations": "The regional report gives a weekly row. The named schedule, current manager page, and public reports reviewed did not establish delivery of this batch. The quantity remains scheduled."
@@ -24036,19 +23988,7 @@
         "supports": "Use a signed passenger stall near the ramp. Portland lists free spaces in the small lot beside the ramp and by the dog area on North Crawford. Check the signs for pay zones and trailer restrictions."
       }
     ],
-    "parking": {
-      "lat": 45.588244,
-      "lng": -122.7631,
-      "label": "Parking: Cathedral Park downstream bank",
-      "confidence": "access audited",
-      "notes": "Use a signed passenger stall near the ramp. Portland lists free spaces in the small lot beside the ramp and by the dog area on North Crawford. Check the signs for pay zones and trailer restrictions.",
-      "sourceIds": [
-        "cathedral",
-        "city-fishing",
-        "access-audit-20261028-9-aerial",
-        "portland-parking-20261214"
-      ]
-    },
+    "parking": null,
     "fishing": {
       "lat": 45.587103,
       "lng": -122.763199,
@@ -24103,7 +24043,7 @@
       "2026-10-30: Reconsidered the run-based and warmwater monthly reasoning against current agency regional reporting, species guidance and mainstem seasonal rules. Retained the estimate because recurring salmon passage and resident warmwater fisheries remain supported. The North Santiam report was kept as regional context; it cannot establish a catch rate at this bank.",
       "2026-10-31 privacy review: Judgment: the Cathedral Park bank is beside open park lawn, the launch approach and St. Johns Bridge. There may be room between anglers, but pedestrians and park visitors have broad sightlines toward the selected beach. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
-      "2026-12-14: The lot includes trailer rows. The pin identifies the lot approach. Passenger stalls depend on the posted signs."
+      "2026-12-14: The old point falls in the trailer rows. Use signed passenger spaces in the small lot by the ramp. The exact passenger stalls could not be verified."
     ],
     "checkedAt": "2026-10-27",
     "seasonalCheckedAt": "2026-10-27",
@@ -24158,18 +24098,20 @@
     },
     "accessAudit": {
       "status": "supported",
-      "checkedAt": "2026-10-28",
+      "checkedAt": "2026-12-14",
       "summary": "The boat-ramp parking lot and dry beach downstream of St. Johns Bridge connect through public park lawn and paths. Portland permits bank fishing here and says the boat parking and docks remain open during bridge work.",
-      "parkingVerified": true,
+      "parkingVerified": false,
       "fishingVerified": true,
       "routeVerified": true,
       "sourceIds": [
         "cathedral",
         "city-fishing",
-        "access-audit-20261028-9-aerial"
+        "access-audit-20261028-9-aerial",
+        "portland-parking-20261214"
       ],
       "findings": [
-        "The boat-ramp parking lot and dry beach downstream of St. Johns Bridge connect through public park lawn and paths. Portland permits bank fishing here and says the boat parking and docks remain open during bridge work."
+        "The boat-ramp parking lot and dry beach downstream of St. Johns Bridge connect through public park lawn and paths. Portland permits bank fishing here and says the boat parking and docks remain open during bridge work.",
+        "The old point falls in the trailer rows. Use signed passenger spaces in the small lot by the ramp. The exact passenger stalls could not be verified."
       ]
     },
     "privacyReview": {
@@ -24187,7 +24129,10 @@
       "physicalSpaceScore": 6,
       "physicalSpaceReason": "Enough frontage often remains to move away from the busiest entry, though 100-foot separation is less dependable at busy times."
     },
-    "fishingBackground": "Salmon and a limited crappie dinner opportunity remain after excluding bass from consumption."
+    "fishingBackground": "Salmon and a limited crappie dinner opportunity remain after excluding bass from consumption.",
+    "pinGaps": {
+      "parking": "The old point falls in the trailer rows. Use signed passenger spaces in the small lot by the ramp. The exact passenger stalls could not be verified."
+    }
   },
   {
     "id": "sellwood-riverfront-north-bank",
@@ -77762,24 +77707,12 @@
           "through": "2027-04-30",
           "status": "scheduled",
           "species": "Rainbow trout",
-          "quantity": 3535,
-          "size": "2,335 legal-size, 1,200 trophy",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
-          "notes": "ODFW office: Clackamas. The combined quantity for this week is unknown."
-        },
-        {
-          "date": "2027-04-26",
-          "through": "2027-04-30",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 5500,
-          "size": "4,000 legal-size, 1,500 trophy",
-          "sourceIds": [
-            "odfw-schedule-20261214-8eb929afb7"
-          ],
-          "notes": "ODFW office: N Willamette Watershed District. The combined quantity for this week is unknown."
+          "notes": "Clackamas lists 2,335 legal-size, 1,200 trophy trout. N Willamette Watershed District lists 4,000 legal-size, 1,500 trophy trout. The entries may overlap. The combined quantity is unknown."
         }
       ]
     },
@@ -78612,24 +78545,12 @@
           "through": "2027-04-30",
           "status": "scheduled",
           "species": "Rainbow trout",
-          "quantity": 3535,
-          "size": "2,335 legal-size, 1,200 trophy",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
-          "notes": "ODFW office: Clackamas. The combined quantity for this week is unknown."
-        },
-        {
-          "date": "2027-04-26",
-          "through": "2027-04-30",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 5500,
-          "size": "4,000 legal-size, 1,500 trophy",
-          "sourceIds": [
-            "odfw-schedule-20261214-8eb929afb7"
-          ],
-          "notes": "ODFW office: N Willamette Watershed District. The combined quantity for this week is unknown."
+          "notes": "Clackamas lists 2,335 legal-size, 1,200 trophy trout. N Willamette Watershed District lists 4,000 legal-size, 1,500 trophy trout. The entries may overlap. The combined quantity is unknown."
         }
       ]
     }
@@ -79473,24 +79394,12 @@
           "through": "2027-04-30",
           "status": "scheduled",
           "species": "Rainbow trout",
-          "quantity": 3535,
-          "size": "2,335 legal-size, 1,200 trophy",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
-          "notes": "ODFW office: Clackamas. The combined quantity for this week is unknown."
-        },
-        {
-          "date": "2027-04-26",
-          "through": "2027-04-30",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 5500,
-          "size": "4,000 legal-size, 1,500 trophy",
-          "sourceIds": [
-            "odfw-schedule-20261214-8eb929afb7"
-          ],
-          "notes": "ODFW office: N Willamette Watershed District. The combined quantity for this week is unknown."
+          "notes": "Clackamas lists 2,335 legal-size, 1,200 trophy trout. N Willamette Watershed District lists 4,000 legal-size, 1,500 trophy trout. The entries may overlap. The combined quantity is unknown."
         }
       ]
     }
@@ -80320,24 +80229,12 @@
           "through": "2027-04-30",
           "status": "scheduled",
           "species": "Rainbow trout",
-          "quantity": 3535,
-          "size": "2,335 legal-size, 1,200 trophy",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
-          "notes": "ODFW office: Clackamas. The combined quantity for this week is unknown."
-        },
-        {
-          "date": "2027-04-26",
-          "through": "2027-04-30",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 5500,
-          "size": "4,000 legal-size, 1,500 trophy",
-          "sourceIds": [
-            "odfw-schedule-20261214-8eb929afb7"
-          ],
-          "notes": "ODFW office: N Willamette Watershed District. The combined quantity for this week is unknown."
+          "notes": "Clackamas lists 2,335 legal-size, 1,200 trophy trout. N Willamette Watershed District lists 4,000 legal-size, 1,500 trophy trout. The entries may overlap. The combined quantity is unknown."
         }
       ]
     }
@@ -125043,7 +124940,8 @@
       "2026-11-19 stocking review: Rechecked the ODFW water-specific schedule and current regional recreation report for Mirror Lake (Mt. Hood). Plans remain scheduled unless the report expressly confirms stocking. Missing rows do not prove fish are absent. Access, advisory and availability dates are unchanged. See docs/research/2026-11-19-stocking.md.",
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Mirror Lake (Mt. Hood), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Mirror Lake (Mt. Hood), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-12 winter access review. A valid Sno-Park permit is required from November 1 through April 30 at the current Mirror Lake trailhead. Oregon honors Idaho and California permits. Check winter footing along the hike."
+      "2026-12-12 winter access review. A valid Sno-Park permit is required from November 1 through April 30 at the current Mirror Lake trailhead. Oregon honors Idaho and California permits. Check winter footing along the hike.",
+      "2026-12-14: Replaced the retired fire order link with the current Mount Hood National Forest alerts index. The previous access review date is unchanged."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -125090,7 +124988,7 @@
       "nextReviewAt": "2026-11-12",
       "sourceUrls": [
         "https://www.recreation.gov/camping/poi/252416",
-        "https://www.fs.usda.gov/r06/mthood/alerts/closure-place-grasshopper-fire",
+        "https://www.fs.usda.gov/r06/mthood/alerts",
         "https://myodfw.com/articles/regulation-updates"
       ]
     },
@@ -125449,7 +125347,8 @@
       "2026-11-19 stocking review: Rechecked the ODFW water-specific schedule and current regional recreation report for Lower Twin Lake (Mt. Hood). Plans remain scheduled unless the report expressly confirms stocking. Missing rows do not prove fish are absent. Access, advisory and availability dates are unchanged. See docs/research/2026-11-19-stocking.md.",
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Lower Twin Lake (Mt. Hood), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Lower Twin Lake (Mt. Hood), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-14: The forest alert list and December 1 regional update indicate that the earlier fire order ended. TripCheck still carries a general notice. Snow and ice can affect the walk."
+      "2026-12-14: The forest alert list and December 1 regional update indicate that the earlier fire order ended. TripCheck still carries a general notice. Snow and ice can affect the walk.",
+      "2026-12-14: Replaced the retired fire order link with the current Mount Hood National Forest alerts index. The previous access review date is unchanged."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -125498,7 +125397,7 @@
         "https://myodfw.com/articles/high-lakes-stocking-schedule-mid-columbia-district",
         "https://www.onxmaps.com/backcountry/trails/hiking/us/oregon/twin-lakes-trail-495-7861kp1xpzlm",
         "https://explore.pcta.org/trips/wapinitia-pass-southbound/print",
-        "https://www.fs.usda.gov/r06/mthood/alerts/closure-place-grasshopper-fire",
+        "https://www.fs.usda.gov/r06/mthood/alerts",
         "https://myodfw.com/articles/regulation-updates"
       ]
     },
@@ -151033,7 +150932,8 @@
     ],
     "researchLog": [
       "December 12, 2026. Verified the Forest Service public shore use, the marked day-use lot, and the inside-cove shoreline in separately centered images. The fixed public-origin road screen to the visitor lot was approximately 133 minutes via US 26 and Skyline Road.",
-      "December 12, 2026. The print schedule supplies four Clackamas weeks in May 2026 and a separate 1,400-trophy row for May 18 to 22. ODFW’s June 11 report confirms the regular plants began in May. Individual delivered counts and dates are unknown."
+      "December 12, 2026. The print schedule supplies four Clackamas weeks in May 2026 and a separate 1,400-trophy row for May 18 to 22. ODFW’s June 11 report confirms the regular plants began in May. Individual delivered counts and dates are unknown.",
+      "2026-12-14: Grouped the 2027 May schedule by week. The totals include both size classes from a single office. Overlapping office counts remain separate in the notes."
     ],
     "overallReason": "The sheltered, short-walk bank offers a spring trout trip when forest roads are clear. Trees and the narrow shore limit casting space.",
     "seasonality": {
@@ -151278,19 +151178,8 @@
           "through": "2027-05-07",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
-          "sourceIds": [
-            "timothy-stocking"
-          ]
-        },
-        {
-          "date": "2027-05-03",
-          "through": "2027-05-07",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 1670,
-          "size": "trophy",
+          "quantity": 3770,
+          "size": "2,100 legal-size and 1,670 trophy",
           "sourceIds": [
             "timothy-stocking"
           ]
@@ -151300,19 +151189,8 @@
           "through": "2027-05-14",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
-          "sourceIds": [
-            "timothy-stocking"
-          ]
-        },
-        {
-          "date": "2027-05-10",
-          "through": "2027-05-14",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
           "sourceIds": [
             "timothy-stocking"
           ]
@@ -151322,55 +151200,20 @@
           "through": "2027-05-21",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "timothy-stocking"
           ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-17",
-          "through": "2027-05-21",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-17",
-          "through": "2027-05-21",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 1120,
-          "size": "trophy, separate schedule row",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
+          "notes": "Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
         },
         {
           "date": "2027-05-24",
           "through": "2027-05-28",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
-          "sourceIds": [
-            "timothy-stocking"
-          ]
-        },
-        {
-          "date": "2027-05-24",
-          "through": "2027-05-28",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
           "sourceIds": [
             "timothy-stocking"
           ]
@@ -151380,36 +151223,12 @@
           "through": "2027-06-04",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "timothy-stocking"
           ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-31",
-          "through": "2027-06-04",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-31",
-          "through": "2027-06-04",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 800,
-          "size": "trophy, separate schedule row",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
+          "notes": "Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
         }
       ]
     },
@@ -151676,7 +151495,7 @@
     },
     "accessNotes": "Take US 26 to Skyline Road 42, then turn west onto Forest Road 57. Turn at Pine Point Day Use and use a marked passenger stall in the lot. Follow the shore path west to the T-shaped fishing deck. Leave the launching lane clear.",
     "currentStatus": {
-      "label": "Forest-road conditions apply",
+      "label": "Winter access unconfirmed",
       "summary": "Check with Portland General Electric before traveling. The Marine Board map and written report disagree about the ramp. Winter access to the day-use lot and fishing deck is unconfirmed. The campground is closed.",
       "checkedAt": "2026-12-14"
     },
@@ -151688,7 +151507,8 @@
     "researchLog": [
       "December 12, 2026. County and agency records establish a distinct day-use fishing dock west of the launch. Centered aerials establish the passenger lot and deck. The road estimate to the lot is 133.7 minutes.",
       "December 12, 2026. The print schedule supplies four Clackamas weeks in May 2026 and a separate 1,400-trophy row for May 18 to 22. ODFW’s June 11 report confirms the regular plants began in May. Individual delivered counts and dates are unknown.",
-      "2026-12-14: The ramp reports conflict. Neither report establishes a closure of the separate shore path to the fishing deck."
+      "2026-12-14: The ramp reports conflict. Neither report establishes a closure of the separate shore path to the fishing deck.",
+      "2026-12-14: Grouped the 2027 May schedule by week. The totals include both size classes from a single office. Overlapping office counts remain separate in the notes. Directions are paused until the operator confirms winter access to the day-use lot and fishing deck."
     ],
     "overallReason": "Firm casting access to the spring trout fishery, with limited frontage and seasonal forest-road conditions.",
     "seasonality": {
@@ -151742,7 +151562,7 @@
       ],
       "findings": [
         "The T deck is a separate fishing feature.",
-        "The launch and campground have different current status reports."
+        "The day-use path is separate from the launch. Winter gate access is unconfirmed."
       ],
       "parkingVerified": true,
       "fishingVerified": true,
@@ -151933,19 +151753,8 @@
           "through": "2027-05-07",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
-          "sourceIds": [
-            "timothy-stocking"
-          ]
-        },
-        {
-          "date": "2027-05-03",
-          "through": "2027-05-07",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 1670,
-          "size": "trophy",
+          "quantity": 3770,
+          "size": "2,100 legal-size and 1,670 trophy",
           "sourceIds": [
             "timothy-stocking"
           ]
@@ -151955,19 +151764,8 @@
           "through": "2027-05-14",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
-          "sourceIds": [
-            "timothy-stocking"
-          ]
-        },
-        {
-          "date": "2027-05-10",
-          "through": "2027-05-14",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
           "sourceIds": [
             "timothy-stocking"
           ]
@@ -151977,55 +151775,20 @@
           "through": "2027-05-21",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "timothy-stocking"
           ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-17",
-          "through": "2027-05-21",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-17",
-          "through": "2027-05-21",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 1120,
-          "size": "trophy, separate schedule row",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
+          "notes": "Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
         },
         {
           "date": "2027-05-24",
           "through": "2027-05-28",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
-          "sourceIds": [
-            "timothy-stocking"
-          ]
-        },
-        {
-          "date": "2027-05-24",
-          "through": "2027-05-28",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
           "sourceIds": [
             "timothy-stocking"
           ]
@@ -152035,36 +151798,12 @@
           "through": "2027-06-04",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "timothy-stocking"
           ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-31",
-          "through": "2027-06-04",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-31",
-          "through": "2027-06-04",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 800,
-          "size": "trophy, separate schedule row",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
+          "notes": "Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
         }
       ]
     },
@@ -152090,7 +151829,7 @@
       "notes": ""
     },
     "availability": {
-      "active": true,
+      "active": false,
       "reason": "Check with Portland General Electric before traveling. The Marine Board map and written report disagree about the ramp. Winter access to the day-use lot and fishing deck is unconfirmed. The campground is closed.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2026-12-21",
@@ -152299,7 +152038,8 @@
     ],
     "researchLog": [
       "December 12, 2026. Confirmed the manager access and checked the lot and dry apron in separately centered imagery. The public-origin road route to the verified visitor lot was approximately 135 minutes via US 26, Skyline Road, and Forest Road 57.",
-      "December 12, 2026. The print schedule supplies four Clackamas weeks in May 2026 and a separate 1,400-trophy row for May 18 to 22. ODFW’s June 11 report confirms the regular plants began in May. Individual delivered counts and dates are unknown."
+      "December 12, 2026. The print schedule supplies four Clackamas weeks in May 2026 and a separate 1,400-trophy row for May 18 to 22. ODFW’s June 11 report confirms the regular plants began in May. Individual delivered counts and dates are unknown.",
+      "2026-12-14: Grouped the 2027 May schedule by week. The totals include both size classes from a single office. Overlapping office counts remain separate in the notes."
     ],
     "overallReason": "The short walk and unobstructed dry opening suit a spring trout trip. Winter forest roads and lake exposure require attention.",
     "seasonality": {
@@ -152542,19 +152282,8 @@
           "through": "2027-05-07",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
-          "sourceIds": [
-            "timothy-stocking"
-          ]
-        },
-        {
-          "date": "2027-05-03",
-          "through": "2027-05-07",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 1670,
-          "size": "trophy",
+          "quantity": 3770,
+          "size": "2,100 legal-size and 1,670 trophy",
           "sourceIds": [
             "timothy-stocking"
           ]
@@ -152564,19 +152293,8 @@
           "through": "2027-05-14",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
-          "sourceIds": [
-            "timothy-stocking"
-          ]
-        },
-        {
-          "date": "2027-05-10",
-          "through": "2027-05-14",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
           "sourceIds": [
             "timothy-stocking"
           ]
@@ -152586,55 +152304,20 @@
           "through": "2027-05-21",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "timothy-stocking"
           ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-17",
-          "through": "2027-05-21",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-17",
-          "through": "2027-05-21",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 1120,
-          "size": "trophy, separate schedule row",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
+          "notes": "Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
         },
         {
           "date": "2027-05-24",
           "through": "2027-05-28",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
-          "sourceIds": [
-            "timothy-stocking"
-          ]
-        },
-        {
-          "date": "2027-05-24",
-          "through": "2027-05-28",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
           "sourceIds": [
             "timothy-stocking"
           ]
@@ -152644,36 +152327,12 @@
           "through": "2027-06-04",
           "status": "scheduled",
           "species": "trout",
-          "quantity": 2100,
-          "size": "legal-size",
+          "quantity": null,
+          "size": "Two schedule entries",
           "sourceIds": [
             "timothy-stocking"
           ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-31",
-          "through": "2027-06-04",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 550,
-          "size": "trophy",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "Clackamas office row. Combined planned quantity for this week is unknown."
-        },
-        {
-          "date": "2027-05-31",
-          "through": "2027-06-04",
-          "status": "scheduled",
-          "species": "trout",
-          "quantity": 800,
-          "size": "trophy, separate schedule row",
-          "sourceIds": [
-            "timothy-stocking"
-          ],
-          "notes": "ODFW leaves the office blank. Combined planned quantity for this week is unknown."
+          "notes": "Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
         }
       ]
     },
@@ -165664,7 +165323,7 @@
         "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "kind": "agency",
         "checkedAt": "2026-12-14",
-        "supports": "The lake limit is five trout daily. The Cox Creek exception within the park also allows five trout daily, at least eight inches long, with bait allowed."
+        "supports": "Willamette Zone Regulations, Trout row. Lakes allow five trout per day with an eight-inch minimum and one over 20 inches. The Cox Creek entry within Timber Linn Park allows bait and five trout daily with an eight-inch minimum year-round."
       },
       {
         "id": "schedule",
