@@ -128363,6 +128363,31 @@
         "checkedAt": "2026-12-13",
         "kind": "advisory",
         "supports": "OHA advises avoiding fish caught in areas with an active bloom."
+      },
+      {
+        "id": "ofc-north-santiam-park-oha-fish-table",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Oregon’s statewide mercury advisory applies to bass in all state waters. It recommends up to two meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and up to six for everyone else."
+      },
+      {
+        "id": "ofc-north-santiam-park-oha-columbia-lamprey",
+        "title": "OHA Columbia River and Oregon tributaries lamprey advisory",
+        "url": "https://content.govdelivery.com/accounts/ORDHS/bulletins/330b555",
+        "kind": "advisory",
+        "checkedAt": "2026-12-13",
+        "supports": "Oregon’s October 5, 2022 advisory for the Columbia River and its Oregon tributaries sets Pacific lamprey limits of two or four whole-fish meals per month, depending on who eats the fish.",
+        "publishedAt": "2022-10-05"
+      },
+      {
+        "id": "ofc-north-santiam-park-usgs-santiam-willamette-drainage",
+        "title": "USGS North Santiam to Willamette River study",
+        "url": "https://www.usgs.gov/publications/behavior-passage-and-downstream-migration-juvenile-chinook-salmon-detroit-reservoir",
+        "kind": "agency",
+        "checkedAt": "2026-12-13",
+        "supports": "The North Santiam drains through the Santiam and Willamette rivers to the Columbia."
       }
     ],
     "parking": null,
@@ -128399,7 +128424,8 @@
     ],
     "researchLog": [
       "2026-11-06: Added in the paid-fishing coverage review. Inspected individual aerial imagery and operator information; retained concrete access gaps. No stocking delivery or catch rate inferred.",
-      "2026-12-13: Added the OHA precaution for this North Santiam River stretch."
+      "2026-12-13: Added the OHA precaution for this North Santiam River stretch.",
+      "2026-12-13: Confirmed Oregon’s statewide bass limits and the Pacific lamprey advisory for Columbia tributaries. The North Santiam drains to the Columbia through the Santiam and Willamette rivers."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -128473,18 +128499,21 @@
       "licenseRequired": true
     },
     "waterQuality": {
-      "category": "cyanobacteria",
+      "category": "combined",
       "status": "caution",
-      "summary": "Oregon Health Authority’s July 2 cyanobacteria precaution remains in effect for this North Santiam River reach. Keep pets away from bloom material and release fish caught where a bloom is present.",
-      "limitation": "The agency record covers the named river reach. The presence of a bloom at this bank on the day of a visit remains unknown.",
+      "summary": "The July 2 cyanobacteria precaution remains in effect for this reach. Keep pets away from bloom material and release fish caught in an active bloom. Oregon Health Authority also limits bass and Pacific lamprey meals.",
+      "limitation": "Monthly limits for children under six and people who are pregnant, may become pregnant, or are nursing are two bass meals and two whole Pacific lamprey meals. For everyone else, the limits are six bass meals and four whole Pacific lamprey meals. Meal limits apply to legally obtained fish. Bloom conditions at this bank on the day of a visit remain unknown.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
-      "nextReviewAction": "Check whether OHA has lifted or changed the North Santiam River precaution.",
+      "nextReviewAction": "Check the North Santiam River bloom precaution and Oregon Health Authority’s bass and lamprey limits.",
       "sourceIds": [
         "ofc-north-santiam-park-oha-july-precaution",
         "ofc-north-santiam-park-oha-bloom-guidance",
         "ofc-north-santiam-park-bennett-dams-20261213",
-        "club-property"
+        "club-property",
+        "ofc-north-santiam-park-oha-fish-table",
+        "ofc-north-santiam-park-oha-columbia-lamprey",
+        "ofc-north-santiam-park-usgs-santiam-willamette-drainage"
       ],
       "sourceUpdatedAt": "2026-07-02"
     }
@@ -130293,6 +130322,31 @@
         "checkedAt": "2026-12-13",
         "kind": "advisory",
         "supports": "OHA advises avoiding fish caught in areas with an active bloom."
+      },
+      {
+        "id": "ofc-north-santiam-river-oha-fish-table",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Oregon’s statewide mercury advisory applies to bass in all state waters. It recommends up to two meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and up to six for everyone else."
+      },
+      {
+        "id": "ofc-north-santiam-river-oha-columbia-lamprey",
+        "title": "OHA Columbia River and Oregon tributaries lamprey advisory",
+        "url": "https://content.govdelivery.com/accounts/ORDHS/bulletins/330b555",
+        "kind": "advisory",
+        "checkedAt": "2026-12-13",
+        "supports": "Oregon’s October 5, 2022 advisory for the Columbia River and its Oregon tributaries sets Pacific lamprey limits of two or four whole-fish meals per month, depending on who eats the fish.",
+        "publishedAt": "2022-10-05"
+      },
+      {
+        "id": "ofc-north-santiam-river-usgs-santiam-willamette-drainage",
+        "title": "USGS North Santiam to Willamette River study",
+        "url": "https://www.usgs.gov/publications/behavior-passage-and-downstream-migration-juvenile-chinook-salmon-detroit-reservoir",
+        "kind": "agency",
+        "checkedAt": "2026-12-13",
+        "supports": "The North Santiam drains through the Santiam and Willamette rivers to the Columbia."
       }
     ],
     "parking": null,
@@ -130329,7 +130383,8 @@
     ],
     "researchLog": [
       "2026-11-06: Added in the paid-fishing coverage review. Inspected individual aerial imagery and operator information; retained concrete access gaps. No stocking delivery or catch rate inferred.",
-      "2026-12-13: Added the OHA precaution for this North Santiam River stretch."
+      "2026-12-13: Added the OHA precaution for this North Santiam River stretch.",
+      "2026-12-13: Confirmed Oregon’s statewide bass limits and the Pacific lamprey advisory for Columbia tributaries. The North Santiam drains to the Columbia through the Santiam and Willamette rivers."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -130403,18 +130458,21 @@
       "licenseRequired": true
     },
     "waterQuality": {
-      "category": "cyanobacteria",
+      "category": "combined",
       "status": "caution",
-      "summary": "Oregon Health Authority’s July 2 cyanobacteria precaution remains in effect for this North Santiam River reach. Keep pets away from bloom material and release fish caught where a bloom is present.",
-      "limitation": "The agency record covers the named river reach. The presence of a bloom at this bank on the day of a visit remains unknown.",
+      "summary": "The July 2 cyanobacteria precaution remains in effect for this reach. Keep pets away from bloom material and release fish caught in an active bloom. Oregon Health Authority also limits bass and Pacific lamprey meals.",
+      "limitation": "Monthly limits for children under six and people who are pregnant, may become pregnant, or are nursing are two bass meals and two whole Pacific lamprey meals. For everyone else, the limits are six bass meals and four whole Pacific lamprey meals. Meal limits apply to legally obtained fish. Bloom conditions at this bank on the day of a visit remain unknown.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
-      "nextReviewAction": "Check whether OHA has lifted or changed the North Santiam River precaution.",
+      "nextReviewAction": "Check the North Santiam River bloom precaution and Oregon Health Authority’s bass and lamprey limits.",
       "sourceIds": [
         "ofc-north-santiam-river-oha-july-precaution",
         "ofc-north-santiam-river-oha-bloom-guidance",
         "ofc-north-santiam-river-bennett-dams-20261213",
-        "club-property"
+        "club-property",
+        "ofc-north-santiam-river-oha-fish-table",
+        "ofc-north-santiam-river-oha-columbia-lamprey",
+        "ofc-north-santiam-river-usgs-santiam-willamette-drainage"
       ],
       "sourceUpdatedAt": "2026-07-02"
     }
@@ -147698,7 +147756,7 @@
         "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
         "checkedAt": "2026-12-12",
         "kind": "public health",
-        "supports": "Oregon Health Authority continues to list a July 2 cyanobacteria precaution for the North Fork Santiam River in Marion County. Keep pets away from possible bloom material and follow posted guidance."
+        "supports": "Oregon’s statewide mercury advisory applies to bass in all state waters. It recommends up to two meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and up to six for everyone else."
       },
       {
         "id": "north-santiam-stayton-riverfront-blooms",
@@ -147739,6 +147797,23 @@
         "checkedAt": "2026-12-13",
         "kind": "agency",
         "supports": "Figure 3 distinguishes both dams and the Stayton Canal."
+      },
+      {
+        "id": "north-santiam-stayton-riverfront-bank-oha-columbia-lamprey",
+        "title": "OHA Columbia River and Oregon tributaries lamprey advisory",
+        "url": "https://content.govdelivery.com/accounts/ORDHS/bulletins/330b555",
+        "kind": "advisory",
+        "checkedAt": "2026-12-13",
+        "supports": "Oregon’s October 5, 2022 advisory for the Columbia River and its Oregon tributaries sets Pacific lamprey limits of two or four whole-fish meals per month, depending on who eats the fish.",
+        "publishedAt": "2022-10-05"
+      },
+      {
+        "id": "north-santiam-stayton-riverfront-bank-usgs-santiam-willamette-drainage",
+        "title": "USGS North Santiam to Willamette River study",
+        "url": "https://www.usgs.gov/publications/behavior-passage-and-downstream-migration-juvenile-chinook-salmon-detroit-reservoir",
+        "kind": "agency",
+        "checkedAt": "2026-12-13",
+        "supports": "The North Santiam drains through the Santiam and Willamette rivers to the Columbia."
       }
     ],
     "parking": {
@@ -147799,7 +147874,8 @@
     ],
     "researchLog": [
       "December 12, 2026. City materials identify legal angling on the natural river, a prohibition on angling in the canal, and a public Florence Street lot. Two centered views establish the lot and main riverbank. The public-origin road estimate is 91.2 minutes.",
-      "2026-12-13: Corrected the July 2 North Santiam River precaution coverage. The mapped bank at the east trail spur is downstream of both Bennett dams."
+      "2026-12-13: Corrected the July 2 North Santiam River precaution coverage. The mapped bank at the east trail spur is downstream of both Bennett dams.",
+      "2026-12-13: Confirmed Oregon’s statewide bass limits and the Pacific lamprey advisory for Columbia tributaries. The North Santiam drains to the Columbia through the Santiam and Willamette rivers."
     ],
     "overallReason": "An established city trail reaches a dry casting shore when flow permits. Winter river conditions and weak keeper prospects lower the December appeal.",
     "seasonality": {
@@ -147877,20 +147953,22 @@
       "events": []
     },
     "waterQuality": {
-      "category": "combined",
-      "status": "none-found",
-      "summary": "The July 2 OHA North Santiam River precaution starts upstream of this park bank. No current OHA bloom or fish consumption notice covering this bank was found.",
-      "limitation": "The bank is downstream of both Bennett dams. Recent testing at this bank remains unknown.",
+      "category": "fish-consumption",
+      "status": "active",
+      "summary": "Oregon Health Authority’s statewide bass and Columbia tributary Pacific lamprey limits apply here. Monthly limits for children under six and people who are pregnant, may become pregnant, or are nursing are two bass meals and two whole Pacific lamprey meals. For everyone else, the limits are six bass meals and four whole Pacific lamprey meals.",
+      "limitation": "This park bank is downstream of both Bennett dams and outside the July 2 cyanobacteria precaution. Recent testing at the bank remains unknown. Meal limits apply to legally obtained fish.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
-      "nextReviewAction": "Check the current OHA advisory reach and any new local notices.",
+      "nextReviewAction": "Check Oregon Health Authority’s bass and lamprey limits and any new advisory covering the park.",
       "sourceIds": [
         "north-santiam-stayton-riverfront-fish-health",
         "north-santiam-stayton-riverfront-blooms",
         "north-santiam-stayton-riverfront-bank-oha-reach-20261213",
         "north-santiam-stayton-riverfront-bank-bennett-dams-20261213",
         "north-santiam-stayton-riverfront-bank-stayton-plan-dam-map-20261213",
-        "north-santiam-stayton-riverfront-bank-usgs-two-dams-map-20261213"
+        "north-santiam-stayton-riverfront-bank-usgs-two-dams-map-20261213",
+        "north-santiam-stayton-riverfront-bank-oha-columbia-lamprey",
+        "north-santiam-stayton-riverfront-bank-usgs-santiam-willamette-drainage"
       ]
     },
     "driveMinutes": null,
@@ -154986,7 +155064,7 @@
         "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
         "checkedAt": "2026-12-13",
         "kind": "advisory",
-        "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+        "supports": "Oregon’s statewide mercury advisory applies to bass in all state waters. It recommends up to two meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and up to six for everyone else."
       },
       {
         "id": "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213",
@@ -155120,14 +155198,15 @@
     ],
     "researchLog": [
       "2026-12-13: Rechecked the named access against its manager and site-specific aerials. PGE and ODFW confirm youth bank fishing. The signed visitor lot and continuous walk to the pond still need confirmation.",
-      "2026-12-13: PGE and ODFW describe recurring stocking at this youth pond. The ODFW schedule specifies planned weeks and quantities for SMALL FRY LK. Individual delivery dates and counts remain unconfirmed."
+      "2026-12-13: PGE and ODFW describe recurring stocking at this youth pond. The ODFW schedule specifies planned weeks and quantities for SMALL FRY LK. Individual delivery dates and counts remain unconfirmed.",
+      "2026-12-13: Confirmed that Oregon’s statewide bass meal limits apply even where no local fish consumption advisory was found."
     ],
     "checkedAt": "2026-12-13",
     "waterQuality": {
-      "category": "combined",
-      "status": "none-found",
-      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
-      "limitation": "No recent OHA sample at this small pond was identified. The pond is a separate waterbody from North Fork Reservoir.",
+      "category": "fish-consumption",
+      "status": "active",
+      "summary": "Oregon Health Authority recommends up to two bass meals per month for children under six and people who are pregnant, may become pregnant, or are nursing. The limit for everyone else is six bass meals per month.",
+      "limitation": "The December 13 review found no current bloom notice or additional local fish consumption advisory. No recent OHA sample at this small pond was identified. The pond is a separate waterbody from North Fork Reservoir. Small Fry Lake’s youth fishery is for trout.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
       "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
@@ -155444,6 +155523,31 @@
         "checkedAt": "2026-12-13",
         "kind": "advisory",
         "supports": "OHA advises avoiding fish caught in areas with an active bloom."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-oha-fish-table",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "kind": "advisory",
+        "supports": "Oregon’s statewide mercury advisory applies to bass in all state waters. It recommends up to two meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and up to six for everyone else."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-oha-columbia-lamprey",
+        "title": "OHA Columbia River and Oregon tributaries lamprey advisory",
+        "url": "https://content.govdelivery.com/accounts/ORDHS/bulletins/330b555",
+        "kind": "advisory",
+        "checkedAt": "2026-12-13",
+        "supports": "Oregon’s October 5, 2022 advisory for the Columbia River and its Oregon tributaries sets Pacific lamprey limits of two or four whole-fish meals per month, depending on who eats the fish.",
+        "publishedAt": "2022-10-05"
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook-usgs-santiam-willamette-drainage",
+        "title": "USGS North Santiam to Willamette River study",
+        "url": "https://www.usgs.gov/publications/behavior-passage-and-downstream-migration-juvenile-chinook-salmon-detroit-reservoir",
+        "kind": "agency",
+        "checkedAt": "2026-12-13",
+        "supports": "The North Santiam drains through the Santiam and Willamette rivers to the Columbia."
       }
     ],
     "parking": null,
@@ -155560,20 +155664,24 @@
       "Match authorized open River Loop parking and the overlook’s present footing and casting space to current signs or a ground view."
     ],
     "researchLog": [
-      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. BLM confirms day-use parking and a trail to the fishing overlook. The exact open visitor stall and present fishing position still need confirmation."
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. BLM confirms day-use parking and a trail to the fishing overlook. The exact open visitor stall and present fishing position still need confirmation.",
+      "2026-12-13: Confirmed Oregon’s statewide bass limits and the Pacific lamprey advisory for Columbia tributaries. The North Santiam drains to the Columbia through the Santiam and Willamette rivers."
     ],
     "checkedAt": "2026-12-13",
     "waterQuality": {
-      "category": "cyanobacteria",
+      "category": "combined",
       "status": "caution",
-      "summary": "Oregon Health Authority’s July 2 cyanobacteria precaution remains in effect for this North Santiam River reach. Keep pets away from bloom material and release fish caught where a bloom is present.",
-      "limitation": "The agency record covers the named river reach. The presence of a bloom at this bank on the day of a visit remains unknown.",
+      "summary": "The July 2 cyanobacteria precaution remains in effect for this reach. Keep pets away from bloom material and release fish caught in an active bloom. Oregon Health Authority also limits bass and Pacific lamprey meals.",
+      "limitation": "Monthly limits for children under six and people who are pregnant, may become pregnant, or are nursing are two bass meals and two whole Pacific lamprey meals. For everyone else, the limits are six bass meals and four whole Pacific lamprey meals. Meal limits apply to legally obtained fish. Bloom conditions at this bank on the day of a visit remain unknown.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
-      "nextReviewAction": "Check whether OHA has lifted or changed the North Santiam River precaution.",
+      "nextReviewAction": "Check the North Santiam River bloom precaution and Oregon Health Authority’s bass and lamprey limits.",
       "sourceIds": [
         "north-santiam-fishermens-bend-overlook-oha-july-precaution",
-        "north-santiam-fishermens-bend-overlook-oha-bloom-guidance"
+        "north-santiam-fishermens-bend-overlook-oha-bloom-guidance",
+        "north-santiam-fishermens-bend-overlook-oha-fish-table",
+        "north-santiam-fishermens-bend-overlook-oha-columbia-lamprey",
+        "north-santiam-fishermens-bend-overlook-usgs-santiam-willamette-drainage"
       ],
       "sourceUpdatedAt": "2026-07-02"
     }
@@ -156702,7 +156810,7 @@
         "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
         "checkedAt": "2026-12-13",
         "kind": "advisory",
-        "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+        "supports": "Oregon’s statewide mercury advisory applies to bass in all state waters. It recommends up to two meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and up to six for everyone else."
       }
     ],
     "parking": {
@@ -156836,14 +156944,15 @@
       "Verify the dry stance and ordinary current below the county path, and the present condition after proposed tree work. Look for authorized hatchery visitor parking and identify the platform where the permit requirement applies."
     ],
     "researchLog": [
-      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. Clatsop County establishes the public lot and paved path to the river. Tree cover hides the dry fishing positions and the current at the end of the path."
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. Clatsop County establishes the public lot and paved path to the river. Tree cover hides the dry fishing positions and the current at the end of the path.",
+      "2026-12-13: Confirmed that Oregon’s statewide bass meal limits apply even where no local fish consumption advisory was found."
     ],
     "checkedAt": "2026-12-13",
     "waterQuality": {
-      "category": "combined",
-      "status": "none-found",
-      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
-      "limitation": "No recent OHA sample at the county bank was identified. The Highway 53 monitoring site helps locate the bridge.",
+      "category": "fish-consumption",
+      "status": "active",
+      "summary": "Oregon Health Authority recommends up to two bass meals per month for children under six and people who are pregnant, may become pregnant, or are nursing. The limit for everyone else is six bass meals per month.",
+      "limitation": "The December 13 review found no current bloom notice or additional local fish consumption advisory. No recent OHA sample at the county bank was identified. The Highway 53 monitoring site helps locate the bridge.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
       "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
@@ -156983,7 +157092,7 @@
         "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
         "checkedAt": "2026-12-13",
         "kind": "advisory",
-        "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+        "supports": "Oregon’s statewide mercury advisory applies to bass in all state waters. It recommends up to two meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and up to six for everyone else."
       }
     ],
     "parking": null,
@@ -157095,14 +157204,15 @@
       "Verify contemporary parking duration or an authorized longer stay and trace the signed route. Identify the usable casting edge of the deck when shoreline plants are up and tides are ordinary."
     ],
     "researchLog": [
-      "2026-12-13: Rechecked the county deck, parking history, and in-season Chinook rules. The county identifies a public fishing deck. The last documented signs allowed 15 minutes of parking. A longer lawful stay and a clear casting position at the railing still need confirmation."
+      "2026-12-13: Rechecked the county deck, parking history, and in-season Chinook rules. The county identifies a public fishing deck. The last documented signs allowed 15 minutes of parking. A longer lawful stay and a clear casting position at the railing still need confirmation.",
+      "2026-12-13: Confirmed that Oregon’s statewide bass meal limits apply even where no local fish consumption advisory was found."
     ],
     "checkedAt": "2026-12-13",
     "waterQuality": {
-      "category": "combined",
-      "status": "none-found",
-      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
-      "limitation": "No recent OHA sample at the fishing deck was identified.",
+      "category": "fish-consumption",
+      "status": "active",
+      "summary": "Oregon Health Authority recommends up to two bass meals per month for children under six and people who are pregnant, may become pregnant, or are nursing. The limit for everyone else is six bass meals per month.",
+      "limitation": "The December 13 review found no current bloom notice or additional local fish consumption advisory. No recent OHA sample at the fishing deck was identified.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
       "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
@@ -160065,43 +160175,42 @@
     "lat": 46.176,
     "lng": -123.382,
     "driveMinutes": null,
-    "description": "Reservation-only Columbia River shore fishing from host-assigned access at West Sunny Sands.",
+    "description": "Overnight camping on Puget Island with a shared Columbia River beach. Bank fishing access from Campsite 3 still needs confirmation.",
     "species": [
       "salmon",
       "trout"
     ],
-    "waterSpeed": [
-      "slow"
-    ],
-    "waterSpeedNote": "Slow nearshore flow is inferred along the sheltered island edge. Tide stage and ship wakes can change conditions at the exposed shore.",
+    "waterSpeed": [],
+    "waterSpeedNote": "Current at a usable casting position is unknown. Tide stage and ship wakes can change conditions along the shore.",
     "parking": null,
     "fishing": null,
     "pinGaps": {
-      "parking": "The host sends private directions after booking and assigns parking at Campsite 3.",
-      "fishing": "The tide changes the exposed shore. The exact casting footprint needs a ground check from the host’s shared approach."
+      "parking": "The host assigns campsite parking and provides private arrival directions after an overnight booking.",
+      "fishing": "The shared opening reaches the river vicinity. The final descent, firm footing at fishable tides, and a place where the host permits guests to stand and cast still need confirmation."
     },
     "visualVerification": {
       "status": "checked",
       "method": "Reviewed Esri aerial exports and available ground photographs.",
-      "notes": "The labeled operator photo shows gravel by the assigned pitch and the shared tree-lined opening toward the Columbia. The August 2026 guest report describes reaching the river at low tide. The aerial shows wider tidal frontage. The aerial capture date is unknown.",
+      "notes": "The host’s Campsite 3 photo shows gravel at the pitch and a shared, tree-lined opening toward the Columbia. The shoreline grade and surface at the water are out of view. The August 3, 2026 Campsite 3 guest reported launching small paddle craft at low tide. The account does not identify firm ground where guests can stand and cast. The wider aerial shows tidal frontage. Its capture date is unknown.",
       "sourceIds": [
         "wa-aerial-puget-west-public-context",
-        "wa-ground-west"
+        "wa-ground-west",
+        "west-sunny-campsite3-ground"
       ]
     },
     "walk": {
       "minutes": null,
-      "description": "Book Campsite 3, park at the assigned pitch, and follow the host’s instructions for the shared path toward the river. Fish only from firm exposed ground at low tide."
+      "description": "The host directs overnight guests to their assigned pitch and the shared beach approach. Photos show the opening toward the river. The final descent to a firm casting position still needs confirmation."
     },
-    "accessNotes": "Book Campsite 3, park at the assigned pitch, and follow the host’s instructions for the shared path toward the river. Fish only from firm exposed ground at low tide.",
+    "accessNotes": "The host directs overnight guests to their assigned pitch and the shared beach approach. Photos show the opening toward the river. The final descent to a firm casting position still needs confirmation.",
     "currentStatus": {
-      "label": "Open within site terms",
-      "summary": "The host offers shore fishing to registered guests. Use the shared route from Campsite 3 and fish only where the tide exposes firm ground.",
+      "label": "Bank access unverified",
+      "summary": "West Sunny Sands offers overnight camping and a shared beach for registered guests. The final walk to firm ground where guests may cast from Campsite 3 still needs confirmation.",
       "checkedAt": "2026-12-13"
     },
     "availability": {
-      "active": true,
-      "reason": "The host offers shore fishing to registered guests. Use the shared route from Campsite 3 and fish only where the tide exposes firm ground.",
+      "active": false,
+      "reason": "West Sunny Sands offers overnight camping and a shared beach for registered guests. The final walk to firm ground where guests may cast from Campsite 3 still needs confirmation.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2026-12-19",
       "sourceUrls": [
@@ -160113,19 +160222,20 @@
       ]
     },
     "retentionNotes": "From November 1 through December 31, 2026, retain hatchery coho or hatchery steelhead, with a combined adult daily limit of two. Release Chinook and wild coho and steelhead. Anglers ages 15 and older need the applicable license and Columbia River Salmon and Steelhead Endorsement. Confirm current rules for the host’s bank before fishing.",
-    "seasonNotes": "The host offers shore fishing to registered guests. Use the shared route from Campsite 3 and fish only where the tide exposes firm ground.",
+    "seasonNotes": "Seasonal Columbia River rules vary by reach. Bank fishing access at the campsite still needs confirmation.",
     "crowdNotes": "The path is shared with other guests. Sightlines at a usable low-tide fishing position still need a ground check.",
     "history": {
       "visited": false,
       "notes": "Remote public-source review. Ground and aerial views show conditions at their capture time."
     },
     "unknowns": [
-      "The host sends the address after booking. The exact firm low-tide casting position and usable dry width need a ground check. The Campsite 1 footing remains a separate question."
+      "The host assigns campsite parking and provides private arrival directions after an overnight booking.",
+      "Confirm the host-permitted final descent and firm casting ground at Campsite 3 at a fishable tide. A Campsite 1 guest reported sand in August 2025, and a different Campsite 1 guest reported mud in October 2026. The Campsite 1 footing needs its own check."
     ],
     "researchLog": [
       "2026-12-13: The labeled Campsite 3 photo shows parking and the shared opening toward the river. The August 2026 Campsite 3 guest account describes reaching the shore at low tide. The host provides the private approach after booking.",
       "2026-12-13: No state delivery to a campsite shore was identified. Use migratory run and reach rules for keeper prospects.",
-      "2026-12-13: The host allows registered guests to fish and park at their assigned site. Its labeled Campsite 3 photo and an August 2026 visitor corroborate a shared route to the river edge at low tide. County sources identify the separate public park. The usable dry footprint and both exact coordinates remain unknown."
+      "2026-12-13: Kept the campsite listing inactive after reviewing the host photo and guest account. They document host-directed water entry. The final descent and firm casting ground still need confirmation."
     ],
     "checkedAt": "2026-12-13",
     "seasonalCheckedAt": "2026-12-13",
@@ -160133,7 +160243,7 @@
       "seclusion": null,
       "bankQuantity": null,
       "bankQuality": null,
-      "accessEase": 8,
+      "accessEase": null,
       "waterManageability": null,
       "scenery": 7,
       "seasonalProspects": null,
@@ -160143,7 +160253,7 @@
       "seclusion": "The path is shared with other guests. Sightlines at a usable low-tide fishing position still need a ground check.",
       "bankQuantity": "The extent of firm usable ground at low tide needs checking.",
       "bankQuality": "The shared approach is visible. Standing and landing conditions at the exposed river edge remain uncertain.",
-      "accessEase": "Guests park at the pitch on the same small riverfront property.",
+      "accessEase": "The host provides guest parking at the pitch. The last part of the walk to firm casting ground still needs confirmation.",
       "waterManageability": "The tide and the distance to open water vary at the booked shoreline.",
       "scenery": "The river and Coffee Pot Island are visible from the property.",
       "seasonalProspects": "The December reach allows hatchery coho and steelhead. Recent ground evidence gives no bank-specific keeper catch.",
@@ -160204,7 +160314,7 @@
         "url": "https://www.hipcamp.com/en-US/land/washington-west-sunny-sands-beach-campsites-r57h8zy9?pinnedImageId=5cb38b9b-8d08-4aec-a96a-6db0d598fbb0",
         "kind": "ground photograph",
         "checkedAt": "2026-12-13",
-        "supports": "A labeled photograph shows gravel parking at Campsite 3 and a shared opening between the sites leading toward the river. It leaves the shoreline grade, precise casting footprint, and distance from the road unmeasured."
+        "supports": "The host’s Campsite 3 photo shows gravel at the pitch and a shared, tree-lined opening toward the Columbia. The shoreline grade and surface at the water are out of view."
       },
       {
         "id": "west-sunny-sands-guest-shore-area",
@@ -160263,12 +160373,12 @@
       "physicalSpaceReviewedAt": "2026-12-13"
     },
     "accessAudit": {
-      "status": "supported",
+      "status": "unresolved",
       "checkedAt": "2026-12-13",
-      "summary": "The host offers shore fishing to registered guests. Use the shared route from Campsite 3 and fish only where the tide exposes firm ground.",
+      "summary": "West Sunny Sands offers overnight camping and a shared beach for registered guests. The final walk to firm ground where guests may cast from Campsite 3 still needs confirmation.",
       "parkingVerified": false,
       "fishingVerified": false,
-      "routeVerified": true,
+      "routeVerified": false,
       "sourceIds": [
         "west-sunny-host",
         "west-sunny-campsite3-ground",
@@ -160277,9 +160387,9 @@
       ],
       "findings": [
         "The host offers shore fishing to registered guests and directs them to park at their assigned site. The host sends the exact location after booking.",
-        "A labeled photograph shows gravel parking at Campsite 3 and a shared opening between the sites leading toward the river. It leaves the shoreline grade, precise casting footprint, and distance from the road unmeasured.",
-        "Book Campsite 3, park at the assigned pitch, and follow the host’s instructions for the shared path toward the river. Fish only from firm exposed ground at low tide.",
-        "The August 2026 guest report corroborates the approach at low tide. Fishing requires firm exposed ground."
+        "The host’s Campsite 3 photo shows gravel at the pitch and a shared, tree-lined opening toward the Columbia. The shoreline grade and surface at the water are out of view.",
+        "The August 3, 2026 Campsite 3 guest reported launching small paddle craft at low tide. The account does not identify firm ground where guests can stand and cast.",
+        "A Campsite 1 guest reported sand in August 2025, and a different Campsite 1 guest reported mud in October 2026. The Campsite 1 footing needs its own check."
       ]
     },
     "seasonality": {
@@ -160307,7 +160417,7 @@
     },
     "paidFishing": {
       "kind": "stay",
-      "summary": "Reserve Campsite 3 through the operator. The listing advertised $45 per night. Check the rate for your dates and use the shore assigned by the host. Washington fishing rules apply.",
+      "summary": "An overnight reservation is required for this private campground and shared beach. The listing advertised $45 per night. Ask the host to confirm the final route and casting position before booking a fishing trip.",
       "sourceIds": [
         "west-sunny-host",
         "west-sunny-campsite3-ground"
@@ -160315,13 +160425,12 @@
       "licenseRequired": true,
       "checkedAt": "2026-12-13"
     },
-    "waterSpeedBasis": "inferred",
     "waterSpeedCheckedAt": "2026-12-13",
     "waterQuality": {
       "category": "fish-consumption",
       "status": "active",
       "summary": "For children and people who are pregnant or nursing, Washington DOH recommends up to 4 sturgeon meals and 2 Pacific lamprey meals per month from the lower Columbia. For other adults, the monthly limits are 6 sturgeon meals and 4 Pacific lamprey meals. Washington’s statewide advice limits largemouth and smallmouth bass to 2 meals per month for children and people who are pregnant, may become pregnant, or are nursing.",
-      "limitation": "These are meal limits for legally obtained fish. Check current harvest rules before fishing. The meal limits are based on regional fish tissue data. Follow the host’s directions to the tidal bank. The exact casting spot depends on which shore is exposed.",
+      "limitation": "These are meal limits for legally obtained fish. Check current harvest rules before fishing. The limits are based on regional fish tissue data.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2026-12-19",
       "nextReviewAction": "Recheck the health agency’s meal limits and current harvest rules before keeping fish.",

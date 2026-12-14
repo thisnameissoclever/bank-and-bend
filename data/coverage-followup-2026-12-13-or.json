@@ -3912,20 +3912,26 @@
     "comparisons": [
       {
         "spotId": "north-santiam-stayton-riverfront-bank",
-        "outcome": "corrected",
-        "evidence": "The bank is downstream of both dams. The city map places Lower Bennett Dam east of the park bank. USGS and the district locate Upper Bennett Dam farther upstream."
+        "outcome": "July precaution excluded and species-specific meal limits added",
+        "evidence": "The bank is downstream of both dams. The city map places Lower Bennett Dam east of the park bank. USGS and the district locate Upper Bennett Dam farther upstream. The statewide bass and Columbia tributary Pacific lamprey limits apply."
+      },
+      {
+        "spotId": "north-santiam-fishermens-bend-overlook",
+        "outcome": "July precaution and species-specific meal limits",
+        "source": "https://www.blm.gov/visit/fishermens-bend",
+        "evidence": "The North Santiam overlook is between the Bennett dams and Big Cliff Reservoir. The statewide bass and Columbia tributary Pacific lamprey limits apply."
       },
       {
         "spotId": "ofc-north-santiam-river",
-        "outcome": "precaution added",
+        "outcome": "July precaution and species-specific meal limits",
         "source": "https://oregonfishingclub.com/property/north-santiam-river/",
-        "evidence": "The catalog area and operator-described member river stretch are upstream of the Bennett complex and downstream of Big Cliff."
+        "evidence": "The catalog area and operator-described member river stretch are upstream of the Bennett complex and downstream of Big Cliff. The statewide bass and Columbia tributary Pacific lamprey limits apply."
       },
       {
         "spotId": "ofc-north-santiam-park",
-        "outcome": "precaution added",
+        "outcome": "July precaution and species-specific meal limits",
         "source": "https://oregonfishingclub.com/property/north-santiam-park/",
-        "evidence": "The club page locates the member river stretch near Gates, between the Bennett complex and Big Cliff."
+        "evidence": "The club page locates the member river stretch near Gates, between the Bennett complex and Big Cliff. The statewide bass and Columbia tributary Pacific lamprey limits apply."
       },
       {
         "spotId": "ofc-north-santiam-pond",
@@ -3933,6 +3939,38 @@
         "source": "https://oregonfishingclub.com/property/north-santiam-pond/",
         "evidence": "The managed pond is a separate off-channel water. OHA’s precaution is for the river. The club requires catch-and-release with artificial lures in the pond."
       }
-    ]
+    ],
+    "consumptionSources": [
+      {
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-13",
+        "observation": "Oregon’s statewide mercury advisory applies to bass in all state waters. It recommends up to two meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and up to six for everyone else."
+      },
+      {
+        "title": "OHA Columbia River and Oregon tributaries lamprey advisory",
+        "url": "https://content.govdelivery.com/accounts/ORDHS/bulletins/330b555",
+        "checkedAt": "2026-12-13",
+        "observation": "Oregon’s October 5, 2022 advisory for the Columbia River and its Oregon tributaries sets Pacific lamprey limits of two or four whole-fish meals per month, depending on who eats the fish."
+      },
+      {
+        "title": "USGS North Santiam to Willamette River study",
+        "url": "https://www.usgs.gov/publications/behavior-passage-and-downstream-migration-juvenile-chinook-salmon-detroit-reservoir",
+        "checkedAt": "2026-12-13",
+        "observation": "The North Santiam drains through the Santiam and Willamette rivers to the Columbia."
+      }
+    ],
+    "sourceRetrieval": "The Oregon Health Authority index listed the July 2 precaution as in effect. The saved agency map response for record 131 supplies the exact reach. A fresh direct request for record 131 did not return the record during this correction."
+  },
+  "statewideBassReview": {
+    "checkedAt": "2026-12-13",
+    "source": "https://www.oregon.gov/oha/ph/HealthyEnvironments/Recreation/FishConsumption/Pages/fishadvisories.aspx",
+    "evidence": "Oregon’s statewide mercury advisory applies to bass in all state waters. It recommends up to two meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and up to six for everyone else.",
+    "appliedAt": [
+      "small-fry-lake-promontory-youth-bank",
+      "north-fork-nehalem-county-park-bank",
+      "nestucca-mugg-county-park-fishing-deck"
+    ],
+    "localNotices": "The December 13 review found no current bloom notice or additional local fish consumption advisory at these three listings. The statewide bass limits do not establish catches or change harvest rules."
   }
 }

@@ -8,8 +8,8 @@
   "counts": {
     "originalOpenLeads": 47,
     "added": 16,
-    "active": 3,
-    "inactive": 13,
+    "active": 2,
+    "inactive": 14,
     "duplicate": 2,
     "unresolved": 29,
     "excluded": 0
@@ -2157,7 +2157,7 @@
       "priorDecision": "unresolved",
       "decision": "included",
       "spotId": "west-sunny-sands-guest-shore",
-      "availability": "active",
+      "availability": "inactive",
       "place": {
         "status": "confirmed",
         "manager": "Private campsite host",
@@ -2165,9 +2165,9 @@
       },
       "shorePermission": "The host invites registered campers to fish from the adjoining property shore.",
       "approach": {
-        "parking": "The host instructs guests to park at their assigned campsite.",
-        "route": "Book Campsite 3, park at the assigned pitch, and follow the host’s instructions for the shared path toward the river. Fish only from firm exposed ground at low tide.",
-        "footing": "The August 2026 guest report corroborates the approach at low tide. Fishing requires firm exposed ground."
+        "parking": "The host assigns campsite parking and provides private arrival directions after an overnight booking.",
+        "route": "The host directs overnight guests to their assigned pitch and the shared beach approach. Photos show the opening toward the river. The final descent to a firm casting position still needs confirmation.",
+        "footing": "The August 3, 2026 Campsite 3 guest reported launching small paddle craft at low tide. The account does not identify firm ground where guests can stand and cast."
       },
       "terms": "An overnight booking is required. The listing advertised $45 per night, with actual rates determined by dates. Published check-in is 1 p.m. and check-out is noon. Mainstem Columbia rules apply to the specific reach and target. A state fishing license and Columbia salmon and steelhead endorsement apply when required. Match the reserved pitch to the posted West Puget Island boundary before deciding the limit.",
       "visualEvidence": {
@@ -2179,13 +2179,14 @@
       },
       "launchSides": {
         "publicSvensen": "See puget-island-svensen-bank.",
-        "privateFrontage": "Reserved campground shoreline under host terms."
+        "privateFrontage": "Shared beach for registered overnight guests. The permitted casting position needs confirmation."
       },
       "parts": [
         {
           "part": "Campsite 3 shared approach at low tide",
-          "status": "included-active",
-          "spotId": "west-sunny-sands-guest-shore"
+          "status": "included-inactive",
+          "spotId": "west-sunny-sands-guest-shore",
+          "finding": "The shared opening reaches the river vicinity. The final descent, firm footing at fishable tides, and a place where the host permits guests to stand and cast still need confirmation."
         },
         {
           "part": "Campsite 1 bank",
@@ -2199,7 +2200,7 @@
         "puget-island-wdfw-beach"
       ],
       "remaining": [
-        "The host sends the address after booking. The exact firm low-tide casting position and usable dry width need a ground check. The Campsite 1 footing remains a separate question."
+        "Confirm the host-permitted final descent and firm casting ground at Campsite 3 at a fishable tide. A Campsite 1 guest reported sand in August 2025, and a different Campsite 1 guest reported mud in October 2026. The Campsite 1 footing needs its own check."
       ],
       "checkedCoordinates": {
         "area": [
@@ -2210,7 +2211,7 @@
         "fishing": null
       },
       "independentCorroboration": {
-        "finding": "The host allows registered guests to fish and park at their assigned site. Its labeled Campsite 3 photo and an August 2026 visitor corroborate a shared route to the river edge at low tide. County sources identify the separate public park. The usable dry footprint and both exact coordinates remain unknown.",
+        "finding": "The host’s Campsite 3 photo shows gravel at the pitch and a shared, tree-lined opening toward the Columbia. The shoreline grade and surface at the water are out of view. The August 3, 2026 Campsite 3 guest reported launching small paddle craft at low tide. The account does not identify firm ground where guests can stand and cast. County sources identify Svensen Park as a separate public approach.",
         "sourceUrls": [
           "https://www.hipcamp.com/en-US/land/washington-west-sunny-sands-beach-campsites-r57h8zy9",
           "https://www.hipcamp.com/en-US/land/washington-west-sunny-sands-beach-campsites-r57h8zy9?pinnedImageId=5cb38b9b-8d08-4aec-a96a-6db0d598fbb0",
@@ -2265,9 +2266,10 @@
           "url": "https://www.hipcamp.com/en-US/land/washington-west-sunny-sands-beach-campsites-r57h8zy9?pinnedImageId=5cb38b9b-8d08-4aec-a96a-6db0d598fbb0",
           "kind": "ground photograph",
           "checkedAt": "2026-12-13",
-          "supports": "A labeled photograph shows gravel parking at Campsite 3 and a shared opening between the sites leading toward the river. It leaves the shoreline grade, precise casting footprint, and distance from the road unmeasured."
+          "supports": "The host’s Campsite 3 photo shows gravel at the pitch and a shared, tree-lined opening toward the Columbia. The shoreline grade and surface at the water are out of view."
         }
-      ]
+      ],
+      "recommendationCorrection": "The initial December 13 recommendation treated a low-tide launch report as evidence of an approach to usable casting ground. The report and photo establish water entry for guests. The final descent and casting position still need confirmation."
     },
     {
       "originalIndex": 50,

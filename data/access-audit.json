@@ -58,7 +58,7 @@
     "allMissingPinsExplained": true,
     "report": "docs/research/2026-11-01-access-and-score-update.md"
   },
-  "currentCorpusCount": 439,
+  "currentCorpusCount": 416,
   "latestResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
@@ -1524,22 +1524,22 @@
     "baselineVisualAccessCount": 391,
     "continuationVisualAccessCount": 25,
     "latestAccessAuditStatusCounts": {
-      "supported": 322,
-      "unresolved": 101,
-      "blocked": 16
+      "supported": 318,
+      "unresolved": 86,
+      "blocked": 12
     },
     "currentSourceAvailabilityByState": {
       "WA": {
-        "active": 120,
-        "inactive": 65
+        "active": 117,
+        "inactive": 52
       },
       "OR": {
-        "active": 165,
-        "inactive": 89
+        "active": 164,
+        "inactive": 83
       }
     },
-    "currentMissingParking": 129,
-    "currentMissingFishing": 150,
+    "currentMissingParking": 117,
+    "currentMissingFishing": 129,
     "allMissingPinsExplained": true,
     "continuation": {
       "ledger": "data/coverage-omissions-2026-12-12.json",
@@ -2176,12 +2176,12 @@
     "baselineCount": 416,
     "addedCount": 16,
     "statusCounts": {
-      "supported": 3,
-      "unresolved": 9,
+      "supported": 2,
+      "unresolved": 10,
       "blocked": 4
     },
-    "activeCount": 3,
-    "inactiveCount": 13,
+    "activeCount": 2,
+    "inactiveCount": 14,
     "parkingVerifiedCount": 8,
     "fishingVerifiedCount": 1,
     "spots": [
@@ -2548,12 +2548,12 @@
       },
       {
         "spotId": "west-sunny-sands-guest-shore",
-        "status": "supported",
+        "status": "unresolved",
         "checkedAt": "2026-12-13",
-        "summary": "The host offers shore fishing to registered guests. Use the shared route from Campsite 3 and fish only where the tide exposes firm ground.",
+        "summary": "West Sunny Sands offers overnight camping and a shared beach for registered guests. The final walk to firm ground where guests may cast from Campsite 3 still needs confirmation.",
         "parkingVerified": false,
         "fishingVerified": false,
-        "routeVerified": true,
+        "routeVerified": false,
         "sourceIds": [
           "west-sunny-host",
           "west-sunny-campsite3-ground",
@@ -2562,23 +2562,24 @@
         ],
         "findings": [
           "The host offers shore fishing to registered guests and directs them to park at their assigned site. The host sends the exact location after booking.",
-          "A labeled photograph shows gravel parking at Campsite 3 and a shared opening between the sites leading toward the river. It leaves the shoreline grade, precise casting footprint, and distance from the road unmeasured.",
-          "Book Campsite 3, park at the assigned pitch, and follow the host’s instructions for the shared path toward the river. Fish only from firm exposed ground at low tide.",
-          "The August 2026 guest report corroborates the approach at low tide. Fishing requires firm exposed ground."
+          "The host’s Campsite 3 photo shows gravel at the pitch and a shared, tree-lined opening toward the Columbia. The shoreline grade and surface at the water are out of view.",
+          "The August 3, 2026 Campsite 3 guest reported launching small paddle craft at low tide. The account does not identify firm ground where guests can stand and cast.",
+          "A Campsite 1 guest reported sand in August 2025, and a different Campsite 1 guest reported mud in October 2026. The Campsite 1 footing needs its own check."
         ],
         "parking": null,
         "fishing": null,
         "pinGaps": {
-          "parking": "The host sends private directions after booking and assigns parking at Campsite 3.",
-          "fishing": "The tide changes the exposed shore. The exact casting footprint needs a ground check from the host’s shared approach."
+          "parking": "The host assigns campsite parking and provides private arrival directions after an overnight booking.",
+          "fishing": "The shared opening reaches the river vicinity. The final descent, firm footing at fishable tides, and a place where the host permits guests to stand and cast still need confirmation."
         },
         "visualVerification": {
           "status": "checked",
           "method": "Reviewed Esri aerial exports and available ground photographs.",
-          "notes": "The labeled operator photo shows gravel by the assigned pitch and the shared tree-lined opening toward the Columbia. The August 2026 guest report describes reaching the river at low tide. The aerial shows wider tidal frontage. The aerial capture date is unknown.",
+          "notes": "The host’s Campsite 3 photo shows gravel at the pitch and a shared, tree-lined opening toward the Columbia. The shoreline grade and surface at the water are out of view. The August 3, 2026 Campsite 3 guest reported launching small paddle craft at low tide. The account does not identify firm ground where guests can stand and cast. The wider aerial shows tidal frontage. Its capture date is unknown.",
           "sourceIds": [
             "wa-aerial-puget-west-public-context",
-            "wa-ground-west"
+            "wa-ground-west",
+            "west-sunny-campsite3-ground"
           ]
         }
       },
@@ -2959,14 +2960,14 @@
     "assessedAt": "2026-12-13",
     "count": 439,
     "statusCounts": {
-      "supported": 322,
-      "unresolved": 101,
+      "supported": 321,
+      "unresolved": 102,
       "blocked": 16
     },
     "sourceAvailabilityByState": {
       "WA": {
-        "active": 120,
-        "inactive": 65
+        "active": 119,
+        "inactive": 66
       },
       "OR": {
         "active": 165,
@@ -2976,6 +2977,11 @@
     "recordedVisualReviewCount": 439,
     "missingParking": 129,
     "missingFishing": 150,
-    "allMissingPinsExplained": true
+    "allMissingPinsExplained": true,
+    "additions": {
+      "count": 23,
+      "active": 3,
+      "inactive": 20
+    }
   }
 }
