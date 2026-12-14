@@ -1980,12 +1980,14 @@
           "columbia-tanner-creek-fishing-area-source-5",
           "columbia-tanner-creek-fishing-area-13-island",
           "columbia-tanner-creek-fishing-area-13-mouth-focused",
-          "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot"
+          "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot",
+          "columbia-tanner-creek-fishing-area-corps-tanner-hours"
         ],
         "findings": [
           "The Army Corps designates a Tanner Creek fishing area with a public parking lot, restrooms, year-round hours that vary seasonally, and two trails down to the bank. The Corps separately designates Bradford Island shore fishing with steep banks and holiday closures. Exact Bradford fishing and parking positions remain unresolved.",
           "The Corps identifies two descents from the marked visitor lot to the fishing area. Follow current posted directions beside Tanner Creek.",
-          "Water level changes the exposed gravel. Verify the posted seasonal markers and exact footing before placing a fishing coordinate."
+          "Water level changes the exposed gravel. Verify the posted seasonal markers and exact footing before placing a fishing coordinate.",
+          "The Army Corps opens the facility at 7 a.m. daily. It closes at 8 p.m. March through September, 7 p.m. in October, and 5 p.m. November through February."
         ],
         "parkingVerified": true,
         "fishingVerified": false,
@@ -2014,7 +2016,18 @@
             "columbia-tanner-creek-fishing-area-13-mouth-focused",
             "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot"
           ]
-        }
+        },
+        "scheduledClosures": [
+          {
+            "from": "2027-08-16",
+            "through": "2027-10-15",
+            "checkedAt": "2026-12-13",
+            "reason": "Fishing is closed August 16 through October 15, 2027, in the marked Columbia River reach from 150 feet upstream to 450 feet downstream of Tanner Creek’s mouth, between the Oregon shore markers and midriver.",
+            "sourceIds": [
+              "columbia-tanner-creek-fishing-area-recheck-2"
+            ]
+          }
+        ]
       },
       {
         "spotId": "john-day-clatsop-county-park-fishing-dock",

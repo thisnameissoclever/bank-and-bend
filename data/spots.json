@@ -153960,6 +153960,22 @@
         "checkedAt": "2026-12-13",
         "kind": "advisory",
         "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213",
+        "title": "ODFW printable Small Fry Lake trout schedule",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=SMALL%20FRY%20LK&field_zone_value=All",
+        "kind": "agency",
+        "checkedAt": "2026-12-13",
+        "supports": "The exact SMALL FRY LK query returned six 2026 and seven 2027 legal-size trout schedule rows from the Willamette Zone Clackamas office. Each date is a planned week."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank-odfw-willamette-report-20261213",
+        "title": "ODFW Willamette Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+        "kind": "agency",
+        "checkedAt": "2026-12-13",
+        "supports": "The December report supplied no completed Small Fry Lake release. The agency and operator fishery descriptions give general stocking seasons without individual delivery dates or counts."
       }
     ],
     "parking": null,
@@ -154076,7 +154092,8 @@
       "Confirm the small pond’s signed visitor parking and the approach past the park-road gates. The overflow lot labeled on the PGE camp map serves a separate part of the park. The striped lot beside the pond is visible but lacks a supported use designation."
     ],
     "researchLog": [
-      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. PGE and ODFW confirm youth bank fishing. The signed visitor lot and continuous walk to the pond still need confirmation."
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. PGE and ODFW confirm youth bank fishing. The signed visitor lot and continuous walk to the pond still need confirmation.",
+      "2026-12-13: PGE and ODFW describe recurring stocking at this youth pond. The ODFW schedule specifies planned weeks and quantities for SMALL FRY LK. Individual delivery dates and counts remain unconfirmed."
     ],
     "checkedAt": "2026-12-13",
     "waterQuality": {
@@ -154090,6 +154107,165 @@
       "sourceIds": [
         "small-fry-lake-promontory-youth-bank-oha-current-blooms",
         "small-fry-lake-promontory-youth-bank-oha-fish-table"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Small Fry Lake",
+      "status": "schedule-only",
+      "checkedAt": "2026-12-13",
+      "nextReviewAt": "2027-01-08",
+      "summary": "ODFW lists six planned weeks in 2026 and seven in 2027 for Small Fry Lake. The next listed week is May 10 through May 14, 2027, for 200 legal-size trout.",
+      "limitation": "Individual releases, actual delivery days, and delivered counts remain unconfirmed. The schedule gives week ranges and size categories without a species identification beyond trout. Park access is seasonal. North Fork Reservoir has its own stocking schedule.",
+      "sourceIds": [
+        "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213",
+        "small-fry-lake-promontory-youth-bank-odfw-willamette-report-20261213",
+        "small-fry-lake-promontory-youth-bank-source-1",
+        "small-fry-lake-promontory-youth-bank-source-4"
+      ],
+      "events": [
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 400,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 334,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2026-06-08",
+          "through": "2026-06-12",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 200,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2026-09-14",
+          "through": "2026-09-18",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 200,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2026-09-21",
+          "through": "2026-09-25",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 200,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "through": "2026-10-02",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 334,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2027-05-10",
+          "through": "2027-05-14",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 200,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2027-05-24",
+          "through": "2027-05-28",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 400,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 334,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2027-06-07",
+          "through": "2027-06-11",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 200,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2027-09-13",
+          "through": "2027-09-17",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 200,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2027-09-20",
+          "through": "2027-09-24",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 200,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        },
+        {
+          "date": "2027-09-27",
+          "through": "2027-10-01",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 334,
+          "size": "Legal-size",
+          "sourceIds": [
+            "small-fry-lake-promontory-youth-bank-odfw-small-fry-lk-schedule-20261213"
+          ]
+        }
       ]
     }
   },
@@ -154523,6 +154699,22 @@
         "checkedAt": "2026-12-13",
         "kind": "advisory",
         "supports": "OHA marked the Portland-reach cyanobacteria precaution lifted. Fish consumption advice remains current."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-oha-lower-willamette-sturgeon",
+        "title": "OHA lower Willamette white sturgeon advisory",
+        "url": "https://sharedsystems.dhsoha.state.or.us/DHSForms/Served/le4089-102022.pdf#page=3",
+        "kind": "advisory",
+        "checkedAt": "2026-12-13",
+        "supports": "OHA recommends one meal per month for everyone for white sturgeon from the lower Willamette advisory reach, which includes Cathedral Park."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier-oha-columbia-lamprey",
+        "title": "OHA Columbia River and Oregon tributaries lamprey advisory",
+        "url": "https://content.govdelivery.com/accounts/ORDHS/bulletins/330b555",
+        "kind": "advisory",
+        "checkedAt": "2026-12-13",
+        "supports": "For lamprey from the Columbia and its Oregon tributaries, OHA recommends up to two whole-fish meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and four for everyone else."
       }
     ],
     "parking": null,
@@ -154655,21 +154847,24 @@
       "Verify which free lot currently serves the upstream pier and trace the open walk around work fencing."
     ],
     "researchLog": [
-      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. Portland designates fishing on the pier. The continuous walk from a public car lot during bridge work needs current confirmation."
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. Portland designates fishing on the pier. The continuous walk from a public car lot during bridge work needs current confirmation.",
+      "2026-12-13: Added the separate OHA limits for lower Willamette sturgeon and Columbia tributary lamprey."
     ],
     "checkedAt": "2026-12-13",
     "waterQuality": {
       "category": "fish-consumption",
       "status": "active",
       "summary": "OHA recommends at most two whole-fish or four fillet-only black crappie meals per month under its PCB advisory. Avoid other resident fish covered by that advisory. The mercury limit is one resident-fish meal per month for children under six and people who are pregnant, may become pregnant, or are nursing.",
-      "limitation": "Migratory salmon and steelhead are outside the resident-fish advisories. OHA lifted the Portland-reach bloom precaution in October 2026.",
+      "limitation": "OHA has separate advice for sturgeon and lamprey. The lower Willamette white sturgeon limit is one meal per month for everyone. For lamprey from the Columbia and its Oregon tributaries, OHA recommends up to two whole-fish meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and four for everyone else. Migratory salmon and steelhead are outside these advisories. OHA lifted the Portland-reach bloom precaution in October 2026.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
       "nextReviewAction": "Check OHA’s lower Willamette meal guidance and any new bloom notices.",
       "sourceIds": [
         "cathedral-park-upstream-fishing-pier-source-6",
         "cathedral-park-upstream-fishing-pier-recheck-2",
-        "cathedral-park-upstream-fishing-pier-recheck-3"
+        "cathedral-park-upstream-fishing-pier-recheck-3",
+        "cathedral-park-upstream-fishing-pier-oha-lower-willamette-sturgeon",
+        "cathedral-park-upstream-fishing-pier-oha-columbia-lamprey"
       ]
     }
   },
@@ -154841,6 +155036,46 @@
         "checkedAt": "2026-12-13",
         "kind": "advisory",
         "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-2027-tanner-tributary",
+        "title": "ODFW 2027 Tanner Creek tributary exception",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=77",
+        "kind": "regulations",
+        "checkedAt": "2026-12-13",
+        "supports": "The tributary between the mouth and the mainline railroad bridge closes August 16 through November 30. Retention of wild coho is prohibited there."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-corps-tanner-hours",
+        "title": "Army Corps Tanner Creek Fishing Area hours",
+        "url": "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "kind": "agency",
+        "checkedAt": "2026-12-13",
+        "supports": "The Army Corps opens the facility at 7 a.m. daily. It closes at 8 p.m. March through September, 7 p.m. in October, and 5 p.m. November through February."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-odfw-june-2026-tanner",
+        "title": "ODFW June 2026 Tanner Creek notice",
+        "url": "https://www.dfw.state.or.us/fish/OSCRP/CRM/docs/2026/2026%20Columbia%20River%20summer-fall%20regulations.pdf#page=1",
+        "kind": "regulations",
+        "checkedAt": "2026-12-13",
+        "supports": "The 2026 summer notice specified a June 16 through July 15 closure in the marked mainstem area and the lower creek. This notice covers 2026."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-oha-lower-columbia-sturgeon",
+        "title": "OHA revised lower Columbia white sturgeon advisory",
+        "url": "https://sharedsystems.dhsoha.state.or.us/DHSForms/Served/le4089-102022.pdf#page=3",
+        "kind": "advisory",
+        "checkedAt": "2026-12-13",
+        "supports": "The revised OHA report covers the Columbia mainstem from the mouth to Bonneville Dam. OHA recommends four meals per month for vulnerable groups and six for everyone else."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area-oha-columbia-lamprey",
+        "title": "OHA Columbia River and Oregon tributaries lamprey advisory",
+        "url": "https://content.govdelivery.com/accounts/ORDHS/bulletins/330b555",
+        "kind": "advisory",
+        "checkedAt": "2026-12-13",
+        "supports": "For lamprey from the Columbia and its Oregon tributaries, OHA recommends up to two whole-fish meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and four for everyone else."
       }
     ],
     "parking": {
@@ -154873,12 +155108,14 @@
         "columbia-tanner-creek-fishing-area-source-5",
         "columbia-tanner-creek-fishing-area-13-island",
         "columbia-tanner-creek-fishing-area-13-mouth-focused",
-        "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot"
+        "columbia-tanner-creek-fishing-area-13-pin-dayuse-lot",
+        "columbia-tanner-creek-fishing-area-corps-tanner-hours"
       ],
       "findings": [
         "The Army Corps designates a Tanner Creek fishing area with a public parking lot, restrooms, year-round hours that vary seasonally, and two trails down to the bank. The Corps separately designates Bradford Island shore fishing with steep banks and holiday closures. Exact Bradford fishing and parking positions remain unresolved.",
         "The Corps identifies two descents from the marked visitor lot to the fishing area. Follow current posted directions beside Tanner Creek.",
-        "Water level changes the exposed gravel. Verify the posted seasonal markers and exact footing before placing a fishing coordinate."
+        "Water level changes the exposed gravel. Verify the posted seasonal markers and exact footing before placing a fishing coordinate.",
+        "The Army Corps opens the facility at 7 a.m. daily. It closes at 8 p.m. March through September, 7 p.m. in October, and 5 p.m. November through February."
       ],
       "parkingVerified": true,
       "fishingVerified": false,
@@ -154898,14 +155135,14 @@
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13576739.677%2C5721503.863%2C-13576639.677%2C5721578.863&bboxSR=3857&imageSR=3857&size=1000%2C750&format=jpg"
       ]
     },
-    "accessNotes": "Two Army Corps paths reach the fishing shore from the public lot. The exact dry casting point depends on the posted markers and river level.",
+    "accessNotes": "Two Army Corps paths reach the fishing shore from the public lot. The exact dry casting point depends on the posted markers and river level. The Army Corps opens the facility at 7 a.m. daily. It closes at 8 p.m. March through September, 7 p.m. in October, and 5 p.m. November through February.",
     "currentStatus": {
       "label": "Access documented",
-      "summary": "Two Army Corps paths reach the fishing shore from the public lot. The exact dry casting point depends on the posted markers and river level.",
+      "summary": "Two Army Corps paths reach the fishing shore from the public lot. The exact dry casting point depends on the posted markers and river level. The Army Corps opens the facility at 7 a.m. daily. It closes at 8 p.m. March through September, 7 p.m. in October, and 5 p.m. November through February.",
       "checkedAt": "2026-12-13"
     },
     "retentionNotes": "This Oregon bank faces the Columbia mainstem below Bonneville. November 1 through December 31, 2026, the combined adult limit is two hatchery coho or hatchery steelhead, and all Chinook must be released. Oregon bank licensing, a Columbia River Basin Endorsement, and barbless hooks apply for salmon and steelhead.",
-    "seasonNotes": "The 2026 and 2027 rules close mainstem water from 150 feet above to 450 feet below the creek mouth out to midriver August 16 through October 15. Lower Tanner Creek itself closes August 16 through November 30 and prohibits keeping wild coho. Check the markers before casting.",
+    "seasonNotes": "The 2027 Columbia mainstem closure runs August 16 through October 15 from 150 feet upstream to 450 feet downstream of Tanner Creek’s mouth, between the Oregon shore markers and midriver. Lower Tanner Creek, from the mouth to the mainline railroad bridge, has a separate August 16 through November 30 closure and prohibits keeping wild coho. Check posted fishing markers and in-season updates.",
     "crowdNotes": "The mouth has open sightlines from the trails and river. Present visitor traffic and usable bank length change with the river and season.",
     "visualVerification": {
       "status": "partial",
@@ -154952,7 +155189,8 @@
         "columbia-tanner-creek-fishing-area-recheck-2",
         "columbia-tanner-creek-fishing-area-recheck-3",
         "columbia-tanner-creek-fishing-area-recheck-4",
-        "columbia-tanner-creek-fishing-area-recheck-5"
+        "columbia-tanner-creek-fishing-area-recheck-5",
+        "columbia-tanner-creek-fishing-area-2027-tanner-tributary"
       ],
       "reviewedAt": "2026-12-13"
     },
@@ -154965,23 +155203,37 @@
       "Identify the Tanner fishing markers and a dry stance at ordinary flow. At Bradford Island, verify parking, the walking route, and a dry cast outside the side-specific marked closures."
     ],
     "researchLog": [
-      "2026-12-13: Confirmed the Army Corps lot and both trails. The exact casting point still needs a marker and footing check."
+      "2026-12-13: Confirmed the Army Corps lot and both trails. The exact casting point still needs a marker and footing check.",
+      "2026-12-13: Recorded the 2027 mainstem closure and the Corps facility hours. Verified separate OHA advice for lower Columbia sturgeon, Columbia lamprey, and Bradford Island resident fish."
     ],
     "checkedAt": "2026-12-13",
     "waterQuality": {
-      "category": "combined",
-      "status": "none-found",
-      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
-      "limitation": "OHA’s Bonneville PCB advisory covers resident fish from Bradford Island one mile upstream to Ruckel Creek. Tanner Creek is on the downstream Oregon mainland.",
+      "category": "fish-consumption",
+      "status": "active",
+      "summary": "OHA limits lower Columbia white sturgeon meals to four per month for children under six and people who are pregnant, may become pregnant, or are nursing, and six for everyone else. For lamprey, the corresponding limits are two and four whole-fish meals per month.",
+      "limitation": "The white sturgeon advice covers the Columbia mainstem from its mouth to Bonneville Dam. The lamprey advice also covers Oregon tributaries. OHA advises avoiding all resident fish in the separate reach from Bonneville Dam at Bradford Island to Ruckel Creek, one mile upstream. Tanner Creek is below the dam. Migratory salmon, steelhead, and shad are outside these advisories. Check current harvest rules before keeping fish.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
       "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
       "sourceIds": [
         "columbia-tanner-creek-fishing-area-oha-current-blooms",
         "columbia-tanner-creek-fishing-area-oha-fish-table",
-        "columbia-tanner-creek-fishing-area-source-6"
+        "columbia-tanner-creek-fishing-area-source-6",
+        "columbia-tanner-creek-fishing-area-oha-lower-columbia-sturgeon",
+        "columbia-tanner-creek-fishing-area-oha-columbia-lamprey"
       ]
-    }
+    },
+    "scheduledClosures": [
+      {
+        "from": "2027-08-16",
+        "through": "2027-10-15",
+        "checkedAt": "2026-12-13",
+        "reason": "Fishing is closed August 16 through October 15, 2027, in the marked Columbia River reach from 150 feet upstream to 450 feet downstream of Tanner Creek’s mouth, between the Oregon shore markers and midriver.",
+        "sourceIds": [
+          "columbia-tanner-creek-fishing-area-recheck-2"
+        ]
+      }
+    ]
   },
   {
     "id": "john-day-clatsop-county-park-fishing-dock",
@@ -155106,6 +155358,14 @@
         "checkedAt": "2026-12-13",
         "kind": "advisory",
         "supports": "Checked OHA’s fish consumption advisory table for this water and reach."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock-oha-columbia-lamprey",
+        "title": "OHA Columbia River and Oregon tributaries lamprey advisory",
+        "url": "https://content.govdelivery.com/accounts/ORDHS/bulletins/330b555",
+        "kind": "advisory",
+        "checkedAt": "2026-12-13",
+        "supports": "For lamprey from the Columbia and its Oregon tributaries, OHA recommends up to two whole-fish meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and four for everyone else."
       }
     ],
     "parking": {
@@ -155225,20 +155485,22 @@
       "Confirm via posted signs or current manager diagram where people may fish on the shared transit dock without blocking boarding. Withhold a fishing pin while exact casting limits are unknown."
     ],
     "researchLog": [
-      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. Clatsop County documents fishing and public passenger parking. A current posted casting area clear of boat boarding still needs confirmation."
+      "2026-12-13: Rechecked the named access against its manager and site-specific aerials. Clatsop County documents fishing and public passenger parking. A current posted casting area clear of boat boarding still needs confirmation.",
+      "2026-12-13: Added OHA’s lamprey advice for Oregon tributaries of the Columbia."
     ],
     "checkedAt": "2026-12-13",
     "waterQuality": {
-      "category": "combined",
-      "status": "none-found",
-      "summary": "The state notices reviewed list no current bloom or site-specific fish consumption advisory covering this access.",
-      "limitation": "OHA’s John Day River record at Le Page Park concerns the eastern Oregon river. This access is on the separate Clatsop County tributary.",
+      "category": "fish-consumption",
+      "status": "active",
+      "summary": "For lamprey from the Columbia and its Oregon tributaries, OHA recommends up to two whole-fish meals per month for children under six and people who are pregnant, may become pregnant, or are nursing, and four for everyone else.",
+      "limitation": "The Clatsop County John Day River flows into the lower Columbia. The lamprey advice applies to this Oregon tributary. The lower Columbia sturgeon advisory describes the Columbia mainstem. These advisories are species-specific and do not cover migratory salmon. The cyanobacteria record for Le Page Park is on the eastern Oregon John Day River.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-01-08",
       "nextReviewAction": "Check OHA bloom and fish consumption notices for this reach.",
       "sourceIds": [
         "john-day-clatsop-county-park-fishing-dock-oha-current-blooms",
-        "john-day-clatsop-county-park-fishing-dock-oha-fish-table"
+        "john-day-clatsop-county-park-fishing-dock-oha-fish-table",
+        "john-day-clatsop-county-park-fishing-dock-oha-columbia-lamprey"
       ]
     }
   },
