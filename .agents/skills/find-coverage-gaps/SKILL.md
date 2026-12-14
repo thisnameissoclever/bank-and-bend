@@ -20,3 +20,7 @@ For each lead, record included, duplicate, excluded or unresolved with a reason 
 Inventory every boat launch in scope, including municipal ramps, hand launches, port facilities and launches found under local map names. Follow the boat-launch checklist in docs/ACCESS.md. Record a decision for each side, including launches inside parks already on the map.
 
 For each duplicate, identify the catalog spot ID or the other named lead for the same bank. Verify the match against the saved inventory, parking entrance, and shoreline. Count each distinct named access once and keep its observations from all search passes. Check that every reference to a launch-side observation resolves in the committed ledger. Reopen any lead whose supposed match is missing.
+
+Before publishing, have the independent reviewer trace each claimed new fishing access to evidence for the place, permission to fish, and the approach. For unresolved leads, name the established facts, the specific unanswered question, and the additional sources checked. Report questions about unnamed sites separately from counts of identifiable places.
+
+Read any dated follow-ups to the inventory before carrying a lead forward. When one search entry covers several banks, give each bank its own finding and retain the link to the original entry. A confirmed bank and an unresolved neighboring approach can share that entry.
