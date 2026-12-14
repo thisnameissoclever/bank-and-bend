@@ -1,5 +1,14 @@
 # Bank & Bend fishing review, December 14, 2026
 
+## Contents
+
+- [Timber Linn Lake, Albany](#timber-linn-lake-albany)
+- [Dinner prospects](#dinner-prospects)
+- [Stocking](#stocking)
+- [Starting inventory](#starting-inventory)
+- [What changed](#what-changed)
+- [Search for missing banks](#search-for-missing-banks)
+
 ## Timber Linn Lake, Albany
 
 [Albany lists fishing at Timber Linn Memorial Park](https://albanyoregon.gov/parks/facilities/map). The [park plan](https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b8a196d3-59b0-4f3e-92fe-97ae777c4fe3/content#page=65) identifies the north fishing lot. The [wide aerial](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.059,44.636,-123.051,44.640&bboxSR=4326&imageSR=4326&size=1120,787&format=jpg&f=image) shows the driveway from the north. The [closer view](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.0565,44.638,-123.055,44.63875&bboxSR=4326&imageSR=4326&size=1000,702&format=jpg&f=image) shows people on the gravel across a narrow strip of grass from the parked cars. Anglers can spread out along the shore, but anyone in the parking lot can see them.
@@ -24,7 +33,7 @@ The [stocking audit](../../data/stocking-refresh-2026-12-14.json) covers the 439
 
 The [April 23 Oregon report](https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php) confirms a second rainbow trout delivery at Loren’s Pond during the week of April 13. The [August 6 report](https://www.oregonfishreports.com/fish_reports/242304/odfw-recreation-report.php) confirms spring stocking at Devils Lake in Lincoln City. Neither report gives the number delivered. At Blue Lake and St. Louis Ponds, the channel catfish delivery dates are known only to July.
 
-Comparing [Oregon’s trout schedules](https://myodfw.com/fishing/species/trout/stocking-schedule) with the saved weeks restored 90 earlier entries. Four future weeks now show both office entries in the notes, with no combined count. At Timothy Lake, May 3, 10, and 24 have single-office totals. The May 17 and 31 plans have additional entries without a named office. The offices may cover overlapping batches, so the combined quantities remain unknown.
+Comparing [Oregon’s trout schedules](https://myodfw.com/fishing/species/trout/stocking-schedule) with the saved weeks restored 90 earlier entries. Four future weeks now show both schedule entries in the notes, with no combined count. At Timothy Lake, May 3, 10, and 24 have single-office totals. The May 17 and 31 plans have additional entries without a named office. The entries may cover overlapping batches, so the combined quantities remain unknown.
 
 The [Washington release records](https://data.wa.gov/resource/6fex-3r7d.json) show 49,921 kokanee at Lake Merwin on December 8. Four summaries now reflect the existing record. Two identical May 5 rows for Klineline Pond leave its total unresolved. Releases identified only by river cannot establish delivery at a particular bank. Some private operators’ pages refused access. The comparison found no additional December delivery at an existing access.
 
@@ -45,7 +54,7 @@ The aerial review covered all 439 original positions. All published directions m
 
 ## Search for missing banks
 
-The [coverage review](../../data/coverage-omissions-2026-12-14.json) compares two searches in each of 14 areas, 79 earlier follow-ups, 165 Washington launch entries, and 621 Oregon launch entries. The team inspected 82 new aerial views and retained earlier observations with their dates. The inventories overlap. Four of the 14 targeted leads duplicate existing accesses, three were excluded, and seven remain unresolved. The separate Albany review established the new bank.
+The [coverage review](../../data/coverage-omissions-2026-12-14.json) compares two searches in each of 14 areas, 79 earlier follow-ups, 165 Washington launch entries, and 621 Oregon launch entries. The team recorded 82 observations from 81 distinct new aerial views and retained earlier observations with their dates. The inventories overlap. Four of the 14 targeted leads duplicate existing accesses, three were excluded, and seven remain unresolved. The separate Albany review established the new bank.
 
 [Yamhill County’s minutes](https://www.yamhillcounty.gov/AgendaCenter/ViewFile/Minutes/_10182023-61#page=2) place the paddle approach at the downriver end of Rogers Landing. The east beach uses the same parking and path. Its name changed and its ID stayed the same.
 

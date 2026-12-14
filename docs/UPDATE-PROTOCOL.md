@@ -22,8 +22,10 @@ Keep weekly research schedules pointed at the authoritative deployment and use t
 ## Apply a shared availability proposal
 
 1. Read `/api/availability` for each affected spot's current revision. Use `0` for a spot with no override. Commit the reviewed `data/availability-proposals-YYYY-MM-DD.json` file with each spot's exact ID, expected revision, reason, dates, and sources. Publish any prerequisite corpus correction before restoring an access. For a pause before a dated closure reaches the live corpus, follow the [closure procedure](ACCESS.md#application-behavior).
-2. In the trusted deployment operator shell or task, check out the reviewed commit and install the locked dependencies. Use the existing secret configuration for the target database to supply `SUPABASE_DATABASE_URL` to the process. The command uses a verified TLS connection and records the operator maintenance actor. Browser sign-in is unnecessary.
-3. Dry-run the named proposal, then explicitly apply it after checking the current revisions in the output. Substitute the reviewed file's date in both commands.
+2. Check the Bank & Bend Supabase connector in T3 Code first. Verify the target project and read the affected revisions. For connector writes, run the reviewed commit’s validation and dry run in `scripts/availability-maintenance.ts` against those records. Apply the validated changes in one transaction. Lock the affected rows, check revisions again, leave identical payloads alone, and roll back on any conflict. Record the maintenance actor, timestamp, and change ID on each changed row and its matching audit entry. Continue with the readback below.
+
+   For the command line option, open the trusted deployment operator shell or task. Check out the reviewed commit and install the locked dependencies. Use the existing secret configuration for the target database to supply `SUPABASE_DATABASE_URL` to the process. The command uses a verified TLS connection and records the operator maintenance actor. Browser sign-in is unnecessary.
+3. For the command line option, dry-run the named proposal, then explicitly apply it after checking the current revisions in the output. Substitute the reviewed file's date in both commands.
 
    ```sh
    node --experimental-strip-types scripts/apply-availability.mjs data/availability-proposals-YYYY-MM-DD.json

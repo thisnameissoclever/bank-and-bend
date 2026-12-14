@@ -4172,7 +4172,7 @@
           "status": "scheduled",
           "species": "Rainbow trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
@@ -5220,7 +5220,7 @@
           "status": "scheduled",
           "species": "Rainbow trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "odfw-schedule-20261214-89d7358c98"
           ],
@@ -23390,7 +23390,7 @@
           "status": "scheduled",
           "species": "Rainbow trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "odfw-schedule-20261214-473127c9e6"
           ],
@@ -23402,7 +23402,7 @@
           "status": "scheduled",
           "species": "Rainbow trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "odfw-schedule-20261214-473127c9e6"
           ],
@@ -77708,7 +77708,7 @@
           "status": "scheduled",
           "species": "Rainbow trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
@@ -78546,7 +78546,7 @@
           "status": "scheduled",
           "species": "Rainbow trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
@@ -79395,7 +79395,7 @@
           "status": "scheduled",
           "species": "Rainbow trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
@@ -80230,7 +80230,7 @@
           "status": "scheduled",
           "species": "Rainbow trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "odfw-schedule-20261214-8eb929afb7"
           ],
@@ -124427,7 +124427,7 @@
       "sourceIds": [
         "frog-fish",
         "frog-sno-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing",
         "frog-road-route-audit"
@@ -124440,7 +124440,7 @@
       "sourceIds": [
         "frog-fish",
         "frog-sno-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing",
         "frog-road-route-audit"
@@ -124486,7 +124486,8 @@
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Frog Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-12 stocking review. Added 1 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status.",
       "2026-12-14: Reconciled the 2026 and 2027 Oregon schedules. Each office entry remains a plan until a delivery report identifies the batch.",
-      "2026-12-14: The forest alert list and December 1 regional update indicate that the earlier fire order ended. TripCheck still carries a general notice. Snow and ice can affect the walk."
+      "2026-12-14: The forest alert list and December 1 regional update indicate that the earlier fire order ended. TripCheck still carries a general notice. Snow and ice can affect the walk.",
+      "2026-12-14: The regional update reports that the Forest Service lifted the Grasshopper Fire closure on December 1. The original order link now returns 404."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -124552,7 +124553,7 @@
       "sourceIds": [
         "frog-fish",
         "frog-sno-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing",
         "frog-road-route-audit"
@@ -124569,7 +124570,7 @@
         "privacy-layout-20261031",
         "frog-fish",
         "frog-sno-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing",
         "frog-road-route-audit"
@@ -124863,6 +124864,14 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "ODOT identifies Mirror Lake Sno-Park just west of Skibowl and requires a valid Sno-Park permit November 1 through April 30. Oregon honors permits from Idaho and California. The mapped route starts in the modern Mirror Lake trailhead lot. The October access audit omitted this permit."
+      },
+      {
+        "id": "hood-update-20261214",
+        "title": "Mount Hood and Columbia River Gorge travel updates",
+        "url": "https://www.hood-gorge.com/updates",
+        "kind": "access",
+        "checkedAt": "2026-12-14",
+        "supports": "The regional update reports that the Grasshopper Fire closure was rescinded December 1."
       }
     ],
     "parking": {
@@ -124874,7 +124883,7 @@
       "sourceIds": [
         "mirror-trailhead-audit",
         "mirror-guide-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing"
       ]
@@ -124888,7 +124897,7 @@
       "sourceIds": [
         "mirror-trailhead-audit",
         "mirror-guide-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing"
       ]
@@ -124900,7 +124909,7 @@
       "sourceIds": [
         "mirror-trailhead-audit",
         "mirror-guide-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing"
       ]
@@ -124941,7 +124950,8 @@
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Mirror Lake (Mt. Hood), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Mirror Lake (Mt. Hood), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-12 winter access review. A valid Sno-Park permit is required from November 1 through April 30 at the current Mirror Lake trailhead. Oregon honors Idaho and California permits. Check winter footing along the hike.",
-      "2026-12-14: Replaced the retired fire order link with the current Mount Hood National Forest alerts index. The previous access review date is unchanged."
+      "2026-12-14: Replaced the retired fire order link with the current Mount Hood National Forest alerts index. The previous access review date is unchanged.",
+      "2026-12-14: The regional update reports that the Forest Service lifted the Grasshopper Fire closure on December 1. The original order link now returns 404."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -125003,7 +125013,7 @@
       "sourceIds": [
         "mirror-trailhead-audit",
         "mirror-guide-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing"
       ],
@@ -125019,7 +125029,7 @@
         "privacy-layout-20261031",
         "mirror-trailhead-audit",
         "mirror-guide-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing",
         "privacy-mirror-trail-guide-20261031"
@@ -125294,7 +125304,7 @@
         "lower-twin",
         "twin-trail",
         "frog-sno-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing"
       ]
@@ -125307,7 +125317,7 @@
         "lower-twin",
         "twin-trail",
         "frog-sno-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing"
       ]
@@ -125348,7 +125358,8 @@
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Lower Twin Lake (Mt. Hood), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Lower Twin Lake (Mt. Hood), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-14: The forest alert list and December 1 regional update indicate that the earlier fire order ended. TripCheck still carries a general notice. Snow and ice can affect the walk.",
-      "2026-12-14: Replaced the retired fire order link with the current Mount Hood National Forest alerts index. The previous access review date is unchanged."
+      "2026-12-14: Replaced the retired fire order link with the current Mount Hood National Forest alerts index. The previous access review date is unchanged.",
+      "2026-12-14: The regional update reports that the Forest Service lifted the Grasshopper Fire closure on December 1. The original order link now returns 404."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -125413,7 +125424,7 @@
         "lower-twin",
         "twin-trail",
         "frog-sno-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing"
       ],
@@ -125430,7 +125441,7 @@
         "lower-twin",
         "twin-trail",
         "frog-sno-audit",
-        "hood-fire-audit",
+        "hood-update-20261214",
         "audit-aerial-parking",
         "audit-aerial-fishing",
         "privacy-twin-loop-20261031"
@@ -151201,7 +151212,7 @@
           "status": "scheduled",
           "species": "trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "timothy-stocking"
           ],
@@ -151224,7 +151235,7 @@
           "status": "scheduled",
           "species": "trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "timothy-stocking"
           ],
@@ -151776,7 +151787,7 @@
           "status": "scheduled",
           "species": "trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "timothy-stocking"
           ],
@@ -151799,7 +151810,7 @@
           "status": "scheduled",
           "species": "trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "timothy-stocking"
           ],
@@ -152305,7 +152316,7 @@
           "status": "scheduled",
           "species": "trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "timothy-stocking"
           ],
@@ -152328,7 +152339,7 @@
           "status": "scheduled",
           "species": "trout",
           "quantity": null,
-          "size": "Two schedule entries",
+          "size": "Legal-size and trophy",
           "sourceIds": [
             "timothy-stocking"
           ],
@@ -165257,7 +165268,7 @@
       "accessEase": "The parking row and bank are separated by a short strip of grass. Gravel may be uneven.",
       "waterManageability": "The open pool offers still water for a float or bait under ordinary conditions.",
       "scenery": "Trees and open grass line the opposite shore. The parking area and service buildings are close behind.",
-      "seasonalProspects": "The winter and spring schedule favors trout from shore. The state reports recent stocking here. Summer heat and a long gap between planned releases reduce the chance of a keeper near the bank.",
+      "seasonalProspects": "The winter and spring schedule favors trout from shore. Summer heat and a long gap between planned releases reduce the chance of a keeper near the bank.",
       "evidence": "City and state sources document fishing and stocking. Aerial imagery supports the approach. Current footing and bank catch rates are unknown."
     },
     "sources": [
@@ -165417,7 +165428,7 @@
       "checkedAt": "2026-12-14"
     },
     "retentionNotes": "Follow Oregon licensing rules. Trout fishing is open year-round. Keep up to five trout daily, at least 8 inches long. Only one trout over 20 inches may count toward the daily lake limit. Check posted restrictions before fishing.",
-    "seasonNotes": "The winter and spring schedule favors trout from shore. The state reports recent stocking here. Summer heat and a long gap between planned releases reduce the chance of a keeper near the bank.",
+    "seasonNotes": "The winter and spring schedule favors trout from shore. Summer heat and a long gap between planned releases reduce the chance of a keeper near the bank.",
     "crowdNotes": "Cars face the water a few steps away. People can see the entire bank from the lot and the opposite lawn.",
     "history": {
       "visited": false,
@@ -165458,7 +165469,7 @@
         7,
         7
       ],
-      "rationale": "The winter and spring schedule favors trout from shore. The state reports recent stocking here. Summer heat and a long gap between planned releases reduce the chance of a keeper near the bank.",
+      "rationale": "The winter and spring schedule favors trout from shore. Summer heat and a long gap between planned releases reduce the chance of a keeper near the bank.",
       "reviewedAt": "2026-12-14",
       "sourceIds": [
         "report",
@@ -165501,7 +165512,7 @@
     "stocking": {
       "waterbody": "Timber Linn Lake",
       "status": "confirmed-record",
-      "summary": "Oregon reports recent stocking without a delivery date or count. The next plan calls for 900 legal-size trout December 21 through 25.",
+      "summary": "Oregon’s report checked December 14, 2026, lists the lake as recently stocked without a delivery date or count. The December 21 to 25 plan lists 900 legal-size trout.",
       "limitation": "The report does not identify which scheduled week was delivered. The number of fish remaining is unknown.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2026-12-21",
