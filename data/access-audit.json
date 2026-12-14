@@ -58,7 +58,7 @@
     "allMissingPinsExplained": true,
     "report": "docs/research/2026-11-01-access-and-score-update.md"
   },
-  "currentCorpusCount": 423,
+  "currentCorpusCount": 439,
   "latestResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
@@ -1524,22 +1524,22 @@
     "baselineVisualAccessCount": 391,
     "continuationVisualAccessCount": 25,
     "latestAccessAuditStatusCounts": {
-      "supported": 318,
-      "unresolved": 86,
-      "blocked": 12
+      "supported": 322,
+      "unresolved": 101,
+      "blocked": 16
     },
     "currentSourceAvailabilityByState": {
       "WA": {
-        "active": 117,
-        "inactive": 52
+        "active": 120,
+        "inactive": 65
       },
       "OR": {
-        "active": 164,
-        "inactive": 83
+        "active": 165,
+        "inactive": 89
       }
     },
-    "currentMissingParking": 117,
-    "currentMissingFishing": 129,
+    "currentMissingParking": 129,
+    "currentMissingFishing": 150,
     "allMissingPinsExplained": true,
     "continuation": {
       "ledger": "data/coverage-omissions-2026-12-12.json",
@@ -2155,5 +2155,814 @@
         }
       }
     ]
+  },
+  "latestWashingtonCoverageReview": {
+    "checkedAt": "2026-12-13",
+    "report": "docs/research/2026-12-13-washington-access.md",
+    "ledger": "data/coverage-followup-2026-12-13-wa.json",
+    "baselineCount": 416,
+    "addedCount": 16,
+    "statusCounts": {
+      "supported": 3,
+      "unresolved": 9,
+      "blocked": 4
+    },
+    "activeCount": 3,
+    "inactiveCount": 13,
+    "parkingVerifiedCount": 8,
+    "fishingVerifiedCount": 1,
+    "spots": [
+      {
+        "spotId": "lake-lawrence-county-shore",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "The WDFW lot is confirmed. The final walk through the wooded county shore and somewhere dry to cast east of the launch still need confirmation.",
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "lead-source-1",
+          "lead-source-2",
+          "lead-source-3",
+          "lead-source-4",
+          "lead-source-5",
+          "lawrence-state-lot",
+          "lawrence-redevelopment",
+          "wa-world-imagery",
+          "wa-parcels",
+          "wa-centered-lot",
+          "wa-centered-frame-2"
+        ],
+        "findings": [
+          "The county owns approximately 15 acres with 1,500 feet of undeveloped shoreline adjoining the WDFW site on Pleasant Beach Drive.",
+          "WDFW identifies shore fishing on the undeveloped county park adjoining the public ramp. This listing covers the county shoreline east of the ramp.",
+          "The WDFW lot at the end of Pleasant Beach Drive is the established public arrival point. The pathway onto county park parcel 22628220000 and the last stretch to dry bank are obscured.",
+          "The paved WDFW parking row and ramp are distinct from the densely wooded county shoreline east of the launch. The parking point falls on the paved lot inside the state launch parcel in a new image centered on the coordinate. Trees and shadow obscure where a pedestrian can cross into the county land and reach dry casting ground."
+        ],
+        "parking": {
+          "lat": 46.849426,
+          "lng": -122.572341,
+          "label": "Lake Lawrence WDFW parking",
+          "confidence": "Supported approximate",
+          "notes": "Park in a signed single-vehicle space in the paved state lot at the end of Pleasant Beach Drive. Use a Discover Pass or eligible Vehicle Access Pass.",
+          "sourceIds": [
+            "lawrence-state-lot",
+            "wa-parcels",
+            "wa-centered-lot"
+          ]
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "Trees obscure where the east-side county path reaches dry bank outside the boat-launch lane."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Full georeferenced aerial and centered views checked against mapped boundaries and access sources.",
+          "notes": "The paved WDFW parking row and ramp are distinct from the densely wooded county shoreline east of the launch. The parking point falls on the paved lot inside the state launch parcel in a new image centered on the coordinate. Trees and shadow obscure where a pedestrian can cross into the county land and reach dry casting ground.",
+          "sourceIds": [
+            "wa-world-imagery",
+            "wa-centered-lot",
+            "wa-centered-frame-2"
+          ]
+        }
+      },
+      {
+        "spotId": "riffe-lake-taidnapam-north-fishing-trail",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "Tacoma Power built the north fishing trail. It lists both North ramps closed and has yet to say whether anglers can reach the lower lot and trail during that closure.",
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "lead-source-1",
+          "lead-source-2",
+          "lead-source-3",
+          "lead-source-4",
+          "lead-source-5",
+          "lead-source-6",
+          "lead-source-7",
+          "taid-north-drawing",
+          "taid-north-sept-completion",
+          "taid-north-park-season",
+          "wa-world-imagery",
+          "wa-parcels",
+          "wa-centered-frame-1"
+        ],
+        "findings": [
+          "Tacoma Power reported that it finished the North parking area and fishing trail in its 2025 committee minutes. The two North launches are a different facility from the ordinary park ramp and fishing bridge.",
+          "Tacoma Power built a separate gravel parking area and shoreline fishing trail southwest of the Taidnapam North boat ramp.",
+          "Engineering sheet MP244 shows ten gravel parking spaces between ramp and trail, plus a six-foot compacted walkway. The new road branches off the North ramp approach. Current pedestrian entry and exposed footing at the trail end need confirmation.",
+          "The July 5, 2025 frame shows the North ramp, its older turnout, the main lot, and a visibly disturbed strip southwest of the ramp. Tacoma Power reported the gravel parking and fishing trail complete on September 2, 2025. The frame predates that confirmation and cannot show the finished gravel edge or current usable shoreline."
+        ],
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "The lower gravel lot uses the North ramp approach. Tacoma Power’s closure notice does not say whether fishing visitors can drive to the lot.",
+          "fishing": "The completed trail is documented. Its currently exposed end and the dry route to the water have yet to be verified."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Full georeferenced aerial and centered views checked against mapped boundaries and access sources.",
+          "notes": "The July 5, 2025 frame shows the North ramp, its older turnout, the main lot, and a visibly disturbed strip southwest of the ramp. Tacoma Power reported the gravel parking and fishing trail complete on September 2, 2025. The frame predates that confirmation and cannot show the finished gravel edge or current usable shoreline.",
+          "sourceIds": [
+            "wa-world-imagery",
+            "wa-centered-frame-1"
+          ]
+        }
+      },
+      {
+        "spotId": "kalama-camp-kalama-bank",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "Camp Kalama sells a fishing day pass. The operator’s map leaves the exact day-pass parking and walk to an authorized bank outside the rented sites unresolved.",
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "lead-source-1",
+          "lead-source-2",
+          "lead-source-3",
+          "lead-source-4",
+          "lead-source-5",
+          "lead-source-6",
+          "lead-source-7",
+          "camp-river-ground",
+          "wa-world-imagery",
+          "wa-parcels",
+          "wa-centered-frame-1"
+        ],
+        "findings": [
+          "RV Inn Style Resorts operates Camp Kalama at 5055 North Meeker Drive beside the I-5 bend. The old Ecology inventory’s Camp Kalama latitude of 46.33316 falls far north of the resort.",
+          "Camp Kalama sells day access for fishing on the campground side of the Kalama River.",
+          "The campground map distinguishes numbered riverside sites, a boat launch, and parking beside the office. The operator needs to identify where day-pass anglers park and which riverside stretch they can reach without walking through occupied campsites.",
+          "The full park aerial ties the campground to the near bank between Meeker Drive and the bend. The operator layout labels an office, a parking area, the boat ramp, and numbered waterfront sites. The oblique park image shows open grass near the water. Tree cover and the site diagram leave the entrance to the parking area and the exact day-pass stretch uncertain."
+        ],
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "The operator labels a parking area near the office. The entrance and the spaces assigned to fishing day-pass visitors still need confirmation.",
+          "fishing": "The day-pass bank and its walking route need to be confirmed outside the boat lane and numbered riverside campsites."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Full georeferenced aerial and centered views checked against mapped boundaries and access sources.",
+          "notes": "The full park aerial ties the campground to the near bank between Meeker Drive and the bend. The operator layout labels an office, a parking area, the boat ramp, and numbered waterfront sites. The oblique park image shows open grass near the water. Tree cover and the site diagram leave the entrance to the parking area and the exact day-pass stretch uncertain.",
+          "sourceIds": [
+            "wa-world-imagery",
+            "wa-centered-frame-1"
+          ]
+        }
+      },
+      {
+        "spotId": "black-lake-kenneydell-park-bank",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "Kenneydell’s sports-field lot is confirmed. The swimming beach is closed to fishing, and a separate permitted casting point has yet to be located.",
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "lead-source-1",
+          "lead-source-2",
+          "lead-source-3",
+          "lead-source-4",
+          "lead-source-5",
+          "lead-source-6",
+          "kenneydell-no-beach-fishing",
+          "kenneydell-swim-anchor",
+          "kenneydell-swim-photo",
+          "wa-world-imagery",
+          "wa-parcels",
+          "wa-centered-lot",
+          "wa-centered-frame-2",
+          "black-wdfw-fishery-thurston"
+        ],
+        "findings": [
+          "Thurston County manages Kenneydell Park and its beach, trails, and parking on the east side of Black Lake.",
+          "WDFW lists Kenneydell Park for shore fishing. The county park also has a designated swimming area, where fishing is prohibited.",
+          "Use the park’s marked routes from the sports-field lot east of Fairview Road. Stream Team identifies a pedestrian trail under Fairview Road. The county’s published route to the swim beach does not identify the separate fishing area.",
+          "The waterfront frame shows the documented swimming enclosure and additional narrow structures farther north. The original inland frame misses the lake. A centered sports-field frame shows the marked public parking rows east of Fairview Road."
+        ],
+        "parking": {
+          "lat": 46.987786,
+          "lng": -122.970852,
+          "label": "Kenneydell Park sports-field parking",
+          "confidence": "Supported approximate",
+          "notes": "Use the marked public lot east of Fairview Road SW beside the athletic field.",
+          "sourceIds": [
+            "lead-source-1",
+            "lead-source-5",
+            "wa-parcels",
+            "wa-centered-lot"
+          ]
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "Fishing is prohibited at the swim beach. The park’s historical fishing area still needs to be matched to a permitted shoreline route and dry casting position."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Full georeferenced aerial and centered views checked against mapped boundaries and access sources.",
+          "notes": "The waterfront frame shows the documented swimming enclosure and additional narrow structures farther north. The original inland frame misses the lake. A centered sports-field frame shows the marked public parking rows east of Fairview Road.",
+          "sourceIds": [
+            "wa-world-imagery",
+            "wa-centered-lot",
+            "wa-centered-frame-2"
+          ]
+        }
+      },
+      {
+        "spotId": "chambers-lake-chehalis-western-bank",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "The 14th Avenue trailhead parking is confirmed. A dry casting position away from the launch lane still needs confirmation.",
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "lead-source-1",
+          "lead-source-2",
+          "lead-source-3",
+          "lead-source-4",
+          "lead-source-5",
+          "lead-source-6",
+          "lead-source-7",
+          "chambers-city-overlook",
+          "chambers-stream-team",
+          "wa-world-imagery",
+          "wa-parcels",
+          "wa-centered-lot",
+          "wa-centered-frame-2"
+        ],
+        "findings": [
+          "Thurston County operates the Chambers Lake trailhead and ramp on 14th Avenue. The modern facility is near 47.03352, -122.83975. The historical inventory point farther north cannot locate this entry.",
+          "WDFW reports limited shore access at the Chehalis Western Trail and Chambers Lake launch complex.",
+          "The county lot leads south to the concrete boat launch. Growth obscures narrow margins on both sides. The county published rolling trail closures for pavement work. The city map identifies a separate trail viewing platform near the proposed Herman Road park and does not identify it as a fishing structure.",
+          "The county trailhead lot and ramp loop lie south of 14th Avenue SE. A centered launch image shows thick growth at the margins and the paved lane as the only clear opening at the waterline. Stream Team’s 2015 ground photograph shows a bench beside the lake. Its exact location and the current route to that opening remain unverified."
+        ],
+        "parking": {
+          "lat": 47.033629,
+          "lng": -122.839764,
+          "label": "Chambers Lake trailhead parking",
+          "confidence": "Supported approximate",
+          "notes": "Use the public trailhead lot south of 14th Avenue SE and leave the launch loop clear.",
+          "sourceIds": [
+            "lead-source-2",
+            "wa-parcels",
+            "wa-centered-lot"
+          ]
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "The clear opening at the water is the boat ramp. Vegetation obscures the dry footing on either side, and the trail overlook has no published fishing designation."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Full georeferenced aerial and centered views checked against mapped boundaries and access sources.",
+          "notes": "The county trailhead lot and ramp loop lie south of 14th Avenue SE. A centered launch image shows thick growth at the margins and the paved lane as the only clear opening at the waterline. Stream Team’s 2015 ground photograph shows a bench beside the lake. Its exact location and the current route to that opening remain unverified.",
+          "sourceIds": [
+            "wa-world-imagery",
+            "wa-centered-lot",
+            "wa-centered-frame-2",
+            "chambers-stream-team"
+          ]
+        }
+      },
+      {
+        "spotId": "offutt-lake-wdfw-public-ramp-bank",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "WDFW confirms limited parking and about 100 feet of public bank by the ramp. The precise parking bay and a dry stance within the public bank still need confirmation.",
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "lead-source-1",
+          "lead-source-2",
+          "lead-source-3",
+          "lead-source-4",
+          "lead-source-5",
+          "offutt-county-public-ramp",
+          "offutt-ramp-video",
+          "wa-world-imagery",
+          "wa-parcels",
+          "wa-centered-frame-1",
+          "wa-centered-frame-2",
+          "offutt-county-directions"
+        ],
+        "findings": [
+          "The WDFW public ramp and limited parking are on the north shore of Offutt Lake. The paid Offut Lake Resort is on the south shore.",
+          "WDFW identifies a small public bank at its Offutt Lake ramp, separate from the paid resort dock.",
+          "Approach via the WDFW spur off Walona Street. The public facility has limited parking. The upper gravel clearing falls outside the mapped state ramp parcel, and the outlined lower west apron overlaps a neighboring parcel. The ground video does not establish the legal approach to a usable dry margin.",
+          "The centered images show a gravel clearing at the WDFW approach, a bend toward the ramp, and property boundaries close to the water. The November 23, 2026 management district video shows the truck on the ramp and a narrow leaf-covered verge beside it. Branches and the vehicle obscure the final dry walk and the public boundary."
+        ],
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "WDFW confirms a small public lot. The upper gravel clearing and lower apron have yet to be matched to the signed visitor parking area.",
+          "fishing": "The ramp video shows a tight, partly obscured verge. A dry casting point inside the public strip and clear of launching vehicles still needs confirmation."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Full georeferenced aerial and centered views checked against mapped boundaries and access sources.",
+          "notes": "The centered images show a gravel clearing at the WDFW approach, a bend toward the ramp, and property boundaries close to the water. The November 23, 2026 management district video shows the truck on the ramp and a narrow leaf-covered verge beside it. Branches and the vehicle obscure the final dry walk and the public boundary.",
+          "sourceIds": [
+            "wa-world-imagery",
+            "wa-centered-frame-1",
+            "wa-centered-frame-2",
+            "offutt-ramp-video"
+          ]
+        }
+      },
+      {
+        "spotId": "grays-ahlberg-park-south-bank",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "The south park offers public shore access. A dry shore entry is located, and a legal south-side parking space still needs confirmation.",
+        "parkingVerified": false,
+        "fishingVerified": true,
+        "routeVerified": false,
+        "sourceIds": [
+          "lead-source-1",
+          "lead-source-2",
+          "lead-source-3",
+          "lead-source-4",
+          "lead-source-5",
+          "lead-source-6",
+          "lead-source-7",
+          "ahlberg-south-ground",
+          "wa-world-imagery",
+          "wa-parcels",
+          "wa-centered-frame-1",
+          "wa-centered-shore"
+        ],
+        "findings": [
+          "The county places the five-acre Ahlberg Park on the south side of the Grays River covered bridge and documents public shore access. The historic marker credits the Wahkiakum Community Foundation, while 2026 local reporting identifies the Grays River Grange as the current south-side owner.",
+          "Ahlberg Park provides public access to fish the south bank of the Grays River near the covered bridge.",
+          "The park’s southwest bridge approach reaches dry grass above the river edge. The pictured strip stays within the park-side parcel. The turnoff by the park marker is visible, with no specific parking designation established.",
+          "The south pull-in and marker clearing sit on parcel 171007230005 west of the road. A centered aerial and published January 2024 ground photographs show dry park grass at the southwest bridge approach, above the reedy water edge. The exact waterline and footing vary with stage."
+        ],
+        "parking": null,
+        "fishing": {
+          "lat": 46.354654,
+          "lng": -123.581198,
+          "label": "Ahlberg Park south-bank shore entry",
+          "confidence": "Supported approximate",
+          "notes": "The point is on dry park grass southwest of the covered bridge, above the reedy river edge. Use firm exposed footing and keep the bridge roadway clear.",
+          "sourceIds": [
+            "lead-source-1",
+            "lead-source-3",
+            "ahlberg-south-ground",
+            "wa-parcels",
+            "wa-centered-shore"
+          ]
+        },
+        "pinGaps": {
+          "parking": "The south pull-in beside the park marker is visible. The published sources have yet to identify it as legal visitor parking."
+        },
+        "visualVerification": {
+          "status": "partial",
+          "method": "Full georeferenced aerial and centered views checked against mapped boundaries and access sources.",
+          "notes": "The south pull-in and marker clearing sit on parcel 171007230005 west of the road. A centered aerial and published January 2024 ground photographs show dry park grass at the southwest bridge approach, above the reedy water edge. The exact waterline and footing vary with stage.",
+          "sourceIds": [
+            "wa-world-imagery",
+            "wa-centered-frame-1",
+            "wa-centered-shore",
+            "ahlberg-south-ground"
+          ]
+        }
+      },
+      {
+        "spotId": "west-sunny-sands-guest-shore",
+        "status": "supported",
+        "checkedAt": "2026-12-13",
+        "summary": "The host offers shore fishing to registered guests. Use the shared route from Campsite 3 and fish only where the tide exposes firm ground.",
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": true,
+        "sourceIds": [
+          "west-sunny-host",
+          "west-sunny-campsite3-ground",
+          "wa-aerial-puget-west-public-context",
+          "wa-ground-west"
+        ],
+        "findings": [
+          "The host offers shore fishing to registered guests and directs them to park at their assigned site. The host sends the exact location after booking.",
+          "A labeled photograph shows gravel parking at Campsite 3 and a shared opening between the sites leading toward the river. It leaves the shoreline grade, precise casting footprint, and distance from the road unmeasured.",
+          "Book Campsite 3, park at the assigned pitch, and follow the host’s instructions for the shared path toward the river. Fish only from firm exposed ground at low tide.",
+          "The August 2026 guest report corroborates the approach at low tide. Fishing requires firm exposed ground."
+        ],
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "The host sends private directions after booking and assigns parking at Campsite 3.",
+          "fishing": "The tide changes the exposed shore. The exact casting footprint needs a ground check from the host’s shared approach."
+        },
+        "visualVerification": {
+          "status": "checked",
+          "method": "Reviewed Esri aerial exports and available ground photographs.",
+          "notes": "The labeled operator photo shows gravel by the assigned pitch and the shared tree-lined opening toward the Columbia. The August 2026 guest report describes reaching the river at low tide. The aerial shows wider tidal frontage. The aerial capture date is unknown.",
+          "sourceIds": [
+            "wa-aerial-puget-west-public-context",
+            "wa-ground-west"
+          ]
+        }
+      },
+      {
+        "spotId": "fort-borst-chehalis-downstream-bank",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "The reported downstream bank is usable at low water. A current dry descent clear of the ramp has not been confirmed.",
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "borst-city",
+          "borst-city-map",
+          "centralia-shore-inventory",
+          "wa-aerial-borst",
+          "wa-ground-borst",
+          "borst-parcel-refresh"
+        ],
+        "findings": [
+          "The City identifies public river frontage. The independent angler account corroborates a historical park approach at low water.",
+          "The park has visitor parking from Pioneer Way. The visitor lot serving this bank needs to be established.",
+          "The documented park route approaches the downstream side of the confluence. Its current dry descent outside the launch lane needs to be traced.",
+          "The reported bank is usable only at lower stages. The present dry margin, exact access trail entrance, and casting footprint need a centered check."
+        ],
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "The City shows public park lots. The visitor space serving the low-water bank needs a centered check.",
+          "fishing": "The bank below the Skookumchuck mouth needs a current dry approach and standing point before directions can be offered."
+        },
+        "visualVerification": {
+          "status": "checked",
+          "method": "Reviewed Esri aerial exports and available ground photographs.",
+          "notes": "The opened angler photo shows a narrow, vegetated bank and brown, moving water. The fresh aerial shows park fields and a tree-covered river edge with little exposed shore at its captured stage. The aerial capture date is unknown.",
+          "sourceIds": [
+            "borst-city-map",
+            "wa-aerial-borst",
+            "wa-ground-borst"
+          ]
+        }
+      },
+      {
+        "spotId": "chehalis-rainbow-falls-state-park-bank",
+        "status": "blocked",
+        "checkedAt": "2026-12-13",
+        "summary": "WDFW closed the Chehalis from the Skookumchuck mouth to Crim Creek to all fishing on November 29, 2026. Wait for a new notice before fishing at Rainbow Falls.",
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "rainbow-park",
+          "rainbow-map",
+          "wa-aerial-rainbow",
+          "wa-aerial-rainbow-parking",
+          "rainbow-winter-park-operations",
+          "rainbow-reviewed-stall",
+          "wa-coast-order"
+        ],
+        "findings": [
+          "State Parks and Lewis County identify bank fishing. The state emergency order closes the adjacent reach.",
+          "The north day-use lot off Leudinghaus Road is visible in the centered aerial. Verify a dry route from the north side after the fishery reopens.",
+          "The manager map identifies the designated approach on the fully developed side. The 2007 flood took out the former pedestrian bridge.",
+          "Bank fishing is documented. The exact dry point away from the falls and its cast clearance still need a centered north-side view."
+        ],
+        "parking": {
+          "lat": 46.6325679,
+          "lng": -123.2331379,
+          "label": "Rainbow Falls north day-use parking",
+          "notes": "The north day-use lot off Leudinghaus Road is visible in the centered aerial. Verify a dry route from the north side after the fishery reopens.",
+          "confidence": "Approximate public parking lot",
+          "sourceIds": [
+            "rainbow-map",
+            "rainbow-winter-park-operations",
+            "rainbow-reviewed-stall"
+          ]
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "Match the designated bank on the park map to a firm dry position clear of the falls after the fishing closure lifts."
+        },
+        "visualVerification": {
+          "status": "checked",
+          "method": "Reviewed Esri aerial exports and available ground photographs.",
+          "notes": "Aerial shows north-side roads, a long day-use lawn, and gravel parking among trees. The river margin is partly covered by canopy. The south-side forest is across the river. The north day-use lot off Leudinghaus Road is visible in the centered aerial. Verify a dry route from the north side after the fishery reopens. The aerial capture date is unknown.",
+          "sourceIds": [
+            "rainbow-map",
+            "wa-aerial-rainbow",
+            "wa-aerial-rainbow-parking",
+            "rainbow-reviewed-stall"
+          ]
+        }
+      },
+      {
+        "spotId": "skookumchuck-rotary-riverside-park-bank",
+        "status": "supported",
+        "checkedAt": "2026-12-13",
+        "summary": "The City identifies public fishing access at Rotary Riverside Park. Check river levels before walking to the gravel margin.",
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": true,
+        "sourceIds": [
+          "rotary-city",
+          "rotary-map",
+          "rotary-transport",
+          "wa-aerial-rotary",
+          "wa-aerial-rotary-parking",
+          "wa-aerial-rotary-parking-centered",
+          "wa-ground-rotary",
+          "rotary-parcel-refresh",
+          "rotary-shore-city-plan"
+        ],
+        "findings": [
+          "The City’s park inventory specifically identifies fishing. The illustrated independent account corroborates land fishing at Riverside Park.",
+          "Paved visitor parking is available at the public park.",
+          "Use public park paths from Lowe Street to the city river access. The angler account names an independently controlled approach on the opposite bank.",
+          "The historical angler photograph corroborates a gravel margin on the park-side bank. Exact firm ground and rear clearance still need a field check."
+        ],
+        "parking": {
+          "label": "Rotary Riverside Park visitor parking",
+          "notes": "Use the paved park-side parking row beside the field from Lowe Street. Follow the public paths to the river access.",
+          "lat": 46.7246155,
+          "lng": -122.9702711,
+          "sourceIds": [
+            "rotary-map",
+            "rotary-parcel-refresh",
+            "wa-aerial-rotary-parking-centered"
+          ],
+          "confidence": "Approximate, centered aerial and public access evidence"
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "The City identifies public fishing at the park. A dry standing point among the trees has not been located precisely."
+        },
+        "visualVerification": {
+          "status": "checked",
+          "method": "Reviewed Esri aerial exports and available ground photographs.",
+          "notes": "The centered aerial and public parcel put the parking pin in the park-side vehicle row. The opened fishing photo shows a gravel margin and woody debris below the trees. The aerial capture date is unknown.",
+          "sourceIds": [
+            "rotary-map",
+            "wa-aerial-rotary",
+            "wa-aerial-rotary-parking",
+            "wa-aerial-rotary-parking-centered",
+            "wa-ground-rotary"
+          ]
+        }
+      },
+      {
+        "spotId": "little-white-salmon-oklahoma-campground-bank",
+        "status": "blocked",
+        "checkedAt": "2026-12-13",
+        "summary": "The Forest Service lists Oklahoma Campground as temporarily closed. Wait for a reopening before using its river approach.",
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "oklahoma-forest",
+          "wa-aerial-oklahoma",
+          "wa-aerial-oklahoma-camp"
+        ],
+        "findings": [
+          "Federal booking source identifies fishing and wading when open. The Forest Service temporary closure is corroborated by a December index that attributes it to the manager.",
+          "Normal camp parking is within the facility. A lawful alternate lot serving this bank during closure has not been identified.",
+          "The campground approach needs a Forest Service reopening. The fishing season sets a separate limit on when anglers can use that approach.",
+          "The federal listing and visitor materials describe flat campgrounds and wooded river frontage. The final descent and dry river edge need a checked site position."
+        ],
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "The campground is temporarily closed. The manager has not identified a separate lot for the closed campground’s shore.",
+          "fishing": "Trees hide the final approach and standable edge at the campground. The approach remains closed."
+        },
+        "visualVerification": {
+          "status": "checked",
+          "method": "Reviewed Esri aerial exports and available ground photographs.",
+          "notes": "The checked aerial around the Forest Service campground reference is extensively wooded. The current closure and canopy leave the visitor lane, exact river edge, and usable bank position unconfirmed. The aerial capture date is unknown.",
+          "sourceIds": [
+            "wa-aerial-oklahoma",
+            "wa-aerial-oklahoma-camp"
+          ]
+        }
+      },
+      {
+        "spotId": "chehalis-river-discovery-trail-south-bank",
+        "status": "unresolved",
+        "checkedAt": "2026-12-13",
+        "summary": "The trail reaches the river at its south end. The old lower lot is gated, and the exact authorized visitor parking and dry approach still need confirmation.",
+        "parkingVerified": false,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "discovery-city",
+          "centralia-shore-inventory",
+          "wa-aerial-discovery",
+          "wa-aerial-discovery-trailhead"
+        ],
+        "findings": [
+          "The public shoreline inventory identifies Discovery Trail as a public shoreline access. State rules permit a limited fishery in this reach. Follow current posted habitat limits.",
+          "Trail reports put visitor parking near the wastewater treatment plant and describe the old lower lot as gated.",
+          "The public walk goes beyond the gate to a trail junction, then along the south branch to the shore. Confirm its current dry approach and respect the planted intermediate banks.",
+          "Independent firsthand reports describe a small south-end beach and shaded shoreline. Grade, dry width, and cast clearance vary with river stage."
+        ],
+        "parking": null,
+        "fishing": null,
+        "pinGaps": {
+          "parking": "The old lower lot is gated. The signed visitor spaces near the treatment plant need confirmation.",
+          "fishing": "The south trail reaches the shoreline. The exact dry stance and departure from the path need a current check."
+        },
+        "visualVerification": {
+          "status": "checked",
+          "method": "Reviewed Esri aerial exports and available ground photographs.",
+          "notes": "The fresh trailhead image shows the treatment plant and Goodrich Road. The downstream image shows exposed sand at a sharp bend, but tree cover hides the path-to-bank alignment. The aerial capture date is unknown.",
+          "sourceIds": [
+            "wa-aerial-discovery",
+            "wa-aerial-discovery-trailhead"
+          ]
+        }
+      },
+      {
+        "spotId": "chehalis-lintott-alexander-bank",
+        "status": "blocked",
+        "checkedAt": "2026-12-13",
+        "summary": "WDFW closed the Chehalis from the Skookumchuck mouth to Crim Creek and separately closed the Newaukum on November 29, 2026. Both closures apply until further notice.",
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "lintott-city",
+          "wa-aerial-lintott",
+          "wa-aerial-lintott-parking",
+          "wa-ground-lintott",
+          "lintott-parcel-refresh",
+          "lintott-city-parking-inventory",
+          "lintott-reviewed-stall",
+          "wa-coast-order"
+        ],
+        "findings": [
+          "City documents informal river access. An illustrated angler account describes bank fishing by the Newaukum mouth from the park. Both the mainstem reach and the tributary are closed under the present emergency order.",
+          "The centered aerial confirms the marked visitor row beside Southwest Riverside Drive. Check the steep dry descent once the fishery reopens.",
+          "Independent ground directions describe turning left inside the park and descending before the walking path bends right.",
+          "The account describes a steep lower bank with a small low-water beach. Keep point placement withheld until present footing, slope and bank-side limits can be seen."
+        ],
+        "parking": {
+          "lat": 46.6522238,
+          "lng": -122.984191,
+          "label": "Lintott Alexander Park visitor parking",
+          "notes": "The centered aerial confirms the marked visitor row beside Southwest Riverside Drive. Check the steep dry descent once the fishery reopens.",
+          "confidence": "Approximate public parking lot",
+          "sourceIds": [
+            "lintott-city",
+            "lintott-city-parking-inventory",
+            "lintott-reviewed-stall"
+          ]
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "Bank access uses a steep descent to a small low-water beach. A future check needs to locate stable dry footing."
+        },
+        "visualVerification": {
+          "status": "checked",
+          "method": "Reviewed Esri aerial exports and available ground photographs.",
+          "notes": "Aerial shows the park loop and marked lot inside the river bend. The opened ground photo shows a narrow beach with vegetation at shoulder height and a wooded opposite bank. The centered aerial confirms the marked visitor row beside Southwest Riverside Drive. Check the steep dry descent once the fishery reopens. The aerial capture date is unknown.",
+          "sourceIds": [
+            "wa-aerial-lintott",
+            "wa-aerial-lintott-parking",
+            "wa-ground-lintott",
+            "lintott-reviewed-stall"
+          ]
+        }
+      },
+      {
+        "spotId": "newaukum-stan-hedwall-park-bank",
+        "status": "blocked",
+        "checkedAt": "2026-12-13",
+        "summary": "WDFW closed the Newaukum and its named forks to all fishing on November 29, 2026. The closure applies until further notice.",
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": false,
+        "sourceIds": [
+          "hedwall-city",
+          "hedwall-shoreline",
+          "wa-aerial-hedwall",
+          "wa-aerial-hedwall-parking",
+          "hedwall-parcel-refresh",
+          "hedwall-wet-season-park",
+          "hedwall-reviewed-stall",
+          "wa-coast-order"
+        ],
+        "findings": [
+          "City describes public water access, and local tourism sources describe fishing from shore. The current state order closes the Newaukum.",
+          "The centered aerial confirms marked visitor parking at the central facilities off Rice Road. Verify the City gate and dry bank route after the fishery reopens.",
+          "Park trails have an approach to the river. Scout Island planning maps do not establish an open route onto the island.",
+          "The local guide identifies shoreline recreation, but bank grade and standable position need a current view."
+        ],
+        "parking": {
+          "lat": 46.6412698,
+          "lng": -122.9622,
+          "label": "Stan Hedwall Park visitor parking",
+          "notes": "The centered aerial confirms marked visitor parking at the central facilities off Rice Road. Verify the City gate and dry bank route after the fishery reopens.",
+          "confidence": "Approximate public parking lot",
+          "sourceIds": [
+            "hedwall-city",
+            "hedwall-wet-season-park",
+            "hedwall-reviewed-stall"
+          ]
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "City and local guides identify river access. An exact dry position needs confirmation after the fishery reopens."
+        },
+        "visualVerification": {
+          "status": "checked",
+          "method": "Reviewed Esri aerial exports and available ground photographs.",
+          "notes": "The new aerial shows Rice Road, public parking stripes, interior paths and several thickly wooded river bends. The lower river approaches are largely hidden. The centered aerial confirms marked visitor parking at the central facilities off Rice Road. Verify the City gate and dry bank route after the fishery reopens. The aerial capture date is unknown.",
+          "sourceIds": [
+            "hedwall-city",
+            "wa-aerial-hedwall",
+            "wa-aerial-hedwall-parking",
+            "hedwall-reviewed-stall"
+          ]
+        }
+      },
+      {
+        "spotId": "vancouver-lake-flushing-channel-shore",
+        "status": "supported",
+        "checkedAt": "2026-12-13",
+        "summary": "County parking and the lake-side path serve this shore. The state closes fishing within 400 feet of the outlet each April and May.",
+        "parkingVerified": true,
+        "fishingVerified": false,
+        "routeVerified": true,
+        "sourceIds": [
+          "vancouver-outlet-port-parcel",
+          "vancouver-outlet-shore",
+          "vancouver-outlet-audubon",
+          "wa-aerial-vancouver-outlet",
+          "wa-aerial-vancouver-tight",
+          "wa-aerial-vancouver-parking",
+          "wa-ground-vancouver",
+          "vancouver-outlet-county-plan"
+        ],
+        "findings": [
+          "Clark County maps fishing near the flushing channel. Use the county turnout and lake-side path documented by the Port and the August 2026 field party.",
+          "Use the County Parks gravel turnout beside the channel on NW Lower River Road. A 2026 visitor independently describes signed spaces.",
+          "On August 29, 2026 a documented Audubon party parked, walked the sloping dirt path, and reached the lake water’s edge. Follow the lake-side path and stay clear of the culvert and fenced property.",
+          "The field photograph shows a bird among wet grass and rocks. River and lake levels change the exposed edge. The exact firm standing area still needs a ground check."
+        ],
+        "parking": {
+          "label": "Flushing channel county turnout",
+          "notes": "Use a marked space in the turnout on the lake side of Northwest Lower River Road. Take the county-side dirt path and stay clear of the culvert.",
+          "lat": 45.6693699,
+          "lng": -122.743706,
+          "sourceIds": [
+            "vancouver-outlet-port-parcel",
+            "vancouver-outlet-audubon",
+            "wa-aerial-vancouver-parking"
+          ],
+          "confidence": "Approximate, centered aerial and public access evidence"
+        },
+        "fishing": null,
+        "pinGaps": {
+          "fishing": "The locality has legal lakeside bank fishing. Brush, fencing and variable water level prevent choosing one exact dry position from the available evidence."
+        },
+        "visualVerification": {
+          "status": "checked",
+          "method": "Reviewed Esri aerial exports and available ground photographs.",
+          "notes": "The centered Esri image shows marked lake-side spaces and the outlet configuration. The opened August 2026 photo shows wet margin grass and rocks. Its viewpoint cannot locate an exact dry stance. The aerial capture date is unknown.",
+          "sourceIds": [
+            "wa-aerial-vancouver-outlet",
+            "wa-aerial-vancouver-tight",
+            "wa-aerial-vancouver-parking",
+            "wa-ground-vancouver"
+          ]
+        }
+      }
+    ]
+  },
+  "currentCorpusSummary": {
+    "assessedAt": "2026-12-13",
+    "count": 439,
+    "statusCounts": {
+      "supported": 322,
+      "unresolved": 101,
+      "blocked": 16
+    },
+    "sourceAvailabilityByState": {
+      "WA": {
+        "active": 120,
+        "inactive": 65
+      },
+      "OR": {
+        "active": 165,
+        "inactive": 89
+      }
+    },
+    "recordedVisualReviewCount": 439,
+    "missingParking": 129,
+    "missingFishing": 150,
+    "allMissingPinsExplained": true
   }
 }
