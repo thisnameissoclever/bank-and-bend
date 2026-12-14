@@ -85552,7 +85552,7 @@
       "waterManageability": "The sheltered lower-river or slough margin has slow drift suitable for a simple weighted or float presentation.",
       "scenery": "The rating reflects the visible river, trees and surrounding development.",
       "evidence": "Manager access information, the fishing inventory and inspected imagery support this candidate. Its scores remain judgments that can change with experience.",
-      "seasonalProspects": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie add a limited alternative under the resident-fish meal advisory."
+      "seasonalProspects": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie offer another option."
     },
     "sources": [
       {
@@ -85751,7 +85751,7 @@
         3,
         2
       ],
-      "rationale": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie add a limited alternative under the resident-fish meal advisory.",
+      "rationale": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie offer another option.",
       "sourceIds": [
         "clatskanie-parks",
         "marine",
@@ -85856,7 +85856,7 @@
       "waterManageability": "The sheltered lower-river or slough margin has slow drift suitable for a simple weighted or float presentation.",
       "scenery": "The rating reflects the visible river, trees and surrounding development.",
       "evidence": "Manager access information, the fishing inventory and inspected imagery support this candidate. Its scores remain judgments that can change with experience.",
-      "seasonalProspects": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie add a limited alternative under the resident-fish meal advisory."
+      "seasonalProspects": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie offer another option."
     },
     "sources": [
       {
@@ -86066,7 +86066,7 @@
         3,
         2
       ],
-      "rationale": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie add a limited alternative under the resident-fish meal advisory.",
+      "rationale": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie offer another option.",
       "sourceIds": [
         "beaver",
         "county-rules",
@@ -86172,7 +86172,7 @@
       "waterManageability": "The sheltered lower-river or slough margin has slow drift suitable for a simple weighted or float presentation.",
       "scenery": "The rating reflects the visible river, trees and surrounding development.",
       "evidence": "Manager access information, the fishing inventory and inspected imagery support this candidate. Its scores remain judgments that can change with experience.",
-      "seasonalProspects": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie add a limited alternative under the resident-fish meal advisory."
+      "seasonalProspects": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie offer another option."
     },
     "sources": [
       {
@@ -86304,6 +86304,14 @@
         "kind": "health authority",
         "supports": "Oregon meal limits for Pacific lamprey from the Columbia and its Oregon tributaries. The advisory describes how state permit rules and reserved tribal fishing rights differ.",
         "publishedAt": "2022-10-05"
+      },
+      {
+        "id": "odot-westport-waterway",
+        "title": "Oregon Department of Transportation waterway inventory",
+        "url": "https://www.oregon.gov/ODOT/Maintenance/Documents/blue_book.pdf#page=167",
+        "checkedAt": "2026-12-13",
+        "kind": "state agency",
+        "supports": "Identifies Westport Slough as a tributary of the Columbia River."
       }
     ],
     "parking": {
@@ -86387,7 +86395,7 @@
         3,
         2
       ],
-      "rationale": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie add a limited alternative under the resident-fish meal advisory.",
+      "rationale": "Spring and autumn salmon migrations provide the strongest dinner rationale. Summer crappie offer another option.",
       "sourceIds": [
         "westport",
         "marine",
@@ -86409,7 +86417,7 @@
     },
     "waterQuality": {
       "status": "active",
-      "summary": "Oregon’s statewide bass advice is 2 meals per month for children under 6 and people who are pregnant, may become pregnant, or are nursing and 6 for everyone else.",
+      "summary": "OHA recommends up to two whole Pacific lamprey meals per month from Westport Slough for children under six and people who are pregnant, may become pregnant, or are nursing. The limit for everyone else is four meals per month. Oregon’s statewide bass advice is 2 meals per month for children under 6 and people who are pregnant, may become pregnant, or are nursing and 6 for everyone else.",
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2026-12-19",
       "nextReviewAction": "Recheck fish meal limits and local algae notices before the trip.",
@@ -86419,10 +86427,11 @@
         "oha-current-records-20261105",
         "oha-columbia-meal-table-20261213",
         "oha-lower-columbia-sturgeon-202210",
-        "oha-columbia-pacific-lamprey-20221005"
+        "oha-columbia-pacific-lamprey-20221005",
+        "odot-westport-waterway"
       ],
       "category": "fish-consumption",
-      "limitation": "This bank faces Westport Slough. The published lower Columbia advisory gives limits for the river from its mouth to Bonneville Dam. The sources checked did not establish that those limits cover this slough bank. The 2026-11-05 review found no named algae advisory in the sources checked."
+      "limitation": "Oregon identifies Westport Slough as a Columbia River tributary. Whether the lower Columbia white sturgeon advisory extends to this slough bank remains uncertain. The November 5, 2026 review found no named algae advisory in the sources checked."
     },
     "accessAudit": {
       "status": "supported",
