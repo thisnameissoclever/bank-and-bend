@@ -12,6 +12,8 @@ Every access requires visual inspection, a supported shore-entry or fishing pin,
 
 When reporting possible omissions, cite what establishes the named place, permission to fish from its bank, and the route an angler can use. State which facts still need evidence. Count search leads separately from confirmed fishing accesses. An unnamed property inferred from an inventory total is a question about coverage and supplies no individual location to count.
 
+Map a distinct, in-scope shore fishery at its documented general area when its exact parking or fishing position is unknown. Decide map inclusion, current availability, and each directions button separately. Keep a listing inactive if permission, the walk, or usable footing still needs confirmation. When leaving a named lead off the map, explain what is missing for identifying a distinct eligible fishery.
+
 Use current visitor location only in browser memory for road estimates. No location means unknown drive time. Never restore a private home origin. GPS fixes and movement history must not enter the database or exports. Device-local viewport, panel sizes, detail style and open detail survive refresh. Explicit shared links take precedence.
 
 When a visitor has shared their location, use straight-line distance to filter and sort each spot until its road time is available. Calculate road times for the selected spot and the first results in Explore or Stocking before working through the rest of the catalog. Apply each road estimate as it arrives. Keep straight-line miles labeled separately from road times in both Explore and Stocking.
