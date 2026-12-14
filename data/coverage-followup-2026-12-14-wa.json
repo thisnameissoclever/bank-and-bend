@@ -6,11 +6,11 @@
   "previousLedger": "data/coverage-followup-2026-12-13-wa.json",
   "counts": {
     "originalRows": 29,
-    "proposedAdditions": 19,
+    "proposedAdditions": 21,
     "active": 1,
     "unresolved": 7,
-    "proposed-listing": 18,
-    "covered-frontage": 2,
+    "proposed-listing": 19,
+    "covered-frontage": 1,
     "excluded": 2
   },
   "decisions": [
@@ -157,12 +157,78 @@
       "name": "Deep River launch at Oneida Road",
       "corridor": "Lower Columbia west",
       "previousDecision": "unresolved",
-      "disposition": "unresolved",
-      "known": "The state Oneida Road access has a gravel apron, ramp, and float. The entered aerial shows a narrow vegetated fringe and slope below the road on the southwest approach.",
-      "missing": "Permission to fish from the float or a dry public stance off either launch margin. The lease and water trail document boating.",
+      "disposition": "proposed-listing",
+      "known": "WDFW identifies Oneida as public fishing access on the road-accessible Deep River parcel. The final management plan and the current Altoona Unit page identify its tidal setting. The aerial confirms the gravel lot, ramp, and narrow shoreline.",
+      "missing": "A continuous dry path to a usable public bank outside the launch lane. The sources do not establish permission to cast from the boarding float.",
       "existingIds": [],
-      "newIds": [],
-      "proposals": [],
+      "newIds": [
+        "deep-river-oneida-bank"
+      ],
+      "proposals": [
+        {
+          "id": "deep-river-oneida-bank",
+          "name": "Deep River · Oneida Road fishing area",
+          "accessLevel": "general-area",
+          "known": "WDFW lists public fishing access at Oneida on the Deep River. The facility has a public lot and a tidal shore.",
+          "missing": [
+            "The shoreline beside the ramp is narrow and tidal. Confirm a dry position on the public parcel away from boat traffic. Permission to cast from the boarding float is unconfirmed."
+          ],
+          "area": [
+            46.314081,
+            -123.713712
+          ],
+          "parking": {
+            "lat": 46.314083,
+            "lng": -123.714026
+          },
+          "fishing": null,
+          "screening": {
+            "id": "deep-river-oneida-bank",
+            "minutes": 132.2,
+            "snapMeters": 11
+          },
+          "images": [
+            {
+              "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.71651%2C46.312079999999995%2C-123.71091000000001%2C46.31608&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+              "captureDate": "10/5/2024",
+              "extent": {
+                "xmin": -123.71651000000001,
+                "ymin": 46.311964444444435,
+                "xmax": -123.71091000000003,
+                "ymax": 46.31619555555554,
+                "spatialReference": {
+                  "wkid": 4326,
+                  "latestWkid": 4326
+                }
+              },
+              "dimensions": [
+                900,
+                680
+              ],
+              "attributeUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=pjson&sr=4326&geometryType=esriGeometryPoint&geometry=-123.71371%2C46.31408&tolerance=1&mapExtent=-123.71651%2C46.312079999999995%2C-123.71091000000001%2C46.31608&imageDisplay=900%2C680%2C96&returnGeometry=false&layers=all%3A0"
+            },
+            {
+              "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.715458%2C46.312986%2C-123.71265799999999%2C46.315186000000004&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+              "captureDate": "10/5/2024",
+              "extent": {
+                "xmin": -123.71551388235294,
+                "ymin": 46.312986000000016,
+                "xmax": -123.71260211764705,
+                "ymax": 46.31518600000002,
+                "spatialReference": {
+                  "wkid": 4326,
+                  "latestWkid": 4326
+                }
+              },
+              "dimensions": [
+                900,
+                680
+              ],
+              "attributeUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=pjson&sr=4326&geometryType=esriGeometryPoint&geometry=-123.714058%2C46.314086&tolerance=1&mapExtent=-123.715458%2C46.312986%2C-123.71265799999999%2C46.315186000000004&imageDisplay=900%2C680%2C96&returnGeometry=false&layers=all%3A0"
+            }
+          ]
+        }
+      ],
       "branches": [],
       "sourceUrls": [
         "https://file.dnr.wa.gov/publications/aqr_ri_20090249_lease_launch.pdf#page=2",
@@ -173,7 +239,12 @@
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules/search",
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?where=%28upper%28FacilityName%29+like+%27%25BROOKS%25%27+OR+upper%28CommonName%29+like+%27%25BROOKS%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25MINERAL+SPRINGS%25%27+OR+upper%28CommonName%29+like+%27%25MINERAL+SPRINGS%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25ETHEL%25%27+OR+upper%28CommonName%29+like+%27%25ETHEL%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25OFFUT%25%27+OR+upper%28CommonName%29+like+%27%25OFFUT%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25CHAMBERS%25%27+OR+upper%28CommonName%29+like+%27%25CHAMBERS%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25LAWRENCE%25%27+OR+upper%28CommonName%29+like+%27%25LAWRENCE%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25NASELLE%25%27+OR+upper%28CommonName%29+like+%27%25NASELLE%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25DEEP+RIVER%25%27+OR+upper%28CommonName%29+like+%27%25DEEP+RIVER%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25TURKEY+HOLE%25%27+OR+upper%28CommonName%29+like+%27%25TURKEY+HOLE%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25KALAMA+FALLS%25%27+OR+upper%28CommonName%29+like+%27%25KALAMA+FALLS%25%27%29&outFields=FacilityID%2CFacilityName%2CCommonName%2CCountyName%2COpenDates%2CDirections%2CLaunch%2CPublicNotes%2CManagingEntity%2CModifiedDatetime&outSR=4326&f=pjson",
         "https://www.estuarypartnership.org/explore/water-trail-trip-recommendations",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.71651%2C46.312079999999995%2C-123.71091000000001%2C46.31608&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.71651%2C46.312079999999995%2C-123.71091000000001%2C46.31608&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/deep-river-1520",
+        "https://wdfw.wa.gov/places-to-go/wildlife-areas/altoona-wildlife-area-unit",
+        "https://wdfw.wa.gov/sites/default/files/publications/02059/MSH%20Wildlife%20Area%20Managment%20Plan%20Final%2009_17_19.pdf#page=90",
+        "https://wdfw.wa.gov/sites/default/files/publications/02059/MSH%20Wildlife%20Area%20Managment%20Plan%20Final%2009_17_19.pdf#page=52",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.715458%2C46.312986%2C-123.71265799999999%2C46.315186000000004&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
       ],
       "imagery": {
         "opened": [
@@ -284,7 +355,7 @@
       "previousDecision": "unresolved",
       "disposition": "proposed-listing",
       "known": "Mineral Springs, also called Icehouse Campground, is a WDFW riverside campground with reported bank fishing near the boat ramp. WDFW identifies public walk-in fishing upstream of Horseshoe Bend Road Bridge, including the Klickitat bank at the mouth of Swale Creek.",
-      "missing": "Bank fishing is reported at the campground. Trees hide the final dry approach clear of the launch lane. WDFW designates the walk-in fishing reach. The connecting foot route from Wahkiacus Trailhead to the designated riverbank still needs confirmation.",
+      "missing": "Trees hide the dry campground approach clear of the launch. The route from Wahkiacus Trailhead to the designated Klickitat bank still needs confirmation.",
       "existingIds": [],
       "newIds": [
         "klickitat-mineral-springs-campground-bank",
@@ -338,14 +409,17 @@
           "accessLevel": "general-area",
           "known": "WDFW identifies public walk-in fishing upstream of Horseshoe Bend Road Bridge, including the Klickitat bank at the mouth of Swale Creek.",
           "missing": [
-            "Wahkiacus Trailhead has public parking. The connection from its lot to the agency’s fishing approach needs confirmation.",
-            "The agency maps the walk-in reach. Canopy obscures the usable bank and current-facing edge."
+            "The agency maps the walk-in reach. Canopy obscures the usable bank and current-facing edge.",
+            "Confirm the signed foot route from the trailhead or bridge to the designated mainstem bank."
           ],
           "area": [
             45.8233,
             -121.09857
           ],
-          "parking": null,
+          "parking": {
+            "lat": 45.82332,
+            "lng": -121.098623
+          },
           "fishing": null,
           "screening": {
             "id": "klickitat-horseshoe-bend-walk-in",
@@ -370,6 +444,25 @@
                 900,
                 680
               ]
+            },
+            {
+              "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.10000000000001%2C45.822236%2C-121.0972%2C45.824436&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+              "captureDate": "7/14/2025",
+              "extent": {
+                "xmin": -121.10005588235296,
+                "ymin": 45.822236,
+                "xmax": -121.09714411764708,
+                "ymax": 45.824436,
+                "spatialReference": {
+                  "wkid": 4326,
+                  "latestWkid": 4326
+                }
+              },
+              "dimensions": [
+                900,
+                680
+              ],
+              "attributeUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=pjson&sr=4326&geometryType=esriGeometryPoint&geometry=-121.0986%2C45.823336&tolerance=1&mapExtent=-121.10000000000001%2C45.822236%2C-121.0972%2C45.824436&imageDisplay=900%2C680%2C96&returnGeometry=false&layers=all%3A0"
             }
           ]
         }
@@ -386,7 +479,7 @@
           "disposition": "general-area",
           "newId": "klickitat-horseshoe-bend-walk-in",
           "known": "WDFW identifies a separate public walk-in fishery extending roughly half a mile upstream from the bridge.",
-          "missing": "The exact walking line from the trailhead lot and signed entry to fishable shore."
+          "missing": "Confirm the signed foot route from the trailhead or bridge to the designated mainstem bank."
         }
       ],
       "sourceUrls": [
@@ -402,7 +495,8 @@
         "https://wdfw.wa.gov/sites/default/files/sepa/2016/16024_map.pdf#page=3",
         "https://parks.wa.gov/find-parks/state-parks/klickitat-state-park-trail",
         "https://www.oregonhikers.org/field_guide/Wahkiacus_Trailhead",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.1046%2C45.8211%2C-121.0966%2C45.825500000000005&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.1046%2C45.8211%2C-121.0966%2C45.825500000000005&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.10000000000001%2C45.822236%2C-121.0972%2C45.824436&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
       ],
       "imagery": {
         "opened": []
@@ -884,13 +978,14 @@
       "corridor": "Lower Columbia west",
       "previousDecision": "unresolved",
       "disposition": "proposed-listing",
-      "known": "The state access on Highway 4 has a documented shore fishery on Brooks Slough. This entry covers the highway side.",
-      "missing": "WDFW and Sea Grant document shore fishing here. The bank is tidal, and a firm approach away from the launch and neighboring lot still needs confirmation.",
+      "known": "The Highway 4 bank and the pumping-station pond inside the refuge dike are separate shore fisheries. The refuge documented fishing at the pond from Brooks Slough Road and catches of bluegill and bass. Its 1987 report listed perch as a fishing target.",
+      "missing": "The Highway 4 bank needs a firm public approach clear of the launch. The refuge pond needs legal parking, a marked route, and a dry casting position checked.",
       "existingIds": [
         "skamokawa-vista-columbia-beach"
       ],
       "newIds": [
-        "brooks-slough-sr4-bank"
+        "brooks-slough-sr4-bank",
+        "brooks-slough-refuge-pump-pond"
       ],
       "proposals": [
         {
@@ -933,9 +1028,85 @@
               ]
             }
           ]
+        },
+        {
+          "id": "brooks-slough-refuge-pump-pond",
+          "name": "Brooks Slough · refuge pumping-station pond",
+          "accessLevel": "general-area",
+          "known": "The Julia Butler Hansen Refuge allows bank fishing at its Brooks Slough pumping-station pond. A refuge assessment documents fishing from Brooks Slough Road and catches of bluegill and bass. A 1987 report listed perch as a fishing target.",
+          "missing": [
+            "No public lot or designated pullout has been matched to this pond. The separate Highway 4 launch serves the tidal slough.",
+            "The refuge permits shore fishing at the pond. Confirm the dry public margin outside the pump and tidegate structures."
+          ],
+          "area": [
+            46.257668,
+            -123.418592
+          ],
+          "parking": null,
+          "fishing": null,
+          "screening": {
+            "id": "brooks-slough-refuge-pump-pond",
+            "minutes": 97.2,
+            "snapMeters": 1
+          },
+          "images": [
+            {
+              "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.4294%2C46.2476%2C-123.4138%2C46.257600000000004&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+              "captureDate": "3/14/2024",
+              "extent": {
+                "xmin": -123.42939999999999,
+                "ymin": 46.24670666666667,
+                "xmax": -123.41379999999998,
+                "ymax": 46.25849333333334,
+                "spatialReference": {
+                  "wkid": 4326,
+                  "latestWkid": 4326
+                }
+              },
+              "dimensions": [
+                900,
+                680
+              ],
+              "attributeUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=pjson&sr=4326&geometryType=esriGeometryPoint&geometry=-123.4216%2C46.2526&tolerance=1&mapExtent=-123.4294%2C46.2476%2C-123.4138%2C46.257600000000004&imageDisplay=900%2C680%2C96&returnGeometry=false&layers=all%3A0"
+            },
+            {
+              "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.4218%2C46.2551%2C-123.4146%2C46.2599&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+              "captureDate": "3/14/2024",
+              "extent": {
+                "xmin": -123.4218,
+                "ymin": 46.25478,
+                "xmax": -123.4146,
+                "ymax": 46.260220000000004,
+                "spatialReference": {
+                  "wkid": 4326,
+                  "latestWkid": 4326
+                }
+              },
+              "dimensions": [
+                900,
+                680
+              ],
+              "attributeUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=pjson&sr=4326&geometryType=esriGeometryPoint&geometry=-123.4182%2C46.2575&tolerance=1&mapExtent=-123.4218%2C46.2551%2C-123.4146%2C46.2599&imageDisplay=900%2C680%2C96&returnGeometry=false&layers=all%3A0"
+            }
+          ]
         }
       ],
-      "branches": [],
+      "branches": [
+        {
+          "name": "WDFW Highway 4 slough bank",
+          "disposition": "general-area",
+          "newId": "brooks-slough-sr4-bank",
+          "known": "Sea Grant documented shore fishing at the state access.",
+          "missing": "Confirm firm footing and the public route clear of the ramp."
+        },
+        {
+          "name": "Refuge pumping-station pond",
+          "disposition": "general-area",
+          "newId": "brooks-slough-refuge-pump-pond",
+          "known": "USFWS permits fishing at the pond bank and documents anglers fishing from Brooks Slough Road.",
+          "missing": "Confirm the legal public parking, walking route, and supported dry position."
+        }
+      ],
       "sourceUrls": [
         "https://repository.library.noaa.gov/view/noaa/42050/noaa_42050_DS1.pdf#page=77",
         "https://wdfw.wa.gov/sites/default/files/publications/02059/draft-wdfw02059.pdf#page=151",
@@ -951,7 +1122,17 @@
         "https://theusalmanac.com/wa/wahkiakum-county/lower-elochoman/",
         "https://www.nwd.usace.army.mil/notices-reg/article/4579499/section-10-waterways/",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.43646525317781%2C46.265051534364495%2C-123.43046525317781%2C46.2690515343645&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
-        "https://wdfw.wa.gov/about/regulations/rule-changes/2026"
+        "https://wdfw.wa.gov/about/regulations/rule-changes/2026",
+        "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/fishing",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-I49-PURL-gpo133093/pdf/GOVPUB-I49-PURL-gpo133093.pdf#page=1",
+        "https://www.fws.gov/sites/default/files/documents/ccp-lc-nwr-small.pdf#page=75",
+        "https://www.fws.gov/sites/default/files/documents/ccp-lc-nwr-small.pdf#page=163",
+        "https://nara-media.s3.amazonaws.com/dc-metro/rg-022/6102316/CMB_1987_NARRATIVEREPORT_Second/CMB_1987_NARRATIVEREPORT_Second.pdf#page=41",
+        "https://www.fws.gov/sites/default/files/documents/ccp-jbh-nwr_0.pdf#page=373",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-080",
+        "https://data.wa.gov/resource/6fex-3r7d.json?%24where=upper%28release_location%29+like+%27%25BROOKS%25SLOUGH%25%27+AND+release_end_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24select=release_location%2Crelease_end_date%2Cnumber_released%2Cspecies",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.4294%2C46.2476%2C-123.4138%2C46.257600000000004&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.4218%2C46.2551%2C-123.4146%2C46.2599&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
       ],
       "imagery": {
         "opened": []
@@ -962,20 +1143,34 @@
       "name": "Strong Park and town waterfront trail",
       "corridor": "Lower Columbia west",
       "previousDecision": "unresolved",
-      "disposition": "covered-frontage",
-      "known": "The Town and county describe the footpath between Strong Park and Elochoman Slough Marina and mention a continuation toward a Columbia beach. The mapped outer dike serves a confirmed bank by the marina.",
-      "missing": "A separately identifiable fishing bank and current approach by the town-side park or fish-rearing project. The sources also leave the exact match between the referenced beach and the dike open.",
+      "disposition": "unresolved",
+      "known": "The Town and county document a public trail from Strong Park to Elochoman Slough Marina. The federal fishing brochure identifies the marina shore fishery already in Bank & Bend.",
+      "missing": "The county’s reference to a Columbia beach gives no separate fishing location by Strong Park or Birnie Creek. Its boundary and the public shore approach still need confirmation.",
       "existingIds": [
         "elochoman-marina-launch-bank"
       ],
       "newIds": [],
       "proposals": [],
-      "branches": [],
+      "branches": [
+        {
+          "name": "Elochoman Slough Marina outer dike",
+          "disposition": "existing",
+          "existingId": "elochoman-marina-launch-bank",
+          "known": "The town trail connects to the marina with a documented federal shore-fishing location."
+        },
+        {
+          "name": "Strong Park town-side beach or Birnie Creek bank",
+          "disposition": "unresolved",
+          "known": "County sources describe a beach connection and the Town maps public trail access.",
+          "missing": "Match the beach or town-side bank, identify a public fishing boundary, and locate the dry approach."
+        }
+      ],
       "sourceUrls": [
         "https://www.townofcathlamet.com/parks-recreation/strong-park-waterfront-trail",
         "https://www.co.wahkiakum.wa.us/DocumentCenter/View/1464/Wahkiakum-Park-Plan-Final-2-18-20#page=15",
         "https://fortress.wa.gov/ecy/ezshare/SEA/SMP/WahkiakumCo2023/ICR/ICR2017.pdf#page=161",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.3875834%2C46.2003656%2C-123.37878339999999%2C46.2059656&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.3875834%2C46.2003656%2C-123.37878339999999%2C46.2059656&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-I49-PURL-gpo133093/pdf/GOVPUB-I49-PURL-gpo133093.pdf#page=2"
       ],
       "imagery": {
         "opened": [
@@ -1116,7 +1311,19 @@
                 680
               ]
             }
-          ]
+          ],
+          "advisory": {
+            "category": "fish-consumption",
+            "status": "active",
+            "evidence": [
+              "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mid-columbia.aspx",
+              "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+              "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
+              "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf"
+            ],
+            "summary": "The Middle Columbia advisory limits resident fish, including bass, to one meal per week. Skip all other fish that week. Migratory salmon, steelhead, and shad are outside this advisory.",
+            "limitation": "The weekly limit applies to everyone from Fort Raines to McNary Dam on the Washington shore. Avoid eating northern pikeminnow in this reach. Lamprey have separate meal limits in the linked advisory. Washington limits largemouth and smallmouth bass to two meals per month for children and people who are pregnant, may become pregnant, or are nursing. Water-contact conditions at this bank remain unknown."
+          }
         }
       ],
       "branches": [],
@@ -1134,7 +1341,10 @@
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.041273%2C45.658721%2C-121.029273%2C45.665921&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
         "https://wdfw.wa.gov/about/regulations/rule-changes/2026",
-        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mid-columbia.aspx",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf"
       ],
       "imagery": {
         "opened": []
@@ -1236,7 +1446,7 @@
       "previousDecision": "unresolved",
       "disposition": "proposed-listing",
       "known": "Coldwater Lake has a few designated shore fishing spots for trout. The marker centers the public day-use area.",
-      "missing": "WDFW identifies designated shore fishing at Coldwater Lake. The Forest Service’s currently signed bank locations and their walking approaches still need confirmation.",
+      "missing": "The boat-side public lot is mapped. The signed fishing banks and the walking routes to them still need confirmation.",
       "existingIds": [],
       "newIds": [
         "coldwater-lake-designated-shore"
@@ -1248,14 +1458,17 @@
           "accessLevel": "general-area",
           "known": "Coldwater Lake has a few designated shore fishing spots for trout. The marker centers the public day-use area.",
           "missing": [
-            "The Forest Service lists day-use parking. The lot that serves a designated bank needs confirmation.",
-            "The boardwalk and boat ramp are identifiable. A currently designated dry fishing position has not been mapped."
+            "The boardwalk and boat ramp are identifiable. A currently designated dry fishing position has not been mapped.",
+            "Confirm which signed shore fishing areas can be reached on foot from the boat-side day-use lot."
           ],
           "area": [
             46.29224,
             -122.26608
           ],
-          "parking": null,
+          "parking": {
+            "lat": 46.291097,
+            "lng": -122.267317
+          },
           "fishing": null,
           "screening": {
             "id": "coldwater-lake-designated-shore",
@@ -1280,6 +1493,25 @@
                 900,
                 680
               ]
+            },
+            {
+              "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.268662%2C46.290036%2C-122.265862%2C46.292236&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+              "captureDate": "10/15/2025",
+              "extent": {
+                "xmin": -122.26871788235295,
+                "ymin": 46.29003600000001,
+                "xmax": -122.26580611764706,
+                "ymax": 46.29223600000001,
+                "spatialReference": {
+                  "wkid": 4326,
+                  "latestWkid": 4326
+                }
+              },
+              "dimensions": [
+                900,
+                680
+              ],
+              "attributeUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=pjson&sr=4326&geometryType=esriGeometryPoint&geometry=-122.267262%2C46.291136&tolerance=1&mapExtent=-122.268662%2C46.290036%2C-122.265862%2C46.292236&imageDisplay=900%2C680%2C96&returnGeometry=false&layers=all%3A0"
             }
           ]
         }
@@ -1299,7 +1531,9 @@
         "https://www.oregonfishingforum.com/threads/my-visit-to-coldwater-lake-wa.13495/",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.27308000000001%2C46.28734%2C-122.25908%2C46.29714&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
         "https://wdfw.wa.gov/about/regulations/rule-changes/2026",
-        "https://data.wa.gov/resource/6fex-3r7d.json?%24select=release_location%2Ccount%28*%29+as+deliveries&%24where=upper%28release_location%29+like+%27%25COLDWATER%25%27+AND+release_end_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24group=release_location"
+        "https://data.wa.gov/resource/6fex-3r7d.json?%24select=release_location%2Ccount%28*%29+as+deliveries&%24where=upper%28release_location%29+like+%27%25COLDWATER%25%27+AND+release_end_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24group=release_location",
+        "https://www.wta.org/go-hiking/hikes/lakes-trail-coldwater",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.268662%2C46.290036%2C-122.265862%2C46.292236&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
       ],
       "imagery": {
         "opened": []
@@ -1391,7 +1625,19 @@
                 680
               ]
             }
-          ]
+          ],
+          "advisory": {
+            "category": "fish-consumption",
+            "status": "active",
+            "evidence": [
+              "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mid-columbia.aspx",
+              "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+              "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
+              "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf"
+            ],
+            "summary": "The Middle Columbia advisory limits resident fish, including bass, to one meal per week. Skip all other fish that week. Migratory salmon, steelhead, and shad are outside this advisory.",
+            "limitation": "The weekly limit applies to everyone from Fort Raines to McNary Dam on the Washington shore. Avoid eating northern pikeminnow in this reach. Lamprey have separate meal limits in the linked advisory. Washington limits largemouth and smallmouth bass to two meals per month for children and people who are pregnant, may become pregnant, or are nursing. Water-contact conditions at this bank remain unknown."
+          }
         }
       ],
       "branches": [],
@@ -1406,7 +1652,10 @@
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules/lower-columbia-river-steelhead-fishery-update-2026-11",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.143%2C45.6171%2C-121.13220000000001%2C45.622499999999995&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
         "https://wdfw.wa.gov/about/regulations/rule-changes/2026",
-        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mid-columbia.aspx",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf"
       ],
       "imagery": {
         "opened": []
@@ -1845,7 +2094,16 @@
                 680
               ]
             }
-          ]
+          ],
+          "advisory": {
+            "category": "fish-consumption",
+            "status": "active",
+            "evidence": [
+              "https://doh.wa.gov/community-and-environment/food/fish/advisories"
+            ],
+            "summary": "Washington limits largemouth and smallmouth bass to two meals per month for children and people who are pregnant, may become pregnant, or are nursing.",
+            "limitation": "This is Washington’s statewide mercury guidance. The Middle Columbia advisory covers the mainstem."
+          }
         }
       ],
       "branches": [],

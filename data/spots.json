@@ -166561,26 +166561,46 @@
         "kind": "research source",
         "supports": "Source for checking whether a permanent fishery rule has been updated by emergency order.",
         "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "imagery-wahkiacus-parking",
+        "title": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.10000000000001%2C45.822236%2C-121.0972%2C45.824436&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "kind": "aerial imagery",
+        "checkedAt": "2026-12-14",
+        "supports": "Esri attributes the image center to 7/14/2025. The gravel public trailhead lot is immediately west of Schilling Road, south of the Horseshoe Bend Road junction. The lot connects to the trail. The bridge and the last approach to the fishing reach are outside this close frame."
       }
     ],
-    "parking": null,
+    "parking": {
+      "lat": 45.82332,
+      "lng": -121.098623,
+      "label": "Wahkiacus Trailhead public parking",
+      "notes": "The gravel State Parks lot is on the right just after turning onto Schilling Road from Horseshoe Bend Road.",
+      "confidence": "Approximate public parking within the mapped lot",
+      "sourceIds": [
+        "parks",
+        "trailhead",
+        "imagery-wahkiacus-parking"
+      ]
+    },
     "fishing": null,
     "visualVerification": {
       "status": "partial",
       "method": "Inspected Esri aerial frames with service-returned map extents and compared them with official access descriptions.",
-      "notes": "Esri identifies 7/14/2025 at the image center. The road bridge crosses the river near the public Schilling Road trailhead, and the right-bank access area is above the bridge. The shoreline brush and road crossing need a field check before routing anglers.",
+      "notes": "Esri identifies 7/14/2025 at the image center. The road bridge crosses the river near the public Schilling Road trailhead, and the right-bank access area is above the bridge. The shoreline brush and road crossing need a field check before routing anglers. Esri attributes the image center to 7/14/2025. The gravel public trailhead lot is immediately west of Schilling Road, south of the Horseshoe Bend Road junction. The lot connects to the trail. The bridge and the last approach to the fishing reach are outside this close frame.",
       "sourceIds": [
-        "imagery-mineral-bridge"
+        "imagery-mineral-bridge",
+        "imagery-wahkiacus-parking"
       ]
     },
     "walk": {
       "minutes": null,
-      "description": "The public trailhead is off Schilling Road. Fish from the designated Klickitat mainstem frontage after confirming the signed route at the bridge."
+      "description": "The Wahkiacus Trailhead lot is off Schilling Road. Confirm which signed route from Horseshoe Bend Road Bridge leads to the WDFW fishing bank."
     },
-    "accessNotes": "The public trailhead is off Schilling Road. Fish from the designated Klickitat mainstem frontage after confirming the signed route at the bridge.",
+    "accessNotes": "The Wahkiacus Trailhead lot is off Schilling Road. Confirm which signed route from Horseshoe Bend Road Bridge leads to the WDFW fishing bank.",
     "currentStatus": {
       "label": "Check before trip",
-      "summary": "WDFW designates the walk-in fishing reach. The connecting foot route from Wahkiacus Trailhead to the designated riverbank still needs confirmation.",
+      "summary": "WDFW designates bank fishing upstream of Horseshoe Bend Road Bridge. The public Wahkiacus lot is mapped. The connecting foot route to the designated bank still needs confirmation.",
       "checkedAt": "2026-12-14"
     },
     "retentionNotes": "The permanent in-season trout limit is two fish at least 14 inches. The hatchery steelhead limit is three fish at least 20 inches. Salmon rules vary by date and can change by emergency order.",
@@ -166591,17 +166611,18 @@
       "notes": ""
     },
     "unknowns": [
-      "Wahkiacus Trailhead has public parking. The connection from its lot to the agency’s fishing approach needs confirmation.",
-      "The agency maps the walk-in reach. Canopy obscures the usable bank and current-facing edge."
+      "The agency maps the walk-in reach. Canopy obscures the usable bank and current-facing edge.",
+      "Confirm the signed foot route from the trailhead or bridge to the designated mainstem bank."
     ],
     "researchLog": [
-      "2026-12-14 reassessed the December 13 Washington lead 21. Inspected the public shoreline and supporting source material. WDFW designates the walk-in fishing reach. The connecting foot route from Wahkiacus Trailhead to the designated riverbank still needs confirmation."
+      "2026-12-14 reassessed the December 13 Washington lead 21. Inspected the public shoreline and supporting source material. WDFW designates the walk-in fishing reach. The connecting foot route from Wahkiacus Trailhead to the designated riverbank still needs confirmation.",
+      "2026-12-14 matched the agency’s public parking description to a centered aerial and stored the approximate point. Walking and fishing directions need the documented shore approach."
     ],
     "checkedAt": "2026-12-14",
     "seasonalCheckedAt": "2026-12-14",
     "availability": {
       "active": false,
-      "reason": "WDFW designates the walk-in fishing reach. The connecting foot route from Wahkiacus Trailhead to the designated riverbank still needs confirmation.",
+      "reason": "WDFW designates bank fishing upstream of Horseshoe Bend Road Bridge. The public Wahkiacus lot is mapped. The connecting foot route to the designated bank still needs confirmation.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2026-12-21",
       "sourceUrls": [
@@ -166610,14 +166631,15 @@
         "https://parks.wa.gov/find-parks/state-parks/klickitat-state-park-trail",
         "https://www.oregonhikers.org/field_guide/Wahkiacus_Trailhead",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.1046%2C45.8211%2C-121.0966%2C45.825500000000005&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.1046%2C45.8211%2C-121.0966%2C45.825500000000005&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.10000000000001%2C45.822236%2C-121.0972%2C45.824436&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
       ]
     },
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-14",
-      "summary": "WDFW designates the walk-in fishing reach. The connecting foot route from Wahkiacus Trailhead to the designated riverbank still needs confirmation.",
-      "parkingVerified": false,
+      "summary": "WDFW designates bank fishing upstream of Horseshoe Bend Road Bridge. The public Wahkiacus lot is mapped. The connecting foot route to the designated bank still needs confirmation.",
+      "parkingVerified": true,
       "fishingVerified": false,
       "routeVerified": false,
       "sourceIds": [
@@ -166626,16 +166648,18 @@
         "parks",
         "trailhead",
         "rules",
-        "imagery-mineral-bridge"
+        "imagery-mineral-bridge",
+        "imagery-wahkiacus-parking"
       ],
       "findings": [
         "WDFW identifies public walk-in fishing upstream of Horseshoe Bend Road Bridge, including the Klickitat bank at the mouth of Swale Creek.",
         "The public trailhead is off Schilling Road. Fish from the designated Klickitat mainstem frontage after confirming the signed route at the bridge.",
-        "The road bridge crosses the river near the public Schilling Road trailhead, and the right-bank access area is above the bridge. The shoreline brush and road crossing need a field check before routing anglers."
+        "The road bridge crosses the river near the public Schilling Road trailhead, and the right-bank access area is above the bridge. The shoreline brush and road crossing need a field check before routing anglers.",
+        "The gravel public trailhead lot is immediately west of Schilling Road, south of the Horseshoe Bend Road junction. The lot connects to the trail. The bridge and the last approach to the fishing reach are outside this close frame.",
+        "Confirm the signed foot route from the trailhead or bridge to the designated mainstem bank."
       ]
     },
     "pinGaps": {
-      "parking": "Wahkiacus Trailhead has public parking. The connection from its lot to the agency’s fishing approach needs confirmation.",
       "fishing": "The agency maps the walk-in reach. Canopy obscures the usable bank and current-facing edge."
     },
     "seasonality": {
@@ -168041,6 +168065,14 @@
         "kind": "research source",
         "supports": "Source for checking whether a permanent fishery rule has been updated by emergency order.",
         "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "refuge-shore-designations",
+        "title": "U.S. Fish & Wildlife Service Julia Butler Hansen Refuge fishing",
+        "url": "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/fishing",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Separately identifies refuge banks along Brooks Slough and the fishing pond inside the dike by its pumping station."
       }
     ],
     "parking": null,
@@ -168092,7 +168124,8 @@
         "https://www.nwd.usace.army.mil/notices-reg/article/4579499/section-10-waterways/",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.43646525317781%2C46.265051534364495%2C-123.43046525317781%2C46.2690515343645&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?where=%28upper%28FacilityName%29+like+%27%25BROOKS%25%27+OR+upper%28CommonName%29+like+%27%25BROOKS%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25MINERAL+SPRINGS%25%27+OR+upper%28CommonName%29+like+%27%25MINERAL+SPRINGS%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25ETHEL%25%27+OR+upper%28CommonName%29+like+%27%25ETHEL%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25OFFUT%25%27+OR+upper%28CommonName%29+like+%27%25OFFUT%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25CHAMBERS%25%27+OR+upper%28CommonName%29+like+%27%25CHAMBERS%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25LAWRENCE%25%27+OR+upper%28CommonName%29+like+%27%25LAWRENCE%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25NASELLE%25%27+OR+upper%28CommonName%29+like+%27%25NASELLE%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25DEEP+RIVER%25%27+OR+upper%28CommonName%29+like+%27%25DEEP+RIVER%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25TURKEY+HOLE%25%27+OR+upper%28CommonName%29+like+%27%25TURKEY+HOLE%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25KALAMA+FALLS%25%27+OR+upper%28CommonName%29+like+%27%25KALAMA+FALLS%25%27%29&outFields=FacilityID%2CFacilityName%2CCommonName%2CCountyName%2COpenDates%2CDirections%2CLaunch%2CPublicNotes%2CManagingEntity%2CModifiedDatetime&outSR=4326&f=pjson"
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?where=%28upper%28FacilityName%29+like+%27%25BROOKS%25%27+OR+upper%28CommonName%29+like+%27%25BROOKS%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25MINERAL+SPRINGS%25%27+OR+upper%28CommonName%29+like+%27%25MINERAL+SPRINGS%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25ETHEL%25%27+OR+upper%28CommonName%29+like+%27%25ETHEL%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25OFFUT%25%27+OR+upper%28CommonName%29+like+%27%25OFFUT%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25CHAMBERS%25%27+OR+upper%28CommonName%29+like+%27%25CHAMBERS%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25LAWRENCE%25%27+OR+upper%28CommonName%29+like+%27%25LAWRENCE%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25NASELLE%25%27+OR+upper%28CommonName%29+like+%27%25NASELLE%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25DEEP+RIVER%25%27+OR+upper%28CommonName%29+like+%27%25DEEP+RIVER%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25TURKEY+HOLE%25%27+OR+upper%28CommonName%29+like+%27%25TURKEY+HOLE%25%27%29+OR+%28upper%28FacilityName%29+like+%27%25KALAMA+FALLS%25%27+OR+upper%28CommonName%29+like+%27%25KALAMA+FALLS%25%27%29&outFields=FacilityID%2CFacilityName%2CCommonName%2CCountyName%2COpenDates%2CDirections%2CLaunch%2CPublicNotes%2CManagingEntity%2CModifiedDatetime&outSR=4326&f=pjson",
+        "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/fishing"
       ]
     },
     "accessAudit": {
@@ -168110,7 +168143,8 @@
         "waterway",
         "rules",
         "imagery-brooks",
-        "wdfw-facility"
+        "wdfw-facility",
+        "refuge-shore-designations"
       ],
       "findings": [
         "The state access on Highway 4 has a documented shore fishery on Brooks Slough. This entry covers the highway side.",
@@ -168466,6 +168500,22 @@
         "kind": "public health",
         "checkedAt": "2026-12-14",
         "supports": "From Ruckel Creek to McNary Dam, the advisory limits resident fish such as smallmouth bass to one meal per week, with no other fish that week. It excludes migratory salmon, steelhead, and shad."
+      },
+      {
+        "id": "wa-doh-middle-columbia-current",
+        "title": "Washington DOH current fish advisory index",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
+        "kind": "fish consumption advisory",
+        "checkedAt": "2026-12-14",
+        "supports": "Lists the Middle Columbia resident-fish advisory from Fort Raines to McNary Dam."
+      },
+      {
+        "id": "wa-doh-middle-columbia-fact-sheet",
+        "title": "Middle Columbia fish advisory fact sheet, December 2022",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf",
+        "kind": "fish consumption advisory",
+        "checkedAt": "2026-12-14",
+        "supports": "Lists the weekly resident-fish limit, separate lamprey limits, and the advice to avoid northern pikeminnow."
       }
     ],
     "parking": null,
@@ -168501,7 +168551,8 @@
     ],
     "researchLog": [
       "2026-12-14 reassessed the December 13 Washington lead 53. Inspected the public shoreline and supporting source material. The Corps lists fishing and keeps the west portion in pedestrian day use during its vehicle closure. Current public parking and the shore approach outside treaty operations need confirmation.",
-      "The joint Middle Columbia fish-consumption advisory applies at this bank."
+      "The joint Middle Columbia fish-consumption advisory applies at this bank.",
+      "2026-12-14 verified the named Middle Columbia advisory and Washington’s statewide bass limit for children and people who are pregnant, may become pregnant, or are nursing."
     ],
     "checkedAt": "2026-12-14",
     "seasonalCheckedAt": "2026-12-14",
@@ -168586,10 +168637,13 @@
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2026-12-21",
       "summary": "The Middle Columbia advisory limits resident fish, including bass, to one meal per week. Skip all other fish that week. Migratory salmon, steelhead, and shad are outside this advisory.",
-      "limitation": "The fish-tissue advisory covers the river reach from Ruckel Creek to McNary Dam. Water-contact conditions at this bank remain unknown.",
+      "limitation": "The weekly limit applies to everyone from Fort Raines to McNary Dam on the Washington shore. Avoid eating northern pikeminnow in this reach. Lamprey have separate meal limits in the linked advisory. Washington limits largemouth and smallmouth bass to two meals per month for children and people who are pregnant, may become pregnant, or are nursing. Water-contact conditions at this bank remain unknown.",
       "nextReviewAction": "Check the Middle Columbia advisory and local water-contact notices.",
       "sourceIds": [
-        "middle-columbia-fish-advisory-20261214"
+        "middle-columbia-fish-advisory-20261214",
+        "wa-doh",
+        "wa-doh-middle-columbia-current",
+        "wa-doh-middle-columbia-fact-sheet"
       ]
     }
   },
@@ -168917,26 +168971,55 @@
         "checkedAt": "2026-12-14",
         "kind": "stocking",
         "supports": "The primary release dataset returned no name containing Coldwater from January 1, 2024 through the December 14 check."
+      },
+      {
+        "id": "wta-lakes-trail",
+        "title": "Washington Trails Association Lakes Trail",
+        "url": "https://www.wta.org/go-hiking/hikes/lakes-trail-coldwater",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Describes the public boat-launch parking area and the start of Lakes Trail from the same lot."
+      },
+      {
+        "id": "imagery-coldwater-parking",
+        "title": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.268662%2C46.290036%2C-122.265862%2C46.292236&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "kind": "aerial imagery",
+        "checkedAt": "2026-12-14",
+        "supports": "Esri attributes the image center to 10/15/2025. The public boat-side lot is the long paved lot with striped stalls on the northwest access branch. The separate boardwalk lot lies to the southeast in the wider frame."
       }
     ],
-    "parking": null,
+    "parking": {
+      "lat": 46.291097,
+      "lng": -122.267317,
+      "label": "Coldwater Lake boat-side public parking",
+      "notes": "Public day-use parking in the larger boat-side lot. The marked fishing banks have their own approach.",
+      "confidence": "Approximate public parking within the mapped lot",
+      "sourceIds": [
+        "usfs",
+        "usfs-location",
+        "wta-lakes-trail",
+        "imagery-coldwater-parking"
+      ]
+    },
     "fishing": null,
     "visualVerification": {
       "status": "partial",
       "method": "Inspected Esri aerial frames with service-returned map extents and compared them with official access descriptions.",
-      "notes": "Esri identifies 10/15/2025 at the image center. Two vehicle areas and the curving boardwalk branch are visible at the lake’s west end. The wooded shore has intermittent openings. The frame supplies no fishing designation for the boardwalk or launch.",
+      "notes": "Esri identifies 10/15/2025 at the image center. Two vehicle areas and the curving boardwalk branch are visible at the lake’s west end. The wooded shore has intermittent openings. The frame supplies no fishing designation for the boardwalk or launch. Esri attributes the image center to 10/15/2025. The public boat-side lot is the long paved lot with striped stalls on the northwest access branch. The separate boardwalk lot lies to the southeast in the wider frame.",
       "sourceIds": [
-        "imagery-coldwater"
+        "imagery-coldwater",
+        "imagery-coldwater-parking"
       ]
     },
     "walk": {
       "minutes": null,
-      "description": "The Forest Service day-use area serves Coldwater Lake. Use a designated fishing site and check the current road and site schedule before travel."
+      "description": "The larger lot serves the boat launch and Lakes Trail. Check which signed shore fishing sites are currently open and how to reach them."
     },
-    "accessNotes": "The Forest Service day-use area serves Coldwater Lake. Use a designated fishing site and check the current road and site schedule before travel.",
+    "accessNotes": "The larger lot serves the boat launch and Lakes Trail. Check which signed shore fishing sites are currently open and how to reach them.",
     "currentStatus": {
       "label": "Check before trip",
-      "summary": "WDFW identifies designated shore fishing at Coldwater Lake. The Forest Service’s currently signed bank locations and their walking approaches still need confirmation.",
+      "summary": "WDFW identifies designated shore fishing at Coldwater Lake. Public day-use parking is mapped. The currently signed fishing banks and their walking approaches still need confirmation.",
       "checkedAt": "2026-12-14"
     },
     "retentionNotes": "Selective gear rules apply. The trout limit is one fish at least 18 inches. The lake’s inlet and outlet streams are closed.",
@@ -168947,17 +169030,18 @@
       "notes": ""
     },
     "unknowns": [
-      "The Forest Service lists day-use parking. The lot that serves a designated bank needs confirmation.",
-      "The boardwalk and boat ramp are identifiable. A currently designated dry fishing position has not been mapped."
+      "The boardwalk and boat ramp are identifiable. A currently designated dry fishing position has not been mapped.",
+      "Confirm which signed shore fishing areas can be reached on foot from the boat-side day-use lot."
     ],
     "researchLog": [
-      "2026-12-14 reassessed the December 13 Washington lead 61. Inspected the public shoreline and supporting source material. WDFW identifies designated shore fishing at Coldwater Lake. The Forest Service’s currently signed bank locations and their walking approaches still need confirmation."
+      "2026-12-14 reassessed the December 13 Washington lead 61. Inspected the public shoreline and supporting source material. WDFW identifies designated shore fishing at Coldwater Lake. The Forest Service’s currently signed bank locations and their walking approaches still need confirmation.",
+      "2026-12-14 matched the agency’s public parking description to a centered aerial and stored the approximate point. Walking and fishing directions need the documented shore approach."
     ],
     "checkedAt": "2026-12-14",
     "seasonalCheckedAt": "2026-12-14",
     "availability": {
       "active": false,
-      "reason": "WDFW identifies designated shore fishing at Coldwater Lake. The Forest Service’s currently signed bank locations and their walking approaches still need confirmation.",
+      "reason": "WDFW identifies designated shore fishing at Coldwater Lake. Public day-use parking is mapped. The currently signed fishing banks and their walking approaches still need confirmation.",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2026-12-21",
       "sourceUrls": [
@@ -168968,14 +169052,16 @@
         "https://cdn3.creativecirclemedia.com/lafromboise/files/20201209-145103-2016-10-15.pdf#page=14",
         "https://www.oregonfishingforum.com/threads/my-visit-to-coldwater-lake-wa.13495/",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.27308000000001%2C46.28734%2C-122.25908%2C46.29714&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.27308000000001%2C46.28734%2C-122.25908%2C46.29714&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "https://www.wta.org/go-hiking/hikes/lakes-trail-coldwater",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.268662%2C46.290036%2C-122.265862%2C46.292236&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
       ]
     },
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-14",
-      "summary": "WDFW identifies designated shore fishing at Coldwater Lake. The Forest Service’s currently signed bank locations and their walking approaches still need confirmation.",
-      "parkingVerified": false,
+      "summary": "WDFW identifies designated shore fishing at Coldwater Lake. Public day-use parking is mapped. The currently signed fishing banks and their walking approaches still need confirmation.",
+      "parkingVerified": true,
       "fishingVerified": false,
       "routeVerified": false,
       "sourceIds": [
@@ -168986,16 +169072,19 @@
         "local-fishery",
         "old-signs",
         "rules",
-        "imagery-coldwater"
+        "imagery-coldwater",
+        "wta-lakes-trail",
+        "imagery-coldwater-parking"
       ],
       "findings": [
         "Coldwater Lake has a few designated shore fishing spots for trout. The marker centers the public day-use area.",
         "The Forest Service day-use area serves Coldwater Lake. Use a designated fishing site and check the current road and site schedule before travel.",
-        "Two vehicle areas and the curving boardwalk branch are visible at the lake’s west end. The wooded shore has intermittent openings. The frame supplies no fishing designation for the boardwalk or launch."
+        "Two vehicle areas and the curving boardwalk branch are visible at the lake’s west end. The wooded shore has intermittent openings. The frame supplies no fishing designation for the boardwalk or launch.",
+        "The public boat-side lot is the long paved lot with striped stalls on the northwest access branch. The separate boardwalk lot lies to the southeast in the wider frame.",
+        "Confirm which signed shore fishing areas can be reached on foot from the boat-side day-use lot."
       ]
     },
     "pinGaps": {
-      "parking": "The Forest Service lists day-use parking. The lot that serves a designated bank needs confirmation.",
       "fishing": "The boardwalk and boat ramp are identifiable. A currently designated dry fishing position has not been mapped."
     },
     "seasonality": {
@@ -169146,6 +169235,22 @@
         "kind": "public health",
         "checkedAt": "2026-12-14",
         "supports": "From Ruckel Creek to McNary Dam, the advisory limits resident fish such as smallmouth bass to one meal per week, with no other fish that week. It excludes migratory salmon, steelhead, and shad."
+      },
+      {
+        "id": "wa-doh-middle-columbia-current",
+        "title": "Washington DOH current fish advisory index",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
+        "kind": "fish consumption advisory",
+        "checkedAt": "2026-12-14",
+        "supports": "Lists the Middle Columbia resident-fish advisory from Fort Raines to McNary Dam."
+      },
+      {
+        "id": "wa-doh-middle-columbia-fact-sheet",
+        "title": "Middle Columbia fish advisory fact sheet, December 2022",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf",
+        "kind": "fish consumption advisory",
+        "checkedAt": "2026-12-14",
+        "supports": "Lists the weekly resident-fish limit, separate lamprey limits, and the advice to avoid northern pikeminnow."
       }
     ],
     "parking": null,
@@ -169181,7 +169286,8 @@
     ],
     "researchLog": [
       "2026-12-14 reassessed the December 13 Washington lead 64. Inspected the public shoreline and supporting source material. The legal Washington shore exception runs from the highway bridge to the navigation lock wall. A signed route from North Shore parking to that bank still needs confirmation.",
-      "The joint Middle Columbia fish-consumption advisory applies at this bank."
+      "The joint Middle Columbia fish-consumption advisory applies at this bank.",
+      "2026-12-14 verified the named Middle Columbia advisory and Washington’s statewide bass limit for children and people who are pregnant, may become pregnant, or are nursing."
     ],
     "checkedAt": "2026-12-14",
     "seasonalCheckedAt": "2026-12-14",
@@ -169260,10 +169366,13 @@
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2026-12-21",
       "summary": "The Middle Columbia advisory limits resident fish, including bass, to one meal per week. Skip all other fish that week. Migratory salmon, steelhead, and shad are outside this advisory.",
-      "limitation": "The fish-tissue advisory covers the river reach from Ruckel Creek to McNary Dam. Water-contact conditions at this bank remain unknown.",
+      "limitation": "The weekly limit applies to everyone from Fort Raines to McNary Dam on the Washington shore. Avoid eating northern pikeminnow in this reach. Lamprey have separate meal limits in the linked advisory. Washington limits largemouth and smallmouth bass to two meals per month for children and people who are pregnant, may become pregnant, or are nursing. Water-contact conditions at this bank remain unknown.",
       "nextReviewAction": "Check the Middle Columbia advisory and local water-contact notices.",
       "sourceIds": [
-        "middle-columbia-fish-advisory-20261214"
+        "middle-columbia-fish-advisory-20261214",
+        "wa-doh",
+        "wa-doh-middle-columbia-current",
+        "wa-doh-middle-columbia-fact-sheet"
       ]
     }
   },
@@ -170478,7 +170587,8 @@
       "WDFW describes fishable shoreline on both sides of the pull-off. The exact dry stand and rear casting clearance need a ground-level check."
     ],
     "researchLog": [
-      "2026-12-14 reassessed the December 13 Washington lead 79. Inspected the public shoreline and supporting source material. WDFW documents the short public shore approach from the south pull-off. The exact standing point still needs a footing check."
+      "2026-12-14 reassessed the December 13 Washington lead 79. Inspected the public shoreline and supporting source material. WDFW documents the short public shore approach from the south pull-off. The exact standing point still needs a footing check.",
+      "2026-12-14 verified that the statewide bass limit applies at Rowland Lake, a separate waterbody from the Columbia mainstem."
     ],
     "checkedAt": "2026-12-14",
     "seasonalCheckedAt": "2026-12-14",
@@ -170578,11 +170688,11 @@
     },
     "waterQuality": {
       "category": "fish-consumption",
-      "status": "caution",
+      "status": "active",
       "checkedAt": "2026-12-14",
       "nextReviewAt": "2026-12-21",
-      "summary": "Washington advises children and people who are or may become pregnant or are nursing to limit largemouth and smallmouth bass to two meals per month.",
-      "limitation": "The statewide advice concerns fish consumption. Reach-specific advisory and sampling evidence should also be checked before a keeper trip.",
+      "summary": "Washington limits largemouth and smallmouth bass to two meals per month for children and people who are pregnant, may become pregnant, or are nursing.",
+      "limitation": "This is Washington’s statewide mercury guidance. The Middle Columbia advisory covers the mainstem.",
       "nextReviewAction": "Review the state advisory map and local water notices.",
       "sourceIds": [
         "wa-doh"
@@ -176854,5 +176964,483 @@
       ]
     },
     "checkedAt": "2026-12-14"
+  },
+  {
+    "id": "deep-river-oneida-bank",
+    "name": "Deep River · Oneida Road fishing area",
+    "generalAreaName": "Deep River · Oneida Road fishing area",
+    "state": "WA",
+    "region": "Lower Columbia west, Wahkiakum County",
+    "lat": 46.314081,
+    "lng": -123.713712,
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedNote": "Water conditions at a usable casting position still need a ground check.",
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "WDFW lists public fishing access at Oneida on the Deep River. The facility has a public lot and a tidal shore.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "The observer sightlines at a usable bank still need a ground check.",
+      "bankQuantity": "The usable length and depth of fishing bank still need confirmation.",
+      "bankQuality": "The shoreline beside the ramp is narrow and tidal. Confirm a dry position on the public parcel away from boat traffic. Permission to cast from the boarding float is unconfirmed.",
+      "accessEase": "Oneida Road reaches the WDFW facility from State Route 4. Look for posted shore access at the site. The separate tideland parcel is accessible by boat only.",
+      "waterManageability": "Current and line control at the casting position still need confirmation.",
+      "scenery": "The view from a usable fishing position still needs a ground check.",
+      "seasonalProspects": "WDFW documents fisheries and retention rules in this reach. The checked evidence gives no dependable keeper-size catch timing from the Oneida bank.",
+      "evidence": "The WDFW plan and facility pages establish the place and fishing access. Only the general area and parking can be located with confidence."
+    },
+    "sources": [
+      {
+        "id": "facility",
+        "title": "WDFW Deep River water access",
+        "url": "https://wdfw.wa.gov/places-to-go/water-access-sites/deep-river-1520",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Lists the year-round public lot, concrete ramp, boarding float, and zero dedicated fishing platforms."
+      },
+      {
+        "id": "altoona",
+        "title": "WDFW Altoona Wildlife Area Unit",
+        "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/altoona-wildlife-area-unit",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Places Oneida on the road-accessible western parcel, describes tidal mudflats, and identifies the separate boat-only tideland parcel."
+      },
+      {
+        "id": "plan-table",
+        "title": "WDFW Mount St. Helens Wildlife Area management plan, table 4",
+        "url": "https://wdfw.wa.gov/sites/default/files/publications/02059/MSH%20Wildlife%20Area%20Managment%20Plan%20Final%2009_17_19.pdf#page=90",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Identifies Oneida at Deep River as public fishing access and separately lists the boat-launch facilities."
+      },
+      {
+        "id": "plan-parcels",
+        "title": "WDFW Mount St. Helens Wildlife Area management plan, Altoona",
+        "url": "https://wdfw.wa.gov/sites/default/files/publications/02059/MSH%20Wildlife%20Area%20Managment%20Plan%20Final%2009_17_19.pdf#page=52",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Records the fishing-access and boat-launch purposes of the Oneida site and distinguishes the separate mudflat parcel."
+      },
+      {
+        "id": "estuary",
+        "title": "Lower Columbia Estuary Partnership Oneida launch",
+        "url": "https://www.estuarypartnership.org/locations/launch-point/oneida-deep-river-wdfw-boat-launch",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Locates the road-accessible facility and describes boating access."
+      },
+      {
+        "id": "rules",
+        "title": "Washington Deep River permanent fishing rules",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Identifies the Deep River salmon, trout, and steelhead seasons and retention limits."
+      },
+      {
+        "id": "emergency",
+        "title": "WDFW emergency rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules/search",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Index to recent fishing rule changes."
+      },
+      {
+        "id": "imagery-deep",
+        "title": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.71651%2C46.312079999999995%2C-123.71091000000001%2C46.31608&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "kind": "aerial imagery",
+        "checkedAt": "2026-12-14",
+        "supports": "Esri attributes the image center to 10/5/2024. Oneida Road reaches the WDFW clearing on the northwest bank. A narrow, vegetated shore borders the facility between its gravel apron and the river. The launch has a boarding float. Shore around the facility changes with tide height."
+      },
+      {
+        "id": "imagery-oneida-parking",
+        "title": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.715458%2C46.312986%2C-123.71265799999999%2C46.315186000000004&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "kind": "aerial imagery",
+        "checkedAt": "2026-12-14",
+        "supports": "Esri attributes the image center to 10/5/2024. The centered view shows public gravel parking landward of the river edge. The ramp and boarding float are on the northeast side of the clearing."
+      }
+    ],
+    "parking": {
+      "lat": 46.314083,
+      "lng": -123.714026,
+      "label": "Oneida WDFW access parking",
+      "notes": "Approximate position in the public gravel area. Keep the lane to the boat ramp clear.",
+      "confidence": "Approximate public parking within the mapped lot",
+      "sourceIds": [
+        "facility",
+        "altoona",
+        "imagery-oneida-parking"
+      ]
+    },
+    "fishing": null,
+    "visualVerification": {
+      "status": "partial",
+      "method": "Matched Esri aerial imagery to agency maps and descriptions.",
+      "notes": "Esri attributes the image center to 10/5/2024. Oneida Road reaches the WDFW clearing on the northwest bank. A narrow, vegetated shore borders the facility between its gravel apron and the river. The launch has a boarding float. Shore around the facility changes with tide height. Esri attributes the image center to 10/5/2024. The centered view shows public gravel parking landward of the river edge. The ramp and boarding float are on the northeast side of the clearing.",
+      "sourceIds": [
+        "imagery-deep",
+        "imagery-oneida-parking"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Oneida Road reaches the WDFW facility from State Route 4. Look for posted shore access at the site. The separate tideland parcel is accessible by boat only."
+    },
+    "accessNotes": "Oneida Road reaches the WDFW facility from State Route 4. Look for posted shore access at the site. The separate tideland parcel is accessible by boat only.",
+    "currentStatus": {
+      "label": "Check before trip",
+      "summary": "WDFW lists Oneida as fishing access. A dry bank away from the boat ramp and its short approach still need confirmation.",
+      "checkedAt": "2026-12-14"
+    },
+    "retentionNotes": "The permanent Deep River rule limits salmon retention to hatchery Chinook and hatchery coho. It also sets minimum sizes for trout and hatchery steelhead. Check current emergency rules before fishing.",
+    "seasonNotes": "The WDFW land access is listed year-round. Tides can cover the low shore. Check the applicable Deep River fishing rules and posted conditions.",
+    "crowdNotes": "WDFW reports high use of the launch during salmon and sturgeon seasons.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "The shoreline beside the ramp is narrow and tidal. Confirm a dry position on the public parcel away from boat traffic. Permission to cast from the boarding float is unconfirmed."
+    ],
+    "researchLog": [
+      "2026-12-14 reopened the Oneida Deep River lead using the final WDFW plan, current Altoona guidance, and centered lot imagery."
+    ],
+    "checkedAt": "2026-12-14",
+    "seasonalCheckedAt": "2026-12-14",
+    "availability": {
+      "active": false,
+      "reason": "WDFW lists Oneida as fishing access. A dry bank away from the boat ramp and its short approach still need confirmation.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2026-12-21",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/deep-river-1520",
+        "https://wdfw.wa.gov/places-to-go/wildlife-areas/altoona-wildlife-area-unit",
+        "https://wdfw.wa.gov/sites/default/files/publications/02059/MSH%20Wildlife%20Area%20Managment%20Plan%20Final%2009_17_19.pdf#page=90",
+        "https://wdfw.wa.gov/sites/default/files/publications/02059/MSH%20Wildlife%20Area%20Managment%20Plan%20Final%2009_17_19.pdf#page=52",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.71651%2C46.312079999999995%2C-123.71091000000001%2C46.31608&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.715458%2C46.312986%2C-123.71265799999999%2C46.315186000000004&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
+      ]
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-14",
+      "summary": "WDFW lists Oneida as fishing access. A dry bank away from the boat ramp and its short approach still need confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "facility",
+        "altoona",
+        "plan-table",
+        "plan-parcels",
+        "imagery-deep",
+        "imagery-oneida-parking"
+      ],
+      "findings": [
+        "WDFW lists public fishing access and maps the road-accessible parcel.",
+        "The public lot is visible in the centered aerial.",
+        "The aerial shows a narrow vegetated tidal fringe. The boarding float has no confirmed fishing designation."
+      ]
+    },
+    "pinGaps": {
+      "fishing": "The shoreline beside the ramp is narrow and tidal. Confirm a dry position on the public parcel away from boat traffic. Permission to cast from the boarding float is unconfirmed."
+    },
+    "seasonality": {
+      "reviewedAt": "2026-12-14",
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "WDFW documents fisheries and retention rules in this reach. The checked evidence gives no dependable keeper-size catch timing from the Oneida bank.",
+      "sourceIds": [
+        "rules",
+        "emergency",
+        "plan-parcels"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "imagery-deep",
+        "imagery-oneida-parking"
+      ],
+      "limitations": [
+        "The shoreline beside the ramp is narrow and tidal. Confirm a dry position on the public parcel away from boat traffic. Permission to cast from the boarding float is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "The dry standing area and physical space between anglers still need confirmation."
+    }
+  },
+  {
+    "id": "brooks-slough-refuge-pump-pond",
+    "name": "Brooks Slough · refuge pumping-station pond",
+    "generalAreaName": "Brooks Slough · refuge pumping-station pond",
+    "state": "WA",
+    "region": "Lower Columbia west, Wahkiakum County",
+    "lat": 46.257668,
+    "lng": -123.418592,
+    "waterType": "pond",
+    "waterSpeed": [],
+    "waterSpeedNote": "Water conditions at a usable casting position still need a ground check.",
+    "driveMinutes": null,
+    "species": [
+      "perch"
+    ],
+    "description": "The Julia Butler Hansen Refuge allows bank fishing at its Brooks Slough pumping-station pond. A refuge assessment documents fishing from Brooks Slough Road and catches of bluegill and bass. A 1987 report listed perch as a fishing target.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "The observer sightlines at a usable bank still need a ground check.",
+      "bankQuantity": "The usable length and depth of fishing bank still need confirmation.",
+      "bankQuality": "The refuge permits shore fishing at the pond. Confirm the dry public margin outside the pump and tidegate structures.",
+      "accessEase": "The pond is on the refuge side of the dike by the Brooks Slough pumping station. Confirm the public approach and designated bank with current refuge signs.",
+      "waterManageability": "Current and line control at the casting position still need confirmation.",
+      "scenery": "The view from a usable fishing position still needs a ground check.",
+      "seasonalProspects": "A 1987 refuge report listed perch as a fishing target. Current perch presence, keeper sizes, and seasonal catch rates are unknown.",
+      "evidence": "The current refuge identifies the pond for bank fishing, and its management maps identify the pumping station. The refuge’s species-specific pond evidence is historical."
+    },
+    "sources": [
+      {
+        "id": "refuge",
+        "title": "U.S. Fish & Wildlife Service Julia Butler Hansen Refuge fishing",
+        "url": "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/fishing",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Explicitly permits shore fishing in the pond adjoining the Brooks Slough pumping station."
+      },
+      {
+        "id": "refuge-brochure",
+        "title": "U.S. Fish & Wildlife Service refuge fishing brochure",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-I49-PURL-gpo133093/pdf/GOVPUB-I49-PURL-gpo133093.pdf#page=1",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Lists pond-bank fishing and daytime refuge access."
+      },
+      {
+        "id": "map",
+        "title": "U.S. Fish & Wildlife Service refuge plan map",
+        "url": "https://www.fws.gov/sites/default/files/documents/ccp-lc-nwr-small.pdf#page=75",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Marks the Brooks Slough pumping station and separates the refuge fishing access from the Highway 4 frontage."
+      },
+      {
+        "id": "tidegate-map",
+        "title": "U.S. Fish & Wildlife Service mainland water structures map",
+        "url": "https://www.fws.gov/sites/default/files/documents/ccp-lc-nwr-small.pdf#page=163",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Places the pumping station at the head of Brooks Slough and distinguishes it from the nearby Hampson Slough tidegate."
+      },
+      {
+        "id": "historic-perch",
+        "title": "U.S. Fish & Wildlife Service 1987 refuge narrative",
+        "url": "https://nara-media.s3.amazonaws.com/dc-metro/rg-022/6102316/CMB_1987_NARRATIVEREPORT_Second/CMB_1987_NARRATIVEREPORT_Second.pdf#page=41",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Identifies perch, bass, and catfish fishing inside the dike near the Brooks Slough Road pumphouse. The report provides no current fish sample."
+      },
+      {
+        "id": "pond-assessment",
+        "title": "U.S. Fish & Wildlife Service sport-fishing assessment",
+        "url": "https://www.fws.gov/sites/default/files/documents/ccp-jbh-nwr_0.pdf#page=373",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "Documents anglers fishing the pond from Brooks Slough Road and reports bluegill and bass catches."
+      },
+      {
+        "id": "rules",
+        "title": "Washington statewide freshwater fishing rules",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-080",
+        "kind": "research source",
+        "checkedAt": "2026-12-14",
+        "supports": "General freshwater framework to read with refuge access rules and posted restrictions."
+      },
+      {
+        "id": "plants",
+        "title": "WDFW Fish Plants release inventory",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=upper%28release_location%29+like+%27%25BROOKS%25SLOUGH%25%27+AND+release_end_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24select=release_location%2Crelease_end_date%2Cnumber_released%2Cspecies",
+        "kind": "stocking records",
+        "checkedAt": "2026-12-14",
+        "supports": "No stocking records matched Brooks Slough in the state release-location query from January 2024 through the review date."
+      },
+      {
+        "id": "imagery-refuge-east",
+        "title": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.4294%2C46.2476%2C-123.4138%2C46.257600000000004&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "kind": "aerial imagery",
+        "checkedAt": "2026-12-14",
+        "supports": "Esri attributes the image center to 3/14/2024. The refuge’s north dike separates the tidal slough from a small interior pond at the mapped pumping station. The adjoining wetland channels and fields have separate boundaries."
+      },
+      {
+        "id": "imagery-brooks-pump",
+        "title": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.4218%2C46.2551%2C-123.4146%2C46.2599&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "kind": "aerial imagery",
+        "checkedAt": "2026-12-14",
+        "supports": "Esri attributes the image center to 3/14/2024. The close aerial shows the roadside water-control structure at the head of the slough and the enclosed interior pond. The imagery does not establish parking or a publicly usable dry margin."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "visualVerification": {
+      "status": "partial",
+      "method": "Matched Esri aerial imagery to agency maps and descriptions.",
+      "notes": "Esri attributes the image center to 3/14/2024. The refuge’s north dike separates the tidal slough from a small interior pond at the mapped pumping station. The adjoining wetland channels and fields have separate boundaries. Esri attributes the image center to 3/14/2024. The close aerial shows the roadside water-control structure at the head of the slough and the enclosed interior pond. The imagery does not establish parking or a publicly usable dry margin.",
+      "sourceIds": [
+        "imagery-refuge-east",
+        "imagery-brooks-pump"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "The pond is on the refuge side of the dike by the Brooks Slough pumping station. Confirm the public approach and designated bank with current refuge signs."
+    },
+    "accessNotes": "The pond is on the refuge side of the dike by the Brooks Slough pumping station. Confirm the public approach and designated bank with current refuge signs.",
+    "currentStatus": {
+      "label": "Check before trip",
+      "summary": "The refuge allows pond-bank fishing. A legal parking place, the walk, and a dry standing position away from operating equipment still need confirmation.",
+      "checkedAt": "2026-12-14"
+    },
+    "retentionNotes": "The refuge requires anglers to follow Washington fishing rules. Perch is a historical target. Check current state and refuge rules and signs for the pond.",
+    "seasonNotes": "The refuge lists designated fishing areas as open year-round during refuge visiting hours. Current pond levels, signed access, and recent keeper-size catches still need confirmation.",
+    "crowdNotes": "Current angler use and space at the public edge are unknown.",
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "No public lot or designated pullout has been matched to this pond. The separate Highway 4 launch serves the tidal slough.",
+      "The refuge permits shore fishing at the pond. Confirm the dry public margin outside the pump and tidegate structures."
+    ],
+    "researchLog": [
+      "2026-12-14 reviewed the refuge’s current pond permission, management maps, historical perch evidence, and dated aerials."
+    ],
+    "checkedAt": "2026-12-14",
+    "seasonalCheckedAt": "2026-12-14",
+    "availability": {
+      "active": false,
+      "reason": "The refuge allows pond-bank fishing. A legal parking place, the walk, and a dry standing position away from operating equipment still need confirmation.",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2026-12-21",
+      "sourceUrls": [
+        "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/fishing",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-I49-PURL-gpo133093/pdf/GOVPUB-I49-PURL-gpo133093.pdf#page=1",
+        "https://www.fws.gov/sites/default/files/documents/ccp-lc-nwr-small.pdf#page=75",
+        "https://www.fws.gov/sites/default/files/documents/ccp-lc-nwr-small.pdf#page=163",
+        "https://www.fws.gov/sites/default/files/documents/ccp-jbh-nwr_0.pdf#page=373",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.4294%2C46.2476%2C-123.4138%2C46.257600000000004&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.4218%2C46.2551%2C-123.4146%2C46.2599&bboxSR=4326&imageSR=4326&size=900%2C680&format=jpg&f=image"
+      ]
+    },
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-14",
+      "summary": "The refuge allows pond-bank fishing. A legal parking place, the walk, and a dry standing position away from operating equipment still need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "refuge",
+        "refuge-brochure",
+        "map",
+        "tidegate-map",
+        "pond-assessment",
+        "imagery-refuge-east",
+        "imagery-brooks-pump"
+      ],
+      "findings": [
+        "The current refuge fishing page gives permission for shore fishing at the specific pond.",
+        "The refuge plan and dated aerial distinguish the pumping station and interior pond from the Highway 4 ramp.",
+        "Current bank footing and a legal route from parking still need confirmation."
+      ]
+    },
+    "pinGaps": {
+      "parking": "No public lot or designated pullout has been matched to this pond. The separate Highway 4 launch serves the tidal slough.",
+      "fishing": "The refuge permits shore fishing at the pond. Confirm the dry public margin outside the pump and tidegate structures."
+    },
+    "seasonality": {
+      "reviewedAt": "2026-12-14",
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "A 1987 refuge report listed perch as a fishing target. Current perch presence, keeper sizes, and seasonal catch rates are unknown.",
+      "sourceIds": [
+        "refuge",
+        "historic-perch",
+        "pond-assessment",
+        "rules"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-14",
+      "sourceIds": [
+        "imagery-refuge-east",
+        "imagery-brooks-pump"
+      ],
+      "limitations": [
+        "The refuge permits shore fishing at the pond. Confirm the dry public margin outside the pump and tidegate structures."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "The dry standing area and physical space between anglers still need confirmation."
+    },
+    "stocking": {
+      "waterbody": "Brooks Slough refuge pumping-station pond",
+      "status": "no-record",
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2026-12-21",
+      "summary": "The WDFW Fish Plants query returned no matches for Brooks Slough from January 2024 onward.",
+      "limitation": "The state release inventory may omit older or differently named plants. The historic perch report does not establish a stocking event.",
+      "sourceIds": [
+        "plants",
+        "historic-perch"
+      ],
+      "events": []
+    }
   }
 ]
