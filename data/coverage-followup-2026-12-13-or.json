@@ -3062,14 +3062,21 @@
       "review": {
         "checkedAt": "2026-12-13",
         "outcome": "unresolved",
-        "evidence": "ODFW identifies Hospital Hole as a privately owned, fee-access bank on the tidewater Trask. Independent material lists it separately from the Highway 101 and Steiner reaches. No verified operator terms or point of entry were located.",
-        "remainingEvidence": "Identify the current operator and written paid-access terms, approved visitor parking, and exact authorized bank route. Searches for a fee operator, named coordinates, and county inventory returned river locations and generic private-bank reports. None could safely center a shore image on this property.",
+        "evidence": "ODFW identifies Hospital Hole as a privately owned, fee-access bank on the tidewater Trask. Figure 12B of the Southern Flow Corridor study labels the bend downstream of the Netarts Highway bridge. The bridge, bend, fields, and wooded slough match the April 2024 aerial. The Highway 101 and Steiner reaches are separate.",
+        "remainingEvidence": "Confirm the current operator and paid-access terms, authorized visitor entrance and parking, and a walk to the bank. The aerial shows tracks around the fields. It does not identify one as the customer entrance.",
         "sources": [
           {
             "title": "Easy angling in the Northwest Zone",
             "url": "https://myodfw.com/articles/easy-angling-northwest-zone",
             "observation": "ODFW names the Hospital Hole paid bank on the Trask.",
             "scope": "ODFW angling inventory, limited to the described bank or reach",
+            "checkedAt": "2026-12-13"
+          },
+          {
+            "title": "Southern Flow Corridor project history, Figure 12B",
+            "url": "https://www.tbnep.org/wp-content/uploads/2024/05/b_white-paper.pdf#page=53",
+            "observation": "The 2010 labeled aerial and the study's field observations identify the Trask River bend beside pasture downstream of the highway bridge.",
+            "scope": "Location of the named fishing hole",
             "checkedAt": "2026-12-13"
           },
           {
@@ -3094,7 +3101,17 @@
             "checkedAt": "2026-12-13"
           }
         ],
-        "imagery": []
+        "imagery": [
+          {
+            "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.8690,45.4543,-123.8520,45.4657&bboxSR=4326&imageSR=3857&size=784,750&format=jpg&f=image",
+            "checkedAt": "2026-12-13",
+            "acquisition": "April 17, 2024, Vantor imagery at the bend",
+            "metadataUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=-123.8612,45.4604&geometryType=esriGeometryPoint&sr=4326&tolerance=1&mapExtent=-123.8690,45.4543,-123.8520,45.4657&imageDisplay=784,750,96&returnGeometry=false&layers=all:0&f=pjson",
+            "width": 784,
+            "height": 750,
+            "observation": "The channel bends beside open fields north of the highway bridge. Tracks along the fields and the bank are visible. Designated visitor parking, permission to use the tracks, and a dry casting position remain unverified."
+          }
+        ]
       }
     },
     {
