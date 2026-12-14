@@ -4624,8 +4624,10 @@
           "quantity": null,
           "size": "Hatchery trout; delivery count not specified in the report",
           "sourceIds": [
-            "stocking-vernonia-confirmed-spring-2026"
-          ]
+            "stocking-vernonia-confirmed-spring-2026",
+            "odfw-schedule-20261214-1d1b9da9c1"
+          ],
+          "notes": "The March 30 through April 3 plan listed 2,000 legal-size rainbow trout. The report confirms delivery that week without a count."
         },
         {
           "date": "2027-03-29",
@@ -4662,18 +4664,6 @@
             "odfw-schedule-20261214-1d1b9da9c1"
           ],
           "notes": "ODFW lists this stocking week. Delivery is unconfirmed."
-        },
-        {
-          "date": "2026-03-30",
-          "through": "2026-04-03",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 2000,
-          "size": "2,000 legal-size",
-          "sourceIds": [
-            "odfw-schedule-20261214-1d1b9da9c1"
-          ],
-          "notes": "The scheduled count comes from the plan. The confirmed delivery has its own record."
         }
       ]
     },
@@ -110357,9 +110347,10 @@
           "size": "2,000 legal-size",
           "sourceIds": [
             "stocking-west-20261101-or-walter-bank",
-            "odfw-willamette-report-20261126"
+            "odfw-willamette-report-20261126",
+            "odfw-schedule-20261214-119e66c6a7"
           ],
-          "notes": "ODFW expressly reports recent stocking but gives only a week, not an exact delivery day. This evidence window ends on the report's November 25 publication date, not an inferred delivery day. The recreation table lists 2,000 legals; the water-specific schedule lists 1,500 for the same week. This event uses the confirmed report quantity and does not sum the two figures."
+          "notes": "The November 25 report confirms stocking that week without a delivery day. Its table lists 2,000 legal-size trout. The November 23 through 27 schedule listed 1,500. The confirmed window ends on the report date."
         },
         {
           "date": "2026-12-21",
@@ -110741,18 +110732,6 @@
             "odfw-schedule-20261214-119e66c6a7"
           ],
           "notes": "ODFW lists this stocking week. Delivery is unconfirmed."
-        },
-        {
-          "date": "2026-11-23",
-          "through": "2026-11-27",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 1500,
-          "size": "1,500 legal-size",
-          "sourceIds": [
-            "odfw-schedule-20261214-119e66c6a7"
-          ],
-          "notes": "The scheduled count comes from the plan. The confirmed delivery has its own record."
         }
       ]
     },
@@ -146848,18 +146827,6 @@
           ]
         },
         {
-          "date": "2026-04-13",
-          "through": "2026-04-17",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 1500,
-          "size": "Legal-size",
-          "sourceIds": [
-            "lorens-stock",
-            "lorens-odfw-fishery"
-          ]
-        },
-        {
           "date": "2027-03-15",
           "through": "2027-03-19",
           "status": "scheduled",
@@ -146891,9 +146858,11 @@
           "quantity": null,
           "size": null,
           "sourceIds": [
-            "odfw-lorens-april-confirmed-20261214"
+            "odfw-lorens-april-confirmed-20261214",
+            "lorens-stock",
+            "lorens-odfw-fishery"
           ],
-          "notes": "The April 23 report confirms delivery during the scheduled week. The exact day, size, and count are unknown."
+          "notes": "The April 13 through 17 schedule listed 1,500 legal-size rainbow trout. The April 23 report confirms delivery that week. The exact day, size, and delivered count are unknown."
         }
       ]
     },
@@ -147579,7 +147548,8 @@
           "size": null,
           "sourceIds": [
             "lytle-april",
-            "lytle-stock"
+            "lytle-stock",
+            "odfw-schedule-20261214-a6f3f44595"
           ],
           "notes": "The schedule listed 2,000 legal-size trout. The delivery report gives no day, count, or size."
         },
@@ -147604,18 +147574,6 @@
           "sourceIds": [
             "lytle-stock"
           ]
-        },
-        {
-          "date": "2026-04-13",
-          "through": "2026-04-17",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 2000,
-          "size": "2,000 legal-size",
-          "sourceIds": [
-            "odfw-schedule-20261214-a6f3f44595"
-          ],
-          "notes": "The scheduled count comes from the plan. The confirmed delivery has its own record."
         }
       ]
     },
@@ -148667,7 +148625,8 @@
           "size": null,
           "sourceIds": [
             "lost-april-actual",
-            "lost-schedule"
+            "lost-schedule",
+            "odfw-schedule-20261214-0b702f408e"
           ],
           "notes": "The schedule listed 2,700 legal-size trout for the week. The delivery report gives no day, count, or size."
         },
@@ -148760,18 +148719,6 @@
           "sourceIds": [
             "lost-schedule"
           ]
-        },
-        {
-          "date": "2026-03-30",
-          "through": "2026-04-03",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 2700,
-          "size": "2,700 legal-size",
-          "sourceIds": [
-            "odfw-schedule-20261214-0b702f408e"
-          ],
-          "notes": "The scheduled count comes from the plan. The confirmed delivery has its own record."
         }
       ]
     },
@@ -152718,7 +152665,8 @@
           "size": null,
           "sourceIds": [
             "town-april-actual",
-            "town-stock"
+            "town-stock",
+            "odfw-schedule-20261214-d1d91d5aef"
           ],
           "notes": "The schedule listed 1,750 legal-size trout for the week. The delivery report gives no day, count, or size."
         },
@@ -152822,18 +152770,6 @@
           "sourceIds": [
             "town-stock"
           ]
-        },
-        {
-          "date": "2026-04-13",
-          "through": "2026-04-17",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 1750,
-          "size": "1,750 legal-size",
-          "sourceIds": [
-            "odfw-schedule-20261214-d1d91d5aef"
-          ],
-          "notes": "The scheduled count comes from the plan. The confirmed delivery has its own record."
         }
       ]
     },
@@ -157083,7 +157019,8 @@
           "size": null,
           "sourceIds": [
             "cape-april",
-            "cape-stock"
+            "cape-stock",
+            "odfw-schedule-20261214-3b8adcd16b"
           ],
           "notes": "ODFW confirms the week. The schedule listed 3,000 legal-size trout. The agency gives no actual delivery count or size for this batch."
         },
@@ -157187,18 +157124,6 @@
           "sourceIds": [
             "cape-stock"
           ]
-        },
-        {
-          "date": "2026-04-13",
-          "through": "2026-04-17",
-          "status": "scheduled",
-          "species": "Rainbow trout",
-          "quantity": 3000,
-          "size": "3,000 legal-size",
-          "sourceIds": [
-            "odfw-schedule-20261214-3b8adcd16b"
-          ],
-          "notes": "The scheduled count comes from the plan. The confirmed delivery has its own record."
         }
       ]
     }

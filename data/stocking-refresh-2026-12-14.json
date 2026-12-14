@@ -96,7 +96,7 @@
       "watersWithProposedEdits": 30
     },
     "availabilityProposals": [],
-    "publication": "The comparison covers the 439 existing accesses before publication. See the Timber Linn Lake record in spots.json for the additional Oregon bank. The four future windows with two schedule entries each retain both size breakdowns in weekly notes. The map has one record per affected week with a null quantity because the listed quantities may overlap. Three Timothy Lake records also group five May 2027 weeks by date after the initial comparison. Their single-office totals match the agency rows. May 17 and 31 remain without combined totals.",
+    "publication": "The comparison covers the 439 existing accesses before publication. See the Timber Linn Lake record in spots.json for the additional Oregon bank. The four future windows with two schedule entries each retain both size breakdowns in weekly notes. The map has one record per affected week with a null quantity because the listed quantities may overlap. Three Timothy Lake records also group five May 2027 weeks by date after the initial comparison. Their single-office totals match the agency rows. May 17 and 31 remain without combined totals. Six restored schedule rows and one existing plan at Loren’s Pond match confirmed deliveries. Each appears once in the stocking history. The original plans are recorded below.",
     "finalExistingAccessChanges": 45,
     "finalExistingWatersChanged": 31,
     "additionalWeeklyGrouping": {
@@ -107,6 +107,86 @@
         "timothy-lake-west-shore-day-use-bank"
       ],
       "reason": "Show a single weekly plan. Keep the two overlapping weeks without a combined count."
+    },
+    "plansMatchedToConfirmedDeliveries": {
+      "vernonia-lake": {
+        "date": "2026-03-30",
+        "through": "2026-04-03",
+        "status": "scheduled",
+        "species": "Rainbow trout",
+        "quantity": 2000,
+        "size": "2,000 legal-size",
+        "sourceIds": [
+          "odfw-schedule-20261214-1d1b9da9c1"
+        ]
+      },
+      "or-walter-bank": {
+        "date": "2026-11-23",
+        "through": "2026-11-27",
+        "status": "scheduled",
+        "species": "Rainbow trout",
+        "quantity": 1500,
+        "size": "1,500 legal-size",
+        "sourceIds": [
+          "odfw-schedule-20261214-119e66c6a7"
+        ]
+      },
+      "lorens-pond-east-fishing-pad": {
+        "date": "2026-04-13",
+        "through": "2026-04-17",
+        "status": "scheduled",
+        "species": "Rainbow trout",
+        "quantity": 1500,
+        "size": "Legal-size",
+        "sourceIds": [
+          "lorens-stock",
+          "lorens-odfw-fishery"
+        ]
+      },
+      "lake-lytle-highway-fishing-deck": {
+        "date": "2026-04-13",
+        "through": "2026-04-17",
+        "status": "scheduled",
+        "species": "Rainbow trout",
+        "quantity": 2000,
+        "size": "2,000 legal-size",
+        "sourceIds": [
+          "odfw-schedule-20261214-a6f3f44595"
+        ]
+      },
+      "lost-lake-clatsop-east-inlet-bank": {
+        "date": "2026-03-30",
+        "through": "2026-04-03",
+        "status": "scheduled",
+        "species": "Rainbow trout",
+        "quantity": 2700,
+        "size": "2,700 legal-size",
+        "sourceIds": [
+          "odfw-schedule-20261214-0b702f408e"
+        ]
+      },
+      "town-lake-tillamook-fishing-dock": {
+        "date": "2026-04-13",
+        "through": "2026-04-17",
+        "status": "scheduled",
+        "species": "Rainbow trout",
+        "quantity": 1750,
+        "size": "1,750 legal-size",
+        "sourceIds": [
+          "odfw-schedule-20261214-d1d91d5aef"
+        ]
+      },
+      "cape-meares-lake-bayocean-fishing-dock": {
+        "date": "2026-04-13",
+        "through": "2026-04-17",
+        "status": "scheduled",
+        "species": "Rainbow trout",
+        "quantity": 3000,
+        "size": "3,000 legal-size",
+        "sourceIds": [
+          "odfw-schedule-20261214-3b8adcd16b"
+        ]
+      }
     }
   },
   "washington": {
