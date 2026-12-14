@@ -22,8 +22,31 @@ Keep weekly research schedules pointed at the authoritative deployment and use t
 ## Apply a shared availability proposal
 
 1. Read `/api/availability` for each affected spot's current revision. Use `0` for a spot with no override. Commit the reviewed `data/availability-proposals-YYYY-MM-DD.json` file with each spot's exact ID, expected revision, reason, dates, and sources. Publish any prerequisite corpus correction before restoring an access. For a pause before a dated closure reaches the live corpus, follow the [closure procedure](ACCESS.md#application-behavior).
-2. In the trusted deployment operator shell or task, check out the reviewed commit and install the locked dependencies. Use the existing secret configuration for the target database to supply `SUPABASE_DATABASE_URL` to the process. The command uses a verified TLS connection and records the operator maintenance actor. Browser sign-in is unnecessary.
-3. Dry-run the named proposal, then explicitly apply it after checking the current revisions in the output. Substitute the reviewed file's date in both commands.
+2. Check the Bank & Bend Supabase connector in T3 Code first. Verify the project and read the affected rows. Use the reviewed commit and its locked dependencies for either procedure below.
+
+   **Project connector.** For existing overrides, use `execute_sql` to select `spot_id, revision, payload` from `public.availability_overrides` for the proposed IDs. Save the result array in a private JSON file outside the checkout. Keep `payload` as JSON text. Run the following from the clean repository root with Node 22. Replace the date and snapshot path. The example prints the dry run and the validated records.
+
+   ```sh
+   node --experimental-strip-types --input-type=module -e '
+   import { readFileSync } from "node:fs"
+   import { validateAvailabilityProposal, processAvailabilityProposal } from "./scripts/availability-maintenance.ts"
+   const read = path => JSON.parse(readFileSync(path, "utf8"))
+   const records = validateAvailabilityProposal(read(process.argv[1]), read("data/spots.json"))
+   const rows = read(process.argv[2])
+   const lookup = async (_, [id]) => {
+     const found = rows.filter(row => row.spot_id === id)
+     if (found.length !== 1) throw Error("Check the snapshot for " + id)
+     return found
+   }
+   const preview = await processAvailabilityProposal(lookup, records, false)
+   console.log(JSON.stringify({preview, records}))
+   ' data/availability-proposals-YYYY-MM-DD.json /private/path/rows.json
+   ```
+
+   Review the preview. Use one `execute_sql` call with a PostgreSQL `DO` block for the entire batch. Pass the validated records and original snapshot as data. Lock existing rows in ID order with `FOR UPDATE`. Compare each locked revision and the exact stored payload text with its snapshot. If either changed, roll back and repeat the dry run on fresh rows. Use the preview’s structural JSON comparison to skip identical records. Write only rows marked `would-write`, using the update, audit insert, and readback in `writeAvailability`. Keep payloads as text throughout SQL processing so escaped nulls survive. Use the trusted shell if the connector cannot preserve the text exactly. Use the same maintenance actor, timestamp, and unique change ID for each update and its audit entry. Raise an exception on any mismatch so the whole batch rolls back. Continue at step 5. Use the command line procedure for new rows or when the connector cannot perform the transaction.
+
+   For the command line option, open the trusted deployment operator shell or task. Check out the reviewed commit and install the locked dependencies. Use the existing secret configuration for the target database to supply `SUPABASE_DATABASE_URL` to the process. The command uses a verified TLS connection and records the operator maintenance actor. Browser sign-in is unnecessary.
+3. For the command line option, dry-run the named proposal, then explicitly apply it after checking the current revisions in the output. Substitute the reviewed file's date in both commands.
 
    ```sh
    node --experimental-strip-types scripts/apply-availability.mjs data/availability-proposals-YYYY-MM-DD.json
@@ -31,4 +54,4 @@ Keep weekly research schedules pointed at the authoritative deployment and use t
    ```
 
 4. The command reads the proposal and access evidence from the current commit. It checks per-spot revisions against the database and commits all changes and their audit records together. An identical stored payload keeps its existing revision and audit history. A different payload at an unexpected revision rolls back the batch. Read the affected record, reconcile the proposal, and commit the correction before retrying. The proposal's `baseGlobalRevision` is a research reference.
-5. Record the returned per-spot revisions and verify them through `/api/availability`. Check effective availability, the closure reason, and directions on the deployed map. Report corpus publication and persisted availability separately. The proposal file and dry-run output record intent. The database readback establishes what was saved, and the deployed map establishes what visitors see.
+5. After commit, read the saved revisions from the database. A PostgreSQL `DO` block returns no rows. Use a separate connector query or the trusted shell to read every affected row from `public.availability_overrides` with a `LEFT JOIN` to `public.availability_audit` on `spot_id`, `revision`, and `change_id` for the affected IDs. For each write, require a matching audit row, compare both payloads to the validated record, and check the actor and timestamp. For an identical record, verify the unchanged revision and payload even if no audit row exists. Record the saved revisions and verify them through `/api/availability`. Check effective availability, the closure reason, and directions on the deployed map. Report corpus publication and persisted availability separately. The proposal file and dry-run output record intent. The database readback establishes what was saved, and the deployed map establishes what visitors see.

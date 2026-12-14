@@ -30,6 +30,8 @@ Apply the parking, route and standing-position requirements in `docs/ACCESS.md`.
 
 ## Evidence and maintenance
 
+The December 14 shore-fishing follow-up revisited 53 unresolved named leads and added 36 locations. The catalog has 476 locations, including Timber Linn Lake from the separate December 14 fishing and stocking review. The shore-fishing report explains which locations have directions and what would resolve the remaining access questions. [Shore-fishing coverage](research/2026-12-14-shore-fishing-coverage.md), [fishing and stocking review](research/2026-12-14-research-refresh.md)
+
 The December 13 follow-up revisited the 47 Washington and 32 Oregon entries left open in the December 12 inventory. Use the state reports to see which banks were added, which match existing map entries, and what evidence is still missing for each open access question. [Washington access findings](research/2026-12-13-washington-access.md) and [Oregon access findings](research/2026-12-13-oregon-access.md)
 
 `data/coverage-audit.json` records the latest candidate decisions and source inventories. Each mapped location retains its own evidence and scores in `data/spots.json`. Dated reports under `docs/research` preserve the inspected source revisions, route estimates and visual findings. On each expansion, read the previous inventory and recheck its exclusions or unresolved questions against current information. Add at least one useful new source class when available. Preserve saved scoring importance, filters, favorites, visits, ratings and comments. Research updates must not reseed personal records.
