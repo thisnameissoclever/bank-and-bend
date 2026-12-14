@@ -5872,7 +5872,7 @@
       "auditRegion": "or-south"
     },
     {
-      "name": "Rogers Landing upstream beach",
+      "name": "Rogers Landing east beach",
       "region": "Willamette Valley",
       "status": "added",
       "matchedSpotId": "or-rogers-bank",
@@ -12372,6 +12372,213 @@
       "auditRegion": "or-north-coast",
       "checkedAt": "2026-12-12",
       "state": "OR"
+    },
+    {
+      "name": "Timber Linn Lake · North gravel bank",
+      "region": "Albany · Linn County",
+      "status": "added",
+      "matchedSpotId": "timber-linn-lake-north-bank",
+      "reason": "Albany lists fishing at the park. The fishing lot faces a dry gravel bank, with a short walk across grass. Waverly Lake has a separate park and shore.",
+      "sourceUrls": [
+        "https://albanyoregon.gov/parks/facilities/map",
+        "https://ecode360.com/49579522",
+        "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/b8a196d3-59b0-4f3e-92fe-97ae777c4fe3/content#page=65",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.059,44.636,-123.051,44.640&bboxSR=4326&imageSR=4326&size=1120,787&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.0565,44.638,-123.055,44.63875&bboxSR=4326&imageSR=4326&size=1000,702&format=jpg&f=image"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Naselle Hatchery signed public fishing area",
+      "state": "WA",
+      "region": "Lower Columbia west",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "WDFW says parking and pedestrian approaches are signed, and the permitted route changes with the work. The current sign layout and dry casting stance have not been located. Obtain a current site diagram or posted-sign photo identifying ordinary-car parking, the pedestrian route, and the stance outside the weir closure. Screen the confirmed lot against the existing road boundary.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/newsroom/news-release/anglers-asked-respect-construction-boundaries-naselle-hatchery",
+        "https://wdfw.wa.gov/sites/default/files/2024-09/revised-maps-naselle-hatch-renov.pdf#page=9",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Naselle River Bennos Easement below Highway 4",
+      "state": "WA",
+      "region": "Lower Columbia west",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Use the signed state access as the starting point for investigation. The public road screening estimate to the bridge-area approach is 127 minutes. The easement route and allowable parking at that access are unverified. Identify the exact signed passenger parking, bank-side extent of the easement, and a dry place to cast outside any launch lane. Keep distinct from Old Naselle Bridge and the hatchery.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/361",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/362",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Abernathy Creek Wildlife Area walk-in",
+      "state": "WA",
+      "region": "Lower Columbia west",
+      "status": "duplicate",
+      "matchedSpotId": "abernathy-creek-walk-in-bank",
+      "reason": "Visitors use the pullout by the gate. Esri frames show separate road openings and canopy between each general marker and the creek. The historic atlas point is distinct from the catalog locator and does not establish a distinct bank. A verified dry approach at the historical marker would be needed before treating it as another access.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/places-to-go/wildlife-areas/abernathy-creek-wildlife-area-unit",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/53"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Two Forks wildlife-unit walk-in",
+      "state": "WA",
+      "region": "Lewis River system",
+      "status": "duplicate",
+      "matchedSpotId": "east-fork-two-forks-walk-in-bank",
+      "reason": "Arrive from Toenjes Road. The parking reference is the gate and small turnout in the existing bank record. No agency source located in this pass establishes a separate authorized bank approach.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/602",
+        "https://wdfw.wa.gov/sites/default/files/publications/02059/draft-wdfw02059.pdf#page=68"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Harry Gardner Park and Gardner wildlife bank",
+      "state": "WA",
+      "region": "Kalama and Cowlitz corridors",
+      "status": "duplicate",
+      "matchedSpotId": "toutle-harry-gardner-bank",
+      "reason": "The agency marker is north of the existing general area. The field inventory does not identify a second visitor entrance and supported stance. A separate route and bank on the WDFW land would require a manager map or current sign reference. The main park site is already cataloged.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/sites/default/files/publications/02059/draft-wdfw02059.pdf#page=68",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/632"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Fisher Island Wildlife Area Unit",
+      "state": "WA",
+      "region": "Lower Columbia west",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The WDFW wildlife-area plan says Fisher Island unit is reached only by boat. It supplies no approach by land from parking. A manager-approved connected land crossing would change the access screen.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/sites/default/files/publications/02059/draft-wdfw02059.pdf#page=68",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/631"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Nellie Corser Unit Duncan Creek loop",
+      "state": "WA",
+      "region": "Columbia Gorge",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The agency plan describes roadside parking near the end of pavement and a loop to the creek. Exact footing and access next to the falls remain unverified. Establish a legal keeper fishery in the specific tributary reach and a public dry bank accessible from the mapped path.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/places-to-go/wildlife-areas/nellie-corser-wildlife-area-unit",
+        "https://wdfw.wa.gov/sites/default/files/publications/02059/draft-wdfw02059.pdf#page=58"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Rose County Park on Penning Road",
+      "state": "WA",
+      "region": "Centralia and South Sound outer waters",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The identified lot serves the exercise loop. County maps and the WTA trail description have no identified route to a waterbody. Only a specific fishing water and manager-documented connecting approach would warrant reopening the lead.",
+      "sourceUrls": [
+        "https://lewiscountywa.gov/departments/parks-recreation/parks-venues/",
+        "https://lewiscountywa.gov/media/documents/LC_Parks_PROS_Plan_FINAL_2022_05_08.pdf#page=41",
+        "https://www.wta.org/go-hiking/hikes/rose-park"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Rogers Landing Paddle Access",
+      "state": "OR",
+      "region": "or-west-metro",
+      "status": "duplicate",
+      "matchedSpotId": "or-rogers-bank",
+      "reason": "The OSIP 2024 frame shows the east passenger stalls, an open gravel path, and the beach between wooded edges. The new-to-this-ledger marker is about 13 meters from the current fishing pin. The mixed-use beach relies on anglers staying clear of active launching. The opposite wooded margin has no separately supported route.",
+      "sourceUrls": [
+        "https://www.yamhillcounty.gov/facilities/facility/details/Rogers-Landing-15",
+        "https://www.yamhillcounty.gov/AgendaCenter/ViewFile/Minutes/_10182023-61#page=2",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1770"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Corvallis Willamette Park Goodnight Avenue bank",
+      "state": "OR",
+      "region": "or-linn-benton",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The park drive and adjacent parking are visible. The summer image shows a path toward the river beside the picnic clearing. Dense tree cover hides the final waterside footing on either side. The bare bar across the side channel is separated by water. The road screen to the Goodnight Avenue approach is 125 minutes. Identify a particular city-maintained descent and dry casting stance at ordinary flow, then verify legal parking, rules, and a supported keeper assessment for that exact bank.",
+      "sourceUrls": [
+        "https://www.corvallisoregon.gov/parksrec/page/willamette-park-natural-area",
+        "https://willamettewatertrail.org/map/willamette-park/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1786"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Corvallis Willamette Boat Landing at Crystal Lake Sports Fields",
+      "state": "OR",
+      "region": "or-linn-benton",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The lot serves the sports fields and boat ramp. The public trail description links the landing to Willamette Park. The road screen to the launch approach is 122 minutes. Identify public non-trailer parking and a dry route to a stance off the active ramp on the same bank. City or field evidence should resolve the edge concealed by trees.",
+      "sourceUrls": [
+        "https://www.corvallisoregon.gov/parksrec/page/willamette-boat-landing",
+        "https://willamettewatertrail.org/map/crystal-lake-boat-ramp/",
+        "https://www.corvallisoregon.gov/parksrec/page/willamette-park-natural-area"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Nichols Basin Wylde Wind & Water summer-camp marker",
+      "state": "OR",
+      "region": "or-gorge-east",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The west approach uses the paved waterfront path and beach served by the cataloged lot. The eastern narrow spit has work vehicles and paved access, with no second permitted fishing path established in this review. A manager map identifying a separate public east-side casting stance and route would warrant fresh screening.",
+      "sourceUrls": [
+        "https://portofhoodriver.specialdistrict.org/waterfront",
+        "https://cityofhoodriver.gov/wp-content/uploads/Meetings/06-23-2025-URA-Packet.pdf#page=5",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1676"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Cook Creek Put-in",
+      "state": "OR",
+      "region": "or-north-coast",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The 2024 aerial shows a gravel road junction and a bridge. Woodland obscures both banks and there is no visible designated passenger lot. The no-traffic estimate to the mapped road is 152 minutes. Any independent bank needs an authorized passenger approach and a road screen to that actual lot within 150 minutes. A search index surfaced Cook Creek Road bridge work. The directly retrieved state road table did not list Cook Creek Road, leaving the exact work location and current driving access open.",
+      "sourceUrls": [
+        "https://www.oregon.gov/ODF/Recreation/Pages/RoadClosure.aspx",
+        "https://tillamookcoast.com/wp-content/uploads/2024/07/water-guide-book-nehalem.pdf#page=11",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1792"
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Packsaddle Park launch margins",
+      "state": "OR",
+      "region": "or-mid-willamette",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The OSIP frame shows a highway turn-in, gravel maneuvering area, and the primitive launch. The bank is broken by brush on one side and woody debris on the other. The route to the park approach was 115 minutes. Locate the current official marker and a dry bank on the legal side outside launch traffic. Omit standing coordinates until the rule can be applied to an exact location.",
+      "sourceUrls": [
+        "https://www.youtube.com/watch?v=Jz35Q81z_9w",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/340"
+      ],
+      "checkedAt": "2026-12-14"
     }
   ],
   "researchReports": [
@@ -12391,9 +12598,10 @@
     "docs/research/2026-12-12-research-refresh.md",
     "docs/research/2026-12-12-omissions.md",
     "docs/research/2026-12-13-oregon-access.md",
-    "docs/research/2026-12-13-washington-access.md"
+    "docs/research/2026-12-13-washington-access.md",
+    "docs/research/2026-12-14-research-refresh.md"
   ],
-  "latestUpdateAt": "2026-12-13",
+  "latestUpdateAt": "2026-12-14",
   "latestAccessFollowup": {
     "checkedAt": "2026-12-13",
     "previousLedger": "data/coverage-omissions-2026-12-12.json",
@@ -12418,7 +12626,7 @@
     "inventoryBandLeads": 106,
     "note": "Historical counts above describe the October audit. The new ledger separates mapped accesses from deferred facility leads and farther road estimates."
   },
-  "latestResearchRefresh": {
+  "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
     "ledger": "data/research-refresh-2026-12-12.json",
@@ -13216,7 +13424,27 @@
     },
     "currentCandidateDecisionRows": 994
   },
-  "latestOmissionsReview": {
+  "latestResearchRefresh": {
+    "checkedAt": "2026-12-14",
+    "report": "docs/research/2026-12-14-research-refresh.md",
+    "ledger": "data/research-refresh-2026-12-14.json",
+    "totalLocations": 440,
+    "addedIds": [
+      "timber-linn-lake-north-bank"
+    ],
+    "dispositionsByState": {
+      "WA": {
+        "unresolved": 178,
+        "changed": 7
+      },
+      "OR": {
+        "changed": 44,
+        "unresolved": 210,
+        "added": 1
+      }
+    }
+  },
+  "previousOmissionsReview": {
     "checkedAt": "2026-12-12",
     "researchBase": "959e2912f190d4c64885231b6d36b4a77d05dbe3",
     "addedIds": [
@@ -13274,5 +13502,55 @@
       }
     },
     "searchOutcomes": "Zero matching rows describe a completed search in its named source and scope. Unresolved leads have a candidate location and a specific open evidence question."
+  },
+  "latestOmissionsReview": {
+    "checkedAt": "2026-12-14",
+    "researchBase": "5b6a388e78f0b84449f3357c422edb36d4c49d15",
+    "startingLocationCount": 439,
+    "totalLocations": 440,
+    "report": "docs/research/2026-12-14-research-refresh.md",
+    "ledger": "data/coverage-omissions-2026-12-14.json",
+    "addedIds": [
+      "timber-linn-lake-north-bank"
+    ],
+    "focusedLeadCounts": {
+      "WA": {
+        "startingCatalog": 185,
+        "liveActive": 119,
+        "priorFollowup": {
+          "duplicate": 2,
+          "included": 16,
+          "unresolved": 29
+        },
+        "focusedLeadReview": {
+          "duplicate": 3,
+          "excluded": 2,
+          "unresolved": 3
+        }
+      },
+      "OR": {
+        "startingCatalog": 254,
+        "liveActive": 165,
+        "priorFollowup": {
+          "included": 7,
+          "open-inventory-question": 1,
+          "unresolved": 24
+        },
+        "focusedLeadReview": {
+          "duplicate": 1,
+          "excluded": 1,
+          "unresolved": 4
+        }
+      }
+    }
+  },
+  "latestAlbanyReview": {
+    "checkedAt": "2026-12-14",
+    "addedIds": [
+      "timber-linn-lake-north-bank"
+    ],
+    "source": "data/research-refresh-2026-12-14.json",
+    "priorCount": 439,
+    "totalLocations": 440
   }
 }

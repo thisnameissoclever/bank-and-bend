@@ -58,8 +58,8 @@
     "allMissingPinsExplained": true,
     "report": "docs/research/2026-11-01-access-and-score-update.md"
   },
-  "currentCorpusCount": 416,
-  "latestResearchRefresh": {
+  "currentCorpusCount": 440,
+  "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
     "ledger": "data/research-refresh-2026-12-12.json",
@@ -1786,6 +1786,26 @@
     },
     "freshVisualAccessCount": 416
   },
+  "latestResearchRefresh": {
+    "checkedAt": "2026-12-14",
+    "report": "docs/research/2026-12-14-research-refresh.md",
+    "ledger": "data/research-refresh-2026-12-14.json",
+    "totalLocations": 440,
+    "addedIds": [
+      "timber-linn-lake-north-bank"
+    ],
+    "dispositionsByState": {
+      "WA": {
+        "unresolved": 178,
+        "changed": 7
+      },
+      "OR": {
+        "changed": 44,
+        "unresolved": 210,
+        "added": 1
+      }
+    }
+  },
   "latestExpansion": {
     "checkedAt": "2026-11-15",
     "report": "docs/research/2026-11-15-expansion.md",
@@ -2957,6 +2977,44 @@
     ]
   },
   "currentCorpusSummary": {
+    "assessedAt": "2026-12-14",
+    "count": 440,
+    "statusCounts": {
+      "supported": 322,
+      "unresolved": 102,
+      "blocked": 16
+    },
+    "sourceAvailabilityByState": {
+      "WA": {
+        "active": 120,
+        "inactive": 65
+      },
+      "OR": {
+        "active": 167,
+        "inactive": 88
+      }
+    },
+    "recordedVisualReviewCount": 440,
+    "missingParking": 129,
+    "missingFishing": 150,
+    "allMissingPinsExplained": true,
+    "additions": {
+      "count": 1,
+      "active": 1,
+      "inactive": 0
+    },
+    "effectiveAvailabilityByState": {
+      "WA": {
+        "active": 119,
+        "inactive": 66
+      },
+      "OR": {
+        "active": 166,
+        "inactive": 89
+      }
+    }
+  },
+  "previousCorpusSummary": {
     "assessedAt": "2026-12-13",
     "count": 439,
     "statusCounts": {
@@ -2983,5 +3041,11 @@
       "active": 3,
       "inactive": 20
     }
+  },
+  "latestAlbanyReview": {
+    "checkedAt": "2026-12-14",
+    "spotId": "timber-linn-lake-north-bank",
+    "summary": "Take the park driveway on the north side of the lake to the fishing lot. From the lake-facing row, cross the narrow grass strip to the gravel bank.",
+    "evidence": "data/research-refresh-2026-12-14.json"
   }
 }
