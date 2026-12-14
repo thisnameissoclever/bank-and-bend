@@ -22,7 +22,28 @@ Keep weekly research schedules pointed at the authoritative deployment and use t
 ## Apply a shared availability proposal
 
 1. Read `/api/availability` for each affected spot's current revision. Use `0` for a spot with no override. Commit the reviewed `data/availability-proposals-YYYY-MM-DD.json` file with each spot's exact ID, expected revision, reason, dates, and sources. Publish any prerequisite corpus correction before restoring an access. For a pause before a dated closure reaches the live corpus, follow the [closure procedure](ACCESS.md#application-behavior).
-2. Check the Bank & Bend Supabase connector in T3 Code first. Verify the target project and read the affected revisions. For connector writes, run the reviewed commit’s validation and dry run in `scripts/availability-maintenance.ts` against those records. Apply the validated changes in one transaction. Lock the affected rows, check revisions again, leave identical payloads alone, and roll back on any conflict. Record the maintenance actor, timestamp, and change ID on each changed row and its matching audit entry. Continue with the readback below.
+2. Check the Bank & Bend Supabase connector in T3 Code first. Verify the project and read the affected rows. Use the reviewed commit and its locked dependencies for either procedure below.
+
+   **Project connector.** For existing overrides, use `execute_sql` to select `spot_id, revision, payload` from `public.availability_overrides` for the proposed IDs. Save the result array in a private JSON file outside the checkout. Keep `payload` as JSON text. Run the following from the clean repository root with Node 22. Replace the date and snapshot path. The example prints the dry run and the validated records.
+
+   ```sh
+   node --experimental-strip-types --input-type=module -e '
+   import { readFileSync } from "node:fs"
+   import { validateAvailabilityProposal, processAvailabilityProposal } from "./scripts/availability-maintenance.ts"
+   const read = path => JSON.parse(readFileSync(path, "utf8"))
+   const records = validateAvailabilityProposal(read(process.argv[1]), read("data/spots.json"))
+   const rows = read(process.argv[2])
+   const lookup = async (_, [id]) => {
+     const found = rows.filter(row => row.spot_id === id)
+     if (found.length !== 1) throw Error("Check the snapshot for " + id)
+     return found
+   }
+   const preview = await processAvailabilityProposal(lookup, records, false)
+   console.log(JSON.stringify({preview, records}))
+   ' data/availability-proposals-YYYY-MM-DD.json /private/path/rows.json
+   ```
+
+   Review the preview. Use one `execute_sql` call with a PostgreSQL `DO` block for the entire batch. Pass the validated records as data. Lock existing rows in ID order with `FOR UPDATE`. Follow the checks in `processAvailabilityProposal` and the update, audit insert, and readback in `writeAvailability`. Use the same maintenance actor, timestamp, and unique change ID for each update and its audit entry. Raise an exception on any mismatch so the whole batch rolls back. Continue at step 5. Use the command line procedure for new rows or when the connector cannot perform the transaction.
 
    For the command line option, open the trusted deployment operator shell or task. Check out the reviewed commit and install the locked dependencies. Use the existing secret configuration for the target database to supply `SUPABASE_DATABASE_URL` to the process. The command uses a verified TLS connection and records the operator maintenance actor. Browser sign-in is unnecessary.
 3. For the command line option, dry-run the named proposal, then explicitly apply it after checking the current revisions in the output. Substitute the reviewed file's date in both commands.
