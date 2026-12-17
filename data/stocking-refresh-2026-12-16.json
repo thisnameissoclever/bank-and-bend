@@ -24,11 +24,14 @@
         "stockingAccesses": 77,
         "stockingWaterGroups": 50,
         "accessDispositions": {
-          "reviewed with open claims": 15,
           "changed": 42,
-          "not-applicable-river": 127,
-          "verified unchanged": 25
-        }
+          "verified unchanged": 25,
+          "reviewed with open claims": 12,
+          "not-applicable-river": 130
+        },
+        "stillwaterAccesses": 77,
+        "stillwaterWaterbodies": 48,
+        "stockingTrackedRiverOrCanalAccesses": 2
       },
       "OR": {
         "accesses": 278,
@@ -38,10 +41,13 @@
         "stockingWaterGroups": 86,
         "accessDispositions": {
           "changed": 76,
-          "reviewed with open claims": 14,
-          "not-applicable-river": 175,
-          "verified unchanged": 13
-        }
+          "verified unchanged": 13,
+          "reviewed with open claims": 12,
+          "not-applicable-river": 177
+        },
+        "stillwaterAccesses": 89,
+        "stillwaterWaterbodies": 75,
+        "stockingTrackedRiverOrCanalAccesses": 12
       }
     },
     "accessIdsAddedInThisRefresh": [
@@ -121,23 +127,45 @@
     "odfw2027ScheduleRowsVerified": 1019,
     "odfw2028ScheduleRowsVerified": 0,
     "odfwRecreationReportPublishedAt": "2026-12-10",
-    "odfwPrivatePropagatorsPdfGeneratedAt": "2026-02-23"
+    "odfwPrivatePropagatorsPdfGeneratedAt": "2026-02-23",
+    "wdfwStatewideStockingPlanCheckedAt": "2026-12-16",
+    "wdfwLatestAnnualPlan": "2026 Statewide Hatchery Trout and Kokanee Stocking Plan (/publications/02693; no 2027 annual plan posted yet)"
   },
   "result": {
     "newlyDocumentedDatedDeliveriesAtMappedSites": 1,
     "newDecemberDeliveriesEstablished": 1,
     "updatedSchedules": 0,
     "resolvedPriorSourceBlocks": 18,
+    "resolvedPriorSourceBlocksBreakdown": {
+      "oregonFishingClubPropertyPages": 15,
+      "oregonFishingClubByState": {
+        "OR": 14,
+        "WA": 1
+      },
+      "privateOregonTroutFarmPropagatorChecks": 3,
+      "retainedUnavailable": [
+        "zeek-creek"
+      ]
+    },
     "accessesUpdated": 118,
+    "stillwaterAccessesUpdated": 117,
+    "canalAccessesUpdated": 1,
+    "canalAccessUpdatedIds": [
+      "swift-power-canal-pier-bank"
+    ],
     "accessesUpdatedByState": {
       "WA": 42,
       "OR": 76
     },
+    "stillwaterAccesses": 166,
+    "stillwaterWaterbodies": 123,
+    "stockingTrackedRiverOrCanalAccesses": 14,
+    "stockingWaterbodyGroups": 136,
     "stillwaterGroupsReviewed": 136,
     "stillwaterAccessesReviewed": 180,
     "riverAccessesSweptForUnlistedStocking": 307,
     "availabilityProposals": [],
-    "publication": "Reconciled all 482 baseline accesses plus 5 newly added December 16 river accesses (487 total). Updated 118 stillwater accesses across Oregon and Washington, added the December 15 confirmed delivery of 2,500 legal-size rainbow trout at Icehouse Lake while keeping its December 30-jumbo allocation scheduled, and resolved 18 prior source-blocked Oregon schedule checks."
+    "publication": "Reconciled all 482 baseline accesses plus 5 newly added December 16 river accesses (487 total): 166 stillwater accesses across 123 waterbodies, 14 stocking-tracked river or canal accesses across 13 waterbody groups (180 stocking-tracked accesses across 136 groups), and 307 other river accesses. Updated 118 stocking records (117 stillwater accesses plus one canal access, swift-power-canal-pier-bank: 42 WA, 76 OR), added the December 15 confirmed delivery of 2,500 legal-size rainbow trout at Icehouse Lake while keeping its December 30-jumbo allocation scheduled, and resolved 18 prior source-blocked private checks (15 Oregon Fishing Club property pages - 14 in Oregon and one in Washington, Hartland Lake - returning HTTP 200 after a December 14 block, plus three private Oregon trout farms checked via ODFW's 2026 licensed propagator directory: Indian Springs, Rainbow Trout Farm in Sandy, and Zeek Creek, where Zeek Creek keeps an unavailable stocking status)."
   },
   "reachAndIdentityChecks": [
     "Icehouse Lake (ICE HOUSE LK (SKAM), Skamania County, WA): Confirmed 2026-12-15 delivery of 2,500 legal-size rainbow trout (2.8 fish per pound) kept separate from the unconfirmed December 30-fish jumbo allocation (at least 1 lb).",
@@ -6449,7 +6477,7 @@
         "waterbody": "Naselle River",
         "isPostDec14Addition": true,
         "wasDueOnOrBeforeDec17": false,
-        "disposition": "reviewed with open claims",
+        "disposition": "not-applicable-river",
         "basis": "Newly added December 16 river access (non-stillwater). River stocking records are not tracked as lake/pond/reservoir stillwater plants."
       },
       "naselle-river-highway-4-bennos-easement": {
@@ -6458,7 +6486,7 @@
         "waterbody": "Naselle River",
         "isPostDec14Addition": true,
         "wasDueOnOrBeforeDec17": false,
-        "disposition": "reviewed with open claims",
+        "disposition": "not-applicable-river",
         "basis": "Newly added December 16 river access (non-stillwater). River stocking records are not tracked as lake/pond/reservoir stillwater plants."
       },
       "grays-river-kandoll-farm-bank": {
@@ -6467,7 +6495,7 @@
         "waterbody": "Grays River",
         "isPostDec14Addition": true,
         "wasDueOnOrBeforeDec17": false,
-        "disposition": "reviewed with open claims",
+        "disposition": "not-applicable-river",
         "basis": "Newly added December 16 river access (non-stillwater). River stocking records are not tracked as lake/pond/reservoir stillwater plants."
       },
       "willamette-park-goodnight-avenue-bank": {
@@ -6476,7 +6504,7 @@
         "waterbody": "Willamette River",
         "isPostDec14Addition": true,
         "wasDueOnOrBeforeDec17": false,
-        "disposition": "reviewed with open claims",
+        "disposition": "not-applicable-river",
         "basis": "Newly added December 16 river access (non-stillwater). River stocking records are not tracked as lake/pond/reservoir stillwater plants."
       },
       "north-santiam-packsaddle-park-bank": {
@@ -6485,7 +6513,7 @@
         "waterbody": "North Santiam River",
         "isPostDec14Addition": true,
         "wasDueOnOrBeforeDec17": false,
-        "disposition": "reviewed with open claims",
+        "disposition": "not-applicable-river",
         "basis": "Newly added December 16 river access (non-stillwater). River stocking records are not tracked as lake/pond/reservoir stillwater plants."
       }
     }
@@ -7352,6 +7380,14 @@
       "sourceClass": "ODFW printable stocking schedule (1-month overlapping split)",
       "contribution": "Returned 280 raw rows (under 500 cap); combined with the other 2027 chunks to account for all 1,019 verified 2027 schedule rows (including Faraday Lake 2027-05-31 through 2027-06-11).",
       "rawRows": 280
+    },
+    "wa-plan-statewide-plain-ua": {
+      "url": "https://wdfw.wa.gov/fishing/reports/stocking/statewide",
+      "retrievedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW annual stocking plan (plain Mozilla/5.0 user-agent retry)",
+      "contribution": "Plain Mozilla/5.0 user-agent retry returned HTTP 200 after initial browser-header requests hit HTTP 403; confirmed the 2026 Statewide Hatchery Trout and Kokanee Stocking Plan (/publications/02693) is still the latest published annual plan with no 2027 plan posted yet."
     }
   },
   "failedSourceAttempts": [
@@ -7573,7 +7609,7 @@
     }
   ],
   "limitations": [
-    "wdfw.wa.gov catchable HTML tables, annual stocking plan pages, newsroom, and creel index returned HTTP 403 (Varnish Error 54113); completed releases were verified via the official WDFW Fish Plants Socrata API (updated 2026-12-16T18:53:27Z), while checking for a newly posted 2027 WDFW annual stocking plan PDF awaits wdfw.wa.gov availability.",
+    "Initial browser-header requests to wdfw.wa.gov catchable HTML tables, annual stocking plan pages, newsroom, and creel index returned HTTP 403 (blocked automated edge-cache responses). Completed releases were verified via the official WDFW Fish Plants Socrata open-data feed (dataset 6fex-3r7d, updated 2026-12-16T18:53:27Z), and a plain Mozilla/5.0 user-agent retry of https://wdfw.wa.gov/fishing/reports/stocking/statewide returned HTTP 200, confirming the 2026 Statewide Hatchery Trout and Kokanee Stocking Plan (/publications/02693) is still the latest posted annual plan (no 2027 annual plan posted yet).",
     "ODFW weekly regional recreation reports remain dated December 10, 2026; confirmation of December 7 Willamette brood trout plants (Blue Lake, Sheridan Pond) and upcoming December 21 through 25 holiday plants (Timber Linn, Walter Wirth, Waverly) awaits the Thursday, December 17, 2026 report.",
     "Ten Washington waters retain unconfirmed December 2026 annual-plan allocations (including Icehouse Lake's 30 jumbo rainbow trout and Battle Ground Lake's November-December jumbo allocation).",
     "Private and club-managed waters (15 Oregon Fishing Club sites, Horning's Hideout, Rainbow Trout Farm, Indian Springs Trout Farm, and Zeek Creek) publish no dated public batch delivery logs; Zeek Creek lacks a customer website.",

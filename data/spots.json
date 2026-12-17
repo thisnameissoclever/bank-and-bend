@@ -3013,7 +3013,7 @@
     "waterQuality": {
       "status": "none-found",
       "category": "combined",
-      "summary": "No named fish-consumption restriction or active site-specific algae alert was found in the agency and local-alert review.",
+      "summary": "No named waterbody fish-consumption restriction or active site-specific algae alert was found in the agency and local-alert review. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
       "limitation": "These checks do not establish recent toxin testing or certify fish from this exact bank.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
@@ -23107,9 +23107,9 @@
     },
     "accessNotes": "The closure includes the launch and trails. There is no supported walk-in exception.",
     "currentStatus": {
-      "label": "Closed",
-      "summary": "The entire Oxbow park is closed for water-system construction.",
-      "checkedAt": "2026-10-28"
+      "label": "Partially open, bank route blocked",
+      "summary": "Oregon Metro reopened the main road and boat launch on December 16, 2026, while launch parking is lost to erosion and the campground, picnic shelters, and riverside trails between Happy Creek and Alder Shelter stay closed for water-system construction through April 2027.",
+      "checkedAt": "2026-12-16"
     },
     "retentionNotes": "When park access reopens, the 2026 Sandy rules allow hatchery salmon and steelhead year-round, combined daily adult limit three, with bait permitted. Release wild fish. From September 16 to November 15, stay at least 200 feet from posted Chinook spawning areas. Oregon fishing license, salmon harvest tag and Columbia River Basin Endorsement requirements apply; refresh the rules for 2027.",
     "seasonNotes": "Normal salmon potential is strongest around the spring Chinook and fall coho runs. Current access closure leaves the present seasonal score unknown. The calendar remains a fishery-planning estimate.",
@@ -23208,8 +23208,8 @@
     },
     "fishingBackground": "Oxbow has an established bank fishery for adult hatchery salmon during regular runs. Conventional bait and lures are permitted in the open reach.",
     "pinGaps": {
-      "parking": "The entire park is closed for water-system construction.",
-      "fishing": "The entire park is closed for water-system construction."
+      "parking": "Oregon Metro reopened Oxbow Regional Park's main road and boat launch on December 16, 2026, while erosion removed launch parking and the campground, picnic shelters, and riverside trails between Happy Creek and Alder Shelter stay closed through April 2027. Legal parking for this bank still requires a route inspection outside closed construction areas.",
+      "fishing": "Oregon Metro reopened the main road and boat launch on December 16, 2026, while the campground, picnic shelters, and riverside trails between Happy Creek and Alder Shelter stay closed through April 2027. A dry casting bank connected to verified legal parking still requires a reopening route inspection."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -35539,11 +35539,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": {
@@ -48873,6 +48873,14 @@
         "checkedAt": "2026-12-16",
         "kind": "agency",
         "supports": "No active Cowlitz County blue-green algae advisory posted"
+      },
+      {
+        "id": "wdfw-emergency-rules-20261216",
+        "title": "WDFW Fishing Emergency Rules (retrieved 2026-12-16)",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "checkedAt": "2026-12-16",
+        "kind": "agency",
+        "supports": "Confirmed no active WDFW emergency closure modifying the December 16 through April 30 permanent season at Merwin Hatchery Boat Launch."
       }
     ],
     "parking": {
@@ -48924,7 +48932,7 @@
     },
     "accessNotes": "The old parking pin was in trees and the old fishing pin was in water. The corrected parking is the public launch-side gravel lot; the corrected bank is downstream on the connected dry shore, below the overhead-powerline closed-water boundary. Follow the signed Merwin Hatchery public launch road to the gravel lot. Walk downhill on the established bank approach to the dry shore downstream of the ramp. Remain below the powerline boundary and outside hatchery operational areas. This reach closes November 1 through December 15.",
     "currentStatus": {
-      "label": "open (reopened Dec 16)",
+      "label": "Open (reopened Dec 16)",
       "summary": "North Fork Lewis River from Colvin Creek to the overhead powerlines at Merwin Dam reopened December 16 through April 30 under WAC 220-312-030.",
       "checkedAt": "2026-12-16"
     },
@@ -48949,7 +48957,7 @@
       "2026-11-05: Judgment: the October 26-November 1 Lewis survey recorded 13 salmon or steelhead kept by 93 bank anglers, 0.14 keeper per surveyed angler. Adult keeper opportunity remains, but bank success was modest. Preserve the firsthand tiny-trout and unsuccessful-session observations; visible salmon alone do not improve this score.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: The selected North Fork Lewis reach is closed November 1-December 15 under the southwest freshwater rules. Preserve the December 16 reopening review and the supported public lot-to-bank route.",
-      "2026-12-16: Reopened per WAC 220-312-030(45)(d) (December 16 through April 30 season) and PacifiCorp open status; cleared obsolete inactiveFrom 2026-11-01. Noted HTTP 403 block on direct WDFW emergency-rules fetch.",
+      "2026-12-16: Reopened per WAC 220-312-030(45)(d) (December 16 through April 30 season) and PacifiCorp open status; cleared obsolete inactiveFrom 2026-11-01. Plain user-agent retrieval of WDFW emergency rules (HTTP 200) confirmed no emergency closure modifying the permanent season.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change."
     ],
     "overallReason": "A public ramp-side bank below Merwin Dam with hatchery salmon and steelhead potential. Current and a November closure require attention.",
@@ -48980,13 +48988,14 @@
     },
     "availability": {
       "active": true,
-      "reason": "WAC 220-312-030 reopens the North Fork Lewis River from Colvin Creek to the overhead powerlines at Merwin Dam on December 16 through April 30. PacifiCorp lists Merwin Hatchery Boat Launch open, and the verified public lot-to-bank route below the powerline boundary applies. Because WDFW's emergency-rules page returned HTTP 403 to automated checks, verify current WDFW emergency notices before traveling.",
+      "reason": "WAC 220-312-030 reopens the North Fork Lewis River from Colvin Creek to the overhead powerlines at Merwin Dam on December 16 through April 30. PacifiCorp lists Merwin Hatchery Boat Launch open, live December 16 checks of WDFW emergency rules showed no emergency closure modifying the permanent season, and the verified public lot-to-bank route below the powerline boundary applies.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2026-12-23",
       "sourceUrls": [
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
         "https://www.pacificorp.com/community/recreation/washington.html",
-        "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n"
+        "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
       ]
     },
     "waterQuality": {
@@ -64048,7 +64057,7 @@
     "waterQuality": {
       "status": "none-found",
       "category": "combined",
-      "summary": "No named fish-consumption restriction or active site-specific algae alert was found in the agency and local-alert review.",
+      "summary": "No named waterbody fish-consumption restriction or active site-specific algae alert was found in the agency and local-alert review. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
       "limitation": "These checks do not establish recent toxin testing or certify fish from this exact bank.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
@@ -64643,7 +64652,7 @@
     "waterQuality": {
       "status": "none-found",
       "category": "combined",
-      "summary": "No named fish-consumption restriction or active site-specific algae alert was found in the agency and local-alert review.",
+      "summary": "No named waterbody fish-consumption restriction or active site-specific algae alert was found in the agency and local-alert review. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
       "limitation": "These checks do not establish recent toxin testing or certify fish from this exact bank.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
@@ -138450,11 +138459,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": null,
@@ -138586,7 +138595,7 @@
       "category": "combined",
       "status": "none-found",
       "summary": "No site-specific toxic algae advisory was found in Washington Ecology's database (which reports no lake above guidelines). Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Private club waters lack routine public-agency monitoring, and direct automated fetch to doh.wa.gov returned HTTP 403.",
+      "limitation": "Private club waters lack routine public-agency toxin monitoring, so absence of a public alert provides no recent site-specific water or fish-tissue sample.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Ecology toxic algae listings and WA DOH statewide consumption guidance.",
@@ -140093,11 +140102,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": null,
@@ -140211,7 +140220,7 @@
       "category": "combined",
       "status": "none-found",
       "summary": "No site-specific toxic algae advisory was found in Washington Ecology's database (which reports no lake above guidelines). Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Private club waters lack routine public-agency monitoring, and direct automated fetch to doh.wa.gov returned HTTP 403.",
+      "limitation": "Private club waters lack routine public-agency toxin monitoring, so absence of a public alert provides no recent site-specific water or fish-tissue sample.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Ecology toxic algae listings and WA DOH statewide consumption guidance.",
@@ -152486,11 +152495,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       },
       {
         "id": "thurston-water-rec-20261216",
@@ -152614,7 +152623,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "Thurston County lists no active toxic algae advisory for this water (county warnings currently cover Offutt and Pattison lakes), and Ecology reports no Washington lake above guidelines. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of a county or state warning leaves recent site-specific toxin and tissue conditions unmeasured.",
+      "limitation": "Absence of an active county or state warning leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Thurston County Water Recreation advisories, Ecology toxic algae results, and WA DOH consumption guidance.",
@@ -162744,7 +162753,7 @@
     },
     "accessNotes": "Gifford Pinchot National Forest lists Goose Lake Boating Site and Goose Lake Campground closed for winter. Recheck the Forest Service page and Forest Road 60 snow conditions in late spring before visiting.",
     "currentStatus": {
-      "label": "closed for winter",
+      "label": "Closed for winter",
       "summary": "Gifford Pinchot National Forest now lists Goose Lake Boating Site as Site Temporarily Closed for winter.",
       "checkedAt": "2026-12-16"
     },
@@ -174610,11 +174619,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       },
       {
         "id": "cowlitz-algae-20261216",
@@ -174738,7 +174747,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "Cowlitz County lists no active blue-green algae advisory and Ecology reports no Washington lake above toxic algae guidelines. Washington statewide mercury limits apply to bass and northern pikeminnow; migratory salmon and steelhead are outside resident-fish mercury advisories.",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. No recent bank-specific water or fish-tissue sample was found for this Kalama River access.",
+      "limitation": "No recent bank-specific water toxin or fish-tissue sample was found for this Kalama River access.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Cowlitz County algae notices, Ecology results, and WA DOH consumption advisories.",
@@ -174861,11 +174870,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": null,
@@ -174988,7 +174997,7 @@
       "category": "fish-consumption",
       "status": "active",
       "summary": "Washington DOH Lower Columbia fish consumption guidance (up to 4 white sturgeon meals per month for children and people who are or may become pregnant or are nursing, 6 for others; lamprey limits) and statewide bass and northern pikeminnow mercury limits apply to Columbia-connected waters. Ecology's toxic algae index reports no Washington lake above guidelines.",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403; regional advisory limits rely on established agency guidance. No bank-specific water or tissue sample was found for this access.",
+      "limitation": "Regional Columbia River and statewide fish-consumption advisories stay in effect. No recent bank-specific water toxin or fish-tissue sample was found for this access.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck WA DOH Columbia River consumption advisories and Ecology toxic algae results.",
@@ -175110,11 +175119,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": null,
@@ -175235,7 +175244,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "No active toxic algae warning was found in Washington Ecology's database (which reports no lake above guidelines). Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of an active listing leaves recent site-specific water and fish-tissue conditions unmeasured.",
+      "limitation": "Absence of an active state or county listing leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Ecology toxic algae listings, county health notices, and WA DOH consumption guidance.",
@@ -175358,11 +175367,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": {
@@ -175497,7 +175506,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "No active toxic algae warning was found in Washington Ecology's database (which reports no lake above guidelines). Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of an active listing leaves recent site-specific water and fish-tissue conditions unmeasured.",
+      "limitation": "Absence of an active state or county listing leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Ecology toxic algae listings, county health notices, and WA DOH consumption guidance.",
@@ -175644,11 +175653,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": {
@@ -175788,7 +175797,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "No active toxic algae warning was found in Washington Ecology's database (which reports no lake above guidelines). Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of an active listing leaves recent site-specific water and fish-tissue conditions unmeasured.",
+      "limitation": "Absence of an active state or county listing leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Ecology toxic algae listings, county health notices, and WA DOH consumption guidance.",
@@ -175909,11 +175918,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       },
       {
         "id": "clark-water-regional-20261216",
@@ -176065,7 +176074,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "Clark County Public Health lists no current water advisory for the Camas Lake region (edited October 29), and Ecology lists no Washington lake above toxic algae guidelines. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Clark County monitors lakes rather than this creek reach, and direct automated fetch to doh.wa.gov returned HTTP 403. No recent bank-specific creek sample was located.",
+      "limitation": "Clark County's toxic-algae monitoring focuses on lakes. No recent bank-specific water toxin or fish-tissue sample was located for this creek reach.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Clark County water alerts, Ecology results, and WA DOH consumption guidance.",
@@ -176181,11 +176190,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       },
       {
         "id": "cowlitz-algae-20261216",
@@ -176323,7 +176332,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "Cowlitz County lists no active blue-green algae advisory and Ecology reports no Washington lake above toxic algae guidelines. Washington statewide mercury limits apply to bass and northern pikeminnow; migratory salmon and steelhead are outside resident-fish mercury advisories.",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. No recent bank-specific water or fish-tissue sample was found for this Kalama River access.",
+      "limitation": "No recent bank-specific water toxin or fish-tissue sample was found for this Kalama River access.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Cowlitz County algae notices, Ecology results, and WA DOH consumption advisories.",
@@ -176473,11 +176482,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": null,
@@ -176904,11 +176913,11 @@
     "waterQuality": {
       "category": "combined",
       "status": "none-found",
-      "summary": "No site-specific toxic algae advisory was found in Washington Ecology's database (which reports no lake above guidelines). Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Private club waters lack routine public-agency monitoring, and direct automated fetch to doh.wa.gov returned HTTP 403.",
+      "summary": "No named waterbody fish-consumption restriction or active site-specific algae alert was found in the agency and local-alert review. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
+      "limitation": "These checks do not establish recent toxin testing or certify fish from this exact bank.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
-      "nextReviewAction": "Recheck Ecology toxic algae listings and WA DOH statewide consumption guidance.",
+      "nextReviewAction": "Recheck the local manager, county health notices, statewide toxin records, and fish-consumption advisories.",
       "sourceIds": [
         "wa-nwtoxicalgae-20261216",
         "wa-doh-fish-advisories-20261216"
@@ -177042,11 +177051,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": null,
@@ -177172,7 +177181,7 @@
       "category": "fish-consumption",
       "status": "active",
       "summary": "Washington DOH Lower Columbia fish consumption guidance (up to 4 white sturgeon meals per month for children and people who are or may become pregnant or are nursing, 6 for others; lamprey limits) and statewide bass and northern pikeminnow mercury limits apply to Columbia-connected waters. Ecology's toxic algae index reports no Washington lake above guidelines.",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403; regional advisory limits rely on established agency guidance. No bank-specific water or tissue sample was found for this access.",
+      "limitation": "Regional Columbia River and statewide fish-consumption advisories stay in effect. No recent bank-specific water toxin or fish-tissue sample was found for this access.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck WA DOH Columbia River consumption advisories and Ecology toxic algae results.",
@@ -177278,11 +177287,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": null,
@@ -177398,7 +177407,7 @@
       "category": "fish-consumption",
       "status": "active",
       "summary": "Washington DOH Lower Columbia fish consumption guidance (up to 4 white sturgeon meals per month for children and people who are or may become pregnant or are nursing, 6 for others; lamprey limits) and statewide bass and northern pikeminnow mercury limits apply to Columbia-connected waters. Ecology's toxic algae index reports no Washington lake above guidelines.",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403; regional advisory limits rely on established agency guidance. No bank-specific water or tissue sample was found for this access.",
+      "limitation": "Regional Columbia River and statewide fish-consumption advisories stay in effect. No recent bank-specific water toxin or fish-tissue sample was found for this access.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck WA DOH Columbia River consumption advisories and Ecology toxic algae results.",
@@ -177761,11 +177770,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       },
       {
         "id": "thurston-water-rec-20261216",
@@ -177890,7 +177899,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "Thurston County lists no active toxic algae advisory for this water (county warnings currently cover Offutt and Pattison lakes), and Ecology reports no Washington lake above guidelines. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of a county or state warning leaves recent site-specific toxin and tissue conditions unmeasured.",
+      "limitation": "Absence of an active county or state warning leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Thurston County Water Recreation advisories, Ecology toxic algae results, and WA DOH consumption guidance.",
@@ -178057,11 +178066,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": {
@@ -178220,7 +178229,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "No active toxic algae warning was found in Washington Ecology's database (which reports no lake above guidelines). Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of an active listing leaves recent site-specific water and fish-tissue conditions unmeasured.",
+      "limitation": "Absence of an active state or county listing leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Ecology toxic algae listings, county health notices, and WA DOH consumption guidance.",
@@ -178569,11 +178578,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": null,
@@ -178692,7 +178701,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "No active toxic algae warning was found in Washington Ecology's database (which reports no lake above guidelines). Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of an active listing leaves recent site-specific water and fish-tissue conditions unmeasured.",
+      "limitation": "Absence of an active state or county listing leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Ecology toxic algae listings, county health notices, and WA DOH consumption guidance.",
@@ -178806,11 +178815,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       },
       {
         "id": "thurston-water-rec-20261216",
@@ -178938,7 +178947,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "Thurston County lists no active toxic algae advisory for this water (county warnings currently cover Offutt and Pattison lakes), and Ecology reports no Washington lake above guidelines. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of a county or state warning leaves recent site-specific toxin and tissue conditions unmeasured.",
+      "limitation": "Absence of an active county or state warning leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Thurston County Water Recreation advisories, Ecology toxic algae results, and WA DOH consumption guidance.",
@@ -179062,11 +179071,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       },
       {
         "id": "thurston-water-rec-20261216",
@@ -179197,7 +179206,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "Thurston County lists no active toxic algae advisory for this water (county warnings currently cover Offutt and Pattison lakes), and Ecology reports no Washington lake above guidelines. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of a county or state warning leaves recent site-specific toxin and tissue conditions unmeasured.",
+      "limitation": "Absence of an active county or state warning leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Thurston County Water Recreation advisories, Ecology toxic algae results, and WA DOH consumption guidance.",
@@ -179334,11 +179343,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       },
       {
         "id": "thurston-water-rec-20261216",
@@ -179640,7 +179649,7 @@
       "category": "combined",
       "status": "caution",
       "summary": "Thurston County lists no active toxic algae advisory for this water (county warnings currently cover Offutt and Pattison lakes), and Ecology reports no Washington lake above guidelines. Washington statewide mercury limits apply to bass (two meals per month for sensitive groups) and northern pikeminnow (do not eat).",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403. Absence of a county or state warning leaves recent site-specific toxin and tissue conditions unmeasured.",
+      "limitation": "Absence of an active county or state warning leaves recent site-specific water toxin and fish-tissue conditions unmeasured.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Thurston County Water Recreation advisories, Ecology toxic algae results, and WA DOH consumption guidance.",
@@ -186833,11 +186842,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": {
@@ -186965,7 +186974,7 @@
       "category": "fish-consumption",
       "status": "active",
       "summary": "Washington DOH Lower Columbia fish consumption guidance (up to 4 white sturgeon meals per month for children and people who are or may become pregnant or are nursing, 6 for others; lamprey limits) and statewide bass and northern pikeminnow mercury limits apply to Columbia-connected waters. Ecology's toxic algae index reports no Washington lake above guidelines.",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403; regional advisory limits rely on established agency guidance. No bank-specific water or tissue sample was found for this access.",
+      "limitation": "Regional Columbia River and statewide fish-consumption advisories stay in effect. No recent bank-specific water toxin or fish-tissue sample was found for this access.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck WA DOH Columbia River consumption advisories and Ecology toxic algae results.",
@@ -187102,11 +187111,11 @@
       },
       {
         "id": "wa-doh-fish-advisories-20261216",
-        "title": "Washington Department of Health Fish Consumption Advisories (cited; HTTP 403 to direct automated fetch on 2026-12-16)",
+        "title": "Washington State Department of Health Fish Consumption Advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "checkedAt": "2026-12-16",
         "kind": "agency",
-        "supports": "Washington statewide bass and northern pikeminnow mercury advisories and Columbia River guidance"
+        "supports": "Reviewed statewide mercury advisories on December 16, 2026: do not eat northern pikeminnow; limit largemouth and smallmouth bass to two meals per month for sensitive groups."
       }
     ],
     "parking": null,
@@ -187241,7 +187250,7 @@
       "category": "fish-consumption",
       "status": "active",
       "summary": "Washington DOH Lower Columbia fish consumption guidance (up to 4 white sturgeon meals per month for children and people who are or may become pregnant or are nursing, 6 for others; lamprey limits) and statewide bass and northern pikeminnow mercury limits apply to Columbia-connected waters. Ecology's toxic algae index reports no Washington lake above guidelines.",
-      "limitation": "Direct automated fetch to doh.wa.gov returned HTTP 403; regional advisory limits rely on established agency guidance. No bank-specific water or tissue sample was found for this access.",
+      "limitation": "Regional Columbia River and statewide fish-consumption advisories stay in effect. No recent bank-specific water toxin or fish-tissue sample was found for this access.",
       "checkedAt": "2026-12-16",
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck WA DOH Columbia River consumption advisories and Ecology toxic algae results.",

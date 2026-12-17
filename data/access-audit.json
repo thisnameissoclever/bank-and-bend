@@ -1843,14 +1843,14 @@
     "waterQualityDueRefreshed": 283,
     "dispositionsByState": {
       "WA": {
-        "changed": 159,
-        "unresolved": 45,
+        "changed": 160,
+        "unresolved": 44,
         "verified unchanged": 2,
         "added": 3
       },
       "OR": {
-        "changed": 228,
-        "unresolved": 48,
+        "changed": 233,
+        "unresolved": 43,
         "added": 2
       }
     }
@@ -3063,7 +3063,8 @@
       "active": 0,
       "inactive": 5
     },
-    "additionsSinceCount": 482
+    "additionsSinceCount": 482,
+    "pinCountingNote": "missingParking (159) and missingFishing (197) count listings with null coordinates. UI navigation disables directions through supportedPin() on 201 parking and 209 fishing entries because inactive unresolved or blocked listings retain verified pins that stay hidden while inactive."
   },
   "previousCorpusSummary": {
     "assessedAt": "2026-12-13",

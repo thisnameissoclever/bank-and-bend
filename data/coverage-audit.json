@@ -12652,6 +12652,50 @@
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1824"
       ],
       "auditRegion": "or-south"
+    },
+    {
+      "name": "Pigeon Springs",
+      "region": "Woodland · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 50 (Cedar Creek Wildlife Area) marks the site WebReady=0 and Launch=0 with 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/50?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Jenny Creek",
+      "region": "Woodland · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 51 (Cedar Creek Wildlife Area) marks the site WebReady=0 and Launch=0 with 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/51?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Bales Hole",
+      "region": "Klickitat County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 635 (formerly Mitchell) marks the site WebReady=0 and Launch=0 with 'No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/635?f=pjson"
+      ],
+      "auditRegion": "wa-east"
+    },
+    {
+      "name": "Bachman",
+      "region": "Skamania County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 646 marks the site WebReady=0 and Launch=0 as 'Defunct site. No longer valid due to change in early 1980s from fly fishing to other legal fishing methods.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/646?f=pjson"
+      ],
+      "auditRegion": "wa-east"
     }
   ],
   "researchReports": [
@@ -13548,14 +13592,14 @@
     ],
     "dispositionsByState": {
       "WA": {
-        "changed": 159,
-        "unresolved": 45,
+        "changed": 160,
+        "unresolved": 44,
         "verified unchanged": 2,
         "added": 3
       },
       "OR": {
-        "changed": 228,
-        "unresolved": 48,
+        "changed": 233,
+        "unresolved": 43,
         "added": 2
       }
     }
@@ -13642,7 +13686,7 @@
       "WA": {
         "unresolved": 12,
         "added": 3,
-        "excluded": 1
+        "excluded": 5
       },
       "OR": {
         "unresolved": 9,
@@ -13651,7 +13695,7 @@
       }
     },
     "unnamedQuestionsCount": 1,
-    "currentCandidateDecisionRows": 1015
+    "currentCandidateDecisionRows": 1019
   },
   "latestAlbanyReview": {
     "checkedAt": "2026-12-14",

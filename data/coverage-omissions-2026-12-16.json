@@ -16,7 +16,7 @@
         "revisitedLeads": {
           "unresolved": 12,
           "added": 3,
-          "excluded": 1
+          "excluded": 5
         }
       },
       "OR": {
@@ -289,13 +289,10 @@
       "passType": "Independent manager and shoreline search",
       "sourcesPlanned": "Oregon shoreline inventory, Portland parks, Lower Columbia Estuary Partnership, refuge and local trail maps",
       "sourcesCheckedCount": 6,
-      "leadsFound": [
-        "Astoria Sixth Street Riverwalk (unresolved)",
-        "Astoria Fourteenth Street Riverwalk (unresolved)"
-      ],
-      "zeroNewLeads": false,
+      "leadsFound": [],
+      "zeroNewLeads": true,
       "blockers": [],
-      "outcome": "Reconciled 2 lead(s) in this pass."
+      "outcome": "Zero new unmapped shore-fishing leads identified beyond the 482 existing catalog entries."
     },
     {
       "checkedAt": "2026-12-16",
@@ -471,13 +468,15 @@
       "leadsFound": [
         "Knappa Docks and tidal beach (unresolved)",
         "Lewis and Clark River County ramp (unresolved)",
-        "Condor Bridge and Jackson's Drift near Hebo (unresolved)"
+        "Condor Bridge and Jackson's Drift near Hebo (unresolved)",
+        "Astoria Sixth Street Riverwalk (unresolved)",
+        "Astoria Fourteenth Street Riverwalk (unresolved)"
       ],
       "zeroNewLeads": false,
       "blockers": [
         "https://www.tillamookcounty.gov/parks/page/boat-launches returned status 404 (HTTPError: HTTP Error 404: Not Found)"
       ],
-      "outcome": "Reconciled 3 lead(s) in this pass."
+      "outcome": "Reconciled 5 lead(s) in this pass."
     },
     {
       "checkedAt": "2026-12-16",
@@ -1503,7 +1502,7 @@
       "checkedAt": "2026-12-17T06:43:18.327408+00:00",
       "status": 200,
       "error": null,
-      "contribution": "Non-live Vancouver city-center OSRM road-time screening for 17 coverage candidates."
+      "contribution": "Non-live Vancouver city-center OSRM road-time screening for 17 coverage candidates (including initial WDFW GIS centroid for Naselle Hatchery at 46.37388, -123.72676: 129.81 minutes, 94.9 miles)."
     },
     {
       "url": "https://www.columbialandtrust.org/visit-kandoll-farm/",
@@ -1644,11 +1643,18 @@
       "status": 200,
       "error": null,
       "contribution": "Centered zoom imagery export (Esri World Imagery, 900x680) visually opened to confirm Kandoll Farm gravel parking turnout."
+    },
+    {
+      "url": "https://router.project-osrm.org/table/v1/driving/-122.6615,45.6387;-123.754016,46.372621;-123.649479,46.327839?sources=0&destinations=1;2&annotations=duration,distance",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Exact OSRM road screen from Vancouver center to geocoded Naselle Hatchery turnout (133.28 minutes, 96.9 miles) and Grays River Kandoll Farm turnout (116.47 minutes, 86.9 miles)."
     }
   ],
   "sourceRetrievalSummary": {
-    "total": 156,
-    "http200": 145,
+    "total": 157,
+    "http200": 146,
     "http403": 3,
     "http404": 6,
     "otherOrError": 2
@@ -1899,7 +1905,7 @@
       "leadGroup": "2026-12-14-followup-or",
       "name": "Astoria Sixth Street Riverwalk",
       "state": "OR",
-      "corridor": "or-portland-columbia",
+      "corridor": "or-north-coast",
       "disposition": "unresolved",
       "matchedSpotId": null,
       "relatedSpotIds": [],
@@ -1916,7 +1922,7 @@
       "leadGroup": "2026-12-14-followup-or",
       "name": "Astoria Fourteenth Street Riverwalk",
       "state": "OR",
-      "corridor": "or-portland-columbia",
+      "corridor": "or-north-coast",
       "disposition": "unresolved",
       "matchedSpotId": null,
       "relatedSpotIds": [],
@@ -1941,7 +1947,7 @@
       "relatedSpotIds": [
         "naselle-river-highway-4-bennos-easement"
       ],
-      "establishedFacts": "WDFW October 16, 2026 news release confirms Naselle Hatchery (270 North Valley Road; 46.372621, -123.754016; OSRM 133.28 minutes; 6.21 miles outside old hull) reopened to public fishing with signs posted for parking and designated pedestrian access. WDFW emergency rule reopens the river effective December 16, 2026.",
+      "establishedFacts": "WDFW October 16, 2026 news release confirms Naselle Hatchery (270 North Valley Road; geocoded entrance 46.372621, -123.754016; exact OSRM 133.28 minutes / 96.9 miles; initial WDFW GIS centroid 46.37388, -123.72676 screened at 129.81 minutes / 94.9 miles; 6.21 miles outside old hull) reopened to public fishing with signs posted for parking and designated pedestrian access. WDFW emergency rule reopens the river effective December 16, 2026.",
       "missingForMapInclusion": null,
       "boatLaunchMarginCheck": "No public boat launch; WDFW warns boaters of new river diversion structures near the hatchery.",
       "sourcesChecked": [
@@ -2200,23 +2206,83 @@
     },
     {
       "leadGroup": "2026-12-16-new-discovery",
-      "name": "WDFW Non-Fishing or Defunct GIS Records (Pigeon Springs OID 50, Jenny Creek OID 51, Leidl N OID 604, Bales Hole OID 635, Bachman OID 646)",
+      "name": "Pigeon Springs (WDFW OID 50)",
       "state": "WA",
-      "corridor": "Clark local waters and Columbia Gorge",
+      "corridor": "Clark local waters",
       "disposition": "excluded",
       "matchedSpotId": null,
       "relatedSpotIds": [],
-      "establishedFacts": "WDFW LocatorsWM explicitly flags OIDs 50, 51, 604, and 635 with 'No fishing or boating facility' (WebReady=0, Launch=0) and OID 646 as 'Defunct site. No longer valid due to change in early 1980s'. Leidl N (and nearby Leidl OID 263 at 162.3 min and Stinson Flat OID 266 at 169.7 min) also sit beyond the 150-minute road screen.",
-      "missingForMapInclusion": "Excluded by WDFW's own non-fishing or defunct site designations (and road-screen distance for the upper Klickitat entries).",
-      "boatLaunchMarginCheck": "None of these five records has an active boat launch.",
+      "establishedFacts": "WDFW LocatorsWM ObjectID 50 (FacilityID 30056, Clark County) flags Pigeon Springs on Cedar Creek Wildlife Area with WebReady=0, Launch=0, and 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "missingForMapInclusion": "Excluded by WDFW's own non-fishing facility designation.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
       "sourcesChecked": [
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/50?f=pjson",
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/51?f=pjson",
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/604?f=pjson",
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/635?f=pjson",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/50?f=pjson"
+      ],
+      "imageryNotes": "Not required for agency-designated non-fishing records."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Jenny Creek (WDFW OID 51)",
+      "state": "WA",
+      "corridor": "Clark local waters",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 51 (FacilityID 30057, Clark County) flags Jenny Creek on Cedar Creek Wildlife Area with WebReady=0, Launch=0, and 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "missingForMapInclusion": "Excluded by WDFW's own non-fishing facility designation.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/51?f=pjson"
+      ],
+      "imageryNotes": "Not required for agency-designated non-fishing records."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Leidl N (WDFW OID 604)",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 604 (FacilityID 30695, Klickitat County) flags Leidl N with WebReady=0, Launch=0, and 'No fishing or boating facility.' Nearby Klickitat Leidl (OID 263, 162.3 minutes) and Stinson Flat (OID 266, 169.7 minutes) also sit beyond the 150-minute road screen and are already excluded in data/coverage-audit.json.",
+      "missingForMapInclusion": "Excluded by WDFW's non-fishing designation and 150-minute road screen.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/604?f=pjson"
+      ],
+      "imageryNotes": "Not required for agency-designated non-fishing records."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Bales Hole (WDFW OID 635)",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 635 (FacilityID 30935, Klickitat County, formerly Mitchell) flags Bales Hole with WebReady=0, Launch=0, and 'No fishing or boating facility.'",
+      "missingForMapInclusion": "Excluded by WDFW's own non-fishing facility designation.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/635?f=pjson"
+      ],
+      "imageryNotes": "Not required for agency-designated non-fishing records."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Bachman (WDFW OID 646)",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 646 (FacilityID 30958, Skamania County) flags Bachman with WebReady=0, Launch=0, and 'Defunct site. No longer valid due to change in early 1980s from fly fishing to other legal fishing methods.'",
+      "missingForMapInclusion": "Excluded by WDFW's own defunct-site designation.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/646?f=pjson"
       ],
-      "imageryNotes": "Not required for agency-designated defunct or non-fishing records."
+      "imageryNotes": "Not required for agency-designated defunct records."
     }
   ],
   "addedSpots": [
@@ -2363,6 +2429,50 @@
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1824"
       ],
       "auditRegion": "or-south"
+    },
+    {
+      "name": "Pigeon Springs",
+      "region": "Woodland · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 50 (Cedar Creek Wildlife Area) marks the site WebReady=0 and Launch=0 with 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/50?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Jenny Creek",
+      "region": "Woodland · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 51 (Cedar Creek Wildlife Area) marks the site WebReady=0 and Launch=0 with 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/51?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Bales Hole",
+      "region": "Klickitat County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 635 (formerly Mitchell) marks the site WebReady=0 and Launch=0 with 'No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/635?f=pjson"
+      ],
+      "auditRegion": "wa-east"
+    },
+    {
+      "name": "Bachman",
+      "region": "Skamania County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 646 marks the site WebReady=0 and Launch=0 as 'Defunct site. No longer valid due to change in early 1980s from fly fishing to other legal fishing methods.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/646?f=pjson"
+      ],
+      "auditRegion": "wa-east"
     }
   ]
 }
