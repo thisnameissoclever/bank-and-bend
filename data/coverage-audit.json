@@ -12579,6 +12579,181 @@
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/340"
       ],
       "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Naselle River · Naselle Hatchery signed fishing area",
+      "region": "Naselle · Pacific County",
+      "status": "added",
+      "matchedSpotId": "naselle-river-hatchery-signed-bank",
+      "reason": "WDFW reopened Naselle Hatchery to public fishing on October 16, 2026 with posted parking and pedestrian signs during Phase 2 reconstruction. Listed as an inactive general-area fishery pending on-site confirmation of shifting construction boundaries.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/newsroom/news-release/anglers-asked-respect-construction-boundaries-naselle-hatchery",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Naselle River · Highway 4 Bennos Easement",
+      "region": "Naselle · Pacific County",
+      "status": "added",
+      "matchedSpotId": "naselle-river-highway-4-bennos-easement",
+      "reason": "WDFW water-access GIS documents a public north-bank fishing easement running downriver from the Highway 4 bridge within a 25-foot strip on private property, corroborated by 2025 angler reports. Listed as an inactive general-area fishery pending on-site sign and footing confirmation.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/361?f=pjson",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/362?f=pjson",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Grays River · Kandoll Farm walk-in shore",
+      "region": "Rosburg · Wahkiakum County",
+      "status": "added",
+      "matchedSpotId": "grays-river-kandoll-farm-bank",
+      "reason": "Columbia Land Trust opens this 163-acre restored Grays River floodplain to walk-in day-use fishing with a verified five-vehicle turnout off Kandoll Road. Listed inactive pending field confirmation of a dry path and firm footing across the tidal marsh.",
+      "sourceUrls": [
+        "https://www.columbialandtrust.org/visit-kandoll-farm/",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Willamette River · Willamette Park Goodnight Avenue bank",
+      "region": "Corvallis · Benton County",
+      "status": "added",
+      "matchedSpotId": "willamette-park-goodnight-avenue-bank",
+      "reason": "City of Corvallis explicitly identifies public riverside fishing from trails at 1350 SE Goodnight Avenue, corroborated by local bank-fishing reports. Listed inactive pending field confirmation of a dry spur descent under dense riparian canopy.",
+      "sourceUrls": [
+        "https://www.corvallisoregon.gov/parksrec/page/willamette-park-natural-area",
+        "https://willamettewatertrail.org/map/willamette-park/"
+      ],
+      "auditRegion": "or-south"
+    },
+    {
+      "name": "North Santiam River · Packsaddle Park bank",
+      "region": "Gates · Marion County",
+      "status": "added",
+      "matchedSpotId": "north-santiam-packsaddle-park-bank",
+      "reason": "Marion County manages Packsaddle Park as a year-round river park and ODFW rules explicitly reference Packsaddle Park markers separating open downstream water from the Minto Dam closure. Listed inactive until the physical closure marker and dry downstream stance are confirmed.",
+      "sourceUrls": [
+        "https://parks-marioncounty.hub.arcgis.com/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/340",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-south"
+    },
+    {
+      "name": "Foster Reservoir Floating Restroom",
+      "region": "Sweet Home · Linn County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Newly added OSMB asset 1824 (December 14, 2026) is an on-water floating restroom (FRR) with no land parking, ramp, or shore access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1824"
+      ],
+      "auditRegion": "or-south"
+    },
+    {
+      "name": "Pigeon Springs",
+      "region": "Woodland · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 50 (Cedar Creek Wildlife Area) marks the site WebReady=0 and Launch=0 with 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/50?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Jenny Creek",
+      "region": "Woodland · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 51 (Cedar Creek Wildlife Area) marks the site WebReady=0 and Launch=0 with 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/51?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Bales Hole",
+      "region": "Klickitat County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 635 (formerly Mitchell) marks the site WebReady=0 and Launch=0 with 'No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/635?f=pjson"
+      ],
+      "auditRegion": "wa-east"
+    },
+    {
+      "name": "Bachman",
+      "region": "Skamania County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 646 marks the site WebReady=0 and Launch=0 as 'Defunct site. No longer valid due to change in early 1980s from fly fishing to other legal fishing methods.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/646?f=pjson"
+      ],
+      "auditRegion": "wa-east"
+    },
+    {
+      "name": "Leidl N (WDFW OID 604)",
+      "region": "Klickitat County · Columbia Gorge",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW water-access geographic data flags Leidl N (ObjectID 604) as having no fishing or boating facility, and nearby Klickitat Leidl and Stinson Flat ramps sit outside the 150-minute road screen.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/604?f=pjson"
+      ],
+      "auditRegion": "wa-east"
+    },
+    {
+      "name": "Polar / Dolly's Landing (WDFW OID 627)",
+      "region": "Woodland · Clark County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished WDFW geographic parcel along the North Fork Lewis River with limited parking notes and no launch or published directions. Legal public entry, parking boundaries, and active bank fishing still need primary confirmation.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/627?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Fossil Creek WDFW Access (OID 528)",
+      "region": "Rosburg · Wahkiakum County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished WDFW stream-bank parcel on a Grays River salmonid restoration tributary with no launch. Public parking eligibility and an open legal keeper fishery still need confirmation from WDFW.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/528?f=pjson",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Black River Littlerock WDFW Access (OID 514)",
+      "region": "Littlerock · Thurston County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Year-round WDFW boat launch bordered by dense wetland brush, with the Black River closed to all fishing under WDFW emergency order WSR 26-24-072. A dry casting bank clear of the launch lane and reopened fishing rules still need confirmation.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/514?f=pjson",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Cowlitz Anglers (OID 630) and Jackson Highway / Pit 139 (OID 637)",
+      "region": "Cowlitz and Lewis counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished WDFW internal geographic parcels with no boat launch, no published road directions, and no public facility pages. Primary agency confirmation or corroborated firsthand evidence of legal public entry, parking, and bank fishing is still missing.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/630?f=pjson",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/637?f=pjson"
+      ],
+      "auditRegion": "wa-north"
     }
   ],
   "researchReports": [
@@ -12600,9 +12775,10 @@
     "docs/research/2026-12-13-oregon-access.md",
     "docs/research/2026-12-13-washington-access.md",
     "docs/research/2026-12-14-research-refresh.md",
-    "docs/research/2026-12-14-shore-fishing-coverage.md"
+    "docs/research/2026-12-14-shore-fishing-coverage.md",
+    "docs/research/2026-12-16-research-refresh.md"
   ],
-  "latestUpdateAt": "2026-12-14",
+  "latestUpdateAt": "2026-12-16",
   "latestAccessFollowup": {
     "checkedAt": "2026-12-14",
     "report": "docs/research/2026-12-14-shore-fishing-coverage.md",
@@ -13457,22 +13633,32 @@
     "currentCandidateDecisionRows": 994
   },
   "latestResearchRefresh": {
-    "checkedAt": "2026-12-14",
-    "report": "docs/research/2026-12-14-research-refresh.md",
-    "ledger": "data/research-refresh-2026-12-14.json",
-    "totalLocations": 440,
+    "checkedAt": "2026-12-16",
+    "report": "docs/research/2026-12-16-research-refresh.md",
+    "ledger": "data/research-refresh-2026-12-16.json",
+    "totalLocations": 487,
+    "locationsByState": {
+      "WA": 209,
+      "OR": 278
+    },
     "addedIds": [
-      "timber-linn-lake-north-bank"
+      "naselle-river-hatchery-signed-bank",
+      "naselle-river-highway-4-bennos-easement",
+      "grays-river-kandoll-farm-bank",
+      "willamette-park-goodnight-avenue-bank",
+      "north-santiam-packsaddle-park-bank"
     ],
     "dispositionsByState": {
       "WA": {
-        "unresolved": 178,
-        "changed": 7
+        "changed": 160,
+        "unresolved": 44,
+        "verified unchanged": 2,
+        "added": 3
       },
       "OR": {
-        "changed": 47,
-        "unresolved": 207,
-        "added": 1
+        "changed": 233,
+        "unresolved": 43,
+        "added": 2
       }
     }
   },
@@ -13536,45 +13722,38 @@
     "searchOutcomes": "Zero matching rows describe a completed search in its named source and scope. Unresolved leads have a candidate location and a specific open evidence question."
   },
   "latestOmissionsReview": {
-    "checkedAt": "2026-12-14",
-    "researchBase": "5b6a388e78f0b84449f3357c422edb36d4c49d15",
-    "startingLocationCount": 439,
-    "totalLocations": 440,
-    "report": "docs/research/2026-12-14-research-refresh.md",
-    "ledger": "data/coverage-omissions-2026-12-14.json",
+    "checkedAt": "2026-12-16",
+    "researchBase": "ce81e32801bc5a951c94a241fb3eda182c0c7aa4",
+    "startingLocationCount": 482,
+    "totalLocations": 487,
+    "locationsByState": {
+      "WA": 209,
+      "OR": 278
+    },
+    "report": "docs/research/2026-12-16-research-refresh.md",
+    "ledger": "data/coverage-omissions-2026-12-16.json",
     "addedIds": [
-      "timber-linn-lake-north-bank"
+      "naselle-river-hatchery-signed-bank",
+      "naselle-river-highway-4-bennos-easement",
+      "grays-river-kandoll-farm-bank",
+      "willamette-park-goodnight-avenue-bank",
+      "north-santiam-packsaddle-park-bank"
     ],
-    "focusedLeadCounts": {
+    "searchPassCount": 28,
+    "revisitedLeadCountsByState": {
       "WA": {
-        "startingCatalog": 185,
-        "liveActive": 119,
-        "priorFollowup": {
-          "duplicate": 2,
-          "included": 16,
-          "unresolved": 29
-        },
-        "focusedLeadReview": {
-          "duplicate": 3,
-          "excluded": 2,
-          "unresolved": 3
-        }
+        "unresolved": 12,
+        "added": 3,
+        "excluded": 5
       },
       "OR": {
-        "startingCatalog": 254,
-        "liveActive": 165,
-        "priorFollowup": {
-          "included": 7,
-          "open-inventory-question": 1,
-          "unresolved": 24
-        },
-        "focusedLeadReview": {
-          "duplicate": 1,
-          "excluded": 1,
-          "unresolved": 4
-        }
+        "unresolved": 9,
+        "added": 2,
+        "excluded": 1
       }
-    }
+    },
+    "unnamedQuestionsCount": 1,
+    "currentCandidateDecisionRows": 1024
   },
   "latestAlbanyReview": {
     "checkedAt": "2026-12-14",
@@ -13636,6 +13815,67 @@
         "count": 17,
         "active": 1,
         "inactive": 16
+      }
+    }
+  },
+  "previousResearchRefresh20261214": {
+    "checkedAt": "2026-12-14",
+    "report": "docs/research/2026-12-14-research-refresh.md",
+    "ledger": "data/research-refresh-2026-12-14.json",
+    "totalLocations": 440,
+    "addedIds": [
+      "timber-linn-lake-north-bank"
+    ],
+    "dispositionsByState": {
+      "WA": {
+        "unresolved": 178,
+        "changed": 7
+      },
+      "OR": {
+        "changed": 47,
+        "unresolved": 207,
+        "added": 1
+      }
+    }
+  },
+  "previousOmissionsReview20261214": {
+    "checkedAt": "2026-12-14",
+    "researchBase": "5b6a388e78f0b84449f3357c422edb36d4c49d15",
+    "startingLocationCount": 439,
+    "totalLocations": 440,
+    "report": "docs/research/2026-12-14-research-refresh.md",
+    "ledger": "data/coverage-omissions-2026-12-14.json",
+    "addedIds": [
+      "timber-linn-lake-north-bank"
+    ],
+    "focusedLeadCounts": {
+      "WA": {
+        "startingCatalog": 185,
+        "liveActive": 119,
+        "priorFollowup": {
+          "duplicate": 2,
+          "included": 16,
+          "unresolved": 29
+        },
+        "focusedLeadReview": {
+          "duplicate": 3,
+          "excluded": 2,
+          "unresolved": 3
+        }
+      },
+      "OR": {
+        "startingCatalog": 254,
+        "liveActive": 165,
+        "priorFollowup": {
+          "included": 7,
+          "open-inventory-question": 1,
+          "unresolved": 24
+        },
+        "focusedLeadReview": {
+          "duplicate": 1,
+          "excluded": 1,
+          "unresolved": 4
+        }
       }
     }
   }

@@ -1,0 +1,472 @@
+{
+  "checkedAt": "2026-12-16",
+  "baseGlobalRevision": 318,
+  "excludedZeroRevisionNote": "goose-lake-skamania-day-use-bank has live availability override revision 0 (no existing database row) and is deactivated directly in data/spots.json so corpus publication disables directions immediately while the 34 records below cover all existing-row updates (expectedRevision >= 1) for transactional SQL execution.",
+  "records": [
+    {
+      "spotId": "blue-lake-regional-park",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "Metro lists Blue Lake Regional Park open 7 days a week ($5 per car) with shoreline and ADA pier fishing. Ongoing renovation zones may restrict specific paths.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.oregonmetro.gov/parks/blue-lake-regional-park"
+        ]
+      }
+    },
+    {
+      "spotId": "chinook-landing-north-beach",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "Metro lists Chinook Landing Marine Park open daily from 4:30 a.m. to sunset ($5 per car). Passenger vehicles park at the east or west ends of the lot.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.oregonmetro.gov/places/chinook-landing-marine-park"
+        ]
+      }
+    },
+    {
+      "spotId": "clear-lake-hood-day-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "The Oregon State Marine Board boating-access feed (updated December 14, 2026) confirms Clear Lake Campground and Day Use Area closed for the season.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-05-01",
+        "sourceUrls": [
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        ]
+      }
+    },
+    {
+      "spotId": "coweeman-river-park-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": true,
+        "reason": "Cowlitz County lists Coweeman River Park open with parking and two primitive river trails. Under WAC 220-312-030, the Coweeman game-fish season is open November 1 through March 15.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-03-10",
+        "sourceUrls": [
+          "https://www.co.cowlitz.wa.us/2275/Coweeman-River-Park",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ],
+        "inactiveFrom": "2027-03-16"
+      }
+    },
+    {
+      "spotId": "dalton-point-east-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "The Oregon State Marine Board (updated December 14, 2026) keeps the Dalton Point boat ramp closed for ramp damage; Oregon State Parks continues to allow beach recreation with waterfowl hunting posted through February 14, 2027.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=126",
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        ]
+      }
+    },
+    {
+      "spotId": "gales-creek-day-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "Oregon Department of Forestry's live recreation status still lists Gales Creek Campground, Trailhead, and Day-Use Area closed due to forest operations (updated September 18, 2026).",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items(27)?$select=Title,COVID_x002d_19_x0020_Updates,Modified&$format=json"
+        ]
+      }
+    },
+    {
+      "spotId": "hornings-hideout-trout",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "Horning's Hideout's fishing page confirms conventional fishing and paddle boats are closed for the season until May 2027.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-04-25",
+        "sourceUrls": [
+          "https://horningshideout.squarespace.com/fishing",
+          "https://www.horningshideout.com/"
+        ]
+      }
+    },
+    {
+      "spotId": "kingsley-reservoir-day-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "Hood River County lists Kingsley Campground closed for winter, while the Oregon State Marine Board lists Kingsley Day Use and the concrete boat ramp open. A county forest-trails parking permit is required; verify winter road snow conditions before driving.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.hoodrivercounty.gov/kingsleycampground",
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        ]
+      }
+    },
+    {
+      "spotId": "lacamas-lake-heritage-park",
+      "expectedRevision": 6,
+      "availability": {
+        "active": false,
+        "reason": "Camas's Lacamas Lake drawdown notice stays posted without a dated refill-completion notice confirming normal bank access and waterline at Heritage Park.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.cityofcamas.us/publicworks/page/lacamas-lake-drawdown-scheduled-sept-21",
+          "https://clark.wa.gov/public-works/lacamas-regional-park"
+        ]
+      }
+    },
+    {
+      "spotId": "lacamas-leadbetter-launch-bank",
+      "expectedRevision": 4,
+      "availability": {
+        "active": false,
+        "reason": "Camas's Lacamas Lake drawdown notice stays posted without a dated refill-completion notice confirming normal shoreline access at Leadbetter.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.cityofcamas.us/publicworks/page/lacamas-lake-drawdown-scheduled-sept-21"
+        ]
+      }
+    },
+    {
+      "spotId": "lewis-merwin-hatchery-launch-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "WAC 220-312-030 reopens the North Fork Lewis River from Colvin Creek to the overhead powerlines at Merwin Dam on December 16 through April 30. PacifiCorp lists Merwin Hatchery Boat Launch open, live December 16 checks of WDFW emergency rules showed no emergency closure modifying the permanent season, and the verified public lot-to-bank route below the powerline boundary applies.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2026-12-23",
+        "sourceUrls": [
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+          "https://www.pacificorp.com/community/recreation/washington.html",
+          "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        ]
+      }
+    },
+    {
+      "spotId": "lower-twin-lake-shore",
+      "expectedRevision": 2,
+      "availability": {
+        "active": true,
+        "reason": "Mt. Hood National Forest alerts list no closure on Frog Lake Sno-Park, the Pacific Crest Trail, or Twin Lakes Trail. An ODOT Sno-Park permit is required from November 1 through April 30; check snow and ice footing before hiking.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.fs.usda.gov/r06/mthood/alerts"
+        ]
+      }
+    },
+    {
+      "spotId": "merwin-cresap-bay-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "PacifiCorp's Washington recreation page lists Cresap Bay Park and Campground closed for the season after September 30.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-05-01",
+        "sourceUrls": [
+          "https://www.pacificorp.com/community/recreation/washington.html"
+        ]
+      }
+    },
+    {
+      "spotId": "merwin-park-reservoir-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "PacifiCorp's Washington recreation page lists Merwin Park open year-round for day use and bank fishing. Winter hours run 7:30 a.m. to 6 p.m. from October 1 through March 31.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.pacificorp.com/community/recreation/washington.html"
+        ]
+      }
+    },
+    {
+      "spotId": "merwin-speelyai-bay-bank",
+      "expectedRevision": 3,
+      "availability": {
+        "active": false,
+        "reason": "PacifiCorp keeps Speelyai Bay Park completely closed to all public use. Seawall replacement closes the picnic area through April 2027 and low water keeps the boat launch closed until further notice.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-04-01",
+        "sourceUrls": [
+          "https://www.pacificorp.com/community/recreation/washington.html"
+        ]
+      }
+    },
+    {
+      "spotId": "mirror-lake-loop-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": true,
+        "reason": "Mt. Hood National Forest alerts list no closure on Mirror Lake Trail 664. An ODOT Sno-Park permit is required from November 1 through April 30; check snow and ice footing before hiking.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.fs.usda.gov/r06/mthood/alerts"
+        ]
+      }
+    },
+    {
+      "spotId": "north-fork-reservoir-lower-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "Oregon State Marine Board data (updated December 14, 2026) lists North Fork Reservoir seasonal launches closed, and the reservoir trout season ended October 31.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-05-01",
+        "sourceUrls": [
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+          "https://portlandgeneral.com/about/parks-campgrounds/promontory-park"
+        ]
+      }
+    },
+    {
+      "spotId": "or-cedar-island-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "West Linn's Cedar Island page explicitly states the floating bridge is in and accessible for pedestrian use from Mary S. Young Park. Recheck weekly during winter high water.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2026-12-23",
+        "sourceUrls": [
+          "https://westlinnoregon.gov/parksrec/cedar-island"
+        ]
+      }
+    },
+    {
+      "spotId": "or-promontory-bank",
+      "expectedRevision": 3,
+      "availability": {
+        "active": false,
+        "reason": "PGE lists Promontory Park closed for the season after mid-September, and Oregon State Marine Board data confirms the Promontory Park boat ramp is closed for the season.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-05-15",
+        "sourceUrls": [
+          "https://portlandgeneral.com/about/parks-campgrounds/promontory-park",
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        ]
+      }
+    },
+    {
+      "spotId": "or-westbridge-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "ODOT's December 16, 2026 I-205 update confirms the West Bridge Trail is open with short delays and flagging during Abernethy Bridge work, replacing the earlier October closure notice. Active bridge construction and unresolved legal parking and dry bank routing keep this access inactive.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.i205corridor.org/updates",
+          "https://westlinnoregon.gov/parksrec/west-bridge-park"
+        ]
+      }
+    },
+    {
+      "spotId": "rainbow-trout-farm-sandy",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "Rainbow Trout Farm lists December hours of 8 a.m. to 5 p.m. Monday and Thursday through Sunday, shifting to Saturday and Sunday only in January and February.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-04",
+        "sourceUrls": [
+          "https://rainbowtroutfarm.com/contact/",
+          "https://rainbowtroutfarm.com/plan-your-visit/"
+        ]
+      }
+    },
+    {
+      "spotId": "riffe-mossyrock-park-bank",
+      "expectedRevision": 3,
+      "availability": {
+        "active": false,
+        "reason": "Tacoma Power's lake-levels notice still lists both Mossyrock Park boat launches and the swim beach closed, keeping this shore approach paused. Tacoma Power also closes Mossyrock Park day use from December 20 through January 1.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-02",
+        "sourceUrls": [
+          "https://www.mytpu.org/community-environment-parks/parks-recreation/mossyrock-park/",
+          "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/"
+        ]
+      }
+    },
+    {
+      "spotId": "rooster-rock-columbia-beach",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "Oregon State Parks lists Rooster Rock State Park open with winter restroom limits and waterfowl hunting along river beaches through February 14, 2027. ODFW Columbia River Zone regulations close all angling between Sand Island and the Oregon shore from January 1 through April 30.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-02",
+        "sourceUrls": [
+          "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=126",
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+          "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
+        ]
+      }
+    },
+    {
+      "spotId": "round-lake-west-bank",
+      "expectedRevision": 3,
+      "availability": {
+        "active": false,
+        "reason": "Camas's Lacamas and Round Lake drawdown and dam-work notice and Clark County's Lacamas Regional Park bridge-project notice stay posted without a dated reopening confirmation for this shore approach.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.cityofcamas.us/publicworks/page/lacamas-lake-drawdown-scheduled-sept-21",
+          "https://clark.wa.gov/public-works/trail-and-access-closures-begin-soon-lacamas-regional-park-bridge-replacement-project"
+        ]
+      }
+    },
+    {
+      "spotId": "sandy-oxbow-coho-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "Metro partially reopened Oxbow Regional Park's main road and boat launch on December 16, 2026, while the campground, picnic shelters, and riverside trails between Happy Creek and Alder Shelter stay closed through April 2027 and the welcome center stays closed into early 2027. Reopening this listing requires verifying a current parking-to-bank route and dry casting pin outside closed construction zones.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.oregonmetro.gov/places/oxbow-regional-park",
+          "https://myodfw.com/articles/regulation-updates"
+        ]
+      }
+    },
+    {
+      "spotId": "swift-eagle-cliff-bridge-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "Under WAC 220-312-030, Swift Reservoir fishing closed after November 30 (and the upper reach near Eagle Cliff Bridge closed after July 15). Eagle Cliff Park stays open year-round dawn to dusk.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-05-15",
+        "sourceUrls": [
+          "https://www.pacificorp.com/community/recreation/washington.html",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      }
+    },
+    {
+      "spotId": "swift-power-canal-pier-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": false,
+        "reason": "Under WAC 220-312-030, Swift Power Canal fishing is closed for the winter season after October 31.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-05-15",
+        "sourceUrls": [
+          "https://www.pacificorp.com/community/recreation/washington.html",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      }
+    },
+    {
+      "spotId": "trillium-lake-dam-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": false,
+        "reason": "Mt. Hood National Forest lists Trillium Lake Day Use as closed after its May 1 through December 1 season. From December through May, access is by ski or snowshoe from Trillium Sno-Park (4.4 miles round trip).",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-04-30",
+        "sourceUrls": [
+          "https://www.fs.usda.gov/r06/mthood/recreation/trillium-lake-day-use",
+          "https://www.fs.usda.gov/r06/mthood/alerts"
+        ]
+      }
+    },
+    {
+      "spotId": "willamette-independence-riverview-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "Riverview Park stays open through December 31 under the nonprofit funding agreement. Search reports cite Polk County's December 1 certification and December 8 City Council acceptance of the Community Services and Parks Fee for 2027 operations, while ci.independence.or.us/closure-faq/ returned HTTP 403. Keep the January 1 review boundary until direct city-page confirmation.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2026-12-23",
+        "sourceUrls": [
+          "https://www.ci.independence.or.us/closure-faq/",
+          "https://willamettewatertrail.org/map/independence-riverview-park/"
+        ],
+        "inactiveFrom": "2027-01-01"
+      }
+    },
+    {
+      "spotId": "wind-river-high-bridge-bank",
+      "expectedRevision": 3,
+      "availability": {
+        "active": false,
+        "reason": "Under WAC 220-312-030, the Wind River reach above Shipherd Falls is closed to all fishing from December 1 through April 30. The regular salmon and steelhead season returns May 1 through June 30.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-04-25",
+        "sourceUrls": [
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        ]
+      }
+    },
+    {
+      "spotId": "yale-beaver-bay-day-use-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "PacifiCorp's Washington recreation page lists Beaver Bay Park closed for the season after September 30.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-05-01",
+        "sourceUrls": [
+          "https://www.pacificorp.com/community/recreation/washington.html"
+        ]
+      }
+    },
+    {
+      "spotId": "yale-cougar-park-peninsula-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "PacifiCorp's Washington recreation page lists Cougar Park closed for the season and the boat ramp out of service due to low water.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-05-01",
+        "sourceUrls": [
+          "https://www.pacificorp.com/community/recreation/washington.html"
+        ]
+      }
+    },
+    {
+      "spotId": "yale-park-south-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "PacifiCorp's Washington recreation page confirms Yale Park stays open for day-use recreation while its boat ramp stays closed until further notice due to low reservoir levels.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.pacificorp.com/community/recreation/washington.html"
+        ]
+      }
+    },
+    {
+      "spotId": "yale-saddle-dam-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": false,
+        "reason": "PacifiCorp's Washington recreation page lists Saddle Dam Park closed from Labor Day until the Friday before Memorial Day. The separate equestrian trailhead stays open year-round.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-05-01",
+        "sourceUrls": [
+          "https://www.pacificorp.com/community/recreation/washington.html"
+        ]
+      }
+    }
+  ]
+}

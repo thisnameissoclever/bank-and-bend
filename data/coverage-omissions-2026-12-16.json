@@ -1,0 +1,2536 @@
+{
+  "checkedAt": "2026-12-16",
+  "researchBase": "ce81e32801bc5a951c94a241fb3eda182c0c7aa4",
+  "scope": "November 15 fixed 361-record baseline hull plus its existing ten-mile buffer. Non-live Vancouver city-center OSRM screen through 150 minutes. Named candidate positions require their own road, permission, and access evidence.",
+  "baseline": {
+    "sourceCount": 482,
+    "liveCount": 482,
+    "liveAvailabilityRevision": 318,
+    "addedInThisRefresh": 5,
+    "finalCatalogCount": 487,
+    "countsByState": {
+      "WA": {
+        "startingCatalog": 206,
+        "added": 3,
+        "finalCatalog": 209,
+        "revisitedLeads": {
+          "unresolved": 12,
+          "added": 3,
+          "excluded": 5
+        }
+      },
+      "OR": {
+        "startingCatalog": 276,
+        "added": 2,
+        "finalCatalog": 278,
+        "revisitedLeads": {
+          "unresolved": 9,
+          "added": 2,
+          "excluded": 1
+        }
+      }
+    },
+    "extraLive": [],
+    "missingLive": []
+  },
+  "searchPasses": [
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Clark local waters",
+      "countiesOrCountyEdges": "Clark",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "Clark public fishing county parks; WDFW accesses and lake inventory",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "WDFW LocatorsWM OID 50 Pigeon Springs (excluded: no fishing or boating facility)",
+        "WDFW LocatorsWM OID 51 Jenny Creek (excluded: no fishing or boating facility)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 2 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Clark local waters",
+      "countiesOrCountyEdges": "Clark",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "Clark County park plans, City of Vancouver park fishing, Port of Ridgefield, USFWS, Moulton, Daybreak, Paradise, and Lake River water trails",
+      "sourcesCheckedCount": 9,
+      "leadsFound": [],
+      "zeroNewLeads": true,
+      "blockers": [],
+      "outcome": "Zero new unmapped shore-fishing leads identified beyond the 482 existing catalog entries."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Lewis River system",
+      "countiesOrCountyEdges": "Clark, Cowlitz, and Skamania",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "WDFW access and lowland lakes; Eagle Island and St. Helens Wildlife Area",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "WDFW LocatorsWM OID 627 Polar / Dolly's Landing (unresolved: interior gap, WebReady=0, no public route verified)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 1 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Lewis River system",
+      "countiesOrCountyEdges": "Clark, Cowlitz, and Skamania",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "PacifiCorp recreation maps, DNR Yacolt Burn trails, federal overlooks, and adjacent launches",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "Polar / Dolly's Landing web check (no public fishing guide or manager route found)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [
+        "https://parks.wa.gov/find-activities/boat-launches returned status 403 (HTTPError: HTTP Error 403: Forbidden)"
+      ],
+      "outcome": "Reconciled 1 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Kalama and Cowlitz corridors",
+      "countiesOrCountyEdges": "Cowlitz, Lewis",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "mixed-interior-and-outer",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "WDFW, Cowlitz Wildlife Area, and Tacoma Power fishery documentation",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "WDFW LocatorsWM OID 639 Ethel Bar (unresolved: parking lot only, WebReady=0)",
+        "WDFW LocatorsWM OID 630 Cowlitz Anglers (unresolved: WebReady=0, no public directions)",
+        "WDFW LocatorsWM OID 637 Jackson Highway / Pit 139 (unresolved: WebReady=0, no public directions)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 3 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Kalama and Cowlitz corridors",
+      "countiesOrCountyEdges": "Cowlitz, Lewis",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "mixed-interior-and-outer",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "Ports, county parks, Tacoma Power and Lewis County PUD site plans, and Kalama and Silver Cove operators",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "Taidnapam Park boat ramp (unresolved)",
+        "Harmony Lakeside RV Park on Mayfield Lake (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 2 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Lower Columbia west",
+      "countiesOrCountyEdges": "Cowlitz, Wahkiakum, and east Pacific",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "WDFW, USFWS refuge fishing, and Columbia emergency rules",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "WDFW LocatorsWM OID 361 and 362 Bennos Easement / Highway 4 (added: naselle-river-highway-4-bennos-easement)",
+        "WDFW Naselle Hatchery Oct 16, 2026 access release and Dec 11, 2026 emergency rule (added: naselle-river-hatchery-signed-bank)",
+        "WDFW LocatorsWM OID 366 Old Naselle Bridge (unresolved)",
+        "WDFW LocatorsWM OID 650 Knappton (unresolved)",
+        "WDFW LocatorsWM OID 528 Fossil Creek (unresolved)",
+        "WDFW LocatorsWM OID 647 Kandoll (linked to Pass 2 Columbia Land Trust Kandoll Farm)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 6 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Lower Columbia west",
+      "countiesOrCountyEdges": "Cowlitz, Wahkiakum, and east Pacific",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "Ecology Coastal Atlas, Port districts, Lower Columbia water trail, county shoreline plans, and paid guest sites",
+      "sourcesCheckedCount": 5,
+      "leadsFound": [
+        "Columbia Land Trust Kandoll Farm on Grays River (added: grays-river-kandoll-farm-bank)",
+        "Strong Park waterfront trail and Birnie Creek (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 2 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "countiesOrCountyEdges": "Clark, Skamania, Klickitat, and west Yakima edge if inside the envelope",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "mixed-interior-and-outer",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "WDFW wildlife areas, localized Columbia/trout regulations, and water access inventories",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "WDFW LocatorsWM OID 643 Nellie Corser (unresolved: no fishing or boating facility)",
+        "WDFW LocatorsWM OID 604 Leidl N, 635 Bales Hole, and 646 Bachman (excluded: no facility or defunct)",
+        "WDFW LocatorsWM OID 263 Leidl and 266 Stinson Flat (excluded: 162.3 min and 169.7 min, outside 150-min road screen)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 3 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "countiesOrCountyEdges": "Clark, Skamania, Klickitat, and west Yakima edge if inside the envelope",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "mixed-interior-and-outer",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "USACE, Forest Service, Washington State Parks, county trail/park inventories, and Columbia Gorge water trail",
+      "sourcesCheckedCount": 5,
+      "leadsFound": [
+        "Columbia Hills Columbia River ramp (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 1 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Centralia and South Sound outer waters",
+      "countiesOrCountyEdges": "Lewis, Thurston, and parts of Grays Harbor, Mason, and Pierce only where in the envelope",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "WDFW access and fisheries; county water recreation",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "WDFW LocatorsWM OID 514 Littlerock on Black River (unresolved: emergency closure WSR 26-24-072 and brushy launch banks)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 1 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "WA",
+      "corridor": "Centralia and South Sound outer waters",
+      "countiesOrCountyEdges": "Lewis, Thurston, and parts of Grays Harbor, Mason, and Pierce only where in the envelope",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "County and city park inventories, state parks, and county shoreline plans; Chehalis, Skookumchuck, and Deschutes walk-in shore plus paid waters",
+      "sourcesCheckedCount": 7,
+      "leadsFound": [],
+      "zeroNewLeads": true,
+      "blockers": [
+        "https://www.ci.chehalis.wa.us/media/39611 returned status network error (URLError: <urlopen error [Errno 11001] getaddrinfo failed>)"
+      ],
+      "outcome": "Zero new unmapped shore-fishing leads identified beyond the 482 existing catalog entries."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-portland-columbia",
+      "countiesOrCountyEdges": "Multnomah, Columbia",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "Marine Board boating census; ODFW Portland and Sauvie Island",
+      "sourcesCheckedCount": 3,
+      "leadsFound": [],
+      "zeroNewLeads": true,
+      "blockers": [],
+      "outcome": "Zero new unmapped shore-fishing leads identified beyond the 482 existing catalog entries."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-portland-columbia",
+      "countiesOrCountyEdges": "Multnomah, Columbia",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "Oregon shoreline inventory, Portland parks, Lower Columbia Estuary Partnership, and refuge and local trail maps",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [],
+      "zeroNewLeads": true,
+      "blockers": [],
+      "outcome": "Zero new unmapped shore-fishing leads identified beyond the 482 existing catalog entries."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-west-metro",
+      "countiesOrCountyEdges": "Washington, Yamhill, Tillamook inland fringe, and western Clackamas",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "Marine Board, ODFW Willamette, and ODF nonmotorized trails",
+      "sourcesCheckedCount": 3,
+      "leadsFound": [],
+      "zeroNewLeads": true,
+      "blockers": [],
+      "outcome": "Zero new unmapped shore-fishing leads identified beyond the 482 existing catalog entries."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-west-metro",
+      "countiesOrCountyEdges": "Washington, Yamhill, Tillamook inland fringe, and western Clackamas",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "Tualatin water trail, Metro parks, Tualatin Hills, Washington and Yamhill counties, Lake Oswego, and operators",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [],
+      "zeroNewLeads": true,
+      "blockers": [],
+      "outcome": "Zero new unmapped shore-fishing leads identified beyond the 482 existing catalog entries."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-clackamas-hood",
+      "countiesOrCountyEdges": "Clackamas, eastern Multnomah, and western Hood River",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "Marine Board and ODFW Willamette/Clackamas",
+      "sourcesCheckedCount": 4,
+      "leadsFound": [],
+      "zeroNewLeads": true,
+      "blockers": [],
+      "outcome": "Zero new unmapped shore-fishing leads identified beyond the 482 existing catalog entries."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-clackamas-hood",
+      "countiesOrCountyEdges": "Clackamas, eastern Multnomah, and western Hood River",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "interior-within-90-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "USFS, BLM, PGE, and county parks; Clackamas, Sandy, Mount Hood, and Molalla trail sites",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [],
+      "zeroNewLeads": true,
+      "blockers": [],
+      "outcome": "Zero new unmapped shore-fishing leads identified beyond the 482 existing catalog entries."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-mid-willamette",
+      "countiesOrCountyEdges": "Marion, Polk, Yamhill, northern Linn, and Benton",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "mixed-interior-and-outer",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "Marine Board; ODFW Willamette angling and regulations",
+      "sourcesCheckedCount": 5,
+      "leadsFound": [
+        "OSMB OID 340 Packsaddle Park and ODFW Willamette Zone North Santiam rules (added: north-santiam-packsaddle-park-bank)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 1 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-mid-willamette",
+      "countiesOrCountyEdges": "Marion, Polk, Yamhill, northern Linn, and Benton",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "mixed-interior-and-outer",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "Willamette Water Trail, cities, Polk/Marion county parks, BLM, and Oregon Fishing Club",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "Marion County Packsaddle Park manager confirmation (added: north-santiam-packsaddle-park-bank)",
+        "Oregon Fishing Club property sitemap check (31 URLs unchanged; unnamed inventory question retained)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 2 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-linn-benton",
+      "countiesOrCountyEdges": "Linn, Benton, and northern Lane if inside envelope",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "Marine Board and ODFW Willamette; Albany/Lebanon area",
+      "sourcesCheckedCount": 4,
+      "leadsFound": [
+        "OSMB OID 1824 Foster Reservoir Floating Restroom (new since Dec 14; excluded: floating restroom with no land access)",
+        "OSMB OID 1786 Willamette Park hand launch and OID 219 Willamette Boat Landing"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 2 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-linn-benton",
+      "countiesOrCountyEdges": "Linn, Benton, and northern Lane if inside envelope",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "County parks, USACE Willamette Valley, and city trail maps; Santiam, Foster Reservoir, Albany, and Corvallis",
+      "sourcesCheckedCount": 5,
+      "leadsFound": [
+        "Corvallis Willamette Park Goodnight Avenue bank (added: willamette-park-goodnight-avenue-bank)",
+        "Corvallis Willamette Boat Landing at Crystal Lake Sports Fields (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [
+        "https://linnparks.com/wp-content/uploads/2016/02/FINAL_Plan_01_2009.pdf returned status 403 (HTTPError: HTTP Error 403: Forbidden)"
+      ],
+      "outcome": "Reconciled 2 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-north-coast",
+      "countiesOrCountyEdges": "Clatsop, Tillamook, and Columbia coastal corridor",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "Marine Board; ODFW Northwest angling and rules",
+      "sourcesCheckedCount": 4,
+      "leadsFound": [
+        "OSMB OID 1792 Cook Creek Put-in (unresolved: unpublished, 152.2 min road screen, no confirmed lot or bank route)",
+        "OSMB OID 10 Knappa Docks and OID 1401 Lewis and Clark River County ramp (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 2 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-north-coast",
+      "countiesOrCountyEdges": "Clatsop, Tillamook, and Columbia coastal corridor",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "Shoreline inventory, NPS, county parks, coastal ports, trail directories, and operators",
+      "sourcesCheckedCount": 6,
+      "leadsFound": [
+        "Knappa Docks and tidal beach (unresolved)",
+        "Lewis and Clark River County ramp (unresolved)",
+        "Condor Bridge and Jackson's Drift near Hebo (unresolved)",
+        "Astoria Sixth Street Riverwalk (unresolved)",
+        "Astoria Fourteenth Street Riverwalk (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [
+        "https://www.tillamookcounty.gov/parks/page/boat-launches returned status 404 (HTTPError: HTTP Error 404: Not Found)"
+      ],
+      "outcome": "Reconciled 5 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-lincoln-coast",
+      "countiesOrCountyEdges": "northern Lincoln and adjoining Tillamook/Polk",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "Marine Board and ODFW Northwest",
+      "sourcesCheckedCount": 5,
+      "leadsFound": [
+        "OSMB OID 1343 Sandpoint Park (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 1 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-lincoln-coast",
+      "countiesOrCountyEdges": "northern Lincoln and adjoining Tillamook/Polk",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "Shoreline inventory, Lincoln County and city parks, refuge, and manager trail maps",
+      "sourcesCheckedCount": 4,
+      "leadsFound": [
+        "Sandpoint Park beach and hand launch (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 1 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-gorge-east",
+      "countiesOrCountyEdges": "Hood River, Wasco, and adjacent Sherman/Jefferson edges if inside envelope",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 1,
+      "passType": "Official GIS and agency delta",
+      "sourcesPlanned": "Marine Board and ODFW Columbia/Central",
+      "sourcesCheckedCount": 5,
+      "leadsFound": [
+        "OSMB OID 1814 Rowena / East Mayer hand launch (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 1 lead(s) in this pass."
+    },
+    {
+      "checkedAt": "2026-12-16",
+      "state": "OR",
+      "corridor": "or-gorge-east",
+      "countiesOrCountyEdges": "Hood River, Wasco, and adjacent Sherman/Jefferson edges if inside envelope",
+      "geographicBounds": "Fixed November 15 baseline hull plus 10-mile buffer (-124.16, 44.30 to -120.89, 47.17) and non-live Vancouver city-center OSRM 150-minute road screen",
+      "priorityBand": "outer-90-to-150-min",
+      "pass": 2,
+      "passType": "Independent manager and shoreline search",
+      "sourcesPlanned": "County and port plans, USACE, state parks, and riverside trails",
+      "sourcesCheckedCount": 7,
+      "leadsFound": [
+        "Rowena paddle approach and Chamberlain Lake (unresolved)"
+      ],
+      "zeroNewLeads": false,
+      "blockers": [],
+      "outcome": "Reconciled 1 lead(s) in this pass."
+    }
+  ],
+  "sourceRequests": [
+    {
+      "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?where=1%3D1&geometry=-124.16%2C44.30%2C-120.89%2C47.17&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=json&returnIdsOnly=true",
+      "checkedAt": "2026-12-17T06:34:08.864815+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 GIS delta for wdfw-access: 151 rows in bbox (prior 151), 97 inside envelope (prior 97), 0 added, 0 removed, 0 modified since Dec 1."
+    },
+    {
+      "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0/query?where=1%3D1&geometry=-124.16%2C44.30%2C-120.89%2C47.17&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=json&returnIdsOnly=true",
+      "checkedAt": "2026-12-17T06:34:09.792107+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 GIS delta for wdfw-major: 103 rows in bbox (prior 103), 61 inside envelope (prior 61), 0 added, 0 removed, 0 modified since Dec 1."
+    },
+    {
+      "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2/query?where=1%3D1&geometry=-124.16%2C44.30%2C-120.89%2C47.17&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=json&returnIdsOnly=true",
+      "checkedAt": "2026-12-17T06:34:10.188043+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 GIS delta for wdfw-lakes: 98 rows in bbox (prior 98), 53 inside envelope (prior 53), 0 added, 0 removed, 0 modified since Dec 1."
+    },
+    {
+      "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0/query?where=1%3D1&geometry=-124.16%2C44.30%2C-120.89%2C47.17&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=json&returnIdsOnly=true",
+      "checkedAt": "2026-12-17T06:34:10.562607+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 GIS delta for wdfw-shore: 95 rows in bbox (prior 95), 50 inside envelope (prior 50), 0 added, 0 removed, 0 modified since Dec 1."
+    },
+    {
+      "url": "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40/query?where=1%3D1&geometry=-124.16%2C44.30%2C-120.89%2C47.17&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=json&returnIdsOnly=true",
+      "checkedAt": "2026-12-17T06:34:10.922115+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 GIS delta for wa-coastal: 178 rows in bbox (prior 178), 110 inside envelope (prior 110), 0 added, 0 removed, 0 modified since Dec 1."
+    },
+    {
+      "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query?where=1%3D1&geometry=-124.16%2C44.30%2C-120.89%2C47.17&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=json&returnIdsOnly=true",
+      "checkedAt": "2026-12-17T06:34:11.548861+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 GIS delta for or-marine: 788 rows in bbox (prior 787), 622 inside envelope (prior 621), 1 added, 0 removed, 17 modified since Dec 1."
+    },
+    {
+      "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/query?where=1%3D1&geometry=-124.16%2C44.30%2C-120.89%2C47.17&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&f=json&returnIdsOnly=true",
+      "checkedAt": "2026-12-17T06:34:16.234288+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 GIS delta for or-shoreline: 839 rows in bbox (prior 839), 511 inside envelope (prior 511), 0 added, 0 removed, 0 modified since Dec 1."
+    },
+    {
+      "url": "https://myodfw.com/fishing/locations",
+      "checkedAt": "2026-12-17T06:34:19.879500+00:00",
+      "status": 404,
+      "error": "HTTPError: HTTP Error 404: Not Found",
+      "contribution": "Pass 1 agency portal check: ODFW fishing locations hub."
+    },
+    {
+      "url": "https://myodfw.com/articles/easy-angling-willamette-valley",
+      "checkedAt": "2026-12-17T06:34:20.242216+00:00",
+      "status": 404,
+      "error": "HTTPError: HTTP Error 404: Not Found",
+      "contribution": "Pass 1 agency portal check: ODFW Easy Angling Willamette Valley."
+    },
+    {
+      "url": "https://myodfw.com/articles/easy-angling-northwest-zone",
+      "checkedAt": "2026-12-17T06:34:20.629757+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 agency portal check: ODFW Easy Angling Northwest Zone."
+    },
+    {
+      "url": "https://myodfw.com/articles/easy-angling-columbia-zone",
+      "checkedAt": "2026-12-17T06:34:21.869230+00:00",
+      "status": 404,
+      "error": "HTTPError: HTTP Error 404: Not Found",
+      "contribution": "Pass 1 agency portal check: ODFW Easy Angling Columbia Zone."
+    },
+    {
+      "url": "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+      "checkedAt": "2026-12-17T06:34:22.206478+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 agency portal check: ODFW 50 places within 60 minutes of Portland."
+    },
+    {
+      "url": "https://myodfw.com/articles/50-places-go-fishing-within-90-minutes-salem",
+      "checkedAt": "2026-12-17T06:34:23.699048+00:00",
+      "status": 404,
+      "error": "HTTPError: HTTP Error 404: Not Found",
+      "contribution": "Pass 1 agency portal check: ODFW 50 places within 90 minutes of Salem."
+    },
+    {
+      "url": "https://myodfw.com/articles/50-places-go-fishing-within-90-minutes-eugene",
+      "checkedAt": "2026-12-17T06:34:24.139732+00:00",
+      "status": 404,
+      "error": "HTTPError: HTTP Error 404: Not Found",
+      "contribution": "Pass 1 agency portal check: ODFW 50 places within 90 minutes of Eugene."
+    },
+    {
+      "url": "https://wdfw.wa.gov/places-to-go/water-access-sites",
+      "checkedAt": "2026-12-17T06:34:24.579623+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 agency portal check: WDFW water access sites index."
+    },
+    {
+      "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+      "checkedAt": "2026-12-17T06:34:25.389550+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 1 agency portal check: OSMB Opportunities and Access."
+    },
+    {
+      "url": "https://oregonfishingclub.com/property-sitemap.xml",
+      "checkedAt": "2026-12-17T06:34:25.563401+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Oregon Fishing Club public sitemap check: 31 property URLs (unchanged from December 14)."
+    },
+    {
+      "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0",
+      "checkedAt": "2026-12-17T06:38:27.718273+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2",
+      "checkedAt": "2026-12-17T06:38:27.936487+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://clark.wa.gov/public-works/boat-launches",
+      "checkedAt": "2026-12-17T06:38:28.030277+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://clark.wa.gov/public-works/fishing",
+      "checkedAt": "2026-12-17T06:38:28.191561+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/mount-saint-helens-wildlife-area",
+      "checkedAt": "2026-12-17T06:42:55.453637+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+      "checkedAt": "2026-12-17T06:38:28.411041+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
+      "checkedAt": "2026-12-17T06:38:28.506589+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.cityofvancouver.us/parks_trails/marine-park/",
+      "checkedAt": "2026-12-17T06:38:28.650058+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://portridgefield.org/boat-and-kayak-launch-1",
+      "checkedAt": "2026-12-17T06:38:30.903008+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://portcw.com/",
+      "checkedAt": "2026-12-17T06:38:31.150052+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.fws.gov/locations/ridgefield-national-wildlife-refuge/rules-and-policies",
+      "checkedAt": "2026-12-17T06:38:32.978216+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://clark.wa.gov/public-works/find-park-or-trail",
+      "checkedAt": "2026-12-17T06:38:33.606872+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://clark.wa.gov/public-works/legacy-lands-properties",
+      "checkedAt": "2026-12-17T06:38:33.726186+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://clark.wa.gov/sites/default/files/dept/files/public-works/Parks/PaddlingGuide.pdf",
+      "checkedAt": "2026-12-17T06:38:33.851132+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://clark.wa.gov/public-works/lewisville-regional-park",
+      "checkedAt": "2026-12-17T06:38:34.181255+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.pacificorp.com/community/recreation/washington.html",
+      "checkedAt": "2026-12-17T06:38:34.297038+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/eagle-island-wildlife-area-unit",
+      "checkedAt": "2026-12-17T06:42:58.305533+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://dnr.wa.gov/forest-and-trust-lands/yacolt-burn-state-forest",
+      "checkedAt": "2026-12-17T06:43:00.584626+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.pacificorp.com/content/dam/pcorp/documents/en/pacificorp/recreation/FINAL_LR_Recreation_Site_Event_Policies.pdf",
+      "checkedAt": "2026-12-17T06:38:34.688874+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.pacificorp.com/content/dam/pcorp/documents/en/pacificorp/energy/hydro/lewis-river/license-implementation/license/Vol-II-Yale-Appl-Lic-Amend-ExhE.pdf",
+      "checkedAt": "2026-12-17T06:38:34.832087+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://parks.wa.gov/find-activities/boat-launches",
+      "checkedAt": "2026-12-17T06:38:34.967174+00:00",
+      "status": 403,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://clark.wa.gov/public-works/new-accessible-fishing-platform-opens-haapa-boat-launch",
+      "checkedAt": "2026-12-17T06:38:35.112502+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://clark.wa.gov/sites/default/files/2026-11/-rfp-966-lewisville-park-central-shelter-design.pdf",
+      "checkedAt": "2026-12-17T06:38:35.229554+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/cowlitz-wildlife-area",
+      "checkedAt": "2026-12-17T06:43:01.281080+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/cowlitz-trout-hatchery-wildlife-area-unit",
+      "checkedAt": "2026-12-17T06:43:02.924196+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.lcpud.org/recreation/day-use-park/",
+      "checkedAt": "2026-12-17T06:38:35.749558+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://portofkalama.com/recreation/",
+      "checkedAt": "2026-12-17T06:43:03.160394+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.mytpu.org/community-environment-parks/parks-recreation/",
+      "checkedAt": "2026-12-17T06:38:36.672871+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://lewiscountywa.gov/departments/parks-recreation/parks-venues/",
+      "checkedAt": "2026-12-17T06:38:36.830463+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.rvinnstyleresorts.com/properties/camp-kalama-rv-park/",
+      "checkedAt": "2026-12-17T06:38:37.389791+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.rvinnstyleresorts.com/properties/silver-cove-rv-resort/",
+      "checkedAt": "2026-12-17T06:38:37.854780+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/places-to-go/water-access-sites/knappton-315",
+      "checkedAt": "2026-12-17T06:43:04.197867+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.fws.gov/locations/julia-butler-hansen-refuge-columbian-white-tailed-deer/fishing",
+      "checkedAt": "2026-12-17T06:38:38.290267+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+      "checkedAt": "2026-12-17T06:43:04.959339+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.co.wahkiakum.wa.us/DocumentCenter/View/1464/Wahkiakum-Park-Plan-Final-2-18-20",
+      "checkedAt": "2026-12-17T06:38:38.834284+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wahport2.org/public-documents/",
+      "checkedAt": "2026-12-17T06:38:39.366344+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://fortress.wa.gov/ecy/ezshare/SEA/SMP/WahkiakumCo2023/ICR/ICR2017.pdf",
+      "checkedAt": "2026-12-17T06:38:43.840369+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.estuarypartnership.org/locations/launch-point/svensen-boat-ramp-and-park-puget-island",
+      "checkedAt": "2026-12-17T06:38:44.674843+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/klickitat-wildlife-area",
+      "checkedAt": "2026-12-17T06:43:05.110418+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+      "checkedAt": "2026-12-17T06:38:45.207679+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
+      "checkedAt": "2026-12-17T06:38:45.418722+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+      "checkedAt": "2026-12-17T06:43:07.743962+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://parks.wa.gov/find-parks/state-parks/columbia-hills-historical-state-park",
+      "checkedAt": "2026-12-17T06:43:09.240863+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.fs.usda.gov/r06/giffordpinchot/recreation/boating-site-goose-lake",
+      "checkedAt": "2026-12-17T06:38:46.149220+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.oregon.gov/odot/RPTD/STIFDiscretionary/52_2_MAP-CRITFC_fishing-access-sites.pdf",
+      "checkedAt": "2026-12-17T06:38:46.913296+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/sites/default/files/publications/02138/wdfw02138.pdf",
+      "checkedAt": "2026-12-17T06:43:09.409863+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.nwtoxicalgae.org/Default.aspx",
+      "checkedAt": "2026-12-17T06:38:47.281239+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/water/water-recreation",
+      "checkedAt": "2026-12-17T06:38:47.580500+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.cityofcentralia.com/262/Parks-Recreation",
+      "checkedAt": "2026-12-17T06:38:47.768988+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.ci.chehalis.wa.us/media/39611",
+      "checkedAt": "2026-12-17T06:38:48.600369+00:00",
+      "status": null,
+      "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://fortress.wa.gov/ecy/ezshare/SEA/SMP/ChehalisCUPR2026/ICR.pdf",
+      "checkedAt": "2026-12-17T06:38:49.454256+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://parks.wa.gov/find-parks/state-parks/rainbow-falls-state-park",
+      "checkedAt": "2026-12-17T06:43:10.130570+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/skookumchuck-reservoir",
+      "checkedAt": "2026-12-17T06:43:10.296469+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+      "checkedAt": "2026-12-17T06:38:50.379142+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://myodfw.com/sauvie-island-wildlife-area-visitors-guide",
+      "checkedAt": "2026-12-17T06:38:50.843418+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.portland.gov/parks/fishing-portland-parks",
+      "checkedAt": "2026-12-17T06:38:50.974852+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.oregon.gov/odot/projects/pages/project-details.aspx?project=37899",
+      "checkedAt": "2026-12-17T06:38:52.032259+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.estuarypartnership.org/water-trails/columbia-river",
+      "checkedAt": "2026-12-17T06:38:52.699114+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.oregonhikers.org/field_guide/Big_Eddy_Trailhead",
+      "checkedAt": "2026-12-17T06:38:53.092602+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+      "checkedAt": "2026-12-17T06:38:53.245862+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://myodfw.com/sites/default/files/2026-04/50_in_60_flyer.pdf",
+      "checkedAt": "2026-12-17T06:38:53.535431+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://myodfw.com/articles/easy-angling-willamette-zone",
+      "checkedAt": "2026-12-17T06:38:53.861636+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.oregon.gov/ODF/Recreation/Pages/NonMotorizedTrails.aspx",
+      "checkedAt": "2026-12-17T06:38:54.716819+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://tualatinwatertrail.org/access-site/fernhill-wetlands/",
+      "checkedAt": "2026-12-17T06:38:55.348585+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.tualatinhillsparks.org/Facilities",
+      "checkedAt": "2026-12-17T06:38:56.523521+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.washingtoncountyor.gov/facilities-parks",
+      "checkedAt": "2026-12-17T06:38:57.323993+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.ci.oswego.or.us/citymanager/oswego-lake",
+      "checkedAt": "2026-12-17T06:38:57.957532+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.ci.oswego.or.us/parksrec/parks-rules",
+      "checkedAt": "2026-12-17T06:38:58.332023+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+      "checkedAt": "2026-12-17T06:38:59.165675+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+      "checkedAt": "2026-12-17T06:38:59.253148+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.fs.usda.gov/r06/mthood/recreation/cove-day-use-timothy-lake",
+      "checkedAt": "2026-12-17T06:38:59.421200+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.ci.sandy.or.us/sites/default/files/fileattachments/economic_development/page/9051/tourism_2018.pdf",
+      "checkedAt": "2026-12-17T06:39:00.146063+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.clackamas.us/parks",
+      "checkedAt": "2026-12-17T06:39:00.619284+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.blm.gov/visit/molalla",
+      "checkedAt": "2026-12-17T06:39:00.821365+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+      "checkedAt": "2026-12-17T06:39:02.498903+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://willamettewatertrail.org/",
+      "checkedAt": "2026-12-17T06:39:02.717619+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.polkcountyor.gov/712/Buena-Vista",
+      "checkedAt": "2026-12-17T06:39:03.474307+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.staytonoregon.gov/upload/page/0172/docs/Public%20Works/Parks%20Brochure%20v2.0.pdf",
+      "checkedAt": "2026-12-17T06:39:04.146267+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.blm.gov/visit/fishermens-bend",
+      "checkedAt": "2026-12-17T06:39:04.587853+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://oregonfishingclub.com/property-sitemap.xml",
+      "checkedAt": "2026-12-17T06:39:04.735911+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://linnparks.com/wp-content/uploads/2016/02/FINAL_Plan_01_2009.pdf",
+      "checkedAt": "2026-12-17T06:39:04.875521+00:00",
+      "status": 403,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.lebanonoregon.gov/635/Cheadle-Lake-Regional-Park-Improvements",
+      "checkedAt": "2026-12-17T06:39:05.681288+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://nape.bentoncountyor.gov/directory/irish-bend-park/",
+      "checkedAt": "2026-12-17T06:39:06.363873+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+      "checkedAt": "2026-12-17T06:43:10.946447+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+      "checkedAt": "2026-12-17T06:39:08.209541+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://myodfw.com/articles/regulation-updates",
+      "checkedAt": "2026-12-17T06:39:08.282247+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.cityofseaside.us/182/City-Parks",
+      "checkedAt": "2026-12-17T06:39:08.361588+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.nps.gov/lewi/planyourvisit/conditions.htm",
+      "checkedAt": "2026-12-17T06:39:09.015481+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.clatsopcounty.gov/DocumentCenter/View/2368/Klootchy-Creek-Trail-Map",
+      "checkedAt": "2026-12-17T06:39:09.131950+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.oregonhikers.org/field_guide/Lost_Lake_%28Clatsop%29_Loop_Hike",
+      "checkedAt": "2026-12-17T06:39:09.593304+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.tillamookcounty.gov/parks/page/boat-launches",
+      "checkedAt": "2026-12-17T06:39:09.696657+00:00",
+      "status": 404,
+      "error": "HTTPError: HTTP Error 404: Not Found",
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.lincolncityparksandrec.org/parks-1/sandpoint-park",
+      "checkedAt": "2026-12-17T06:39:10.141515+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://co.lincoln.or.us/1070/Knight-Park",
+      "checkedAt": "2026-12-17T06:39:10.333763+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.fws.gov/refuge/siletz-bay/",
+      "checkedAt": "2026-12-17T06:39:10.984408+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://myodfw.com/recreation-report/fishing-report/columbia-zone",
+      "checkedAt": "2026-12-17T06:39:11.967658+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+      "checkedAt": "2026-12-17T06:39:12.051609+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://myodfw.com/recreation-report/fishing-report/central-zone",
+      "checkedAt": "2026-12-17T06:39:12.365324+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.portofhoodriver.com/waterfront",
+      "checkedAt": "2026-12-17T06:39:12.437176+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.portofcascadelocks.gov/marine-park",
+      "checkedAt": "2026-12-17T06:39:12.727427+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.nwprd.org/riverfront-trail",
+      "checkedAt": "2026-12-17T06:39:13.003020+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=123",
+      "checkedAt": "2026-12-17T06:39:13.582730+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.portofthedalles.gov/files/5a5a0c407/2015%2BPort%2Bof%2BThe%2BDalles%2BStrategic%2BPlan.pdf",
+      "checkedAt": "2026-12-17T06:39:13.768783+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://parks.wa.gov/find-activity/activity-search/boating",
+      "checkedAt": "2026-12-17T06:43:13.260214+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://parks.wa.gov/find-activity/activity-search/fishing",
+      "checkedAt": "2026-12-17T06:39:14.236861+00:00",
+      "status": 403,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://myodfw.com/fishing",
+      "checkedAt": "2026-12-17T06:39:14.319470+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.corvallisoregon.gov/parksrec/page/willamette-park-natural-area",
+      "checkedAt": "2026-12-17T06:39:14.521828+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.corvallisoregon.gov/parksrec/page/willamette-boat-landing",
+      "checkedAt": "2026-12-17T06:39:14.913834+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://willamettewatertrail.org/map/willamette-park/",
+      "checkedAt": "2026-12-17T06:39:15.280320+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://willamettewatertrail.org/map/crystal-lake-boat-ramp/",
+      "checkedAt": "2026-12-17T06:39:15.840214+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/newsroom/news-release/anglers-asked-respect-construction-boundaries-naselle-hatchery",
+      "checkedAt": "2026-12-17T06:43:15.157603+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://wdfw.wa.gov/places-to-go/water-access-sites/old-naselle-bridge-503",
+      "checkedAt": "2026-12-17T06:43:16.491624+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.co.marion.or.us/PW/Parks/descriptions/Pages/packsaddle.aspx",
+      "checkedAt": "2026-12-17T06:39:16.334572+00:00",
+      "status": 401,
+      "error": "HTTPError: HTTP Error 401: Unauthorized",
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.lincolncityor.gov/departments/parks-open-space-trails-and-beach-access/north-city-parks/sandpoint-park",
+      "checkedAt": "2026-12-17T06:43:17.437946+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.rvinnstyleresorts.com/properties/harmony-lakeside-rv-park/",
+      "checkedAt": "2026-12-17T06:39:16.867718+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.mytpu.org/community-environment-parks/parks-recreation/taidnapam-park/",
+      "checkedAt": "2026-12-17T06:39:17.257827+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.townofcathlamet.com/parks-recreation/strong-park-waterfront-trail",
+      "checkedAt": "2026-12-17T06:39:17.348249+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://stateparks.oregon.gov/index.cfm?do=v.notices&parkId=117",
+      "checkedAt": "2026-12-17T06:39:17.958995+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://www.astoria.gov/Riverwalk.aspx?deptid=14",
+      "checkedAt": "2026-12-17T06:39:18.158473+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Pass 2 corridor manager, trail, regulation, or lead source check."
+    },
+    {
+      "url": "https://router.project-osrm.org/table/v1/driving/-122.6615,45.6387;-123.72676,46.37388;-123.780915,46.368797;-123.251,44.53728;-123.25225,44.55175;-122.365154,44.75721;-122.667514,45.935074;-123.552949,46.36555;-123.023801,46.873129;-122.900614,46.192958;-123.60985,46.348702;-122.70576,46.488894;-122.502885,46.557046;-121.110256,45.924188;-121.119073,45.937686;-123.185509,46.829961;-122.085282,45.636122;-123.712455,45.681117?sources=0&destinations=1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17&annotations=duration,distance",
+      "checkedAt": "2026-12-17T06:43:18.327408+00:00",
+      "status": 200,
+      "error": null,
+      "contribution": "Non-live Vancouver city-center OSRM road-time screening for 17 coverage candidates (including initial WDFW GIS centroid for Naselle Hatchery at 46.37388, -123.72676: 129.81 minutes, 94.9 miles)."
+    },
+    {
+      "url": "https://www.columbialandtrust.org/visit-kandoll-farm/",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Confirmed Columbia Land Trust Kandoll Farm walk-in fishing access, day-use rules, 5-vehicle lot at 46.327839, -123.649479, and tidal wetland hazards."
+    },
+    {
+      "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Confirmed WDFW December 11, 2026 emergency rule reopening Naselle River game fish and mark-selective salmon effective December 16, 2026 through March 31, 2027."
+    },
+    {
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Verified Washington coastal permanent fishing rules for Naselle River and Black River."
+    },
+    {
+      "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Checked Washington Department of Health fish consumption advisories for Naselle River and Grays River."
+    },
+    {
+      "url": "https://www.co.marion.or.us/PW/Parks",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Verified Marion County Parks directory active endpoint."
+    },
+    {
+      "url": "https://parks-marioncounty.hub.arcgis.com/",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Verified Marion County Parks ArcGIS hub endpoint for Packsaddle Park visitor information."
+    },
+    {
+      "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?objectIds=131&outFields=*&outSR=4326&returnGeometry=true&f=json",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Verified OHA July 2, 2026 North Santiam cyanobacteria precaution stays active from Bennett Dam to Big Cliff Reservoir (covering Packsaddle Park)."
+    },
+    {
+      "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=270%20N%20Valley%20Rd%2C%20Naselle%2C%20WA%2098638&f=json&outSR=4326",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Geocoded WDFW Naselle Hatchery address (270 N Valley Rd, Naselle, WA 98638) to 46.372621, -123.754016 (score 100)."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-123.758016%2C46.369821%2C-123.750016%2C46.375421&bboxSR=4326&imageSR=4326&size=900,680&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification metadata (Esri World Imagery, 900x680) for naselle-hatchery."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=image&bbox=-123.758016%2C46.369821%2C-123.750016%2C46.375421&bboxSR=4326&imageSR=4326&size=900,680&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification image export (Esri World Imagery, 900x680) for naselle-hatchery."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-123.784700%2C46.365700%2C-123.776700%2C46.371300&bboxSR=4326&imageSR=4326&size=900,680&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification metadata (Esri World Imagery, 900x680) for naselle-bennos-hwy4."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=image&bbox=-123.784700%2C46.365700%2C-123.776700%2C46.371300&bboxSR=4326&imageSR=4326&size=900,680&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification image export (Esri World Imagery, 900x680) for naselle-bennos-hwy4."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-123.655500%2C46.324900%2C-123.645500%2C46.332100&bboxSR=4326&imageSR=4326&size=900,680&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification metadata (Esri World Imagery, 900x680) for grays-kandoll-farm."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=image&bbox=-123.655500%2C46.324900%2C-123.645500%2C46.332100&bboxSR=4326&imageSR=4326&size=900,680&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification image export (Esri World Imagery, 900x680) for grays-kandoll-farm."
+    },
+    {
+      "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13720558.558%2C5548727.484%2C-13719918.558%2C5549207.484&bboxSR=3857&imageSR=3857&size=900,675&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification metadata (Oregon Statewide Imagery Program 2024 mosaic, 900x675) for corvallis-willamette-goodnight."
+    },
+    {
+      "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13720558.558%2C5548727.484%2C-13719918.558%2C5549207.484&bboxSR=3857&imageSR=3857&size=900,675&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification image export (Oregon Statewide Imagery Program 2024 mosaic, 900x675) for corvallis-willamette-goodnight."
+    },
+    {
+      "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=json&bbox=-13621886.632%2C5583184.810%2C-13621366.632%2C5583574.810&bboxSR=3857&imageSR=3857&size=900,675&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification metadata (Oregon Statewide Imagery Program 2024 mosaic, 900x675) for packsaddle-park."
+    },
+    {
+      "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13621886.632%2C5583184.810%2C-13621366.632%2C5583574.810&bboxSR=3857&imageSR=3857&size=900,675&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Visual verification image export (Oregon Statewide Imagery Program 2024 mosaic, 900x675) for packsaddle-park."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=json&bbox=-123.651279%2C46.326539%2C-123.647679%2C46.329139&bboxSR=4326&imageSR=4326&size=900,680&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Centered zoom imagery metadata (Esri World Imagery, 900x680) verifying Kandoll Farm gravel parking turnout at 46.327839, -123.649479."
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=image&bbox=-123.651279%2C46.326539%2C-123.647679%2C46.329139&bboxSR=4326&imageSR=4326&size=900,680&format=jpg",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Centered zoom imagery export (Esri World Imagery, 900x680) visually opened to confirm Kandoll Farm gravel parking turnout."
+    },
+    {
+      "url": "https://router.project-osrm.org/table/v1/driving/-122.6615,45.6387;-123.754016,46.372621;-123.649479,46.327839?sources=0&destinations=1;2&annotations=duration,distance",
+      "checkedAt": "2026-12-16",
+      "status": 200,
+      "error": null,
+      "contribution": "Exact OSRM road screen from Vancouver center to geocoded Naselle Hatchery turnout (133.28 minutes, 96.9 miles) and Grays River Kandoll Farm turnout (116.47 minutes, 86.9 miles)."
+    }
+  ],
+  "sourceRetrievalSummary": {
+    "total": 157,
+    "http200": 146,
+    "http403": 3,
+    "http404": 6,
+    "otherOrError": 2
+  },
+  "revisitedFollowupWa": [
+    {
+      "leadGroup": "2026-12-14-followup-wa",
+      "name": "Taidnapam Park boat ramp",
+      "state": "WA",
+      "corridor": "Kalama and Cowlitz corridors",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "riffe-lake-taidnapam-fishing-bridge",
+        "riffe-lake-taidnapam-north-fishing-trail"
+      ],
+      "establishedFacts": "Tacoma Power manages Taidnapam Park on Riffe Lake, lists the ordinary boat ramp closed, and maintains two separately mapped shore fisheries at the fishing bridge and Taidnapam North trail.",
+      "missingForMapInclusion": "A manager source or corroborated firsthand account establishing a distinct public bank fishery beside either margin of the ordinary ramp, separate from the fishing bridge and North Taidnapam trail.",
+      "boatLaunchMarginCheck": "Both margins of the closed ordinary ramp lack independent shore-fishing documentation separate from the mapped fishing bridge and north trail.",
+      "sourcesChecked": [
+        "https://www.mytpu.org/community-environment-parks/parks-recreation/taidnapam-park/",
+        "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/"
+      ],
+      "imageryNotes": "Prior Esri imagery reviewed on December 14 showed the closed ramp margins without a separate documented fishing approach."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-wa",
+      "name": "Old Naselle Bridge ramp",
+      "state": "WA",
+      "corridor": "Lower Columbia west",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "naselle-river-highway-4-bennos-easement"
+      ],
+      "establishedFacts": "WDFW water-access page (old-naselle-bridge-503, rechecked HTTP 200 on December 16) and LocatorsWM ObjectID 366 confirm a year-round concrete ramp with adjacent Pacific County parking, zero hand launches, and zero fishing platforms at 46.36602, -123.809874 (OSRM 131 minutes). Its separate Highway 4 bridge branch is resolved as new spot naselle-river-highway-4-bennos-easement.",
+      "missingForMapInclusion": "Independent evidence of permitted shore fishing clear of either margin of the concrete ramp at Old Naselle Bridge itself.",
+      "boatLaunchMarginCheck": "Neither the upstream nor downstream tidal margin beside the concrete ramp has manager or corroborated firsthand evidence establishing shore fishing clear of launching.",
+      "sourcesChecked": [
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/old-naselle-bridge-503",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/366?f=pjson",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12"
+      ],
+      "imageryNotes": "Esri 7/5/2024 aerial reviewed December 14 shows the concrete ramp and tidal margins; no dry public bank fishery is established off the launch."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-wa",
+      "name": "Columbia Hills Columbia River ramp",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "horsethief-lake-day-use-bank"
+      ],
+      "establishedFacts": "Washington State Parks operates a Columbia River boat launch separately from the already-mapped Horsethief Lake day-use shore. Broad tourism guides mention fishing within Columbia Hills Historical State Park generally.",
+      "missingForMapInclusion": "Site-specific bank-fishing permission or a corroborated firsthand shore-fishing account specifically at either margin of the Columbia River boat launch, separate from Horsethief Lake.",
+      "boatLaunchMarginCheck": "Neither the upstream nor downstream mainstem river margin beside the Columbia River boat launch has a site-specific bank-fishing confirmation.",
+      "sourcesChecked": [
+        "https://parks.wa.gov/find-parks/state-parks/columbia-hills-historical-state-park"
+      ],
+      "imageryNotes": "Esri 7/14/2025 aerial reviewed December 14 shows a road and terrace beside the mainstem ramp without confirming a designated bank-fishing position."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-wa",
+      "name": "Cowlitz River Ethel Bar",
+      "state": "WA",
+      "corridor": "Kalama and Cowlitz corridors",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "cowlitz-blue-creek-public-bank",
+        "cowlitz-mission-bar"
+      ],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 639 records Ethel Bar (46.488894, -122.70576; OSRM 85.5 minutes, inside baseline hull) with WebReady=0, Launch=0, no published directions, and a March 13, 2025 comment noting 'add parking lot only. Do not add launch. Site serviced by porta potty.'",
+      "missingForMapInclusion": "A primary WDFW public access page or corroborated firsthand angler report tying walk-in shore fishing to Ethel Bar itself (distinct from drift-boat passes or nearby Blue Creek and Massey Bar) plus a dry public foot route across the side channel.",
+      "boatLaunchMarginCheck": "WDFW explicitly excludes a boat launch here; side-channel water separates the gravel bar from the road approach in aerial imagery.",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/639?f=pjson",
+        "https://wdfw.wa.gov/places-to-go/wildlife-areas/cowlitz-trout-hatchery-wildlife-area-unit"
+      ],
+      "imageryNotes": "Esri 7/22/2025 aerial reviewed December 14 shows a gravel bar separated from the road by a water-filled side channel."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-wa",
+      "name": "Harmony Lakeside RV Park on Mayfield Lake",
+      "state": "WA",
+      "corridor": "Kalama and Cowlitz corridors",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "mayfield-ike-kinswa",
+        "mayfield-mossyrock-hatchery-bank",
+        "mayfield-lake-resort-guest-bank"
+      ],
+      "establishedFacts": "Harmony Lakeside RV Park (46.557046, -122.502885; OSRM 105.6 minutes, inside baseline hull) is an operating resort advertising boat slips, boat launch, rentals, and a fish-cleaning station on Mayfield Lake.",
+      "missingForMapInclusion": "Operator rules or a corroborated firsthand account confirming guest shore or pier fishing at Harmony Lakeside itself (distinct from the mapped fishing pier at Lake Mayfield Resort) and the permitted land approach.",
+      "boatLaunchMarginCheck": "Both margins around the resort boat slips and launch are wooded or dock-lined without operator confirmation of guest bank casting.",
+      "sourcesChecked": [
+        "https://www.rvinnstyleresorts.com/properties/harmony-lakeside-rv-park/"
+      ],
+      "imageryNotes": "Esri 7/7/2025 aerial reviewed December 14 shows boat slips and wooded shore around the launch."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-wa",
+      "name": "Strong Park waterfront trail",
+      "state": "WA",
+      "corridor": "Lower Columbia west",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "elochoman-marina-launch-bank"
+      ],
+      "establishedFacts": "Town of Cathlamet (rechecked HTTP 200 on December 16) documents the lighted waterfront trail from Strong Park across Birnie Creek to Elochoman Slough Marina, whose outer dike fishery is already mapped.",
+      "missingForMapInclusion": "Location, public boundary, and corroborated shore-fishing evidence for a distinct town-side beach or Birnie Creek bank separate from the mapped marina outer dike.",
+      "boatLaunchMarginCheck": "No separate boat launch at Strong Park; marina launch shore is already covered by elochoman-marina-launch-bank.",
+      "sourcesChecked": [
+        "https://www.townofcathlamet.com/parks-recreation/strong-park-waterfront-trail"
+      ],
+      "imageryNotes": "Esri 3/14/2024 aerial reviewed December 14 shows the town waterfront and marina connection without identifying a separate public fishing beach."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-wa",
+      "name": "Knappton Columbia River ramp",
+      "state": "WA",
+      "corridor": "Lower Columbia west",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "grays-rosburg-launch-bank",
+        "deep-river-oneida-bank"
+      ],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 650 (46.272884, -123.815861; 7.73 miles outside old hull) documents a rough year-round boat launch off SR 401 with underwater hazards and very limited onsite parking.",
+      "missingForMapInclusion": "Evidence of legal bank fishing and a dry public foot route at a working tide on either margin of the ramp.",
+      "boatLaunchMarginCheck": "Both east and west ramp margins are exposed tidal shoreline without confirmed dry bank fishing clear of the rough ramp.",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/650?f=pjson",
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/knappton-315"
+      ],
+      "imageryNotes": "Esri aerial reviewed December 14 shows largely tidal margin around the SR 401 gravel access."
+    }
+  ],
+  "revisitedFollowupOr": [
+    {
+      "leadGroup": "2026-12-14-followup-or",
+      "name": "Sandpoint Park beach and hand launch",
+      "state": "OR",
+      "corridor": "or-lincoln-coast",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "devils-lake-regatta-bank",
+        "devils-lake-holmes-road-bank",
+        "devils-lake-east-day-use-bank"
+      ],
+      "establishedFacts": "Lincoln City and the Devils Lake Water Improvement District identify Sandpoint Park (OSMB ObjectID 1343; OSRM 142.5 minutes) as a narrow sandy swimming beach and non-motorized hand launch, while assigning fishing symbols to Regatta, Holmes Road, and East Devils Lake State Park (all three already mapped).",
+      "missingForMapInclusion": "Corroboration from Lincoln City or a firsthand angler account matching actual bank fishing to the Loop Drive beach (resolving a secondary blog's conflicting south-shore placement) and identifying a casting place clear of swimmers.",
+      "boatLaunchMarginCheck": "Both margins flanking the narrow sandy swimming beach and wooden walkway abut neighboring private docks and shorefront.",
+      "sourcesChecked": [
+        "https://www.lincolncityparksandrec.org/parks-1/sandpoint-park",
+        "https://www.lincolncityor.gov/departments/parks-open-space-trails-and-beach-access/north-city-parks/sandpoint-park",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1343"
+      ],
+      "imageryNotes": "OSIP 2024 aerials and municipal ground photo reviewed December 14 show a narrow sandy beach flanked by neighboring docks."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-or",
+      "name": "Knappa Docks and tidal beach",
+      "state": "OR",
+      "corridor": "or-north-coast",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "Clatsop County, OSMB (ObjectID 10), and the Lower Columbia Estuary Partnership document free day parking, a dock, and a small upstream beach usable for kayak launching at low tide and submerged at high tide.",
+      "missingForMapInclusion": "A manager source or corroborated firsthand account establishing shore fishing from the tidal beach itself, plus a usable high-tide boundary and route clear of neighboring residences.",
+      "boatLaunchMarginCheck": "Upstream beach floods at high tide and downstream frontage consists of dock and private residential shoreline.",
+      "sourcesChecked": [
+        "https://www.estuarypartnership.org/locations/launch-point/knappa-docks",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/10",
+        "https://www.clatsopcounty.gov/media/16991#page=55"
+      ],
+      "imageryNotes": "OSIP 2024 frame reviewed December 14 shows a thin strip past homes and a small tidal opening at unknown tide stage."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-or",
+      "name": "Lewis and Clark River County ramp",
+      "state": "OR",
+      "corridor": "or-north-coast",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "lewis-clark-river-north-netul-bank"
+      ],
+      "establishedFacts": "Clatsop County and OSMB (ObjectID 1401; OSRM 136.0 minutes) list a single-facility boat ramp along the Lewis and Clark River with conflicting county records regarding upland parcel ownership. NPS directs bank anglers to nearby Netul Landing (already mapped).",
+      "missingForMapInclusion": "Confirmed county parcel boundaries and location-specific evidence of legal bank fishing on a dry riverbank connected to the turnout.",
+      "boatLaunchMarginCheck": "West side shows a grassy road shoulder beside the ramp without a marked fishing trail; east shore backs onto occupied private property.",
+      "sourcesChecked": [
+        "https://www.clatsopcounty.gov/media/17156#page=1",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1401",
+        "https://home.nps.gov/lewi/planyourvisit/fishing.htm"
+      ],
+      "imageryNotes": "OSIP 2024 frame reviewed December 14 shows the western launch turnout and east-side occupied parcels."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-or",
+      "name": "Condor Bridge and Jackson's Drift near Hebo",
+      "state": "OR",
+      "corridor": "or-north-coast",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "ofc-nestucca-river-1",
+        "ofc-nestucca-pipeline",
+        "three-rivers-cedar-creek-hatchery-public-bank"
+      ],
+      "establishedFacts": "Outfitter blogs and angler forums describe historic honor-box farm-pasture permission at Jackson's (Preacher's) Drift above Three Rivers and historic ledge fishing near Condor Bridge (Old Condor Bridge Rd / Gist Rd), with access subject to active cattle grazing and landowner closures.",
+      "missingForMapInclusion": "Current landowner or club visitor terms, parcel boundaries proving non-overlap with mapped Oregon Fishing Club properties (ofc-nestucca-river-1 and ofc-nestucca-pipeline), and a verified legal public or paid entrance.",
+      "boatLaunchMarginCheck": "No public boat ramp; farm tracks and gravel bars cross private agricultural land without confirmed public easement.",
+      "sourcesChecked": [
+        "https://www.nestuccavalleysportinggoods2.com/hebo-deli-and-sporting-goods-blog.html",
+        "https://keystonedsteel.com/app/guides/nestucca-river-deep-dive/"
+      ],
+      "imageryNotes": "OSIP 2024 frame reviewed December 14 shows US 101 crossing farm fields with private tracks and no public parking lot."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-or",
+      "name": "Rowena paddle approach and Chamberlain Lake",
+      "state": "OR",
+      "corridor": "or-gorge-east",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "columbia-river-mid-mayer-bank",
+        "columbia-river-west-mayer-salisbury-slough-bank",
+        "bikini-pond-mayer-state-park-bank"
+      ],
+      "establishedFacts": "East Mayer (OSMB ObjectID 1814; OSRM 100.8 minutes) is an Oregon windsurfing and hand-launch area where OPRD ended public access at the far east end during restoration and designates fishing at Mid Mayer, West Mayer, and Bikini Pond (all three mapped). Chamberlain Lake is a separate WSDOT rest area across the Columbia in Klickitat County, WA.",
+      "missingForMapInclusion": "A manager designation or corroborated shore-fishing account establishing an allowable land-based fishery at East Mayer inside current restoration boundaries (and separately, any documented shore fishery at Chamberlain Lake in Washington).",
+      "boatLaunchMarginCheck": "Far eastern margin of East Mayer is closed by restoration boundaries; western windsurfing hand-launch margin has no confirmed shore-fishing designation.",
+      "sourcesChecked": [
+        "https://stateparks.oregon.gov/index.cfm?do=v.notices&parkId=117",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=117",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1814"
+      ],
+      "imageryNotes": "OSIP 2024 frame reviewed December 14 shows the road loop across tracks, exposed east rock, and indistinct residential boundaries to the west."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-or",
+      "name": "Astoria Sixth Street Riverwalk",
+      "state": "OR",
+      "corridor": "or-north-coast",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "Astoria documents the over-water Sixth Street Viewing Platform and paved Riverwalk (OSRM 121.8 minutes); waterfront structures occupy the east side and large riprap lies below the walkway on the west.",
+      "missingForMapInclusion": "City permission to descend onto the west-side riprap slope and corroborated evidence of bank fishing there away from the viewing tower and built frontage.",
+      "boatLaunchMarginCheck": "Over-water pier disposition stays separate from land-slope access; no boat launch exists here.",
+      "sourcesChecked": [
+        "https://www.astoria.gov/Riverwalk.aspx?deptid=14",
+        "https://www.astoria.gov/6th_Street_Viewing_Platform.aspx?deptid=14"
+      ],
+      "imageryNotes": "OSIP 2024 frame reviewed December 14 shows large rock below the Riverwalk on the west and over-water buildings to the east."
+    },
+    {
+      "leadGroup": "2026-12-14-followup-or",
+      "name": "Astoria Fourteenth Street Riverwalk",
+      "state": "OR",
+      "corridor": "or-north-coast",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "Astoria documents the Fourteenth Street pier approach and Riverwalk (OSRM 120.2 minutes), with built waterfront frontage to the west and a narrow rock gap between buildings to the east.",
+      "missingForMapInclusion": "City permission, a corroborated shore-fishing account, and a verified legal descent to the narrow east-side rock opening.",
+      "boatLaunchMarginCheck": "Over-water pier disposition stays separate from the narrow land-side rock gap; no boat launch exists here.",
+      "sourcesChecked": [
+        "https://www.astoria.gov/Riverwalk.aspx?deptid=14"
+      ],
+      "imageryNotes": "OSIP 2024 frame reviewed December 14 shows a narrow rock gap east of the pier with no visible authorized descent."
+    }
+  ],
+  "revisitedDec14OmissionsLeads": [
+    {
+      "leadGroup": "2026-12-14-omissions-focused",
+      "key": "wa-naselle-hatchery-signed-bank",
+      "name": "Naselle Hatchery signed public fishing area",
+      "state": "WA",
+      "corridor": "Lower Columbia west",
+      "disposition": "added",
+      "matchedSpotId": "naselle-river-hatchery-signed-bank",
+      "relatedSpotIds": [
+        "naselle-river-highway-4-bennos-easement"
+      ],
+      "establishedFacts": "WDFW October 16, 2026 news release confirms Naselle Hatchery (270 North Valley Road; geocoded entrance 46.372621, -123.754016; exact OSRM 133.28 minutes / 96.9 miles; initial WDFW GIS centroid 46.37388, -123.72676 screened at 129.81 minutes / 94.9 miles; 6.21 miles outside old hull) reopened to public fishing with signs posted for parking and designated pedestrian access. WDFW emergency rule reopens the river effective December 16, 2026.",
+      "missingForMapInclusion": null,
+      "boatLaunchMarginCheck": "No public boat launch; WDFW warns boaters of new river diversion structures near the hatchery.",
+      "sourcesChecked": [
+        "https://wdfw.wa.gov/newsroom/news-release/anglers-asked-respect-construction-boundaries-naselle-hatchery",
+        "https://wdfw.wa.gov/sites/default/files/2024-09/revised-maps-naselle-hatch-renov.pdf#page=9",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=image&bbox=-123.758016%2C46.369821%2C-123.750016%2C46.375421&bboxSR=4326&imageSR=4326&size=900,680&format=jpg"
+      ],
+      "imageryNotes": "Opened Esri 7/13/2023 frame (900x680) confirming the hatchery ponds, North Valley Road, and Naselle River channel with weir; kept inactive until shifting Phase 2 construction boundaries are verified on site."
+    },
+    {
+      "leadGroup": "2026-12-14-omissions-focused",
+      "key": "wa-naselle-bennos-easement",
+      "name": "Naselle River Bennos Easement below Highway 4",
+      "state": "WA",
+      "corridor": "Lower Columbia west",
+      "disposition": "added",
+      "matchedSpotId": "naselle-river-highway-4-bennos-easement",
+      "relatedSpotIds": [
+        "naselle-river-hatchery-signed-bank"
+      ],
+      "establishedFacts": "WDFW LocatorsWM ObjectIDs 361 and 362 confirm a public fishing easement on the north/right bank starting under the Highway 4 bridge (46.368797, -123.780915; OSRM 126.53 minutes; 7.28 miles outside old hull) restricted to a 25-foot riverside strip on private property. Corroborated by a 2025 bridge angler report and the December 16, 2026 WDFW reopening.",
+      "missingForMapInclusion": null,
+      "boatLaunchMarginCheck": "WDFW lists a natural surface launch that is unsuitable for trailers; both sides of the Highway 4 crossing border private land and require on-site verification of the signed lot and 25-foot north-bank easement entry.",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/361?f=pjson",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/362?f=pjson",
+        "https://www.reddit.com/r/FishingWashington/comments/1nwi2fu/salmon_rig_on_naselle_river/",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=image&bbox=-123.784700%2C46.365700%2C-123.776700%2C46.371300&bboxSR=4326&imageSR=4326&size=900,680&format=jpg"
+      ],
+      "imageryNotes": "Opened Esri 6/27/2022 frame (900x680) confirming the Highway 4 crossing, north-side gravel clearing, river gravel bars, and wooded downstream banks; kept inactive pending on-site verification of parking limits and the 25-foot easement trail."
+    },
+    {
+      "leadGroup": "2026-12-14-omissions-focused",
+      "key": "wa-nellie-corser",
+      "name": "Nellie Corser Unit Duncan Creek loop",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 643 (45.636122, -122.085282; OSRM 52.3 minutes, inside baseline hull) explicitly comments 'No fishing or boating facility' (WebReady=0, Launch=0). Duncan Creek is a Lower Columbia chum salmon recovery and spawning-channel stream with a WDFW hiking loop to Nellie Corser Cascades.",
+      "missingForMapInclusion": "Evidence of an open legal keeper fishery in the Duncan Creek waterfall reach and a manager-permitted standing bank along the trail.",
+      "boatLaunchMarginCheck": "No boat launch exists at the site.",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/643?f=pjson",
+        "https://wdfw.wa.gov/places-to-go/wildlife-areas/nellie-corser-wildlife-area-unit",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "imageryNotes": "Not needed for inclusion because no open shore fishery is established on this chum-recovery creek."
+    },
+    {
+      "leadGroup": "2026-12-14-omissions-focused",
+      "key": "or-corvallis-willamette-goodnight",
+      "name": "Corvallis Willamette Park Goodnight Avenue bank",
+      "state": "OR",
+      "corridor": "or-linn-benton",
+      "disposition": "added",
+      "matchedSpotId": "willamette-park-goodnight-avenue-bank",
+      "relatedSpotIds": [
+        "willamette-michaels-landing-bank"
+      ],
+      "establishedFacts": "City of Corvallis (rechecked HTTP 200 on December 16) locates Willamette Park & Natural Area at 1350 SE Goodnight Avenue (44.53728, -123.251; OSRM 125.09 minutes; 8.79 miles outside old hull) and explicitly states that several trails lead down to the river for riverside fishing. Corroborated by independent Willamette Park bank-fishing accounts.",
+      "missingForMapInclusion": null,
+      "boatLaunchMarginCheck": "Upriver and downriver wooded margins beside OSMB nonpublic hand-launch point 1786 are under dense tree canopy, and the large opposite gravel bar lies across the river channel.",
+      "sourcesChecked": [
+        "https://www.corvallisoregon.gov/parksrec/page/willamette-park-natural-area",
+        "https://willamettewatertrail.org/map/willamette-park/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1786",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13720558.558%2C5548727.484%2C-13719918.558%2C5549207.484&bboxSR=3857&imageSR=3857&size=900,675&format=jpg"
+      ],
+      "imageryNotes": "Opened OSIP 2024 frame (900x675) confirming Goodnight Avenue park lots, Rotary Shelter, paved riverside path, and canopy hiding dirt river descents; kept inactive pending field confirmation of dry bank footing."
+    },
+    {
+      "leadGroup": "2026-12-14-omissions-focused",
+      "key": "or-corvallis-crystal-lake",
+      "name": "Corvallis Willamette Boat Landing at Crystal Lake Sports Fields",
+      "state": "OR",
+      "corridor": "or-linn-benton",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "willamette-park-goodnight-avenue-bank",
+        "willamette-michaels-landing-bank"
+      ],
+      "establishedFacts": "City of Corvallis (willamette-boat-landing, rechecked HTTP 200 on December 16) and OSMB ObjectID 219 (44.551587, -123.251696; OSRM 122.19 minutes) document a concrete motorboat launch and seasonal floating dock sharing the Crystal Lake Sports Fields lot. Trails connect south to Willamette Park, now listed separately as willamette-park-goodnight-avenue-bank.",
+      "missingForMapInclusion": "A manager designation or corroborated firsthand account establishing a separate bank-fishing position on either margin of the motorboat ramp itself clear of boat loading.",
+      "boatLaunchMarginCheck": "Northwest margin holds the striped trailer lot and ramp dock; southeast wooded shore is canopy-obscured without a confirmed bank opening distinct from the south-park trail network.",
+      "sourcesChecked": [
+        "https://www.corvallisoregon.gov/parksrec/page/willamette-boat-landing",
+        "https://willamettewatertrail.org/map/crystal-lake-boat-ramp/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/219"
+      ],
+      "imageryNotes": "OSIP 2024 frame reviewed December 14 shows the concrete motor ramp, striped lot, and tree-covered southeast shore."
+    },
+    {
+      "leadGroup": "2026-12-14-omissions-focused",
+      "key": "or-cook-creek",
+      "name": "Cook Creek Put-in",
+      "state": "OR",
+      "corridor": "or-north-coast",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "OSMB ObjectID 1792 (45.681117, -123.712455) records an unpublished hand-carry put-in (public_display=No) with no parking recorded; OSRM road screen to the mapped road junction is 152.18 minutes (outside the 150-minute screen).",
+      "missingForMapInclusion": "Public bank-fishing permission, a confirmed legal passenger parking lot, a dry bank route, and a road screen to that verified lot within 150 minutes.",
+      "boatLaunchMarginCheck": "Both bridge-junction margins in OSIP 2024 imagery sit under dense forest canopy with no visible passenger lot or dry shore route.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1792",
+        "https://www.oregon.gov/ODF/Recreation/Pages/RoadClosure.aspx"
+      ],
+      "imageryNotes": "OSIP 2024 frame reviewed December 14 shows a forest road bridge junction with dense brush on both banks."
+    },
+    {
+      "leadGroup": "2026-12-14-omissions-focused",
+      "key": "or-packsaddle",
+      "name": "Packsaddle Park launch margins",
+      "state": "OR",
+      "corridor": "or-mid-willamette",
+      "disposition": "added",
+      "matchedSpotId": "north-santiam-packsaddle-park-bank",
+      "relatedSpotIds": [
+        "north-santiam-fishermens-bend-overlook"
+      ],
+      "establishedFacts": "Marion County manages Packsaddle Park (34510 N. Santiam Hwy SE; OSMB ObjectID 340; 44.75721, -122.365154; OSRM 114.65 minutes; inside baseline hull) as a year-round day-use river park with walking trails and primitive ramp. ODFW Willamette Zone rules explicitly reference ODFW markers at Packsaddle Park (open downstream to Stayton-Scio Bridge; closed upstream to Minto Dam).",
+      "missingForMapInclusion": null,
+      "boatLaunchMarginCheck": "West (downstream) margin shows gravel paths, brush, and rocky riffles; east (upstream) margin shows downed timber and brush. Both require locating the physical ODFW closure marker before enabling pins.",
+      "sourcesChecked": [
+        "https://parks-marioncounty.hub.arcgis.com/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/340",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/131",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13621886.632%2C5583184.810%2C-13621366.632%2C5583574.810&bboxSR=3857&imageSR=3857&size=900,675&format=jpg"
+      ],
+      "imageryNotes": "Opened OSIP 2024 frame (900x675) confirming the Highway 22 switchback drive, turnaround lot, primitive launch, west riffles, and east woody debris; kept inactive until the ODFW marker position is confirmed."
+    }
+  ],
+  "additionalPass1AndPass2Leads": [
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Grays River Kandoll Farm (Columbia Land Trust)",
+      "state": "WA",
+      "corridor": "Lower Columbia west",
+      "disposition": "added",
+      "matchedSpotId": "grays-river-kandoll-farm-bank",
+      "relatedSpotIds": [
+        "grays-rosburg-launch-bank",
+        "grays-covered-bridge-north-bank"
+      ],
+      "establishedFacts": "Surfaced via Pass 1 WDFW Kandoll check and Pass 2 Columbia Land Trust visitor inventory (https://www.columbialandtrust.org/visit-kandoll-farm/, HTTP 200). Columbia Land Trust explicitly opens 163 acres along the lower Grays River to walk-in fishing with no permit needed, providing exact five-vehicle turnout coordinates (46.327839, -123.649479; OSRM 116.47 minutes; 0.42 miles outside old hull, 0.51 miles west of Rosburg launch).",
+      "missingForMapInclusion": null,
+      "boatLaunchMarginCheck": "Walk-in wetland property with no boat launch; distinct manager, road approach, and shoreline from Rosburg launch.",
+      "sourcesChecked": [
+        "https://www.columbialandtrust.org/visit-kandoll-farm/",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=image&bbox=-123.655500%2C46.324900%2C-123.645500%2C46.332100&bboxSR=4326&imageSR=4326&size=900,680&format=jpg",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=image&bbox=-123.651279%2C46.326539%2C-123.647679%2C46.329139&bboxSR=4326&imageSR=4326&size=900,680&format=jpg"
+      ],
+      "imageryNotes": "Opened both Esri 10/5/2024 overview and centered zoom frames (900x680), visually confirming the Kandoll Road gravel turnout at 46.327839, -123.649479 and unmaintained marsh terrain extending east to the Grays River; kept inactive pending field confirmation of a dry route to a casting edge."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Foster Reservoir Floating Restroom (OSMB ObjectID 1824)",
+      "state": "OR",
+      "corridor": "or-linn-benton",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "foster-reservoir-lewis-creek-bank",
+        "foster-reservoir-sunnyside-bank"
+      ],
+      "establishedFacts": "Newly added to OSMB Boating_Access_Sites_OA on December 14, 2026 (44.415118, -122.620906; facility_type=FRR, PARKING=No, RAMP=No, HAND=No, SANITATION=Yes).",
+      "missingForMapInclusion": "Excluded: floating on-water restroom for boaters with no land parking, trail, or shore-fishing bank.",
+      "boatLaunchMarginCheck": "Floating on-water restroom with no shore launch.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1824"
+      ],
+      "imageryNotes": "Not required for an on-water floating restroom facility."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Polar / Dolly's Landing (WDFW ObjectID 627)",
+      "state": "WA",
+      "corridor": "Lewis River system",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "lewis-island-ramp-bank"
+      ],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 627 places Polar (CommonName: Dolly's Landing) on the North Fork Lewis River in Clark County at 45.935074, -122.667514 (OSRM 34.65 minutes, inside baseline hull, 0.73 miles from Island ramp) with WebReady=0, Launch=0, no published directions, and comment 'Limited Parking'.",
+      "missingForMapInclusion": "A current WDFW public access listing or corroborated firsthand angler report confirming legal public entry, parking boundaries, and active bank fishing at this unpublished GIS parcel.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/627?f=pjson"
+      ],
+      "imageryNotes": "Deferred pending a primary manager source confirming current public right of entry."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Fossil Creek WDFW Access (ObjectID 528)",
+      "state": "WA",
+      "corridor": "Lower Columbia west",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "grays-satterlund-walk-in-bank"
+      ],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 528 (46.36555, -123.552949; OSRM 110.3 minutes, inside baseline hull) has WebReady=0, Launch=0, comment 'Stream bank fishing only', and directions 0.7 miles up Fossil Creek Road from SR 4. Under WAC 220-312-030, Grays River tributaries require selective gear and release of cutthroat and wild rainbow trout, and Fossil Creek is an ESA-listed salmonid restoration tributary.",
+      "missingForMapInclusion": "Confirmation from WDFW that the unpublished parcel stays open to public parking and supports an eligible legal keeper fishery (distinct from closed or catch-and-release wild salmonid sanctuary waters).",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/528?f=pjson",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "imageryNotes": "Deferred pending confirmation of open public parking and eligible keeper fishery rules."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Black River Littlerock WDFW Access (ObjectID 514)",
+      "state": "WA",
+      "corridor": "Centralia and South Sound outer waters",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "black-river-gate-road-wildlife-trail"
+      ],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 514 (46.873129, -123.023801; OSRM 109.05 minutes, inside baseline hull) lists a year-round boat launch off Highway 121 two miles south of Littlerock. The Black River is currently closed to all fishing under WDFW emergency order WSR 26-24-072.",
+      "missingForMapInclusion": "Site-specific evidence of a dry bank-fishing position clear of the launch lane amidst dense wetland brush, plus verification of reopened fishing regulations.",
+      "boatLaunchMarginCheck": "Both launch margins are bordered by dense ash, willow, and wetland brush without verified dry casting footing.",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/514?f=pjson",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020"
+      ],
+      "imageryNotes": "Deferred pending bank-fishing confirmation clear of the launch and emergency closure reopening."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Cowlitz Anglers (OID 630) and Jackson Highway / Pit 139 (OID 637)",
+      "state": "WA",
+      "corridor": "Kalama and Cowlitz corridors",
+      "disposition": "unresolved",
+      "matchedSpotId": null,
+      "relatedSpotIds": [
+        "cowlitz-cook-ferry-trail-bank",
+        "cowlitz-i5-mandy-bank"
+      ],
+      "establishedFacts": "WDFW LocatorsWM ObjectIDs 630 (46.192958, -122.900614; OSRM 52.5 minutes) and 637 (46.420254, -122.881551) appear in the internal GIS layer with WebReady=0, Launch=0, and no published road directions or public facility pages.",
+      "missingForMapInclusion": "WDFW public access documentation or corroborated firsthand accounts confirming current public entry, parking, and bank fishing at each parcel.",
+      "boatLaunchMarginCheck": "Neither record has a boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/630?f=pjson",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/637?f=pjson"
+      ],
+      "imageryNotes": "Deferred pending primary WDFW confirmation of public right of entry."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Pigeon Springs (WDFW OID 50)",
+      "state": "WA",
+      "corridor": "Clark local waters",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 50 (FacilityID 30056, Clark County) flags Pigeon Springs on Cedar Creek Wildlife Area with WebReady=0, Launch=0, and 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "missingForMapInclusion": "Excluded by WDFW's own non-fishing facility designation.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/50?f=pjson"
+      ],
+      "imageryNotes": "Not required for agency-designated non-fishing records."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Jenny Creek (WDFW OID 51)",
+      "state": "WA",
+      "corridor": "Clark local waters",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 51 (FacilityID 30057, Clark County) flags Jenny Creek on Cedar Creek Wildlife Area with WebReady=0, Launch=0, and 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "missingForMapInclusion": "Excluded by WDFW's own non-fishing facility designation.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/51?f=pjson"
+      ],
+      "imageryNotes": "Not required for agency-designated non-fishing records."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Leidl N (WDFW OID 604)",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 604 (FacilityID 30695, Klickitat County) flags Leidl N with WebReady=0, Launch=0, and 'No fishing or boating facility.' Nearby Klickitat Leidl (OID 263, 162.3 minutes) and Stinson Flat (OID 266, 169.7 minutes) also sit beyond the 150-minute road screen and are already excluded in data/coverage-audit.json.",
+      "missingForMapInclusion": "Excluded by WDFW's non-fishing designation and 150-minute road screen.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/604?f=pjson"
+      ],
+      "imageryNotes": "Not required for agency-designated non-fishing records."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Bales Hole (WDFW OID 635)",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 635 (FacilityID 30935, Klickitat County, formerly Mitchell) flags Bales Hole with WebReady=0, Launch=0, and 'No fishing or boating facility.'",
+      "missingForMapInclusion": "Excluded by WDFW's own non-fishing facility designation.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/635?f=pjson"
+      ],
+      "imageryNotes": "Not required for agency-designated non-fishing records."
+    },
+    {
+      "leadGroup": "2026-12-16-new-discovery",
+      "name": "Bachman (WDFW OID 646)",
+      "state": "WA",
+      "corridor": "Columbia Gorge",
+      "disposition": "excluded",
+      "matchedSpotId": null,
+      "relatedSpotIds": [],
+      "establishedFacts": "WDFW LocatorsWM ObjectID 646 (FacilityID 30958, Skamania County) flags Bachman with WebReady=0, Launch=0, and 'Defunct site. No longer valid due to change in early 1980s from fly fishing to other legal fishing methods.'",
+      "missingForMapInclusion": "Excluded by WDFW's own defunct-site designation.",
+      "boatLaunchMarginCheck": "No boat launch (Launch=0).",
+      "sourcesChecked": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/646?f=pjson"
+      ],
+      "imageryNotes": "Not required for agency-designated defunct records."
+    }
+  ],
+  "addedSpots": [
+    {
+      "id": "naselle-river-hatchery-signed-bank",
+      "name": "Naselle River · Naselle Hatchery signed fishing area",
+      "state": "WA",
+      "region": "Naselle · Pacific County",
+      "lat": 46.372621,
+      "lng": -123.754016,
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "active": false,
+      "auditStatus": "unresolved"
+    },
+    {
+      "id": "naselle-river-highway-4-bennos-easement",
+      "name": "Naselle River · Highway 4 Bennos Easement",
+      "state": "WA",
+      "region": "Naselle · Pacific County",
+      "lat": 46.368797,
+      "lng": -123.780915,
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "active": false,
+      "auditStatus": "unresolved"
+    },
+    {
+      "id": "grays-river-kandoll-farm-bank",
+      "name": "Grays River · Kandoll Farm walk-in shore",
+      "state": "WA",
+      "region": "Rosburg · Wahkiakum County",
+      "lat": 46.327839,
+      "lng": -123.649479,
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "active": false,
+      "auditStatus": "unresolved"
+    },
+    {
+      "id": "willamette-park-goodnight-avenue-bank",
+      "name": "Willamette River · Willamette Park Goodnight Avenue bank",
+      "state": "OR",
+      "region": "Corvallis · Benton County",
+      "lat": 44.53728,
+      "lng": -123.251,
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "active": false,
+      "auditStatus": "unresolved"
+    },
+    {
+      "id": "north-santiam-packsaddle-park-bank",
+      "name": "North Santiam River · Packsaddle Park bank",
+      "state": "OR",
+      "region": "Gates · Marion County",
+      "lat": 44.75721,
+      "lng": -122.365154,
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "active": false,
+      "auditStatus": "unresolved"
+    }
+  ],
+  "unnamedQuestions": [
+    {
+      "name": "Oregon Fishing Club properties missing from public sitemap",
+      "checkedAt": "2026-12-16",
+      "evidence": "Live check of https://oregonfishingclub.com/property-sitemap.xml on December 16, 2026 returned HTTP 200 with the same 31 property URLs as December 14 (29 matched in Bank & Bend and 2 prior out-of-scope exclusions: Mecca Flats and Whistlers Bend). Higher marketing totals on club pages supply no individual named property, parking area, or bank to count.",
+      "remaining": "An operator-supplied named property list with public or membership terms and an identifiable approach.",
+      "source": "https://oregonfishingclub.com/property-sitemap.xml"
+    }
+  ],
+  "coverageAuditUpdates": [
+    {
+      "name": "Naselle River · Naselle Hatchery signed fishing area",
+      "region": "Naselle · Pacific County",
+      "status": "added",
+      "matchedSpotId": "naselle-river-hatchery-signed-bank",
+      "reason": "WDFW reopened Naselle Hatchery to public fishing on October 16, 2026 with posted parking and pedestrian signs during Phase 2 reconstruction. Listed as an inactive general-area fishery pending on-site confirmation of shifting construction boundaries.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/newsroom/news-release/anglers-asked-respect-construction-boundaries-naselle-hatchery",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Naselle River · Highway 4 Bennos Easement",
+      "region": "Naselle · Pacific County",
+      "status": "added",
+      "matchedSpotId": "naselle-river-highway-4-bennos-easement",
+      "reason": "WDFW water-access GIS documents a public north-bank fishing easement running downriver from the Highway 4 bridge within a 25-foot strip on private property, corroborated by 2025 angler reports. Listed as an inactive general-area fishery pending on-site sign and footing confirmation.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/361?f=pjson",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/362?f=pjson",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Grays River · Kandoll Farm walk-in shore",
+      "region": "Rosburg · Wahkiakum County",
+      "status": "added",
+      "matchedSpotId": "grays-river-kandoll-farm-bank",
+      "reason": "Columbia Land Trust opens this 163-acre restored Grays River floodplain to walk-in day-use fishing with a verified five-vehicle turnout off Kandoll Road. Listed inactive pending field confirmation of a dry path and firm footing across the tidal marsh.",
+      "sourceUrls": [
+        "https://www.columbialandtrust.org/visit-kandoll-farm/",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Willamette River · Willamette Park Goodnight Avenue bank",
+      "region": "Corvallis · Benton County",
+      "status": "added",
+      "matchedSpotId": "willamette-park-goodnight-avenue-bank",
+      "reason": "City of Corvallis explicitly identifies public riverside fishing from trails at 1350 SE Goodnight Avenue, corroborated by local bank-fishing reports. Listed inactive pending field confirmation of a dry spur descent under dense riparian canopy.",
+      "sourceUrls": [
+        "https://www.corvallisoregon.gov/parksrec/page/willamette-park-natural-area",
+        "https://willamettewatertrail.org/map/willamette-park/"
+      ],
+      "auditRegion": "or-south"
+    },
+    {
+      "name": "North Santiam River · Packsaddle Park bank",
+      "region": "Gates · Marion County",
+      "status": "added",
+      "matchedSpotId": "north-santiam-packsaddle-park-bank",
+      "reason": "Marion County manages Packsaddle Park as a year-round river park and ODFW rules explicitly reference Packsaddle Park markers separating open downstream water from the Minto Dam closure. Listed inactive until the physical closure marker and dry downstream stance are confirmed.",
+      "sourceUrls": [
+        "https://parks-marioncounty.hub.arcgis.com/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/340",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-south"
+    },
+    {
+      "name": "Foster Reservoir Floating Restroom",
+      "region": "Sweet Home · Linn County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Newly added OSMB asset 1824 (December 14, 2026) is an on-water floating restroom (FRR) with no land parking, ramp, or shore access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1824"
+      ],
+      "auditRegion": "or-south"
+    },
+    {
+      "name": "Pigeon Springs",
+      "region": "Woodland · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 50 (Cedar Creek Wildlife Area) marks the site WebReady=0 and Launch=0 with 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/50?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Jenny Creek",
+      "region": "Woodland · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 51 (Cedar Creek Wildlife Area) marks the site WebReady=0 and Launch=0 with 'Creek Only on Wildlife Area, Limited Parking, Sensitive Area. No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/51?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Bales Hole",
+      "region": "Klickitat County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 635 (formerly Mitchell) marks the site WebReady=0 and Launch=0 with 'No fishing or boating facility.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/635?f=pjson"
+      ],
+      "auditRegion": "wa-east"
+    },
+    {
+      "name": "Bachman",
+      "region": "Skamania County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM ObjectID 646 marks the site WebReady=0 and Launch=0 as 'Defunct site. No longer valid due to change in early 1980s from fly fishing to other legal fishing methods.'",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/646?f=pjson"
+      ],
+      "auditRegion": "wa-east"
+    },
+    {
+      "name": "Leidl N (WDFW OID 604)",
+      "region": "Klickitat County · Columbia Gorge",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW water-access geographic data flags Leidl N (ObjectID 604) as having no fishing or boating facility, and nearby Klickitat Leidl and Stinson Flat ramps sit outside the 150-minute road screen.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/604?f=pjson"
+      ],
+      "auditRegion": "wa-east"
+    },
+    {
+      "name": "Polar / Dolly's Landing (WDFW OID 627)",
+      "region": "Woodland · Clark County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished WDFW geographic parcel along the North Fork Lewis River with limited parking notes and no launch or published directions. Legal public entry, parking boundaries, and active bank fishing still need primary confirmation.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/627?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Fossil Creek WDFW Access (OID 528)",
+      "region": "Rosburg · Wahkiakum County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished WDFW stream-bank parcel on a Grays River salmonid restoration tributary with no launch. Public parking eligibility and an open legal keeper fishery still need confirmation from WDFW.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/528?f=pjson",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Black River Littlerock WDFW Access (OID 514)",
+      "region": "Littlerock · Thurston County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Year-round WDFW boat launch bordered by dense wetland brush, with the Black River closed to all fishing under WDFW emergency order WSR 26-24-072. A dry casting bank clear of the launch lane and reopened fishing rules still need confirmation.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/514?f=pjson",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Cowlitz Anglers (OID 630) and Jackson Highway / Pit 139 (OID 637)",
+      "region": "Cowlitz and Lewis counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished WDFW internal geographic parcels with no boat launch, no published road directions, and no public facility pages. Primary agency confirmation or corroborated firsthand evidence of legal public entry, parking, and bank fishing is still missing.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/630?f=pjson",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/637?f=pjson"
+      ],
+      "auditRegion": "wa-north"
+    }
+  ]
+}

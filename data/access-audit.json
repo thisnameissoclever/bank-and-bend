@@ -58,7 +58,7 @@
     "allMissingPinsExplained": true,
     "report": "docs/research/2026-11-01-access-and-score-update.md"
   },
-  "currentCorpusCount": 482,
+  "currentCorpusCount": 487,
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
@@ -1787,22 +1787,71 @@
     "freshVisualAccessCount": 416
   },
   "latestResearchRefresh": {
-    "checkedAt": "2026-12-14",
-    "report": "docs/research/2026-12-14-research-refresh.md",
-    "ledger": "data/research-refresh-2026-12-14.json",
-    "totalLocations": 440,
+    "checkedAt": "2026-12-16",
+    "report": "docs/research/2026-12-16-research-refresh.md",
+    "ledger": "data/research-refresh-2026-12-16.json",
+    "availabilityProposal": "data/availability-proposals-2026-12-16.json",
+    "availabilityProposalsStaged": 34,
+    "availabilityWritesApplied": 0,
+    "totalLocations": 487,
     "addedIds": [
-      "timber-linn-lake-north-bank"
+      "naselle-river-hatchery-signed-bank",
+      "naselle-river-highway-4-bennos-easement",
+      "grays-river-kandoll-farm-bank",
+      "willamette-park-goodnight-avenue-bank",
+      "north-santiam-packsaddle-park-bank"
     ],
+    "recoveredPins": [
+      {
+        "id": "cathedral-park-downstream-bank",
+        "checkedAt": "2026-12-16",
+        "pinKind": "parking",
+        "pin": {
+          "lat": 45.58796,
+          "lng": -122.76171,
+          "label": "Cathedral Park free passenger lot (adjacent to boat ramp)",
+          "confidence": "verified",
+          "notes": "Dedicated free single-vehicle passenger bay immediately southeast of the boat-ramp entrance off N Bradford Street, separated by a landscaped island and curb from the pay-to-park diagonal boat-trailer lot.",
+          "sourceIds": [
+            "portland-parking-guide-20261216",
+            "portland-cathedral-area-map-20261216",
+            "cathedral-passlot-osip2024-20261216",
+            "cathedral-passlot-world-20261216"
+          ]
+        }
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier",
+        "checkedAt": "2026-12-16",
+        "pinKind": "parking",
+        "pin": {
+          "lat": 45.58796,
+          "lng": -122.76171,
+          "label": "Cathedral Park free passenger lot (adjacent to boat ramp)",
+          "confidence": "verified",
+          "notes": "Dedicated free single-vehicle passenger bay immediately southeast of the boat-ramp entrance off N Bradford Street, separated by a landscaped island and curb from the pay-to-park diagonal boat-trailer lot.",
+          "sourceIds": [
+            "portland-parking-guide-20261216",
+            "portland-cathedral-area-map-20261216",
+            "cathedral-passlot-osip2024-20261216",
+            "cathedral-passlot-world-20261216"
+          ]
+        }
+      }
+    ],
+    "waterQualityNullPopulated": 62,
+    "waterQualityDueRefreshed": 283,
     "dispositionsByState": {
       "WA": {
-        "unresolved": 178,
-        "changed": 7
+        "changed": 160,
+        "unresolved": 44,
+        "verified unchanged": 2,
+        "added": 3
       },
       "OR": {
-        "changed": 47,
-        "unresolved": 207,
-        "added": 1
+        "changed": 233,
+        "unresolved": 43,
+        "added": 2
       }
     }
   },
@@ -2977,44 +3026,45 @@
     ]
   },
   "currentCorpusSummary": {
-    "assessedAt": "2026-12-14",
-    "count": 482,
+    "assessedAt": "2026-12-16",
+    "count": 487,
     "statusCounts": {
       "supported": 323,
-      "unresolved": 139,
+      "unresolved": 144,
       "blocked": 20
     },
     "sourceAvailabilityByState": {
       "WA": {
         "active": 121,
-        "inactive": 85
+        "inactive": 88
       },
       "OR": {
-        "active": 167,
-        "inactive": 109
+        "active": 166,
+        "inactive": 112
       }
     },
     "effectiveAvailabilityByState": {
       "WA": {
         "active": 120,
-        "inactive": 86
+        "inactive": 89
       },
       "OR": {
         "active": 166,
-        "inactive": 110
+        "inactive": 112
       }
     },
-    "effectiveAvailabilityBasis": "Applies dated closures and the access audit to the checked-in catalog on December 14. This count does not read live shared availability overrides.",
-    "recordedVisualReviewCount": 482,
-    "missingParking": 157,
-    "missingFishing": 192,
+    "effectiveAvailabilityBasis": "Applies dated scheduledClosures, inactiveFrom boundaries, and accessAudit to the checked-in December 16 catalog. Live shared availability overrides are tracked separately in data/availability-proposals-2026-12-16.json.",
+    "recordedVisualReviewCount": 487,
+    "missingParking": 159,
+    "missingFishing": 197,
     "allMissingPinsExplained": true,
     "additions": {
-      "count": 43,
-      "active": 3,
-      "inactive": 40
+      "count": 5,
+      "active": 0,
+      "inactive": 5
     },
-    "additionsSinceCount": 439
+    "additionsSinceCount": 482,
+    "pinCountingNote": "missingParking (159) and missingFishing (197) count listings with null coordinates. UI navigation disables directions through supportedPin() on 201 parking and 209 fishing entries because inactive unresolved or blocked listings retain verified pins that stay hidden while inactive."
   },
   "previousCorpusSummary": {
     "assessedAt": "2026-12-13",
@@ -3163,6 +3213,66 @@
       "count": 37,
       "active": 3,
       "inactive": 34
+    },
+    "additionsSinceCount": 439
+  },
+  "previousResearchRefresh20261214": {
+    "checkedAt": "2026-12-14",
+    "report": "docs/research/2026-12-14-research-refresh.md",
+    "ledger": "data/research-refresh-2026-12-14.json",
+    "totalLocations": 440,
+    "addedIds": [
+      "timber-linn-lake-north-bank"
+    ],
+    "dispositionsByState": {
+      "WA": {
+        "unresolved": 178,
+        "changed": 7
+      },
+      "OR": {
+        "changed": 47,
+        "unresolved": 207,
+        "added": 1
+      }
+    }
+  },
+  "previousCorpusSummary20261214": {
+    "assessedAt": "2026-12-14",
+    "count": 482,
+    "statusCounts": {
+      "supported": 323,
+      "unresolved": 139,
+      "blocked": 20
+    },
+    "sourceAvailabilityByState": {
+      "WA": {
+        "active": 121,
+        "inactive": 85
+      },
+      "OR": {
+        "active": 167,
+        "inactive": 109
+      }
+    },
+    "effectiveAvailabilityByState": {
+      "WA": {
+        "active": 120,
+        "inactive": 86
+      },
+      "OR": {
+        "active": 166,
+        "inactive": 110
+      }
+    },
+    "effectiveAvailabilityBasis": "Applies dated closures and the access audit to the checked-in catalog on December 14. This count does not read live shared availability overrides.",
+    "recordedVisualReviewCount": 482,
+    "missingParking": 157,
+    "missingFishing": 192,
+    "allMissingPinsExplained": true,
+    "additions": {
+      "count": 43,
+      "active": 3,
+      "inactive": 40
     },
     "additionsSinceCount": 439
   }
