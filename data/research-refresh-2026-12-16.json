@@ -517,7 +517,7 @@
   "connectorChecks": {
     "antigravity": {
       "serverName": "bank-bend-supabase",
-      "provider": "antigravity/gemini-4-neon",
+      "provider": "Antigravity",
       "mounted": false,
       "authenticated": false,
       "overrideCount": null,
@@ -528,7 +528,7 @@
     },
     "codex": {
       "serverName": "bank-bend-supabase",
-      "provider": "codex-local/gpt-6.2-sol",
+      "provider": "Codex",
       "mounted": true,
       "authenticated": false,
       "overrideCount": null,
@@ -541,7 +541,7 @@
     "status": "The bank-bend-supabase MCP connector was not authenticated across either linked machine with this repository during this run (unauthorized initialize in Antigravity on both machines; OAuth token refresh parse failure in Codex on both machines). The 34 existing-row availability updates are staged in data/availability-proposals-2026-12-16.json for transactional application once an authorized connector or operator shell is available. Goose Lake (live override revision 0) is deactivated directly in data/spots.json.",
     "linkedMachineAntigravity": {
       "serverName": "bank-bend-supabase",
-      "provider": "antigravity/gemini-4-neon",
+      "provider": "Antigravity",
       "mounted": false,
       "authenticated": false,
       "overrideCount": null,
@@ -552,7 +552,7 @@
     },
     "linkedMachineCodex": {
       "serverName": "bank-bend-supabase",
-      "provider": "codex/gpt-6.1-terra",
+      "provider": "Codex",
       "mounted": true,
       "authenticated": false,
       "overrideCount": null,
@@ -7517,7 +7517,7 @@
       "stockingReview": "verified unchanged",
       "prospectsReview": "unresolved",
       "accessReview": "unresolved",
-      "remaining": "The park beach, T-shaped dock and neighboring docks are visible; imagery cannot establish which shore sections permit fishing rather than swimming. Obtain the operator’s entrance and parking instructions before using this access. December monthly profile is null; December 16 regional reports, stocking queries, and rule checks supplied no bank-specific keeper evidence to assign a numerical score."
+      "remaining": "The park beach, T-shaped dock, and neighboring docks are visible; imagery cannot establish which shore sections permit fishing rather than swimming. Obtain the operator’s entrance and parking instructions before using this access. December monthly profile is null; December 16 regional reports, stocking queries, and rule checks supplied no bank-specific keeper evidence to assign a numerical score."
     },
     {
       "id": "salmon-shores",
@@ -7724,7 +7724,7 @@
       "stockingReview": "changed",
       "prospectsReview": "unresolved",
       "accessReview": "unresolved",
-      "remaining": "The city confirms fishing docks, stairs and a steep boat ramp, but its public address point and the Marine Board locator fall among residential parcels. The inspected aerial could not establish which entrance and parking area belong to the park. December monthly profile is null; December 16 regional reports, stocking queries, and rule checks supplied no bank-specific keeper evidence to assign a numerical score."
+      "remaining": "The city confirms fishing docks, stairs, and a steep boat ramp, but its public address point and the Marine Board locator fall among residential parcels. The inspected aerial could not establish which entrance and parking area belong to the park. December monthly profile is null; December 16 regional reports, stocking queries, and rule checks supplied no bank-specific keeper evidence to assign a numerical score."
     },
     {
       "id": "devils-lake-east-day-use-bank",
