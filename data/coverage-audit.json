@@ -12696,6 +12696,64 @@
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/646?f=pjson"
       ],
       "auditRegion": "wa-east"
+    },
+    {
+      "name": "Leidl N (WDFW OID 604)",
+      "region": "Klickitat County · Columbia Gorge",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW water-access geographic data flags Leidl N (ObjectID 604) as having no fishing or boating facility, and nearby Klickitat Leidl and Stinson Flat ramps sit outside the 150-minute road screen.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/604?f=pjson"
+      ],
+      "auditRegion": "wa-east"
+    },
+    {
+      "name": "Polar / Dolly's Landing (WDFW OID 627)",
+      "region": "Woodland · Clark County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished WDFW geographic parcel along the North Fork Lewis River with limited parking notes and no launch or published directions. Legal public entry, parking boundaries, and active bank fishing still need primary confirmation.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/627?f=pjson"
+      ],
+      "auditRegion": "wa-clark"
+    },
+    {
+      "name": "Fossil Creek WDFW Access (OID 528)",
+      "region": "Rosburg · Wahkiakum County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished WDFW stream-bank parcel on a Grays River salmonid restoration tributary with no launch. Public parking eligibility and an open legal keeper fishery still need confirmation from WDFW.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/528?f=pjson",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Black River Littlerock WDFW Access (OID 514)",
+      "region": "Littlerock · Thurston County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Year-round WDFW boat launch bordered by dense wetland brush, with the Black River closed to all fishing under WDFW emergency order WSR 26-24-072. A dry casting bank clear of the launch lane and reopened fishing rules still need confirmation.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/514?f=pjson",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020"
+      ],
+      "auditRegion": "wa-north"
+    },
+    {
+      "name": "Cowlitz Anglers (OID 630) and Jackson Highway / Pit 139 (OID 637)",
+      "region": "Cowlitz and Lewis counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished WDFW internal geographic parcels with no boat launch, no published road directions, and no public facility pages. Primary agency confirmation or corroborated firsthand evidence of legal public entry, parking, and bank fishing is still missing.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/630?f=pjson",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/637?f=pjson"
+      ],
+      "auditRegion": "wa-north"
     }
   ],
   "researchReports": [
@@ -13695,7 +13753,7 @@
       }
     },
     "unnamedQuestionsCount": 1,
-    "currentCandidateDecisionRows": 1019
+    "currentCandidateDecisionRows": 1024
   },
   "latestAlbanyReview": {
     "checkedAt": "2026-12-14",

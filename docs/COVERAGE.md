@@ -30,7 +30,7 @@ Apply the parking, route and standing-position requirements in `docs/ACCESS.md`.
 
 ## Evidence and maintenance
 
-The December 16 research refresh reconciled all 482 baseline locations and added five inactive general-area river fisheries (three in Washington and two in Oregon), bringing the catalog to 487 locations (209 in Washington and 278 in Oregon). [December 16 research refresh](research/2026-12-16-research-refresh.md)
+The December 16 research refresh reconciled the baseline catalog and added newly mapped inactive general-area river fisheries in Washington and Oregon. [December 16 research refresh](research/2026-12-16-research-refresh.md)
 
 The December 14 shore-fishing follow-up revisited 53 unresolved named leads and added 42 locations, including three researched separately in Oregon. That review brought the catalog to 482 locations, including Timber Linn Lake from the separate December 14 fishing and stocking review. The shore-fishing report explains which locations have directions and what would resolve the remaining access questions. [Shore-fishing coverage](research/2026-12-14-shore-fishing-coverage.md), [fishing and stocking review](research/2026-12-14-research-refresh.md)
 
