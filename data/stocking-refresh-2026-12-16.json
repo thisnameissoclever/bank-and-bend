@@ -21,7 +21,7 @@
         "accesses": 209,
         "baselineAccesses": 206,
         "addedRiverAccesses": 3,
-        "stockingAccesses": 77,
+        "stockingAccesses": 79,
         "stockingWaterGroups": 50,
         "accessDispositions": {
           "changed": 42,
@@ -37,7 +37,7 @@
         "accesses": 278,
         "baselineAccesses": 276,
         "addedRiverAccesses": 2,
-        "stockingAccesses": 89,
+        "stockingAccesses": 101,
         "stockingWaterGroups": 86,
         "accessDispositions": {
           "changed": 76,
@@ -161,11 +161,10 @@
     "stillwaterWaterbodies": 123,
     "stockingTrackedRiverOrCanalAccesses": 14,
     "stockingWaterbodyGroups": 136,
-    "stillwaterGroupsReviewed": 136,
-    "stillwaterAccessesReviewed": 180,
+    "stockingTrackedAccessesReviewed": 180,
     "riverAccessesSweptForUnlistedStocking": 307,
     "availabilityProposals": [],
-    "publication": "Reconciled all 482 baseline accesses plus 5 newly added December 16 river accesses (487 total): 166 stillwater accesses across 123 waterbodies, 14 stocking-tracked river or canal accesses across 13 waterbody groups (180 stocking-tracked accesses across 136 groups), and 307 other river accesses. Updated 118 stocking records (117 stillwater accesses plus one canal access, swift-power-canal-pier-bank: 42 WA, 76 OR), added the December 15 confirmed delivery of 2,500 legal-size rainbow trout at Icehouse Lake while keeping its December 30-jumbo allocation scheduled, and resolved 18 prior source-blocked private checks (15 Oregon Fishing Club property pages - 14 in Oregon and one in Washington, Hartland Lake - returning HTTP 200 after a December 14 block, plus three private Oregon trout farms checked via ODFW's 2026 licensed propagator directory: Indian Springs, Rainbow Trout Farm in Sandy, and Zeek Creek, where Zeek Creek keeps an unavailable stocking status)."
+    "publication": "Reconciled all 482 baseline accesses plus 5 newly added December 16 river accesses (487 total): 166 stillwater accesses across 123 waterbodies, 14 stocking-tracked river or canal accesses across 13 waterbody groups (180 stocking-tracked accesses across 136 groups), and 307 other river accesses. Updated 118 stocking records (117 stillwater accesses plus one canal access, swift-power-canal-pier-bank: 42 WA, 76 OR), added the December 15 confirmed delivery of 2,500 legal-size rainbow trout at Icehouse Lake while keeping its December 30-jumbo allocation scheduled, and resolved 18 prior source-blocked private checks (15 Oregon Fishing Club property pages (14 in Oregon and one in Washington, Hartland Lake) returning HTTP 200 after a December 14 block, plus three private Oregon trout farms checked via ODFW's 2026 licensed propagator directory: Indian Springs, Rainbow Trout Farm in Sandy, and Zeek Creek, where Zeek Creek keeps an unavailable stocking status)."
   },
   "reachAndIdentityChecks": [
     "Icehouse Lake (ICE HOUSE LK (SKAM), Skamania County, WA): Confirmed 2026-12-15 delivery of 2,500 legal-size rainbow trout (2.8 fish per pound) kept separate from the unconfirmed December 30-fish jumbo allocation (at least 1 lb).",
@@ -2140,7 +2139,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Horseshoe Lake (Cowlitz County) on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Horseshoe Lake (Cowlitz County) on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "lake-sacajawea-longview": {
         "state": "WA",
@@ -2149,7 +2148,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Lake Sacajawea on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Lake Sacajawea on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "silver-lake-resort-docks": {
         "state": "WA",
@@ -2167,7 +2166,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Wallace Pond / South Lewis County Park Pond on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Wallace Pond / South Lewis County Park Pond on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "mayfield-ike-kinswa": {
         "state": "WA",
@@ -2257,7 +2256,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Kress Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Kress Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "battle-ground-lake": {
         "state": "WA",
@@ -2266,7 +2265,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Battle Ground Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Battle Ground Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "haydu-park": {
         "state": "WA",
@@ -2293,7 +2292,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Klineline Pond (main pond) on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Klineline Pond (main pond) on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "rowland-lake-north-bank": {
         "state": "WA",
@@ -2302,7 +2301,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Rowland Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Rowland Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "horsethief-lake-day-use-bank": {
         "state": "WA",
@@ -2329,7 +2328,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Lacamas Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Lacamas Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "washougal-hathaway-bank": {
         "state": "WA",
@@ -2437,7 +2436,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Spearfish Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Spearfish Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "drano-lake-hatchery-road-bank": {
         "state": "WA",
@@ -3139,7 +3138,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Lacamas Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Lacamas Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "east-fork-lucia-upstream-bank": {
         "state": "WA",
@@ -3580,7 +3579,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Little Ash Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Little Ash Lake on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "ashes-lake-culvert-bank": {
         "state": "WA",
@@ -5866,7 +5865,7 @@
         "isPostDec14Addition": false,
         "wasDueOnOrBeforeDec17": false,
         "disposition": "reviewed with open claims",
-        "basis": "Rechecked Wallace Pond / South Lewis County Park Pond on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows and WDFW HTML pages returned HTTP 403."
+        "basis": "Rechecked Wallace Pond / South Lewis County Park Pond on 2026-12-16 via WDFW Fish Plants API (updated 2026-12-16T18:53:27Z) with zero new deliveries; current record (nextReviewAt 2026-12-19) retains open scheduled plan windows (WDFW Fish Plants API and plain user-agent statewide stocking plan checks succeeded with HTTP 200 confirming the 2026 plan is still latest, while catchable trout HTML tables returned HTTP 403)."
       },
       "cape-meares-lake-bayocean-fishing-dock": {
         "state": "OR",
@@ -6977,7 +6976,7 @@
       "status": 403,
       "error": "HTTP 403 Forbidden (Varnish Error 54113 on both urllib and curl.exe)",
       "sourceClass": "WDFW annual stocking plan",
-      "contribution": "Blocked by Varnish Error 54113 (HTTP 403); could not verify whether a 2027 annual stocking plan was posted since December 14."
+      "contribution": "Initial browser-header request returned HTTP 403 (edge cache block); follow-up plain User-Agent: Mozilla/5.0 request (wa-plan-statewide-plain-ua) succeeded with HTTP 200 confirming the 2026 annual stocking plan (/publications/02693) is still the latest published plan."
     },
     "wa-annual-library": {
       "url": "https://wdfw.wa.gov/publications?title=stocking+plan&category=26284",
@@ -6985,7 +6984,7 @@
       "status": 403,
       "error": "HTTP 403 Forbidden (Varnish Error 54113 on both urllib and curl.exe)",
       "sourceClass": "WDFW annual stocking plan",
-      "contribution": "Blocked by Varnish Error 54113 (HTTP 403); could not verify whether a 2027 annual stocking plan was posted since December 14."
+      "contribution": "Initial browser-header request to the publications library returned HTTP 403 (edge cache block); annual plan currency was confirmed via the follow-up plain User-Agent: Mozilla/5.0 HTTP 200 check (wa-plan-statewide-plain-ua) showing the 2026 annual plan (/publications/02693) is still the latest published plan with no 2027 annual plan posted yet."
     },
     "wa-plan-2026-pub": {
       "url": "https://wdfw.wa.gov/publications/02693",
@@ -6993,7 +6992,7 @@
       "status": 403,
       "error": "HTTP 403 Forbidden (Varnish Error 54113 on both urllib and curl.exe)",
       "sourceClass": "WDFW annual stocking plan",
-      "contribution": "Blocked by Varnish Error 54113 (HTTP 403); could not verify whether a 2027 annual stocking plan was posted since December 14."
+      "contribution": "Initial browser-header request to the 2026 publication page returned HTTP 403 (edge cache block); annual plan currency was confirmed via the follow-up plain User-Agent: Mozilla/5.0 HTTP 200 check (wa-plan-statewide-plain-ua) showing the 2026 annual plan (/publications/02693) is still the latest published plan."
     },
     "wa-steelhead-plants": {
       "url": "https://wdfw.wa.gov/fishing/reports/stocking/steelhead",
@@ -7001,7 +7000,7 @@
       "status": 403,
       "error": "HTTP 403 Forbidden (Varnish Error 54113 on both urllib and curl.exe)",
       "sourceClass": "WDFW annual stocking plan",
-      "contribution": "Blocked by Varnish Error 54113 (HTTP 403); could not verify whether a 2027 annual stocking plan was posted since December 14."
+      "contribution": "Initial browser-header request to the steelhead plants HTML page returned HTTP 403 (edge cache block); completed releases were verified via the WDFW Fish Plants Socrata API (6fex-3r7d, updated 2026-12-16T18:53:27Z) and annual plan currency via the plain User-Agent: Mozilla/5.0 HTTP 200 check (wa-plan-statewide-plain-ua)."
     },
     "wa-sw-outdoors": {
       "url": "https://wdfw.wa.gov/places-to-go/life-outdoors/southwest",
@@ -7533,7 +7532,7 @@
       "status": 403,
       "error": "HTTP 403 Forbidden (Varnish Error 54113 on both urllib and curl.exe)",
       "sourceClass": "WDFW annual stocking plan",
-      "contribution": "Blocked by Varnish Error 54113 (HTTP 403); could not verify whether a 2027 annual stocking plan was posted since December 14."
+      "contribution": "Initial browser-header request returned HTTP 403 (edge cache block); follow-up plain User-Agent: Mozilla/5.0 request (wa-plan-statewide-plain-ua) succeeded with HTTP 200 confirming the 2026 annual stocking plan (/publications/02693) is still the latest published plan."
     },
     {
       "sourceRequest": "wa-annual-library",
@@ -7542,7 +7541,7 @@
       "status": 403,
       "error": "HTTP 403 Forbidden (Varnish Error 54113 on both urllib and curl.exe)",
       "sourceClass": "WDFW annual stocking plan",
-      "contribution": "Blocked by Varnish Error 54113 (HTTP 403); could not verify whether a 2027 annual stocking plan was posted since December 14."
+      "contribution": "Initial browser-header request to the publications library returned HTTP 403 (edge cache block); annual plan currency was confirmed via the follow-up plain User-Agent: Mozilla/5.0 HTTP 200 check (wa-plan-statewide-plain-ua) showing the 2026 annual plan (/publications/02693) is still the latest published plan with no 2027 annual plan posted yet."
     },
     {
       "sourceRequest": "wa-plan-2026-pub",
@@ -7551,7 +7550,7 @@
       "status": 403,
       "error": "HTTP 403 Forbidden (Varnish Error 54113 on both urllib and curl.exe)",
       "sourceClass": "WDFW annual stocking plan",
-      "contribution": "Blocked by Varnish Error 54113 (HTTP 403); could not verify whether a 2027 annual stocking plan was posted since December 14."
+      "contribution": "Initial browser-header request to the 2026 publication page returned HTTP 403 (edge cache block); annual plan currency was confirmed via the follow-up plain User-Agent: Mozilla/5.0 HTTP 200 check (wa-plan-statewide-plain-ua) showing the 2026 annual plan (/publications/02693) is still the latest published plan."
     },
     {
       "sourceRequest": "wa-steelhead-plants",
@@ -7560,7 +7559,7 @@
       "status": 403,
       "error": "HTTP 403 Forbidden (Varnish Error 54113 on both urllib and curl.exe)",
       "sourceClass": "WDFW annual stocking plan",
-      "contribution": "Blocked by Varnish Error 54113 (HTTP 403); could not verify whether a 2027 annual stocking plan was posted since December 14."
+      "contribution": "Initial browser-header request to the steelhead plants HTML page returned HTTP 403 (edge cache block); completed releases were verified via the WDFW Fish Plants Socrata API (6fex-3r7d, updated 2026-12-16T18:53:27Z) and annual plan currency via the plain User-Agent: Mozilla/5.0 HTTP 200 check (wa-plan-statewide-plain-ua)."
     },
     {
       "sourceRequest": "wa-sw-outdoors",
