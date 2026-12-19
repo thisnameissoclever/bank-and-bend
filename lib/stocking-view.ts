@@ -20,6 +20,7 @@ export function stockingSpecies(species:string):string{
  const value=species.trim().toLowerCase();
  return ['rainbow','brown','cutthroat','brook','tiger'].includes(value)?value+' trout':value;
 }
+// The size class comes from words in lifeStage and size. An event with none of them is 'unknown', which the default Catchable filter hides. See docs/DATA-MODEL.md#stocking.
 export function stockingSize(event:StockingEvent):StockingSize{
  const text=`${event.lifeStage??''} ${event.size??''}`.toLowerCase();
  if(/fry|fingerling|smolt|juvenile/.test(text))return 'young';

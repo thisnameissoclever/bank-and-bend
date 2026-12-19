@@ -51,17 +51,21 @@ export function clearedFilters():Filters{return {...DEFAULT_FILTERS,availability
 export function activeFilterCount(f:Filters){return Number(f.payment!=="all")+Number(!!f.query)+Number(f.drive<MAX_DRIVE_MINUTES)+Number(f.walk<120)+Number(f.states.length===1)+Number(f.availability.length===1)+Number(f.visited.length===1)+f.species.length+(f.waterType.length<WATER_TYPES.length?f.waterType.length:0)+(f.waterSpeed.length<WATER_SPEEDS.length?f.waterSpeed.length:0)+Number(f.minOverall>1)+Number(f.minRating>0)+Object.values(f.minScores).filter(x=>(x??1)>1).length+Number(f.favorites)+f.pinQuality.length;}
 export function normalizeFilters(input:unknown):Filters{const f=input&&typeof input==='object'?input as Partial<Filters>:{};return {...DEFAULT_FILTERS,...f,payment:f.payment==="paid"||f.payment==="unpaid"?f.payment:"all",availability:f.availability===undefined?['active']:selectionValues(f.availability,AVAILABILITY_STATES),states:f.states===undefined?[...DEFAULT_FILTERS.states]:selectionValues(f.states,['WA','OR']),species:selectionValues(f.species,SPECIES),waterType:selectionValues(f.waterType,WATER_TYPES),waterSpeed:selectionValues(f.waterSpeed,WATER_SPEEDS),visited:selectionValues(f.visited,VISIT_STATES),pinQuality:selectionValues(f.pinQuality,PIN_LEVELS),minScores:Object.fromEntries(Object.entries(f.minScores??{}).filter(([k])=>k in SCORE_LABELS))};}
 export const REGION_CENTER:[number,number]=[45.86,-122.65];
+// Set to the research date on each published update. See docs/UPDATE-PROTOCOL.md, step 10.
 export const CORPUS_DATE='2026-12-16';
+// Current-season prospects come from seasonAssessment. The stored scores.seasonalProspects is read only for a spot without a monthly profile.
 export function scoresFor(spot:Spot):ScoreValues{
  const assessed=Object.fromEntries(Object.keys(SCORE_LABELS).map(key=>{const value=spot.scores[key as ScoreKey];return [key,typeof value==='number'&&Number.isFinite(value)&&value>=1&&value<=10?value:null]})) as ScoreValues;
  return {...assessed,seasonalProspects:seasonAssessment(spot).score};
 }
+// Weighted mean of the rated factors, limited by the lower cap from physical separation and manageable water. See docs/SCORING.md#calculations.
 export function fitAssessment(spot:Spot,weights:ScoreWeights=WEIGHTS){const s=scoresFor(spot);let sum=0,w=0;for(const k of FIT_KEYS){if(s[k]!==null&&Number.isFinite(s[k])){sum+=s[k]!*weights[k];w+=weights[k]}}let cap=10;let limitingFactor='';for(const k of ['seclusion','waterManageability'] as ScoreKey[]){const v=k==='seclusion'&&spot.privacyReview?spot.privacyReview.physicalSpaceScore:s[k];const c=v===null?10:v<=2?4:v===3?5:v===4?6:10;if(c<cap){cap=c;limitingFactor=k==='seclusion'?'Physical separation':SCORE_LABELS[k]}}const raw=w?sum/w:null;return {raw,cap,limitingFactor,value:raw===null?null:Math.min(cap,raw),score:raw===null?null:Math.round(Math.min(cap,raw)*10)/10};}
 export function overall(spot:Spot,weights:ScoreWeights=WEIGHTS){return fitAssessment(spot,weights).score;}
 export function scoreInk(score:number|null){return score!==null&&score>=3.5&&score<7.5?'#122d21':'#ffffff';}
 export function coverage(spot:Spot,weights:ScoreWeights=WEIGHTS){const scores=scoresFor(spot);return FIT_KEYS.filter(k=>weights[k]>0&&scores[k]!==null).length;}
 export function color(score:number|null){if(score===null)return '#64736c';const colors=['#bd493d','#c25337','#c66032','#bc7426','#a68520','#8f922b','#679444','#3b8b55','#208260','#087b59'];const position=Math.max(0,Math.min(9,score-1)),lo=Math.floor(position),hi=Math.ceil(position),fraction=position-lo;const rgb=[1,3,5].map(i=>Math.round(parseInt(colors[lo].slice(i,i+2),16)*(1-fraction)+parseInt(colors[hi].slice(i,i+2),16)*fraction));return '#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('')}
 export function accessIsSupported(s:Spot):boolean{return s.accessAudit?.status==='supported'&&s.accessAudit.routeVerified===true;}
+// Effective availability: an unsupported access audit forces inactive, then a scheduled closure applies, then inactiveFrom. See docs/METHODOLOGY.md#active-inactive-and-temporarily-closed.
 export function editableAvailabilityFor(s:Spot):Availability{
  const a=s.availability??{active:true,reason:'Included as a candidate. Review the dated access and fishing conditions below.',checkedAt:s.currentStatus.checkedAt,sourceUrls:[]};
  const audit=s.accessAudit;
@@ -82,6 +86,7 @@ export function supportedPin(s:Spot,kind:'parking'|'fishing'):Pin|null{
  const audit=s.accessAudit,pin=s[kind];
  return audit?.status==='supported'&&audit.routeVerified&&audit[kind==='parking'?'parkingVerified':'fishingVerified']&&pin&&Number.isFinite(pin.lat)&&Number.isFinite(pin.lng)?pin:null;
 }
+// The words in a pin's confidence text decide the "Approx. point" label.
 export function pinIsApproximate(pin:Pin):boolean{return /approx|area|entry|entrance/i.test(pin.confidence);}
 export function visuallyInspected(s:Spot):boolean{return ['checked','partial'].includes(s.visualVerification.status)&&s.visualVerification.sourceIds.some(id=>s.sources.some(source=>source.id===id));}
 export function missingPinReason(s:Spot,kind:'parking'|'fishing'):string{return s.pinGaps?.[kind]||s.accessAudit?.summary||s.accessNotes||'The research does not yet identify a supported '+(kind==='parking'?'public parking area':'fishing position')+'.';}

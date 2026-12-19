@@ -1,5 +1,7 @@
 # Research updates
 
+[Research methodology](METHODOLOGY.md) is the step-by-step playbook for each kind of update. This document covers what every update must preserve and how to publish it.
+
 The public corpus lives in `data/spots.json`; related coverage and access audits live alongside it. Keep location IDs stable. Record source URLs, sample dates, retrieval dates, visual inspection methods, limitations and concise rating reasons. Do not place journals, home locations or identities in public research.
 
 1. Read current research and shared availability revisions. Preserve personal data and custom scoring weights.
@@ -11,7 +13,7 @@ The public corpus lives in `data/spots.json`; related coverage and access audits
 7. Treat water quality separately from access. Missing testing is not an active advisory. An authority reporting no advisory differs from finding no advisory in searched notices. An expired notice alone does not establish clearance. Follow the dated advisory research for underlying monitoring queries when map interfaces fail.
 8. Reopen an inactive access only when dated evidence supports usable legal bank access and addresses the original obstacle. Clear obsolete inactiveFrom dates, preserve applicable future closures, and give the next review a sensible date. Otherwise state the exact obstacle. Shared writes require the current expected revision and readback verification. Reconcile newer data after a conflict.
 9. Update only checked dates for claims actually rechecked. Append concise source and reasoning notes; preserve historical facts and anonymous firsthand observations.
-10. Run `pnpm test`, `pnpm typecheck`, and `pnpm build`. Review the changed data, commit to the existing repository and verify Vercel's saved deployment. Reread changed research from the deployed corpus before reporting it live.
+10. Set `CORPUS_DATE` in `lib/model.ts` to the research date. Run `pnpm test`, `pnpm typecheck`, and `pnpm build`, and work through the [checks before opening a pull request](METHODOLOGY.md#checks-before-opening-a-pull-request). Review the changed data, commit to the existing repository with `[skip ci]` at the end of the subject once the local checks pass, and verify Vercel's saved deployment. Reread changed research from the deployed corpus before reporting it live.
 
 Score definitions and anchors are in lib/score-definitions.ts and docs/SCORING.md. Availability is independent of a suitability score. Privacy concerns observer sightlines and likely traffic at the specific fishing position, with physical spacing secondary. Never use traffic noise as a personal-space penalty.
 
@@ -20,6 +22,8 @@ Check boat launches and nearby banks when reviewing coverage. Evaluate separate 
 Keep weekly research schedules pointed at the authoritative deployment and use the operator procedure below for authorized shared writes. Change scheduled destinations only after the migration is verified. Report source-access failures precisely and leave unsupported changes unapplied.
 
 ## Apply a shared availability proposal
+
+Each spot's `availability` in `data/spots.json` applies only while no shared record has been saved for that spot. Once a shared record exists, it replaces the file's record on the live site until another shared write changes it. A status change for such a spot therefore needs both the corrected file record and a shared write. A spot with no saved record (revision `0`) changes when the corpus is deployed. The access audit and `scheduledClosures` in the file apply in both cases. [Active, inactive, and temporarily closed](METHODOLOGY.md#active-inactive-and-temporarily-closed) gives the full order.
 
 1. Read `/api/availability` for each affected spot's current revision. Use `0` for a spot with no override. Commit the reviewed `data/availability-proposals-YYYY-MM-DD.json` file with each spot's exact ID, expected revision, reason, dates, and sources. Publish any prerequisite corpus correction before restoring an access. For a pause before a dated closure reaches the live corpus, follow the [closure procedure](ACCESS.md#application-behavior).
 2. Check the Bank & Bend Supabase connector in T3 Code first. Verify the project and read the affected rows. Use the reviewed commit and its locked dependencies for either procedure below.
