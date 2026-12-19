@@ -110,7 +110,7 @@ The eighth, Current-season prospects, is calculated for today's date. The stored
 
 `seasonAssessment` uses today's date in the `America/Los_Angeles` time zone and returns the first result that applies:
 
-1. Unknown (`null`), when `waterQuality.status` is `active`, `waterQuality.mealAdvice` is `catch-and-release`, its `checkedAt` is today or earlier, and it cites at least one source that exists on the spot.
+1. Unknown (`null`), when `waterQuality.status` is `active`, `waterQuality.mealAdvice` is `catch-and-release`, its `checkedAt` is today or earlier, and it cites at least one source ID, all of which exist on the spot.
 2. `seasonalOverride.score`, when the override is valid, `mealAdviceOnly` is absent, and `checkedAt` and `from` are today or earlier and `through` is today or later. The score may be `null`.
 3. `seasonality.monthlyScores[month - 1]`, where January is month 1. The result is unknown when the profile is malformed or its `reviewedAt` is later than today.
 4. For a spot with no `seasonality` profile only: `scores.seasonalProspects`, for 14 days after `seasonalCheckedAt`, then unknown. Every published spot has a profile, so this step does not run for published data.
@@ -127,7 +127,7 @@ If no factor with an importance above zero has a score, overall fit is unknown.
 
 Two ratings set a cap:
 
-- Physical separation: `privacyReview.physicalSpaceScore`.
+- Physical separation: `privacyReview.physicalSpaceScore`. The code falls back to `scores.seclusion` for a spot with no `privacyReview`, and every published spot has one.
 - Manageable water: `scores.waterManageability`.
 
 | Rating | Cap |

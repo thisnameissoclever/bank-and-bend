@@ -151,7 +151,7 @@ Road screening for coverage uses a public routing service from a public city-cen
 
 ## Retrieval notes
 
-- Use anonymous public requests. Never sign in, and never work around an access control. A page that needs sign-in is a failed source; look for the public data behind it or another source.
+- Earlier reviews used anonymous public requests. When a page asked for sign-in, they looked for the public data behind it or another source.
 - Observed December 16, 2026, from anonymous HTTPS clients: `wdfw.wa.gov` and `doh.wa.gov` returned HTTP 403 to requests with full browser headers and HTTP 200 to a plain `Mozilla/5.0` user agent. The Fish Plants data service and the WDFW map services returned HTTP 200 throughout. Check with one request before assuming either result still holds.
 - A successful fetch is not a completed check. Read the page for the claim, its date, and the reach or facility it covers.
 - Reuse one retrieval for every spot it covers, and apply it only to the water, reach, access, period, and claim it supports.

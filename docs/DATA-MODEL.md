@@ -42,7 +42,7 @@ Every published record has these fields.
 | `state` | `WA` or `OR` (tested). |
 | `region` | Free text, usually `Town · County`. The search box reads it. |
 | `waterType` | `lake`, `pond`, `river`, or `reservoir`. A lake, pond, or reservoir needs a `stocking` review (tested). |
-| `waterSpeed` | An array with zero or one of `still`, `slow`, `fast` (tested). It describes the water at the casting position. Leave it empty when the evidence cannot establish it. |
+| `waterSpeed` | An array with zero or one of `still`, `slow`, `fast` (tested). It describes the water at the casting position. An active spot needs exactly one value. An empty array passes only while the spot is inactive (tested). |
 | `lat`, `lng` | The area marker. See [Coordinates and pins](#coordinates-and-pins). |
 | `driveMinutes` | Always `null`. The browser estimates road time from the visitor's location. |
 | `species` | Any of `trout`, `smallmouth bass`, `salmon`, `crappie`, `perch` (tested). These are the accepted species that the bank offers. |
@@ -53,8 +53,8 @@ Every published record has these fields.
 | `pinGaps` | `pinGaps.parking` or `pinGaps.fishing` explains each `null` pin in more than 20 characters. Remove the entry when the pin exists (both tested). |
 | `visualVerification` | `status`, `method`, `notes`, and `sourceIds`. `status` is `checked` or `partial`, and at least one source ID must resolve (tested). |
 | `walk` | `{"minutes": [low, high], "description": "..."}`. Use `"minutes": null` when the route is uncertain. The walk filter compares the high value. |
-| `currentStatus` | `label`, `summary`, and `checkedAt`. Display text only; it has no effect on availability. The app shows `open` as "Documented access", shows a caution style for `restricted` and `advisory unresolved`, and flags a `checkedAt` older than 14 days. Any other label is shown as written. |
-| `history` | Exactly `{"visited": false, "notes": ""}` (tested). Visits belong in private journals. |
+| `currentStatus` | `label`, `summary`, and `checkedAt`. Display text only; it has no effect on availability, and the detail panel shows it only while the spot is active. The app shows `open` as "Documented access", shows a caution style for `restricted` and `advisory unresolved`, and flags a `checkedAt` older than 14 days. Any other label is shown as written. |
+| `history` | `visited` must be `false` (tested). Write `{"visited": false, "notes": ""}` on new records. Some older records keep a research note in `notes`, and the public corpus blanks it. Visits belong in private journals. |
 | `unknowns` | Open questions, shown as "Remaining questions". |
 | `researchLog` | At least one line (tested). Append a dated line for each material check or change. |
 | `checkedAt` | A date. Set it when you add the record. |
@@ -156,7 +156,7 @@ Confidence is recorded in four places: `scores.evidence` for the record as a who
 | `status` | `supported`: evidence establishes a legal approach and usable bank. `unresolved`: a material part lacks support after reasonable research. `blocked`: evidence establishes an obstacle. |
 | `routeVerified` | Must be `true` when `status` is `supported` (tested). |
 | `parkingVerified`, `fishingVerified` | `true` only when that pin exists and is supported (tested: a `true` flag needs its pin). |
-| `summary` | More than 15 characters (tested). Shown as the reason when the audit makes the spot inactive. |
+| `summary` | More than 15 characters (tested). Shown as the reason when the audit makes the spot inactive. The availability record's own reason shows only when that record is inactive and its `checkedAt` is on or after the audit's `checkedAt`. |
 | `findings` | At least one (tested). |
 | `sourceIds` | At least one, all resolving (tested). |
 | `checkedAt` | The review date. |
@@ -176,7 +176,7 @@ Confidence is recorded in four places: `scores.evidence` for the record as a who
 
 `active`, `reason`, `checkedAt`, and `sourceUrls` are required. `sourceUrls` holds URLs, where other fields hold source IDs. `nextReviewAt` and `inactiveFrom` are optional. `inactiveFrom` makes the spot inactive from that Pacific date onward, whatever `active` says.
 
-A shared availability write, through the owner's editor or a proposal file, also requires a reason of 3 to 1,600 characters, a `nextReviewAt` on or after `checkedAt`, at most 20 public `http` or `https` URLs, and no keys beyond these six. It is rejected when `active` is `true` and the published access audit is unsupported.
+A shared availability write, through the owner's editor or a proposal file, also requires a reason of 3 to 1,600 characters, any `nextReviewAt` to be on or after `checkedAt`, at most 20 public `http` or `https` URLs, and no keys beyond these six. It is rejected when `active` is `true` and the published access audit is unsupported.
 
 A proposal file is named `data/availability-proposals-YYYY-MM-DD.json`. The apply script reads `records[]`, and from each record only `spotId`, `expectedRevision`, and `availability`. Spot IDs must exist in `data/spots.json` and appear once. `expectedRevision` is the spot's current revision from `/api/availability`, or `0` when it has no saved record. Other keys, such as `checkedAt` and `baseGlobalRevision` at the top, are notes for readers. [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) covers the write.
 
@@ -213,7 +213,7 @@ Each event:
 | --- | --- |
 | `date` | The delivery day, or the first day of a reported range or planned week. |
 | `through` | The last day of the range. Must be on or after `date` (tested). The Stocking view measures recency from this day. |
-| `datePrecision` | `"month"` when a bulletin confirms a month without a day. |
+| `datePrecision` | `"month"` when a bulletin confirms a month without a day. Then `date` is the month's first day and `through` is the earliest confirmed upper bound. |
 | `status` | `confirmed` or `scheduled`. A confirmed event cannot end after the review's `checkedAt` (tested). |
 | `species` | The agency's species name in full, such as `Rainbow trout`. The species filter ignores letter case and reads a bare `Rainbow`, `Brown`, `Cutthroat`, `Brook`, or `Tiger` as that trout. |
 | `quantity` | A whole number, or `null` when the source gives none (tested). The Stocking view ignores an event with a quantity of `0`. |
@@ -347,4 +347,4 @@ A dated ledger describes the catalog on its date. Leave earlier ledgers as they 
 
 ## Fields the app does not read
 
-Some records carry `ratingBasis`, `updateProtocol`, `currentStatusLabel`, or `accessHours`, and some stocking events carry `hatchery`. The app ignores them. Leave existing ones in place and omit them from new records. The app also ignores the top-level `checkedAt` and, while a monthly profile exists, `seasonalCheckedAt`.
+Some records carry `ratingBasis`, `updateProtocol`, `currentStatusLabel`, or `accessHours`, and some stocking events carry `hatchery`. The app ignores them. Leave existing ones in place and omit them from new records. The app also ignores `overallReason`, the top-level `checkedAt`, and, while a monthly profile exists, `seasonalCheckedAt`.
