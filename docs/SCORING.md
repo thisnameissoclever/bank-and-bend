@@ -2,6 +2,19 @@
 
 Scores describe the specified bank or shore access under ordinary conditions. A rating is a judgment supported by attached evidence and must be reconsidered when the evidence or location changes. Use null when there is no useful basis for a judgment. Missing recent catch reports alone do not establish poor fishing.
 
+## Contents
+
+- [Independent importance settings](#independent-importance-settings)
+- [Starting baseline](#starting-baseline)
+- [Definitions and anchors](#definitions-and-anchors)
+- [Factor boundaries](#factor-boundaries)
+- [Overall fit and hard limits](#overall-fit-and-hard-limits)
+- [Seasonal changes](#seasonal-changes)
+- [Calculations](#calculations)
+- [Maintenance](#maintenance)
+- [October 31 score removal](#october-31-score-removal)
+- [November 1 score removal](#november-1-score-removal)
+
 ## Independent importance settings
 
 The owner can set each factor from 0 to 100. These are independent importance values. Two factors at 80 have equal influence. For each location, multiply each available score by its importance, add the results, and divide by the sum of those available factors’ importances. A missing score contributes to neither sum. All-zero settings are rejected; if no weighted factor has a rating, overall fit is unknown. Changes immediately update the map, list, ranking, score filters and details. Shared server settings persist across browsers and apply to public corpus exports and research tools. Only the configured, signed-in owner can edit them. Saves use revision checks; a conflicting browser must load the current settings before editing again. Other open pages refresh on focus and every 30 seconds. Personal filters, journals and ratings remain separate.
@@ -83,14 +96,96 @@ Round overall badges and filter thresholds to one decimal place; sort using the 
 
 `lib/seasonality.ts` selects the current Pacific month from twelve monthly judgments. A dated recent-evidence override applies only within its stated interval. An active, sourced catch-and-release advisory keeps keeper prospects unknown from its checked date until the advisory is lifted or replaced. The interface recalculates at date changes and on returning to the tab. Scheduled stocking remains labeled scheduled. A seasonal score never reopens an inactive access point.
 
+## Calculations
+
+This section gives the exact arithmetic in `lib/model.ts`, `lib/seasonality.ts`, and `lib/travel.ts`. [Spot records and research files](DATA-MODEL.md#scores-stored-on-a-spot) lists the stored fields these calculations read.
+
+### Inputs
+
+Seven factor scores come straight from the spot's `scores`: `seclusion` (Privacy & space), `bankQuantity` (Usable bank), `bankQuality` (Casting quality), `accessEase` (Ease of access), `waterManageability` (Manageable water), `scenery`, and `evidence` (Research confidence). Each is an integer from 1 to 10 or `null`. A value outside 1 to 10 is read as `null`.
+
+The eighth, Current-season prospects, is calculated for today's date. The stored `scores.seasonalProspects` is ignored while the spot has a `seasonality` profile.
+
+### Current-season prospects calculation
+
+`seasonAssessment` uses today's date in the `America/Los_Angeles` time zone and returns the first result that applies:
+
+1. Unknown (`null`), when `waterQuality.status` is `active`, `waterQuality.mealAdvice` is `catch-and-release`, its `checkedAt` is today or earlier, and it cites at least one source that exists on the spot.
+2. `seasonalOverride.score`, when the override is valid, `mealAdviceOnly` is absent, and `checkedAt` and `from` are today or earlier and `through` is today or later. The score may be `null`.
+3. `seasonality.monthlyScores[month - 1]`, where January is month 1. The result is unknown when the profile is malformed or its `reviewedAt` is later than today.
+4. For a spot with no `seasonality` profile only: `scores.seasonalProspects`, for 14 days after `seasonalCheckedAt`, then unknown. Every published spot has a profile, so this step does not run for published data.
+
+Monthly and override scores are numbers from 1 to 10 and may be decimals. An override is valid when `from` is on or before `through`, `checkedAt` is on or before `through`, and it has a reason and a source list.
+
+### Overall fit calculation
+
+For factor $i$ with score $s_i$ and importance $w_i$, taking only the factors whose score is not `null`:
+
+$$\text{raw} = \frac{\sum_i s_i w_i}{\sum_i w_i}$$
+
+If no factor with an importance above zero has a score, overall fit is unknown.
+
+Two ratings set a cap:
+
+- Physical separation: `privacyReview.physicalSpaceScore`.
+- Manageable water: `scores.waterManageability`.
+
+| Rating | Cap |
+| --- | ---: |
+| 1 or 2 | 4 |
+| 3 | 5 |
+| 4 | 6 |
+| 5 to 10, or `null` | none |
+
+The lower of the two caps applies. Then:
+
+- `value` = the smaller of `raw` and the cap. Sorting uses this unrounded number.
+- `score` = `Math.round(value * 10) / 10`. Badges, filters, and the corpus field `overallScore` use this one-decimal number.
+
+Worked example with the starting importances, which sum to 75 (Research confidence is 0):
+
+| Factor | Score | Importance | Product |
+| --- | ---: | ---: | ---: |
+| Privacy & space | 3 | 12 | 36 |
+| Usable bank | 8 | 16 | 128 |
+| Casting quality | 8 | 3 | 24 |
+| Ease of access | 9 | 7 | 63 |
+| Manageable water | 10 | 10 | 100 |
+| Scenery | 7 | 7 | 49 |
+| Current-season prospects | 8 | 20 | 160 |
+| Research confidence | 6 | 0 | 0 |
+
+The products sum to 560, so `raw` is 560 / 75 = 7.4667. With a physical-separation rating of 8 there is no cap, and the badge shows 7.5. If Ease of access were `null`, its importance would leave both sums: 497 / 68 = 7.3088, shown as 7.3. If the physical-separation rating were 3, the cap of 5 would apply and the badge would show 5.0.
+
+### Filters, sorting, and display
+
+- A minimum-score filter passes a spot when the minimum is 1, or the score is at least the minimum. An unknown score passes only when the visitor includes unknowns.
+- The default order is overall fit, highest first, using the unrounded capped value. Ties fall to shorter drive time, then name. Unknown values sort last.
+- A score displays with one decimal, and an unknown displays as `?`.
+- The importance share shown for a factor is its importance divided by the total importance. For one spot, the share uses only the factors that spot has scores for.
+- `currentStatus.checkedAt` is flagged as old when it is more than 14 days before now.
+
+### Travel estimates
+
+Travel has no score. `lib/travel.ts` produces the numbers used for the drive filter and sort.
+
+- The destination is the supported parking pin. Without one, it is the area marker, labeled approximate.
+- Road minutes are the routing service's seconds divided by 60, rounded, with a minimum of 1. Road miles are meters divided by 1,609.344.
+- A road result is discarded as unknown when the service placed the origin more than 2,000 meters from a road or the destination more than 1,500 meters from one.
+- Until a road time arrives, filtering and sorting use straight-line miles divided by 0.5 miles per minute. Straight-line miles use the haversine formula with an Earth radius of 3,958.7613 miles.
+- The drive filter allows up to 150 minutes and starts at 90. A spot with an unknown drive time always passes.
+- The walk filter compares the higher value of `walk.minutes`. A spot with unknown walk minutes always passes.
+
+[Stocking view](STOCKING-VIEW.md) gives the rules for stocking recency, size classes, and the stocked-water window.
+
 ## Maintenance
 
 `lib/score-definitions.ts` supplies the descriptions in settings, score details, the research panel and structured corpus. Keep this document consistent with it. Do not reuse a rating or its explanation as independent evidence. Record changed reasoning, source checks and unresolved questions in each location’s research log.
 
 ## October 31 score removal
 
-an angler removed separate keeper potential and quiet setting. Their sliders, thresholds and contribution to fit are retired. Remaining custom importance values are preserved, including the current-season importance. Old keeper sorts map to current-season prospects; quiet-setting sorts map to overall. Retired thresholds are removed without adding new restrictions. Historical score judgments are archived in docs/research/2026-10-31-retired-scores.json. Useful general fishery reasoning remains as unscored fishingBackground. Existing seasonal profiles already assess current keeper opportunity and remain unchanged; this model change does not refresh fishing evidence.
+an angler removed separate keeper potential and quiet setting. Their sliders, thresholds and contribution to fit are retired. Remaining custom importance values are preserved, including the current-season importance. Old keeper sorts map to current-season prospects; quiet-setting sorts map to overall. Retired thresholds are removed without adding new restrictions. The archive of historical score judgments, `2026-10-31-retired-scores.json`, is absent from this repository. Useful general fishery reasoning remains as unscored fishingBackground. Existing seasonal profiles already assess current keeper opportunity and remain unchanged; this model change does not refresh fishing evidence.
 
 ## November 1 score removal
 
-Species fit is retired. Species remain selectable filters and location attributes. Current scores, reasons, settings, calculations, sort choices and score thresholds exclude this factor. Old saved weights, thresholds, sort choices and shared links are migrated on read or write; remaining custom importance values are preserved. Historical judgments are archived in docs/research/2026-11-01-retired-species-fit.json. The compatibility parser accepts the old key only to discard it.
+Species fit is retired. Species remain selectable filters and location attributes. Current scores, reasons, settings, calculations, sort choices and score thresholds exclude this factor. Old saved weights, thresholds, sort choices and shared links are migrated on read or write; remaining custom importance values are preserved. The archive of historical judgments, `2026-11-01-retired-species-fit.json`, is absent from this repository. The compatibility parser accepts the old key only to discard it.

@@ -1,6 +1,6 @@
 # Stocking maintenance
 
-Read `docs/UPDATE-PROTOCOL.md` before updating research. Stocking reviews cover every lake, pond and reservoir, including inactive accesses. Match access records to the same waterbody and apply the same stocking facts to each one. Keep the access-specific ratings and restrictions separate.
+Read `docs/UPDATE-PROTOCOL.md` before updating research. [Research methodology](METHODOLOGY.md#check-existing-stocking-details) gives the review steps, [Sources](SOURCES.md#stocking) gives the queries, and [Stocking fields](DATA-MODEL.md#stocking) gives the field rules, including the size wording that the Catchable filter reads. Stocking reviews cover every lake, pond and reservoir, including inactive accesses. Match access records to the same waterbody and apply the same stocking facts to each one. Keep the access-specific ratings and restrictions separate.
 
 ## Evidence and fields
 

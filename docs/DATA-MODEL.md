@@ -1,0 +1,350 @@
+# Spot records and research files
+
+What a record in `data/spots.json` holds, which values the app accepts, how dates and sources record freshness, and how to add a spot without creating a duplicate. The TypeScript types are in `lib/model.ts`, `lib/seasonality.ts`, `lib/stocking.ts`, and `lib/availability.ts`. The build does not check the JSON against those types, so the tests in `tests/` are the enforcement. Rules marked "tested" fail `pnpm test` when broken.
+
+## Contents
+
+- [Files](#files)
+- [Spot fields](#spot-fields)
+- [Coordinates and pins](#coordinates-and-pins)
+- [Sources, dates, and freshness](#sources-dates-and-freshness)
+- [Scores stored on a spot](#scores-stored-on-a-spot)
+- [Access audit, availability, and closures](#access-audit-availability-and-closures)
+- [Stocking](#stocking)
+- [Water quality](#water-quality)
+- [Adding a spot](#adding-a-spot)
+- [Avoiding duplicates](#avoiding-duplicates)
+- [Dated ledgers and reports](#dated-ledgers-and-reports)
+- [Fields the app does not read](#fields-the-app-does-not-read)
+
+## Files
+
+| File | Holds |
+| --- | --- |
+| `data/spots.json` | Every access record. An array of spot objects. |
+| `data/coverage-audit.json` | The running ledger of coverage candidates and decisions. |
+| `data/access-audit.json` | Summaries and corrections from access reviews. |
+| `data/*-YYYY-MM-DD.json` | Dated ledgers: what one review checked, found, and proposed. |
+| `docs/research/YYYY-MM-DD-*.md` | The written report for a review. |
+| `lib/model.ts` | `CORPUS_DATE`, the research date shown in the app. Set it to the date of each published research update. |
+
+`/api/corpus` publishes `data/spots.json`, `data/coverage-audit.json`, and `data/access-audit.json`. Keep names of people, home locations, and personal drive times out of all three.
+
+## Spot fields
+
+Every published record has these fields.
+
+| Field | Rule |
+| --- | --- |
+| `id` | Lowercase words and digits joined by hyphens. Unique (tested). Never changed or reused. |
+| `name` | Display name. Most use `Water · access description`. |
+| `generalAreaName` | The place name shown with the General area button. |
+| `state` | `WA` or `OR` (tested). |
+| `region` | Free text, usually `Town · County`. The search box reads it. |
+| `waterType` | `lake`, `pond`, `river`, or `reservoir`. A lake, pond, or reservoir needs a `stocking` review (tested). |
+| `waterSpeed` | An array with zero or one of `still`, `slow`, `fast` (tested). It describes the water at the casting position. Leave it empty when the evidence cannot establish it. |
+| `lat`, `lng` | The area marker. See [Coordinates and pins](#coordinates-and-pins). |
+| `driveMinutes` | Always `null`. The browser estimates road time from the visitor's location. |
+| `species` | Any of `trout`, `smallmouth bass`, `salmon`, `crappie`, `perch` (tested). These are the accepted species that the bank offers. |
+| `description`, `accessNotes`, `retentionNotes`, `seasonNotes`, `crowdNotes` | Text shown in the detail panel. Use an empty string when there is nothing to say. |
+| `scores`, `scoreReasons` | All eight score keys in each. See [Scores stored on a spot](#scores-stored-on-a-spot). |
+| `sources` | At least two (tested). See [Sources, dates, and freshness](#sources-dates-and-freshness). |
+| `parking`, `fishing` | A pin object or `null`. |
+| `pinGaps` | `pinGaps.parking` or `pinGaps.fishing` explains each `null` pin in more than 20 characters. Remove the entry when the pin exists (both tested). |
+| `visualVerification` | `status`, `method`, `notes`, and `sourceIds`. `status` is `checked` or `partial`, and at least one source ID must resolve (tested). |
+| `walk` | `{"minutes": [low, high], "description": "..."}`. Use `"minutes": null` when the route is uncertain. The walk filter compares the high value. |
+| `currentStatus` | `label`, `summary`, and `checkedAt`. Display text only; it has no effect on availability. The app shows `open` as "Documented access", shows a caution style for `restricted` and `advisory unresolved`, and flags a `checkedAt` older than 14 days. Any other label is shown as written. |
+| `history` | Exactly `{"visited": false, "notes": ""}` (tested). Visits belong in private journals. |
+| `unknowns` | Open questions, shown as "Remaining questions". |
+| `researchLog` | At least one line (tested). Append a dated line for each material check or change. |
+| `checkedAt` | A date. Set it when you add the record. |
+| `accessAudit`, `availability`, `privacyReview`, `waterQuality`, `seasonality` | Required objects, described below. |
+
+Optional fields: `scheduledClosures`, `seasonalOverride`, `stocking` (required for stillwaters), `paidFishing`, `fishingBackground`, `overallReason`, `waterSpeedNote`, `waterSpeedBasis` (`observed` or `inferred`), and `waterSpeedCheckedAt`.
+
+`paidFishing` has `kind` (`catch`, `day-access`, `membership`, or `stay`), a `summary` of more than 20 characters, `checkedAt`, `sourceIds`, and an optional `licenseRequired` (tested).
+
+## Coordinates and pins
+
+Coordinates are decimal degrees with north latitude positive and west longitude negative. Five or six decimal places are enough.
+
+- `lat` and `lng` place the map marker and the General area link. Use a sourced location for the area. When a supported fishing pin exists, the marker normally sits on it. The marker implies no permission to park or stand there. It must fall between 44 and 48 degrees north and 125 and 120 degrees west (tested).
+- `parking` and `fishing` are pins: `{"lat", "lng", "label", "confidence", "notes", "sourceIds"}`. Each needs at least one source ID that resolves, and must sit within 0.15 degrees of the marker (both tested).
+- A parking pin sits inside the supported parking area. A fishing pin sits on usable land at the bank or on a permitted platform. Never use a waterbody center, a midriver point, or an offset from a launch.
+- A pin's button works only when `accessAudit.status` is `supported`, `routeVerified` is true, and the matching `parkingVerified` or `fishingVerified` is true.
+- The words in `confidence` change the label. If it contains `approx`, `area`, `entry`, or `entrance` in any letter case, the app shows the pin as "Approx. point" and marks its road time approximate. Use those words for an approximate point and avoid them for a precisely located one.
+
+## Sources, dates, and freshness
+
+Each spot carries its own `sources` array. Fields cite sources by `id`, and every cited ID must exist in the same spot (tested for pins, audits, closures, reviews, stocking, and seasonal fields).
+
+```json
+{
+  "id": "example-manager-20261219",
+  "title": "County parks: Example Park",
+  "url": "https://example.gov/parks/example-park",
+  "checkedAt": "2026-12-19",
+  "publishedAt": "2026-11-30",
+  "kind": "manager",
+  "supports": "Park open daily, free parking in the east lot, bank fishing allowed along the mowed shoreline."
+}
+```
+
+- `id` is unique within the spot. Existing IDs use a short topic prefix, and dated retrievals end in `-YYYYMMDD`. Never change an existing ID.
+- `url` starts with `https://` or `http://` (tested). A source used by several spots is copied into each one.
+- `checkedAt` is the day you retrieved the source. `publishedAt` is the source's own date, when it has one.
+- `supports` states what this source establishes for this spot.
+- `kind` is a short free-text class such as `agency`, `manager`, `regulations`, `advisory`, `aerial imagery`, or `angler report`. One value has behavior: `user` marks an anonymous firsthand observation, may have an empty `url`, and is published as "Angler field observation".
+
+All dates are `YYYY-MM-DD` Pacific calendar days. Each date answers one question:
+
+| Field | Question it answers |
+| --- | --- |
+| `sources[].checkedAt` | When was this source last retrieved? |
+| `accessAudit.checkedAt` | When were parking, the route, and the bank last reviewed? |
+| `availability.checkedAt`, `nextReviewAt` | When was the status checked, and when should it be checked again? |
+| `currentStatus.checkedAt` | When was the status summary written? |
+| `scheduledClosures[].checkedAt` | When was the closure notice confirmed? |
+| `waterQuality.checkedAt`, `nextReviewAt` | When were advisories checked, and when are they due again? |
+| `waterQuality.lastSampleDate`, `sourceUpdatedAt` | When was the water sampled, and when did the authority last post? |
+| `stocking.checkedAt`, `nextReviewAt` | When were stocking sources checked, and when are they due again? |
+| `stocking.events[].date`, `through` | When did or will the fish arrive? |
+| `seasonality.reviewedAt` | When was the monthly profile reviewed? |
+| `seasonalOverride.checkedAt`, `from`, `through` | When was the recent evidence checked, and which days does it cover? |
+| `privacyReview.checkedAt`, `paidFishing.checkedAt`, `waterSpeedCheckedAt` | When was that judgment or fee checked? |
+
+Rules for freshness:
+
+- Change a date only when you rechecked the claim it covers. An access check does not refresh stocking, and a stocking check does not refresh the access audit.
+- A `nextReviewAt` on or before today marks a record as due. It is a reminder and does not show that a review ran.
+- Keep retrieval, publication, sample, and event dates separate.
+- Earlier reviews set the next stocking review about a week out, the next water-quality review about four weeks out, and the next availability review at the date the obstacle could change. Use those as starting points.
+
+Confidence is recorded in four places: `scores.evidence` for the record as a whole, each pin's `confidence` text, `visualVerification.status` (`checked` or `partial`), and `waterSpeedBasis`. Put specific doubts in `unknowns`, a `limitation` field, or `privacyReview.limitations`.
+
+## Scores stored on a spot
+
+`scores` has the eight keys `seclusion`, `bankQuantity`, `bankQuality`, `accessEase`, `waterManageability`, `scenery`, `seasonalProspects`, and `evidence`. Each value is an integer from 1 to 10 or `null` (tested). `scoreReasons` has the same keys with a short explanation for each. The `seclusion` reason must be longer than 30 characters (tested). Use `null` when there is no useful basis, and say so in the reason.
+
+[Scoring](SCORING.md) defines each score and gives the calculations. Three stored fields feed those calculations in ways the names do not show:
+
+- `seasonality.monthlyScores` is the source of the current-season score. It has twelve values, January first, each a number from 1 to 10 or `null`. Decimals are accepted. It also needs a `rationale`, at least one resolving source ID, and a `reviewedAt` date (tested). A `reviewedAt` in the future makes the score unknown.
+- `scores.seasonalProspects` is ignored while the spot has a `seasonality` profile, which every published spot does. Store `null` there. Change the monthly profile or add an override to change what visitors see.
+- `privacyReview.physicalSpaceScore` is the physical-separation rating behind the overall-fit cap. It is an integer from 1 to 10 or `null` (tested), with its reason in `physicalSpaceReason`. Every spot needs a `privacyReview` with a `checkedAt` date, and a non-null `seclusion` score needs at least one source ID there (tested).
+
+`seasonalOverride` adjusts the current-season score for a short period:
+
+```json
+{
+  "score": 8,
+  "from": "2026-12-03",
+  "through": "2026-12-11",
+  "checkedAt": "2026-12-03",
+  "reason": "WDFW confirms 2,850 legal-size rainbow trout delivered November 24 to 27.",
+  "sourceIds": ["wdfw-completed-plants-20261203"]
+}
+```
+
+`score` is a number from 1 to 10, or `null` to show unknown. `from` must be on or before `through`, and `checkedAt` on or before `through`. It needs a reason and at least one resolving source ID (tested). The override applies only from `from` through `through`. Leave an expired override in place as history until new evidence replaces it. `"mealAdviceOnly": true` marks an override kept only as a record of catch-and-release advice; the app never applies it.
+
+## Access audit, availability, and closures
+
+`accessAudit` is required (tested):
+
+| Field | Rule |
+| --- | --- |
+| `status` | `supported`: evidence establishes a legal approach and usable bank. `unresolved`: a material part lacks support after reasonable research. `blocked`: evidence establishes an obstacle. |
+| `routeVerified` | Must be `true` when `status` is `supported` (tested). |
+| `parkingVerified`, `fishingVerified` | `true` only when that pin exists and is supported (tested: a `true` flag needs its pin). |
+| `summary` | More than 15 characters (tested). Shown as the reason when the audit makes the spot inactive. |
+| `findings` | At least one (tested). |
+| `sourceIds` | At least one, all resolving (tested). |
+| `checkedAt` | The review date. |
+
+`availability` in the file is the status used when no shared record has been saved for the spot:
+
+```json
+{
+  "active": false,
+  "reason": "Tacoma Power lists the day-use area closed for the season. Wait for the spring reopening notice.",
+  "checkedAt": "2026-12-16",
+  "nextReviewAt": "2027-04-15",
+  "inactiveFrom": "2026-11-01",
+  "sourceUrls": ["https://example.com/park-status"]
+}
+```
+
+`active`, `reason`, `checkedAt`, and `sourceUrls` are required. `sourceUrls` holds URLs, where other fields hold source IDs. `nextReviewAt` and `inactiveFrom` are optional. `inactiveFrom` makes the spot inactive from that Pacific date onward, whatever `active` says.
+
+A shared availability write, through the owner's editor or a proposal file, also requires a reason of 3 to 1,600 characters, a `nextReviewAt` on or after `checkedAt`, at most 20 public `http` or `https` URLs, and no keys beyond these six. It is rejected when `active` is `true` and the published access audit is unsupported.
+
+A proposal file is named `data/availability-proposals-YYYY-MM-DD.json`. The apply script reads `records[]`, and from each record only `spotId`, `expectedRevision`, and `availability`. Spot IDs must exist in `data/spots.json` and appear once. `expectedRevision` is the spot's current revision from `/api/availability`, or `0` when it has no saved record. Other keys, such as `checkedAt` and `baseGlobalRevision` at the top, are notes for readers. [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) covers the write.
+
+`scheduledClosures` is an optional array of closures with confirmed dates:
+
+```json
+{
+  "from": "2026-12-20",
+  "through": "2027-01-01",
+  "checkedAt": "2026-12-16",
+  "reason": "Tacoma Power closes the day-use lot and bank approach from December 20 through January 1.",
+  "sourceIds": ["tpu-mayfield-lake-park-bank-20261216"]
+}
+```
+
+`from` and `through` are the first and last closed Pacific days, with `from` on or before `through`. Each entry needs a reason and at least one source ID that resolves to a source with a URL (tested).
+
+## Stocking
+
+`stocking` is required for every lake, pond, and reservoir, and optional for rivers and canals (tested).
+
+| Field | Rule |
+| --- | --- |
+| `waterbody` | The water's name as the agency lists it, with aliases where helpful. |
+| `status` | `confirmed-record`, `schedule-only`, `no-record`, `discontinued`, `private-managed`, or `unavailable`. [Stocking](STOCKING.md#evidence-and-fields) defines each. |
+| `summary`, `limitation` | What the evidence shows and what it leaves open. `summary` is required. |
+| `checkedAt`, `nextReviewAt` | `nextReviewAt` must be later than `checkedAt` (tested). |
+| `sourceIds` | At least one, all resolving (tested). |
+| `events` | The deliveries and plans. May be empty. |
+
+Each event:
+
+| Field | Rule |
+| --- | --- |
+| `date` | The delivery day, or the first day of a reported range or planned week. |
+| `through` | The last day of the range. Must be on or after `date` (tested). The Stocking view measures recency from this day. |
+| `datePrecision` | `"month"` when a bulletin confirms a month without a day. |
+| `status` | `confirmed` or `scheduled`. A confirmed event cannot end after the review's `checkedAt` (tested). |
+| `species` | The agency's species name in full, such as `Rainbow trout`. The species filter ignores letter case and reads a bare `Rainbow`, `Brown`, `Cutthroat`, `Brook`, or `Tiger` as that trout. |
+| `quantity` | A whole number, or `null` when the source gives none (tested). The Stocking view ignores an event with a quantity of `0`. |
+| `size` | Text or `null`. See the wording rule below. |
+| `fishPerPound`, `lifeStage`, `notes` | Optional detail from the source. |
+| `sourceIds` | At least one, all resolving (tested). |
+
+The Stocking view sorts each event into a size class by searching `lifeStage` and `size` together for these words, in this order:
+
+| Order | Words found | Class |
+| --- | --- | --- |
+| 1 | `fry`, `fingerling`, `smolt`, `juvenile` | Young fish |
+| 2 | `legal`, `catchable`, `jumbo`, `brood`, `adult`, `trophy` | Catchable fish |
+| 3 | `yearling` | Young fish |
+| 4 | None of these | Unknown size |
+
+Catchable fish is the default filter, so an event whose text has none of these words is hidden until the visitor selects Unknown size. Keep the agency's size label in `size` or `lifeStage`.
+
+All accesses on one water carry the same events. Quantities describe the waterbody delivery.
+
+## Water quality
+
+`waterQuality` records advisories separately from access:
+
+| Field | Rule |
+| --- | --- |
+| `status` | `none-reported`: the authority reports no advisory. `none-found`: the checked notices list none. `caution`: a precaution or limit is in effect. `active`: an advisory is in effect. `unavailable`: a material source failed (tested values). |
+| `category` | `fish-consumption`, `cyanobacteria`, `bacteria`, or `combined`. Optional. |
+| `mealAdvice` | `"catch-and-release"` only when the issuing authority advises it. With `status: "active"`, this makes the current-season score unknown. |
+| `summary`, `limitation` | The finding and its limits. |
+| `checkedAt`, `nextReviewAt`, `nextReviewAction` | `nextReviewAt` must be on or after `checkedAt` (tested). |
+| `lastSampleDate`, `sourceUpdatedAt` | Optional. Neither may be later than `checkedAt` (tested). |
+| `sourceIds` | At least one, each resolving to a source with a URL (tested). |
+
+## Adding a spot
+
+Lessons from earlier additions: include the complete shape, keep `walk` present with `"minutes": null` when the route is uncertain, and give `waterSpeed` at most one value.
+
+This skeleton is an inactive general-area river listing, the usual starting state for a place with an open access question. It passes the data tests. Replace every value.
+
+```json
+{
+  "id": "example-river-county-park-bank",
+  "name": "Example River · County Park bank",
+  "generalAreaName": "County Park",
+  "state": "WA",
+  "region": "Exampleville · Example County",
+  "waterType": "river",
+  "waterSpeed": [],
+  "lat": 46.1234,
+  "lng": -122.9876,
+  "driveMinutes": null,
+  "species": ["salmon"],
+  "description": "County park on the lower Example River where the county lists bank fishing.",
+  "scores": {"seclusion": null, "bankQuantity": null, "bankQuality": null, "accessEase": null, "waterManageability": null, "scenery": null, "seasonalProspects": null, "evidence": 4},
+  "scoreReasons": {
+    "seclusion": "No basis yet. The bank position has not been located.",
+    "bankQuantity": "No basis yet.",
+    "bankQuality": "No basis yet.",
+    "accessEase": "No basis yet.",
+    "waterManageability": "No basis yet.",
+    "scenery": "No basis yet.",
+    "seasonalProspects": "No basis yet.",
+    "evidence": "The county names the park for bank fishing. Parking and the route are unconfirmed."
+  },
+  "sources": [
+    {"id": "example-county-20261219", "title": "County parks: County Park", "url": "https://example.gov/parks/county-park", "checkedAt": "2026-12-19", "kind": "manager", "supports": "Names the park for bank fishing."},
+    {"id": "example-aerial-20261219", "title": "Aerial image centered on County Park", "url": "https://example.gov/imagery/export", "checkedAt": "2026-12-19", "kind": "aerial imagery", "supports": "Shows a lot and tree cover along the river."}
+  ],
+  "parking": null,
+  "fishing": null,
+  "pinGaps": {
+    "parking": "The lot visible in the aerial is not confirmed as public day-use parking.",
+    "fishing": "Tree cover hides the bank, and no map shows a path to the water."
+  },
+  "visualVerification": {"status": "partial", "method": "Centered aerial image.", "notes": "Canopy hides the bank.", "sourceIds": ["example-aerial-20261219"]},
+  "walk": {"minutes": null, "description": "Route not yet established."},
+  "accessNotes": "",
+  "retentionNotes": "",
+  "seasonNotes": "",
+  "crowdNotes": "",
+  "currentStatus": {"label": "Access needs confirmation", "summary": "The county lists bank fishing. Parking and the route need evidence.", "checkedAt": "2026-12-19"},
+  "history": {"visited": false, "notes": ""},
+  "unknowns": ["Which lot is public, and where does the path reach the bank?"],
+  "researchLog": ["2026-12-19: Added as a general-area listing from the county park inventory."],
+  "checkedAt": "2026-12-19",
+  "accessAudit": {"status": "unresolved", "checkedAt": "2026-12-19", "summary": "The county names the park for bank fishing. Public parking and the path to the bank are unconfirmed.", "parkingVerified": false, "fishingVerified": false, "routeVerified": false, "sourceIds": ["example-county-20261219", "example-aerial-20261219"], "findings": ["The county page names bank fishing without a map."]},
+  "availability": {"active": false, "reason": "Public parking and the path to the bank at County Park are unconfirmed.", "checkedAt": "2026-12-19", "nextReviewAt": "2027-01-19", "sourceUrls": ["https://example.gov/parks/county-park"]},
+  "privacyReview": {"checkedAt": "2026-12-19", "sourceIds": [], "limitations": ["The bank position is unknown."], "physicalSpaceScore": null, "physicalSpaceReason": "No basis yet."},
+  "waterQuality": {"status": "none-found", "category": "combined", "summary": "The checked state and county notices list no advisory for this reach.", "checkedAt": "2026-12-19", "nextReviewAt": "2027-01-16", "nextReviewAction": "Recheck state and county advisories.", "sourceIds": ["example-county-20261219"]},
+  "seasonality": {"monthlyScores": [null, null, null, null, null, null, null, null, null, null, null, null], "rationale": "No basis yet for a monthly pattern at this bank.", "sourceIds": ["example-county-20261219"], "reviewedAt": "2026-12-19"}
+}
+```
+
+When the evidence supports more, fill it in: pins with their sources, `accessAudit.status: "supported"` with the verified flags, scores with reasons, a monthly profile, and for a stillwater a `stocking` review. After adding the record, add its coverage decision to `data/coverage-audit.json` and the dated ledger.
+
+## Avoiding duplicates
+
+One record is one access: a parking place, a route, and a bank. Before adding a candidate:
+
+1. Search `data/spots.json` for the water name, the park or facility name, and any alias, in `name`, `generalAreaName`, and `description`.
+2. List the spots near the candidate's coordinates. This prints every spot within one mile:
+
+   ```sh
+   node -e "const [lat,lng]=[46.3278,-123.6495];const s=JSON.parse(require('fs').readFileSync('data/spots.json','utf8'));for(const x of s){const d=Math.hypot((x.lat-lat)*69.1,(x.lng-lng)*48.3);if(d<1)console.log(d.toFixed(2)+' mi',x.id,x.name)}"
+   ```
+
+3. Search `data/coverage-audit.json` and the latest dated coverage files for the name. An earlier decision may already match it to a spot or exclude it.
+4. Decide:
+   - Same parking, route, and bank as an existing record: correct that record and keep its ID.
+   - Another name for an existing access: record the alias in the ledger as a duplicate, with the matching spot ID.
+   - A materially different access on the same water, such as the other side of a ramp, a different lot or trail, or a separate bank: add a new record with a new ID.
+5. Build a new ID from the water, the place, and the feature, such as `grays-river-kandoll-farm-bank`. Confirm that it is unused.
+
+## Dated ledgers and reports
+
+Each review writes a dated JSON ledger and a Markdown report. The shapes have grown over time, so copy the most recent file of the same kind and keep its top-level keys.
+
+| File | Purpose |
+| --- | --- |
+| `data/research-refresh-YYYY-MM-DD.json` | The per-ID inventory of a full refresh: baseline commit, live revisions, one entry per spot with its disposition, changed fields, and open claims. |
+| `data/stocking-refresh-YYYY-MM-DD.json` | Waters reviewed, deliveries added, source requests with results, and failed sources. |
+| `data/availability-proposals-YYYY-MM-DD.json` | Proposed shared availability records with expected revisions. |
+| `data/coverage-omissions-YYYY-MM-DD.json`, `data/coverage-followup-YYYY-MM-DD-*.json`, `data/coverage-expansion-YYYY-MM-DD.json` | Search passes, leads, decisions, and added spots for a coverage review. |
+| `data/coverage-audit.json` | The running list of candidates. Each has `name`, `region`, `status`, `reason`, `sourceUrls`, and `matchedSpotId` when it matches a spot. |
+| `docs/research/YYYY-MM-DD-<topic>.md` | What the review found, in prose, with links to the ledgers. |
+
+Statuses in use in `data/coverage-audit.json`: `added` (now a spot), `existing` (matches a spot already on the map), `duplicate` (the same access as another lead), `excluded` (reviewed and left off, with the reason), `deferred` (an inventory lead kept for an individual bank review), `outside-range` (beyond the road screen), and `unresolved` (reviewed, with a named open question).
+
+A dated ledger describes the catalog on its date. Leave earlier ledgers as they are and write a new one.
+
+## Fields the app does not read
+
+Some records carry `ratingBasis`, `updateProtocol`, `currentStatusLabel`, or `accessHours`, and some stocking events carry `hatchery`. The app ignores them. Leave existing ones in place and omit them from new records. The app also ignores the top-level `checkedAt` and, while a monthly profile exists, `seasonalCheckedAt`.

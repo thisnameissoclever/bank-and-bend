@@ -1,0 +1,209 @@
+# Research methodology
+
+This is the working playbook for updating Bank & Bend data: checking stocking, finding new stocking, reactivating and deactivating accesses, and expanding coverage. It describes how the project works today, grounded in the code and tests. Treat the steps as starting points. Follow the evidence, use judgment, and record what you checked and what stayed open.
+
+## Contents
+
+- [What to read](#what-to-read)
+- [How the data fits together](#how-the-data-fits-together)
+- [Active, inactive, and temporarily closed](#active-inactive-and-temporarily-closed)
+- [How every process starts and ends](#how-every-process-starts-and-ends)
+- [Check existing stocking details](#check-existing-stocking-details)
+- [Look for new stocking information](#look-for-new-stocking-information)
+- [Check inactive spots for reactivation](#check-inactive-spots-for-reactivation)
+- [Check active spots for deactivation](#check-active-spots-for-deactivation)
+- [Expand coverage](#expand-coverage)
+- [Checks before opening a pull request](#checks-before-opening-a-pull-request)
+
+## What to read
+
+| Question | Document |
+| --- | --- |
+| Which source answers this, how do I query it, and what if sources conflict? | [Sources](SOURCES.md) |
+| Which fields, values, dates, and coordinates does a spot need? How do I avoid a duplicate? | [Spot records and research files](DATA-MODEL.md) |
+| What does each score mean and how is it calculated? | [Scoring](SCORING.md) |
+| What proves parking, a route, and a place to stand? | [Access](ACCESS.md) |
+| Which places belong on the map? | [Coverage](COVERAGE.md) |
+| How is stocking evidence recorded and shown? | [Stocking](STOCKING.md), [Stocking view](STOCKING-VIEW.md) |
+| How do I publish, and how do shared availability writes work? | [Update protocol](UPDATE-PROTOCOL.md) |
+
+Each process below has a skill in `.agents/skills` that runs it: [`refresh-stocking`](../.agents/skills/refresh-stocking/SKILL.md), [`refresh-prospects`](../.agents/skills/refresh-prospects/SKILL.md), [`audit-spots`](../.agents/skills/audit-spots/SKILL.md), [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps/SKILL.md), [`expand-fishing-area`](../.agents/skills/expand-fishing-area/SKILL.md), and the combined [`tw-refresh-fishing-research`](../.agents/skills/tw-refresh-fishing-research/SKILL.md).
+
+## How the data fits together
+
+- `data/spots.json` holds one public record per access: a bank or shore position and the legal route to it. Two accesses on one lake are two records.
+- Shared availability records live in PostgreSQL. `https://bankandbend.com/api/availability` returns them as `records[spotId]`, each with its own `revision`, plus one global `revision`. Only the site owner or an authorized operator can write them.
+- Dated ledgers in `data/` and reports in `docs/research/` hold what each review checked and decided.
+- Visitors see computed values: effective availability, current-season prospects, and overall fit. `https://bankandbend.com/api/corpus` returns the published records with those values applied. Read both endpoints before and after a change.
+
+## Active, inactive, and temporarily closed
+
+An **active** spot is a current recommendation with directions to its supported pins. An **inactive** spot stays on the map and in the research with directions disabled and a stated reason. The default filter hides inactive spots, and visitors can include them.
+
+`availabilityFor` in `lib/model.ts` decides the state on each page load. It applies these checks in order:
+
+1. Take the saved shared record for the spot when one exists. Otherwise take `availability` from `data/spots.json`. A saved record replaces the file's record completely.
+2. If `accessAudit.status` is anything other than `supported`, or `routeVerified` is false, the spot is inactive. An active availability record cannot change that.
+3. If today's Pacific date falls inside a `scheduledClosures` period, the spot is inactive and shows that closure's reason.
+4. If `inactiveFrom` is today or earlier, the spot is inactive.
+5. Otherwise the record's `active` value applies.
+
+The data has no separate "temporarily restricted" state. A temporary closure is an inactive period recorded with one of the three mechanisms below. A restriction that leaves the bank open and legal to fish is recorded elsewhere and leaves availability alone.
+
+| What the evidence shows | Record it as | How it ends |
+| --- | --- | --- |
+| A closure with a confirmed first and last day | An entry in `scheduledClosures` | Automatically, the day after `through` |
+| A closure or loss of access with a known start and no confirmed end | `availability.inactiveFrom` for a future start, or `availability.active: false` | A new availability record backed by dated evidence |
+| Legal parking, the route, or a usable bank is unsupported or blocked | `accessAudit.status` of `unresolved` or `blocked` | A corrected audit published in `data/spots.json`, then an active availability record |
+
+Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limits go in `retentionNotes` and the prospects scores, stocking changes go in `stocking`, and a missing exact pin goes in `pinGaps`, which disables only that pin's button.
+
+### Edge cases
+
+| Case | Treatment |
+| --- | --- |
+| A holiday or seasonal facility closure with posted dates | Add a `scheduledClosures` entry and leave `availability.active` as it was. Add `inactiveFrom` on the first closed day only when reopening needs a gate or notice check. |
+| A fishing rule closes the bank to all fishing between posted dates | Add a `scheduledClosures` entry that cites the rule. Recheck each year's rule before carrying it forward. |
+| The harvest season is closed for every accepted species the bank offers, and the access is open | Make the spot inactive through its availability record until the season reopens, even when catch and release is legal. Set `nextReviewAt` near the opening date. |
+| The harvest season is closed for some of the bank's species | Keep the spot active. Lower the monthly prospects to reflect what can legally be kept. |
+| An emergency closure "until further notice" | Make the spot inactive from the first closed day and set a near `nextReviewAt`. Reopen on a new notice. |
+| A health authority advises catch and release | Record it in `waterQuality` with `mealAdvice: "catch-and-release"`. The spot stays active and its keeper score shows as unknown. |
+| A swim or water-contact advisory | Record it in `waterQuality`. Check whether the same notice also restricts fishing or closes the park. |
+| Private land where permission was withdrawn or never documented | Set `accessAudit` to `blocked` when evidence shows the obstacle and `unresolved` when permission is an open question. A documented paid or member arrangement stays eligible and gets a `paidFishing` record. |
+| A drawdown, low water, or a dry bank | Make the spot inactive when no usable footing within casting reach is supported. Set the fishing pin to `null`, explain it in `pinGaps.fishing`, and wait for a refill or reopening notice. |
+| Stocking stopped, or a year passed with no plants | Update `stocking.status` and the monthly prospects. A stocking change alone never changes availability. |
+| An unverified report, such as a forum post about a locked gate | Treat it as a lead and check the manager. Log it in `unknowns` or `researchLog` with a near `nextReviewAt`. Change the status when a manager source or direct evidence confirms it. |
+| A closure notice that expired | Look for a dated reopening notice or a current open status before reactivating. The expiry alone leaves the question open. |
+| A supported route with an unknown exact pin | The spot can be active. Keep the pin `null` with a `pinGaps` explanation. |
+| A new place with an open access question | Add it as an inactive general-area listing and state the question in the audit summary. See [Coverage](COVERAGE.md#how-to-decide-inclusion). |
+| A published spot that no longer qualifies | Keep the record and its ID and make it inactive with the reason. Journals and favorites are keyed to the ID. |
+
+## How every process starts and ends
+
+Start:
+
+1. Work from current `main`. Read production `/api/corpus` and `/api/availability`. Note the baseline commit, the global availability revision, and the revision of each spot you may change. A spot with no saved record has revision `0`.
+2. List every spot ID in scope, including inactive, paid, and unresolved ones. Account for each ID at the end.
+3. Read a spot's saved evidence before searching again. `python3 scripts/research-sources.py all --spot <id>` prints its source titles and URLs. On Windows use `py -3` when `python3` is unavailable.
+
+While working:
+
+- Change a date only for a claim you rechecked.
+- Add each new source to the spot's `sources` and cite it by ID from the field it supports.
+- When a source fails, record the request, the result, and the alternatives you tried. Leave the claim and its earlier date as they were.
+- Append a dated line to `researchLog` for each material change.
+
+Finish:
+
+1. Give each ID a disposition: verified unchanged, changed, added, or unresolved. Name what stays open on each unresolved ID.
+2. Write the dated ledger in `data/` and the report in `docs/research/`. [Dated ledgers and reports](DATA-MODEL.md#dated-ledgers-and-reports) lists the formats.
+3. Run the [checks before opening a pull request](#checks-before-opening-a-pull-request).
+4. Publish and reread the live records as the [update protocol](UPDATE-PROTOCOL.md) describes. Corpus publication, a saved shared availability record, and what the live map shows are three separate facts. Report each one from its own evidence.
+
+In a combined refresh, the specialists return evidence and proposed edits, and the coordinator publishes and applies shared availability writes.
+
+## Check existing stocking details
+
+Goal: every saved stocking event matches what the agency or operator reports now.
+
+1. List the waters. Run `python3 scripts/research-sources.py stocking --state WA`, then `--state OR`, to print the saved stocking sources. Include every lake, pond, and reservoir, inactive accesses, and any river or canal record that already has a `stocking` field.
+2. Group accesses by the actual waterbody. Match on name, county, and agency district before sharing facts, because several waters share a name.
+3. For each water, read completed releases and current plans from the [stocking sources](SOURCES.md#stocking).
+4. Compare them with the saved `stocking.events`: `date`, `through`, `species`, `quantity`, `size`, and `status`. Correct mismatches and keep the historical events.
+5. Change `scheduled` to `confirmed` only when a source reports the delivery. A scheduled week that has passed stays `scheduled`.
+6. Update `status`, `summary`, `limitation`, `checkedAt`, and `nextReviewAt`. Apply the same events to every access on that water.
+7. When a delivery changes likely bank prospects, pass it to the prospects review. A short `seasonalOverride` carries the change. See [Scoring](SCORING.md#current-season-prospects-calculation).
+
+Field rules and the wording that controls the Catchable filter are in [Stocking](DATA-MODEL.md#stocking).
+
+## Look for new stocking information
+
+Goal: find deliveries, plans, and newly published schedules that the saved records do not yet hold.
+
+1. Sweep agency releases for the whole region since the last review, without limiting the query to saved waters. The Washington fish-plant data can be queried by date and county. The Oregon schedule can be queried by date range.
+2. Confirm that the result is complete. Compare the row count with a count query and page through paginated listings.
+3. Match each row to the catalog by water name, county, and district. Check aliases and abbreviations.
+4. For a match on a water whose status is `no-record`, add the events and update the status.
+5. Check whether the agency has posted the next year's plan or schedule. Add its rows as `scheduled` events and read the year heading on each figure.
+6. Treat a stocked water that is absent from the catalog as a coverage lead and send it through [Expand coverage](#expand-coverage).
+7. For private and club waters, use the operator's own delivery evidence. An agency directory identifies the operator and nothing more.
+
+## Check inactive spots for reactivation
+
+Candidates are all spots whose effective availability is inactive. Start with those whose `nextReviewAt` is due, those with a closure whose `through` date passed, and those whose season is about to open.
+
+1. Read the stated obstacle in `availability.reason`, `accessAudit.summary`, or the closure reason.
+2. Look for dated evidence that addresses that obstacle. Examples: a manager's reopening notice, a season rule now in effect with no emergency closure, a refill notice after a drawdown, or new evidence for a corrected route.
+3. Before reactivating, verify these again:
+   - The access audit is `supported` with `routeVerified: true`, and each shown pin is verified.
+   - No other closure applies: scheduled closures, emergency rules, and the facility's own season.
+   - Fishing is legal at that bank today.
+   - Parking is still legal, and any fee or pass is current.
+4. If the audit was the obstacle, correct `accessAudit` in `data/spots.json` and publish it first. The site rejects an active shared record while the published audit is unsupported.
+5. Write the availability record with `active: true`, a reason that states the evidence, `checkedAt`, `nextReviewAt`, and `sourceUrls`. Remove an obsolete `inactiveFrom`. Keep future scheduled closures.
+6. Update the record in `data/spots.json`. If the spot also has a saved shared record, add it to a dated proposal with its expected revision. The saved record governs the live site until the proposal is applied. See [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal).
+7. If the evidence falls short, leave the spot inactive. Tighten the reason to the exact remaining obstacle and set the next review date.
+
+These signals are insufficient alone: an expired notice, a favorable seasonal score, a stocking delivery, or a calendar date passing where reopening depends on a gate or a notice.
+
+## Check active spots for deactivation
+
+Candidates are all active spots. Start with those whose `nextReviewAt` is due, facilities with seasonal schedules, reaches under emergency rules, and sites with construction or closure notices.
+
+1. Check the manager's notices and alerts, the state's emergency rules, and the facility's seasonal schedule.
+2. Decide what the new fact blocks: legal parking, the route, the usable bank, or all fishing at the bank. If it blocks none of these, record it where it belongs and leave availability alone.
+3. Choose the mechanism from the [table above](#active-inactive-and-temporarily-closed).
+4. Write the reason in plain sentences. Name the affected access and the obstacle, give the dates, and cite the sources.
+5. Set `nextReviewAt` to when the obstacle could plausibly change.
+6. If a live access is closed now and the site still offers directions, tell the coordinator at once. The [closure procedure](ACCESS.md#application-behavior) covers the temporary shared pause.
+
+A spot with a saved shared record needs the same two-part change as a reactivation: the file record and a proposal entry.
+
+## Expand coverage
+
+There are two modes. [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps/SKILL.md) looks for omitted accesses inside the current envelope. [`expand-fishing-area`](../.agents/skills/expand-fishing-area/SKILL.md) changes or extends the search area and needs the owner to confirm the area first.
+
+1. Fix the scope. Record the boundary, the public screening point, and the road-time method. The code currently accepts only Washington and Oregon spots with a marker between 44 and 48 degrees north and 125 and 120 degrees west, and the five species in `SPECIES`. An area outside those limits needs a code and test change, so raise it before adding records.
+2. Build the candidate inventory from the [coverage sources](SOURCES.md#inventories-for-finding-places). List the counties, corridors, and inventories you plan to search, then record the result of each search, including zero results. Every boat launch is a lead.
+3. Remove duplicates. Compare each candidate with `data/spots.json` and with earlier decisions in `data/coverage-audit.json`. [Avoiding duplicates](DATA-MODEL.md#avoiding-duplicates) gives the comparison.
+4. Decide eligibility with [Coverage](COVERAGE.md#how-to-decide-inclusion): a distinct shore fishery, in scope, with an accepted species and lawful entry.
+5. Gather the fields in [Adding a spot](DATA-MODEL.md#adding-a-spot). Use `null` and a stated gap where evidence is missing. Never guess a pin.
+6. Decide map inclusion, availability, and each directions button separately. A place with an open access question goes on the map as an inactive general-area listing.
+7. Record a decision and reason for every candidate, including the ones you leave off.
+8. Run a second, independent search of the same area and reconcile it with the first.
+9. Send each new water through the stocking and prospects checks.
+
+## Checks before opening a pull request
+
+Run the same checks as CI, locally:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+pnpm typecheck
+pnpm build
+```
+
+After they pass, end the commit subject with `[skip ci]`. That skips the hosted run of the same three checks, so the local run is the one that counts. Vercel still deploys `main`.
+
+While iterating on data, the tests that read `data/spots.json` run faster alone:
+
+```sh
+node --experimental-strip-types --test tests/model.test.ts tests/access-navigation.test.ts tests/stocking.test.ts tests/paid-fishing.test.ts tests/public-research.test.ts
+```
+
+The tests check structure. Check these by hand:
+
+- Every ID on `main` still exists. This prints the missing ones:
+
+  ```sh
+  node -e "const a=JSON.parse(require('child_process').execSync('git show origin/main:data/spots.json',{maxBuffer:1e9}));const b=JSON.parse(require('fs').readFileSync('data/spots.json','utf8'));const ids=new Set(b.map(s=>s.id));console.log(a.filter(s=>!ids.has(s.id)).map(s=>s.id))"
+  ```
+
+- No new record duplicates an existing access.
+- `CORPUS_DATE` in `lib/model.ts` is the date of this research.
+- Names and date ranges survived the save. Search the changed text for a stray `?` where punctuation or an accent belongs.
+- Each record's `history` is `{"visited": false, "notes": ""}` and its `driveMinutes` is `null`. No text names a person, a home origin, or a drive time from one.
+- All accesses on one water carry the same stocking events and advisories.
+- A few tests assert facts about named spots: `battle-ground-lake`, `hornings-hideout-trout`, `indian-springs-trout-farm`, `rainbow-trout-farm-sandy`, `riffe-mossyrock-park-bank`, `silver-lake-resort-docks`, `washougal-county-line-hand-launch`, and `washougal-hathaway-bank`. When new evidence changes one of those facts, update the test in the same change.
+- For availability changes, the proposal passes the dry run in the [update protocol](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal).
