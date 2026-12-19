@@ -104,7 +104,7 @@ This section gives the exact arithmetic in `lib/model.ts`, `lib/seasonality.ts`,
 
 Seven factor scores come straight from the spot's `scores`: `seclusion` (Privacy & space), `bankQuantity` (Usable bank), `bankQuality` (Casting quality), `accessEase` (Ease of access), `waterManageability` (Manageable water), `scenery`, and `evidence` (Research confidence). Each is an integer from 1 to 10 or `null`. A value outside 1 to 10 is read as `null`.
 
-The eighth, Current-season prospects, is calculated for today's date. The stored `scores.seasonalProspects` is ignored while the spot has a `seasonality` profile.
+The eighth, Current-season prospects, is calculated for today's date. The stored `scores.seasonalProspects` is ignored while the spot has a `seasonality` profile, and is kept `null`.
 
 ### Current-season prospects calculation
 

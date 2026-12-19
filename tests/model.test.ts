@@ -244,3 +244,6 @@ test('every privacy review has a dated rationale and attached evidence',()=>{
   for(const id of review.sourceIds)assert.ok(spot.sources.some(source=>source.id===id),spot.id+' dangling privacy source '+id);
  }
 });
+test('stored current-season scores stay null while a monthly profile supplies the score',()=>{
+ for(const s of data)if(s.seasonality)assert.equal(s.scores.seasonalProspects,null,s.id);
+});
