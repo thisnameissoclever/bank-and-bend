@@ -129,7 +129,7 @@ Confidence is recorded in four places: `scores.evidence` for the record as a who
 [Scoring](SCORING.md) defines each score and gives the calculations. Three stored fields feed those calculations in ways the names do not show:
 
 - `seasonality.monthlyScores` is the source of the current-season score. It has twelve values, January first, each a number from 1 to 10 or `null`. Decimals are accepted. It also needs a `rationale`, at least one resolving source ID, and a `reviewedAt` date (tested). A `reviewedAt` in the future makes the score unknown.
-- `scores.seasonalProspects` is ignored while the spot has a `seasonality` profile, which every published spot does. Store `null` there. Change the monthly profile or add an override to change what visitors see.
+- `scores.seasonalProspects` is ignored while the spot has a `seasonality` profile, which every published spot does. Change the monthly profile or add an override to change what visitors see.
 - `privacyReview.physicalSpaceScore` is the physical-separation rating behind the overall-fit cap. It is an integer from 1 to 10 or `null` (tested), with its reason in `physicalSpaceReason`. Every spot needs a `privacyReview` with a `checkedAt` date, and a non-null `seclusion` score needs at least one source ID there (tested).
 
 `seasonalOverride` adjusts the current-season score for a short period:
