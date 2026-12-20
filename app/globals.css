@@ -200,3 +200,4 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .detail-panel.detail-fullscreen .detail-scroll>p.navigation-blocked{width:calc(100% - 48px);max-width:1052px}
 @media(max-width:760px){.detail-panel.detail-fullscreen .detail-scroll>p.navigation-blocked{width:calc(100% - 36px)}}
 @media(min-width:761px){.detail-panel .detail-top,.detail-panel .maps-buttons{padding-left:24px;padding-right:24px}}
+.detail-content>h3:first-child{margin-top:0}
