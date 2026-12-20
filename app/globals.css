@@ -199,3 +199,4 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 @media(max-width:760px){.detail-panel .detail-top,.detail-panel .detail-heading,.detail-panel .detail-meta,.detail-panel .detail-actions,.detail-panel .detail-favorite,.detail-panel .maps-buttons,.detail-panel .navigation-explanations,.detail-panel .detail-tabs,.detail-panel .detail-content{padding-left:18px;padding-right:18px}.detail-panel .navigation-blocked{margin-left:18px;margin-right:18px}}
 .detail-panel.detail-fullscreen .detail-scroll>p.navigation-blocked{width:calc(100% - 48px);max-width:1052px}
 @media(max-width:760px){.detail-panel.detail-fullscreen .detail-scroll>p.navigation-blocked{width:calc(100% - 36px)}}
+@media(min-width:761px){.detail-panel .detail-top,.detail-panel .maps-buttons{padding-left:24px;padding-right:24px}}
