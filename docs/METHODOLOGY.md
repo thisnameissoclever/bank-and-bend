@@ -70,7 +70,6 @@ Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limi
 | A health authority advises catch and release | Record it in `waterQuality` with `status: "active"` and `mealAdvice: "catch-and-release"`. The spot stays active and its keeper score shows as unknown. |
 | A swim or water-contact advisory | Record it in `waterQuality`. Check whether the same notice also restricts fishing or closes the park. |
 | Private land where permission was withdrawn or never documented | Set `accessAudit` to `blocked` when evidence shows the obstacle and `unresolved` when permission is an open question. A documented paid or member arrangement stays eligible and gets a `paidFishing` record. |
-| A drawdown, low water, or a dry bank | Make the spot inactive when no usable footing within casting reach is supported. Set the fishing pin to `null` and `accessAudit.fishingVerified` to `false`, explain it in `pinGaps.fishing`, and wait for a refill or reopening notice. |
 | Stocking stopped, or a year passed with no plants | Update `stocking.status` and the monthly prospects. A stocking change alone never changes availability. |
 | An unverified report, such as a forum post about a locked gate | Treat it as a lead and check the manager. Log it in `unknowns` or `researchLog` with a near `nextReviewAt`. Change the status when a manager source or direct evidence confirms it. |
 | A closure notice that expired | Look for a dated reopening notice or a current open status before reactivating. The expiry alone leaves the question open. |
@@ -201,7 +200,7 @@ The tests check structure. Check these by hand:
   ```
 
 - No new record duplicates an existing access.
-- `CORPUS_DATE` in `lib/model.ts` is the date of this research.
+- `CORPUS_DATE` in `lib/corpus-date.ts` is the date of this research.
 - Names and date ranges survived the save. Search the changed text for a stray `?` where punctuation or an accent belongs.
 - Each record's `history.visited` is `false` and its `driveMinutes` is `null`. New records have an empty `history.notes`. No text names a person, a home origin, or a drive time from one.
 - All accesses on one water carry the same stocking events and advisories.
