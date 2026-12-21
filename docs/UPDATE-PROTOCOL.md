@@ -9,7 +9,7 @@ sources:
   - code: scripts/check-review-backlog.ts
   - code: app/api/availability
   - code: lib/score-definitions.ts
-verified_at: 698e6cb
+verified_at: c5b0006
 ---
 
 # Research updates
@@ -44,7 +44,7 @@ node --experimental-strip-types scripts/check-review-backlog.ts
 
 The check reads production `/api/corpus` and `/api/availability` and the proposal files in `data/`. It lists:
 
-- every availability, stocking, and water-quality record whose `nextReviewAt` is today or earlier in Pacific time, or that has no `nextReviewAt`. A saved shared record supplies the availability date. For a spot without one, the published corpus supplies it, and during a current scheduled closure the checked-in file record supplies it.
+- every availability, stocking, and water-quality record whose `nextReviewAt` is today or earlier in Pacific time, or that has no `nextReviewAt`. A saved shared record supplies the availability date. For a spot without one, the published corpus supplies it, and during a current scheduled closure the checked-in file record supplies it. A `waterQuality` record checked 14 or more days ago is also listed, from the first day the advisory panel shows "Review is over 14 days old".
 - every active spot whose `currentStatus.checkedAt` is 14 or more days old, from the first day the detail panel can mark it as an old check.
 - every proposal record the live site does not hold. A record counts as applied when the governing live record matches it. A later check replaces it when the governing live record has a later `checkedAt`, from a shared write or, for a spot without a shared record, from the published corpus. A later proposal for the same spot replaces an earlier one. The `applied` key in a proposal file is a note for readers.
 

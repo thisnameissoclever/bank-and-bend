@@ -34,7 +34,8 @@ export type DueReview = {
   spotId: string;
   kind: DateKind;
   // due: nextReviewAt is today or earlier. undated: no review date.
-  // stale: an active spot's status summary is 14 or more days old, so the detail panel can mark it as old.
+  // stale: an active spot's status summary, or any spot's water-quality review, was checked
+  // 14 or more days ago, so the detail or advisory panel can mark it as old.
   status: 'due' | 'undated' | 'stale';
   nextReviewAt: string | null;
   checkedAt: string | null;
@@ -111,6 +112,17 @@ function statusFor(spot: LiveSpot, today: string): DueReview | null {
   return {spotId: spot.id, kind: 'status', status: checked ? 'stale' : 'undated', nextReviewAt: null, checkedAt: checked, from: 'corpus'};
 }
 
+// A water-quality review is due at nextReviewAt, and also from day 14 after checkedAt,
+// the first day the advisory panel can show "Review is over 14 days old".
+function waterQualityFor(spotId: string, record: DatedRecord | undefined, today: string): DueReview | null {
+  const due = reviewFor(spotId, 'waterQuality', record, 'corpus', today);
+  if (due) return due;
+  const checked = day(record?.checkedAt);
+  if (!checked) return {spotId, kind: 'waterQuality', status: 'undated', nextReviewAt: day(record?.nextReviewAt), checkedAt: null, from: 'corpus'};
+  if (daysBetween(checked, today) >= STATUS_STALE_DAYS) return {spotId, kind: 'waterQuality', status: 'stale', nextReviewAt: day(record?.nextReviewAt), checkedAt: checked, from: 'corpus'};
+  return null;
+}
+
 type ProposalRecord = {spotId: string; expectedRevision: number; availability: DatedRecord};
 
 function proposalRecords(proposal: ProposalFile): ProposalRecord[] {
@@ -144,7 +156,7 @@ export function reviewBacklog(input: {
       statusFor(spot, today),
       spot.stocking ? reviewFor(spot.id, 'stocking', spot.stocking, 'corpus', today) : null,
       // Every spot needs a water-quality review, so a missing record counts as undated.
-      reviewFor(spot.id, 'waterQuality', spot.waterQuality, 'corpus', today),
+      waterQualityFor(spot.id, spot.waterQuality, today),
     ];
     for (const review of found) if (review && kinds.has(review.kind)) due.push(review);
   }
@@ -216,9 +228,19 @@ export function formatBacklog(backlog: ReviewBacklog) {
     if (kind === 'proposals') continue;
     const items = backlog.due.filter(item => item.kind === kind);
     const undated = items.filter(item => item.status === 'undated').length;
-    lines.push('', `${kindLabel[kind]}: ${items.length - undated} ${kind === 'status' ? 'stale' : 'due'}, ${undated} with no date.`);
+    if (kind === 'waterQuality') {
+      const stale = items.filter(item => item.status === 'stale').length;
+      const dueCount = items.length - undated - stale;
+      lines.push('', stale > 0
+        ? `${kindLabel[kind]}: ${dueCount} due, ${stale} over ${STATUS_STALE_DAYS} days old, ${undated} with no date.`
+        : `${kindLabel[kind]}: ${dueCount} due, ${undated} with no date.`);
+    } else {
+      lines.push('', `${kindLabel[kind]}: ${items.length - undated} ${kind === 'status' ? 'stale' : 'due'}, ${undated} with no date.`);
+    }
     for (const item of items) {
-      const when = item.status === 'due' ? `due ${item.nextReviewAt}, ` : item.status === 'undated' && kind !== 'status' ? 'no review date, ' : '';
+      const when = item.status === 'due' ? `due ${item.nextReviewAt}, `
+        : item.status === 'stale' && kind === 'waterQuality' ? `over ${STATUS_STALE_DAYS} days old (due ${item.nextReviewAt}), `
+        : item.status === 'undated' && kind !== 'status' ? 'no review date, ' : '';
       const source = item.from === 'corpus' ? '' : ` (${item.from === 'shared' ? 'shared record' : 'file record behind a current closure'})`;
       lines.push(`  ${item.spotId}  ${when}checked ${item.checkedAt ?? 'never'}${source}`);
     }

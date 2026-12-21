@@ -8,7 +8,7 @@ sources:
   - code: lib/seasonality.ts
   - code: lib/score-definitions.ts
   - code: lib/travel.ts
-verified_at: 8c7b4f2
+verified_at: c5b0006
 ---
 
 # Scoring definitions and settings
@@ -107,7 +107,7 @@ Round overall badges and filter thresholds to one decimal place; sort using the 
 
 ## Seasonal changes
 
-`lib/seasonality.ts` selects the current Pacific month from twelve monthly judgments. A dated recent-evidence override applies only within its stated interval. An active, sourced catch-and-release advisory keeps keeper prospects unknown from its checked date until the advisory is lifted or replaced. The interface recalculates at date changes and on returning to the tab. Scheduled stocking remains labeled scheduled. A seasonal score never reopens an inactive access point.
+`lib/seasonality.ts` selects the current Pacific month from twelve monthly judgments. A dated recent-evidence override applies only within its stated interval. An active, sourced catch-and-release advisory keeps keeper prospects unknown from its checked date until the advisory is lifted or replaced. The interface recalculates at date changes and on returning to the tab. A passed scheduled stocking window counts as delivered on its last day unless a source shows it was canceled or diverted, or a confirmed delivery of the same species already covers it; its stored status remains `scheduled` and its display date is labeled as planned. A seasonal score never reopens an inactive access point.
 
 ## Calculations
 
