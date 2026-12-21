@@ -39,5 +39,5 @@ Three ways a page becomes unverified:
 
 ## Reporting
 
-Summarise the findings and **ask the user before fixing.** Do not auto-fix.
+Summarize the findings and **ask the user before fixing.** Do not auto-fix.
 If it is clean, say so and stop.

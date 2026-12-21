@@ -49,7 +49,7 @@ For each page, **read the actual diff, not the commit message**
 - A cited `file:line` that shifted -> new line number
 
 > ⚠️ `verified_at` is written *before* you commit, so it names the commit before yours.
-> A docs-only commit does not make anything stale: staleness counts only commits that
+> Staleness counts only commits that
 > touch a page's `code:` sources. If one commit changes both code and the page that
 > describes it, that page shows "stale by 1". Commit code and docs separately.
 

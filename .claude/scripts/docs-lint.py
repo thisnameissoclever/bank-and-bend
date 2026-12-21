@@ -19,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Bumped when this file's behaviour changes. The SessionStart hook compares the copy
+# Bumped when this file's behavior changes. The SessionStart hook compares the copy
 # in a repository against the plugin's and says so when they differ; a translated
 # fork keeps the same number once it has the same logic.
 LINT_VERSION = "4"
@@ -93,7 +93,7 @@ def hunks(root: Path, shas: set[str], docs: Path) -> dict[tuple[str, str], list[
     """Changed lines of every docs file in each of `shas`, keyed by (sha, repo path).
 
     One `git show` for all commits instead of one per page. Only `+`/`-` content
-    lines are kept; the `---`/`+++` file headers are recognised by their `a/`, `b/`
+    lines are kept; the `---`/`+++` file headers are recognized by their `a/`, `b/`
     or `/dev/null` operand so a removed line that itself starts with `--` survives.
     """
     if not shas:
@@ -165,7 +165,7 @@ def main() -> int:
     stale: list[tuple[str, int]] = []
     todo: list[tuple[str, str, list[str]]] = []
     # unverified = a page whose freshness **cannot be decided**. Not the opposite of
-    # stale -- a third state. Without it, "cannot decide" silently blends into "clean",
+    # stale: a third state. Without it, "cannot decide" silently blends into "clean",
     # and a page nobody ever checked looks exactly like a verified one.
     unverified: list[str] = []
     for name, p in sorted(pages.items()):
@@ -214,7 +214,7 @@ def main() -> int:
     #
     # --topo-order makes position exact, not approximate: it places every ancestor of a
     # commit after it, so a commit listed *before* sha is provably not an ancestor of
-    # sha -- and since everything here is reachable from HEAD, that is exactly
+    # sha, and since everything here is reachable from HEAD, that is exactly
     # `sha..HEAD`. Plain reverse-chronological order would undercount commits merged in
     # from a side branch, which is the dangerous direction for a staleness check.
     if todo:
@@ -239,7 +239,7 @@ def main() -> int:
             if n:
                 stale.append((name, n))
 
-    # (8b) Silent bump -- verified_at moved without a single word of the body changing.
+    # (8b) Silent bump: verified_at moved without a single word of the body changing.
     # The schema allows this ("if the prose is still right, just move the sha").
     # But verified_at is a *declaration*, not proof, and a page whose sources moved
     # several commits with no trace in the body is the one place where "did you
@@ -252,7 +252,7 @@ def main() -> int:
     last_touch: dict[str, str] = {}
     # ⚠️ core.quotepath=false: git escapes non-ASCII paths by default, so a page named
     #    in any non-Latin script comes back as "\352\262\214..." and never matches the
-    #    path we look up. (This cost a silent regression the first time -- unverified
+    #    path we look up. (This cost a silent regression the first time: unverified
     #    dropped to 0 and looked like an improvement.)
     walk = git(root, "-c", "core.quotepath=false",
                "log", "--format=%x01%h", "--name-only", "--", str(docs))
@@ -272,7 +272,7 @@ def main() -> int:
         last = last_touch.get(rel, "")
         ch = changed.get((last, rel), []) if last else []
         if not ch or not all(re.match(r"^[+-]\s*(verified_at|updated):", l) for l in ch):
-            continue  # body changed too -- there is evidence of reading
+            continue  # body changed too: there is evidence of reading
         old = next((re.match(r"^-\s*verified_at:\s*(\S+)", l).group(1)
                     for l in ch if re.match(r"^-\s*verified_at:\s*(\S+)", l)), None)
         new = next((re.match(r"^\+\s*verified_at:\s*(\S+)", l).group(1)
@@ -303,7 +303,7 @@ def main() -> int:
             checked.add((path, line))
             f = root / path
             if not f.exists():
-                # may be a path outside the repo -- report as a note only
+                # may be a path outside the repo: report as a note only
                 notes.append(f"cited file not found: {p.stem} -> {path}")
             elif line:
                 n = len(f.read_text(encoding="utf-8", errors="replace").splitlines())
