@@ -10,6 +10,8 @@ export type StockingEvent={
  lifeStage?:string;
  sourceIds:string[];
  notes?:string;
+ /** Legacy: the releasing hatchery on some older WDFW records. The app does not read it. */
+ hatchery?:string;
 };
 export type StockingReview={
  waterbody:string;

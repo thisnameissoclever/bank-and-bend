@@ -19,7 +19,7 @@ sources:
   - code: app/api/me
   - code: lib/preferences.ts
   - code: scripts/availability-maintenance.ts
-verified_at: 698e6cb
+verified_at: 8c7b4f2
 ---
 
 # Application architecture

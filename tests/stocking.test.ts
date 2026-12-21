@@ -72,7 +72,7 @@ test('Battle Ground keeps the jumbo allocation separate from pending and deliver
  assert.equal(pending.quantity,null);
  assert.match(pending.notes??'',/2,100 jumbo rainbow trout across November and December/);
  const delivery=events.find(e=>e.date==='2026-11-20'&&e.status==='confirmed'&&e.quantity===2000)!;
- assert.equal(delivery.species,'Rainbow');
+ assert.equal(delivery.species,'rainbow trout');
  assert.equal(delivery.fishPerPound,0.8);
  assert.ok(delivery.sourceIds.includes('wdfw-fish-plants-data-20261126'));
 });

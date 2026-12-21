@@ -2,13 +2,13 @@
 title: Scoring definitions and settings
 type: reference
 created: 2026-11-02
-updated: 2026-12-19
+updated: 2026-12-21
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
   - code: lib/score-definitions.ts
   - code: lib/travel.ts
-verified_at: 698e6cb
+verified_at: 8c7b4f2
 ---
 
 # Scoring definitions and settings
@@ -197,8 +197,8 @@ Travel has no score. `lib/travel.ts` produces the numbers used for the drive fil
 
 ## October 31 score removal
 
-an angler removed separate keeper potential and quiet setting. Their sliders, thresholds and contribution to fit are retired. Remaining custom importance values are preserved, including the current-season importance. Old keeper sorts map to current-season prospects; quiet-setting sorts map to overall. Retired thresholds are removed without adding new restrictions. The archive of historical score judgments, `2026-10-31-retired-scores.json`, is absent from this repository. Useful general fishery reasoning remains as unscored fishingBackground. Existing seasonal profiles already assess current keeper opportunity and remain unchanged; this model change does not refresh fishing evidence.
+an angler removed separate keeper potential and quiet setting. Their sliders, thresholds and contribution to fit are retired. Remaining custom importance values are preserved, including the current-season importance. Old keeper sorts map to current-season prospects; quiet-setting sorts map to overall. Retired thresholds are removed without adding new restrictions. The historical score judgments were not kept in this repository. Useful general fishery reasoning remains as unscored fishingBackground. Existing seasonal profiles already assess current keeper opportunity and remain unchanged; this model change does not refresh fishing evidence.
 
 ## November 1 score removal
 
-Species fit is retired. Species remain selectable filters and location attributes. Current scores, reasons, settings, calculations, sort choices and score thresholds exclude this factor. Old saved weights, thresholds, sort choices and shared links are migrated on read or write; remaining custom importance values are preserved. The archive of historical judgments, `2026-11-01-retired-species-fit.json`, is absent from this repository. The compatibility parser accepts the old key only to discard it.
+Species fit is retired. Species remain selectable filters and location attributes. Current scores, reasons, settings, calculations, sort choices and score thresholds exclude this factor. Old saved weights, thresholds, sort choices and shared links are migrated on read or write; remaining custom importance values are preserved. The historical species-fit judgments were not kept in this repository. The compatibility parser accepts the old key only to discard it.

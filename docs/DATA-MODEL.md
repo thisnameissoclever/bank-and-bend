@@ -9,7 +9,7 @@ sources:
   - code: lib/seasonality.ts
   - code: lib/stocking.ts
   - code: lib/stocking-view.ts
-verified_at: 698e6cb
+verified_at: 8c7b4f2
 ---
 
 # Spot records and research files
@@ -74,7 +74,7 @@ Every published record has these fields.
 | `checkedAt` | A date. Set it when you add the record. |
 | `accessAudit`, `availability`, `privacyReview`, `waterQuality`, `seasonality` | Required objects, described below. |
 
-Optional fields: `scheduledClosures`, `seasonalOverride`, `stocking` (required for stillwaters), `paidFishing`, `fishingBackground`, `overallReason`, `waterSpeedNote`, `waterSpeedBasis` (`observed` or `inferred`), and `waterSpeedCheckedAt`.
+Optional fields: `scheduledClosures`, `seasonalOverride`, `stocking` (required for stillwaters), `paidFishing`, `fishingBackground`, `overallReason`, `waterSpeedNote`, `waterSpeedBasis` (`observed`, `inferred`, or `unknown`), and `waterSpeedCheckedAt`.
 
 `paidFishing` has `kind` (`catch`, `day-access`, `membership`, or `stay`), a `summary` of more than 20 characters, `checkedAt`, `sourceIds`, and an optional `licenseRequired` (tested).
 
@@ -229,7 +229,7 @@ Each event:
 | `through` | The last day of the range. Must be on or after `date` (tested). The Stocking view measures recency from this day. |
 | `datePrecision` | `"month"` when a bulletin confirms a month without a day. Then `date` is the month's first day and `through` is the earliest confirmed upper bound. |
 | `status` | `confirmed` or `scheduled`. A confirmed event cannot end after the review's `checkedAt` (tested). |
-| `species` | The agency's species name in full, such as `Rainbow trout`. The species filter ignores letter case and reads a bare `Rainbow`, `Brown`, `Cutthroat`, `Brook`, or `Tiger` as that trout. |
+| `species` | The full species name in lowercase, such as `rainbow trout`, `kokanee`, or `tiger muskie`. Write a bare agency `Rainbow`, `Brown`, `Cutthroat`, `Brook`, or `Tiger` as that trout. The species filter and the detail panel show this text, and a test requires the spelling `stockingSpecies` produces. |
 | `quantity` | A whole number, or `null` when the source gives none (tested). The Stocking view ignores an event with a quantity of `0`. |
 | `size` | Text or `null`. See the wording rule below. |
 | `fishPerPound`, `lifeStage`, `notes` | Optional detail from the source. |
@@ -361,4 +361,4 @@ A dated ledger describes the catalog on its date. Leave earlier ledgers as they 
 
 ## Fields the app does not read
 
-Some records carry `ratingBasis`, `updateProtocol`, `currentStatusLabel`, or `accessHours`, and some stocking events carry `hatchery`. The app ignores them. Leave existing ones in place and omit them from new records. The app also ignores `overallReason`, the top-level `checkedAt`, and, while a monthly profile exists, `seasonalCheckedAt`.
+Some records carry `ratingBasis`, `updateProtocol`, `currentStatusLabel`, or `accessHours`, and some stocking events carry `hatchery`. They are typed in `lib/model.ts` and `lib/stocking.ts`, but the app ignores them. Leave existing ones in place and omit them from new records. A test rejects any spot or stocking-event key that has no type, so add a new field to the type, the test's key list, and this page first. The app also ignores `overallReason`, the top-level `checkedAt`, and, while a monthly profile exists, `seasonalCheckedAt`.
