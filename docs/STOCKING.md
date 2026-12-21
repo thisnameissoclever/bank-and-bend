@@ -2,7 +2,7 @@
 title: Stocking maintenance
 type: guide
 created: 2026-11-02
-updated: 2026-12-19
+updated: 2026-12-21
 sources:
   - code: lib/stocking.ts
 verified_at: 698e6cb
@@ -22,4 +22,4 @@ A fry release does not create immediate dinner-size fish. Neither an allocation 
 
 ## Weekly publication
 
-The Thursday stocking automation performs research and publishes accepted changes. The next review date is a research reminder. It does not claim that a refresh has run or that a scheduled delivery occurred. Follow the currently authoritative deployment's publishing workflow. Run model, seasonal and stocking tests, typecheck, and the production build. Verify successful deployment and reread changed research. After a hosting migration, update the automation destination only after verifying the new production site and its source repository.
+The Thursday stocking automation performs research and publishes accepted changes. It starts with the records that the [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) lists with `--kinds stocking`, continues through every remaining stocked or planned water, and reports the run finished only when that check exits 0 after publication. The next review date is a research reminder. Follow the currently authoritative deployment's publishing workflow. Run model, seasonal, and stocking tests, typecheck, and the production build. Verify successful deployment and reread changed research. After a hosting migration, update the automation destination only after verifying the new production site and its source repository.

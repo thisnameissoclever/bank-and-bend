@@ -7,7 +7,7 @@ description: Refresh stocking history, confirmed deliveries and scheduled plants
 
 Use `$refresh-stocking` to review confirmed releases and planned stocking.
 
-During a full update, return evidence, proposed research edits, and any revision-checked availability proposals to the coordinator. The coordinator owns publication, deployment verification, and shared availability writes. Follow the publication and write steps below when running this skill on its own.
+During a full update, return evidence, proposed research edits, and any revision-checked availability proposals to the coordinator. The coordinator owns publication, deployment verification, and shared availability writes. When running this skill on its own, follow the publication and write steps below. Start with every due or undated record that the [review backlog check](../../../docs/UPDATE-PROTOCOL.md#review-backlog-check) lists with `--kinds stocking`, if any exist, then continue through every remaining stocked or planned water so the run sweeps the full catalog in scope. When the run writes an availability proposal, add `proposals` to the kinds. Report the run finished only when the same check exits 0 after publication.
 
 Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
 
@@ -22,7 +22,7 @@ Read AGENTS.md, docs/STOCKING.md and docs/UPDATE-PROTOCOL.md. The methodology gi
 | [ODFW regional recreation reports](https://myodfw.com/recreation-report) | Look for explicit completed stocking in the correct water and week. |
 | [ODFW private hatcheries](https://www.dfw.state.or.us/fish/license_permits_apps/fish_propagation.asp) and saved operator/property URLs | Directory identifies operators. Only the operator or delivery evidence confirms a private plant. |
 
-Inventory every existing stocked or planned water, including inactive, club-managed and river/canal entries. Sweep agency releases for matches to previously unlisted stocking at existing spots. Match county, waterbody, aliases and operator; two Turner Lakes are distinct. Group accesses only after matching the actual water.
+Inventory every existing stocked or planned water, including inactive, club-managed, and river/canal entries. A water whose stocking sources you swept and found nothing new is verified unchanged: save a new `stocking.checkedAt` and `nextReviewAt` on every access to it. Sweep agency releases for matches to previously unlisted stocking at existing spots. Match county, waterbody, aliases, and operator; two Turner Lakes are distinct. Group accesses only after matching the actual water.
 
 Compare the latest agency delivery at each named water with its saved events, including deliveries before the statewide search window. Retrieve the batch details for any missing date. Read the year heading for each annual-plan figure. When multiple offices list the same scheduled week, preserve each entry and leave the combined count unknown until the agency explains how the entries relate.
 

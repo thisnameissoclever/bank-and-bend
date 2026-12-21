@@ -129,8 +129,10 @@ All dates are `YYYY-MM-DD` Pacific calendar days. Each date answers one question
 
 Rules for freshness:
 
-- Change a date only when you rechecked the claim it covers. An access check does not refresh stocking, and a stocking check does not refresh the access audit.
-- A `nextReviewAt` on or before today marks a record as due. It is a reminder and does not show that a review ran.
+- A record counts as checked when its sources, such as WDFW and ODFW pages and emergency rules, the land manager's notices, closure notices, and advisories, were swept and reported nothing new. Re-verify parking, the route, and the bank when the access is added, during the [overdue spot audit](../.agents/skills/audit-overdue-spots/SKILL.md), or when a source or observation gives reason to doubt them.
+- Each record's dates cover its own sources, so a sweep moves the dates of the records whose sources it read. `accessAudit.checkedAt` moves only when parking, the route, and the bank are re-verified.
+- A `nextReviewAt` on or before today marks a record as due. It is a reminder of the next review. The [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) lists every due or undated record.
+- Every swept record gets a new `checkedAt` and `nextReviewAt`, including records with no change. An active spot whose status summary still holds also gets a new `currentStatus.checkedAt`. A record whose sources could not be read keeps its earlier dates.
 - Keep retrieval, publication, sample, and event dates separate.
 - Earlier reviews set the next stocking review about a week out, the next water-quality review about four weeks out, and the next availability review at the date the obstacle could change. Use those as starting points.
 
@@ -192,7 +194,7 @@ Confidence is recorded in four places: `scores.evidence` for the record as a who
 
 A shared availability write, through the owner's editor or a proposal file, also requires a reason of 3 to 1,600 characters, any `nextReviewAt` to be on or after `checkedAt`, at most 20 public `http` or `https` URLs, and no keys beyond these six. It is rejected when `active` is `true` and the published access audit is unsupported.
 
-A proposal file is named `data/availability-proposals-YYYY-MM-DD.json`. The apply script reads `records[]`, and from each record only `spotId`, `expectedRevision`, and `availability`. Spot IDs must exist in `data/spots.json` and appear once. `expectedRevision` is the spot's current revision from `/api/availability`, or `0` when it has no saved record. Other keys, such as `checkedAt` and `baseGlobalRevision` at the top, are notes for readers. [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) covers the write.
+A proposal file is named `data/availability-proposals-YYYY-MM-DD.json`. The apply script reads `records[]`, and from each record only `spotId`, `expectedRevision`, and `availability`. Spot IDs must exist in `data/spots.json` and appear once. `expectedRevision` is the spot's current revision from `/api/availability`, or `0` when it has no saved record. Other keys, such as `checkedAt` and `baseGlobalRevision` at the top, are notes for readers. So is `applied`: the [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) compares each record with the live site. [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) covers the write.
 
 `scheduledClosures` is an optional array of closures with confirmed dates:
 

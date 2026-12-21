@@ -7,7 +7,7 @@ description: Find omitted Bank & Bend access points inside the existing Washingt
 
 Use `$find-coverage-gaps` to look for omitted bank access within the current coverage area.
 
-During a full update, return evidence, proposed research edits, and any revision-checked availability proposals to the coordinator. The coordinator owns publication, deployment verification, and shared availability writes. Follow the publication and write steps below when running this skill on its own.
+During a full update, return evidence, proposed research edits, and any revision-checked availability proposals to the coordinator. The coordinator owns publication, deployment verification, and shared availability writes. Follow the publication and write steps below when running this skill on its own. When the search runs on its own and writes an availability proposal, run the [review backlog check](../../../docs/UPDATE-PROTOCOL.md#review-backlog-check) with `--kinds proposals` after publication, and report the search finished only when it exits 0.
 
 Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
 

@@ -39,7 +39,7 @@ This is the working playbook for updating Bank & Bend data: checking stocking, f
 | How is stocking evidence recorded and shown? | [Stocking](STOCKING.md), [Stocking view](STOCKING-VIEW.md) |
 | How do I publish, and how do shared availability writes work? | [Update protocol](UPDATE-PROTOCOL.md) |
 
-Each process below has a skill in `.agents/skills` that runs it: [`refresh-stocking`](../.agents/skills/refresh-stocking/SKILL.md), [`refresh-prospects`](../.agents/skills/refresh-prospects/SKILL.md), [`audit-spots`](../.agents/skills/audit-spots/SKILL.md), [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps/SKILL.md), [`expand-fishing-area`](../.agents/skills/expand-fishing-area/SKILL.md), and the combined [`tw-refresh-fishing-research`](../.agents/skills/tw-refresh-fishing-research/SKILL.md).
+Each process below has a skill in `.agents/skills` that runs it: [`refresh-stocking`](../.agents/skills/refresh-stocking/SKILL.md), [`refresh-prospects`](../.agents/skills/refresh-prospects/SKILL.md), [`audit-spots`](../.agents/skills/audit-spots/SKILL.md), [`audit-overdue-spots`](../.agents/skills/audit-overdue-spots/SKILL.md) for a full-detail check of every overdue or undated spot, [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps/SKILL.md), [`expand-fishing-area`](../.agents/skills/expand-fishing-area/SKILL.md), and the combined [`tw-refresh-fishing-research`](../.agents/skills/tw-refresh-fishing-research/SKILL.md).
 
 ## How the data fits together
 
@@ -93,25 +93,27 @@ Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limi
 
 Start:
 
-1. Work from current `main`. Read production `/api/corpus` and `/api/availability`. Note the baseline commit, the global availability revision, and the revision of each spot you may change. A spot with no saved record has revision `0`.
-2. List every spot ID in scope, including inactive, paid, and unresolved ones. Account for each ID at the end.
-3. Read a spot's saved evidence before searching again. `python3 scripts/research-sources.py all --spot <id>` prints its source titles and URLs. On Windows use `py -3` when `python3` is unavailable.
+1. Work from current `main`. Run the [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) with the option for this process. Start with every due or undated record and every open availability proposal it lists, if any exist.
+2. Read production `/api/corpus` and `/api/availability`. Note the baseline commit, the global availability revision, and the revision of each spot you may change. A spot with no saved record has revision `0`.
+3. List every spot ID in scope, including inactive, paid, and unresolved ones. Put the IDs the check listed first, then continue through every remaining ID so the run sweeps the full catalog in scope. Account for each ID at the end.
+4. Read a spot's saved evidence before searching again. `python3 scripts/research-sources.py all --spot <id>` prints its source titles and URLs. On Windows use `py -3` when `python3` is unavailable.
 
 While working:
 
-- Change a date only for a claim you rechecked.
+- Sweep the sources that would report a change for each record, and save new dates on every swept record, as the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) describe. A spot with a saved shared record also needs a proposal entry for its availability dates.
 - Add each new source to the spot's `sources` and cite it by ID from the field it supports.
 - When a source fails, record the request, the result, and the alternatives you tried. Leave the claim and its earlier date as they were.
 - Append a dated line to `researchLog` for each material change.
 
 Finish:
 
-1. Give each ID a disposition: verified unchanged, changed, added, or unresolved. Name what stays open on each unresolved ID.
+1. Give each ID a disposition: verified unchanged, changed, added, or unresolved. A verified unchanged ID carries its new dates. Name what stays open on each unresolved ID.
 2. Write the dated ledger in `data/` and the report in `docs/research/`. [Dated ledgers and reports](DATA-MODEL.md#dated-ledgers-and-reports) lists the formats.
 3. Run the [checks before opening a pull request](#checks-before-opening-a-pull-request).
-4. Publish and reread the live records as the [update protocol](UPDATE-PROTOCOL.md) describes. Corpus publication, a saved shared availability record, and what the live map shows are three separate facts. Report each one from its own evidence.
+4. Publish and reread the live records as the [update protocol](UPDATE-PROTOCOL.md) describes. Apply the availability proposal and resolve each open earlier proposal as the [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) describes. Corpus publication, a saved shared availability record, and what the live map shows are three separate facts. Report each one from its own evidence.
+5. Run the review backlog check again with the same option. Report the process finished only when it exits 0. Otherwise report it unfinished and list each remaining item with its blocker.
 
-In a combined refresh, the specialists return evidence and proposed edits, and the coordinator publishes and applies shared availability writes.
+In a combined refresh, the specialists return evidence and proposed edits, and the coordinator publishes and applies shared availability writes. The coordinator runs the backlog check for every kind at the start and the end, and reports the refresh finished only when it exits 0.
 
 ## Check existing stocking details
 
@@ -162,7 +164,7 @@ These signals are insufficient alone: an expired notice, a favorable seasonal sc
 Candidates are all active spots. Start with those whose `nextReviewAt` is due, facilities with seasonal schedules, reaches under emergency rules, and sites with construction or closure notices.
 
 1. Check the manager's notices and alerts, the state's emergency rules, and the facility's seasonal schedule.
-2. Decide what the new fact blocks: legal parking, the route, the usable bank, or all fishing at the bank. If it blocks none of these, record it where it belongs and leave availability alone.
+2. When the sources report nothing new and nothing casts doubt on the route, the spot is verified unchanged: save its new dates as the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) describe and move on. Otherwise decide what the new fact blocks: legal parking, the route, the usable bank, or all fishing at the bank. If it blocks none of these, record it where it belongs and leave availability alone.
 3. Choose the mechanism from the [table above](#active-inactive-and-temporarily-closed).
 4. Write the reason in plain sentences. Name the affected access and the obstacle, give the dates, and cite the sources.
 5. Set `nextReviewAt` to when the obstacle could plausibly change.

@@ -6,6 +6,7 @@ updated: 2026-12-21
 sources:
   - code: scripts/apply-availability.mjs
   - code: scripts/availability-maintenance.ts
+  - code: scripts/check-review-backlog.ts
   - code: app/api/availability
   - code: lib/score-definitions.ts
 verified_at: 698e6cb
@@ -17,22 +18,59 @@ verified_at: 698e6cb
 
 The public corpus lives in `data/spots.json`; related coverage and access audits live alongside it. Keep location IDs stable. Record source URLs, sample dates, retrieval dates, visual inspection methods, limitations and concise rating reasons. Do not place journals, home locations or identities in public research.
 
-1. Read current research and shared availability revisions. Preserve personal data and custom scoring weights.
-2. Check land-manager access notices, legal parking, the continuous parking-to-bank route, seasonal and emergency fishing rules, and relevant water advisories. Visually inspect imagery and ground photographs where available. A launch marker does not establish fishable bank access.
+1. Run the [review backlog check](#review-backlog-check). Start with every due or undated record and every open availability proposal it lists, if any exist, then continue through every remaining record in scope so the run sweeps the full catalog. Read current research and shared availability revisions. Preserve personal data and custom scoring weights.
+2. Sweep the sources that would report a change at each spot: land-manager access and closure notices, seasonal and emergency fishing rules, and relevant water advisories. Re-verify legal parking, the continuous parking-to-bank route, and the bank, and inspect imagery and ground photographs, when the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) call for it. A launch marker does not establish fishable bank access.
 3. Consider at least one useful source beyond the previous list. Record what it contributes, including an unsuccessful search when relevant.
 4. Reconsider previous rating reasons as judgments. Missing reports do not mean poor fishing. Keep confidence separate from suitability, and use null when there is no evidence for a rating.
 5. Current-season prospects combine present fishing opportunity and useful keeper size. Monthly profiles follow Pacific dates automatically. A recent override requires score or explicit null, from, through, checkedAt, sourceIds and a concise reason. Do not extend an expired report without new evidence.
 6. Distinguish scheduled stocking from confirmed delivery. Update every access on the same lake, pond or reservoir and retain the historical records. Follow docs/STOCKING.md.
 7. Treat water quality separately from access. Missing testing is not an active advisory. An authority reporting no advisory differs from finding no advisory in searched notices. An expired notice alone does not establish clearance. Follow the dated advisory research for underlying monitoring queries when map interfaces fail.
 8. Reopen an inactive access only when dated evidence supports usable legal bank access and addresses the original obstacle. Clear obsolete inactiveFrom dates, preserve applicable future closures, and give the next review a sensible date. Otherwise state the exact obstacle. Shared writes require the current expected revision and readback verification. Reconcile newer data after a conflict.
-9. Update only checked dates for claims actually rechecked. Append concise source and reasoning notes; preserve historical facts and anonymous firsthand observations.
+9. Save new dates on every record whose sources this run swept, as the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) describe: in `data/spots.json`, and also in this run's proposal when the spot has a saved shared record. Append concise source and reasoning notes; preserve historical facts and anonymous firsthand observations.
 10. Set `CORPUS_DATE` in `lib/corpus-date.ts` to the research date. Run `pnpm test`, `pnpm typecheck`, and `pnpm build`, and work through the [checks before opening a pull request](METHODOLOGY.md#checks-before-opening-a-pull-request). Review the changed data, commit to the existing repository with `[skip ci]` at the end of the subject once the local checks pass, and verify Vercel's saved deployment. Reread changed research from the deployed corpus before reporting it live.
+11. Apply this run's availability proposal, resolve each open earlier proposal as the [review backlog check](#review-backlog-check) describes, and run the check again. The update is finished only when it exits 0. Otherwise report the update as unfinished and give each remaining item with its exact blocker.
 
 Score definitions and anchors are in lib/score-definitions.ts and docs/SCORING.md. Availability is independent of a suitability score. Privacy concerns observer sightlines and likely traffic at the specific fishing position, with physical spacing secondary. Never use traffic noise as a personal-space penalty.
 
 Check boat launches and nearby banks when reviewing coverage. Evaluate separate access points individually. A public park address is insufficient when its shore is inaccessible. Give each missing pin and inactive record a specific, grammatical explanation.
 
 Keep weekly research schedules pointed at the authoritative deployment and use the operator procedure below for authorized shared writes. Change scheduled destinations only after the migration is verified. Report source-access failures precisely and leave unsupported changes unapplied.
+
+## Review backlog check
+
+```sh
+node --experimental-strip-types scripts/check-review-backlog.ts
+```
+
+The check reads production `/api/corpus` and `/api/availability` and the proposal files in `data/`. It lists:
+
+- every availability, stocking, and water-quality record whose `nextReviewAt` is today or earlier in Pacific time, or that has no `nextReviewAt`. A saved shared record supplies the availability date. For a spot without one, the published corpus supplies it, and during a current scheduled closure the checked-in file record supplies it.
+- every active spot whose `currentStatus.checkedAt` is 14 or more days old, from the first day the detail panel can mark it as an old check.
+- every proposal record the live site does not hold. A record counts as applied when the governing live record matches it. A later check replaces it when the governing live record has a later `checkedAt`, from a shared write or, for a spot without a shared record, from the published corpus. A later proposal for the same spot replaces an earlier one. The `applied` key in a proposal file is a note for readers.
+
+It exits 0 when nothing is listed and 1 while any item remains. It exits 2 when it cannot run, for example when an endpoint or a file cannot be read or an argument is invalid. `--json` prints the same lists as data. `--kinds` limits the check to the kinds one process covers: `availability`, `status`, `stocking`, `waterQuality`, and `proposals`.
+
+| Process | Option |
+| --- | --- |
+| Combined refresh | none |
+| [Overdue spot audit](../.agents/skills/audit-overdue-spots/SKILL.md) | `--kinds availability,stocking,waterQuality,proposals --json` |
+| Spot audit, reactivation, and deactivation | `--kinds availability,status,waterQuality,proposals` |
+| Stocking checks | `--kinds stocking` |
+| Prospects refresh | `--kinds waterQuality` |
+| Coverage searches | `--kinds proposals` |
+
+A stocking, prospects, or coverage run that writes an availability proposal adds `proposals` to its kinds. A coverage run that writes none skips the check.
+
+> ⚠️ During a scheduled closure, `/api/corpus` shows the closure in place of the availability record and drops that record's `nextReviewAt`. The check then reads the date from `data/spots.json`, so run it from a checkout of current `main`.
+
+Treat each listed item as open work for this run:
+
+- A due or undated review, or an old status summary: sweep its sources and save new dates, or record the exact blocker.
+- An open proposal for a spot with a saved shared record: apply it after reconciling revisions when its evidence still holds. When its evidence is out of date, recheck the spot and put the result in this run's proposal, which replaces the earlier record.
+- An open proposal for a spot with no saved shared record (expected revision `0`): recheck the spot and publish the result in `data/spots.json` with this run's dates. The published record replaces the proposal. Leave the spot out of this run's proposal so its file record keeps governing the live site.
+- A `conflict`: the live record moved after the proposal was written. Read the live record and reconcile before applying.
+
+A run that cannot apply its proposal, for want of authorization or because a write failed, is unfinished. Report the blocker and each pending record. The next run starts from them.
 
 ## Apply a shared availability proposal
 
