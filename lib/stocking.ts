@@ -30,7 +30,7 @@ export function stockingEventLabel(event:StockingEvent):string{
 }
 
 export function stockingQuantityText(event:StockingEvent,species=event.species):string{
- return event.quantity===null?species+' · Quantity not reported':event.quantity.toLocaleString('en-US')+' '+species;
+ return event.quantity===null?species.charAt(0).toUpperCase()+species.slice(1)+' · Quantity not reported':event.quantity.toLocaleString('en-US')+' '+species;
 }
 
 export function stockingEventText(event:StockingEvent):string{

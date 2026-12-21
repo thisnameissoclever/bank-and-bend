@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color,MAX_DRIVE_MINUTES} from '../lib/model.ts';
 import {stockingSpecies} from '../lib/stocking-view.ts';
+import type {StockingEvent} from '../lib/stocking.ts';
 import {pacificDate,seasonAssessment,validSeasonality,validSeasonalOverride} from '../lib/seasonality.ts';
 import {publicSpot} from '../lib/public-research.ts';
 import type {Spot,Journal,Filters} from '../lib/model.ts';
@@ -248,9 +249,11 @@ test('every privacy review has a dated rationale and attached evidence',()=>{
 test('stored current-season scores stay null while a monthly profile supplies the score',()=>{
  for(const s of data)if(s.seasonality)assert.equal(s.scores.seasonalProspects,null,s.id);
 });
-// Keep these lists in step with the Spot and StockingEvent types. A new key needs a type and a docs/DATA-MODEL.md entry first.
-const SPOT_KEYS=new Set(['accessAudit','accessHours','accessNotes','availability','checkedAt','crowdNotes','currentStatus','currentStatusLabel','description','driveMinutes','fishing','fishingBackground','generalAreaName','history','id','lat','lng','name','overallReason','paidFishing','parking','pinGaps','privacyReview','ratingBasis','region','researchLog','retentionNotes','scheduledClosures','scoreReasons','scores','seasonNotes','seasonalCheckedAt','seasonalOverride','seasonality','sources','species','state','stocking','unknowns','updateProtocol','visualVerification','walk','waterQuality','waterSpeed','waterSpeedBasis','waterSpeedCheckedAt','waterSpeedNote','waterType']);
-const STOCKING_EVENT_KEYS=new Set(['date','through','datePrecision','status','species','quantity','size','fishPerPound','lifeStage','sourceIds','notes','hatchery']);
+// Typecheck fails when a key below is missing from the Spot or StockingEvent type, or a typed key is missing here. A new data key needs a type, an entry here, and a docs/DATA-MODEL.md entry.
+const SPOT_KEY_RECORD:Record<keyof Spot,true>={accessAudit:true,accessHours:true,accessNotes:true,availability:true,checkedAt:true,crowdNotes:true,currentStatus:true,currentStatusLabel:true,description:true,driveMinutes:true,fishing:true,fishingBackground:true,generalAreaName:true,history:true,id:true,lat:true,lng:true,name:true,overallReason:true,paidFishing:true,parking:true,pinGaps:true,privacyReview:true,ratingBasis:true,region:true,researchLog:true,retentionNotes:true,scheduledClosures:true,scoreReasons:true,scores:true,seasonNotes:true,seasonalCheckedAt:true,seasonalOverride:true,seasonality:true,sources:true,species:true,state:true,stocking:true,unknowns:true,updateProtocol:true,visualVerification:true,walk:true,waterQuality:true,waterSpeed:true,waterSpeedBasis:true,waterSpeedCheckedAt:true,waterSpeedNote:true,waterType:true};
+const STOCKING_EVENT_KEY_RECORD:Record<keyof StockingEvent,true>={date:true,through:true,datePrecision:true,status:true,species:true,quantity:true,size:true,fishPerPound:true,lifeStage:true,sourceIds:true,notes:true,hatchery:true};
+const SPOT_KEYS=new Set(Object.keys(SPOT_KEY_RECORD));
+const STOCKING_EVENT_KEYS=new Set(Object.keys(STOCKING_EVENT_KEY_RECORD));
 test('every spot and stocking event uses only typed keys',()=>{
  for(const s of data){
   for(const k of Object.keys(s))assert.ok(SPOT_KEYS.has(k),s.id+' untyped key '+k);
