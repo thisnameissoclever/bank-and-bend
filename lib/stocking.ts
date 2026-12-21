@@ -10,6 +10,8 @@ export type StockingEvent={
  lifeStage?:string;
  sourceIds:string[];
  notes?:string;
+ /** Legacy: the releasing hatchery on some older WDFW records. The app does not read it. */
+ hatchery?:string;
 };
 export type StockingReview={
  waterbody:string;
@@ -28,7 +30,7 @@ export function stockingEventLabel(event:StockingEvent):string{
 }
 
 export function stockingQuantityText(event:StockingEvent,species=event.species):string{
- return event.quantity===null?species+' · Quantity not reported':event.quantity.toLocaleString('en-US')+' '+species;
+ return event.quantity===null?species.charAt(0).toUpperCase()+species.slice(1)+' · Quantity not reported':event.quantity.toLocaleString('en-US')+' '+species;
 }
 
 export function stockingEventText(event:StockingEvent):string{
