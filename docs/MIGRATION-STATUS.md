@@ -1,3 +1,11 @@
+---
+title: Supabase migration status
+type: history
+created: 2026-11-02
+updated: 2026-12-12
+verified_at: 27a3784
+---
+
 # Supabase migration status
 
 Updated 2026-11-04 UTC. Bank & Bend is live at https://bankandbend.com on Vercel with Supabase. The original Sites app remains available as a migration backup.

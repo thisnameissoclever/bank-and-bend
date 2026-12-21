@@ -1,3 +1,11 @@
+---
+title: Lessons learned
+type: history
+created: 2026-11-23
+updated: 2026-12-12
+verified_at: 959e291
+---
+
 # Lessons learned
 
 ## New access records need the complete spot shape

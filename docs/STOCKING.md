@@ -1,3 +1,13 @@
+---
+title: Stocking maintenance
+type: guide
+created: 2026-11-02
+updated: 2026-12-19
+sources:
+  - code: lib/stocking.ts
+verified_at: 698e6cb
+---
+
 # Stocking maintenance
 
 Read `docs/UPDATE-PROTOCOL.md` before updating research. [Research methodology](METHODOLOGY.md#check-existing-stocking-details) gives the review steps, [Sources](SOURCES.md#stocking) gives the queries, and [Stocking fields](DATA-MODEL.md#stocking) gives the field rules, including the size wording that the Catchable filter reads. Stocking reviews cover every lake, pond and reservoir, including inactive accesses. Match access records to the same waterbody and apply the same stocking facts to each one. Keep the access-specific ratings and restrictions separate.

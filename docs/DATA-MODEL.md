@@ -1,3 +1,17 @@
+---
+title: Spot records and research files
+type: reference
+created: 2026-12-19
+updated: 2026-12-21
+sources:
+  - code: lib/model.ts
+  - code: lib/availability.ts
+  - code: lib/seasonality.ts
+  - code: lib/stocking.ts
+  - code: lib/stocking-view.ts
+verified_at: 698e6cb
+---
+
 # Spot records and research files
 
 What a record in `data/spots.json` holds, which values the app accepts, how dates and sources record freshness, and how to add a spot without creating a duplicate. The TypeScript types are in `lib/model.ts`, `lib/seasonality.ts`, `lib/stocking.ts`, and `lib/availability.ts`. The build does not check the JSON against those types, so the tests in `tests/` are the enforcement. Rules marked "tested" fail `pnpm test` when broken.

@@ -1,3 +1,14 @@
+---
+title: Stocking view
+type: reference
+created: 2026-11-03
+updated: 2026-12-19
+sources:
+  - code: lib/stocking-view.ts
+  - code: app/StockingView.tsx
+verified_at: 698e6cb
+---
+
 # Stocking view
 
 The Stocking tab uses the same filtered locations as its map. The score circle shows overall fit. Its green flag shows the age of an exact-day delivery or the reported month or date range when the delivery day is unknown. The flag shows “Planned” when the filters match only current or upcoming stocking plans. A matching confirmed delivery takes precedence. Past plans stay in stocking history with their scheduled status.
