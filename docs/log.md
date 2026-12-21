@@ -14,3 +14,12 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[DATA-MODEL]](DATA-MODEL.md): stocking species are stored in lowercase in the spelling the filter shows. Legacy fields are now typed, and a test rejects untyped keys. `waterSpeedBasis` also allows `unknown`.
 - [[SCORING]](SCORING.md): the two retired-score archives are described as not kept, with no file names.
 - [[ARCHITECTURE]](ARCHITECTURE.md): read against the sign-in page change in #11. The text still holds, so only `verified_at` moved.
+
+## 2026-12-21: review backlog check
+
+- [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md): added the review backlog check, `scripts/check-review-backlog.ts`. Each update starts from its list of due and undated reviews and unapplied proposals, and finishes only when it exits 0.
+- [[METHODOLOGY]](METHODOLOGY.md), [[DATA-MODEL]](DATA-MODEL.md): a spot counts as checked when its sources were swept and reported nothing new. Every swept record gets new `checkedAt` and `nextReviewAt` dates. A proposal's `applied` key is a note.
+- [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md): the check also lists active spots whose status summary is 14 or more days old, counts a newer published record as replacing a proposal for a spot with no shared record, and names the option for each process, including the new `audit-overdue-spots` skill.
+- [[METHODOLOGY]](METHODOLOGY.md): each run starts with the listed records and continues through the full catalog in scope. The skill list links `audit-overdue-spots`, the full-detail check of every overdue or undated spot.
+- [[STOCKING]](STOCKING.md): the Thursday stocking automation starts and finishes with the check.
+- [[DATA-MODEL]](DATA-MODEL.md): among the docs pages, the freshness rules state when a record counts as checked and which dates a sweep saves. The other pages and the skills link to them, and AGENTS.md keeps the principle. `accessAudit.checkedAt` moves only when parking, the route, and the bank are re-verified. A coverage search that writes an availability proposal runs the check with `--kinds proposals`.
