@@ -26,7 +26,7 @@ What a record in `data/spots.json` holds, which values the app accepts, how date
 | `data/access-audit.json` | Summaries and corrections from access reviews. |
 | `data/*-YYYY-MM-DD.json` | Dated ledgers: what one review checked, found, and proposed. |
 | `docs/research/YYYY-MM-DD-*.md` | The written report for a review. |
-| `lib/model.ts` | `CORPUS_DATE`, the research date shown in the app. Set it to the date of each published research update. |
+| `lib/corpus-date.ts` | `CORPUS_DATE`, the research date shown in the app. Set it to the date of each published research update. |
 
 `/api/corpus` publishes `data/spots.json`, `data/coverage-audit.json`, and `data/access-audit.json`. Keep names of people, home locations, and personal drive times out of all three.
 
