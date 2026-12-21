@@ -31,7 +31,7 @@ verified_at: abc1234               # a commit on main the page was checked again
 - Move `verified_at` only after reading the page against its code. Use a commit on `main`, because a squash merge discards branch commits.
 - Link a page as `[[SCORING]](SCORING.md)` where you want the linter to check the link. Every page needs one such link, and `index.md` provides it.
 - Keep each fact on one page and link to it from the others.
-- Write a trap as its own paragraph starting with `> ⚠️`: an order that matters, a setting that must stay, or a fix that looks wrong and is right. Claude Code shows those paragraphs before it edits a file listed in the page's `sources`.
+- Write a trap as its own paragraph starting with `> ⚠️`: an order that matters, a setting that must stay, or a fix that looks wrong and is right. With the `llm-project-docs` plugin installed, Claude Code shows those paragraphs before it edits a file listed in the page's `sources`.
 - Never record secret values. This repository is public.
 
 ## Commands

@@ -1,9 +1,9 @@
-# /docs-status -- docs wiki status
+# /docs-status: docs wiki status
 
 ## 1. Commits not yet reflected (first)
 
-Against the oldest `verified_at` across all pages. **Count code and docs separately** --
-a docs-only commit is not something `/docs-sync` acts on.
+Against the oldest `verified_at` among pages that list `code:` sources (history pages have none). **Count code and docs separately.**
+`/docs-sync` does not act on a docs-only commit.
 
 ```bash
 EXCL=". :(exclude)docs :(exclude).claude :(exclude)CLAUDE.md :(exclude).agents :(exclude)AGENTS.md :(exclude)data"

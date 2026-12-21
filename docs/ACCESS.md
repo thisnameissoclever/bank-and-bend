@@ -5,6 +5,7 @@ created: 2026-11-02
 updated: 2026-12-19
 sources:
   - code: lib/model.ts
+  - code: tests/access-navigation.test.ts
 verified_at: 698e6cb
 ---
 

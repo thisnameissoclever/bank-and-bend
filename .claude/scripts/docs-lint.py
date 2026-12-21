@@ -6,7 +6,7 @@
   python3 lint.py --root . --exclude raw,promo
 
 Only checks what a script can decide mechanically. Contradictions between pages and
-duplicated prose need reading — see the /docs-lint command for those.
+duplicated prose need reading. The /docs-lint command covers those.
 
 Exit code: 1 if there are problems.
 """
@@ -189,9 +189,9 @@ def main() -> int:
         if not sha:
             pass  # a missing verified_at is already reported by the REQUIRED_FM check above
         elif not src_paths:
-            unverified.append(f"{name} -- no code: sources, so there is nothing to compare against")
+            unverified.append(f"{name}: no code: sources, so there is nothing to compare against")
         elif not live:
-            unverified.append(f"{name} -- all {len(src_paths)} code: sources have disappeared")
+            unverified.append(f"{name}: all {len(src_paths)} code: sources have disappeared")
         else:
             todo.append((name, sha, live))
 
@@ -203,7 +203,7 @@ def main() -> int:
             # a page verified on a branch that was squash- or rebase-merged, or a shallow
             # clone that never had the commit. Failing every such page on every run taught
             # people to ignore the linter, so it is now "cannot be decided", like the rest.
-            unverified.append(f"{name} -- verified_at {sha} is not in this repository "
+            unverified.append(f"{name}: verified_at {sha} is not in this repository "
                               "(squash or rebase merge, shallow clone?); re-check the page "
                               "and move verified_at to a commit on this branch")
     todo = [t for t in todo if t[1] in known]
@@ -291,7 +291,7 @@ def main() -> int:
         # real ancestry walk; deriving it from the topo list would undercount.
         skipped = git(root, "log", f"{old}..{new}", "--oneline", "--", *live)
         if skipped:
-            unverified.append(f"{name} -- sha moved past {len(skipped.splitlines())} code commits with no body change ({old}->{new})")
+            unverified.append(f"{name}: sha moved past {len(skipped.splitlines())} code commits with no body change ({old}->{new})")
 
     # (5) code citation line numbers
     cite_re = re.compile(rf"`([\w./-]+\.(?:{CODE_EXT}))(?::(\d+))?`")
@@ -349,7 +349,7 @@ def main() -> int:
             for n, l in todos:
                 print(f"   ! {n}: {l[:80]}")
         if scaffold_todo:
-            print(f"\n{len(scaffold_todo)} files still carry scaffold TODO comments -- skeleton not filled in")
+            print(f"\n{len(scaffold_todo)} files still carry scaffold TODO comments. The skeleton is not filled in")
             for f in scaffold_todo:
                 print(f"   ! {f}")
         if stale:

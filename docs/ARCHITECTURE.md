@@ -15,6 +15,10 @@ sources:
   - code: app/mcp
   - code: app/auth
   - code: scripts/migrate.mjs
+  - code: app/api/scoring
+  - code: app/api/me
+  - code: lib/preferences.ts
+  - code: scripts/availability-maintenance.ts
 verified_at: 698e6cb
 ---
 

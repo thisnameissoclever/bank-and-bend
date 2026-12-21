@@ -1,6 +1,4 @@
-# /docs-sync -- reflect code changes into the docs wiki
-
-Follow **Workflow > /docs-sync** in `docs/CLAUDE.md`.
+# /docs-sync: reflect code changes into the docs wiki
 
 ## Procedure
 
@@ -10,7 +8,7 @@ Follow **Workflow > /docs-sync** in `docs/CLAUDE.md`.
 
 ### 1. Baseline
 
-The **oldest** `verified_at` sha across `docs/**/*.md` frontmatter.
+The **oldest** `verified_at` sha among `docs/*.md` pages that list `code:` sources. History pages have none, and their `verified_at` never moves.
 
 ### 2. First check whether any code changed
 
@@ -23,7 +21,7 @@ git log <baseline>..HEAD --oneline -- . ':(exclude)docs' ':(exclude).claude' ':(
 ```
 
 **If it is empty, stop: "no code changes, /docs-sync not needed".**
-Leave `verified_at` alone -- the code has not moved, so it is still valid.
+Leave `verified_at` alone. The code has not moved, so it is still valid.
 
 ### 2-1. Collect changed files
 
@@ -53,7 +51,7 @@ For each page, **read the actual diff, not the commit message**
 > ⚠️ `verified_at` is written *before* you commit, so it names the commit before yours.
 > A docs-only commit does not make anything stale: staleness counts only commits that
 > touch a page's `code:` sources. If one commit changes both code and the page that
-> describes it, that page shows "stale by 1" -- commit code and docs separately.
+> describes it, that page shows "stale by 1". Commit code and docs separately.
 
 ### 5. Unclassified changes
 

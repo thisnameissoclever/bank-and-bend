@@ -7,6 +7,7 @@ sources:
   - code: scripts/apply-availability.mjs
   - code: scripts/availability-maintenance.ts
   - code: app/api/availability
+  - code: lib/score-definitions.ts
 verified_at: 698e6cb
 ---
 

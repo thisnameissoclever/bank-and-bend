@@ -6,6 +6,7 @@ updated: 2026-12-21
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
+  - code: scripts/research-sources.py
 verified_at: 698e6cb
 ---
 

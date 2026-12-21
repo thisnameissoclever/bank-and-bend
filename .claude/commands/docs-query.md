@@ -1,4 +1,4 @@
-# /docs-query -- ask the docs wiki
+# /docs-query: ask the docs wiki
 
 Question: $ARGUMENTS
 
@@ -10,8 +10,8 @@ Question: $ARGUMENTS
 3. **If the wiki does not have it, say so.**
    Do not dig through the code and improvise an answer to paper over the gap. That hides
    the fact that the wiki is empty there, and the next person hits the same wall:
-   > Not in the wiki. It looks like it lives near `<path>` --
-   > shall I check and add it to [[that-page]]?
+   > Not in the wiki. It looks like it lives near `<path>`.
+   > Shall I check and add it to [[that-page]]?
 4. If the answer produced a useful new synthesis, save it as a page **after confirming**
 
 ## Reading order
