@@ -9,7 +9,7 @@ sources:
   - code: lib/seasonality.ts
   - code: lib/stocking.ts
   - code: lib/stocking-view.ts
-verified_at: 8c7b4f2
+verified_at: c5b0006
 ---
 
 # Spot records and research files
@@ -134,7 +134,7 @@ Rules for freshness:
 - A `nextReviewAt` on or before today marks a record as due. It is a reminder of the next review. The [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) lists every due or undated record.
 - Every swept record gets a new `checkedAt` and `nextReviewAt`, including records with no change. An active spot whose status summary still holds also gets a new `currentStatus.checkedAt`. A record whose sources could not be read keeps its earlier dates.
 - Keep retrieval, publication, sample, and event dates separate.
-- Earlier reviews set the next stocking review about a week out, the next water-quality review about four weeks out, and the next availability review at the date the obstacle could change. Use those as starting points.
+- Earlier reviews set the next stocking review about a week out, the next water-quality review 14 days out, matching the advisory panel's 14-day age notice, and the next availability review at the date the obstacle could change. Use those as starting points.
 
 Confidence is recorded in four places: `scores.evidence` for the record as a whole, each pin's `confidence` text, `visualVerification.status` (`checked` or `partial`), and `waterSpeedBasis`. Put specific doubts in `unknowns`, a `limitation` field, or `privacyReview.limitations`.
 
@@ -319,7 +319,7 @@ This skeleton is an inactive general-area river listing, the usual starting stat
   "accessAudit": {"status": "unresolved", "checkedAt": "2026-12-19", "summary": "The county names the park for bank fishing. Public parking and the path to the bank are unconfirmed.", "parkingVerified": false, "fishingVerified": false, "routeVerified": false, "sourceIds": ["example-county-20261219", "example-aerial-20261219"], "findings": ["The county page names bank fishing without a map."]},
   "availability": {"active": false, "reason": "Public parking and the path to the bank at County Park are unconfirmed.", "checkedAt": "2026-12-19", "nextReviewAt": "2027-01-19", "sourceUrls": ["https://example.gov/parks/county-park"]},
   "privacyReview": {"checkedAt": "2026-12-19", "sourceIds": [], "limitations": ["The bank position is unknown."], "physicalSpaceScore": null, "physicalSpaceReason": "No basis yet."},
-  "waterQuality": {"status": "none-found", "category": "combined", "summary": "The checked state and county notices list no advisory for this reach.", "checkedAt": "2026-12-19", "nextReviewAt": "2027-01-16", "nextReviewAction": "Recheck state and county advisories.", "sourceIds": ["example-county-20261219"]},
+  "waterQuality": {"status": "none-found", "category": "combined", "summary": "The checked state and county notices list no advisory for this reach.", "checkedAt": "2026-12-19", "nextReviewAt": "2027-01-02", "nextReviewAction": "Recheck state and county advisories.", "sourceIds": ["example-county-20261219"]},
   "seasonality": {"monthlyScores": [null, null, null, null, null, null, null, null, null, null, null, null], "rationale": "No basis yet for a monthly pattern at this bank.", "sourceIds": ["example-county-20261219"], "reviewedAt": "2026-12-19"}
 }
 ```

@@ -57,6 +57,22 @@ test('an active spot whose status summary visitors see as old is listed', () => 
   ]);
 });
 
+test('a water-quality review checked 14 or more days ago is listed before its review date', () => {
+  const spots = [
+    spot('thirteen-days', {waterQuality: {checkedAt: '2026-12-08', nextReviewAt: '2027-01-04'}}),
+    spot('fourteen-days', {waterQuality: {checkedAt: '2026-12-07', nextReviewAt: '2027-01-04'}}),
+    spot('no-check-date', {waterQuality: {nextReviewAt: '2027-01-04'}}),
+  ];
+  const backlog = reviewBacklog({spots, records: {}, proposals: [], today});
+  assert.deepEqual(backlog.due.map(({spotId, kind, status, nextReviewAt, checkedAt}) => ({spotId, kind, status, nextReviewAt, checkedAt})), [
+    {spotId: 'fourteen-days', kind: 'waterQuality', status: 'stale', nextReviewAt: '2027-01-04', checkedAt: '2026-12-07'},
+    {spotId: 'no-check-date', kind: 'waterQuality', status: 'undated', nextReviewAt: '2027-01-04', checkedAt: null},
+  ]);
+  const text = formatBacklog(backlog);
+  assert.match(text, /Water quality: 0 due, 1 over 14 days old, 1 with no date\./);
+  assert.match(text, /fourteen-days {2}over 14 days old \(due 2027-01-04\), checked 2026-12-07/);
+});
+
 test('a saved shared record governs the availability date over the corpus file record', () => {
   const backlog = reviewBacklog({
     spots: [spot('a-bank', {availability: status('2026-12-14', '2027-01-14')})],
