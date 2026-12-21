@@ -1,3 +1,13 @@
+---
+title: Fishing access inventory
+type: guide
+created: 2026-11-02
+updated: 2026-12-19
+sources:
+  - code: tests/model.test.ts
+verified_at: 698e6cb
+---
+
 # Fishing access inventory
 
 ## Contents

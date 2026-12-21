@@ -1,3 +1,13 @@
+---
+title: Sources
+type: reference
+created: 2026-12-19
+updated: 2026-12-19
+sources:
+  - code: scripts/research-sources.py
+verified_at: 698e6cb
+---
+
 # Sources
 
 Where Bank & Bend research gets its facts, what each source can establish, and how to query it. The lists are starting points drawn from the sources already cited in `data/spots.json` and the dated ledgers. Add a better source when you find one and record what it contributed.

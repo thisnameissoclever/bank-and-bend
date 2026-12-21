@@ -33,6 +33,8 @@ Start with [the research methodology](docs/METHODOLOGY.md). It gives the steps f
 - [Scoring](docs/SCORING.md): score definitions and exact calculations.
 - [Access](docs/ACCESS.md), [coverage](docs/COVERAGE.md), and [stocking](docs/STOCKING.md): the evidence rules for each.
 
+[The docs index](docs/index.md) lists every page.
+
 ## Deployment
 
 Vercel deploys the `main` branch. Set server environment variables from `.env.example` in Vercel. Run `node --experimental-strip-types scripts/migrate.mjs` against the target database before serving authenticated requests. Schema changes are additive and must preserve records and revisions.

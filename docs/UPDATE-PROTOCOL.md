@@ -1,3 +1,15 @@
+---
+title: Research updates
+type: guide
+created: 2026-11-02
+updated: 2026-12-21
+sources:
+  - code: scripts/apply-availability.mjs
+  - code: scripts/availability-maintenance.ts
+  - code: app/api/availability
+verified_at: 698e6cb
+---
+
 # Research updates
 
 [Research methodology](METHODOLOGY.md) is the step-by-step playbook for each kind of update. This document covers what every update must preserve and how to publish it.

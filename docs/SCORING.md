@@ -1,3 +1,16 @@
+---
+title: Scoring definitions and settings
+type: reference
+created: 2026-11-02
+updated: 2026-12-19
+sources:
+  - code: lib/model.ts
+  - code: lib/seasonality.ts
+  - code: lib/score-definitions.ts
+  - code: lib/travel.ts
+verified_at: 698e6cb
+---
+
 # Scoring definitions and settings
 
 Scores describe the specified bank or shore access under ordinary conditions. A rating is a judgment supported by attached evidence and must be reconsidered when the evidence or location changes. Use null when there is no useful basis for a judgment. Missing recent catch reports alone do not establish poor fishing.

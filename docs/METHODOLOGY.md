@@ -1,3 +1,14 @@
+---
+title: Research methodology
+type: guide
+created: 2026-12-19
+updated: 2026-12-21
+sources:
+  - code: lib/model.ts
+  - code: lib/seasonality.ts
+verified_at: 698e6cb
+---
+
 # Research methodology
 
 This is the working playbook for updating Bank & Bend data: checking stocking, finding new stocking, reactivating and deactivating accesses, and expanding coverage. It describes how the project works today, grounded in the code and tests. Treat the steps as starting points. Follow the evidence, use judgment, and record what you checked and what stayed open.
