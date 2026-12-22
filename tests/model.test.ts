@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color,MAX_DRIVE_MINUTES} from '../lib/model.ts';
+import {DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color,MAX_DRIVE_MINUTES,directionParagraphs,pinRows,statesFishingLicense} from '../lib/model.ts';
 import {stockingSpecies} from '../lib/stocking-view.ts';
 import type {StockingEvent} from '../lib/stocking.ts';
 import {pacificDate,seasonAssessment,validSeasonality,validSeasonalOverride} from '../lib/seasonality.ts';
@@ -263,4 +263,46 @@ test('every spot and stocking event uses only typed keys',()=>{
 });
 test('stored stocking species use the spelling the species filter shows',()=>{
  for(const s of data)for(const e of s.stocking?.events??[])assert.equal(e.species,stockingSpecies(e.species),s.id);
+});
+
+test('a directions paragraph that already holds the other is shown once',()=>{
+ const short='Park at the curb and walk west.',long=short+' Fish from the platform.';
+ assert.deepEqual(directionParagraphs(short,' '+long+' '),[long]);
+ assert.deepEqual(directionParagraphs(long,short),[long]);
+ assert.deepEqual(directionParagraphs(short,short),[short]);
+ assert.deepEqual(directionParagraphs(short,''),[short]);
+ assert.deepEqual(directionParagraphs(short,'Gates close at dusk.'),[short,'Gates close at dusk.']);
+});
+
+test('pin rows drop repeated notes and omit rows with nothing to add',()=>{
+ const pin=(notes:string,confidence='Matched to aerial imagery')=>({lat:45.5,lng:-122.8,label:'Point',confidence,notes,sourceIds:[]});
+ const spot=(parking:string,fishing:string,confidence?:string)=>({...data[0],accessAudit:{status:'supported',routeVerified:true,parkingVerified:true,fishingVerified:true} as Spot['accessAudit'],parking:pin(parking),fishing:pin(fishing,confidence)});
+ assert.deepEqual(pinRows(spot('Walk west.',''),['Walk west. Then north.']),[]);
+ assert.deepEqual(pinRows(spot('Curb parking.','Curb parking.'),[]).map(r=>[r.letter,r.notes]),[['P','Curb parking.']]);
+ assert.deepEqual(pinRows(spot('','Walk west.','Approximate point'),['Walk west.']),[{letter:'F',label:'Point',notes:'',approximate:true}]);
+ assert.deepEqual(pinRows(spot('','Stand on the dock.','approx.'),[]),[{letter:'F',label:'Point',notes:'Stand on the dock.',approximate:true}]);
+ assert.deepEqual(pinRows({...spot('Curb parking.','Dock.'),accessAudit:undefined},[]),[]);
+});
+
+test('the license box is replaced only when the fishing text already says what is needed',()=>{
+ const spot=(text:string,species=['trout'])=>({fishingBackground:'',seasonNotes:text,retentionNotes:'',species});
+ assert.equal(statesFishingLicense(spot('Five trout a day.')),false);
+ assert.equal(statesFishingLicense(spot('An Oregon license is required.')),true);
+ assert.equal(statesFishingLicense({...spot(''),fishingBackground:'Bring a fishing licence.'}),true);
+ assert.equal(statesFishingLicense(spot('A license is required.',['trout','salmon'])),false);
+ assert.equal(statesFishingLicense({...spot('A license is required.',['salmon']),retentionNotes:'Record each fish on a combined angling tag.'}),true);
+ assert.equal(statesFishingLicense(spot('A license and sturgeon endorsement are required.',['sturgeon'])),true);
+ assert.equal(statesFishingLicense(spot('Buy a tag.',['steelhead'])),false);
+});
+test('visitor text carries no research labels',()=>{
+ const label=/(^|[.!?:]\s)((privacy |usual-year )?(judgment|inference)( reviewed [^:.]{4,20})?|(access|water|privacy) review(, [^:.]{4,20})?):|(^|[.!?]\s)(usual-year )?judgment from /i;
+ for(const bad of ['Judgment: open bank.','Fine. Inference: open bank.','Inference reviewed October 27, 2026: open.','Inference reviewed 2026-10-27: open.','Access review, October 28, 2026: closed.','Water review: clear.','Usual-year judgment from runs.'])assert.match(bad,label);
+ assert.doesNotMatch('Anglers judge the water by its color.',label);
+ const found:string[]=[];
+ const walk=(value:unknown,path:string)=>{
+  if(typeof value==='string'){if(label.test(value))found.push(path+': '+value.slice(0,60))}
+  else if(value&&typeof value==='object')for(const [key,child] of Object.entries(value))if(key!=='researchLog')walk(child,path+'.'+key);
+ };
+ for(const spot of data)walk(spot,spot.id);
+ assert.deepEqual(found,[]);
 });
