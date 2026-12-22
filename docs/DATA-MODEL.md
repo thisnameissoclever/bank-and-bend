@@ -9,7 +9,7 @@ sources:
   - code: lib/seasonality.ts
   - code: lib/stocking.ts
   - code: lib/stocking-view.ts
-verified_at: c5b0006
+verified_at: 7bc210a
 ---
 
 # Spot records and research files
@@ -67,7 +67,7 @@ Every published record has these fields.
 | `pinGaps` | `pinGaps.parking` or `pinGaps.fishing` explains each `null` pin in more than 20 characters. Remove the entry when the pin exists (both tested). |
 | `visualVerification` | `status`, `method`, `notes`, and `sourceIds`. `status` is `checked` or `partial`, and at least one source ID must resolve (tested). |
 | `walk` | `{"minutes": [low, high], "description": "..."}`. Use `"minutes": null` when the route is uncertain. The walk filter compares the high value. |
-| `currentStatus` | `label`, `summary`, and `checkedAt`. Display text only; it has no effect on availability, and the detail panel shows it only while the spot is active. The app shows `open` as "Documented access", shows a caution style for `restricted` and `advisory unresolved`, and flags a `checkedAt` older than 14 days. Any other label is shown as written. |
+| `currentStatus` | `label`, `summary`, and `checkedAt`. Display text only; it has no effect on availability, and the detail panel shows it only while the spot is active. The app shows `open` as "Documented access", shows a caution style for `restricted` and `advisory unresolved`, and flags a `checkedAt` older than 14 days. The generic labels `Available candidate` and `Public bank candidate` are hidden. Any other label is shown in sentence case, with only its first letter capitalized. An empty `label` shows no heading, and the box is hidden when both `label` and `summary` are empty. |
 | `history` | `visited` must be `false` (tested). Write `{"visited": false, "notes": ""}` on new records. Some older records keep a research note in `notes`, and the public corpus blanks it. Visits belong in private journals. |
 | `unknowns` | Open questions, shown as "Remaining questions". |
 | `researchLog` | At least one line (tested). Append a dated line for each material check or change. |
