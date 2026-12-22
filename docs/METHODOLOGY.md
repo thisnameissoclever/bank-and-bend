@@ -71,7 +71,7 @@ The data has no separate "temporarily restricted" state. A temporary closure is 
 | A closure or loss of access with a known start and no confirmed end | `availability.inactiveFrom` for a future start, or `availability.active: false` | A new availability record backed by dated evidence |
 | Legal parking, the route, or a usable bank is unsupported or blocked | `accessAudit.status` of `unresolved` or `blocked` | A corrected audit published in `data/spots.json`, then an active availability record |
 
-Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limits go in `retentionNotes` and the prospects scores, stocking changes go in `stocking`, and a missing exact pin goes in `pinGaps`, which disables only that pin's button.
+Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limits go in `retentionNotes` and the prospects scores, stocking changes go in `stocking`, and a missing exact pin goes in `pinGaps`, which disables only that pin's button. Limit an "only" or "nothing" claim to the group of fish the rule covers, such as "hatchery steelhead are the only salmon or steelhead you may keep".
 
 ### Edge cases
 
