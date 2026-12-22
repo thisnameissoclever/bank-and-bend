@@ -204,7 +204,7 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .status-note>p:first-child{margin-top:0!important}
 .status-note:not(:has(>b)){padding-top:9px}
 .maps-buttons button:disabled{justify-content:center}
-.detail-panel .detail-content{padding-bottom:0}.detail-content>:last-child{margin-bottom:0}
+.detail-panel .detail-content{padding-bottom:0}.detail-content>:last-child,.journal-form>:last-child{margin-bottom:0}
 .detail-content .research-details{padding:12px 0;margin-top:16px}
 .detail-content .research-details+.research-details{margin-top:0}
 .detail-content .research-details :is(p,ul,li):last-child{margin-bottom:0}
