@@ -115,3 +115,9 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[STOCKING]](STOCKING.md): the Stocking section lists deliveries, plans, and sources, and leaves out event notes and summaries, which replaces the earlier entry about them. The Stocking tab shows the section without its heading.
 - [[DATA-MODEL]](DATA-MODEL.md): spot pages do not show `researchLog`, and Getting to the water shows each sentence once.
 - [[SCORING]](SCORING.md): the Scores tab shows the one-line summary of each score, and scoring settings show the full description.
+
+## 2026-12-22: the open items in the app decision records are settled
+
+- [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md): the list file and detail files are no longer a proposal.
+- [[0007-notifications]](adr/0007-notifications.md): moving to a new place sends no nearby notification.
+- [[0008-personal-scoring-weights]](adr/0008-personal-scoring-weights.md): the research file uses the default weights, and the administrator can change the defaults in the admin panel.

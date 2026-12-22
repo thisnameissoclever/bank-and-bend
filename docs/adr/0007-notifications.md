@@ -34,7 +34,7 @@ The project rule is that a person's location never reaches the database. The own
 - **No backlog.** Signing in, installing, or turning a notification on never releases earlier events.
 - **Thresholds fire on a crossing.** A threshold notification fires once when the score goes from below the threshold to at or above it, and can fire again after the score drops below and climbs back.
 - **What triggers a check.** A notification reports a change in what the app would show, whether an edit or the passing of a date caused it. The server job runs after every research publish and every saved availability revision, and at least once each Pacific day. Each run compares current results with those of the previous run, sends the favorite notifications that follow, and wakes subscribed phones. Each phone then checks its nearby notifications with its own position.
-- **A person's own changes.** A person's own change to weights, a threshold, or a distance sends nothing. Proposed, awaiting the owner's word: moving to a new place sends nothing either.
+- **A person's own changes.** A person's own change to weights, a threshold, or a distance sends nothing. Moving to a new place sends nothing either: a spot there first notifies on its next new event (owner, 2026-12-22).
 - **High water.** The first release leaves high-water notices out of the advisory notification. The owner decided this on 2026-12-22.
 - **Grouping.** One run that affects several spots produces one grouped notification.
 - **Settings page.** The site and the apps each have a notification settings page.

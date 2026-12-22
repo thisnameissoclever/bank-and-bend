@@ -18,7 +18,7 @@ Anglers open the app at the water, where the signal is weak or absent. The owner
 - Offline, the app shows a small connection message and nothing more.
 - Background refresh has a setting for how often it runs, with a default of every 6 hours. Android and iOS decide the real timing, so the setting is a minimum interval. The app also refreshes when it opens and when the server wakes it.
 - The device holds every spot's full detail. The starting copy includes it, background refresh keeps it current, and opening a spot reads the stored copy without waiting.
-- Proposed, awaiting the owner's word: the research data is published as a small list file for the map, filters, and scores, plus detail files, each with a version tag so an unchanged file costs one small request.
+- The research data is published as a small list file for the map, filters, and scores, plus detail files, each with a version tag so an unchanged file costs one small request. The owner was shown this on 2026-12-22 and raised no objection.
 - No map is stored for offline use ([[0001-google-or-apple-maps]](0001-google-or-apple-maps.md)). Offline, the list, spot details, scores, stocking, loaded comments, and directions links work, and the map shows pins over whatever the map component still holds from recent viewing.
 
 ## Considered options
