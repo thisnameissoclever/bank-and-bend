@@ -173,7 +173,7 @@ test('status source links are named by hostname and numbered only when a hostnam
  assert.deepEqual(availabilitySourceLabels(['not a url']),['Source']);
  assert.deepEqual(availabilitySourceLabels(['not a url','also bad']),['Source 1','Source 2']);
 });
-const REMOVED_PHRASES=['Active candidate','Public bank candidate','Available candidate','Pin unavailable','described bank fishery','footprint has not yet','Included as a candidate','candidate is paused','candidate stays paused','candidate position','Seasonal candidate;','remains a candidate'];
+const REMOVED_PHRASES=['Active candidate','Public bank candidate','Available candidate','Pin unavailable','described bank fishery','footprint has not yet','Included as a candidate','candidate is paused','candidate stays paused','candidate position','Seasonal candidate;','remains a candidate','Exact coordinate links are provided'];
 const VISITOR_FIELDS=['description','availability.reason','currentStatus.label','currentStatus.summary','pinGaps.parking','pinGaps.fishing','accessAudit.summary','accessNotes','walk.description','parking.notes','fishing.notes'];
 test('retired candidate and pin wording stays out of the code and the visitor-facing research text',()=>{
  // The overview hides these two legacy status labels if one ever returns, so its guard list is the only allowed mention.
@@ -183,9 +183,17 @@ test('retired candidate and pin wording stays out of the code and the visitor-fa
   const text=readFileSync(new URL(file,import.meta.url),'utf8').replaceAll(legacyLabelGuard,'');
   for(const phrase of REMOVED_PHRASES)assert.ok(!text.includes(phrase),file+' contains '+phrase);
  }
- for(const spot of records)for(const field of VISITOR_FIELDS){
-  const value=field.split('.').reduce<unknown>((o,k)=>o&&typeof o==='object'?(o as Record<string,unknown>)[k]:undefined,spot);
-  if(typeof value!=='string')continue;
-  for(const phrase of REMOVED_PHRASES)assert.ok(!value.includes(phrase),spot.id+' '+field+' contains '+phrase);
+ for(const spot of records){
+  const values=[...VISITOR_FIELDS.map(field=>[field,field.split('.').reduce<unknown>((o,k)=>o&&typeof o==='object'?(o as Record<string,unknown>)[k]:undefined,spot)] as const),...(spot.accessAudit?.findings??[]).map((finding,i)=>['accessAudit.findings['+i+']',finding] as const)];
+  for(const [field,value] of values){
+   if(typeof value!=='string')continue;
+   for(const phrase of REMOVED_PHRASES)assert.ok(!value.includes(phrase),spot.id+' '+field+' contains '+phrase);
+  }
  }
+});
+test('an unavailable spot lists only the pins that research has not mapped and verified',()=>{
+ const elk=records.find(spot=>spot.id==='or-elk-rock-bank')!;
+ assert.equal(availabilityFor(elk).active,false);
+ const unmapped=(['parking','fishing'] as const).filter(kind=>!(elk[kind]&&elk.accessAudit?.[kind==='parking'?'parkingVerified':'fishingVerified']));
+ assert.deepEqual(unmapped,['parking']);
 });
