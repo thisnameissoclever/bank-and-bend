@@ -1791,18 +1791,18 @@
     "report": "docs/research/2026-12-22-overdue-spot-audit-part-2.md",
     "ledger": "data/research-refresh-2026-12-22.json",
     "availabilityProposal": "data/availability-proposals-2026-12-23.json",
-    "availabilityProposalsStaged": 104,
+    "availabilityProposalsStaged": 111,
     "availabilityWritesApplied": 1,
     "totalLocations": 487,
     "reviewedLocations": 307,
     "dispositionsByState": {
       "WA": {
-        "changed": 86,
-        "unresolved": 59
+        "changed": 85,
+        "unresolved": 60
       },
       "OR": {
-        "changed": 87,
-        "unresolved": 75
+        "changed": 86,
+        "unresolved": 76
       }
     },
     "note": "One shared record was written during the review: hood-river-lower-footbridge-bank was paused at revision 3 on December 22, 2026."
@@ -2981,34 +2981,34 @@
     "assessedAt": "2026-12-22",
     "count": 487,
     "statusCounts": {
-      "supported": 247,
-      "unresolved": 217,
+      "supported": 246,
+      "unresolved": 218,
       "blocked": 23
     },
     "sourceAvailabilityByState": {
       "WA": {
-        "active": 109,
-        "inactive": 100
+        "active": 105,
+        "inactive": 104
       },
       "OR": {
-        "active": 119,
-        "inactive": 159
+        "active": 108,
+        "inactive": 170
       }
     },
     "effectiveAvailabilityByState": {
       "WA": {
-        "active": 103,
-        "inactive": 106
+        "active": 99,
+        "inactive": 110
       },
       "OR": {
-        "active": 117,
-        "inactive": 161
+        "active": 106,
+        "inactive": 172
       }
     },
     "effectiveAvailabilityBasis": "Applies scheduledClosures, inactiveFrom, and accessAudit to the checked-in catalog on 2026-12-22. Saved shared records are in data/availability-proposals-2026-12-23.json until applied.",
     "recordedVisualReviewCount": 487,
     "missingParking": 132,
-    "missingFishing": 229,
+    "missingFishing": 230,
     "allMissingPinsExplained": true
   },
   "previousCorpusSummary": {

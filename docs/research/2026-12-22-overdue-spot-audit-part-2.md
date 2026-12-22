@@ -4,6 +4,7 @@
 
 - [Scope](#scope)
 - [Changed availability](#changed-availability)
+- [Checks of every available spot](#checks-of-every-available-spot)
 - [Permission to fish](#permission-to-fish)
 - [Corrected map points](#corrected-map-points)
 - [Closures and notices with dates](#closures-and-notices-with-dates)
@@ -18,26 +19,24 @@ The review backlog check listed 403 spots on December 21. [Part 1](2026-12-21-ov
 
 | State | Changed | Unresolved | Available now | Unavailable now |
 | --- | --- | --- | --- | --- |
-| Washington | 86 | 59 | 74 | 71 |
-| Oregon | 87 | 75 | 75 | 87 |
+| Washington | 85 | 60 | 72 | 73 |
+| Oregon | 86 | 76 | 74 | 88 |
 
-A spot is unresolved when an unconfirmed fact about its access, parking, permission, or footing keeps it off the map. Two unresolved spots stay available, and their open questions are listed below. A spot closed by a confirmed notice counts as changed.
+A spot is unresolved when an unconfirmed fact about its access, parking, permission, or footing keeps it off the map. Three unresolved spots stay available, and their open questions are listed below. A spot closed by a confirmed notice counts as changed.
 
 Every record has new review dates, with one exception. The website of Indian Springs Trout Farm no longer resolves, so the farm's fee and season sections keep their earlier dates.
 
 ## Changed availability
 
-Sixty-six spots changed status: 57 became unavailable and nine became available.
+Sixty-five of the 307 spots changed status: 58 became unavailable and seven became available. Twelve more spots outside this list became unavailable after the [checks of every available spot](#checks-of-every-available-spot).
 
 **Now available**
 
-- **Coldwater Lake:** the state lists shore fishing at a few designated sites, and the Forest Service puts lake access 1 mile and 2.5 miles down the Lakes Trail.
 - **Wallace Pond, north pier at Ray Road:** Lewis County lists the park and pond open year-round.
 - **Skookumchuck Wildlife Area, downstream bank:** the state's directions lead to the mapped gravel lot, and a worn path reaches the river.
 - **Offut Lake Resort:** the resort sells day passes and posts dock rules. The listing asks visitors to call ahead, because the dock-fishing price is not published.
 - **Julia Butler Hansen refuge, mainland shore:** the refuge allows bank fishing on the Columbia from sunrise to sunset.
 - **Deschutes State Recreation Area, east bank:** Oregon State Parks keeps the day-use area open all year and allows fishing from the riverbank.
-- **Culvert hand launch on the Clackamas:** the state boating list shows public parking and a hand launch.
 - **Anderson Park and Hawkins Park in Vernonia:** the city lists fishing at both.
 
 **Unavailable until high water drops**
@@ -45,9 +44,9 @@ Sixty-six spots changed status: 57 became unavailable and nine became available.
 High rivers on December 21 covered the only open bank, or came close enough that no dry place to fish is confirmed. Most have a review date of December 30.
 
 - **Columbia and lower tidal rivers:** Marine Park east beach, Chinook Landing, Dalton Point, Mayger, Clatskanie City Park, Westport, and the Rosburg launch on the Grays.
-- **Cowlitz, Toutle, and Skookumchuck:** Wallace Bar, Tower Bridge, and Rotary Riverside Park.
+- **Cowlitz, Toutle, Kalama, and Skookumchuck:** Wallace Bar, Tower Bridge, Haydu Park, and Rotary Riverside Park. At Haydu Park, the way to the gravel bar crosses a low channel that the river fills.
 - **Sandy, Clackamas, and Eagle Creek:** Dodge Park, both McIver banks, Barton, Carver, Cross Park, Feldheimer, Riverside Park, and Eagle Fern.
-- **Molalla, Willamette, and Tualatin:** Feyrer Park, Wagon Wheel Park, Maddax Woods, Burnside Park, Willamette Park, Mary S. Young, Powers Marine, Swiftshore, Fields Bridge, River Run, Farmington, Eagle Landing, King City, and the 99W launch.
+- **Molalla, Willamette, and Tualatin:** Feyrer Park, Wagon Wheel Park, Maddax Woods, Burnside Park, Willamette Park, Mary S. Young, Powers Marine, Clackamette Cove, Swiftshore, Fields Bridge, River Run, Farmington, Eagle Landing, King City, and the 99W launch.
 - **Hood River:** Punchbowl Falls Park.
 
 **Unavailable because the lake is low**
@@ -59,22 +58,35 @@ High rivers on December 21 covered the only open bank, or came close enough that
 
 - **Rooster Rock main beach:** the Columbia covers the beach, and all fishing there is closed from January 1 through April 30. The lagoon at the west end of the park stays available.
 - **Frog Lake:** a snow station 3 miles away measured 34 inches on December 21.
-- **Trojan Pond:** Portland General Electric keeps the pond and trails open all year, but it does not show where visitors may park while the entrance gate is closed. The Parks line at 503-464-8515 can answer that.
+- **Coldwater Lake:** still unavailable. A snow station about 4 miles away measured 39 inches on December 21.
+- **Culvert hand launch on the Clackamas:** still unavailable. Trout is the only listed fish, and its season there is closed until May 22.
 - **Parking not confirmed:** Hog Island, Greenleaf Lake, and three Columbia Slough launches (Columbia Boulevard, Simpson Street, and the headwaters).
 - **Route or footing not confirmed:** Lions Pride Park, upper Elochoman, Ashes Lake, Mirror Pond, Tucker Park, Tualatin Community Park, and the Stark Street ramp.
-- **Permission not confirmed or fishing banned:** see the next section.
+- **Permission not confirmed or fishing banned:** see [Permission to fish](#permission-to-fish).
+
+## Checks of every available spot
+
+Five checks covered all 221 spots that were available in either state, including those outside this list. The ledger's `catalogChecks` section holds the results. After them, 205 spots are available.
+
+- **Closed seasons, 221 spots:** one failed. The Culvert hand launch lists only trout, which is closed there until May 22. Anderson Park and Hawkins Park also list only trout, and hatchery steelhead, a sea-run rainbow trout, may be kept there until March 31.
+- **Missing closure dates, 221 spots:** 19 spots had a future period when none of their listed fish may be kept and no scheduled closure for it. Each now has one.
+- **River-connected water, 82 lakes, ponds, coves, and sloughs:** 12 gained a water check. Clackamette Cove is under water and became unavailable.
+- **River and tidal height, 139 spots:** 86 were compared using the lowest ground in any lidar survey and the highest recent or forecast water. Haydu Park and seven spots outside this list have no confirmed dry place to fish and became unavailable: Cedar Island, Social Security Hole, Mills Bridge, Klootchy Creek, Coweeman River Park, Two Rivers on Nestucca Bay, and Big Eddy on the Washougal. Seven fishing points moved to higher ground. Tanner Creek and Gnat Creek have no mapped fishing point, so neither has a height.
+- **Snow, 221 spots:** six are under deep snow and are unavailable until spring: Coldwater Lake, Mirror Lake, Lower Twin Lake, Kingsley Reservoir, and two shores of Timothy Lake. The snow analysis shows up to 15 inches at some lowland spots, but observers near them measured 7 inches or less, so those stay available.
+
+Fifty-nine available spots have a margin under 3 feet. The smallest are High Rocks at 0.1 foot, and Gerhart Gardens and the Wheatland ferry bar at 0.5 foot. Spots with less than 1 foot have a review date of December 30.
 
 ## Permission to fish
 
 - **Hood River lower footbridge, paused on the live site on December 22.** Section 24 of [Port of Hood River Ordinance No. 30](https://www.portofhoodriver.com/files/34ae3c989/2026.OrdinanceNo30.ConductofPortProperty.NoCoverSheet.pdf) bans fishing on Port land east of the Hood River between Interstate 84 and Marina Beach, except where signs allow it. The mapped bank is inside that area. No sign that allows fishing there was found in the ordinance, on the Port's pages, or in the images. That search does not show that no such sign exists. The next review is February 15, 2027.
 - **Other spots on Port of Hood River property.** The Hook and Nichols Basin are outside the section 24 area, and the Port names anglers among its waterfront users. Both stay available.
 - **A lead at the Spit.** The west end of the pedestrian bridge is on the Spit, which the ordinance defines separately from the banned area. Bank fishing and legal parking there still need evidence, so it has no listing.
-- **Three Metro properties.** [Metro Code chapter 10.03](https://www.oregonmetro.gov/sites/default/files/2026-03/metro-code-complete-effective-20260318.pdf) allows fishing only where a rule for the property designates it, and bans it beside boat launches and from boat docks. The Sauvie Island ferry ramp falls under that ban. For Broughton Beach and Chinook Landing, no designating rule was found, so permission is unconfirmed. Metro's number is 503-797-1700. Blue Lake and Oxbow stay as they were on this point, because their Metro pages name fishing.
+- **Three Metro properties.** [Metro Code chapter 10.03](https://ecode360.com/49319860) allows fishing only where a rule for the property designates it, and bans it beside boat launches and from boat docks. The Sauvie Island ferry ramp falls under that ban. For Broughton Beach and Chinook Landing, no designating rule was found, so permission is unconfirmed. Metro's number is 503-797-1700. Blue Lake and Oxbow stay as they were on this point, because their Metro pages name fishing. The code was read on ecode360.com, because the PDF on Metro’s own site returned HTTP 404.
 - **Herman Creek lagoon.** The Port of Cascade Locks allows fishing only in areas it designates, and its page for the cove does not mention fishing.
 
 ## Corrected map points
 
-The review moved, added, or removed a parking or fishing point at 182 spots. It moved 77 parking points and 97 fishing points, added 21 and 13, and removed 3 and 37. A removed fishing point means that no dry, permitted place to stand is confirmed there. These corrections matter most to a visitor:
+The review moved, added, or removed a parking or fishing point at 182 spots. It moved 77 parking points and 97 fishing points, added 21 and 12, and removed 3 and 37. A removed fishing point means that no dry, permitted place to stand is confirmed there. These corrections matter most to a visitor:
 
 - **Bethany Lake:** the fishing point was in the lake behind reeds. It moved 279 meters to an open landing beside the path.
 - **Lewis and Clark on the Sandy:** the fishing point was in the river. The parking point was in a gravel lot that no source ties to the park. It moved 171 meters.
@@ -89,7 +101,7 @@ The review moved, added, or removed a parking or fishing point at 182 spots. It 
 
 Four names changed. Two paid docks on Black Lake lost the word "candidate." The Rainier beach is now "Rainier Riverfront Park beach," and Beaver Landing is now "Beaver Boat Ramp dock."
 
-For 206 river, tidal, and reservoir spots, the ledger's `checks.waterLevel` compares the ground with the December 21 water level. An available river or tidal spot has a stated height above the water or a named dock, pier, or wall that stays above it.
+For 219 of the 307 spots, the ledger's `checks.waterLevel` compares the ground with the December water level. Every available river or tidal spot on this list, and every available lake or pond on it that connects to a river, has a stated height above the water or a named dock, pier, or wall that stands above it.
 
 ## Closures and notices with dates
 
@@ -98,13 +110,18 @@ For 206 river, tidal, and reservoir spots, the ledger's `checks.waterLevel` comp
 - **Taidnapam and Mossyrock parks on Riffe Lake:** closed from December 20 through January 1.
 - **Sauvie Island Wildlife Area:** the Oak Island and Westside units are closed through April 15, and the Eastside Unit is closed through April 30.
 - **Hicks Lake, Summit Lake, and Horsethief Lake:** closed to fishing until April 24, 2027.
-- **Columbia near Sand Island:** closed to all fishing from January 1 through April 30. The rule booklet does not say whether this reaches the lagoon at Rooster Rock, and that listing tells visitors to ask the state first.
+- **Columbia near Sand Island:** closed to all fishing from January 1 through April 30. The rule booklet does not say whether this reaches the lagoon at Rooster Rock, and that listing tells visitors to ask the state first. If the state has not confirmed by December 30, the lagoon must turn off on January 1.
 - **Little White Salmon and White Salmon rivers:** the mapped reaches are closed to fishing through May 28, 2027.
 - **Klickitat River, three listed banks:** closed to salmon, trout, and steelhead through May 28, 2027.
 - **Goose Lake in Skamania County:** the Forest Service lists it as closed for the winter, with no reopening date.
 - **Upper Clackamas:** no fish may be kept. Trout must be released, and their season is closed until May 22.
 - **Upper Nehalem:** nothing may be kept from April 1 through May 21, and fishing is closed from September 1 through November 30.
-- **Grays, Toutle, and Salmon Creek:** closed from March 16 through May 28. The South Fork Toutle and the Elochoman are closed from March 16 through April 15.
+- **Lower Columbia salmon and steelhead:** closed from April 1 through May 15 at 12 listed banks that depend on them, and at Tanner Creek through June 15. Three of the Washington banks also close in September.
+- **Drano Lake:** closed on Wednesdays from April 14 through June 30.
+- **Skookumchuck Wildlife Area:** nothing may be kept from February 16 through March 31, and the river is closed from April 1 through May 28.
+- **North Fork Lewis at Merwin Hatchery:** closed in May and from November 1 through December 15.
+- **Necanicum, two banks:** nothing listed may be kept from April 1 through May 21.
+- **Grays, Toutle, Salmon Creek, and East Pond at Klineline:** closed from March 16 through May 28. The South Fork Toutle and the Elochoman are closed from March 16 through April 15.
 
 ## Rules, prospects, stocking, and scores
 
@@ -123,37 +140,40 @@ Visitor text at the reviewed spots no longer describes how the listing was edite
 
 ## Unresolved spots
 
-The ledger gives the open questions for each of the 134 spots. These two are available:
+The ledger gives the open questions for each of the 136 spots. These three are available:
 
-- **East Pond at Klineline:** Salmon Creek now flows through the pond, and it is unknown whether the pond rules or the creek rules apply. They differ from March 16.
-- **Covered Bridge on the Grays, north bank:** a September 17, 2026 news report gives the owner's permission. Only its opening lines can be read now.
+- **East Pond at Klineline:** Salmon Creek now flows through the pond, and it is unknown whether the pond rules or the creek rules apply. The listing uses the stricter creek closure from March 16 through May 28.
+- **Covered Bridge on the Grays, north bank:** a September 17, 2026 guest column in the local newspaper gives the owner's permission. Only its opening lines can be read now.
+- **Trojan Pond:** Portland General Electric keeps the pond and trails open all year with limited parking. It does not show where visitors may park while the entrance gate is closed. The Parks line at 503-464-8515 can answer that.
 
-The other 132 are unavailable:
+The other 133 are unavailable:
 
-- **Dry ground, until the river drops:** Marine Park, Tower Bridge, Wallace Bar, Rosburg, Rotary Riverside Park, Dalton Point, Chinook Landing, Dodge Park, both McIver banks, Barton, Carver, Cross Park, Feldheimer, Bonnie Lure, Eagle Fern, Riverside Park, Feyrer Park, Wagon Wheel Park, Willamette Park, Mary S. Young, Powers Marine, Elk Rock, Swiftshore, Fields Bridge, River Run, Maddax Woods, Burnside Park, Farmington, Eagle Landing, King City, 99W, Punchbowl Falls Park, Mayger, Clatskanie City Park, and Westport.
+- **Dry ground, until the river drops:** Marine Park, Tower Bridge, Haydu Park, Wallace Bar, Rosburg, Rotary Riverside Park, Dalton Point, Chinook Landing, Dodge Park, both McIver banks, Barton, Carver, Cross Park, Feldheimer, Bonnie Lure, Eagle Fern, Riverside Park, Feyrer Park, Wagon Wheel Park, Willamette Park, Mary S. Young, Powers Marine, Clackamette Cove, Elk Rock, Swiftshore, Fields Bridge, River Run, Maddax Woods, Burnside Park, Farmington, Eagle Landing, King City, 99W, Punchbowl Falls Park, Mayger, Clatskanie City Park, and Westport.
 - **Low lake:** Hagg Lake at Sain Creek, the Dam Overlook, and the Elks area, and the Taidnapam North trail on Riffe Lake.
 - **Club properties:** the member entrance, parking, and permitted bank are unknown at eight Oregon Fishing Club properties: Hartland Lake, the Clackamas, Eagle Creek #3, the Molalla, the Pudding, Twin Oaks Pond, Erickson Lakes and Pond, and Big Creek.
 - **Permission or terms from an operator or owner:** Felida Moorage, Red Barn, Camp Kalama, Mahaffey's, Lake Mayfield Resort, Columbus Park, Salmon Shores, Black Lake Grocery, Riverbend on the Nisqually, West Sunny Sands, Indian Springs, Zeek Creek, Coal Creek Slough, Beacon Rock moorage, Bingen Marina Park, Herman Creek, Sauvie Island ferry ramp, Broughton Beach, Sportcraft Landing, Boones Ferry Landing, Lower Millennium on Oswego Lake, and Cook Park.
-- **Legal parking:** Hog Island, Toledo First Street, Prichard's, Schaefer County Park, Satterlund, Ahlberg Park, Greenleaf Lake, the Drano Lake and Wind River county launches, Revenue Bridge, the two Memaloose banks and the Riverside Trail beach on the upper Clackamas, Good's Bridge, Oak Grove, Timber Road bridge, Pittsburg, Big Eddy on the Nehalem, Trojan Pond, and the Columbia Slough launches at Columbia Boulevard, Airport Way, Simpson Street, and the headwaters.
+- **Legal parking:** Hog Island, Toledo First Street, Prichard's, Schaefer County Park, Satterlund, Ahlberg Park, Greenleaf Lake, the Drano Lake and Wind River county launches, Revenue Bridge, the two Memaloose banks and the Riverside Trail beach on the upper Clackamas, Good's Bridge, Oak Grove, Timber Road bridge, Pittsburg, Big Eddy on the Nehalem, and the Columbia Slough launches at Columbia Boulevard, Airport Way, Simpson Street, and the headwaters.
 - **Public access:** Olequa Crossing, Avery Park, The Dalles Dam north shore, and Skamokawa Creek at Vista Park.
 - **A route to dry, open bank:** Vancouver Lake south launch, the Salmon Creek greenway, Kalama Falls Hatchery, Lions Pride Park, Abernathy Creek, Oakville, Fort Borst at the Chehalis, the Discovery Trail, Wilbur Parkins Park, Gate Road on the Black River, Kenneydell Park, Chambers Lake, Lake St. Clair east, the Lake Lawrence county shore, the Offutt Lake state ramp, upper Elochoman, the Deep River Oneida site, two Brooks Slough sites, Ashes Lake, three Klickitat banks, Big Cedars, Mirror Pond, Tucker Park, the Cedar Creek mouth, Oxbow's Coho shore, Tualatin Community Park, the Stark Street ramp, Scaponia Park, Smith and Bybee, and three Sauvie Island lakes.
 
 ## Sources that could not be read
 
-The ledger lists each of the 90 failed requests, its result, and the alternatives tried. The ones that affect a conclusion are:
+The ledger lists each of the 92 failed requests, its result, and the alternatives tried. The ones that affect a conclusion are:
 
 - Forest Service pages returned HTTP 403 to eight direct requests. Dated copies from a search service and other public pages supplied the closures and fees.
 - The Indian Springs Trout Farm website no longer resolves. No other source gives its fees or season.
-- The news report on the Covered Bridge owner's permission is behind a subscription.
+- The guest column on the Covered Bridge owner's permission is behind a subscription.
+- The Metro Code PDF on Metro's site returned HTTP 404. Chapter 10.03 was read on [ecode360.com](https://ecode360.com/49319860).
+- Tacoma Power's 2017 fact sheet on the Riffe Lake fishing bridge returned HTTP 404. A search result quoted it as saying the bridge would be hard to use at a low lake. Satellite images from fall 2026 show the river channel under the bridge.
 - The Port of Cascade Locks page for Blackberry Beach returned HTTP 404. Two other Port pages recommend the beach for fishing.
 - `oregonfishingclub.com` refused scripted requests. The test browser read its home, questions, map, and property pages on December 21.
 
 ## Shared availability proposal
 
-The [availability proposal](../../data/availability-proposals-2026-12-23.json) holds 104 records with the revisions read on December 22, when the global revision was 460. It covers every reviewed spot that has a saved shared record, including those with only new dates. The proposal takes the next free date because a file dated December 22 was already applied and the command accepts one file per date. Each record's own `checkedAt` gives the research date.
+The [availability proposal](../../data/availability-proposals-2026-12-23.json) holds 111 records with the revisions read on December 22, when the global revision was 460. It covers the 104 reviewed spots that have a saved shared record, including those with only new dates. The other seven come from the checks of every available spot: six turn a spot off, and one brings a review forward. The proposal takes the next free date because a file dated December 22 was already applied and the command accepts one file per date. Each record's own `checkedAt` gives the research date.
 
 One shared record was written during this review. The Hood River lower footbridge was paused at 1:51 a.m. Pacific on December 22, and its revision went from 2 to 3. The proposal holds the same record at revision 3.
 
-The other 203 reviewed spots have no saved shared record. Their results take effect when `data/spots.json` is deployed. Deep Lake is one of them and keeps the closure that pull request #21 published.
+The other 203 reviewed spots, and six of the 12 outside spots that turned off, have no saved shared record. Their results take effect when `data/spots.json` is deployed. Deep Lake is one of them and keeps the closure that pull request #21 published.
 
 Of the 145 earlier proposal records still open at the start of the audit, part 1 covered 38. This part covers the other 107: the proposal replaces 41, and the published file replaces 66.
