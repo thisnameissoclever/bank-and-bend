@@ -216,3 +216,10 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .status-note>p:first-child{margin-top:0!important}
 .status-note:not(:has(>b)){padding-top:9px}
 .maps-buttons button:disabled{justify-content:center}
+.detail-panel .detail-content{padding-bottom:0}.detail-content>:last-child,.journal-form>:last-child{margin-bottom:0}
+.detail-content .research-details{padding:12px 0;margin-top:16px}
+.detail-content .research-details+.research-details{margin-top:0}
+.detail-content .research-details :is(p,ul,li):last-child{margin-bottom:0}
+.detail-content .research-details:last-child,.detail-content .edit-comments{padding-bottom:0;margin-bottom:0}
+.detail-disclaimer{margin:0;padding:16px 24px 20px;color:#7f9287;font-size:10px;line-height:1.5}
+@media(max-width:760px){.detail-disclaimer{padding-left:18px;padding-right:18px}}
