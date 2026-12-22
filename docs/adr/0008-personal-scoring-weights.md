@@ -19,7 +19,7 @@ Today the owner's account sets one shared set of importance values for everyone.
 - The default weights are a copy of the owner's weights as they stand when this is built. From then on the owner's weights are his own custom weights, like anyone's.
 - The overall score is personal. Anything that compares an overall score with a threshold uses that person's weights.
 - A person without an account sees scores from the default weights.
-- Proposed, awaiting the owner's word: public research exports and research tools use the default weights.
+- Proposed, awaiting the owner's word: the downloadable research file, which the site serves at `/api/corpus` for the Research download and the research tools, carries an overall score for each spot. That score uses the default weights.
 - Undecided: whether the administrator can change the default weights later.
 
 ## Consequences

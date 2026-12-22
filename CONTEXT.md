@@ -22,9 +22,9 @@ _Avoid_: Note, personal note
 A signed-out person who posts a public comment under a typed name.
 _Avoid_: Anonymous user, visitor comment
 
-**Display name**:
-The name an account holder shows on their public comments.
-_Avoid_: Username, handle, account name
+**Username**:
+The unique public name an account holder shows on their comments. It starts as a generated name of two or three words.
+_Avoid_: Display name, handle, account name
 
 **Comment photo**:
 A photo attached to a comment, public or private with that comment.

@@ -20,14 +20,15 @@ Comments are stored in the project's Supabase database, with photos in Supabase 
 - A signed-out person posts public comments only. A signed-in person sees two side-by-side radio buttons under the comment box, "Public" (the default) and "Private".
 - A comment needs text, **or** one or more photos, **or** both. A photo alone is a complete comment.
 - Photos need an account. When a signed-out person tries to add a photo, the sign-up or log-in dialog opens. A photo is public or private with its comment.
-- A signed-out person types a name with each comment and is marked as a guest. A signed-in person chooses a display name and can change it on the settings page in the account menu.
+- A signed-out person types a name with each comment and is marked as a guest.
+- A signed-in person's comments show their username. Every account starts with a randomly generated username of two or three words, unique across accounts, with uniqueness checked and enforced. The person can change it on the settings page in the account menu. An email address is never shown to other people.
 - Comments are a flat list, newest first. Authors edit and delete their own comments. Anyone can report a comment.
 
 ## Existing notes
 
 Before this change each account keeps one private block of notes per spot. On 2026-12-22 every such note belonged to the owner's account.
 
-- The owner said his notes can be public. Proposed, awaiting his word: each note is split at its date lines into public comments under his display name, text before the first date line becomes one comment dated by the record's last update, and he reviews the result before it is published, because the notes were written as private.
+- The owner's notes become public comments under his username. Each note is split at its date lines, text before the first date line becomes one comment dated by the record's last update, and he reviews the result before it is published, because the notes were written as private.
 - Notes saved by any other account before the change become private comments.
 - The original notes are kept. Visit, rating, and last-visited entries stay as they are.
 

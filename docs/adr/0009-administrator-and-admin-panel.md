@@ -18,4 +18,4 @@ Public comments and accounts need moderation ([[0005-comments]](0005-comments.md
 
 - The availability editor on a spot's Overview tab exists today and is limited to the owner's account. It moves into the panel or is linked from it.
 - [[0008-personal-scoring-weights]](0008-personal-scoring-weights.md) covers the default weights.
-- Proposed, awaiting the owner's word: the admin panel exists only on the site.
+- The admin panel exists only on the site.

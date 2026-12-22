@@ -22,8 +22,8 @@ People can use the map and read research without an account. The owner wants the
 | iPhone app | Google, Apple, or email and password |
 | Site | Google, Apple, or email and password |
 
-- The owner asked for "username and password". Proposed, awaiting his word: the email address serves as the username, because the sign-in service has no separate username and adding one needs custom work.
-- The owner confirmed Google and Apple for the site. Proposed, awaiting his word: the site also offers a password, because the apps and the site share accounts.
+- People sign in with their email address and a password. The username is a separate public name shown on comments ([[0005-comments]](0005-comments.md)).
+- The site offers the same methods, because the apps and the site share accounts.
 - Apple requires a second, privacy-limited sign-in beside Google on iPhone, which Sign in with Apple provides. Google blocks its sign-in inside app web views, so the apps use the native Google and Apple sign-in flows.
 
 ## Onboarding and permissions
