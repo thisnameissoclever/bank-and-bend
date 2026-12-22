@@ -64,4 +64,4 @@ _Avoid_: Favorite alert
 
 **Confirmed delivery**:
 A stocking that a source reports as delivered.
-_Avoid_: Assumed delivery, planned stocking
+_Avoid_: Stocked, planned stocking

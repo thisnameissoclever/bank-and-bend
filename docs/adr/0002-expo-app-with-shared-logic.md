@@ -6,6 +6,10 @@ created: 2026-12-22
 updated: 2026-12-22
 sources:
   - code: app/api
+  - code: lib/model.ts
+  - code: lib/seasonality.ts
+  - code: lib/stocking.ts
+  - code: lib/travel.ts
 verified_at: a8295d0
 ---
 
