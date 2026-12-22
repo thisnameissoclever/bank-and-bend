@@ -49,13 +49,14 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   const items=new Map(itemsRef.current().map(i=>[i.id,i])),item=items.get(spot.id);
   const members=(id:string)=>groups.current.find(g=>g.id===id)?.memberIds.length??0;
   const others=groups.current.flatMap(g=>{const other=items.get(g.id);return g.id!==spot.id&&other?footprint(other,g.memberIds.length):[]});
-  const places=item?placePins(item,footprint(item,members(spot.id)),points,others):points.map(p=>({x:p.x,y:p.y,below:false}));
+  const places=placePins(item??null,item?footprint(item,members(spot.id)):[],points,others),base=item??pixel(spot);
   pins.current.forEach(({pin,point},i)=>{
    const {x,y,below}=places[i];
-   // A hanging pin stays anchored to the spot, so it moves with the marker while the map zooms.
+   // A pin moved off its point stays anchored to the spot, so it moves with the marker while the map zooms.
+   const moved=below||x!==points[i].x||y!==points[i].y,dx=Math.round(x-base.x),dy=Math.round(y-base.y);
    pin.element.classList.toggle('below',below);
-   pin.element.style.transform=below?`translate(calc(-50% + ${Math.round(x-item!.x)}px),${Math.round(y-item!.y)}px)`:'';
-   pin.setPosition(below?{lat:spot.lat,lng:spot.lng}:point);
+   pin.element.style.transform=below?`translate(calc(-50% + ${dx}px),${dy}px)`:moved?`translate(calc(-50% + ${dx}px),calc(-100% + ${dy}px))`:'';
+   pin.setPosition(moved?{lat:spot.lat,lng:spot.lng}:point);
   });
  };
  const [projected,setProjected]=useState(false),[fontsLoaded,setFontsLoaded]=useState(false);

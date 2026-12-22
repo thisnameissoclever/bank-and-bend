@@ -21,26 +21,58 @@ export type PinPlace={x:number;y:number;below:boolean};
 // pin is 32 px square, and its tip goes no higher than 27 px under the marker's center.
 const SELECTED_RADIUS=25,PIN_BODY=28,HANG=27,HANGING=32;
 const body=(p:Point):Box=>({left:p.x-PIN_BODY/2,top:p.y-PIN_BODY,right:p.x+PIN_BODY/2,bottom:p.y});
+const hangBody=(x:number,y:number):Box=>({left:x-HANGING/2,top:y,right:x+HANGING/2,bottom:y+HANGING});
+const pinBox=(p:PinPlace)=>p.below?hangBody(p.x,p.y):body(p);
+
+/**
+ * Two pins on points close together would overlap. The lower one turns its tip up under its own point, or else
+ * one of them steps aside or up, whichever keeps both off the marker.
+ */
+function separate(places:PinPlace[],own:Box[]){
+ const [first,second]=places,lower=first.y>second.y?first:second,upper=lower===first?second:first;
+ const fits=(moved:PinPlace,other:PinPlace)=>!overlaps([pinBox(moved)],[pinBox(other),...own],0);
+ const apart=PIN_BODY+1;
+ const moves:[PinPlace,PinPlace,PinPlace][]=[
+  [lower,{x:lower.x,y:lower.y,below:true},upper],
+  [lower,{x:upper.x-apart,y:lower.y,below:false},upper],[lower,{x:upper.x+apart,y:lower.y,below:false},upper],
+  [upper,{x:upper.x,y:lower.y-apart,below:false},lower],
+  [upper,{x:lower.x-apart,y:upper.y,below:false},lower],[upper,{x:lower.x+apart,y:upper.y,below:false},lower],
+ ];
+ const move=moves.find(([,moved,other])=>fits(moved,other));
+ if(move)Object.assign(move[0],move[1]);
+}
 
 /**
  * Where the selected spot's pins go. `footprintBoxes` is what that spot's marker draws. A pin that would cover
  * any of it from its point hangs below the marker instead, at its own x with its tip up, and on the point itself
- * when the point is low enough. Hanging pins that would collide spread in the order of their points, and shift
- * aside when that keeps another marker or pin readable.
+ * when the point is low enough. The two pins never overlap: two hanging pins spread in the order of their points,
+ * a hanging pin steps aside from one on its point, and either shifts when that keeps another marker readable.
  */
-export function placePins(marker:Point,footprintBoxes:Box[],points:Point[],others:Box[]):PinPlace[]{
+export function placePins(marker:Point|null,footprintBoxes:Box[],points:Point[],others:Box[]):PinPlace[]{
+ // A spot the filters hide has no marker to keep clear of.
+ if(!marker){
+  const places=points.map(p=>({x:p.x,y:p.y,below:false}));
+  if(places.length===2&&overlaps([body(places[0])],[body(places[1])],0))separate(places,[]);
+  return places;
+ }
  const {x,y}=marker;
  const own=[...footprintBoxes,{left:x-SELECTED_RADIUS,top:y-SELECTED_RADIUS,right:x+SELECTED_RADIUS,bottom:y+SELECTED_RADIUS}];
- const places=points.map(p=>overlaps([body(p)],own,0)?{x:p.x,y:Math.max(y+HANG,p.y),below:true}:{x:p.x,y:p.y,below:false});
- const hanging=places.filter(p=>p.below).sort((a,b)=>a.x-b.x);
+ const places:PinPlace[]=points.map(p=>overlaps([body(p)],own,0)?{x:p.x,y:Math.max(y+HANG,p.y),below:true}:{x:p.x,y:p.y,below:false});
+ const hanging=places.filter(p=>p.below).sort((a,b)=>a.x-b.x),onPoint=places.filter(p=>!p.below);
  if(hanging.length===2){
   const [left,right]=hanging,apart=HANGING+2;
   if(right.x-left.x<apart&&Math.abs(right.y-left.y)<HANGING){const middle=(left.x+right.x)/2;left.x=middle-apart/2;right.x=middle+apart/2;}
  }
- const blocked=[...others,...places.filter(p=>!p.below).map(body)];
- const covered=(shift:number)=>hanging.reduce((sum,p)=>sum+blocked.filter(b=>overlaps([{left:p.x+shift-HANGING/2,top:p.y,right:p.x+shift+HANGING/2,bottom:p.y+HANGING}],[b],0)).length,0);
- const shift=[0,-18,18].reduce((best,next)=>covered(next)<covered(best)?next:best);
- for(const p of hanging)p.x+=shift;
+ if(onPoint.length===2&&overlaps([body(onPoint[0])],[body(onPoint[1])],0))separate(places,own);
+ else{
+  const exact=onPoint.map(body);
+  // Shifts that clear a pin on its point, then the nearest of them that covers the fewest other markers.
+  const aside=hanging.flatMap(p=>exact.flatMap(e=>[e.left-HANGING/2-1-p.x,e.right+HANGING/2+1-p.x]));
+  const covered=(shift:number)=>hanging.reduce((sum,p)=>sum+[...others,...exact].filter(b=>overlaps([hangBody(p.x+shift,p.y)],[b],0)).length,0);
+  const shifts=[0,-18,18,...aside].filter(shift=>hanging.every(p=>!overlaps([hangBody(p.x+shift,p.y)],exact,0))).sort((a,b)=>Math.abs(a)-Math.abs(b));
+  const shift=shifts.reduce((best,next)=>covered(next)<covered(best)?next:best,shifts[0]??0);
+  for(const p of hanging)p.x+=shift;
+ }
  return places;
 }
 

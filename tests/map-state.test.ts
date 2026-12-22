@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readMapState,mergeMapState,shouldCenterSelection,mapSelection} from '../lib/map-state.ts';
+import {readMapState,mergeMapState,shouldCenterSelection,mapSelection,keepInspection} from '../lib/map-state.ts';
 test('map view and open detail survive refresh without storing location fixes',()=>{
  const saved=mergeMapState(null,{center:[45.618,-122.255],zoom:16.5,spotId:'washougal-county-line-hand-launch',tab:'sources',detailHidden:false});
  assert.deepEqual(readMapState(JSON.stringify(saved)),saved);
@@ -38,4 +38,12 @@ test('a filtered-out spot reaches the map only once Inspect parking & bank is pr
  assert.equal(mapSelection(open,visible,'a'),open);
  assert.equal(mapSelection(open,visible,'b'),null);
  assert.equal(mapSelection(null,visible,'a'),null);
+});
+test('an inspected spot is forgotten when the selection or the filters change',()=>{
+ const inspected={id:'a',filters:'washington'};
+ assert.equal(keepInspection(inspected,'a','washington'),inspected);
+ assert.equal(keepInspection(inspected,'b','washington'),null);
+ assert.equal(keepInspection(inspected,null,'washington'),null);
+ assert.equal(keepInspection(inspected,'a','oregon'),null);
+ assert.equal(keepInspection(null,'a','washington'),null);
 });

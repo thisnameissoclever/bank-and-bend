@@ -192,7 +192,7 @@ test('a hanging pin moves aside from another spot and from a pin on its point',(
  const other:Box={left:105,top:130,right:147,bottom:172};
  assert.deepEqual(pins([{x:100,y:100}],[other]),[hung(82,127)]);
  assert.deepEqual(pins([{x:100,y:100}],[{...other,left:40,right:82}]),[hung(100,127)]);
- assert.deepEqual(pins([{x:100,y:100},{x:122,y:160}]),[hung(82,127),on(122,160)]);
+ assert.deepEqual(pins([{x:100,y:100},{x:122,y:160}]),[hung(91,127),on(122,160)]);
 });
 test('a hanging pin keeps its place when nothing nearby is clear',()=>{
  assert.deepEqual(pins([{x:100,y:100}],[{left:0,top:100,right:200,bottom:200}]),[hung(100,127)]);
@@ -206,4 +206,36 @@ test('a new flag text of the same width, or new filters or stocking options, reg
  assert.deepEqual(after(reordered),['a'],'a road time only reorders');
  assert.deepEqual(after([{...items[1],flag:'8d'},items[0]]),['b'],'flag text');
  assert.deepEqual(after(reordered,{...view,filters:'{"state":["OR"]}'}),['b'],'filters or stocking options');
+});
+
+// The square each placed pin fills, as app/globals.css draws it.
+const filled=(pin:{x:number;y:number;below:boolean}):Box=>pin.below?{left:pin.x-16,top:pin.y,right:pin.x+16,bottom:pin.y+32}:{left:pin.x-14,top:pin.y-28,right:pin.x+14,bottom:pin.y};
+const meet=(a:Box,b:Box)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+test('a hanging fishing pin moves off a parking pin that stays on its point below it',()=>{
+ for(const gap of [53,60,70]){
+  const [parking,fishing]=pins([{x:100,y:100+gap},{x:100,y:100}]);
+  assert.deepEqual(parking,on(100,100+gap));
+  assert.ok(!meet(filled(parking),filled(fishing)),`parking ${gap} px below: ${JSON.stringify(fishing)}`);
+ }
+});
+test('pins of a spot the map has no marker for stay readable too',()=>{
+ assert.deepEqual(placePins(null,[],[{x:100,y:180},{x:40,y:100}],[]),[on(100,180),on(40,100)]);
+ const [parking,fishing]=placePins(null,[],[{x:100,y:100},{x:105,y:108}],[]);
+ assert.ok(!meet(filled(parking),filled(fishing)),JSON.stringify([parking,fishing]));
+});
+test('wherever the two points are, the pins never overlap and never cover the selected marker',()=>{
+ const spots:{x:number;y:number}[]=[];
+ for(let x=16;x<=226;x+=6)for(let y=34;y<=208;y+=6)spots.push({x,y});
+ for(const [members,flagWidth] of [[0,0],[0,33],[3,33],[12,0]]){
+  const own=leaderBoxes(members,flagWidth),circle={left:75,top:75,right:125,bottom:125},marker=[...own,circle];
+  let bad='';
+  for(const parking of spots){
+   for(const fishing of spots){
+    const [p,f]=placePins(chosen,own,[parking,fishing],[]).map(filled);
+    if(meet(p,f)||marker.some(box=>meet(p,box)||meet(f,box))){bad=JSON.stringify({members,flagWidth,parking,fishing,p,f});break}
+   }
+   if(bad)break;
+  }
+  assert.equal(bad,'');
+ }
 });

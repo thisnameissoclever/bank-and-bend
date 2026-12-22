@@ -85,3 +85,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-22: permission on public land
 
 - [[METHODOLOGY]](METHODOLOGY.md): bank fishing on public land counts as allowed when a search of the manager’s rules, notices, and pages finds nothing against it. A general rule that limits fishing to designated places does not turn a spot off when the manager promotes that site, or the one beside it, for fishing and no notice bars it.
+
+## 2026-12-22: Pins never overlap
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): the two access pins never overlap, and an inspection of a spot the filters hide ends when the selection or the filters change.

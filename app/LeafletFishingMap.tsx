@@ -26,15 +26,16 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
   const items=new Map(itemsRef.current().map(i=>[i.id,i])),item=items.get(spot.id);
   const members=(id:string)=>groups.current.find(g=>g.id===id)?.memberIds.length??0;
   const others=groups.current.flatMap(g=>{const other=items.get(g.id);return g.id!==spot.id&&other?footprint(other,g.memberIds.length):[]});
-  const places=item?placePins(item,footprint(item,members(spot.id)),points,others):points.map(p=>({x:p.x,y:p.y,below:false}));
+  const places=placePins(item??null,item?footprint(item,members(spot.id)):[],points,others),base=item??m.project([spot.lat,spot.lng],zoom);
   accessPins.current.forEach((pin,i)=>{
    const {x,y,below}=places[i];
-   // A hanging pin stays anchored to the spot, so it moves with the marker while the map zooms.
-   const dx=below?Math.round(x-item!.x):0,dy=below?Math.round(y-item!.y):0,placed=below?`${dx},${dy}`:'';
+   // A pin moved off its point stays anchored to the spot, so it moves with the marker while the map zooms.
+   const moved=below||x!==points[i].x||y!==points[i].y;
+   const dx=moved?Math.round(x-base.x):0,dy=moved?Math.round(y-base.y):0,placed=moved?`${below},${dx},${dy}`:'';
    if(placed===pin.placed)return;pin.placed=placed;
    const {kind}=pin;
-   pin.marker.setLatLng(below?[spot.lat,spot.lng]:pin.point);
-   pin.marker.setIcon(L.divIcon({className:'access-pin '+(kind==='P'?'parking':'fishing')+(below?' below':''),html:`<b>${kind}</b>`,iconSize:below?[32,32]:[28,28],iconAnchor:below?[16-dx,-dy]:[14,28],tooltipAnchor:below?[dx,dy+16]:[0,0]}));
+   pin.marker.setLatLng(moved?[spot.lat,spot.lng]:pin.point);
+   pin.marker.setIcon(L.divIcon({className:'access-pin '+(kind==='P'?'parking':'fishing')+(below?' below':''),html:`<b>${kind}</b>`,iconSize:below?[32,32]:[28,28],iconAnchor:below?[16-dx,-dy]:moved?[14-dx,28-dy]:[14,28],tooltipAnchor:below?[dx,dy+16]:moved?[dx,dy-14]:[0,0]}));
   });
  };
  const [fontsLoaded,setFontsLoaded]=useState(false);
@@ -42,7 +43,9 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
  useEffect(()=>{let cancelled=false;let observer:ResizeObserver|undefined;try{savedView.current=initialView??readMapState(localStorage.getItem(MAP_STATE_KEY))}catch{}import('leaflet').then(L=>{if(cancelled||!el.current)return;lib.current=L;initialLocationCentered.current=!!savedView.current.center||!!selectedRef.current;const m=L.map(el.current,{zoomControl:false,minZoom:6,maxZoom:19,zoomSnap:.5}).setView(savedView.current.center||REGION_CENTER,savedView.current.zoom??9);map.current=m;const persist=()=>{const point=m.getCenter();const center:[number,number]=[Number(point.lat.toFixed(6)),Number((((point.lng+180)%360+360)%360-180).toFixed(6))];try{localStorage.setItem(MAP_STATE_KEY,JSON.stringify(mergeMapState(localStorage.getItem(MAP_STATE_KEY),{center,zoom:m.getZoom()})))}catch{}};m.on('moveend zoomend',persist);m.on('dragstart zoomstart',()=>{initialLocationCentered.current=true});m.on('zoomstart',()=>{zooming.current=true});const settled=()=>{zooming.current=false;counting.current=false;draw.current();showPins()};m.on('zoomend',()=>{settled();const id=focusAfterZoom.current;focusAfterZoom.current=null;if(id)(m.getContainer().querySelector<HTMLElement>(`[data-spot="${id}"]`)??m.getContainer()).focus({preventScroll:true})});// Dragging stops a flight without a zoomend. A resize or an arrow key fires moveend while the flight goes on,
 // so wait two frames and settle only when the flight has drawn none and no zoom animation is running.
 let frames=0;m.on('move',event=>{if((event as {flyTo?:boolean}).flyTo)frames++});
-m.on('dragstart moveend',()=>{if(!zooming.current)return;const seen=frames;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cancelled||!zooming.current||frames!==seen||m.getPane('mapPane')!.classList.contains('leaflet-zoom-anim'))return;focusAfterZoom.current=null;settled()}))});L.control.zoom({position:'bottomright'}).addTo(m);L.control.scale({position:'bottomleft',imperial:true,metric:false}).addTo(m);markers.current=L.layerGroup().addTo(m);pins.current=L.layerGroup();observer=new ResizeObserver(()=>m.invalidateSize());observer.observe(el.current);setReady(true)}).catch(()=>setFailed(true));return()=>{cancelled=true;observer?.disconnect();map.current?.remove();map.current=null}} ,[]);
+const interrupted=()=>{if(!zooming.current)return;const seen=frames;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cancelled||!zooming.current||frames!==seen||m.getPane('mapPane')!.classList.contains('leaflet-zoom-anim'))return;focusAfterZoom.current=null;settled()}))};m.on('dragstart moveend',interrupted);
+// A two-finger tap stops a flight without firing either.
+L.DomEvent.on(m.getContainer(),'touchend touchcancel',interrupted);L.control.zoom({position:'bottomright'}).addTo(m);L.control.scale({position:'bottomleft',imperial:true,metric:false}).addTo(m);markers.current=L.layerGroup().addTo(m);pins.current=L.layerGroup();observer=new ResizeObserver(()=>m.invalidateSize());observer.observe(el.current);setReady(true)}).catch(()=>setFailed(true));return()=>{cancelled=true;observer?.disconnect();map.current?.remove();map.current=null}} ,[]);
  useEffect(()=>{
   if(!ready||!map.current||!lib.current)return;const L=lib.current,m=map.current;
   if(!origin){originMarker.current?.remove();originMarker.current=null;accuracyCircle.current?.remove();accuracyCircle.current=null;return;}

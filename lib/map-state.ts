@@ -12,6 +12,12 @@ export function readMapState(raw:string|null):MapState{
  }catch{return {};}
 }
 export function mergeMapState(raw:string|null,patch:MapState):MapState{return readMapState(JSON.stringify({...readMapState(raw),...patch}));}
+/** The spot whose pins Inspect parking & bank asked for, and the filters it was asked under. */
+export type Inspection={id:string;filters:string}|null;
+/** An inspection lasts until another spot is selected or the filters change. */
+export function keepInspection(inspection:Inspection,selectedId:string|null,filters:string):Inspection{
+ return inspection&&inspection.id===selectedId&&inspection.filters===filters?inspection:null;
+}
 /** The spot the map treats as selected. One the filters hide is left off until Inspect parking & bank is pressed for it. */
 export function mapSelection<T extends {id:string}>(selected:T|null,visible:{id:string}[],inspectedId:string|null):T|null{
  return selected&&(selected.id===inspectedId||visible.some(s=>s.id===selected.id))?selected:null;
