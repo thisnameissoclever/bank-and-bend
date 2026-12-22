@@ -2,11 +2,13 @@
 title: Research methodology
 type: guide
 created: 2026-12-19
-updated: 2026-12-21
+updated: 2026-12-22
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
   - code: scripts/research-sources.py
+  - code: lib/water-check.ts
+  - code: scripts/check-water-levels.ts
 verified_at: c5b0006
 ---
 
@@ -24,6 +26,7 @@ This is the working playbook for updating Bank & Bend data: checking stocking, f
 - [Look for new stocking information](#look-for-new-stocking-information)
 - [Check inactive spots for reactivation](#check-inactive-spots-for-reactivation)
 - [Check active spots for deactivation](#check-active-spots-for-deactivation)
+- [Check the place to stand against high water](#check-the-place-to-stand-against-high-water)
 - [Expand coverage](#expand-coverage)
 - [Checks before opening a pull request](#checks-before-opening-a-pull-request)
 
@@ -152,6 +155,7 @@ Candidates are all spots whose effective availability is inactive. Start with th
    - No other closure applies: scheduled closures, emergency rules, and the facility's own season.
    - Fishing is legal at that bank today.
    - Parking is still legal, and any fee or pass is current.
+   - On connected water, the [high-water check](#check-the-place-to-stand-against-high-water) passes.
 4. If the audit was the obstacle, correct `accessAudit` in `data/spots.json` and publish it first. The site rejects an active shared record while the published audit is unsupported.
 5. Write the availability record with `active: true`, a reason that states the evidence, `checkedAt`, `nextReviewAt`, and `sourceUrls`. Remove an obsolete `inactiveFrom`. Keep future scheduled closures. Fill `waterSpeed` if it is empty, because an active spot needs exactly one value (tested).
 6. Update the record in `data/spots.json`. If the spot also has a saved shared record, add it to a dated proposal with its expected revision. The saved record governs the live site until the proposal is applied. See [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal).
@@ -172,6 +176,27 @@ Candidates are all active spots. Start with those whose `nextReviewAt` is due, f
 
 A spot with a saved shared record needs the same two-part change as a reactivation: the file record and a proposal entry.
 
+## Check the place to stand against high water
+
+`scripts/check-water-levels.ts` compares each place to stand with the highest water expected there. `data/water-checks.json` holds the inputs and the results. The script computes every margin, so never type one.
+
+It covers every available spot on connected water: a river, tidal water, a slough, or a dam-controlled lake, and any lake, pond, or cove whose level high water in one of those can change. Decide by the connection, whatever `waterType` says. An available spot that is left out needs its reason in `notConnected`. When a larger flood could reach it, give the entry a `through` date no later than the end of the forecast the reason relies on, and review the spot by then.
+
+| Part | Rule |
+| --- | --- |
+| Ground | The lowest lidar survey from the last 20 years at the fishing point. A survey that shows water there, as a flat ring at the lowest height nearby, is rejected. Where the bank was rebuilt or the riverbed shifted, `rebuilt` leaves out the surveys from before the change. |
+| Water | The highest of the last 7 days of readings, the whole forecast, and the predicted tide plus the current surge. A reservoir uses the operator's stated maximum. Where two gauges bracket a bank, the higher one counts. |
+| Water with no gauge | The lidar water surface plus the largest rise at the comparable gauges named in the entry. The rise starts from the lowest stage since at least early September. If the river is more than 30 meters from the point, `riverAt` gives a place in the river. |
+| Lake or pond beside a river | `ownSurface` adds the highest level any survey shows for the lake or pond, because it can stand above the river. |
+| Margin | 2 feet with a gauge on the same reach. 3 feet where the level comes from another reach or river, or where the river falls more than 2 feet or passes a dam, weir, or falls before the gauge. |
+| Floating dock | The shore end or the gangway top must pass, because people have to reach the dock. |
+| Fixed pier | Its deck height must pass, or a dated image must show it usable at higher water. |
+| Missing reading, survey, or datum | The result is unknown, which never counts as a pass. |
+
+When a spot falls short, try once to move the point to higher ground on the same public bank, within about 15 meters. Confirm on an image that the new point is open, dry, reachable, and still fishable. Note the reason for a longer move in the spot's log. Otherwise turn the spot off with the reason that no place to stand is confirmed above high water. Remove the point only when it is wrong at normal levels.
+
+A result is valid through the end of the forecast. The spot's `nextReviewAt` cannot be later than that date, or than the `through` date of its `notConnected` entry. A test enforces these rules.
+
 ## Expand coverage
 
 There are two modes. [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps/SKILL.md) looks for omitted accesses inside the current envelope. [`expand-fishing-area`](../.agents/skills/expand-fishing-area/SKILL.md) changes or extends the search area and needs the owner to confirm the area first.
@@ -180,7 +205,7 @@ There are two modes. [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps
 2. Build the candidate inventory from the [coverage sources](SOURCES.md#inventories-for-finding-places). List the counties, corridors, and inventories you plan to search, then record the result of each search, including zero results. Every boat launch is a lead.
 3. Remove duplicates. Compare each candidate with `data/spots.json` and with earlier decisions in `data/coverage-audit.json`. [Avoiding duplicates](DATA-MODEL.md#avoiding-duplicates) gives the comparison.
 4. Decide eligibility with [Coverage](COVERAGE.md#how-to-decide-inclusion): a distinct shore fishery, in scope, with an accepted species and lawful entry.
-5. Gather the fields in [Adding a spot](DATA-MODEL.md#adding-a-spot). Use `null` and a stated gap where evidence is missing. Never guess a pin.
+5. Gather the fields in [Adding a spot](DATA-MODEL.md#adding-a-spot). Use `null` and a stated gap where evidence is missing. Never guess a pin. On connected water, run the [high-water check](#check-the-place-to-stand-against-high-water).
 6. Decide map inclusion, availability, and each directions button separately. A place with an open access question goes on the map as an inactive general-area listing.
 7. Record a decision and reason for every candidate, including the ones you leave off.
 8. Run a second, independent search of the same area and reconcile it with the first.
@@ -202,7 +227,7 @@ After they pass, end the commit subject with `[skip ci]`. That skips the hosted 
 While iterating on data, the tests that read `data/spots.json` run faster alone:
 
 ```sh
-node --experimental-strip-types --test tests/model.test.ts tests/access-navigation.test.ts tests/stocking.test.ts tests/paid-fishing.test.ts tests/public-research.test.ts tests/travel.test.ts tests/route-loader.test.ts
+node --experimental-strip-types --test tests/model.test.ts tests/access-navigation.test.ts tests/stocking.test.ts tests/paid-fishing.test.ts tests/public-research.test.ts tests/travel.test.ts tests/route-loader.test.ts tests/water-check.test.ts
 ```
 
 The tests check structure. Check these by hand:

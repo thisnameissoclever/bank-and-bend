@@ -2,7 +2,7 @@
 title: Spot records and research files
 type: reference
 created: 2026-12-19
-updated: 2026-12-21
+updated: 2026-12-22
 sources:
   - code: lib/model.ts
   - code: lib/availability.ts
@@ -38,6 +38,7 @@ What a record in `data/spots.json` holds, which values the app accepts, how date
 | `data/spots.json` | Every access record. An array of spot objects. |
 | `data/coverage-audit.json` | The running ledger of coverage candidates and decisions. |
 | `data/access-audit.json` | Summaries and corrections from access reviews. |
+| `data/water-checks.json` | Gauges, ground heights, and results for the [high-water check](UPDATE-PROTOCOL.md#high-water-check). |
 | `data/*-YYYY-MM-DD.json` | Dated ledgers: what one review checked, found, and proposed. |
 | `docs/research/YYYY-MM-DD-*.md` | The written report for a review. |
 | `lib/corpus-date.ts` | `CORPUS_DATE`, the research date shown in the app. Set it to the date of each published research update. |

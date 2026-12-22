@@ -37,3 +37,8 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-21: second proposal file on one date
 
 - [[DATA-MODEL]](DATA-MODEL.md): a run that needs a second availability proposal on one date names its file with the next free date.
+
+## 2026-12-22: high-water check
+
+- [[METHODOLOGY]](METHODOLOGY.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md): `scripts/check-water-levels.ts` now compares every place to stand on connected water with the highest water expected. A spot stays available only with a passing result, and its review date cannot pass the end of the forecast. A lake or pond beside a river also uses its own highest surveyed level, and a reason for leaving a spot out can end on a date.
+- [[DATA-MODEL]](DATA-MODEL.md): lists `data/water-checks.json`.
