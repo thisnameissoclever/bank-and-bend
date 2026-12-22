@@ -2,7 +2,7 @@
   "applied": false,
   "checkedAt": "2026-12-21",
   "baseGlobalRevision": 352,
-  "pendingNote": "Pending: the 3 records marked applied false. The other 66 are applied and match the live records.",
+  "pendingNote": "Pending: the 4 records marked applied false. The other 66 are applied and match the live records.",
   "records": [
     {
       "spotId": "ashes-lake-culvert-bank",
@@ -488,6 +488,23 @@
           "https://clark.wa.gov/public-works/salmon-creek-regional-park/klineline-pond",
           "https://clark.wa.gov/public-works/fishing",
           "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        ]
+      }
+    },
+    {
+      "spotId": "lacamas-lake-heritage-park",
+      "expectedRevision": 7,
+      "applied": false,
+      "previousReason": "Camas's Lacamas Lake drawdown notice stays posted without a dated refill-completion notice confirming normal bank access and waterline at Heritage Park.",
+      "evidence": "Wording, plus the refill timing from the City of Camas drawdown notice, reread December 21. Status, dates, and sources are the saved ones.",
+      "availability": {
+        "active": false,
+        "reason": "Camas lowered Lacamas Lake about six feet for dam inspection and repairs. The lake refills after that work is finished, which the city expects to take several weeks, depending on rainfall. The city has not announced that the lake is back to its normal level, and footing between the usual bank and the lowered water is unconfirmed.",
+        "checkedAt": "2026-12-16",
+        "nextReviewAt": "2027-01-15",
+        "sourceUrls": [
+          "https://www.cityofcamas.us/publicworks/page/lacamas-lake-drawdown-scheduled-sept-21",
+          "https://clark.wa.gov/public-works/lacamas-regional-park"
         ]
       }
     },
