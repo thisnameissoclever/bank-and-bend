@@ -37,7 +37,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
  const markers=useRef(new Map<string,Pin>()),pins=useRef<{pin:Pin;point:google.maps.LatLngLiteral}[]>([]),groups=useRef<MarkerGroup[]>([]),location=useRef<Pin|null>(null),accuracy=useRef<google.maps.Circle|null>(null);
  const callback=useRef(onSelect),latest=useRef(props),saved=useRef<MapState>({}),lastSelection=useRef<string|null|undefined>(undefined),positioned=useRef(false);
  const counts=useRef(new Map<string,{pin:Pin;activate:(event:MouseEvent)=>void}>()),projector=useRef<google.maps.OverlayView|null>(null),grouper=useRef(createGrouper()),flags=useRef(createFlagMeasure());
- const drawnZoom=useRef<number|undefined>(undefined),zooming=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{});
+ const drawnZoom=useRef<number|undefined>(undefined),zooming=useRef(false),counting=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{});
  const itemsRef=useRef<(ids?:string[])=>MarkerItem[]>(()=>[]);
  // Shows the selected spot's pins from zoom 12, and hangs any that would cover its marker just below it.
  const showPins=()=>{
@@ -81,7 +81,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    class Projector extends google.maps.OverlayView{onAdd(){}draw(){setProjected(true)}onRemove(){}}
    projector.current=new Projector();projector.current.setMap(m);
    listeners.push(m.addListener('zoom_changed',()=>{zooming.current=true}),m.addListener('idle',()=>{
-    zooming.current=false;
+    zooming.current=false;counting.current=false;
     if(m.getZoom()!==drawnZoom.current)draw.current();
     showPins();
     const id=focusAfterZoom.current;focusAfterZoom.current=null;
@@ -111,7 +111,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    const {s,score,visited,stock}=entries.get(id)!;
    const name=`${s.name}${s.paidFishing?', paid fishing':''}${availabilityFor(s).active?'':' (unavailable)'}, fit ${formatScore(score)} out of 10${stock?', '+stock.label:''}`;
    let pin=markers.current.get(s.id);
-   if(!pin){pin=createPin(m,{lat:s.lat,lng:s.lng},'fit-marker',name,()=>callback.current(s.id));markers.current.set(s.id,pin)}
+   if(!pin){pin=createPin(m,{lat:s.lat,lng:s.lng},'fit-marker',name,()=>{if(!counting.current)callback.current(s.id)});markers.current.set(s.id,pin)}
    else{if(!pin.getMap())pin.setMap(m);pin.setPosition({lat:s.lat,lng:s.lng})}
    const button=pin.element;button.title=name;button.setAttribute('aria-label',name);button.setAttribute('aria-pressed',String(s.id===selected?.id));
    button.className='google-pin fit-marker'+(stocking?' has-stocking':'')+(s.id===selected?.id?' is-selected':'')+(!availabilityFor(s).active?' inactive-marker':'');
@@ -128,6 +128,8 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
     const center=current.fromDivPixelToLatLng(new google.maps.Point(next.x,next.y))!;
     // detail is 0 when a keyboard or a screen reader activated the button.
     focusAfterZoom.current=event.detail===0?id:null;zooming.current=true;positioned.current=true;
+    // The second tap of a double tap lands on a marker sliding past, so markers wait for the zoom to end.
+    counting.current=true;
     m.setZoom(next.zoom);m.setCenter(center);
    };
    let entry=counts.current.get(id);

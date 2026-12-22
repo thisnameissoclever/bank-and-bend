@@ -13,7 +13,7 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
  const el=useRef<HTMLDivElement>(null),map=useRef<Leaflet.Map|null>(null),lib=useRef<typeof Leaflet|null>(null),markers=useRef<Leaflet.LayerGroup|null>(null),pins=useRef<Leaflet.LayerGroup|null>(null),tiles=useRef<Leaflet.GridLayer|null>(null),callback=useRef(onSelect),originMarker=useRef<Leaflet.Marker|null>(null),accuracyCircle=useRef<Leaflet.Circle|null>(null),initialLocationCentered=useRef(false);
  const savedView=useRef<MapState>({}),lastSelection=useRef<string|null|undefined>(undefined),selectedRef=useRef(selected);selectedRef.current=selected;
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[fallback,setFallback]=useState(false),[loading,setLoading]=useState(false);callback.current=onSelect;
- const grouper=useRef(createGrouper()),flags=useRef(createFlagMeasure()),drawn=useRef(''),zooming=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{});
+ const grouper=useRef(createGrouper()),flags=useRef(createFlagMeasure()),drawn=useRef(''),zooming=useRef(false),counting=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{});
  // World pixels at a zoom, unrounded, so the grouping a fit predicts is the grouping drawn.
  const itemsRef=useRef<(ids?:string[])=>MarkerItem[]>(()=>[]);
  // The selected spot's pins, and what else is drawn, so a pin under the marker can hang clear of it.
@@ -39,7 +39,7 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
  };
  const [fontsLoaded,setFontsLoaded]=useState(false);
  useEffect(()=>{let cancelled=false;void document.fonts.ready.then(()=>{if(!cancelled){flags.current.clear();setFontsLoaded(true)}});return()=>{cancelled=true}},[]);
- useEffect(()=>{let cancelled=false;let observer:ResizeObserver|undefined;try{savedView.current=initialView??readMapState(localStorage.getItem(MAP_STATE_KEY))}catch{}import('leaflet').then(L=>{if(cancelled||!el.current)return;lib.current=L;initialLocationCentered.current=!!savedView.current.center||!!selectedRef.current;const m=L.map(el.current,{zoomControl:false,minZoom:6,maxZoom:19,zoomSnap:.5}).setView(savedView.current.center||REGION_CENTER,savedView.current.zoom??9);map.current=m;const persist=()=>{const point=m.getCenter();const center:[number,number]=[Number(point.lat.toFixed(6)),Number((((point.lng+180)%360+360)%360-180).toFixed(6))];try{localStorage.setItem(MAP_STATE_KEY,JSON.stringify(mergeMapState(localStorage.getItem(MAP_STATE_KEY),{center,zoom:m.getZoom()})))}catch{}};m.on('moveend zoomend',persist);m.on('dragstart zoomstart',()=>{initialLocationCentered.current=true});m.on('zoomstart',()=>{zooming.current=true});const settled=()=>{zooming.current=false;draw.current();showPins()};m.on('zoomend',()=>{settled();const id=focusAfterZoom.current;focusAfterZoom.current=null;if(id)(m.getContainer().querySelector<HTMLElement>(`[data-spot="${id}"]`)??m.getContainer()).focus({preventScroll:true})});// Dragging stops a flight without a zoomend. A resize or an arrow key fires moveend while the flight goes on,
+ useEffect(()=>{let cancelled=false;let observer:ResizeObserver|undefined;try{savedView.current=initialView??readMapState(localStorage.getItem(MAP_STATE_KEY))}catch{}import('leaflet').then(L=>{if(cancelled||!el.current)return;lib.current=L;initialLocationCentered.current=!!savedView.current.center||!!selectedRef.current;const m=L.map(el.current,{zoomControl:false,minZoom:6,maxZoom:19,zoomSnap:.5}).setView(savedView.current.center||REGION_CENTER,savedView.current.zoom??9);map.current=m;const persist=()=>{const point=m.getCenter();const center:[number,number]=[Number(point.lat.toFixed(6)),Number((((point.lng+180)%360+360)%360-180).toFixed(6))];try{localStorage.setItem(MAP_STATE_KEY,JSON.stringify(mergeMapState(localStorage.getItem(MAP_STATE_KEY),{center,zoom:m.getZoom()})))}catch{}};m.on('moveend zoomend',persist);m.on('dragstart zoomstart',()=>{initialLocationCentered.current=true});m.on('zoomstart',()=>{zooming.current=true});const settled=()=>{zooming.current=false;counting.current=false;draw.current();showPins()};m.on('zoomend',()=>{settled();const id=focusAfterZoom.current;focusAfterZoom.current=null;if(id)(m.getContainer().querySelector<HTMLElement>(`[data-spot="${id}"]`)??m.getContainer()).focus({preventScroll:true})});// Dragging stops a flight without a zoomend. A resize or an arrow key fires moveend while the flight goes on,
 // so wait two frames and settle only when the flight has drawn none and no zoom animation is running.
 let frames=0;m.on('move',event=>{if((event as {flyTo?:boolean}).flyTo)frames++});
 m.on('dragstart moveend',()=>{if(!zooming.current)return;const seen=frames;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cancelled||!zooming.current||frames!==seen||m.getPane('mapPane')!.classList.contains('leaflet-zoom-anim'))return;focusAfterZoom.current=null;settled()}))});L.control.zoom({position:'bottomright'}).addTo(m);L.control.scale({position:'bottomleft',imperial:true,metric:false}).addTo(m);markers.current=L.layerGroup().addTo(m);pins.current=L.layerGroup();observer=new ResizeObserver(()=>m.invalidateSize());observer.observe(el.current);setReady(true)}).catch(()=>setFailed(true));return()=>{cancelled=true;observer?.disconnect();map.current?.remove();map.current=null}} ,[]);
@@ -88,7 +88,7 @@ m.on('dragstart moveend',()=>{if(!zooming.current)return;const seen=frames;reque
   for(const view of views){
    const zIndexOffset=view.selected?1000:0;
    const marker=L.marker(view.point,{icon:L.divIcon({className:view.className,html:view.html,iconSize:[42,42],iconAnchor:[21,21]}),title:view.title,alt:view.name,zIndexOffset});
-   const tip=document.createElement('span');tip.textContent=view.name;marker.bindTooltip(tip,{direction:'top',offset:[0,-18]}).on('click',()=>callback.current(view.id)).addTo(group);
+   const tip=document.createElement('span');tip.textContent=view.name;marker.bindTooltip(tip,{direction:'top',offset:[0,-18]}).on('click',()=>{if(!counting.current)callback.current(view.id)}).addTo(group);
    marker.getElement()!.dataset.spot=view.id;
    const count=view.memberIds.length;if(!count)continue;
    // A separate marker, because a button cannot sit inside the leader's button.
@@ -100,6 +100,8 @@ m.on('dragstart moveend',()=>{if(!zooming.current)return;const seen=frames;reque
     const next=groupView(itemsRef.current([view.id,...view.memberIds]),{zoom:m.getZoom(),width:size.x,height:size.y,obstacles:mapObstacles(m.getContainer()),snap:.5,minZoom:m.getMinZoom()});
     // detail is 0 when a keyboard or a screen reader activated the button.
     focusAfterZoom.current=event.detail===0?view.id:null;zooming.current=true;
+    // The second tap of a double tap lands on a marker sliding past, so markers wait for the zoom to end.
+    counting.current=true;
     m.setView(m.unproject([next.x,next.y],m.getZoom()),next.zoom);
    });
    button.addEventListener('dblclick',event=>{event.stopPropagation();event.preventDefault()});
