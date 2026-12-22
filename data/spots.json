@@ -2450,7 +2450,7 @@
       "active": true,
       "reason": "Lewis County lists the park and the pond open year-round for day use, and no closure notice was found. If the southwest lot gate is closed, use the gravel lot on Ray Road.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://lewiscountywa.gov/departments/parks-recreation/parks-venues/",
         "https://lewiscountywa.gov/departments/facilities/parks/",
@@ -2906,7 +2906,15 @@
         "title": "Highest level allowed: Mayfield Lake",
         "url": "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 428.5 feet NAVD88 through January 19, 2027. The lowest recent lidar survey puts the ground at 431.1 feet.",
+        "supports": "The water here can reach about 428.5 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 431.1 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -2934,7 +2942,8 @@
         "mayfield-ike-kinswa-audit-additional-0",
         "mayfield-ike-kinswa-audit-aerial",
         "aerial-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -3687,7 +3696,15 @@
         "title": "River gauge: Cowlitz at Castle Rock",
         "url": "https://water.noaa.gov/gauges/casw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 115.2 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 119.2 feet.",
+        "supports": "The water here can reach about 115.2 feet elevation through December 29, estimated from the rise on the Cowlitz at Castle Rock.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 119.2 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -3717,7 +3734,8 @@
         "cowlitz-mission-bar-audit-aerial",
         "aerial-20261221",
         "usgs-elevation-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -5384,7 +5402,7 @@
       "active": true,
       "reason": "The City of Vernonia lists year-round fishing at the lake. Buy the $5 daily parking pass at the fee station, park beside the water, and walk to the dock. The winter closure covers camping only.",
       "checkedAt": "2026-12-22",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://www.vernonia-or.gov/departments/parks/",
         "https://myodfw.com/articles/easy-angling-northwest-zone",
@@ -5845,24 +5863,33 @@
       },
       {
         "id": "water-check-20261222",
-        "title": "River gauge: Columbia at Kalama",
-        "url": "https://water.noaa.gov/gauges/klmw1",
-        "kind": "agency",
-        "supports": "The water at this bank can reach about 13.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 16.4 feet.",
+        "title": "Oregon water height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "The highest surveyed level of this pond is about 14.2 feet elevation.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 19.1 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
     "fishing": {
-      "lat": 46.036465,
+      "lat": 46.036519,
       "lng": -122.891774,
-      "label": "Grass bank beside the Trojan Park fishing dock",
+      "label": "Grass slope above the Trojan Park fishing dock",
       "confidence": "Matched to the park map and aerial imagery",
-      "notes": "Open grass between the path and the pond, beside a small dock. Walk down to the dock or the shore when the pond is at its usual level.",
+      "notes": "Open grass above the path, uphill from a small dock. Walk down to the dock or the shore when the pond is at its usual level.",
       "sourceIds": [
         "aerial-20261221",
         "manager-20261221",
         "park-map-20261222",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -5918,7 +5945,7 @@
       "2026-12-16 stocking review: Rechecked Trojan Pond across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
       "2026-12-22: PGE’s park map marks the fishing dock, so the fishing point is on it. PGE says the pond and trails are open all year with limited parking. It does not show where to park while the entrance gate is closed, so no parking point is mapped. ODFW’s schedule is unchanged.",
-      "2026-12-22: Moved the fishing point about 21 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 16.4 feet NAVD88, 3.4 feet above the highest water expected through December 29."
+      "2026-12-22: Moved the fishing point about 26 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 19.1 feet NAVD88, 4.9 feet above the highest water expected through December 29. The move is longer than the usual 15 meters because the nearer open ground is too low."
     ],
     "ratingBasis": "Subjective fit estimate for bank fishing, assessed 2026-10-24. Reasons are interpretations to reconsider on every update, not objective facts.",
     "updateProtocol": "Re-open owner access notices, regulations, emergency changes, stocking delivery evidence and advisories. Look for at least one additional relevant source type, compare conflicting evidence, and reconsider every score rather than carrying reasoning forward as fact.",
@@ -9030,7 +9057,7 @@
       "active": true,
       "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://wdfw.wa.gov/places-to-go/water-access-sites/kress-lake-429",
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/kress-lake",
@@ -11328,7 +11355,15 @@
         "title": "River gauge: East Fork Lewis near Heisson",
         "url": "https://water.noaa.gov/gauges/hssw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 49.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 47.2 feet.",
+        "supports": "The water here can reach about 49.9 feet elevation through December 29, estimated from the rise on the East Fork Lewis near Heisson.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 47.2 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -14681,7 +14716,15 @@
         "title": "River gauge: Sandy below the Bull Run River",
         "url": "https://water.noaa.gov/gauges/sndo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 48.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 52.2 feet.",
+        "supports": "The water here can reach about 48.0 feet elevation through December 29, estimated from the rise on the Sandy below the Bull Run River.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 52.2 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -14710,7 +14753,8 @@
         "audit-county-boundary",
         "audit-aerial-20261028",
         "audit-aerial-20261028-1",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -19405,6 +19449,22 @@
         "kind": "stocking schedule",
         "supports": "2027 plans for Benson Lake: 1,500 legal-size rainbow trout in the week of March 29, 1,500 in the week of April 12, and 400 trophy trout in the week of May 31.",
         "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "water-check-20261222",
+        "title": "USGS water height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "The highest surveyed level of this lake is about 29.7 feet elevation.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 33.1 feet elevation.",
+        "checkedAt": "2026-12-22"
       }
     ],
     "parking": {
@@ -19422,18 +19482,20 @@
       ]
     },
     "fishing": {
-      "lat": 45.577082,
+      "lat": 45.576988,
       "lng": -122.126516,
-      "label": "Grass and sand point on the west shore",
+      "label": "Open ground behind the west shore point",
       "confidence": "supported",
-      "notes": "Fish from the open point between the trees. Give swimmers and paddlers room in summer.",
+      "notes": "Stand on the open ground between the trees when the lake is high. Fish from the tip of the point at its usual level. Give swimmers and paddlers room in summer.",
       "sourceIds": [
         "aerial-20261222",
         "aerial-clarity-20261222",
         "benson-park-20261222",
         "marine-board-20261222",
         "odfw-guide-20261222",
-        "ground-20261222"
+        "ground-20261222",
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -19487,7 +19549,8 @@
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Benson Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-12 stocking review. Added 2 future stocking windows from the matched ODFW named-water schedule. Earlier events retain their recorded status.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
-      "2026-12-22: Read the State Parks, Marine Board, ODFW guide, rule, and stocking pages. The saved fishing spot sat about 12 m inland behind trees, so it moved to an open point on the shore, and parking moved into a marked stall."
+      "2026-12-22: Read the State Parks, Marine Board, ODFW guide, rule, and stocking pages. The saved fishing spot sat about 12 m inland behind trees, so it moved to an open point on the shore, and parking moved into a marked stall.",
+      "2026-12-22: Moved the fishing point about 11 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 33.1 feet NAVD88, 3.4 feet above the highest water expected through December 29."
     ],
     "overallReason": "Established spring trout stocking, accepted crappie and several accessible west-bank openings give Benson good conventional bank-fishing potential. Ordinary hatchery trout are the most dependable useful-size target during the stocked season. Several west-bank openings give room to move away from an occupied spot. The best easy openings can fill during group outings.",
     "seasonalCheckedAt": "2026-10-26",
@@ -19548,7 +19611,7 @@
       "findings": [
         "State Parks lists the lake for fishing and posts no closure of the lot or the shore.",
         "The parking spot is a marked stall on the lake side of the lot.",
-        "The fishing spot is an open grass and sand point about 40 m from the lot.",
+        "The fishing spot is open ground behind a grass and sand point, about 30 m from the lot.",
         "The railway south of the park is outside this walk."
       ]
     },
@@ -19985,6 +20048,22 @@
         "kind": "stocking schedule",
         "supports": "One 2027 plan names Hartman Pond, also called Wahkeena Lake: 400 trophy rainbow trout in the week of May 31.",
         "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "water-check-20261222",
+        "title": "Oregon water height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_SURFACE_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "The highest surveyed level of this pond is about 32.5 feet elevation.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon surface height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_SURFACE_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Height surveys put the deck at 33.8 feet elevation.",
+        "checkedAt": "2026-12-22"
       }
     ],
     "parking": {
@@ -20037,8 +20116,8 @@
     },
     "accessNotes": "Enter from eastbound I-84 at exit 30. A day-use permit is required. The paved path from the lot to the dock crosses no highway or railroad. Restrooms are closed until May 1.",
     "currentStatus": {
-      "label": "Open",
-      "summary": "Oregon State Parks lists an accessible fishing dock here, reached by a paved path from the Benson parking lot, and the park is open. Enter from eastbound I-84 at exit 30 and buy a day-use permit. The restrooms are closed until May 1. When the pond is low, the water under the dock is shallow.",
+      "label": "Unavailable",
+      "summary": "The dock stands only about 1 foot above the pond’s highest surveyed level. No place to stand is confirmed above high water. The park is open.",
       "checkedAt": "2026-12-22"
     },
     "retentionNotes": "An Oregon license is required. The pond is open all year. Daily limits are five trout at least 8 inches long, one bass, and ten crappie. Warmwater fish have no minimum length here.",
@@ -20046,7 +20125,8 @@
     "crowdNotes": "The dock is a small shared platform. Trees and side vegetation screen part of the approach, and other pond anglers can see you. A few shore openings nearby give another place to stand when the dock is busy.",
     "unknowns": [
       "Current smallmouth, crappie, and perch sizes.",
-      "How shallow the water is beside the dock today."
+      "How shallow the water is beside the dock today.",
+      "Whether any open, public place to stand here stays dry at high water."
     ],
     "researchLog": [
       "2026-10-24: Added the Marine Board's October 21 access report to resolve conflicting seasonal information.",
@@ -20072,7 +20152,8 @@
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Hartman Pond (Wahkeena Lake), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-16 stocking review: Rechecked Hartman Pond (Wahkeena Lake) across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
-      "2026-12-22: Read the State Parks, Marine Board, ODFW guide, rule, and stocking pages. The park lists an accessible fishing dock at the end of the paved path, so the fishing spot moved about 14 m from the water’s edge onto that dock, and parking moved into a marked stall."
+      "2026-12-22: Read the State Parks, Marine Board, ODFW guide, rule, and stocking pages. The park lists an accessible fishing dock at the end of the paved path, so the fishing spot moved about 14 m from the water’s edge onto that dock, and parking moved into a marked stall.",
+      "2026-12-22: Turned off. The deck is 33.8 feet NAVD88 and high water can reach 32.5 feet through December 29. The check requires 3 feet between them, and no higher open ground was found within about 15 meters on the same public bank."
     ],
     "overallReason": "Stocked trout and resident smallmouth bass, crappie, and perch are all legal to keep. The fishing dock is easy to reach and has limited room.",
     "seasonalCheckedAt": "2026-10-26",
@@ -20105,15 +20186,16 @@
       "reviewedAt": "2026-12-22"
     },
     "availability": {
-      "active": true,
-      "reason": "Oregon State Parks lists an accessible fishing dock here, reached by a paved path from the Benson parking lot, and the park is open. Enter from eastbound I-84 at exit 30 and buy a day-use permit. The restrooms are closed until May 1. When the pond is low, the water under the dock is shallow.",
+      "active": false,
+      "reason": "The dock stands only about 1 foot above the pond’s highest surveyed level. No place to stand is confirmed above high water. The park is open.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=106",
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_SURFACE_MODEL_MOSAIC/ImageServer"
       ]
     },
     "accessAudit": {
@@ -21117,7 +21199,15 @@
         "title": "Highest level allowed: Lake Celilo at The Dalles Dam",
         "url": "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 163.3 feet NAVD88 through January 19, 2027. The lowest recent lidar survey puts the ground at 166.7 feet.",
+        "supports": "The water here can reach about 163.3 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 166.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -21141,7 +21231,8 @@
       "sourceIds": [
         "aerial-20261221",
         "wdfw-lake-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -25622,7 +25713,15 @@
         "title": "River gauge: Sandy below the Bull Run River",
         "url": "https://water.noaa.gov/gauges/sndo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 37.8 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 42.9 feet.",
+        "supports": "The water here can reach about 37.8 feet elevation through December 29, estimated from the rise on the Sandy below the Bull Run River.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 42.9 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -25650,7 +25749,8 @@
         "dabney-oprd-map",
         "audit-aerial-parking",
         "audit-aerial-fishing",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -28734,14 +28834,6 @@
         "checkedAt": "2026-12-21"
       },
       {
-        "id": "ground-height-20261221",
-        "title": "Oregon lidar ground height",
-        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
-        "kind": "elevation",
-        "supports": "The ground at the fishing spot is about 19 feet above sea level. The river there was about 14 feet on December 21.",
-        "checkedAt": "2026-12-21"
-      },
-      {
         "id": "river-stage-20261221",
         "title": "USGS river gauges: Willamette at Portland and below the falls at Oregon City",
         "url": "https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=14207770,14211720&parameterCd=00065&period=P1D",
@@ -28762,7 +28854,15 @@
         "title": "River gauge: Willamette below the falls at Oregon City",
         "url": "https://water.noaa.gov/gauges/orco3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 19.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 19.8 feet.",
+        "supports": "The water here can reach about 19.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 19.8 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -28788,7 +28888,7 @@
         "aerial-20261221",
         "manager-20261221",
         "park-page-20261221",
-        "ground-height-20261221",
+        "bank-height-20261222",
         "river-stage-20261221"
       ]
     },
@@ -28899,7 +28999,7 @@
         "aerial-20261221",
         "manager-20261221",
         "park-page-20261221",
-        "ground-height-20261221",
+        "bank-height-20261222",
         "river-stage-20261221"
       ],
       "findings": [
@@ -29654,7 +29754,15 @@
         "title": "River gauge: Willamette below the falls at Oregon City",
         "url": "https://water.noaa.gov/gauges/orco3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 19.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 21.0 feet.",
+        "supports": "The water here can reach about 19.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 21.0 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -30098,7 +30206,15 @@
         "title": "River gauge: Willamette below the falls at Oregon City",
         "url": "https://water.noaa.gov/gauges/orco3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 19.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 24.4 feet.",
+        "supports": "The water here can reach about 19.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 24.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -30140,7 +30256,8 @@
         "meldrum-bar-south-bank-audit-public-boundary",
         "meldrum-bar-south-bank-audit-marine-board",
         "meldrum-bar-south-bank-audit-imagery-o",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -30510,7 +30627,15 @@
         "title": "River gauge: Willamette below the falls at Oregon City",
         "url": "https://water.noaa.gov/gauges/orco3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 19.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 22.1 feet.",
+        "supports": "The water here can reach about 19.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 22.1 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -30550,7 +30675,8 @@
         "clackamette-willamette-bank-audit-public-boundary",
         "clackamette-willamette-bank-audit-marine-board",
         "clackamette-willamette-bank-audit-imagery-o",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -30951,7 +31077,15 @@
         "title": "River gauge: Willamette below the falls at Oregon City",
         "url": "https://water.noaa.gov/gauges/orco3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 19.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 22.2 feet.",
+        "supports": "The water here can reach about 19.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 22.2 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -30987,7 +31121,8 @@
         "city-park-rules-20261221",
         "ground-height-20261221",
         "river-stage-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -31974,7 +32109,15 @@
         "title": "River gauge: Willamette at Portland",
         "url": "https://water.noaa.gov/gauges/prto3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the shore end of the walkway at 13.3 feet.",
+        "supports": "The water here can reach about 13.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the shore end of the walkway at 13.3 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -34686,7 +34829,15 @@
         "title": "River gauge: Columbia below Bonneville Dam",
         "url": "https://water.noaa.gov/gauges/bono3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 16.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 19.7 feet.",
+        "supports": "The water here can reach about 16.5 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 19.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -34718,7 +34869,8 @@
         "odfw-guide-20261222",
         "bonneville-gauge-20261222",
         "ground-20261222",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -35137,7 +35289,15 @@
         "title": "River gauge: Sandy below the Bull Run River",
         "url": "https://water.noaa.gov/gauges/sndo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 22.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 19.7 feet.",
+        "supports": "The water here can reach about 22.0 feet elevation through December 29, estimated from the rise on the Sandy below the Bull Run River.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 19.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -37802,7 +37962,15 @@
         "title": "River gauge: Columbia below Bonneville Dam",
         "url": "https://water.noaa.gov/gauges/bono3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 16.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 19.4 feet.",
+        "supports": "The water here can reach about 16.5 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 19.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -37827,7 +37995,8 @@
         "east-wintler",
         "east-park-fishing",
         "aerial-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -38651,7 +38820,15 @@
         "title": "River gauge: Sandy below the Bull Run River",
         "url": "https://water.noaa.gov/gauges/sndo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 29.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 33.4 feet.",
+        "supports": "The water here can reach about 29.9 feet elevation through December 29, estimated from the rise on the Sandy below the Bull Run River.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 33.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -38675,7 +38852,8 @@
       "sourceIds": [
         "east-sandy",
         "audit-aerial-20261028",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -39092,7 +39270,15 @@
         "title": "River gauge: Sandy below the Bull Run River",
         "url": "https://water.noaa.gov/gauges/sndo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 20.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 20.0 feet.",
+        "supports": "The water here can reach about 20.0 feet elevation through December 29, estimated from the rise on the Sandy below the Bull Run River.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 20.0 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -41113,7 +41299,15 @@
         "title": "Highest level allowed: Bonneville pool at the dam",
         "url": "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 80.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 83.0 feet.",
+        "supports": "The water here can reach about 80.5 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 83.0 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -41145,7 +41339,8 @@
         "esri-aerial-20261221",
         "usgs-3dep-20261221",
         "usgs-columbia-stevenson-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -41628,7 +41823,15 @@
         "title": "Highest level allowed: Bonneville pool at the dam",
         "url": "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 80.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 83.0 feet.",
+        "supports": "The water here can reach about 80.5 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 83.0 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -41660,7 +41863,8 @@
         "esri-aerial-20261221",
         "usgs-3dep-20261221",
         "usgs-columbia-stevenson-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -42400,7 +42604,15 @@
         "title": "River gauge: Columbia at Vancouver",
         "url": "https://water.noaa.gov/gauges/vapw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.7 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 17.4 feet.",
+        "supports": "The water here can reach about 13.7 feet elevation through December 29, estimated from the level of the Columbia at Vancouver.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 17.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -42427,7 +42639,8 @@
         "ridgefield-city",
         "audit-aerial-20261028",
         "aerial-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -43207,7 +43420,15 @@
         "title": "River gauge: Columbia at Vancouver",
         "url": "https://water.noaa.gov/gauges/vapw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.7 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 14.6 feet.",
+        "supports": "The water here can reach about 13.7 feet elevation through December 29, estimated from the level of the Columbia at Vancouver.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 14.6 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -44614,7 +44835,15 @@
         "title": "River gauge: Columbia at Vancouver",
         "url": "https://water.noaa.gov/gauges/vapw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.7 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 14.9 feet.",
+        "supports": "The water here can reach about 13.7 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 14.9 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -46221,7 +46450,15 @@
         "title": "River gauge: Lewis at Woodland",
         "url": "https://water.noaa.gov/gauges/lrww1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 12.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 16.5 feet.",
+        "supports": "The water here can reach about 12.9 feet elevation through December 29, estimated from the level of the Lewis at Woodland.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 16.5 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -46247,7 +46484,8 @@
         "access",
         "audit-pekin-owner",
         "audit-aerial-20261028",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -46629,7 +46867,15 @@
         "title": "River gauge: Columbia at Kalama",
         "url": "https://water.noaa.gov/gauges/klmw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 15.3 feet.",
+        "supports": "The water here can reach about 13.0 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 15.3 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -46653,7 +46899,8 @@
       "sourceIds": [
         "access",
         "audit-aerial-20261028",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -47040,7 +47287,15 @@
         "title": "River gauge: Columbia at Kalama",
         "url": "https://water.noaa.gov/gauges/klmw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 15.3 feet.",
+        "supports": "The water here can reach about 13.0 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 15.3 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -47070,7 +47325,8 @@
         "audit-martin-current",
         "audit-aerial-20261028",
         "audit-aerial-20261028-1",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -47832,7 +48088,15 @@
         "title": "River gauge: East Fork Lewis near Heisson",
         "url": "https://water.noaa.gov/gauges/hssw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.7 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 17.2 feet.",
+        "supports": "The water here can reach about 13.7 feet elevation through December 29, estimated from the rise on the East Fork Lewis near Heisson.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 17.2 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -47860,7 +48124,8 @@
         "audit-county-boundary",
         "audit-paradise-map",
         "aerial-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -49678,7 +49943,15 @@
         "title": "Highest level allowed: Lake Merwin",
         "url": "https://www.pacificorp.com/content/dam/pcorp/documents/en/pacificorp/energy/hydro/lewis-river/license-implementation/license/Vol-II-Yale-Appl-Lic-Amend-ExhE.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 243.1 feet NAVD88 through January 19, 2027. The lowest recent lidar survey puts the ground at 246.0 feet.",
+        "supports": "The water here can reach about 243.1 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 246.0 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -49702,7 +49975,8 @@
       "sourceIds": [
         "access",
         "audit-aerial-20261028",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -51604,7 +51878,15 @@
         "title": "Highest level allowed: Yale Lake",
         "url": "https://www.pacificorp.com/content/dam/pcorp/documents/en/pacificorp/energy/hydro/lewis-river/license-implementation/license/Vol-II-Yale-Appl-Lic-Amend-ExhE.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 483.6 feet NAVD88 through January 19, 2027. The lowest recent lidar survey puts the ground at 485.8 feet.",
+        "supports": "The water here can reach about 483.6 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 485.8 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -51628,7 +51910,8 @@
       "sourceIds": [
         "access",
         "audit-aerial-20261028",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -53665,7 +53948,15 @@
         "title": "River gauge: Lewis at Ariel",
         "url": "https://waterdata.usgs.gov/monitoring-location/USGS-14220500/",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 26.2 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 23.6 feet.",
+        "supports": "The water here can reach about 26.2 feet elevation through December 29, estimated from the rise on the Lewis at Ariel.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 23.6 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -54129,7 +54420,15 @@
         "title": "River gauge: Lewis at Ariel",
         "url": "https://waterdata.usgs.gov/monitoring-location/USGS-14220500/",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 40.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 44.3 feet.",
+        "supports": "The water here can reach about 40.5 feet elevation through December 29, estimated from the rise on the Lewis at Ariel.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 44.3 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -54157,7 +54456,8 @@
         "pc",
         "audit-wdfw-boundary",
         "audit-aerial-20261028",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -54603,7 +54903,15 @@
         "title": "River gauge: Lewis at Ariel",
         "url": "https://waterdata.usgs.gov/monitoring-location/USGS-14220500/",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 40.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 39.0 feet.",
+        "supports": "The water here can reach about 40.5 feet elevation through December 29, estimated from the rise on the Lewis at Ariel.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 39.0 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -58300,7 +58608,15 @@
         "title": "River gauge: East Fork Lewis near Heisson",
         "url": "https://water.noaa.gov/gauges/hssw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 45.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 49.5 feet.",
+        "supports": "The water here can reach about 45.0 feet elevation through December 29, estimated from the rise on the East Fork Lewis near Heisson.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 49.5 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -58328,7 +58644,8 @@
         "fishing",
         "audit-aerial-20261028",
         "aerial-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -59325,7 +59642,15 @@
         "title": "River gauge: Columbia at Kalama",
         "url": "https://water.noaa.gov/gauges/klmw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 13.9 feet.",
+        "supports": "The water here can reach about 13.0 feet elevation through December 29, estimated from the level of the Columbia at Kalama.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 13.9 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -59786,7 +60111,15 @@
         "title": "River gauge: Columbia at Kalama",
         "url": "https://water.noaa.gov/gauges/klmw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 14.3 feet.",
+        "supports": "The water here can reach about 13.0 feet elevation through December 29, estimated from the level of the Columbia at Kalama.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 14.3 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -60764,7 +61097,15 @@
         "title": "River gauge: East Fork Lewis near Heisson",
         "url": "https://water.noaa.gov/gauges/hssw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 40.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 41.5 feet.",
+        "supports": "The water here can reach about 40.5 feet elevation through December 29, estimated from the rise on the East Fork Lewis near Heisson.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 41.5 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -61197,7 +61538,15 @@
         "title": "River gauge: East Fork Lewis near Heisson",
         "url": "https://water.noaa.gov/gauges/hssw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 46.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 47.7 feet.",
+        "supports": "The water here can reach about 46.0 feet elevation through December 29, estimated from the rise on the East Fork Lewis near Heisson.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 47.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -62469,7 +62818,15 @@
         "title": "River gauge: Columbia at Kalama",
         "url": "https://water.noaa.gov/gauges/klmw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 16.4 feet.",
+        "supports": "The water here can reach about 13.0 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 16.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -62493,7 +62850,8 @@
       "sourceIds": [
         "kalama-marine-rasmussen-beach-audit-manager",
         "kalama-marine-rasmussen-beach-audit-aerial",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -62869,14 +63227,6 @@
         "checkedAt": "2026-12-21"
       },
       {
-        "id": "usgs-elevation-20261221",
-        "title": "USGS ground elevation at this access",
-        "url": "https://epqs.nationalmap.gov/v1/json?x=-122.895376&y=46.1114&units=Feet&wkid=4326&includeDate=true",
-        "kind": "map",
-        "supports": "The bank opening is at about 17 feet elevation. The river surface was near 10 feet when the ground was measured in May 2019.",
-        "checkedAt": "2026-12-21"
-      },
-      {
         "id": "usgs-castle-rock-20261221",
         "title": "USGS river gauge: Cowlitz River at Castle Rock",
         "url": "https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=14243000&parameterCd=00060,00065&period=P7D",
@@ -62930,7 +63280,15 @@
         "title": "River gauge: Cowlitz at Kelso",
         "url": "https://water.noaa.gov/gauges/kelw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 16.2 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 15.8 feet.",
+        "supports": "The water here can reach about 16.2 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 15.8 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -62945,7 +63303,7 @@
         "cowlitz-gerhart-gardens-bank-audit-additional-0",
         "cowlitz-gerhart-gardens-bank-audit-aerial",
         "aerial-20261221",
-        "usgs-elevation-20261221"
+        "bank-height-20261222"
       ]
     },
     "fishing": {
@@ -62959,7 +63317,7 @@
         "cowlitz-gerhart-gardens-bank-audit-additional-0",
         "cowlitz-gerhart-gardens-bank-audit-aerial",
         "aerial-20261221",
-        "usgs-elevation-20261221"
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -62971,7 +63329,7 @@
         "cowlitz-gerhart-gardens-bank-audit-additional-0",
         "cowlitz-gerhart-gardens-bank-audit-aerial",
         "aerial-20261221",
-        "usgs-elevation-20261221"
+        "bank-height-20261222"
       ]
     },
     "walk": {
@@ -63094,7 +63452,7 @@
         "cowlitz-gerhart-gardens-bank-audit-additional-0",
         "cowlitz-gerhart-gardens-bank-audit-aerial",
         "aerial-20261221",
-        "usgs-elevation-20261221"
+        "bank-height-20261222"
       ],
       "findings": [
         "The City of Longview owns the park and lists fishing and a boat launch.",
@@ -65701,7 +66059,15 @@
         "title": "River gauge: Cowlitz at Castle Rock",
         "url": "https://water.noaa.gov/gauges/casw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 76.1 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 79.9 feet.",
+        "supports": "The water here can reach about 76.1 feet elevation through December 29, estimated from the rise on the Cowlitz at Castle Rock.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 79.9 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -65731,7 +66097,8 @@
         "cowlitz-i5-mandy-bank-audit-aerial",
         "aerial-20261221",
         "usgs-elevation-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -67577,7 +67944,15 @@
         "title": "River gauge: Cowlitz at Castle Rock",
         "url": "https://water.noaa.gov/gauges/casw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 165.7 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 164.8 feet.",
+        "supports": "The water here can reach about 165.7 feet elevation through December 29, estimated from the rise on the Cowlitz at Castle Rock.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 164.8 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -68402,7 +68777,15 @@
         "title": "River gauge: East Fork Lewis near Heisson",
         "url": "https://water.noaa.gov/gauges/hssw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 448.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 447.3 feet.",
+        "supports": "The water here can reach about 448.9 feet elevation through December 29, estimated from the rise on the East Fork Lewis near Heisson.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 447.3 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -71595,7 +71978,15 @@
         "title": "River gauge: Columbia at Wauna",
         "url": "https://water.noaa.gov/gauges/wauo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 12.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 13.7 feet.",
+        "supports": "The water here can reach about 12.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 13.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -72880,7 +73271,15 @@
         "title": "Highest level allowed: Mayfield Lake",
         "url": "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 428.5 feet NAVD88 through January 19, 2027. The lowest recent lidar survey puts the ground at 429.5 feet.",
+        "supports": "The water here can reach about 428.5 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 429.5 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -72927,7 +73326,7 @@
     },
     "accessNotes": "Mayfield Lake Park's public lot connects to a dry lake bank outside the buoyed swimming enclosure. Walk west from the day-use lot to the open lake-side grass bank, about 50 m. Stay outside the swimming enclosure and keep the boat ramp approach clear.",
     "currentStatus": {
-      "label": "Closed through January 1",
+      "label": "Unavailable",
       "summary": "Tacoma Power closes Mayfield Lake Park to day use from December 20 through January 1. The bank is only about 1 foot above the highest level the dam operator allows. No place to stand is confirmed above high water.",
       "checkedAt": "2026-12-22"
     },
@@ -75311,7 +75710,15 @@
         "title": "River gauge: Elochoman above Cathlamet",
         "url": "https://water.noaa.gov/gauges/echw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 53.8 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 55.9 feet.",
+        "supports": "The water here can reach about 54.1 feet elevation through December 29, estimated from the rise on the Elochoman above Cathlamet.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 57.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -75330,7 +75737,7 @@
       ]
     },
     "fishing": {
-      "lat": 46.226382,
+      "lat": 46.226341,
       "lng": -123.330431,
       "label": "East bank below the Beaver Creek Road bridge",
       "confidence": "Approximate, imagery-supported",
@@ -75342,7 +75749,8 @@
         "elochoman-beaver-creek-easement-audit-aerial",
         "aerial-20261221",
         "river-level-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -75392,7 +75800,7 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
       "2026-12-21: The fishing point is on the bank top, ground height 56.4 feet (NAVD88), inside the mapped WDFW easement. The water’s edge is 51.1 feet in lidar.",
-      "2026-12-22: Moved the fishing point about 3 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 55.9 feet NAVD88, 2.1 feet above the highest water expected through December 29."
+      "2026-12-22: Moved the fishing point about 7 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 57.7 feet NAVD88, 3.6 feet above the highest water expected through December 29."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -75461,7 +75869,7 @@
       "findings": [
         "WDFW limits fishing to the east 25 feet of bank between the bridge and the mouth of Beaver Creek, and sends anglers through hatchery property.",
         "The parking lot and the fishing spot are both inside WDFW’s mapped access area.",
-        "The west bank is private. The bank top is more than 2 feet above the highest water expected through December 29."
+        "The west bank is private. The bank top is more than 3 feet above the highest water expected through December 29."
       ]
     },
     "privacyReview": {
@@ -76082,7 +76490,15 @@
         "title": "River gauge: Columbia at Wauna",
         "url": "https://water.noaa.gov/gauges/wauo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 12.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 15.2 feet.",
+        "supports": "The water here can reach about 12.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 15.2 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -76111,7 +76527,8 @@
         "puget-island-wdfw-beach-audit-aerial",
         "aerial-20261221",
         "tide-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -76509,7 +76926,15 @@
         "title": "River gauge: Columbia at Wauna",
         "url": "https://water.noaa.gov/gauges/wauo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 12.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 14.4 feet.",
+        "supports": "The water here can reach about 12.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 14.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -76956,7 +77381,15 @@
         "title": "River gauge: Columbia at Wauna",
         "url": "https://water.noaa.gov/gauges/wauo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 12.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 19.1 feet.",
+        "supports": "The water here can reach about 12.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 19.1 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -76989,7 +77422,8 @@
         "port-map-20261221",
         "aerial-20261221",
         "tide-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -79217,6 +79651,22 @@
         "kind": "aerial imagery",
         "supports": "Esri captured this image April 23, 2025. Shows the gravel pullout, the dirt path, and the small grassy point.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "water-check-20261222",
+        "title": "Oregon water height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "The highest surveyed level of this lake is about 82.5 feet elevation.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 86.5 feet elevation.",
+        "checkedAt": "2026-12-22"
       }
     ],
     "parking": {
@@ -79234,8 +79684,8 @@
       ]
     },
     "fishing": {
-      "lat": 45.66967,
-      "lng": -121.9097,
+      "lat": 45.669688,
+      "lng": -121.909661,
       "label": "Base of the small grassy point",
       "confidence": "Approximate point from aerial images",
       "notes": "Dry grass on state land at the base of the point. The tip of the point is private land.",
@@ -79244,7 +79694,9 @@
         "ashparking",
         "skamania-parcels-20261221",
         "esri-aerial-20261221",
-        "usgs-3dep-20261221"
+        "usgs-3dep-20261221",
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -79298,7 +79750,8 @@
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Little Ash Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Little Ash Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Moved the fishing point from the top of a steep, brushy bank to open grass at 45.66967, -121.9097. County parcels show state land there and private land at the tip of the point. No December trout delivery is recorded, so a lower score runs through December 31."
+      "2026-12-21: Moved the fishing point from the top of a steep, brushy bank to open grass at 45.66967, -121.9097. County parcels show state land there and private land at the tip of the point. No December trout delivery is recorded, so a lower score runs through December 31.",
+      "2026-12-22: Moved the fishing point about 4 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 86.5 feet NAVD88, 4.0 feet above the highest water expected through December 29."
     ],
     "overallReason": "A small stocked-trout lake with an easy drive through the Gorge and a brushier bank approach.",
     "checkedAt": "2026-10-27",
@@ -80139,7 +80592,15 @@
         "title": "Highest level allowed: Bonneville pool at the dam",
         "url": "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 80.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 88.5 feet.",
+        "supports": "The water here can reach about 80.5 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 88.5 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -80167,7 +80628,8 @@
         "skamania-parcels-20261221",
         "esri-aerial-20261221",
         "usgs-3dep-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -83081,7 +83543,15 @@
         "title": "Highest level allowed: Bonneville pool at the dam",
         "url": "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 80.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 83.5 feet.",
+        "supports": "The water here can reach about 80.5 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 83.5 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -83111,7 +83581,8 @@
         "esri-aerial-20261221",
         "usgs-3dep-20261221",
         "usgs-columbia-stevenson-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -88394,7 +88865,15 @@
         "title": "River gauge: Tualatin at Farmington",
         "url": "https://water.noaa.gov/gauges/frmo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 125.8 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 124.4 feet.",
+        "supports": "The water here can reach about 125.8 feet elevation through December 29, estimated from the level of the Tualatin at Farmington.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 124.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -102925,7 +103404,7 @@
         "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
         "checkedAt": "2026-12-22",
         "kind": "elevation",
-        "supports": "The fishing spot is about 17.4 feet above sea level, and the ground behind it rises to about 20 feet."
+        "supports": "The fishing spot is about 17 feet above sea level, and the ground behind it rises to about 20 feet."
       }
     ],
     "parking": {
@@ -103362,7 +103841,15 @@
         "title": "River gauge: Columbia at Kalama",
         "url": "https://water.noaa.gov/gauges/klmw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 13.0 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 16.4 feet.",
+        "supports": "The water here can reach about 13.0 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 16.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -103394,7 +103881,8 @@
         "odfw-updates-20261222",
         "river-stage-20261222",
         "ground-height-20261222",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -105013,7 +105501,15 @@
         "title": "River gauge: Columbia at Wauna",
         "url": "https://water.noaa.gov/gauges/wauo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 12.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the shore end of the walkway at 13.5 feet.",
+        "supports": "The water here can reach about 12.9 feet elevation through December 29, estimated from the level of the Columbia at Wauna.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the shore end of the walkway at 13.5 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -111984,6 +112480,22 @@
         "kind": "agency",
         "supports": "The page gives statewide bass meal limits and lists named waters. It names no advisory for this water.",
         "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "water-check-20261222",
+        "title": "River gauge: Rock Creek at Vernonia",
+        "url": "https://water.noaa.gov/gauges/rcbo3",
+        "kind": "agency",
+        "supports": "The water here can reach about 612.0 feet elevation through December 29, estimated from the rise on Rock Creek at Vernonia.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 614.1 feet elevation.",
+        "checkedAt": "2026-12-22"
       }
     ],
     "parking": {
@@ -112028,8 +112540,8 @@
     },
     "accessNotes": "Parking costs $5 a day. The city sells passes at Spencer Park, Vernonia Lake, Nehalem River Park, and City Hall. The gravel bar is dry only at low water. Swimmers use the creek here in summer.",
     "currentStatus": {
-      "label": "Open for hatchery steelhead",
-      "summary": "Rock Creek is open for hatchery steelhead through March 31, and few reach this far up. The gravel bar floods in winter, so stay on the lawn edge above the creek.",
+      "label": "Unavailable",
+      "summary": "High water on Rock Creek can come within about 2 feet of the lawn edge at Hawkins Park. No place to stand is confirmed above high water. The city lists the park for fishing.",
       "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Rock Creek in Clatsop and Columbia counties is closed September 1 through November 30. Hatchery steelhead opens December through March. Trout retention is May 22 through August 31, two fish with an eight-inch minimum; use artificial lures during the trout season.",
@@ -112041,7 +112553,8 @@
     },
     "unknowns": [
       "How brushy the opening is in winter.",
-      "Recent hatchery steelhead catches in Rock Creek."
+      "Recent hatchery steelhead catches in Rock Creek.",
+      "Whether any open, public place to stand here stays dry at high water."
     ],
     "researchLog": [
       "2026-10-27: Cross-checked the complete Marine Board launch inventory, manager pages and regional fishing sources.",
@@ -112055,7 +112568,8 @@
       "2026-12-04: The December hatchery steelhead season opened December 1 in this reach. This is Rock Creek. Use Hawkins Park parking and walk toward the open gravel bank beside Rock Creek. Give swimmers room when the seasonal swimming area is in use.",
       "2026-12-12: Rock Creek’s hatchery-steelhead season reopened December 1. The final approach from Hawkins Park parking and current footing on the gravel bank still need verification.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
-      "2026-12-22: Read the city park page, the 2027 booklet, and the Rock Creek gauge, and compared lidar heights with December levels. The lot, level lawn, and dry lawn edge answer the open question, so Hawkins Park is available again. Moved both map points and lowered winter prospects."
+      "2026-12-22: Read the city park page, the 2027 booklet, and the Rock Creek gauge, and compared lidar heights with December levels. The lot, level lawn, and dry lawn edge answer the open question, so Hawkins Park is available again. Moved both map points and lowered winter prospects.",
+      "2026-12-22: Turned off. The ground at the fishing point is 614.1 feet NAVD88 and high water can reach 612.0 feet through December 29. The check requires 3 feet between them, and no higher open ground was found within about 15 meters on the same public bank."
     ],
     "overallReason": "Easy parking and a level lawn beside the creek make this a simple stop. Small trout and few keeper steelhead limit it.",
     "checkedAt": "2026-10-27",
@@ -112088,15 +112602,16 @@
       "reviewedAt": "2026-12-22"
     },
     "availability": {
-      "active": true,
-      "reason": "The City of Vernonia lists fishing at Hawkins Park. Park in the lot ($5 a day) and walk across the lawn past the playground to the opening above Rock Creek. Fish from the lawn edge in winter, because the gravel bar below it floods. Stay away when the Rock Creek gauge at Vernonia reads 6.6 feet or more. Only hatchery steelhead may be kept through March 31.",
+      "active": false,
+      "reason": "High water on Rock Creek can come within about 2 feet of the lawn edge at Hawkins Park. No place to stand is confirmed above high water. The city lists the park for fishing.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://www.vernonia-or.gov/departments/parks/",
         "https://api.water.noaa.gov/nwps/v1/gauges/RCBO3",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://water.noaa.gov/gauges/rcbo3"
       ]
     },
     "waterQuality": {
@@ -115683,9 +116198,17 @@
       {
         "id": "water-check-20261222",
         "title": "Highest level allowed: Estacada Lake",
-        "url": "https://portlandgeneral.com/",
+        "url": "https://assets.ctfassets.net/416ywc1laqmd/7n363RLjzQFDxU9NqavLyr/933ec53fc8168845e8a50dbe0d393c12/Final_PGE_Clack_HgTMDL.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 389.3 feet NAVD88 through January 19, 2027. The lowest recent lidar survey puts the ground at 393.6 feet.",
+        "supports": "The water here can reach about 389.3 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 393.6 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -115713,7 +116236,8 @@
         "manager-20261221",
         "marine-board-report-20261221",
         "marine-board-site-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -115765,7 +116289,7 @@
       "2026-12-16 stocking review: Rechecked Estacada Lake across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
       "2026-12-21: The lake access is open. The parking point moved from the trees onto the paved lot.",
-      "2026-12-22: Moved the fishing point about 17 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 393.6 feet NAVD88, 4.4 feet above the highest water expected through January 19, 2027."
+      "2026-12-22: Moved the fishing point about 17 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 393.6 feet NAVD88, 4.4 feet above the highest water expected through January 19, 2027. The move is longer than the usual 15 meters because the nearer open ground is too low."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -117419,7 +117943,15 @@
         "title": "River gauge: Molalla near Canby",
         "url": "https://water.noaa.gov/gauges/cano3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 80.4 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 84.4 feet.",
+        "supports": "The water here can reach about 80.4 feet elevation through December 29, estimated from the rise on the Molalla near Canby.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 84.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -117445,7 +117977,8 @@
         "aerial-20261221",
         "manager-20261221",
         "marine-board-site-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -120347,7 +120880,15 @@
         "title": "River gauge: Willamette at Newberg",
         "url": "https://waterdata.usgs.gov/monitoring-location/USGS-14197900/",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 72.7 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 76.0 feet.",
+        "supports": "The water here can reach about 72.7 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 76.0 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -120373,7 +120914,8 @@
         "aerial-20261221",
         "manager-20261221",
         "river-level-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -121274,7 +121816,15 @@
         "title": "River gauge: Willamette below the falls at Oregon City",
         "url": "https://water.noaa.gov/gauges/orco3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 19.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 22.3 feet.",
+        "supports": "The water here can reach about 19.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 22.3 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -121308,7 +121858,8 @@
         "city-park-rules-20261221",
         "ground-height-20261221",
         "river-stage-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -121738,7 +122289,7 @@
         "title": "Oregon lidar ground height",
         "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
         "kind": "elevation",
-        "supports": "The ground at the landing is about 19 feet above sea level. The river there was about 15 feet on December 21.",
+        "supports": "The ground at the landing is about 22 feet above sea level. The river there was about 15 feet on December 21.",
         "checkedAt": "2026-12-21"
       },
       {
@@ -125155,7 +125706,15 @@
         "title": "River gauge: Tualatin at West Linn",
         "url": "https://water.noaa.gov/gauges/wslo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 97.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 100.7 feet.",
+        "supports": "The water here can reach about 97.9 feet elevation through December 29, estimated from the rise on the Tualatin at West Linn.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 100.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -125171,7 +125730,8 @@
         "manager-20261221",
         "west-linn-closures-20261221",
         "county-lots-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -129057,7 +129617,15 @@
         "title": "River gauge: Willamette at Newberg",
         "url": "https://waterdata.usgs.gov/monitoring-location/USGS-14197900/",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 72.7 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 76.6 feet.",
+        "supports": "The water here can reach about 72.7 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 76.6 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -129085,7 +129653,8 @@
         "manager-20261221",
         "river-level-20261221",
         "marine-board-site-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -130325,7 +130894,15 @@
         "title": "River gauge: Willamette at Salem",
         "url": "https://water.noaa.gov/gauges/slmo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 112.3 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 102.4 feet.",
+        "supports": "The water here can reach about 105.3 feet elevation through December 29, estimated from the rise on the Willamette at Salem.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 102.4 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -130334,7 +130911,7 @@
       "lng": -123.04696,
       "label": "Upper gravel north of the ferry road",
       "confidence": "Matched to aerial imagery",
-      "notes": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry, so fish from its edge. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods.",
+      "notes": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods.",
       "sourceIds": [
         "aerial-20261221",
         "manager-20261221",
@@ -130347,7 +130924,7 @@
       "lng": -123.046566,
       "label": "High-water edge of the gravel bar",
       "confidence": "Matched to aerial imagery",
-      "notes": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry, so fish from its edge. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods.",
+      "notes": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods.",
       "sourceIds": [
         "aerial-20261221",
         "manager-20261221",
@@ -130368,12 +130945,12 @@
         1,
         3
       ],
-      "description": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry, so fish from its edge. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods."
+      "description": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods."
     },
-    "accessNotes": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry, so fish from its edge. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods.",
+    "accessNotes": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "High water on the Willamette can cover the gravel bar at Ediger Landing, including the edge near the parking area. No place to stand is confirmed above high water.",
+      "summary": "High water on the Willamette can cover the gravel bar at Ediger Landing and comes close to the parking area. No place to stand is confirmed above high water.",
       "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Smallmouth bass and panfish have no daily limit in this reach. Coho, hatchery Chinook, and hatchery steelhead may be kept all year, and bait is allowed. An Oregon license is required, with a Combined Angling Tag for salmon or steelhead.",
@@ -130397,7 +130974,7 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
       "2026-12-21: The county still lists the landing for fishing. Parking is mapped on the upper gravel where cars park in summer. High water may cover the bar this week. The Willamette at Salem read 16.3 feet on the evening of December 21, and the Esri aerial from February 3, 2024 was taken with the river at about 16.4 feet. Both points are on gravel that is dry at that level. The fishing point is at 102.4 feet and the parking point at 102.9 feet (NAVD88). The waterline in that aerial falls at about 101 to 101.5 feet, so the margin is about one foot at the December 21 level.",
-      "2026-12-22: Turned off. The ground at the fishing point is 102.4 feet NAVD88 and high water can reach 112.3 feet through December 29. The check requires 3 feet between them, and no higher open ground was found within about 15 meters on the same public bank."
+      "2026-12-22: Turned off. The ground at the fishing point is 102.4 feet NAVD88 and high water can reach 105.3 feet through December 29. The check requires 3 feet between them, and no higher open ground was found within about 15 meters on the same public bank."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -130438,7 +131015,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "High water on the Willamette can cover the gravel bar at Ediger Landing, including the edge near the parking area. No place to stand is confirmed above high water.",
+      "reason": "High water on the Willamette can cover the gravel bar at Ediger Landing and comes close to the parking area. No place to stand is confirmed above high water.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2026-12-29",
       "sourceUrls": [
@@ -130453,7 +131030,7 @@
     "accessAudit": {
       "status": "supported",
       "checkedAt": "2026-12-21",
-      "summary": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry, so fish from its edge. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods.",
+      "summary": "Turn north off Wheatland Road just before the ferry and park on the upper gravel, away from the ferry line. When the Salem gauge is near 16 feet, only the upper gravel is dry. When the river drops, walk out across the bar. Keep cars off the lower bar, which floods.",
       "parkingVerified": true,
       "fishingVerified": true,
       "routeVerified": true,
@@ -135139,7 +135716,15 @@
         "title": "River gauge: Willamette at Salem",
         "url": "https://water.noaa.gov/gauges/slmo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 125.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the shore end of the walkway at 125.1 feet.",
+        "supports": "The water here can reach about 125.9 feet elevation through December 29, estimated from the level of the Willamette at Salem.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the shore end of the walkway at 125.1 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -137467,14 +138052,6 @@
         "checkedAt": "2026-12-21"
       },
       {
-        "id": "ground-height-20261221",
-        "title": "Oregon lidar ground height",
-        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
-        "kind": "elevation",
-        "supports": "The ground at the fishing spot is about 18 feet above sea level. The river there was about 16 feet on December 21.",
-        "checkedAt": "2026-12-21"
-      },
-      {
         "id": "river-stage-20261221",
         "title": "USGS river gauges: Willamette at Portland and below the falls at Oregon City",
         "url": "https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=14207770,14211720&parameterCd=00065&period=P1D",
@@ -137487,7 +138064,15 @@
         "title": "River gauge: Willamette below the falls at Oregon City",
         "url": "https://water.noaa.gov/gauges/orco3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 19.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 20.9 feet.",
+        "supports": "The water here can reach about 19.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 20.9 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -137501,7 +138086,7 @@
         "aerial-20261221",
         "manager-20261221",
         "river-level-20261221",
-        "ground-height-20261221",
+        "bank-height-20261222",
         "river-stage-20261221"
       ]
     },
@@ -137621,7 +138206,7 @@
         "aerial-20261221",
         "manager-20261221",
         "river-level-20261221",
-        "ground-height-20261221",
+        "bank-height-20261222",
         "river-stage-20261221"
       ],
       "findings": [
@@ -142557,6 +143142,22 @@
         "kind": "aerial imagery",
         "supports": "Shows an open gravel bank on the north shore below the belt of trees. Esri publishes no date for this image.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "water-check-20261222",
+        "title": "River gauge: Sandy near Marmot",
+        "url": "https://water.noaa.gov/gauges/srmo3",
+        "kind": "agency",
+        "supports": "The water here can reach about 697.8 feet elevation through December 29, estimated from the rise on the Sandy near Marmot.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 697.8 feet elevation.",
+        "checkedAt": "2026-12-22"
       }
     ],
     "parking": null,
@@ -142591,9 +143192,9 @@
     },
     "accessNotes": "Follow Big Sandy Dam Road to the marked Bureau of Land Management spaces. Buy the day pass before you park. The vehicle gate is generally open from May through October, and people may walk in all year. Walk about a quarter mile past the gate, then turn downstream to the gravel bank.",
     "currentStatus": {
-      "label": "Available",
-      "summary": "The Bureau of Land Management allows day use here, and people may walk in all year. Park only in the marked spaces on Big Sandy Dam Road and buy the day pass there. Walk past the gate to the gravel bank. High water can cover the lower gravel. The fishing spot is about 2 feet above the river’s December 21 level.",
-      "checkedAt": "2026-12-21"
+      "label": "Unavailable",
+      "summary": "High water on the Sandy can reach the gravel bank at the former Marmot Dam. No place to stand is confirmed above high water. The site is open for day use with a pass.",
+      "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Hatchery salmon and hatchery steelhead may be kept all year, three a day combined. Five hatchery trout a day may be kept, with no minimum length. Bait is allowed. Release wild salmon, steelhead, and trout. An Oregon license is required, with a Combined Angling Tag and Columbia River Basin Endorsement for salmon or steelhead.",
     "seasonNotes": "Fall salmon and winter steelhead create seasonal opportunities. High runoff reduces the available gravel and makes float control harder.",
@@ -142603,7 +143204,8 @@
       "notes": ""
     },
     "unknowns": [
-      "Where the marked spaces are outside the seasonal gate."
+      "Where the marked spaces are outside the seasonal gate.",
+      "Whether any open, public place to stand here stays dry at high water."
     ],
     "researchLog": [
       "2026-10-27: Added after a geographic audit of official fishing, park and boat-launch inventories. Examined aerial access layout and current rules. Ratings are judgments and must be reconsidered as observations change.",
@@ -142615,7 +143217,8 @@
       "2026-11-01: Reinspected area imagery for roads, shoreline, vegetation and physical obstacles. Pin-gap explanations distinguish closures, missing legal routes and unresolved coordinates. This image review alone does not refresh fishing rules or advisory dates.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
-      "2026-12-21: The site is open for day use with a pass. Shrubs now cover much of the gravel, so two bank scores dropped by one."
+      "2026-12-21: The site is open for day use with a pass. Shrubs now cover much of the gravel, so two bank scores dropped by one.",
+      "2026-12-22: Turned off. The ground at the fishing point is 697.8 feet NAVD88 and high water can reach 697.8 feet through December 29. The check requires 3 feet between them, and no higher open ground was found within about 15 meters on the same public bank."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -142658,14 +143261,15 @@
       "category": "fish-consumption"
     },
     "availability": {
-      "active": true,
-      "reason": "The Bureau of Land Management allows day use here, and people may walk in all year. Park only in the marked spaces on Big Sandy Dam Road and buy the day pass there. Walk past the gate to the gravel bank.",
-      "checkedAt": "2026-12-21",
+      "active": false,
+      "reason": "High water on the Sandy can reach the gravel bank at the former Marmot Dam. No place to stand is confirmed above high water. The site is open for day use with a pass.",
+      "checkedAt": "2026-12-22",
       "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://www.recreation.gov/activitypass/554be6a2-a5a0-11ec-9100-228a5ed15ebb",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13596347.00,5684412.20,-13595976.71,5684782.48&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13596347.00,5684412.20,-13595976.71,5684782.48&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image",
+        "https://water.noaa.gov/gauges/srmo3"
       ]
     },
     "checkedAt": "2026-10-28",
@@ -142994,7 +143598,15 @@
         "title": "River gauge: Sandy near Marmot",
         "url": "https://water.noaa.gov/gauges/srmo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 986.1 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 989.5 feet.",
+        "supports": "The water here can reach about 986.1 feet elevation through December 29, estimated from the rise on the Sandy near Marmot.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 989.5 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -143025,7 +143637,8 @@
         "river-stage-20261221",
         "ground-height-20261221",
         "county-lots-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -144931,7 +145544,15 @@
         "title": "Highest level allowed: Bonneville pool at the dam",
         "url": "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 80.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 83.6 feet.",
+        "supports": "The water here can reach about 80.5 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 83.6 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -144966,7 +145587,8 @@
         "marine-board-20261222",
         "stevenson-gauge-20261222",
         "ground-20261222",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -145396,7 +146018,7 @@
         "title": "USGS elevation service: ground height",
         "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
         "kind": "elevation",
-        "supports": "The fishing spot at the end of the path is at about 83.5 feet NAVD88. The bluff to the north rises above 100 feet.",
+        "supports": "The fishing spot at the end of the path is at about 83.5 feet elevation. The bluff to the north rises above 100 feet.",
         "checkedAt": "2026-12-22"
       },
       {
@@ -145444,7 +146066,15 @@
         "title": "Highest level allowed: Bonneville pool at the dam",
         "url": "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 80.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 83.5 feet.",
+        "supports": "The water here can reach about 80.5 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 83.5 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -145474,7 +146104,8 @@
         "port-parking-20261222",
         "stevenson-gauge-20261222",
         "ground-20261222",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -147277,7 +147908,7 @@
         "title": "USGS elevation service: ground height",
         "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
         "kind": "elevation",
-        "supports": "The fishing spot at the inner cove is at about 85.7 feet NAVD88.",
+        "supports": "The fishing spot at the inner cove is at about 85.7 feet elevation.",
         "checkedAt": "2026-12-22"
       },
       {
@@ -147325,7 +147956,15 @@
         "title": "Highest level allowed: Bonneville pool at the dam",
         "url": "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 80.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 85.7 feet.",
+        "supports": "The water here can reach about 80.5 feet elevation at the highest level the dam operator allows.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 85.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -147356,7 +147995,8 @@
         "stevenson-gauge-20261222",
         "dalles-gauge-20261222",
         "ground-20261222",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -154848,7 +155488,15 @@
         "title": "River gauge: Grays at the covered bridge",
         "url": "https://water.noaa.gov/gauges/grrw1",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 26.3 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 29.6 feet.",
+        "supports": "The water here can reach about 26.3 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 29.6 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -154884,7 +155532,8 @@
         "ahlberg-parking",
         "ahlberg-fishing",
         "aerial-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -156176,7 +156825,15 @@
         "title": "River gauge: Willamette at Albany",
         "url": "https://water.noaa.gov/gauges/albo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 147.8 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 150.8 feet.",
+        "supports": "The water here can reach about 147.8 feet elevation through December 29, estimated from the rise on the Willamette at Albany.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 150.8 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -156201,7 +156858,8 @@
         "independence-reopening",
         "independence-watertrail",
         "independence-aerial",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ],
       "confidence": "visually located public shore"
     },
@@ -169975,7 +170633,7 @@
       "active": true,
       "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://www.lincolncityparksandrec.org/parks-1/regatta-park",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
@@ -170423,7 +171081,7 @@
       "active": true,
       "reason": "Lincoln City lists a paved lot, stairs, and fishing docks at this park, and the Marine Board reports it open. The lot and the dock both show in the aerial.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://www.lincolncityparksandrec.org/parks-1/holmes-road-park",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
@@ -170866,7 +171524,7 @@
       "active": true,
       "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=155",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
@@ -171139,7 +171797,7 @@
         "title": "Aerial imagery: South Santiam · Waterloo Park bank",
         "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13672219.46,5541607.23,-13671854.98,5541971.70&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image",
         "kind": "aerial imagery",
-        "supports": "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank to the west. The park is about 900 meters upstream of Waterloo Falls. Esri image captured May 2025.",
+        "supports": "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank beyond the ramp to the west. The park is about 900 meters upstream of Waterloo Falls. Esri image captured May 2025.",
         "checkedAt": "2026-12-21"
       },
       {
@@ -171187,7 +171845,23 @@
         "title": "River gauge: South Santiam at Waterloo",
         "url": "https://water.noaa.gov/gauges/wtlo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 394.2 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 397.4 feet.",
+        "supports": "The water here can reach about 394.1 feet elevation through December 29, estimated from the rise on the South Santiam at Waterloo.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 397.9 feet elevation.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "naip-20261222",
+        "title": "USGS aerial image, June 24, 2022",
+        "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-122.8186,44.4908,-122.8174,44.4915&bboxSR=4326&imageSR=3857&size=700,570&format=jpg&bandIds=0,1,2&f=image",
+        "kind": "satellite",
+        "supports": "Shows open grass on the west side of the boat ramp and the small beach on the east side.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -171196,7 +171870,7 @@
       "lng": -122.819038,
       "label": "Waterloo Park day-use lot",
       "confidence": "Matched to aerial imagery",
-      "notes": "Park in the paved day-use lot by the picnic area. Follow the park road to the boat ramp. Fish from the upper edge beside the ramp, or from the small beach below it when the water is low. Give boats the ramp.",
+      "notes": "Paved lot by the picnic area, separate from the campground.",
       "sourceIds": [
         "aerial-20261221",
         "manager-20261221",
@@ -171204,22 +171878,24 @@
       ]
     },
     "fishing": {
-      "lat": 44.491033,
-      "lng": -122.817963,
-      "label": "Upper edge beside the boat ramp, above the small beach",
+      "lat": 44.491158,
+      "lng": -122.818114,
+      "label": "Grass beside the boat ramp",
       "confidence": "Matched to aerial imagery",
-      "notes": "Park in the paved day-use lot by the picnic area. Follow the park road to the boat ramp. Fish from the upper edge beside the ramp, or from the small beach below it when the water is low. Give boats the ramp.",
+      "notes": "Fish from the grass on the west side of the ramp, and give boats the ramp. The small beach on the other side is dry only when the water is low.",
       "sourceIds": [
         "aerial-20261221",
         "manager-20261221",
         "marine-board-site-20261221",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222",
+        "naip-20261222"
       ]
     },
     "visualVerification": {
       "status": "partial",
       "method": "Individual Esri World Imagery frame cross-checked with manager/agency access descriptions; coordinates converted from the returned image extent.",
-      "notes": "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank to the west. The park is about 900 meters upstream of Waterloo Falls.",
+      "notes": "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank beyond the ramp to the west. The park is about 900 meters upstream of Waterloo Falls.",
       "sourceIds": [
         "aerial-20261221"
       ]
@@ -171229,9 +171905,9 @@
         2,
         4
       ],
-      "description": "Park in the paved day-use lot by the picnic area. Follow the park road to the boat ramp. Fish from the upper edge beside the ramp, or from the small beach below it when the water is low. Give boats the ramp."
+      "description": "Follow the park road from the day-use lot to the boat ramp, about 100 meters."
     },
-    "accessNotes": "Park in the paved day-use lot by the picnic area. Follow the park road to the boat ramp. Fish from the upper edge beside the ramp, or from the small beach below it when the water is low. Give boats the ramp. The state boating list shows a fee at this launch.",
+    "accessNotes": "The state boating list shows a fee at this launch. High water covers the small beach.",
     "currentStatus": {
       "label": "Available",
       "summary": "Linn County’s Waterloo Park offers fishing on the South Santiam and keeps its A-loop open all year. A paved day-use lot leads to a small beach beside the boat ramp. High water covers the lower beach.",
@@ -171253,7 +171929,7 @@
       "2026-11-15: The aerial establishes the park river corridor, but cannot distinguish designated day parking from grass and reserved campsites. Removed the tentative parking pin; availability and navigation remain off pending that check.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
       "2026-12-21: A marked day-use lot and an open beach by the boat ramp answer the parking and route questions. Hatchery steelhead may be kept now, so the spot is available again. The park listing, the marked day-use lot, and the visible beach answer the earlier questions about parking and where to stand. The fishing point is at 395.7 feet (NAVD88), about 5 feet above the river surface in the state lidar. The Waterloo gauge read 6.0 to 6.3 feet on December 21, and 3.2 to 3.4 feet on the date of the aerial.",
-      "2026-12-22: Moved the fishing point about 9 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 397.4 feet NAVD88, 3.2 feet above the highest water expected through December 29."
+      "2026-12-22: Moved the fishing point about 18 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 397.9 feet NAVD88, 3.8 feet above the highest water expected through December 29. The move is longer than the usual 15 meters because the nearer high ground is on the ramp drive."
     ],
     "overallReason": "A county park on the South Santiam with bank access for seasonal hatchery trout and salmon.",
     "checkedAt": "2026-11-15",
@@ -171295,18 +171971,20 @@
     "accessAudit": {
       "status": "supported",
       "checkedAt": "2026-12-21",
-      "summary": "Park in the paved day-use lot by the picnic area. Follow the park road to the boat ramp. Fish from the upper edge beside the ramp, or from the small beach below it when the water is low. Give boats the ramp.",
+      "summary": "Linn County offers fishing at this park. A paved day-use lot and the park road lead to grass beside the boat ramp.",
       "parkingVerified": true,
       "fishingVerified": true,
       "routeVerified": true,
       "sourceIds": [
         "aerial-20261221",
         "manager-20261221",
-        "marine-board-site-20261221"
+        "marine-board-site-20261221",
+        "naip-20261222"
       ],
       "findings": [
         "The 128-acre Linn County park on the South Santiam offers fishing, hiking, swimming, picnic areas, and a campground.",
-        "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank to the west. The park is about 900 meters upstream of Waterloo Falls."
+        "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank beyond the ramp to the west. The park is about 900 meters upstream of Waterloo Falls.",
+        "An aerial image from June 24, 2022 shows open grass on the west side of the ramp and the small beach on the east side."
       ]
     },
     "privacyReview": {
@@ -174022,7 +174700,7 @@
       "active": true,
       "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://myodfw.com/articles/easy-angling-willamette-zone",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
@@ -175398,7 +176076,15 @@
         "title": "River gauge: Columbia below Bonneville Dam",
         "url": "https://water.noaa.gov/gauges/bono3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 16.5 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 18.7 feet.",
+        "supports": "The water here can reach about 16.5 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 18.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -175426,7 +176112,8 @@
         "rio-policy",
         "rio-parcels",
         "rio-aerial",
-        "water-check-20261222"
+        "water-check-20261222",
+        "bank-height-20261222"
       ]
     },
     "visualVerification": {
@@ -177980,7 +178667,7 @@
       "active": true,
       "reason": "Use the east-end gravel parking area and the short path to the fishing pad. The Loren's Drift public approach is open from 3 a.m. to 10 p.m. Park clear of the access road and launch traffic.",
       "checkedAt": "2026-12-12",
-      "nextReviewAt": "2027-01-08",
+      "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://myodfw.com/articles/easy-angling-northwest-zone#lorens-pond",
         "https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=2901",
@@ -179042,7 +179729,15 @@
         "title": "Tide station: Columbia at Astoria",
         "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9439040",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 12.6 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 11.7 feet.",
+        "supports": "The water here can reach about 12.6 feet elevation through December 29, estimated from the level of the Columbia at Astoria.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 11.7 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -179445,7 +180140,15 @@
         "title": "Tide station: Tillamook Bay at Garibaldi",
         "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9437540",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 11.6 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 12.3 feet.",
+        "supports": "The water here can reach about 11.6 feet elevation through December 29, estimated from the level of Tillamook Bay at Garibaldi.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 12.3 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -181249,7 +181952,7 @@
         "title": "Tide station: Tillamook Bay at Garibaldi",
         "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9437540",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 11.6 feet NAVD88 through December 29.",
+        "supports": "The water here can reach about 11.6 feet elevation through December 29, estimated from the level of Tillamook Bay at Garibaldi.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -181629,7 +182332,15 @@
         "title": "River gauge: North Santiam at Mehama",
         "url": "https://water.noaa.gov/gauges/meho3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 444.7 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 446.0 feet.",
+        "supports": "The water here can reach about 444.7 feet elevation through December 29, estimated from the rise on the North Santiam at Mehama.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 446.0 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -181960,7 +182671,7 @@
         "title": "Tide station: Tillamook Bay at Garibaldi",
         "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9437540",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 11.6 feet NAVD88 through December 29.",
+        "supports": "The water here can reach about 11.6 feet elevation through December 29, estimated from the level of Tillamook Bay at Garibaldi.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -184515,7 +185226,15 @@
         "title": "River gauge: Willamette at Albany",
         "url": "https://water.noaa.gov/gauges/albo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 168.6 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 170.0 feet.",
+        "supports": "The water here can reach about 168.6 feet elevation through December 29, estimated from the rise on the Willamette at Albany.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 170.0 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],
@@ -187841,7 +188560,7 @@
       "active": true,
       "reason": "Lewis County lists the park and the pond open year-round for day use. The gravel lot runs along Ray Road with no visible gate, and cars were parked there in an April 2025 aerial, before the county's summer gate season. A marked crosswalk leads to the pier.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-29",
       "sourceUrls": [
         "https://lewiscountywa.gov/departments/parks-recreation/parks-venues/",
         "https://lewiscountywa.gov/departments/facilities/parks/",
@@ -199074,7 +199793,15 @@
         "title": "River gauge: Columbia at Wauna",
         "url": "https://water.noaa.gov/gauges/wauo3",
         "kind": "agency",
-        "supports": "The water at this bank can reach about 12.9 feet NAVD88 through December 29. The lowest recent lidar survey puts the ground at 14.1 feet.",
+        "supports": "The water here can reach about 12.9 feet elevation through December 29.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261222",
+        "title": "USGS ground height survey",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "Ground surveys put the bank at 14.1 feet elevation.",
         "checkedAt": "2026-12-22"
       }
     ],

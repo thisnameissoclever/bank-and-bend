@@ -180,21 +180,22 @@ A spot with a saved shared record needs the same two-part change as a reactivati
 
 `scripts/check-water-levels.ts` compares each place to stand with the highest water expected there. `data/water-checks.json` holds the inputs and the results. The script computes every margin, so never type one.
 
-It covers every available spot on connected water: a river, tidal water, a slough, or a dam-controlled lake, and any lake, pond, or cove whose level high water in one of those can change. Decide by the connection, whatever `waterType` says. An available spot that is left out needs its reason in `notConnected`.
+It covers every available spot on connected water: a river, tidal water, a slough, or a dam-controlled lake, and any lake, pond, or cove whose level high water in one of those can change. Decide by the connection, whatever `waterType` says. An available spot that is left out needs its reason in `notConnected`. When a larger flood could reach it, give the entry a `through` date no later than the end of the forecast the reason relies on, and review the spot by then.
 
 | Part | Rule |
 | --- | --- |
-| Ground | The lowest lidar survey from the last 20 years at the fishing point. A survey that shows water there, as a flat ring at the lowest height nearby, is rejected. |
+| Ground | The lowest lidar survey from the last 20 years at the fishing point. A survey that shows water there, as a flat ring at the lowest height nearby, is rejected. Where the bank was rebuilt or the riverbed shifted, `rebuilt` leaves out the surveys from before the change. |
 | Water | The highest of the last 7 days of readings, the whole forecast, and the predicted tide plus the current surge. A reservoir uses the operator's stated maximum. Where two gauges bracket a bank, the higher one counts. |
-| Water with no gauge | The lidar water surface plus the largest rise at the comparable gauges named in the entry. |
-| Margin | 2 feet with a gauge on the same reach, and 3 feet where the level comes from another reach or river. |
+| Water with no gauge | The lidar water surface plus the largest rise at the comparable gauges named in the entry. The rise starts from the lowest stage since at least early September. If the river is more than 30 meters from the point, `riverAt` gives a place in the river. |
+| Lake or pond beside a river | `ownSurface` adds the highest level any survey shows for the lake or pond, because it can stand above the river. |
+| Margin | 2 feet with a gauge on the same reach, and 3 feet where the level is estimated. A gauge is on the same reach only when the river falls no more than 2 feet between it and the bank, with no dam, weir, or falls between them. |
 | Floating dock | The shore end or the gangway top must pass, because people have to reach the dock. |
 | Fixed pier | Its deck height must pass, or a dated image must show it usable at higher water. |
 | Missing reading, survey, or datum | The result is unknown, which never counts as a pass. |
 
-When a spot falls short, try once to move the point to higher ground on the same public bank, within about 15 meters. Confirm on an image that the new point is open, dry, reachable, and still fishable. Otherwise turn the spot off with the reason that no place to stand is confirmed above high water. Remove the point only when it is wrong at normal levels.
+When a spot falls short, try once to move the point to higher ground on the same public bank, within about 15 meters. Confirm on an image that the new point is open, dry, reachable, and still fishable. Note the reason for a longer move in the spot's log. Otherwise turn the spot off with the reason that no place to stand is confirmed above high water. Remove the point only when it is wrong at normal levels.
 
-A result is valid through the end of the forecast. The spot's `nextReviewAt` cannot be later than that date. A test enforces both rules.
+A result is valid through the end of the forecast. The spot's `nextReviewAt` cannot be later than that date, or than the `through` date of its `notConnected` entry. A test enforces these rules.
 
 ## Expand coverage
 
@@ -226,7 +227,7 @@ After they pass, end the commit subject with `[skip ci]`. That skips the hosted 
 While iterating on data, the tests that read `data/spots.json` run faster alone:
 
 ```sh
-node --experimental-strip-types --test tests/model.test.ts tests/access-navigation.test.ts tests/stocking.test.ts tests/paid-fishing.test.ts tests/public-research.test.ts tests/travel.test.ts tests/route-loader.test.ts
+node --experimental-strip-types --test tests/model.test.ts tests/access-navigation.test.ts tests/stocking.test.ts tests/paid-fishing.test.ts tests/public-research.test.ts tests/travel.test.ts tests/route-loader.test.ts tests/water-check.test.ts
 ```
 
 The tests check structure. Check these by hand:

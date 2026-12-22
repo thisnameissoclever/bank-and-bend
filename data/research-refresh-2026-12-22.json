@@ -44,8 +44,8 @@
       "unresolved": 73
     },
     "OR": {
-      "changed": 79,
-      "unresolved": 83
+      "changed": 76,
+      "unresolved": 86
     }
   },
   "effectiveAvailabilityByState": {
@@ -54,8 +54,8 @@
       "inactive": 86
     },
     "OR": {
-      "active": 67,
-      "inactive": 95
+      "active": 64,
+      "inactive": 98
     }
   },
   "earlierProposals": {
@@ -343,6 +343,12 @@
       "reason": "Oregon State Parks keeps the day-use area open all year and allows fishing from the riverbank. Park in the paved day-use lot and walk about 75 m west across the lawn to the open bank. Trout are open all year, with lures and artificial flies only."
     },
     {
+      "id": "hartman-pond-east-dock",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The dock stands only about 1 foot above the pond’s highest surveyed level. No place to stand is confirmed above high water. The park is open."
+    },
+    {
       "id": "dalton-point-east-bank",
       "from": "active",
       "to": "inactive",
@@ -407,6 +413,12 @@
       "from": "active",
       "to": "inactive",
       "reason": "High water on the Sandy covers the gravel bar at Dodge Park. No dry place to fish is confirmed until the river drops. The park is open from dawn to 4 p.m., Monday through Thursday, until May 19."
+    },
+    {
+      "id": "sandy-marmot-gravel-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "High water on the Sandy can reach the gravel bank at the former Marmot Dam. No place to stand is confirmed above high water. The site is open for day use with a pass."
     },
     {
       "id": "or-mciver-upper-bank",
@@ -605,12 +617,6 @@
       "from": "inactive",
       "to": "active",
       "reason": "The City of Vernonia lists fishing at Anderson Park. Park in the area marked beside the shelter, pay the host $5 a day, and cross the lawn to the river bank behind the host’s trailer. Fish from the top of the bank in winter, because the slope below it is steep and floods. Stay away when the Nehalem gauge near Vernonia reads 11 feet or more. Only hatchery steelhead may be kept through March 31."
-    },
-    {
-      "id": "hawkins-rock-creek-bank",
-      "from": "inactive",
-      "to": "active",
-      "reason": "The City of Vernonia lists fishing at Hawkins Park. Park in the lot ($5 a day) and walk across the lawn past the playground to the opening above Rock Creek. Fish from the lawn edge in winter, because the gravel bar below it floods. Stay away when the Rock Creek gauge at Vernonia reads 6.6 feet or more. Only hatchery steelhead may be kept through March 31."
     },
     {
       "id": "gleason-broughton-bank",
@@ -2664,7 +2670,19 @@
       ]
     },
     {
+      "id": "hartman-pond-east-dock",
+      "open": [
+        "Whether any open, public place to stand here stays dry at high water."
+      ]
+    },
+    {
       "id": "lewis-clark-sandy-north-bank",
+      "open": [
+        "Whether any open, public place to stand here stays dry at high water."
+      ]
+    },
+    {
+      "id": "sandy-marmot-gravel-bank",
       "open": [
         "Whether any open, public place to stand here stays dry at high water."
       ]
@@ -2689,6 +2707,12 @@
     },
     {
       "id": "tualatin-scholls",
+      "open": [
+        "Whether any open, public place to stand here stays dry at high water."
+      ]
+    },
+    {
+      "id": "hawkins-rock-creek-bank",
       "open": [
         "Whether any open, public place to stand here stays dry at high water."
       ]
@@ -3001,10 +3025,10 @@
     "waterLevels": {
       "question": "Does the place to stand stay above the highest water expected, with the required margin?",
       "method": "scripts/check-water-levels.ts computes every figure. data/water-checks.json holds the inputs and results.",
-      "computedAt": "2026-12-22T12:56:01.446Z",
+      "computedAt": "2026-12-22T13:43:20.407Z",
       "spotsChecked": 159,
-      "passed": 124,
-      "short": 31,
+      "passed": 121,
+      "short": 34,
       "unknown": 4,
       "turnedOff": [
         "beaver-landing-bank",
@@ -3016,6 +3040,8 @@
         "elochoman-marina-launch-bank",
         "gilbert-ramp-multnomah-channel-bank",
         "gnat-creek-campground-bank",
+        "hartman-pond-east-dock",
+        "hawkins-rock-creek-bank",
         "kalama-beginners-hole-bank",
         "kalama-fishermans-loop-bank",
         "kalama-hand-bank",
@@ -3033,6 +3059,7 @@
         "or-rivervilla-bank",
         "or-silverton-bank",
         "puget-island-svensen-bank",
+        "sandy-marmot-gravel-bank",
         "sellwood-riverfront-north-bank",
         "tillamook-brad-dawson-tidewater-fishing-platform",
         "toutle-harry-gardner-bank",
@@ -3054,6 +3081,7 @@
       ],
       "movedToHigherGround": [
         "austin-point-columbia-beach",
+        "benson-lake-west-bank",
         "blackberry-beach-columbia-bank",
         "cascade-locks-canal-bank",
         "clackamette-willamette-bank",
@@ -3070,6 +3098,7 @@
         "lake-river-division-street-bank",
         "lewis-cedar-creek-launch-bank",
         "lewis-pekin-ferry-private-bank",
+        "little-ash-lake-shore",
         "martin-bar-columbia-public-strip",
         "mayfield-ike-kinswa",
         "meldrum-bar-south-bank",
@@ -3099,7 +3128,7 @@
         "wintler-beach-east-bank",
         "yale-park-south-bank"
       ],
-      "reviewMovedEarlier": 111,
+      "reviewMovedEarlier": 117,
       "leftOutAsNotConnected": 50,
       "closedUntilNextReview": [
         "haldeman-pond-south-bank",
@@ -5662,11 +5691,11 @@
         "stocking": "This is a salmon and steelhead river with no saved trout stocking record. WDFW’s December rows for the Cowlitz are hatchery releases, so none was added.",
         "prospects": "January drops from 7 to 5 to match December, since WDFW lists February through April as the winter steelhead return. A short lower rating covers this week.",
         "scores": "Scores hold. The bank is broad at low flow and crowded during runs.",
-        "waterLevel": "Ground 232.7 feet in the 2017 USGS 3DEP survey. The water can reach 229.6 feet NAVD88, from lidar water surface 224.9 plus the 4.7-foot rise at Cowlitz below Mayfield Dam. The margin is 3.1 feet, and the check requires 2. It passes through December 29. The gauge is about 1.9 km upstream.",
+        "waterLevel": "Ground 232.7 feet in the 2017 USGS 3DEP survey. The water can reach 229.6 feet NAVD88, from lidar water surface 224.9 plus the 4.7-foot rise at Cowlitz below Mayfield Dam. The margin is 3.1 feet, and the check requires 3. It passes through December 29. The gauge is about 1.7 km upstream, and the river falls about 13 feet between them.",
         "waterMargin": {
           "status": "pass",
           "feet": 3.14,
-          "required": 2,
+          "required": 3,
           "validThrough": "2026-12-29"
         }
       },
@@ -6673,7 +6702,8 @@
         "waterAdvisories": "The state toxic algae list shows no lake above guidelines. Lewis County health news posts no notice for this pond, and the newest state sample is from July 20, 2010.",
         "stocking": "The seven saved 2026 deliveries match the state plant data, which ends with 850 rainbow trout on November 27. No newer plant is listed.",
         "prospects": "January drops from 8 to 7, February from 8 to 6, and March from 9 to 8. State data since 2022 shows no January or February plants. December stays at 8 after the late November plants.",
-        "scores": "The seven scores fit the open grass bank and the paved path."
+        "scores": "The seven scores fit the open grass bank and the paved path.",
+        "waterLevel": "Left out of the water check. The pond stands near 96.0 feet and the lowest ground between it and the Cowlitz is near 102.1 feet. The river can reach about 100.2 feet here. This holds for the water levels expected through December 29."
       },
       "imagery": {
         "observation": "Five cars are in the southwest lot. A paved path runs between the lot and a wide grass bank.",
@@ -6722,7 +6752,8 @@
         "waterAdvisories": "The state toxic algae list shows no lake above guidelines. Lewis County health news posts no notice for this pond, and the newest state sample is from July 20, 2010.",
         "stocking": "The seven saved 2026 deliveries match the state plant data, which ends with 850 rainbow trout on November 27. No newer plant is listed.",
         "prospects": "The months now match the other access on this pond, because the same planted trout reach both. January is 7, February is 6, and December is 8.",
-        "scores": "The seven scores fit a small, open pier beside a road."
+        "scores": "The seven scores fit a small, open pier beside a road.",
+        "waterLevel": "Left out of the water check. The pond stands near 96.0 feet and the lowest ground between it and the Cowlitz is near 102.1 feet. The river can reach about 100.2 feet here. This holds for the water levels expected through December 29."
       },
       "imagery": {
         "observation": "The gravel lot is open to Ray Road along about 100 m, with cars in it. A marked crosswalk leads to the T-shaped pier.",
@@ -8737,17 +8768,17 @@
       },
       "checks": {
         "access": "The WDFW page was read today. It lists the lot for bank fishing only, year-round, and limits fishing to the east 25 feet of bank between the road bridge and the mouth of Beaver Creek. No alert names the site.",
-        "directions": "The parking point is inside the WDFW lot. The fishing point moved about 15 m downstream, from the water’s edge to the bank top inside the mapped easement. The fishing point then moved about 3 meters to higher ground.",
+        "directions": "The parking point is inside the WDFW lot. The fishing point moved about 15 m downstream, from the water’s edge to the bank top inside the mapped easement. The fishing point then moved about 7 meters to higher ground.",
         "rules": "WAC 220-312-030 was read today. The river is open through March 15, closed from March 16 through April 15, and open only for salmon and steelhead from April 16 through the Friday before Memorial Day. The closure at the Foster Road weir is downstream of this bank.",
         "waterAdvisories": "The state algae list shows no lake above guidelines. The state health page has only its statewide bass and northern pikeminnow advice for this water.",
         "stocking": "This river bank has no saved stocking record. The WDFW fish plant data read today lists no catchable-fish delivery here.",
         "prospects": "The monthly scores hold. Hatchery steelhead return here in December and January, and Beaver Creek Hatchery is next to the bank. No creel survey covers this river.",
         "scores": "Casting quality drops from 6 to 5 because summer brush lines the bank top and the slope is steep. The other scores hold.",
-        "waterLevel": "Ground 55.9 feet in the 2017 USGS 3DEP survey. The water can reach 53.8 feet NAVD88, from lidar water surface 50.2 plus the 3.6-foot rise at Elochoman above Cathlamet. The margin is 2.1 feet, and the check requires 2. It passes through December 29. The gauge is about 2.2 km downstream.",
+        "waterLevel": "Ground 57.7 feet in the 2025 USGS 3DEP survey. The water can reach 54.1 feet NAVD88, from lidar water surface 50.1 plus the 4.0-foot rise at Elochoman above Cathlamet. The margin is 3.6 feet, and the check requires 3. It passes through December 29. The gauge is about 2.2 km downstream, and the river falls about 30 feet between them.",
         "waterMargin": {
           "status": "pass",
-          "feet": 2.11,
-          "required": 2,
+          "feet": 3.56,
+          "required": 3,
           "validThrough": "2026-12-29"
         }
       },
@@ -10352,16 +10383,16 @@
       },
       "checks": {
         "access": "The WDFW lake page read today lists year-round fishing and shore access for the physically able. A local guide describes the pullout and trails to the bank.",
-        "directions": "The fishing point sat on top of a steep, brushy bank. It moves about 58 meters south to open grass on the state parcel. The parking point is inside the gravel pullout.",
+        "directions": "The fishing point sat on top of a steep, brushy bank. It moves about 58 meters south to open grass on the state parcel. The parking point is inside the gravel pullout. The fishing point then moved about 4 meters to higher ground.",
         "rules": "WAC, eRegulations statewide lake rules, and the WDFW emergency rules list were read today. The lake is open all year and no emergency rule names it.",
         "waterAdvisories": "The state toxic algae list shows no lake above guidelines. The Skamania County August 27 notice opened today and reports no positive results in the county.",
         "stocking": "WDFW records show no release since April 1. The 30 jumbo trout planned for December have no delivery record yet.",
         "prospects": "A lower score of 5 runs through December 31 because the last trout plant was in April. The January score of 8 holds because plants arrived in mid-January in 2025 and 2026.",
         "scores": "All scores hold. The bank is small, partly screened, and close to the road.",
-        "waterLevel": "Ground 83.8 feet in the 2019 USGS 3DEP survey. The water can reach 80.5 feet NAVD88, from Bonneville pool at the dam with 0.7 feet for the reach. The margin is 3.3 feet, and the check requires 3. It passes through December 29. The lake drains to the Bonneville pool.",
+        "waterLevel": "Ground 86.5 feet in the 2010 Oregon lidar survey. The water can reach 82.5 feet NAVD88, from the highest lidar water surface beside the bank. The margin is 4.0 feet, and the check requires 3. It passes through December 29. The lake drains to the Bonneville pool.",
         "waterMargin": {
           "status": "pass",
-          "feet": 3.27,
+          "feet": 3.99,
           "required": 3,
           "validThrough": "2026-12-29"
         }
@@ -12110,7 +12141,7 @@
       "state": "OR",
       "batch": "O01",
       "researchedAt": "2026-12-22",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -12138,7 +12169,7 @@
         "waterSpeedNote"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 2,
       "pinMoves": {
         "parking": {
@@ -12170,10 +12201,10 @@
         "stocking": "The schedule lists one 2027 plan, 400 trophy trout in the week of May 31, which matches the record.",
         "prospects": "December stays at 4 and January at 4. Warmwater fish are slow in winter, and the next trout plan is in May.",
         "scores": "Room to fish drops from 5 to 4 because the dock is a small platform. The other scores hold.",
-        "waterLevel": "Deck 33.8 feet in the 2018 Oregon lidar surface survey. The water can reach 16.5 feet NAVD88, from Columbia below Bonneville Dam. The margin is 17.3 feet, and the check requires 3. It passes through December 29. The pond drains to the Columbia below Bonneville Dam.",
+        "waterLevel": "Deck 33.8 feet in the 2018 Oregon lidar surface survey. The water can reach 32.5 feet NAVD88, from the highest lidar water surface beside the bank. The margin is 1.3 feet, and the check requires 3. It falls short through December 29. The pond drains to the Columbia below Bonneville Dam.",
         "waterMargin": {
-          "status": "pass",
-          "feet": 17.3,
+          "status": "short",
+          "feet": 1.28,
           "required": 3,
           "validThrough": "2026-12-29"
         }
@@ -12184,7 +12215,8 @@
       },
       "remaining": [
         "Current smallmouth, crappie, and perch sizes.",
-        "How shallow the water is beside the dock today."
+        "How shallow the water is beside the dock today.",
+        "Whether any open, public place to stand here stays dry at high water."
       ]
     },
     {
@@ -12246,16 +12278,16 @@
       },
       "checks": {
         "access": "The State Parks page lists fishing, and its notices cover only shelter work, restrooms, and hunting on other beaches. The Marine Board reports the area open.",
-        "directions": "The fishing spot is now on an open point at the shore, and parking is in a marked stall. The live map shows the older spots until this record is applied.",
+        "directions": "The fishing spot is now on an open point at the shore, and parking is in a marked stall. The live map shows the older spots until this record is applied. The fishing point then moved about 11 meters to higher ground.",
         "rules": "The 2027 booklet keeps the lake open all year with five hatchery trout a day. The December 18 updates do not name it.",
         "waterAdvisories": "The state algae list names no advisory here. The statewide bass meal limits still apply.",
         "stocking": "The schedule rows for March 29, April 12, and May 31, 2027 match the record.",
         "prospects": "December stays at 4 and January at 4. No trout plant is scheduled before March 29.",
         "scores": "The scores match the images and hold.",
-        "waterLevel": "Ground 30.5 feet in the 2022 Oregon lidar survey. The water can reach 16.5 feet NAVD88, from Columbia below Bonneville Dam. The margin is 14.1 feet, and the check requires 3. It passes through December 29. The lake drains to the Columbia below Bonneville Dam.",
+        "waterLevel": "Ground 33.1 feet in the 2022 Oregon lidar survey. The water can reach 29.7 feet NAVD88, from the highest lidar water surface beside the bank. The margin is 3.4 feet, and the check requires 3. It passes through December 29. The lake drains to the Columbia below Bonneville Dam.",
         "waterMargin": {
           "status": "pass",
-          "feet": 14.08,
+          "feet": 3.4,
           "required": 3,
           "validThrough": "2026-12-29"
         }
@@ -13895,7 +13927,7 @@
       "state": "OR",
       "batch": "O02",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -13918,7 +13950,7 @@
         "waterSpeedNote"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 2,
       "checks": {
         "access": "The day pass page is current and lists the site for day use. No closure is posted.",
@@ -13928,11 +13960,11 @@
         "stocking": "This river spot has no stocking record.",
         "prospects": "December and January stay as saved. Winter steelhead run from December through March.",
         "scores": "Room to fish drops from 8 to 7, and bank quality drops from 8 to 7, because shrubs now cover much of the gravel.",
-        "waterLevel": "Ground 694.6 feet in the 2008 Oregon lidar survey. The water can reach 689.1 feet NAVD88, from lidar water surface 685.0 plus the 4.1-foot rise at Sandy near Marmot. The margin is 5.4 feet, and the check requires 2. It passes through December 29. The gauge is about 80 meters away.",
+        "waterLevel": "Ground 697.8 feet in the 2011 USGS 3DEP survey. The water can reach 697.8 feet NAVD88, from lidar water surface 693.7 plus the 4.1-foot rise at Sandy near Marmot. The margin is -0.1 feet, and the check requires 3. It falls short through December 29. The gauge is about 80 meters upstream, and the river falls 3 to 7 feet between them.",
         "waterMargin": {
-          "status": "pass",
-          "feet": 5.42,
-          "required": 2,
+          "status": "short",
+          "feet": -0.06,
+          "required": 3,
           "validThrough": "2026-12-29"
         }
       },
@@ -13942,7 +13974,8 @@
         "images": "Esri World Imagery, captured July 18, 2025, shows the access. Esri World Imagery (Clarity), which has no published date, shows open gravel at the fishing point. Young shrubs cover much of it in the newer image."
       },
       "remaining": [
-        "Where the marked spaces are outside the seasonal gate."
+        "Where the marked spaces are outside the seasonal gate.",
+        "Whether any open, public place to stand here stays dry at high water."
       ]
     },
     {
@@ -16255,11 +16288,11 @@
         "stocking": "This river spot has no stocking record.",
         "prospects": "December and January stay at 3. ODFW reports winter steelhead in the river from December through March, and only hatchery fish may be kept until July.",
         "scores": "Room to fish drops from 7 to 4 because trees cover most of the bank. The rest hold.",
-        "waterLevel": "Ground 95.5 feet in the 2024 USGS 3DEP survey. The water can reach 92.5 feet NAVD88, from lidar water surface 86.8 plus the 5.6-foot rise at Molalla near Canby. The margin is 3.0 feet, and the check requires 2. It passes through December 29. The gauge is about 1.6 km upstream.",
+        "waterLevel": "Ground 95.5 feet in the 2024 USGS 3DEP survey. The water can reach 92.5 feet NAVD88, from lidar water surface 86.8 plus the 5.6-foot rise at Molalla near Canby. The margin is 3.0 feet, and the check requires 3. It passes through December 29. The gauge is about 1.6 km upstream, and the river falls about 20 feet between them.",
         "waterMargin": {
           "status": "pass",
           "feet": 3.05,
-          "required": 2,
+          "required": 3,
           "validThrough": "2026-12-29"
         }
       },
@@ -19401,7 +19434,7 @@
         "stocking": "The ODFW schedule still lists March 8 to 12, 2027 (2,500 legal-size trout) as the next week. The Northwest report names no new delivery here.",
         "prospects": "The December and January ratings of 4 hold. The last planned trout were for spring 2026, and winter fishing relies on holdovers.",
         "scores": "Seclusion drops from 4 to 3 because the dock is beside the parking area. The other scores fit the city and ODFW descriptions.",
-        "waterLevel": "The fishing point is on a dock that stood above the lake in the September 22, 2025 aerial. Lidar puts the lake surface at 614.8 feet NAVD88. The lake has no gauge."
+        "waterLevel": "Left out of the water check. The pond stands near 614.6 feet behind a bank near 615.0 feet. The Nehalem beside it runs near 606 feet at low water. The mapped 100-year flood reaches 617 feet. This holds for the water levels expected through December 29."
       },
       "imagery": {
         "observation": "Esri World Imagery (captured September 22, 2025) shows the lakeside parking, a dock on the shore beside it, and reeds between the west path and the water.",
@@ -19673,7 +19706,7 @@
       "state": "OR",
       "batch": "O08",
       "researchedAt": "2026-12-22",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -19702,7 +19735,7 @@
         "waterSpeedNote"
       ],
       "activeAtBaseline": false,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 3,
       "pinMoves": {
         "parking": {
@@ -19734,11 +19767,11 @@
         "stocking": "ODFW’s trout schedule lists no plants in this stream. Hatchery steelhead in this basin are released in the North Fork.",
         "prospects": "Lowered December through March from 4 or 5 to 2. Only hatchery steelhead may be kept, and ODFW reports releases only in the North Fork, with strays at 5% or less up here. Its surveys are old, but no newer figure was found.",
         "scores": "Controllable water drops from 8 to 6 for winter flows. The rest hold.",
-        "waterLevel": "Ground 614.1 feet in the 2009 USGS 3DEP survey. The water can reach 611.7 feet NAVD88, from lidar water surface 606.6 plus the 5.1-foot rise at Rock Creek at Vernonia. The margin is 2.4 feet, and the check requires 2. It passes through December 29. The gauge is about 140 meters away.",
+        "waterLevel": "Ground 614.1 feet in the 2009 USGS 3DEP survey. The water can reach 612.0 feet NAVD88, from lidar water surface 606.6 plus the 5.5-foot rise at Rock Creek at Vernonia. The margin is 2.0 feet, and the check requires 3. It falls short through December 29. The gauge is about 140 meters downstream, and the creek falls about 3 feet between them.",
         "waterMargin": {
-          "status": "pass",
-          "feet": 2.39,
-          "required": 2,
+          "status": "short",
+          "feet": 2.03,
+          "required": 3,
           "validThrough": "2026-12-29"
         }
       },
@@ -19748,7 +19781,8 @@
       },
       "remaining": [
         "How brushy the opening is in winter.",
-        "Recent hatchery steelhead catches in Rock Creek."
+        "Recent hatchery steelhead catches in Rock Creek.",
+        "Whether any open, public place to stand here stays dry at high water."
       ]
     },
     {
@@ -21851,16 +21885,16 @@
       },
       "checks": {
         "access": "PGE’s page lists fishing and says the ponds and trails are open all year with limited parking. Its park map marks a fishing dock with improved access on the north bank. No closure is posted for the pond.",
-        "directions": "PGE marks no parking at the edge of Trojan Access Road, where the live parking directions lead, so the listing has no parking point. The fishing point is on the dock that the park map marks. The spot stays available, because PGE says limited parking is open. The fishing point then moved about 21 meters to higher ground.",
+        "directions": "PGE marks no parking at the edge of Trojan Access Road, where the live parking directions lead, so the listing has no parking point. The fishing point is on the dock that the park map marks. The spot stays available, because PGE says limited parking is open. The fishing point then moved about 26 meters to higher ground.",
         "rules": "Northwest Zone lakes are open all year for trout, five a day, at least 8 inches long, with one over 20 inches. The December 18 state updates do not name this pond.",
         "waterAdvisories": "The state algae list names no advisory for this pond. The statewide bass meal limits are unchanged.",
         "stocking": "All 13 rows on ODFW’s Trojan schedule match the saved events, with the two April 19, 2027 rows held as one event. The next planned week is March 29 to April 2, 2027.",
         "prospects": "December stays at 4 and January at 4. No fish are planned until the end of March.",
         "scores": "All scores hold.",
-        "waterLevel": "Ground 16.4 feet in the 2009 USGS 3DEP survey. The water can reach 13.0 feet NAVD88, from Columbia at Kalama. The margin is 3.4 feet, and the check requires 3. It passes through December 29. The pond is beside the Columbia between these gauges.",
+        "waterLevel": "Ground 19.1 feet in the 2009 USGS 3DEP survey. The water can reach 14.2 feet NAVD88, from the highest lidar water surface beside the bank. The margin is 4.9 feet, and the check requires 3. It passes through December 29. The pond is beside the Columbia between these gauges.",
         "waterMargin": {
           "status": "pass",
-          "feet": 3.38,
+          "feet": 4.92,
           "required": 3,
           "validThrough": "2026-12-29"
         }

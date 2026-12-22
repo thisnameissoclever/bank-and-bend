@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {catalogProblems, ESTIMATED_MARGIN_FEET, evaluateCheck, lowestGround, SAME_REACH_MARGIN_FEET, usableSurveys, type Gauge, type SpotCheck, type Survey, type WaterChecks} from '../lib/water-check.ts';
+import {followFishingPoint, readGauges} from '../scripts/check-water-levels.ts';
 
 const computedAt = '2026-12-22T13:00:00.000Z';
 const survey = (height: number, year: number, extra: Partial<Survey> = {}): Survey => ({source: 'USGS 3DEP', name: `survey-${year}`, year, height, ringSpread: 1.2, lowestNearby: height - 6, ...extra});
@@ -72,6 +73,102 @@ test('the higher of two gauges and the required margin decide the result', () =>
   assert.equal(evaluate(check({...both, reach: 'estimated', surveys: [survey(10 + SAME_REACH_MARGIN_FEET, 2019)]}), gauges).status, 'short');
 });
 
+test('a pond above its river uses its own surface', () => {
+  const pond = {reach: 'estimated' as const, surveys: [survey(16.4, 2009, {lowestNearby: 14}), survey(16.6, 2010, {lowestNearby: 14.2})]};
+  const river = gauge('Columbia at Kalama', 13);
+  assert.equal(evaluate(check({...pond, water: [{gauge: 'river'}, {ownSurface: true}]}), {river}).water, 14.2);
+  assert.equal(evaluate(check({...pond, water: [{gauge: 'river'}, {ownSurface: true}]}), {river: gauge('Columbia at Kalama', 15)}).water, 15);
+  // A survey has no forecast, so it cannot date a result alone.
+  assert.equal(evaluate(check({...pond, water: [{ownSurface: true}]}), {river}).status, 'unknown');
+});
+
+const now = Date.parse('2026-12-22T13:00:00Z');
+type Reply = {status?: number; body: unknown};
+// Answers each request by the first matching piece of its address, and runs the pauses between attempts at once.
+const answer = (t: {mock: typeof import('node:test').mock}, replies: [string, Reply][]) => {
+  t.mock.method(globalThis, 'setTimeout', ((run: () => void) => setImmediate(run)) as never);
+  t.mock.method(globalThis, 'fetch', (async (url: string) => {
+    const reply = replies.find(([piece]) => url.includes(piece))?.[1] ?? {status: 404, body: {}};
+    return new Response(JSON.stringify(reply.body), {status: reply.status ?? 200});
+  }) as never);
+};
+const bay = (): Record<string, Gauge> => ({bay: {name: 'Bay', stations: {tides: '1'}, toNavd88: -0.5, datumSource: 'Test'}});
+const levels: [string, Reply] = ['product=water_level', {body: {data: [{t: '2026-12-22 12:00', v: '6.0'}, {t: '2026-12-22 12:06', v: ''}]}}];
+const ahead: [string, Reply] = ['interval=hilo', {body: {predictions: [{t: '2026-12-24 20:00', v: '9.0'}, {t: '2026-12-29 02:00', v: '1.0'}]}}];
+const past: [string, Reply] = ['product=predictions', {body: {predictions: [{t: '2026-12-22 12:00', v: '4.8'}]}}];
+
+test('a tide station adds the surge of the last day to the predicted tide', async t => {
+  answer(t, [levels, ahead, past]);
+  const gauges = bay();
+  assert.deepEqual(await readGauges(gauges, now), []);
+  assert.equal(gauges.bay.reading?.highestStage, 10.2);
+  assert.equal(gauges.bay.reading?.height, 9.7);
+  assert.equal(gauges.bay.reading?.validThrough, '2026-12-28');
+});
+
+test('a tide station with any missing or unmatched list has no reading', async t => {
+  const failure: Reply = {body: {error: {message: 'No Predictions data was found.'}}};
+  const cases: [string, Reply][][] = [
+    [levels, ahead, [past[0], failure]],
+    [levels, [ahead[0], failure], past],
+    [[levels[0], failure], ahead, past],
+    [levels, ahead, [past[0], {body: {predictions: []}}]],
+    [levels, ahead, [past[0], {body: {predictions: [{t: '2026-12-22 11:00', v: '4.8'}]}}]],
+  ];
+  for (const replies of cases) {
+    answer(t, replies);
+    const gauges = bay();
+    assert.ok((await readGauges(gauges, now)).length);
+    assert.equal(gauges.bay.reading, null);
+    t.mock.restoreAll();
+  }
+});
+
+test('a gauge without a forecast borrows the rise forecast at another gauge', async t => {
+  const usgs = (site: string, stage: string) => ({sourceInfo: {siteCode: [{value: site}]}, values: [{value: [{dateTime: '2026-12-22T12:00:00Z', value: stage}]}]});
+  const gauges = (): Record<string, Gauge> => ({
+    creek: {name: 'Creek', stations: {usgs: '11'}, toNavd88: 100, datumSource: 'Test', forecastFrom: 'river'},
+    river: {name: 'River', stations: {usgs: '22', nwps: 'RIVR'}, toNavd88: 0, datumSource: 'Test'},
+  });
+  const flow = {observed: {primaryUnits: 'ft', data: [{validTime: '2026-12-22T11:00:00Z', primary: 7}]}, forecast: {primaryUnits: 'ft', data: [{validTime: '2026-12-26T12:00:00Z', primary: 9.5}]}};
+  const readings: [string, Reply] = ['waterservices.usgs.gov', {body: {value: {timeSeries: [usgs('11', '3'), usgs('22', '7')]}}}];
+  answer(t, [readings, ['RIVR', {body: flow}]]);
+  const read = gauges();
+  assert.deepEqual(await readGauges(read, now), []);
+  assert.equal(read.creek.reading?.highestStage, 5.5);
+  assert.equal(read.creek.reading?.height, 105.5);
+  assert.equal(read.creek.reading?.validThrough, '2026-12-26');
+  // Without the other gauge's forecast, the creek's own high water is unknown.
+  t.mock.restoreAll();
+  answer(t, [readings, ['RIVR', {status: 500, body: {}}]]);
+  const failed = gauges();
+  assert.ok((await readGauges(failed, now)).length);
+  assert.equal(failed.creek.reading, null);
+});
+
+test('a moved point is measured again only when the check measures the fishing point', () => {
+  const surveys = [survey(20, 2019)];
+  const moved = {lat: 45.001, lng: -122};
+  const place = {lat: 45.0002, lng: -122};
+  const after = (extra: Partial<SpotCheck>) => { const item = check({surveys, ...extra}); followFishingPoint(item, moved); return item; };
+  for (const item of [after({}), after({surface: 'fixed', structure: {kind: 'fixed', test: 'deck', note: 'Test'}})]) {
+    assert.deepEqual(item.fishing, moved);
+    assert.deepEqual(item.surveys, []);
+  }
+  const kept = [
+    after({measuredAt: place}),
+    after({surface: 'floating', structure: {kind: 'floating', test: 'shoreEnd', point: place, note: 'Test'}}),
+    after({surface: 'fixed', structure: {kind: 'fixed', test: 'image', date: '2025-06', heightAtImage: 12, url: 'https://example.com', note: 'Test'}}),
+  ];
+  const gauges = {river: gauge('River', 10)};
+  for (const item of kept) {
+    assert.deepEqual(item.fishing, {lat: 45, lng: -122});
+    assert.deepEqual(item.surveys, surveys);
+    const spot = {id: 'a-bank', waterType: 'river', fishing: moved, availability: {active: true, nextReviewAt: '2026-12-29'}};
+    assert.match(catalogProblems([spot], {computedAt, excludedSurveys: [], gauges, spots: [{...item, result: evaluate(item, gauges)}], notConnected: []})[0], /moved/);
+  }
+});
+
 test('the catalog check compares stored dates and points', () => {
   const surveys = [survey(20, 2019)];
   const passing = check({surveys});
@@ -79,6 +176,11 @@ test('the catalog check compares stored dates and points', () => {
   const checks: WaterChecks = {computedAt, excludedSurveys: [], gauges, spots: [{...passing, result: evaluate(passing, gauges)}], notConnected: [{id: 'a-lake', reason: 'Test'}]};
   const spot = (extra = {}) => ({id: 'a-bank', waterType: 'river', fishing: {lat: 45, lng: -122}, availability: {active: true, nextReviewAt: '2026-12-29'}, ...extra});
   assert.deepEqual(catalogProblems([spot(), {id: 'a-lake', waterType: 'lake', availability: {active: true}}], checks), []);
+  const pond = {id: 'a-lake', waterType: 'pond', availability: {active: true, nextReviewAt: '2026-12-30'}};
+  const until = (through: string) => ({...checks, notConnected: [{id: 'a-lake', reason: 'Test', through}]});
+  assert.deepEqual(catalogProblems([pond], until('2026-12-30')), []);
+  assert.match(catalogProblems([pond], until('2026-12-29'))[0], /leaving it out ends/);
+  assert.match(catalogProblems([spot({waterType: 'pond'})], {...checks, spots: [{...checks.spots[0], reach: 'estimated'}]})[0], /its own water surface/);
   assert.match(catalogProblems([spot({availability: {active: true, nextReviewAt: '2026-12-30'}})], checks)[0], /runs out/);
   assert.match(catalogProblems([spot({fishing: {lat: 45.1, lng: -122}})], checks)[0], /moved/);
   assert.match(catalogProblems([spot({id: 'b-bank'})], checks)[0], /no water check/);

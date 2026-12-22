@@ -81,6 +81,8 @@ node --experimental-strip-types scripts/check-water-levels.ts
 
 Run it in every update that reviews availability or moves a fishing point, and again on the final data. It reads public gauges, forecasts, and lidar, then writes `data/water-checks.json`. It exits 1 and prints a `PROBLEM` line for each available spot that fails, has no result, or has a review date past its result. `--dry-run` writes nothing. `--survey <id>` measures the ground again.
 
+After a fishing point moves, the script measures the new point. A check that measures another place, such as the shore end of a dock, keeps the old point and stays a `PROBLEM`. Measure that place again, then update the check's `fishing` point.
+
 Before adding or reopening a spot on connected water, add its entry to the file. [Methodology](METHODOLOGY.md#check-the-place-to-stand-against-high-water) gives the rules and what to do when a spot falls short. Commit the file with the availability changes it caused.
 
 ## Apply a shared availability proposal

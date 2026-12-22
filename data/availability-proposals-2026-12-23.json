@@ -602,15 +602,16 @@
       "spotId": "hartman-pond-east-dock",
       "expectedRevision": 2,
       "availability": {
-        "active": true,
-        "reason": "Oregon State Parks lists an accessible fishing dock here, reached by a paved path from the Benson parking lot, and the park is open. Enter from eastbound I-84 at exit 30 and buy a day-use permit. The restrooms are closed until May 1. When the pond is low, the water under the dock is shallow.",
+        "active": false,
+        "reason": "The dock stands only about 1 foot above the pond’s highest surveyed level. No place to stand is confirmed above high water. The park is open.",
         "checkedAt": "2026-12-22",
         "nextReviewAt": "2026-12-29",
         "sourceUrls": [
           "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=106",
           "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
           "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-          "https://myodfw.com/articles/regulation-updates"
+          "https://myodfw.com/articles/regulation-updates",
+          "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_SURFACE_MODEL_MOSAIC/ImageServer"
         ]
       }
     },
@@ -618,15 +619,16 @@
       "spotId": "hawkins-rock-creek-bank",
       "expectedRevision": 3,
       "availability": {
-        "active": true,
-        "reason": "The City of Vernonia lists fishing at Hawkins Park. Park in the lot ($5 a day) and walk across the lawn past the playground to the opening above Rock Creek. Fish from the lawn edge in winter, because the gravel bar below it floods. Stay away when the Rock Creek gauge at Vernonia reads 6.6 feet or more. Only hatchery steelhead may be kept through March 31.",
+        "active": false,
+        "reason": "High water on Rock Creek can come within about 2 feet of the lawn edge at Hawkins Park. No place to stand is confirmed above high water. The city lists the park for fishing.",
         "checkedAt": "2026-12-22",
         "nextReviewAt": "2026-12-29",
         "sourceUrls": [
           "https://www.vernonia-or.gov/departments/parks/",
           "https://api.water.noaa.gov/nwps/v1/gauges/RCBO3",
           "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-          "https://www.eregulations.com/oregon/fishing/northwest-zone"
+          "https://www.eregulations.com/oregon/fishing/northwest-zone",
+          "https://water.noaa.gov/gauges/rcbo3"
         ]
       }
     },
@@ -1581,14 +1583,15 @@
       "spotId": "sandy-marmot-gravel-bank",
       "expectedRevision": 2,
       "availability": {
-        "active": true,
-        "reason": "The Bureau of Land Management allows day use here, and people may walk in all year. Park only in the marked spaces on Big Sandy Dam Road and buy the day pass there. Walk past the gate to the gravel bank.",
-        "checkedAt": "2026-12-21",
+        "active": false,
+        "reason": "High water on the Sandy can reach the gravel bank at the former Marmot Dam. No place to stand is confirmed above high water. The site is open for day use with a pass.",
+        "checkedAt": "2026-12-22",
         "nextReviewAt": "2026-12-29",
         "sourceUrls": [
           "https://www.recreation.gov/activitypass/554be6a2-a5a0-11ec-9100-228a5ed15ebb",
           "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13596347.00,5684412.20,-13595976.71,5684782.48&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image"
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13596347.00,5684412.20,-13595976.71,5684782.48&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image",
+          "https://water.noaa.gov/gauges/srmo3"
         ]
       }
     },

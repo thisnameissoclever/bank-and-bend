@@ -5,6 +5,8 @@
 //   node --experimental-strip-types scripts/check-water-levels.ts [--dry-run] [--survey id,id|all]
 //
 // Ground is measured when a check has no surveys or its point has moved. --survey measures it again.
+// A check measured somewhere other than its fishing point keeps the old point after a move, and the
+// move stays a problem until someone measures the new place and updates `fishing` by hand.
 // Exits 1 when an available spot fails, is unknown, is missing, or has a review date past its result.
 import {readFileSync, realpathSync, writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -32,7 +34,8 @@ async function getJson(url: string, body?: Record<string, string>): Promise<any>
       const response = await fetch(url, {signal: AbortSignal.timeout(45_000), ...(body ? {method: 'POST', body: new URLSearchParams({...body, f: 'json'})} : {})});
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      if (data.error && data.error.code) throw new Error(String(data.error.message));
+      // NOAA's tide service reports a failure with HTTP 200 and an error that has no code.
+      if (data.error) throw new Error(String(data.error.message ?? data.error));
       return data;
     } catch (error) {
       problem = error;
@@ -84,8 +87,12 @@ async function tideStation(station: string, since: number, now: number) {
   const [levels, past, ahead] = await Promise.all([ask(`product=water_level&${range(since, now + DAY)}`), ask(`product=predictions&${range(since, now + DAY)}`), ask(`product=predictions&interval=hilo&${range(now, now + OBSERVATION_DAYS * DAY)}`)]);
   const observed = parse(levels.data).filter(item => item.time >= since);
   const predicted = new Map(parse(past.predictions).map(item => [item.time, item.stage]));
-  const surge = Math.max(0, ...observed.filter(item => item.time > now - DAY && predicted.has(item.time)).map(item => item.stage - predicted.get(item.time)!));
-  return {observed, forecast: parse(ahead.predictions).map(item => ({time: item.time, stage: item.stage + surge}))};
+  const tides = parse(ahead.predictions);
+  if (!observed.length || !predicted.size || !tides.length) throw new Error('NOAA returned no water levels or no predictions');
+  const surges = observed.filter(item => item.time > now - DAY && predicted.has(item.time)).map(item => item.stage - predicted.get(item.time)!);
+  if (!surges.length) throw new Error('No water level from the last day matches a prediction');
+  const surge = Math.max(0, ...surges);
+  return {observed, forecast: tides.map(item => ({time: item.time, stage: item.stage + surge}))};
 }
 
 const round = (value: number) => Math.round(value * 100) / 100;
@@ -170,6 +177,25 @@ export async function measureGround(point: Point, deck = false): Promise<Survey[
 
 export const measuredPoint = (check: SpotCheck): Point | null => (check.structure && 'point' in check.structure ? check.structure.point : undefined) ?? check.measuredAt ?? check.fishing;
 
+async function measureCheck(check: SpotCheck): Promise<Survey[] | null> {
+  const point = measuredPoint(check);
+  if (!point) return null;
+  const surveys = await measureGround(point, check.structure?.test === 'deck');
+  if (!check.riverAt) return surveys;
+  // A survey that misses the river there gives no water surface, so it is left out.
+  const river = new Map((await measureGround(check.riverAt)).map(survey => [survey.name, survey.lowestNearby]));
+  return surveys.filter(survey => river.has(survey.name)).map(survey => ({...survey, lowestNearby: river.get(survey.name)!}));
+}
+
+// A new fishing point is measured again only when the check measures the fishing point itself.
+export function followFishingPoint(check: SpotCheck, current: Point | null): void {
+  if (current?.lat === check.fishing?.lat && current?.lng === check.fishing?.lng) return;
+  const measuredElsewhere = check.measuredAt || check.structure?.test === 'image' || (check.structure && 'point' in check.structure && check.structure.point);
+  if (measuredElsewhere) return;
+  check.fishing = current;
+  check.surveys = [];
+}
+
 async function main() {
   const flags = process.argv.slice(2);
   const wanted = flags.includes('--survey') ? flags[flags.indexOf('--survey') + 1]?.split(',') ?? [] : [];
@@ -180,12 +206,10 @@ async function main() {
   const problems = await readGauges(checks.gauges, now);
   for (const check of checks.spots) {
     const fishing = spotById.get(check.id)?.fishing;
-    const current = fishing ? {lat: fishing.lat, lng: fishing.lng} : null;
-    if (current?.lat !== check.fishing?.lat || current?.lng !== check.fishing?.lng) { check.fishing = current; if (!check.structure && !check.measuredAt) check.surveys = []; }
+    followFishingPoint(check, fishing ? {lat: fishing.lat, lng: fishing.lng} : null);
   }
   await inTurns(checks.spots.filter(check => check.structure?.test !== 'image' && (!check.surveys.length || wanted.includes(check.id) || wanted.includes('all'))), 6, async check => {
-    const point = measuredPoint(check);
-    if (point) await measureGround(point, check.structure?.test === 'deck').then(surveys => { check.surveys = surveys; }, error => { problems.push(`${check.id}: ${error.message}`); });
+    await measureCheck(check).then(surveys => { if (surveys) check.surveys = surveys; }, error => { problems.push(`${check.id}: ${error.message}`); });
   });
   checks.computedAt = new Date(now).toISOString();
   for (const check of checks.spots) check.result = evaluateCheck(check, checks);

@@ -3,7 +3,8 @@
 // All heights are feet above NAVD88 unless a name says "stage".
 
 // Lidar surveys and gauges on the same reach disagreed by about 1.1 feet in the December 2026 review,
-// so a position needs 2 feet when a gauge measures its own reach.
+// so a position needs 2 feet when a gauge measures its own reach. The river may fall no more than 2 feet
+// between that gauge and the bank, with no dam, weir, or falls between them.
 export const SAME_REACH_MARGIN_FEET = 2;
 // The disagreement was about 1.7 feet where the level came from another reach or river, so those need 3 feet.
 export const ESTIMATED_MARGIN_FEET = 3;
@@ -24,7 +25,8 @@ export type Survey = {
   height: number;
   // Highest minus lowest height at the point and eight positions 2 meters away.
   ringSpread: number;
-  // Lowest height within 30 meters, which is the water surface at a waterside position.
+  // Lowest height within 30 meters, which is the water surface at a waterside position. It comes from
+  // around `riverAt` when a check has one.
   lowestNearby: number;
   // Topographic and bathymetric surveys show the riverbed, so their lowest height is not the water surface.
   seesRiverbed?: boolean;
@@ -56,7 +58,9 @@ export type Gauge = {
   reading?: GaugeReading | null;
 };
 // A spot with several sources uses the highest level any of them gives.
-export type WaterSource = {gauge: string; adjust?: number} | {riseAt: string[]};
+// A lake or pond can stand above the river its gauge measures. `ownSurface` adds the highest water
+// surface that any usable survey shows beside the bank.
+export type WaterSource = {gauge: string; adjust?: number} | {riseAt: string[]} | {ownSurface: true};
 export type Structure =
   | {kind: 'floating' | 'fixed'; test: 'shoreEnd' | 'deck'; point?: Point; note: string}
   | {kind: 'floating' | 'fixed'; test: 'image'; date: string; heightAtImage: number; url: string; note: string};
@@ -79,7 +83,9 @@ export type SpotCheck = {
   fishing: Point | null;
   // Where the ground was measured when that differs from the fishing point.
   measuredAt?: Point;
-  // Surveys from this year or earlier show the bank before it was rebuilt.
+  // A place in the river, for a bank whose water is more than 30 meters away.
+  riverAt?: Point;
+  // Surveys from this year or earlier show the bank or the riverbed before it changed.
   rebuilt?: {year: number; url: string};
   reach: 'same' | 'estimated';
   reachNote: string;
@@ -94,7 +100,8 @@ export type WaterChecks = {
   excludedSurveys: {name: string; reason: string}[];
   gauges: Record<string, Gauge>;
   spots: SpotCheck[];
-  notConnected: {id: string; reason: string}[];
+  // `through` is the last date a reason holds when a larger flood could reach the water.
+  notConnected: {id: string; reason: string; through?: string}[];
 };
 
 const round = (value: number) => Math.round(value * 100) / 100;
@@ -127,10 +134,17 @@ export function lidarWaterSurface(recent: Survey[]): number | null {
 }
 
 type Level = {height: number; from: string; validThrough: string};
+type UndatedLevel = {height: number; from: string; validThrough: string | null};
 
 export function waterLevel(check: Pick<SpotCheck, 'water'>, recent: Survey[], gauges: Record<string, Gauge>): Level | {problem: string} {
-  const levels: Level[] = [];
+  const levels: UndatedLevel[] = [];
   for (const source of check.water) {
+    if ('ownSurface' in source) {
+      const surfaces = recent.filter(survey => !survey.seesRiverbed).map(survey => survey.lowestNearby);
+      if (!surfaces.length) return {problem: 'No lidar survey gives the water surface beside the point.'};
+      levels.push({height: Math.max(...surfaces), from: 'the highest lidar water surface beside the bank', validThrough: null});
+      continue;
+    }
     if ('riseAt' in source) {
       const surface = lidarWaterSurface(recent);
       if (surface === null) return {problem: 'No lidar survey gives the water surface beside the point.'};
@@ -150,9 +164,11 @@ export function waterLevel(check: Pick<SpotCheck, 'water'>, recent: Survey[], ga
     if (gauge.reading.height === null) return {problem: `The datum of ${gauge.name} is unknown.`};
     levels.push({height: gauge.reading.height + (source.adjust ?? 0), from: `${gauge.name}${source.adjust ? ` with ${source.adjust} feet for the reach` : ''}`, validThrough: gauge.reading.validThrough});
   }
-  if (!levels.length) return {problem: 'No gauge, tide station, or comparable river gives the water level.'};
+  // A survey carries no forecast, so at least one other source has to give the date.
+  const dates = levels.flatMap(level => level.validThrough ?? []).sort();
+  if (!dates.length) return {problem: 'No gauge, tide station, or comparable river gives the water level.'};
   const highest = levels.reduce((high, level) => (level.height > high.height ? level : high));
-  return {...highest, validThrough: levels.map(level => level.validThrough).sort()[0]};
+  return {...highest, validThrough: dates[0]};
 }
 
 export function evaluateCheck(check: SpotCheck, {gauges, excludedSurveys, computedAt}: Pick<WaterChecks, 'gauges' | 'excludedSurveys' | 'computedAt'>): CheckResult {
@@ -197,14 +213,18 @@ function closedUntilReview(spot: CatalogSpot, date: string): boolean {
 export function catalogProblems(spots: CatalogSpot[], checks: WaterChecks): string[] {
   const problems: string[] = [];
   const byId = new Map(checks.spots.map(check => [check.id, check]));
-  const left = new Set(checks.notConnected.map(entry => entry.id));
+  const left = new Map(checks.notConnected.map(entry => [entry.id, entry]));
   for (const spot of spots) {
     const check = byId.get(spot.id);
     if (check && left.has(spot.id)) problems.push(`${spot.id} is both checked and listed as not connected.`);
     if (left.has(spot.id) && spot.waterType === 'river') problems.push(`${spot.id} is on a river but is listed as not connected.`);
+    if (check && check.reach === 'estimated' && /^(lake|pond)$/.test(spot.waterType) && !check.water.some(source => 'ownSurface' in source || 'riseAt' in source)) problems.push(`${spot.id} is a ${spot.waterType} whose check leaves out its own water surface.`);
     if (!spot.availability?.active || closedUntilReview(spot, checks.computedAt.slice(0, 10))) continue;
     if (!check) {
-      if (!left.has(spot.id)) problems.push(`${spot.id} is available but has no water check and no reason for leaving it out.`);
+      const reason = left.get(spot.id);
+      const reviewed = spot.availability.nextReviewAt;
+      if (!reason) problems.push(`${spot.id} is available but has no water check and no reason for leaving it out.`);
+      else if (reason.through && (!reviewed || reviewed > reason.through)) problems.push(`${spot.id} has review date ${reviewed ?? 'none'}, after its reason for leaving it out ends on ${reason.through}.`);
       continue;
     }
     if (check.result?.status !== 'pass') {
