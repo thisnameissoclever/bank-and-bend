@@ -30,8 +30,8 @@
       "changed": 26
     },
     "OR": {
-      "unresolved": 32,
-      "changed": 18,
+      "unresolved": 33,
+      "changed": 17,
       "verified unchanged": 1
     }
   },
@@ -108,13 +108,13 @@
       "id": "lewisville-regional-park",
       "from": "active",
       "to": "inactive",
-      "reason": "High water covers the gravel bank at Lewisville Park. No dry place to fish is confirmed until the river drops. The park is open from 7 a.m. to dusk."
+      "reason": "High water covers the gravel bank at Lewisville Park. No dry place to fish is confirmed until the river drops. The park is open from 7 a.m. to dusk, and the Central picnic shelter is fenced after a fire."
     },
     {
       "id": "east-fork-two-forks-walk-in-bank",
       "from": "active",
       "to": "inactive",
-      "reason": "Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch."
+      "reason": "Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch. No dry place to fish on the wooded shore is confirmed."
     },
     {
       "id": "lewis-goerig-hayes-bridge-bank",
@@ -162,7 +162,7 @@
       "id": "or-mission-lake-bank",
       "from": "active",
       "to": "inactive",
-      "reason": "Flooding has closed the Mission Lake day-use lot and trails through January 2."
+      "reason": "Oregon State Parks closed the Mission Lake lot and trails for flooding through January 2. High water also covers the ramp to the dock, and no dry way onto it is confirmed."
     },
     {
       "id": "or-spongs-bank",
@@ -2194,6 +2194,13 @@
       ]
     },
     {
+      "id": "or-mission-lake-bank",
+      "open": [
+        "Whether the lot reopens on January 3.",
+        "When the ramp to the dock is dry."
+      ]
+    },
+    {
       "id": "or-spongs-bank",
       "open": [
         "The river level that uncovers the sandy opening."
@@ -2453,6 +2460,7 @@
         "researchLog",
         "scheduledClosures",
         "scoreReasons",
+        "scores",
         "seasonNotes",
         "seasonality",
         "sources",
@@ -2485,7 +2493,7 @@
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 6 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "All seven stored scores hold. The October 2026 photograph shows a long graded bank broken up by wood and plantings, which fits 7 for usable bank and 5 for privacy beside a public path.",
+        "scores": "Bank quality is blank until a dry place to stand on the rebuilt bank is confirmed. The other scores hold.",
         "waterLevel": "Ground: not known, because the bank was rebuilt after the 2019 lidar and the March 2026 aerial. The lower lot is at 77.5 feet NAVD88 (USGS 3DEP, 2019 lidar), and the river just upstream was at 72.3 feet in the same survey. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. No margin is shown for the rebuilt bank."
       },
       "imagery": {
@@ -2675,11 +2683,13 @@
         "privacyReview",
         "researchLog",
         "scoreReasons",
+        "scores",
         "seasonNotes",
         "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
+        "walk",
         "waterQuality"
       ],
       "activeAtBaseline": false,
@@ -2692,7 +2702,7 @@
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 6 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "The stored scores describe the bank before restoration and hold until the new layout can be seen. Privacy stays blank for the same reason."
+        "scores": "Bank quality is blank until the rebuilt bank opens. The other scores hold."
       },
       "imagery": {
         "observation": "A road junction with shoulder parking, ponds, and woods between the road and the river.",
@@ -4563,6 +4573,7 @@
         "fishing",
         "lat",
         "lng",
+        "parking",
         "pinGaps",
         "privacyReview",
         "researchLog",
@@ -4721,9 +4732,9 @@
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December, January, and February drop from 7 to 6, matching the other lower-river banks on the same fish run. March drops from 5 to 3 because fishing closes on March 16. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish.",
         "scores": "Scores hold. The aerials show a broad, open pebble beach below a wooded slope.",
-        "waterLevel": "Ground: 262.9 feet NAVD88 (USGS 3DEP, 2017 lidar). The river surface is 258.2 feet in the same lidar. Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The East Fork Lewis near Heisson, used as a guide, read 12.8 feet or more in April 2017, the month of the lidar, and at most 15.6 feet on December 21, a rise of no more than 2.8 feet. The margin is at least 1.9 feet.",
+        "waterLevel": "Ground: 262.9 feet NAVD88 (USGS 3DEP, 2017 lidar). The river surface is 258.2 feet in the same lidar. Washougal at Washougal (NWS WASW1): stage 7.4 to 8.4 feet on December 21. Its page gives no datum. Allowing a rise of up to 4.4 feet since the lidar, as at the other Washougal spots, leaves at least 0.3 feet. The East Fork Lewis near Heisson, a neighboring river, rose at most 2.8 feet over the same dates, which would leave 1.9 feet.",
         "waterMargin": {
-          "feet": 1.9
+          "feet": 0.3
         }
       },
       "imagery": {
@@ -5167,7 +5178,7 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -5182,7 +5193,6 @@
         "privacyReview",
         "researchLog",
         "retentionNotes",
-        "scheduledClosures",
         "scoreReasons",
         "scores",
         "seasonality",
@@ -5215,19 +5225,21 @@
       },
       "checks": {
         "access": "The state park page posts a flood closure of the Mission Lake lot and trails for December 20 to January 2. The image shows the lot, ramp, and dock, so both spots are now mapped for reopening.",
-        "directions": "The live map shows this lake as available with no directions. This closes it through January 2, after which both buttons appear.",
+        "directions": "The live map shows this lake as available with no directions. It turns off when this record is published.",
         "rules": "The 2027 booklet keeps warmwater fishing open all year in lakes. The December 18 state updates do not name this lake.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "The ODFW schedule through December 2027 has no row for Mission Lake.",
         "prospects": "December and January stay at 3.",
-        "scores": "Room to fish drops from 7 to 4 because the dock and ramp are the only clear places."
+        "scores": "Room to fish drops from 7 to 4 because the dock and ramp are the only clear places.",
+        "waterLevel": "The lake rises when the Willamette is high. In the February 3, 2024 aerial, taken with the Willamette at Salem (USGS 14191000) at 16.1 to 16.9 feet, water surrounds the dock and covers the ramp to it. That gauge peaked at 16.4 feet on December 21. The dock is above water, but no dry way onto it is shown, so it does not pass."
       },
       "imagery": {
         "observation": "The park’s south road leads to a small paved lot, a ramp, and a dock on Mission Lake. In the winter image, high water surrounds the dock and covers the ramp.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": [
-        "Whether the lot reopens on January 3 or stays flooded."
+        "Whether the lot reopens on January 3.",
+        "When the ramp to the dock is dry."
       ]
     },
     {
@@ -5434,6 +5446,7 @@
         "currentStatus",
         "description",
         "fishing",
+        "parking",
         "pinGaps",
         "privacyReview",
         "researchLog",
@@ -5684,6 +5697,8 @@
         "accessNotes",
         "availability",
         "currentStatus",
+        "lat",
+        "lng",
         "parking",
         "pinGaps",
         "privacyReview",
@@ -5970,6 +5985,7 @@
         "sources",
         "stocking",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
@@ -6436,7 +6452,10 @@
         "stocking": "The ODFW schedule retrieved today matches the saved weeks.",
         "prospects": "November, December, and January drop by one because the reservoir is at 11 percent of storage and the next stocking is March 22.",
         "scores": "All stored suitability scores hold.",
-        "waterLevel": "Ground: 648.1 feet NAVD88 (Oregon lidar). Foster Lake (USGS 14186600): 621.2 feet NGVD29 on December 21, about 624.7 feet NAVD88. The margin is about 23 feet."
+        "waterLevel": "Ground: 648.1 feet NAVD88 (Oregon lidar). Foster Lake (USGS 14186600): 621.2 feet NGVD29 on December 21, about 624.7 feet NAVD88. The margin is about 23 feet.",
+        "waterMargin": {
+          "feet": 23
+        }
       },
       "imagery": {
         "observation": "The park lot leads to a boat ramp in a narrow cove. A gravel strip runs west from the lot to the shore beyond the ramp docks.",

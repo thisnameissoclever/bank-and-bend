@@ -20,7 +20,7 @@ The Washington spots are on the East Fork and North Fork Lewis rivers, around Wo
 | State | Changed | Unresolved | Verified unchanged |
 | --- | --- | --- | --- |
 | Washington | 26 | 19 | 0 |
-| Oregon | 18 | 32 | 1 |
+| Oregon | 17 | 33 | 1 |
 
 A spot is unresolved when an unconfirmed fact about its access, parking, or footing keeps it off the map. A spot closed by a confirmed notice counts as changed.
 
@@ -28,12 +28,12 @@ Every record has new review dates, because at least one source was read for each
 
 ## Changed availability
 
-- **Mission Lake, closed through January 2.** [Oregon State Parks](https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99) closed the Mission Lake and Filbert Grove lots and trails at Willamette Mission State Park for flooding from December 20 through January 2. A dated closure turns directions off until January 3. The lot and dock are now mapped for when it ends.
+- **Mission Lake, unavailable.** [Oregon State Parks](https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99) closed the Mission Lake and Filbert Grove lots and trails at Willamette Mission State Park for flooding from December 20 through January 2. High water also covers the ramp to the dock, so the spot stays off until a review on January 2 confirms that the lot is open and the ramp is dry. The lot and dock are now mapped.
 - **Waterloo Park on the South Santiam, available again.** [Travel Oregon](https://traveloregon.com/things-to-do/outdoor-recreation/boating-jet-boating/waterloo-park/) lists fishing there and says the A-loop is open all year. Aerial images show a marked day-use lot and an open beach by the ramp, and both are now mapped. High water can cover the beach.
 - **Holmes Road Park at Devils Lake, available again.** The city's park page describes the paved lot and wooden dock, the Marine Board reports the park open, and the aerial image matches. Both are now mapped.
 - **Eight Willamette and Yamhill spots, unavailable until the river drops.** Water covers the only open bank at Rogers Landing, San Salvador Landing, Wheatland boat ramp, Spring Valley, Keizer Rapids, Spong's Landing, and Dayton Landing. At Lafayette Locks, the bank slopes from about 81 to 90 feet and the river was an estimated 85 to 92 feet. The next review is December 30, when the river is forecast to be lower.
-- **Three East Fork Lewis parks, unavailable.** High water covers the gravel at Lewisville Park and may cover the bar at the upper Daybreak park. Both are due for review on December 30. The lower Daybreak bank was rebuilt in fall 2026, and no image or survey shows where it stays dry.
-- **Two Forks, unavailable while the highway is closed.** [Clark County closed NW Pacific Highway](https://clark.wa.gov/public-works/mudslide-closes-nw-pacific-highway-northwest-la-center) from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, the only road to the WDFW parking area, turns off inside that stretch. The next review is December 23.
+- **Three East Fork Lewis banks, unavailable.** High water covers the gravel at Lewisville Park and may cover the bar at the upper Daybreak park. Both are due for review on December 30. The lower Daybreak bank was rebuilt in fall 2026, and no image or survey shows where it stays dry.
+- **Two Forks, unavailable while the highway is closed.** [Clark County closed NW Pacific Highway](https://clark.wa.gov/public-works/mudslide-closes-nw-pacific-highway-northwest-la-center) from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, the only road to the WDFW parking area, turns off inside that stretch. No dry place to fish on the wooded shore is confirmed either. The next review is December 23.
 - **Washougal at Three Mile, unavailable until the river drops.** The gravel shelf is about half a foot above the river surface in the 2017 elevation survey, and the river was high on December 21. The next review is also December 30.
 - **Washougal County Line launch, Washougal Steel Bridge, and the Goerig Park bank in Woodland, unavailable.** The rocks at County Line are bare only at low water, and winter water covers the foot of the steep bank at Goerig Park. Trees hide the bank at Steel Bridge, so no dry footing is confirmed there.
 
@@ -55,13 +55,13 @@ The review moved, added, or removed a parking or fishing point at 45 spots. Ten 
 
 Several points that had been withheld are now supported by images and manager pages, including parking at Ediger Landing and Spong's Landing, and both parking and fishing at Minto-Brown Island Park. The Lewis River hatchery walk-in bank gained a fishing point.
 
-River spots were settled by numbers. For 44 spots, the ledger's `checks.waterLevel` gives the ground elevation, the nearest gauge's December 21 reading, and the datum, or says which of those is unknown. All 27 available river spots also have `checks.waterMargin`, which gives the ground's height above the water in feet, as a lower bound, or names the dock shown above it. A spot without either is unavailable. Rogers Landing's aerial is from September 16, 2025, at low water, so it cannot show whether the beach is dry in winter.
+River spots were settled by numbers. For 45 spots, the ledger's `checks.waterLevel` gives the ground elevation, the nearest gauge's December 21 reading, and the datum, or says which of those is unknown. The rule also covers lakes and reservoirs whose level follows a river or a dam. All 28 available spots it covers (26 on rivers, the Minto-Brown dock, and Foster Reservoir at Sunnyside) also have `checks.waterMargin`, which gives the ground's height above the water in feet, as a lower bound, or names the dock shown above it. A spot without either is unavailable. Rogers Landing's aerial is from September 16, 2025, at low water, so it cannot show whether the beach is dry in winter.
 
 ## Closures and notices with dates
 
 - **East Fork Lewis River:** state rules close all fishing from March 16 through May 28, 2027, and from July 16 through September 15, 2027. Nine banks carry both closures.
 - **Washougal River:** six lower-river banks carry a closure from March 16 through April 15, 2027. Steel Bridge and the club property carry one from March 16 through May 28.
-- **Two Forks:** the county's December 21 mudslide closure of NW Pacific Highway has no posted end date.
+- **Two Forks:** the county expected NW Pacific Highway to stay closed throughout December 21. Its notice still listed the closure late that evening and gave no reopening time.
 - **Round Lake and Lacamas Lake:** [Camas closed the trails at Round Lake Dam](https://www.cityofcamas.us/parksrec/page/round-lake-dam-trail-closure-122126) on December 21 because of high water. Three spots there stay off until an open trail and dry ground are confirmed.
 - **Danger Park:** the restoration partner keeps the park and its river access closed through the winter of 2027.
 
@@ -79,7 +79,7 @@ The Oregon Fishing Club says it stocks its lakes and ponds two or three times a 
 
 ## Unresolved spots
 
-All 51 are unavailable on the map. The ledger lists the open questions for each.
+All 52 are unavailable on the map. The ledger lists the open questions for each.
 
 - **Club properties, 21 spots:** the member entrance, parking, and permitted bank are unknown.
 - **Lucia Falls:** no source confirms dry, safe footing on the rock bank at winter river levels.
@@ -96,7 +96,8 @@ All 51 are unavailable on the map. The ledger lists the open questions for each.
 - **Wennerberg Park:** no path from the lot to a dry place on the bank is confirmed.
 - **Joe Dancer Park:** a flood collapsed the old ramp, and no safe path to the river has been found.
 - **Walling Pond:** barriers block the old lot, and the owner's permission is unconfirmed.
-- **Lewis Creek Park on Foster Reservoir:** it is unknown whether the lot is open while the launch is closed for low water.
+- **Mission Lake:** the lot must reopen, and the ramp to the dock must be dry.
+- **Lewis Creek Park on Foster Reservoir:** it is unknown whether the lot is open while the launch is closed for low water, and no safe path to the lowered water is confirmed.
 
 ## Sources that could not be read
 
