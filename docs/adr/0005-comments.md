@@ -27,7 +27,7 @@ Comments are stored in the project's Supabase database, with photos in Supabase 
 
 Before this change each account keeps one private block of notes per spot. On 2026-12-22 every such note belonged to the owner's account.
 
-- The owner's notes become public comments under his display name, at his instruction. Each note is split at its date lines, and text before the first date line becomes one comment dated by the note's last update. The owner reviews the resulting comments before they are published, because they were written as private notes.
+- The owner said his notes can be public. Proposed, awaiting his word: each note is split at its date lines into public comments under his display name, text before the first date line becomes one comment dated by the record's last update, and he reviews the result before it is published, because the notes were written as private.
 - Notes saved by any other account before the change become private comments.
 - The original notes are kept until the owner confirms the result. Visit, rating, and last-visited entries stay as they are.
 

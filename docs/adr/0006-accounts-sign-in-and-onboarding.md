@@ -12,7 +12,7 @@ verified_at: a8295d0
 
 # No account is required, and sign-in offers Google, Apple, and a password
 
-People can use the map, read research, and post public text comments without an account. An account is required to save a favorite, post a photo or a private comment, set custom weights, and receive favorite notifications.
+People can use the map, read research, and post public text comments without an account. An account is required to save a favorite, post a photo or a private comment, set custom weights, and receive favorite notifications. The owner wants the store listings to be able to say that no account is required ([[0011-store-requirements-and-listing]](0011-store-requirements-and-listing.md)).
 
 ## Sign-in methods
 
@@ -38,4 +38,4 @@ Saving a favorite requires an account, on the site and in the apps. The owner ga
 
 ## Account deletion
 
-Both stores require it: a person can delete their account and its data inside the app, and through a page on the site.
+Both stores require account deletion inside the app, and Google also requires a web page for it. A person can delete their account and its data in the app and through a page on the site.

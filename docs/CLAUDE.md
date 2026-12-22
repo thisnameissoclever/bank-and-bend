@@ -9,7 +9,7 @@ How to keep the pages in `docs/` current. [AGENTS.md](../AGENTS.md) holds the pr
 | `index.md` | The page list and reading order |
 | `log.md` | One entry per change to the wiki, newest last |
 | `*.md` | The pages |
-| `adr/` | Decision records: one topic per page, with what the owner decided and why, numbered in order. They follow the page format below; a record of work not yet built lists no `sources`. Write one in the same session whenever the owner settles something a later session would otherwise ask again. |
+| `adr/` | Decision records: one topic per page, with what the owner decided and why, numbered in order. They follow the page format below; a record with no existing code to describe lists no `sources`. Write one in the same session whenever the owner settles something a later session would otherwise ask again. |
 | `research/` | Dated research records. They are history: keep them as written. The linter skips them. |
 
 `data/` holds the research itself. [[DATA-MODEL]](DATA-MODEL.md) describes those files, so a new or changed data file needs no page of its own.

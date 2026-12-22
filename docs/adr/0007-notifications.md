@@ -32,18 +32,19 @@ The owner set these values, with two exceptions that are proposals awaiting his 
 - **Stocking means a confirmed delivery.** A notification goes out when a source confirms the delivery and that confirmation is published, even when the delivery date has passed. A scheduled window that the app counts as delivered sends nothing.
 - **No backlog.** Signing in, installing, or turning a notification on never releases earlier events.
 - **Thresholds fire on a crossing.** A threshold notification fires once when the score goes from below the threshold to at or above it, and can fire again after the score drops below and climbs back.
-- **Scores change without a publish.** Current-season prospects change on the first day of a Pacific month and when a dated override starts or ends. The server job evaluates thresholds on those dates as well as after each research publish.
+- **Changes without a publish.** Current-season prospects change on the first day of a Pacific month and when a dated override starts or ends, and a scheduled closure that ends reopens a spot. On those dates, and after each research publish, the server job checks favorite thresholds and reopenings and wakes subscribed phones, and each phone checks its nearby notifications with its own position and weights.
 - **Grouping.** One publish or date change that affects several spots produces one grouped notification.
 - **Settings page.** The site and the apps each have a notification settings page.
 
 ## Location
 
-- The phone uses the last position it saw while the app was open, and keeps it only on the phone. The apps do not ask for background location, which would bring extra store review.
-- AGENTS.md limits visitor location to browser memory for road estimates. This decision extends that rule to on-device storage in the apps. Update AGENTS.md when this is built.
+- The phone uses the last position it saw while the app was open, and keeps it only on the phone.
+- Proposed, awaiting the owner's word: the apps do not ask for background location, which would bring extra store review.
+- AGENTS.md limits visitor location to browser memory for road estimates. This decision relaxes that rule for the apps: the last position is stored on the phone, for nearby notifications only. Update AGENTS.md when this is built.
 
 ## Consequences
 
-- The server tells subscribed phones that research changed, and each phone compares the change with its own position. The phone registers only a push address, so nearby notifications work without an account.
+- The server wakes subscribed phones after a publish or a date change, and each phone compares the change with its own position. The phone registers only a push address, so nearby notifications work without an account.
 - Nearby notifications exist in the apps only. The site reads location only while its page is open, so it cannot decide one in the background.
 - An iPhone can deliver nearby notifications late, because iOS limits background wake-ups.
 - The good-spot notification uses the person's own weights, which is another reason it is decided on the phone.
