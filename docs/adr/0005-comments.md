@@ -4,6 +4,9 @@ type: reference
 status: accepted
 created: 2026-12-22
 updated: 2026-12-22
+sources:
+  - code: lib/comments.ts
+  - code: lib/store.ts
 verified_at: a8295d0
 ---
 
@@ -15,11 +18,18 @@ Comments are stored in the project's Supabase database, with photos in Supabase 
 
 - A comment is public or private. Everyone can read a public comment, including people who are signed out. Only its author can read a private comment.
 - A signed-out person posts public comments only. A signed-in person sees two side-by-side radio buttons under the comment box, "Public" (the default) and "Private".
-- A comment needs text, or one or more photos, or both. A photo alone is a complete comment.
-- Photos need an account. When a signed-out person tries to add a photo, the sign-in dialog opens. A photo is public or private with its comment.
-- A signed-out person types a name with each comment and is marked as a guest. A signed-in person chooses a display name once and can change it on the settings page in the account menu.
+- A comment needs text, **or** one or more photos, **or** both. A photo alone is a complete comment.
+- Photos need an account. When a signed-out person tries to add a photo, the sign-up or log-in dialog opens. A photo is public or private with its comment.
+- A signed-out person types a name with each comment and is marked as a guest. A signed-in person chooses a display name and can change it on the settings page in the account menu.
 - Comments are a flat list, newest first. Authors edit and delete their own comments. Anyone can report a comment.
-- The notes that existed before this change all belong to the owner's account. They are split at their date lines and become public comments under his display name.
+
+## Existing notes
+
+Before this change each account keeps one private block of notes per spot. On 2026-12-22 every such note belonged to the owner's account.
+
+- The owner's notes become public comments under his display name, at his instruction. Each note is split at its date lines, and text before the first date line becomes one comment dated by the note's last update. The owner reviews the resulting comments before they are published, because they were written as private notes.
+- Notes saved by any other account before the change become private comments.
+- The original notes are kept until the owner confirms the result. Visit, rating, and last-visited entries stay as they are.
 
 ## Consequences
 

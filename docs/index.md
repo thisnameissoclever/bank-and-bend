@@ -27,9 +27,9 @@
 
 ## Decisions
 
-Read these before designing or changing the apps, comments, accounts, notifications, or scoring weights. Each records a decision the owner made and its reason.
+Read these before designing or changing the apps, comments, accounts, notifications, or scoring weights. Each records what the owner decided and why. The records state what to build; check the code for what exists.
 
-- [[0001-google-or-apple-maps]](adr/0001-google-or-apple-maps.md): the map uses Google's maps, never an OpenStreetMap-based one
+- [[0001-google-or-apple-maps]](adr/0001-google-or-apple-maps.md): the map uses Google's maps, and OpenStreetMap-based maps are ruled out
 - [[0002-expo-app-with-shared-logic]](adr/0002-expo-app-with-shared-logic.md): the apps are a native Expo interface sharing logic with the site, and when the site may move to the same code
 - [[0003-app-updates-and-version-compatibility]](adr/0003-app-updates-and-version-compatibility.md): over-the-air updates, store updates, and the minimum version
 - [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md): on-device data first, background refresh, and offline behavior

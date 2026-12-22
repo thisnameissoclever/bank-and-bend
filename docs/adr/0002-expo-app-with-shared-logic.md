@@ -33,7 +33,7 @@ If the site moves, Vercel can host it: Expo exports the web build as static file
 ## Build order
 
 1. Shared core: one package of scoring, filter, and data code; smaller versioned data files; token sign-in for the APIs.
-2. Site: comments with photos, sign-in for favorites, notification settings, new sign-in methods, account deletion, and the admin panel.
+2. Site: comments with photos, sign-in for favorites, custom weights, notification settings, new sign-in methods, account deletion, and the admin panel.
 3. App: Explore, Stocking, spot detail, comments, and settings, drawing from on-device data.
 4. Notifications: the server job, push delivery, phone-decided nearby notifications, and background refresh.
 5. Updates: over-the-air channels, store update prompts, and the minimum-version screen.

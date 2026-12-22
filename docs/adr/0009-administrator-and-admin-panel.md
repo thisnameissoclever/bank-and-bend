@@ -4,14 +4,18 @@ type: reference
 status: accepted
 created: 2026-12-22
 updated: 2026-12-22
+sources:
+  - code: app/AvailabilityPanel.tsx
+  - code: lib/availability-store.ts
 verified_at: a8295d0
 ---
 
 # The owner's account is the administrator and the only one that reaches the admin panel
 
-The owner's account is the administrator. An admin panel on the site, reachable only by that account, holds moderation of comments, management of user accounts, and every other owner-only function.
+Public comments and accounts need moderation ([[0005-comments]](0005-comments.md)). The owner assigned it to his own account on 2026-12-22: that account is the administrator, and an admin panel that only it can reach holds moderation of comments, management of user accounts, and every other owner-only function.
 
 ## Details
 
-- The owner-only tools that exist today move into or link from the panel: the availability editor on a spot's Overview tab, and the default scoring settings.
-- The admin panel stays on the site. The apps carry no administrator tools.
+- The availability editor on a spot's Overview tab exists today and is limited to the owner's account. It moves into the panel or is linked from it.
+- Whether the panel also edits the default weights is undecided ([[0008-personal-scoring-weights]](0008-personal-scoring-weights.md)).
+- The admin panel exists only on the site.

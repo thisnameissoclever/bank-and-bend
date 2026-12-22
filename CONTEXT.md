@@ -23,7 +23,7 @@ A signed-out person who posts a public comment under a name typed with that comm
 _Avoid_: Anonymous user, visitor comment
 
 **Display name**:
-The name an account holder chooses once to show on their public comments.
+The name an account holder chooses to show on their public comments. They can change it on the settings page.
 _Avoid_: Username, handle, account name
 
 **Comment photo**:

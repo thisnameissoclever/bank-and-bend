@@ -1,5 +1,5 @@
 ---
-title: iPhone builds run on paid cloud machines, in batches
+title: iPhone builds run on hosted machines, in batches
 type: reference
 status: accepted
 created: 2026-12-22
@@ -7,9 +7,9 @@ updated: 2026-12-22
 verified_at: a8295d0
 ---
 
-# iPhone builds run on paid cloud machines, in batches
+# iPhone builds run on hosted machines, in batches
 
-No Mac is available to this project, so iPhone builds and iPhone simulators run on hosted machines that cost money. Changes are batched into one build instead of building after each change, and an agent asks the owner before starting hosted work that is billed.
+No Mac is available to this project, so iPhone builds and iPhone simulators run on hosted machines, most of which bill per use. Changes are batched into one build, and an agent asks the owner before starting hosted work that is billed.
 
 ## Details
 

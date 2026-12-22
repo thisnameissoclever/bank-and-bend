@@ -1,5 +1,5 @@
 ---
-title: Every screen draws from on-device data and never waits for the network
+title: Every screen draws from on-device data before any network request
 type: reference
 status: accepted
 created: 2026-12-22
@@ -7,7 +7,7 @@ updated: 2026-12-22
 verified_at: a8295d0
 ---
 
-# Every screen draws from on-device data and never waits for the network
+# Every screen draws from on-device data before any network request
 
 Anglers open the app at the water, where the signal is weak or absent. The owner made offline use a requirement from the start: the app must never hold a screen while a request struggles.
 

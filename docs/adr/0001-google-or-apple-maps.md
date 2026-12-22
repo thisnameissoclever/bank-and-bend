@@ -1,5 +1,5 @@
 ---
-title: The map uses Google's maps, never an OpenStreetMap-based one
+title: The map uses Google's maps, and OpenStreetMap-based maps are ruled out
 type: reference
 status: accepted
 created: 2026-12-22
@@ -10,7 +10,7 @@ sources:
 verified_at: a8295d0
 ---
 
-# The map uses Google's maps, never an OpenStreetMap-based one
+# The map uses Google's maps, and OpenStreetMap-based maps are ruled out
 
 People judge a bank, a path, and a parking spot at close zoom, so the map and satellite views must stay sharp there. The owner rejected OpenStreetMap-based maps and every other map or imagery source that loses detail when zoomed in, and chose Google's maps. He restated the decision on 2026-12-22 and asked that it never be raised again.
 
