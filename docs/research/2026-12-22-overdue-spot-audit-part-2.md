@@ -74,7 +74,7 @@ High rivers on December 21 covered the only open bank, or came close enough that
 
 ## Corrected map points
 
-The review moved, added, or removed a parking or fishing point at 182 spots. It moved 77 parking points and 97 fishing points, added 20 and 13, and removed 3 and 37. A removed fishing point means that no dry, permitted place to stand is confirmed there. These corrections matter most to a visitor:
+The review moved, added, or removed a parking or fishing point at 182 spots. It moved 77 parking points and 97 fishing points, added 21 and 13, and removed 3 and 37. A removed fishing point means that no dry, permitted place to stand is confirmed there. These corrections matter most to a visitor:
 
 - **Bethany Lake:** the fishing point was in the lake behind reeds. It moved 279 meters to an open landing beside the path.
 - **Lewis and Clark on the Sandy:** the fishing point was in the river. The parking point was in a gravel lot that no source ties to the park. It moved 171 meters.
@@ -117,9 +117,9 @@ The [state's 2026 stocking plan](https://wdfw.wa.gov/sites/default/files/publica
 - **Swift Power Canal:** 10,500 catchable trout from April through July.
 - **Swift Reservoir:** 36,000 trout in May.
 
-Bank space changed at 43 spots, bank quality at 36, ease of access at 31, privacy and evidence at 13 each, water manageability at nine, and scenery at five. The images or the measured ground explain each change in the record.
+Bank space changed at 43 spots, bank quality at 36, ease of access at 32, privacy and evidence at 13 each, water manageability at nine, and scenery at five. The images or the measured ground explain each change in the record.
 
-Source notes and visitor text at the reviewed spots no longer describe how the listing was edited. At 44 part 1 spots, only the wording "selected" changed. Their dates did not.
+Visitor text at the reviewed spots no longer describes how the listing was edited. Where a parking or fishing point is missing, the source notes no longer describe one. At 44 part 1 spots, only the wording "selected" changed. Their dates did not.
 
 ## Unresolved spots
 

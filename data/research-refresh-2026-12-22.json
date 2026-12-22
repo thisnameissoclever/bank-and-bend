@@ -2597,7 +2597,7 @@
       "effectiveActive": true,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The city's Marine Park page lists hours of 5 a.m. to 10 p.m., beach access, and $10 launch-lot parking all year in designated spaces. The parks page says fishing is allowed. No closure notice was found. The December 4 proposal's access facts still hold.",
+        "access": "The city's Marine Park page lists hours of 5 a.m. to 10 p.m., beach access, and $10 launch-lot parking all year in designated spaces. The parks page says fishing is allowed. No closure notice was found.",
         "directions": "The live buttons match the saved points. Parking is in the paved lot, and the fishing point is dry sand in the March 2026 image with the river near 7.8 feet.",
         "rules": "WAC 220-312-060, read today: salmon must be released from January 1, and hatchery steelhead can be kept through March 31. Smallmouth stay open. No emergency rule names this reach.",
         "waterAdvisories": "Clark County's advisory page, read today, still names benthic algae mats at Blurock Landing, Wintler Park, and Marine Park, with educational signs and no routine monitoring. The state health pages still give the bass, sturgeon, and lamprey meal limits saved here.",
@@ -2952,7 +2952,7 @@
       "effectiveActive": false,
       "liveOverrideRevision": 2,
       "checks": {
-        "access": "The water-trail page, read today, still describes a private moorage with a small ramp open to the public for a parking and launch fee. It says nothing about bank fishing. A new web search found launch fees and marina listings and no bank-fishing terms. The December 4 proposal still holds.",
+        "access": "The water-trail page, read today, still describes a private moorage with a small ramp open to the public for a parking and launch fee. It says nothing about bank fishing. A new web search found launch fees and marina listings and no bank-fishing terms.",
         "directions": "The live map shows no parking or fishing button, which is right for this listing.",
         "rules": "WAC 220-312-030, read today, keeps Lake River open all year, with 2 trout of at least 14 inches and 15 smallmouth with 1 over 14 inches. No emergency rule names it.",
         "waterAdvisories": "Clark County and the state algae page list no advisory for Lake River. The statewide bass meal limits apply.",
@@ -3087,7 +3087,7 @@
         }
       },
       "checks": {
-        "access": "The county's land page, read today, lists greenway parking along NW 36th Avenue, and the park page says the paved trail reaches it. Marked stalls and parked cars line the east side of the road in the March 2026 aerial. Brush, riprap, and wetland separate the trail from the creek. The December 4 proposal's finding about the creek bank still holds.",
+        "access": "The county's land page, read today, lists greenway parking along NW 36th Avenue, and the park page says the paved trail reaches it. Marked stalls and parked cars line the east side of the road in the March 2026 aerial. Brush, riprap, and wetland separate the trail from the creek.",
         "directions": "The live map shows no buttons. A parking spot is added at 45.722228, -122.707480 in the marked stalls. The fishing spot stays blank.",
         "rules": "WAC 220-312-030, read today: Salmon Creek is open through March 15, with 2 trout of at least 14 inches and 3 hatchery steelhead of at least 20 inches. Salmon retention ends December 31. No emergency rule names it.",
         "waterAdvisories": "Clark County and the state algae page list no advisory for Salmon Creek, and the state fish advice names none for it.",
@@ -3254,7 +3254,7 @@
       "effectiveActive": true,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The county page, read today, lists the park open 7 a.m. to dusk with $5 parking, and construction planned for 2027 with no closure posted now. The county trail map shows the route under I-5 to the pond, and county land data places the bank on park land. The November 6 proposal still holds on access.",
+        "access": "The county page, read today, lists the park open 7 a.m. to dusk with $5 parking, and construction planned for 2027 with no closure posted now. The county trail map shows the route under I-5 to the pond, and county land data places the bank on park land.",
         "directions": "The live buttons match the saved points. Parking is in the main lot. The fishing point is on the grassy edge between the dike trail and the water.",
         "rules": "Both rule sets allow fishing today. WAC 220-312-030 closes Salmon Creek from March 16 until the Saturday before Memorial Day, and the aerials show the creek flowing through the pond. The state rules pages read today do not say which rules cover a pond with a stream running through it. No emergency rule names either.",
         "waterAdvisories": "The county's regional entry, last edited November 19, reports toxin values below recreational guidance at Klineline Pond and no advisory for the park. East Pond has no sample of its own. The state bass meal limits apply.",
@@ -4444,7 +4444,7 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Department of Health page names no advisory for this river, and its statewide bass and northern pikeminnow advice still applies. Cowlitz County lists no algae advisory.",
         "stocking": "This is a salmon and steelhead river with no saved trout stocking record.",
         "prospects": "December and January drop from 7 to 5, as on the other Cowlitz banks. No short rating was added while the spot is unavailable.",
-        "scores": "The unscored items stay unscored because no public bank is confirmed. Their reasons were rewritten in plain words."
+        "scores": "The unscored items stay unscored because no public bank is confirmed."
       },
       "imagery": {
         "observation": "A concrete ramp and small clearing sit beside homes at the end of Miekler Road.",
@@ -6039,7 +6039,7 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines. The state health page has only its statewide bass and northern pikeminnow advice.",
         "stocking": "WDFW records match the saved 800 trout on November 24 and 1,200 on November 25. The December records list no newer delivery here. WDFW says the pond is usually stocked again in late December or January.",
         "prospects": "December and January stay at 8 because 2,000 trout of about one pound arrived in late November. The early December boost has ended.",
-        "scores": "All scores hold. The reason for manageable water was rewritten because it described another place."
+        "scores": "All scores hold. The earlier reason for manageable water described another place."
       },
       "imagery": {
         "observation": "Cars are parked in a row beside the pond. A paved path runs south to the fishing point, which is dry grass a few steps from the water.",
@@ -14509,6 +14509,7 @@
         "fishing",
         "lat",
         "lng",
+        "parking",
         "pinGaps",
         "privacyReview",
         "researchLog",
@@ -14534,24 +14535,30 @@
             "lat": 45.370405,
             "lng": -122.59615
           }
+        },
+        "parking": {
+          "from": null,
+          "to": {
+            "lat": 45.37179,
+            "lng": -122.602841
+          }
         }
       },
       "checks": {
-        "access": "The city page read today says the trail is open and the detours have ended. The state list places a hand launch on city land at the south end, so a fishing point is added.",
-        "directions": "The live map offers no directions here. A fishing point is added.",
+        "access": "Oregon City’s page says the trail can be reached from Clackamette Park or Washington Street and that the detours have ended. The state list places a hand launch on city land at the south end.",
+        "directions": "The live map offers no directions here. A fishing point is added at the opening, and parking is added at the Clackamette Park lot, about 700 meters away on foot. The city’s January 2017 route map draws that walk.",
         "rules": "The 2027 booklet keeps warmwater fishing open all year in lakes. The December 18 state updates do not name the cove.",
         "waterAdvisories": "OHA’s public table, read today, lists the Clackamas Cove precaution as lifted on December 8. The map layer still carries the older record. Bass meal limits are unchanged.",
         "stocking": "The ODFW schedule through December 2027 has no row for the cove.",
         "prospects": "December and January stay at 3.",
-        "scores": "Room to fish drops from 8 to 5 because brush covers most of the shore."
+        "scores": "Room to fish drops from 8 to 5 because brush covers most of the shore. Ease of access drops from 8 to 6 for the 700-meter walk."
       },
       "imagery": {
         "observation": "A paved trail follows the southeast shore of the cove from Main Street. A brushy bank separates it from the water, with a small opening near the south end. A gravel lot beside the trail entrance is on a separate property.",
         "limits": "Esri image captured March 2026. Tree cover and current ground conditions limit it.",
-        "images": "Esri World Imagery, captured March 22, 2026, shows the fishing point."
+        "images": "Esri World Imagery, captured March 22, 2026, shows the fishing point, the park lot, and the sidewalk under Highway 99E."
       },
       "remaining": [
-        "Where visitors may legally park near the trail entrance.",
         "Which other openings are clear of brush."
       ]
     },
@@ -15484,7 +15491,7 @@
         "images": "Esri World Imagery, captured March 22, 2026, shows the parking and fishing points."
       },
       "remaining": [
-        "The shore-access pin is approximate. Water level can change the final dry casting position."
+        "The fishing point is approximate. Water level can change the final dry casting position."
       ]
     },
     {
@@ -17694,7 +17701,7 @@
       },
       "checks": {
         "access": "The park district lists the park as open and allows fishing from the floating docks. No closure is posted.",
-        "directions": "The live parking point sits at the edge of a driving lane and moves 4 meters into a stall. Its label named SW Menlor Lane and now names the lot. The fishing spot moves 2 meters to the middle of the dock.",
+        "directions": "The live parking point sits at the edge of a driving lane and moves 4 meters into a stall. The fishing spot moves 2 meters to the middle of the dock.",
         "rules": "The 2027 booklet keeps this water open all year for trout. The December 18 state updates do not name it.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "The ODFW schedule retrieved December 21 matches every saved 2027 week and amount.",
@@ -18821,7 +18828,7 @@
         "waterAdvisories": "The state’s algae list retrieved December 21 shows the Willamette at Portland lifted. The Lower Willamette resident-fish limits still apply.",
         "stocking": "This spot has no stocking record, and the state schedule lists no plants for it.",
         "prospects": "December and January stay at 2. Winter steelhead are in the system, but few are caught from these banks.",
-        "scores": "All scores hold. Several reasons are rewritten in plain words.",
+        "scores": "All scores hold.",
         "waterLevel": "The fishing spot is on the Esplanade’s floating walkway, which rises with the river. The Willamette at Portland (zero at 1.55 feet NGVD29, 3.5 feet added for NAVD88) reached 8.15 feet on December 21, about 13.2 feet NAVD88. The forecast high is 8.92 feet on December 24, about 14.0 feet NAVD88. The March 22, 2026 aerial shows the walkway above water on a day when the gauge read 6.94 to 8.64 feet.",
         "waterMargin": {
           "structure": "Eastbank Esplanade floating walkway between the Steel and Burnside bridges"
@@ -18956,7 +18963,7 @@
         "waterAdvisories": "The state’s algae list retrieved December 21 shows the Willamette at Portland lifted. The Lower Willamette resident-fish limits still apply.",
         "stocking": "This spot has no stocking record, and the state schedule lists no plants for it.",
         "prospects": "December and January stay at 2. Winter steelhead are in the system, but few are caught from these banks.",
-        "scores": "All scores hold. Reasons are rewritten in plain words.",
+        "scores": "All scores hold.",
         "waterLevel": "Ground at the fishing spot is 20.5 feet NAVD88 (Oregon lidar). The Willamette at Portland (zero at 1.55 feet NGVD29, 3.5 feet added for NAVD88) reached 8.15 feet on December 21, about 13.2 feet NAVD88. The forecast high is 8.92 feet on December 24, about 14.0 feet NAVD88. That leaves 6.5 feet.",
         "waterMargin": {
           "feet": 6.5
@@ -19011,7 +19018,7 @@
         "waterAdvisories": "The state’s algae list retrieved December 21 shows the Willamette at Portland lifted. The Lower Willamette resident-fish limits still apply.",
         "stocking": "This spot has no stocking record, and the state schedule lists no plants for it.",
         "prospects": "December and January stay at 2. Winter steelhead are in the system, but few are caught from these banks.",
-        "scores": "All scores hold. Reasons are rewritten in plain words.",
+        "scores": "All scores hold.",
         "waterLevel": "Ground at the fishing spot is 17.6 feet NAVD88 (Oregon lidar). The Willamette at Portland (zero at 1.55 feet NGVD29, 3.5 feet added for NAVD88) reached 8.15 feet on December 21, about 13.2 feet NAVD88. The forecast high is 8.92 feet on December 24, about 14.0 feet NAVD88. The Columbia at Vancouver has a forecast high of 8.45 feet (zero at 1.82 feet NGVD29), about 13.8 feet NAVD88. The higher figure leaves 3.6 feet.",
         "waterMargin": {
           "feet": 3.6
@@ -19077,7 +19084,7 @@
         "waterAdvisories": "The state’s algae list retrieved December 21 names no advisory here. The sturgeon, lamprey, and bass meal limits are unchanged.",
         "stocking": "This spot has no stocking record, and the state schedule lists no plants for it.",
         "prospects": "December and January stay at 2. Hatchery fish may still be kept, but few come within reach of this beach in winter.",
-        "scores": "No score changed. Reasons are rewritten in plain words.",
+        "scores": "No score changed.",
         "waterLevel": "Dry sand near the end of the beach path is 18.3 feet NAVD88 (USGS 3DEP). The Columbia at Vancouver, about 3 miles downstream (zero at 1.82 feet NGVD29, 3.5 feet added for NAVD88), reached 7.69 feet on December 21, about 13.0 feet NAVD88. The forecast high is 8.45 feet on December 24, about 13.8 feet NAVD88. Adding 0.5 foot for the distance upstream gives 14.3 feet and leaves 4.0 feet."
       },
       "imagery": {
@@ -19207,7 +19214,7 @@
         "waterAdvisories": "The state’s algae list retrieved December 21 does not name the Columbia Slough or the Smith and Bybee lakes. The limit of one fillet meal a month for most resident fish still applies.",
         "stocking": "This spot has no stocking record, and the state schedule lists no plants for it.",
         "prospects": "December and January stay at 2. Crappie hold deeper water in winter.",
-        "scores": "All scores hold. Reasons are rewritten in plain words.",
+        "scores": "All scores hold.",
         "waterLevel": "Ground at the fishing spot is 17.4 feet NAVD88 (USGS 3DEP). This side of the levee is tidal. The Columbia Slough gauge downstream (USGS 14211820, zero at 1.53 feet NGVD29, 3.5 feet added for NAVD88) reached 8.05 feet on December 21, about 13.1 feet NAVD88. It has no forecast. The Portland gauge peaked within 0.1 foot of it that day, and its forecast high is about 14.0 feet NAVD88 on December 24. That leaves 3.4 feet.",
         "waterMargin": {
           "feet": 3.4
@@ -19263,7 +19270,7 @@
         "waterAdvisories": "The state’s algae list retrieved December 21 does not name the Columbia Slough or the Smith and Bybee lakes. The limit of one fillet meal a month for most resident fish still applies.",
         "stocking": "This spot has no stocking record, and the state schedule lists no plants for it.",
         "prospects": "December and January stay at 2. Crappie hold deeper water in winter.",
-        "scores": "All scores hold. Reasons are rewritten in plain words.",
+        "scores": "All scores hold.",
         "waterLevel": "This part of the slough lies behind levees, and pumps control its level. No public gauge describes it, and the place is unavailable."
       },
       "imagery": {
@@ -19450,7 +19457,7 @@
         "waterAdvisories": "The state’s algae list retrieved December 21 does not name the Columbia Slough or the Smith and Bybee lakes. The limit of one fillet meal a month for most resident fish still applies.",
         "stocking": "The state schedule for late 2026 and 2027 has no row for Smith or Bybee lakes. The no-record entry holds.",
         "prospects": "December and January stay at 2. Crappie hold deeper water in winter.",
-        "scores": "All scores hold. Reasons are rewritten in plain words.",
+        "scores": "All scores hold.",
         "waterLevel": "The end of the launch path is about 15 feet NAVD88 (USGS 3DEP), and the lake is about 10 feet in the same survey. The Columbia Slough gauge (USGS 14211820, zero at 1.53 feet NGVD29) reached about 13.1 feet NAVD88 on December 21. A water control structure separates the lakes from the slough, so the lake’s level today is unknown. The place is unavailable."
       },
       "imagery": {
