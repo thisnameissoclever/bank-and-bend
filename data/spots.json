@@ -34460,6 +34460,22 @@
         "kind": "manager",
         "supports": "Metro lists Chinook Landing among three boat ramps that offer access to the water for boating, paddling, and fishing.",
         "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "gauge-vancouver-20261222",
+        "title": "River gauge: Columbia at Vancouver",
+        "url": "https://water.noaa.gov/gauges/vapw1",
+        "kind": "agency",
+        "supports": "The river reached 7.7 feet on December 21, and the forecast reaches 8.7 feet by December 29. The low beach floods at about 8 to 10 feet.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "metro-rules-20261222",
+        "title": "Metro administrative rules, July 2026",
+        "url": "https://www.oregonmetro.gov/sites/default/files/2026-12/metro-administrative-rules-complete-20260716.pdf",
+        "kind": "agency",
+        "supports": "The rules name no Metro park as a designated fishing place. Even Blue Lake, whose rules mention its fishing pier, has no such rule.",
+        "checkedAt": "2026-12-22"
       }
     ],
     "parking": {
@@ -34492,8 +34508,8 @@
     "accessNotes": "Park in the car stalls at the west end of the lot. Keep the boat lanes clear. Parking costs $5 per car. High water can cover the beach.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "The beach at Chinook Landing is low, and the high Columbia can cover it. No dry place to fish has been confirmed at this river level. The park is open from 4:30 a.m. to sunset.",
-      "checkedAt": "2026-12-21"
+      "summary": "The beach at Chinook Landing is low, and the high Columbia can cover it. No dry place to fish has been confirmed until the river drops. The park is open from 4:30 a.m. to sunset.",
+      "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Through December 31, two adult salmon or steelhead a day may be kept, hatchery coho or hatchery steelhead only. Release all Chinook. From January 1 through March 31, only hatchery steelhead may be kept. No salmon or steelhead may be kept from April 1 through June 15. Use barbless hooks. An Oregon license is required, with a Combined Angling Tag and Columbia River Basin Endorsement for salmon or steelhead.",
     "seasonNotes": "Late-summer and fall salmon runs bring the best months. From January through March only hatchery steelhead may be kept, and none may be kept from April 1 through June 15. The state sets most other salmon seasons each year, so check the current rules before a trip.",
@@ -34549,7 +34565,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "The beach at Chinook Landing is low, and the high Columbia can cover it. No dry place to fish has been confirmed at this river level. The park is open from 4:30 a.m. to sunset.",
+      "reason": "The beach at Chinook Landing is low, and the high Columbia can cover it. No dry place to fish has been confirmed until the river drops. The park is open from 4:30 a.m. to sunset.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2026-12-30",
       "sourceUrls": [
@@ -34587,7 +34603,9 @@
         "river-stage-20261221",
         "ground-height-20261221",
         "metro-code-20261222",
-        "metro-ramps-20261222"
+        "metro-ramps-20261222",
+        "gauge-vancouver-20261222",
+        "metro-rules-20261222"
       ],
       "findings": [
         "Metro documents public park access.",
@@ -96564,7 +96582,7 @@
     "species": [
       "salmon"
     ],
-    "description": "A long sandy Columbia beach beside a public boat ramp. Walking east of the ramp gives much more room than the docks do.",
+    "description": "A long sandy Columbia beach beside a public boat ramp. There is more room farther east, away from the ramp.",
     "scores": {
       "seclusion": 4,
       "bankQuantity": 9,
@@ -96901,7 +96919,7 @@
       "2026-12-22: The 2027 booklet allows no salmon or steelhead to be kept above the I-5 bridge from April 1 through June 15, and only hatchery steelhead from January through March. The season notes and the prospects for March through June now follow that.",
       "2026-12-22: Metro’s general designation rule no longer keeps this spot off, because no Metro park has a designated fishing place and Metro promotes the adjoining ramp for fishing access. Read the code, the July 2026 administrative rules, and the beach, ramp, and policy pages. Apart from that general rule, none mentions fishing from this beach. The fishing point is about 10 meters south of the old one, on dry sand in the March 2026 aerial."
     ],
-    "overallReason": "A long sandy Columbia beach beside a public boat ramp. Walking east of the ramp gives much more room than the docks do.",
+    "overallReason": "A long sandy Columbia beach beside a public boat ramp. There is more room farther east, away from the ramp.",
     "checkedAt": "2026-10-27",
     "seasonalCheckedAt": "2026-10-27",
     "seasonality": {
@@ -96929,7 +96947,7 @@
     },
     "availability": {
       "active": true,
-      "reason": "The beach is open from 4:30 a.m. to sunset, and no notice against fishing from it was found. The upper sand stays dry above the highest water expected through December 29. Metro’s park code limits fishing to designated places but names none, so follow any posted sign. Fish well away from the boat ramp and docks, where Metro bans fishing.",
+      "reason": "The beach is open from 4:30 a.m. to sunset, and no notice against fishing from it was found. The upper sand stays dry even at the highest water expected through December 29. Metro’s park code allows fishing only in designated places, but its rules name none at any park, and Metro promotes the ramp next door for fishing access. Follow any posted sign, and fish well away from the ramp and docks, where Metro bans fishing.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2026-12-29",
       "sourceUrls": [
@@ -96958,7 +96976,7 @@
     "accessAudit": {
       "status": "supported",
       "checkedAt": "2026-12-22",
-      "summary": "The beach and its car lot are open to visitors, and a short path joins them. Metro’s code limits fishing to designated places but names none. No notice against fishing from the beach was found.",
+      "summary": "The beach and its car lot are open to visitors, and a short path joins them. Metro’s code allows fishing only in designated places, but its rules name none at any park. No notice against fishing from the beach was found.",
       "parkingVerified": true,
       "fishingVerified": true,
       "routeVerified": true,
@@ -96987,7 +97005,7 @@
       "physicalSpaceScore": 8,
       "physicalSpaceReason": "The long beach leaves plenty of space away from the launch and the busiest swimming area."
     },
-    "fishingBackground": "A long sandy Columbia bank beside a public launch. Walking east of the busy ramp gives much more space than its docks.",
+    "fishingBackground": "A long sandy Columbia bank beside a public launch, with more space to the east.",
     "scheduledClosures": [
       {
         "from": "2027-04-01",
@@ -100802,7 +100820,7 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
       "2026-12-22: Metro Code 10.03.120 bars fishing close to a boat launch, and the fishing point was in the launch lane. Removed it and marked the spot unavailable until Metro confirms a place where fishing is allowed.",
-      "2026-12-22: Metro’s general designation rule no longer counts against this spot. The ban beside the launch and on the dock still does, and no other open bank is confirmed."
+      "2026-12-22: Metro’s general designation rule no longer counts against this spot, because Metro lists this ramp among its ramps for fishing access. The ban beside the launch and on the dock still does, and no other open bank is confirmed."
     ],
     "overallReason": "A free boat ramp where Metro bars fishing beside the launch.",
     "checkedAt": "2026-10-27",
@@ -100862,7 +100880,7 @@
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-22",
-      "summary": "Metro does not allow fishing beside the boat launch or from the dock. Trees cover the bank to the west, and a moorage lies to the east.",
+      "summary": "Metro does not allow fishing beside the boat launch or from the dock. Trees cover the bank to the west, and a moorage lies to the east. No other public place to fish is confirmed.",
       "parkingVerified": true,
       "fishingVerified": false,
       "routeVerified": false,
@@ -155820,7 +155838,7 @@
       "notes": ""
     },
     "unknowns": [
-      "The owner’s permission is known only from the local newspaper, in 2021 and 2026.",
+      "The owner’s permission is known only from a 2021 visitor guide and a 2026 guest column in the local newspaper.",
       "No recent catch reports from this bank were found.",
       "A newer sign at the turnout could change access."
     ],
@@ -155863,7 +155881,7 @@
     "seasonalCheckedAt": "2026-11-01",
     "availability": {
       "active": true,
-      "reason": "The north bank is private. The local newspaper said in 2021 that it is open to the public for fishing, and in September 2026 that the owner still keeps it open. Park in the gravel turnout and take the short path to the bank top just west of the bridge. Most of the gravel below is under water when the Ecology gauge at the bridge reads about 25 feet or more, as it did on December 21. The drop to the gravel is steep.",
+      "reason": "The north bank is private. The local newspaper’s 2021 visitor guide says it is open to the public for fishing, and a September 2026 guest column in the paper says the owner still keeps it open. Park in the gravel turnout and take the short path to the bank top just west of the bridge. Most of the gravel below is under water when the Ecology gauge at the bridge reads about 25 feet or more, as it did on December 21. The drop to the gravel is steep.",
       "checkedAt": "2026-12-21",
       "nextReviewAt": "2026-12-29",
       "sourceUrls": [
@@ -155879,7 +155897,7 @@
     "accessAudit": {
       "status": "supported",
       "checkedAt": "2026-12-21",
-      "summary": "The north turnout joins the bank by a short dirt path. September 2026 reporting says the owner keeps the land open to the public. Winter water covers most of the gravel.",
+      "summary": "The north turnout joins the bank by a short dirt path. A September 2026 guest column says the owner keeps the land open to the public. Winter water covers most of the gravel.",
       "parkingVerified": true,
       "fishingVerified": true,
       "routeVerified": true,
@@ -155895,7 +155913,7 @@
         "aerial-20261221"
       ],
       "findings": [
-        "The local newspaper described public fishing on the privately owned north bank in May 2021 and again in September 2026.",
+        "The local newspaper’s May 2021 visitor guide says the privately owned north bank is open to the public for fishing. A September 2026 guest column says the owner leaves the land open.",
         "The gravel turnout and the short path to the river show in the October 2024 aerial.",
         "The bank top is more than 3 feet above the highest water expected through December 29. The gravel bar is mostly under water at that level.",
         "The bridge is between Barr Road and Highway 4, in the part of the river that is open through March 15."
