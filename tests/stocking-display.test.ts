@@ -228,6 +228,11 @@ test('office lists show each office on its own rows, never summed and never as a
  assert.deepEqual(rows.map(row=>row.office),['Listed by ODFW Clackamas','Listed by ODFW Clackamas','Listed by ODFW']);
  assert.equal(stockingOfficeLabel('','OR'),'Listed by ODFW');
  assert.equal(stockingOfficeLabel('N Willamette Watershed District','OR'),'Listed by ODFW N Willamette Watershed District');
+ const overlap=stockingDisplay(review([
+  plan(2100,'legal-size','ODFW office: Clackamas. ODFW’s schedule has two entries for this week, and they may overlap.'),
+  plan(1400,'trophy','ODFW gives no office for this row. ODFW’s schedule has two entries for this week, and they may overlap.'),
+ ],'schedule-only'),'2026-12-21',{state:'OR'});
+ assert.deepEqual(plannedOf(overlap).rows.map(row=>row.office),['Listed by ODFW Clackamas','Listed by ODFW']);
  const hagg=spots.find(s=>s.id==='hagg-lake-sain-creek')!;
  const labels=stockingDisplay(hagg.stocking!,'2026-12-21',contextOf(hagg)).otherDeliveries.flatMap(w=>w.rows.map(row=>row.office)).filter(Boolean);
  assert.deepEqual([...new Set(labels)],['Listed by ODFW N Willamette Watershed District','Listed by ODFW Clackamas']);

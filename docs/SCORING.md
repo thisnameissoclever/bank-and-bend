@@ -2,7 +2,7 @@
 title: Scoring definitions and settings
 type: reference
 created: 2026-11-02
-updated: 2026-12-21
+updated: 2026-12-22
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
@@ -193,7 +193,7 @@ Travel has no score. `lib/travel.ts` produces the numbers used for the drive fil
 
 ## Maintenance
 
-`lib/score-definitions.ts` supplies the descriptions in settings, score details, the research panel and structured corpus. Keep this document consistent with it. Do not reuse a rating or its explanation as independent evidence. Record changed reasoning, source checks and unresolved questions in each location’s research log.
+`lib/score-definitions.ts` supplies the full descriptions and anchors in scoring settings and the structured corpus, and the one-line `summary` of each score on the Scores tab. Keep this document consistent with it. Do not reuse a rating or its explanation as independent evidence. Record changed reasoning, source checks and unresolved questions in each location’s research log.
 
 ## October 31 score removal
 

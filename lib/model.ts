@@ -106,6 +106,39 @@ export function navigationFor(s:Spot,kind:'parking'|'fishing'){
  return {href:mapsPin(pin),label:pinIsApproximate(pin)?'Approx. point':'Open map pin',reason:pin.label+' · '+pin.confidence};
 }
 
+// Show one directions paragraph when it already holds the whole of the other.
+export function directionParagraphs(walk:string,access:string):string[]{
+ const a=walk.trim(),b=access.trim();
+ if(a.includes(b))return [a];
+ if(b.includes(a))return [b];
+ return [a,b];
+}
+// Pin rows under the directions. Notes already shown above are dropped, and a row with nothing to say is omitted.
+export function pinRows(s:Spot,directions:string[]):{letter:'P'|'F';label:string;notes:string;approximate:boolean}[]{
+ const shown=[...directions];
+ return (['parking','fishing'] as const).flatMap(kind=>{
+  const pin=supportedPin(s,kind);
+  if(!pin)return [];
+  const text=pin.notes.trim(),notes=shown.some(t=>t.includes(text))?'':text,approximate=pinIsApproximate(pin);
+  if(notes)shown.push(notes);
+  return notes||approximate?[{letter:kind==='parking'?'P' as const:'F' as const,label:pin.label,notes,approximate}]:[];
+ });
+}
+/** The directions and pin rows under Getting to the water, with each sentence shown once. */
+export function gettingToTheWater(s:Spot){
+ const paragraphs=directionParagraphs(s.walk.description,s.accessNotes),rows=pinRows(s,paragraphs);
+ const texts=withoutRepeatedSentences([...paragraphs,...rows.map(row=>row.notes)]);
+ return {
+  directions:texts.slice(0,paragraphs.length).filter(Boolean),
+  pins:rows.map((row,i)=>({...row,notes:texts[paragraphs.length+i]})).filter(row=>row.notes||row.approximate)
+ };
+}
+// True when the fishing text already states the license, plus the endorsement for salmon, steelhead and sturgeon.
+export function statesFishingLicense(s:Pick<Spot,'fishingBackground'|'seasonNotes'|'retentionNotes'|'species'>):boolean{
+ const text=[s.fishingBackground,s.seasonNotes,s.retentionNotes].join(' ');
+ return /licen[sc]e/i.test(text)&&(!/salmon|steelhead|sturgeon|chinook|coho/i.test(s.species.join(' ')+' '+text)||/\bendorsements?\b/i.test(text));
+}
+
 export function recordFor(s:Spot,j:Journal):JournalRecord{return j[s.id]??{visited:s.history.visited,rating:null,notes:'',lastVisited:'',favorite:false,revision:0}}
 export function scorePass(value:number|null,min:number,includeUnknown:boolean){return min<=1||value!==null&&value>=min||value===null&&includeUnknown;}
 export function estimatedDriveMinutes(s:Pick<Spot,'driveMinutes'>){return s.driveMinutes?Math.round((s.driveMinutes[0]+s.driveMinutes[1])/2):null;}

@@ -89,3 +89,21 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-22: Pins never overlap
 
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): the two access pins never overlap, and an inspection of a spot the filters hide ends when the selection or the filters change.
+
+## 2026-12-22: plain text in the spot details
+
+- [[STOCKING]](STOCKING.md): says which events, notes, and summaries the detail panel shows.
+- [[DATA-MODEL]](DATA-MODEL.md): research labels and search notes belong in `researchLog`. The heading for `unknowns` is updated.
+
+## 2026-12-22: decision records for the Android and iPhone apps
+
+- Added `adr/` with eleven decision records from the owner's design interview: the map source, the Expo app, updates, offline behavior, comments, accounts and sign-in, notifications, personal scoring weights, the administrator, builds and cost, and store requirements.
+- [[IMAGERY]](IMAGERY.md): states that Google's map is the primary map and that the USGS layers are the fallback, with a warning that links the map-source record.
+- `index.md` lists the records under Decisions, and `CLAUDE.md` adds `adr/` to the layout. `AGENTS.md` carries the map rule and points to the records. The root `CONTEXT.md` holds the glossary.
+- [[lessons-learned]](lessons-learned.md): added the lesson to write an owner decision down in the session that hears it.
+
+## 2026-12-22: detail panel after both changes merged
+
+- [[STOCKING]](STOCKING.md): the Stocking section lists deliveries, plans, and sources, and leaves out event notes and summaries, which replaces the earlier entry about them. The Stocking tab shows the section without its heading.
+- [[DATA-MODEL]](DATA-MODEL.md): spot pages do not show `researchLog`, and Getting to the water shows each sentence once.
+- [[SCORING]](SCORING.md): the Scores tab shows the one-line summary of each score, and scoring settings show the full description.
