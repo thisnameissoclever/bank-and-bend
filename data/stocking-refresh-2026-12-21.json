@@ -61,7 +61,7 @@
             "change": "reason wording"
           }
         ],
-        "note": "These three spots have saved shared records, so their reworded data/spots.json reasons reach visitors only after the proposal is applied. Each record keeps the saved active state, dates, closure start, and sources and changes only the reason. The file's other 66 records were applied earlier and match the live records.",
+        "note": "These three spots have saved shared records, so their reworded data/spots.json reasons reach visitors only after the proposal is applied. Each record keeps the saved active state, dates, closure start, and sources and changes only the reason. The file's other 66 records were applied earlier and match the live records. The file's top-level applied value is false while the 3 are pending. They stay in this file because the apply script accepts one dated file name per day.",
         "formatCheck": "validateAvailabilityProposal accepted all 69 records against data/spots.json. A dry run of processAvailabilityProposal against the public /api/availability snapshot read on 2026-12-21 (global revision 418) found 66 identical records and 3 that would write at the expected revisions.",
         "overrideCheck": "Of the 13 spots whose availability reason this update rewrites, only these three have saved shared records. The ten Willamette and Multnomah Channel spots below have none, so data/spots.json governs them."
       }
@@ -198,7 +198,7 @@
     "visitorWording": {
       "fieldsRewritten": 158,
       "rule": "Visitor-facing spot text no longer refers to this record, this entry, or this listing. Research log lines are dated history and keep their wording. References to an agency record, such as OHA's Foster Lake record, stay.",
-      "dranoRuleCheck": "WAC 220-312-030 opens Drano Lake salmon March 16 through December 31. The prospects rationale says salmon cannot be kept in January, February, or the first half of March. The retention notes now cover every period in the rule: hatchery steelhead from January 1 through March 15, the March 16 to June 30, July, August to October, and November to December limits, the steelhead closures in July through October, the Wednesday and October Tuesday-to-Wednesday closures, the night closure, and the anti-snagging rule. The earlier 12-inch salmon minimum is not in the Drano section of WAC 220-312-030 and was dropped.",
+      "dranoRuleCheck": "WAC 220-312-030 opens Drano Lake salmon March 16 through December 31. The prospects rationale says salmon cannot be kept in January, February, or the first half of March. The retention notes now cover every period in the rule: hatchery steelhead from January 1 through March 15, the March 16 to June 30, July, August to October, and November to December limits, the steelhead closures in July through October, the Wednesday and October Tuesday-to-Wednesday closures, the night closure, and the anti-snagging rule. The 12-inch salmon minimum comes from the statewide freshwater rule, WAC 220-313-010, and the 2026-2027 WDFW pamphlet repeats it for each Drano salmon period. The notes also give the statewide adult lengths, the rule to stop fishing for salmon after keeping the adult part of the daily limit, and the 20-inch hatchery steelhead minimum from WAC 220-310-090.",
       "anglerTextRewritten": "Ten privacy, room, overall, and background texts at Silver Lake Resort, Cowlitz Mission Bar, Haapa Boat Launch, Kress Lake, and Washougal Hathaway now describe the angler without a gender, and 20 sentences that began with a lowercase \"an angler\" are capitalized. The lowercase came from the stored text.",
       "sourceTitleDateSuffixes": "Removed the trailing retrieved-date parenthetical from 670 source titles. Each source's checkedAt already held that date, so no date changed.",
       "latestDeliveryDates": "Eleven source descriptions that gave the latest WDFW delivery as an ISO date now give it as May 15, 2026.",
@@ -962,6 +962,30 @@
       "error": null,
       "sourceClass": "Washington Administrative Code",
       "contribution": "Drano Lake section: salmon and steelhead open March 16 through December 31; hatchery steelhead as game fish January 1 through March 15; weekly and night closures."
+    },
+    "wa-wac-220-313-010": {
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-313-010",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "Washington Administrative Code",
+      "contribution": "Statewide freshwater salmon minimum of 12 inches, adult lengths, and the adult daily limit rule."
+    },
+    "wa-wac-220-310-090": {
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "Washington Administrative Code",
+      "contribution": "Statewide hatchery steelhead minimum of 20 inches and wild steelhead release."
+    },
+    "wa-pamphlet-westside-lakes-a-e": {
+      "url": "https://www.eregulations.com/washington/fishing/westside-lakes-special-rules-a-e",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW sport fishing rules",
+      "contribution": "Drano Lake entry, page updated October 5, 2026: limits, minimum sizes, and closures by period."
     }
   },
   "failedSourceAttempts": [],
