@@ -1791,18 +1791,18 @@
     "report": "docs/research/2026-12-22-overdue-spot-audit-part-2.md",
     "ledger": "data/research-refresh-2026-12-22.json",
     "availabilityProposal": "data/availability-proposals-2026-12-23.json",
-    "availabilityProposalsStaged": 113,
+    "availabilityProposalsStaged": 131,
     "availabilityWritesApplied": 1,
     "totalLocations": 487,
     "reviewedLocations": 307,
     "dispositionsByState": {
       "WA": {
-        "changed": 85,
-        "unresolved": 60
+        "changed": 72,
+        "unresolved": 73
       },
       "OR": {
-        "changed": 86,
-        "unresolved": 76
+        "changed": 79,
+        "unresolved": 83
       }
     },
     "note": "One shared record was written during the review: hood-river-lower-footbridge-bank was paused at revision 3 on December 22, 2026."
@@ -2987,22 +2987,22 @@
     },
     "sourceAvailabilityByState": {
       "WA": {
-        "active": 105,
-        "inactive": 104
+        "active": 88,
+        "inactive": 121
       },
       "OR": {
-        "active": 108,
-        "inactive": 170
+        "active": 91,
+        "inactive": 187
       }
     },
     "effectiveAvailabilityByState": {
       "WA": {
-        "active": 99,
-        "inactive": 110
+        "active": 83,
+        "inactive": 126
       },
       "OR": {
-        "active": 106,
-        "inactive": 172
+        "active": 89,
+        "inactive": 189
       }
     },
     "effectiveAvailabilityBasis": "Applies scheduledClosures, inactiveFrom, and accessAudit to the checked-in catalog on 2026-12-22. Saved shared records are in data/availability-proposals-2026-12-23.json until applied.",
