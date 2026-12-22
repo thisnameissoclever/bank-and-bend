@@ -427,7 +427,7 @@
             "2027-03-16..2027-05-28",
             "2027-07-16..2027-09-15"
           ],
-          "steelheadRule": "WAC 220-310-090",
+          "steelheadRule": "WAC 220-310-090 and WAC 220-312-010(5)",
           "conflictingSource": "https://www.estuarypartnership.org/locations/launch-point/cd-hale-road-shore-launch",
           "supportingSources": [
             "https://ridgefieldwa.us/DocumentCenter/View/437/Water-Trail-Report-PDF",
@@ -451,7 +451,8 @@
             "upper-clackamas-alder-flat-bank",
             "upper-clackamas-riverside-trail-bank"
           ],
-          "rule": "Closed to angling for bull trout (2027 Oregon regulations, Willamette Zone table, page 42)"
+          "rule": "Closed to angling for bull trout (2027 Oregon regulations, Willamette Zone table, page 42)",
+          "sourcePublishedAt": "2024-10-10"
         },
         "riverComparison": {
           "date": "2026-12-22",
@@ -462,7 +463,35 @@
         "upperClackamasKokanee": {
           "date": "2026-12-22",
           "rule": "Open all year, 10 a day, no size limit (2027 Oregon regulations, Willamette Zone table, page 42)",
-          "reportsSearched": false
+          "reportsSearched": true,
+          "search": {
+            "date": "2026-12-22",
+            "area": "Clackamas River from River Mill Dam to Big Cliff, and the nine upper Clackamas banks",
+            "catchReportsFound": 0,
+            "sources": [
+              {
+                "url": "https://localpdx.com/places/north-fork-reservoir",
+                "finding": "Says North Fork Reservoir holds kokanee. Names no source or catch."
+              },
+              {
+                "url": "https://www.oregonfishingforum.com/threads/north-fork-reservoir-fishing-reports.616520",
+                "finding": "A June 2021 post mentions kokanee lures and does not name the fish caught."
+              },
+              {
+                "url": "https://myodfw.com/articles/kokanee-fishing-oregon",
+                "finding": "Names Timothy Lake. Leaves out this river and North Fork Reservoir."
+              },
+              {
+                "url": "https://www.fws.gov/sites/default/files/documents/EA.FONSI_.pdf",
+                "finding": "The text does not mention kokanee."
+              },
+              {
+                "url": "https://www.fws.gov/sites/default/files/documents/2026-01/clack-bt-reintroduction-project-2023-annual-report.pdf",
+                "finding": "The text does not mention kokanee."
+              }
+            ]
+          },
+          "availabilityChanged": false
         }
       }
     }
