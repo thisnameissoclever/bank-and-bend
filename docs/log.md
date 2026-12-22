@@ -76,3 +76,8 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-22: Pin placement and Inspect on a filtered-out spot
 
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): a pin hangs when its body would cover anything the selected marker draws, a list selection keeps a closer zoom or goes to 11, and Inspect parking & bank moves the map to a spot the filters hide.
+
+## 2026-12-22: C.D. Hale Road and upper Clackamas rules
+
+- Research record: the [2026-12-21 stocking refresh](research/2026-12-21-stocking.md) places C.D. Hale Road on the East Fork Lewis. The Estuary Partnership page says the road ends at the Lewis River, just downstream of the East Fork. The 2012 water trail plan describes the shoreline as the East Fork, and the USGS river lines put the East Fork about 40 meters away and the Lewis River about 290, so the spot follows East Fork rules.
+- The same record covers the bull trout warning at 12 Clackamas and North Fork Reservoir spots, the kokanee rule, and which river spots were checked by name only.

@@ -427,13 +427,20 @@
             "2027-03-16..2027-05-28",
             "2027-07-16..2027-09-15"
           ],
-          "riverSpotsCompared": 321
+          "steelheadRule": "WAC 220-310-090",
+          "conflictingSource": "https://www.estuarypartnership.org/locations/launch-point/cd-hale-road-shore-launch",
+          "supportingSources": [
+            "https://ridgefieldwa.us/DocumentCenter/View/437/Water-Trail-Report-PDF",
+            "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6"
+          ]
         },
         "bullTroutWarning": {
           "date": "2026-12-22",
           "source": "https://www.fws.gov/sites/default/files/documents/2026-01/clack-bt-reintroduction-project-2023-annual-report.pdf",
           "accessIds": [
             "north-fork-reservoir-lower-bank",
+            "or-promontory-bank",
+            "or-culvert-bank",
             "upper-clackamas-moore-bank",
             "upper-clackamas-hole-bank",
             "upper-clackamas-sandstone-bank",
@@ -443,7 +450,19 @@
             "upper-clackamas-memaloose-bridge-bank",
             "upper-clackamas-alder-flat-bank",
             "upper-clackamas-riverside-trail-bank"
-          ]
+          ],
+          "rule": "Closed to angling for bull trout (2027 Oregon regulations, Willamette Zone table, page 42)"
+        },
+        "riverComparison": {
+          "date": "2026-12-22",
+          "riverNamesCompared": 321,
+          "ruleTextRead": "about 25 banks near a confluence or with a name that did not match",
+          "notChecked": "The rule text and exact place on the river of the other spots"
+        },
+        "upperClackamasKokanee": {
+          "date": "2026-12-22",
+          "rule": "Open all year, 10 a day, no size limit (2027 Oregon regulations, Willamette Zone table, page 42)",
+          "reportsSearched": false
         }
       }
     }
