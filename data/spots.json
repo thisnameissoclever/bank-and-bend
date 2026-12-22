@@ -52297,7 +52297,7 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: The county park and trail remain established. The fishing code closes the reach from lower Big Eddy markers through 100 feet above Lucia Falls. A dry standable bank beyond that boundary is still unresolved at this entry.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the county park and fishing pages, park boundaries, state rules, and WDFW survey notes, and opened new aerials. The park trail passes an open rock bank about 500 feet above the falls, outside the closed water, so parking and the fishing spot were mapped. Keeper chances are low. The rock was pictured dry at a much lower flow, so the spot stays unavailable until winter footing is confirmed."
+      "2026-12-21: Read the county park and fishing pages, park boundaries, state rules, and WDFW survey notes, and opened new aerials. The park trail passes an open rock bank about 500 feet above the falls, outside the closed water, and the parking lot is now mapped. Keeper chances are low. The rock was pictured dry only at a much lower flow, so it has no fishing point, and the spot stays unavailable until winter footing is confirmed."
     ],
     "overallReason": "An open rock bank beside the park trail, about 500 feet above Lucia Falls. Fishing is closed from Big Eddy through 100 feet above the falls. Use artificial lures and release wild fish.",
     "checkedAt": "2026-10-28",
@@ -116492,7 +116492,7 @@
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Mission Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-16 stocking review: Rechecked Mission Lake across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
-      "2026-12-21: A state park notice closes the Mission Lake lot and trails for flooding from December 20 to January 2. The lot and dock are now mapped for when it reopens. High water covers the ramp to the dock at the December 21 river level, so the spot stays unavailable until a review confirms that the lot is open and the ramp is dry."
+      "2026-12-21: A state park notice closes the Mission Lake lot and trails for flooding from December 20 to January 2. The lot is now mapped. High water covers the ramp to the dock at the December 21 river level, so the dock has no fishing point, and the spot stays unavailable until a review confirms that the lot is open and the ramp is dry."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -119599,8 +119599,16 @@
         "title": "Aerial imagery: Silverton Reservoir fishing pier",
         "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13664018.88,5618767.15,-13663736.12,5619049.91&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image",
         "kind": "aerial imagery",
-        "supports": "The park has a paved lot on the north shore, two boat docks beside the ramp, and a small platform over the water just west of it. Esri image captured July 2025.",
+        "supports": "The park has a paved lot on the north shore and a boat dock beside the ramp. Shade hides the shore to the west. Esri image captured July 13, 2025.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "aerial-naip-20220711",
+        "title": "USGS NAIP aerial: Silverton Reservoir fishing platform",
+        "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.7455,44.9828,-122.7442,44.9836&bboxSR=4326&imageSR=3857&size=1000,870&format=jpg&f=image",
+        "kind": "aerial imagery",
+        "supports": "A platform stands above the water just south of the lot, west of two boat docks at the ramp. Captured July 11, 2022.",
+        "checkedAt": "2026-12-22"
       },
       {
         "id": "oha-algae-20261221",
@@ -119662,6 +119670,7 @@
       "notes": "Park in the paved Silverton Marine Park lot off Silver Falls Drive. The fishing platform is just south of the lot, west of the boat ramp. Keep the ramp and boat docks clear.",
       "sourceIds": [
         "aerial-20261221",
+        "aerial-naip-20220711",
         "marine-board-site-20261221"
       ]
     },
@@ -119776,6 +119785,7 @@
       "routeVerified": true,
       "sourceIds": [
         "aerial-20261221",
+        "aerial-naip-20220711",
         "marine-board-site-20261221"
       ],
       "findings": [
@@ -154452,7 +154462,7 @@
       "2026-11-27: OHA’s Foster Lake record is below the human recreation guideline, with toxin reported as non-detect. The record does not establish today’s conditions.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Foster Reservoir, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
-      "2026-12-21: Lewis Creek is still listed closed for low water. The parking spot moved from the lawn to the lot, and the fishing spot moved to open shore by the footbridge."
+      "2026-12-21: Lewis Creek is still listed closed for low water. The parking spot moved from the lawn to the lot. The old fishing point was removed, because no safe path from the park to the low reservoir is confirmed."
     ],
     "overallReason": "A distinct Foster Reservoir park shore, retained for its open-season trout and warmwater opportunities.",
     "checkedAt": "2026-11-15",

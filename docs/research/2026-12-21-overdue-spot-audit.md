@@ -39,7 +39,7 @@ Every record has new review dates, because at least one source was read for each
 
 Publishing an availability record alone cannot reopen a spot closed for high water. Its access audit is unresolved, so the review that reopens it must also publish a corrected access audit, with the fishing point and the route confirmed.
 
-Two spots keep their unavailable status with new evidence. Lucia Falls has a mapped rock bank outside the closed water, but the rock was pictured dry at 704 cubic feet per second and the river ran at 2,330 to 3,100 on December 20 and 21. Wennerberg Park in Carlton has a mapped lot, but no path to the river is confirmed.
+Two spots keep their unavailable status with new evidence. Lucia Falls has a mapped lot and a rock bank outside the closed water. The bank has no fishing point, because the rock was pictured dry at 704 cubic feet per second and the river ran at 2,330 to 3,100 on December 20 and 21. Wennerberg Park in Carlton has a mapped lot, but no path to the river is confirmed.
 
 ## Corrected map points
 
