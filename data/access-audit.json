@@ -1797,12 +1797,12 @@
     "reviewedLocations": 96,
     "dispositionsByState": {
       "WA": {
-        "changed": 31,
-        "unresolved": 14
+        "unresolved": 19,
+        "changed": 26
       },
       "OR": {
-        "changed": 26,
-        "unresolved": 24,
+        "unresolved": 32,
+        "changed": 18,
         "verified unchanged": 1
       }
     }
@@ -2981,34 +2981,34 @@
     "assessedAt": "2026-12-21",
     "count": 487,
     "statusCounts": {
-      "supported": 314,
-      "unresolved": 153,
+      "supported": 308,
+      "unresolved": 159,
       "blocked": 20
     },
     "sourceAvailabilityByState": {
       "WA": {
-        "active": 117,
-        "inactive": 92
-      },
-      "OR": {
-        "active": 161,
-        "inactive": 117
-      }
-    },
-    "effectiveAvailabilityByState": {
-      "WA": {
-        "active": 114,
-        "inactive": 95
+        "active": 112,
+        "inactive": 97
       },
       "OR": {
         "active": 160,
         "inactive": 118
       }
     },
+    "effectiveAvailabilityByState": {
+      "WA": {
+        "active": 109,
+        "inactive": 100
+      },
+      "OR": {
+        "active": 159,
+        "inactive": 119
+      }
+    },
     "effectiveAvailabilityBasis": "Applies scheduledClosures, inactiveFrom, and accessAudit to the checked-in catalog on 2026-12-21. Saved shared records are in data/availability-proposals-2026-12-22.json until applied.",
     "recordedVisualReviewCount": 487,
     "missingParking": 150,
-    "missingFishing": 200,
+    "missingFishing": 202,
     "allMissingPinsExplained": true
   },
   "previousCorpusSummary": {

@@ -8,7 +8,7 @@
       "expectedRevision": 4,
       "availability": {
         "active": true,
-        "reason": "The Port of Woodland keeps this beach open to people who hold its free day-use pass. Get the pass from the Port office. Vehicle gates or barricades can limit entry around New Year’s.",
+        "reason": "The Port of Woodland keeps this beach open to people who hold its free day-use pass. Get the pass from the Port office. Vehicle gates or barricades can limit entry around New Year’s. High water can cover the lower beach.",
         "checkedAt": "2026-12-21",
         "nextReviewAt": "2027-01-04",
         "sourceUrls": [
@@ -200,8 +200,8 @@
       "spotId": "east-fork-two-forks-walk-in-bank",
       "expectedRevision": 4,
       "availability": {
-        "active": true,
-        "reason": "WDFW lists this walk-in unit as public. Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road turns off inside that stretch, so confirm the highway is open before driving.",
+        "active": false,
+        "reason": "Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
         "checkedAt": "2026-12-21",
         "nextReviewAt": "2026-12-23",
         "sourceUrls": [
@@ -209,7 +209,8 @@
           "https://wdfw.wa.gov/sites/default/files/publications/02059/draft-wdfw02059.pdf",
           "https://clark.wa.gov/public-works/mudslide-closes-nw-pacific-highway-northwest-la-center",
           "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-          "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8"
         ]
       }
     },
@@ -416,10 +417,10 @@
       "spotId": "lewisville-regional-park",
       "expectedRevision": 1,
       "availability": {
-        "active": true,
-        "reason": "The park is open from 7 a.m. to dusk with a $5 daily parking fee. The Central picnic shelter stays fenced after a fire. High water covers the gravel bank. It was bare in March 2026 with the East Fork gauge near Heisson at 12.8 feet, and that gauge read about 15 feet on December 21, so check it first.",
+        "active": false,
+        "reason": "High water covers the gravel bank at Lewisville Park. No dry place to fish is confirmed until the river drops. The park is open from 7 a.m. to dusk.",
         "checkedAt": "2026-12-21",
-        "nextReviewAt": "2027-01-18",
+        "nextReviewAt": "2026-12-30",
         "sourceUrls": [
           "https://clark.wa.gov/public-works/lewisville-regional-park",
           "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n",
@@ -432,7 +433,7 @@
       "expectedRevision": 2,
       "availability": {
         "active": true,
-        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water. High water can cover the lower beach.",
         "checkedAt": "2026-12-21",
         "nextReviewAt": "2027-01-18",
         "sourceUrls": [
@@ -586,8 +587,8 @@
       "spotId": "washougal-steel-bridge-sportsman-bank",
       "expectedRevision": 4,
       "availability": {
-        "active": true,
-        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+        "active": false,
+        "reason": "WDFW lists parking and bank access here. Trees hide the path to the water, and no dry place to fish is confirmed at winter river levels.",
         "checkedAt": "2026-12-21",
         "nextReviewAt": "2027-01-18",
         "sourceUrls": [

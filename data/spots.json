@@ -9663,8 +9663,8 @@
       "seasonalProspects": null
     },
     "scoreReasons": {
-      "bankQuantity": "Subjective 7: large public park with river paths and several open gravel areas.",
-      "bankQuality": "Subjective 7: selected gravel bank gives clear casting room; cobbles and stage-dependent access reduce ease.",
+      "bankQuantity": "River paths reach several open gravel areas when the river is low. High water covers them.",
+      "bankQuality": "The gravel bank gives clear casting room when the river is low. The cobbles are uneven.",
       "accessEase": "Subjective 8: marked parking and short park walk; some wooded path segments and seasonal mud.",
       "seclusion": "Judgment: Trees between the developed park and the selected river edge provide useful screening, and separate river approaches offer room. Visitors descending to this shared gravel opening can still see an angler, especially during swimming and picnic use.",
       "waterManageability": "The inspected gravel opening supports a useful slow-margin assessment for short lure drifts. Its adjacent faster run can be avoided from this position.",
@@ -9832,27 +9832,17 @@
       "lng": -122.540897,
       "label": "Parking at Lewisville Regional Park",
       "confidence": "Supported by the manager’s description and aerial imagery",
-      "notes": "Park in the riverfront spur. Stay out of the fenced Central shelter area.",
+      "notes": "Park in the riverfront spur. At low water, take the short path down to the gravel bank. High water covers the gravel. Stay out of the fenced Central shelter area.",
       "sourceIds": [
         "lewisville-county",
         "audit-aerial-20261028"
       ]
     },
-    "fishing": {
-      "lat": 45.81693,
-      "lng": -122.54042,
-      "label": "Shore at Lewisville Regional Park",
-      "confidence": "Supported by the manager’s description and aerial imagery",
-      "notes": "Park in the riverfront spur and take the short path down to the gravel bank. Stay out of the fenced Central shelter area. High winter water covers most of the gravel.",
-      "sourceIds": [
-        "lewisville-county",
-        "audit-aerial-20261028"
-      ]
-    },
+    "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Fresh Esri aerial inspection, actual export extents, manager access descriptions and applicable public-land maps",
-      "notes": "The fishing spot is on the gravel bank inside the county park, below the riverfront path. High water covers it.",
+      "notes": "A paved path and a picnic lawn lead from the riverfront lot to a small gravel edge under trees. The gravel shows at low water.",
       "sourceIds": [
         "lewisville-county",
         "audit-aerial-20261028",
@@ -9864,12 +9854,12 @@
         3,
         6
       ],
-      "description": "Park in the riverfront spur and take the short path down to the gravel bank. Stay out of the fenced Central shelter area. High winter water covers most of the gravel."
+      "description": "Park in the riverfront spur. At low water, take the short path down to the gravel bank. High water covers the gravel. Stay out of the fenced Central shelter area."
     },
-    "accessNotes": "Park in the riverfront spur and take the short path down to the gravel bank. Stay out of the fenced Central shelter area. High winter water covers most of the gravel.",
+    "accessNotes": "Park in the riverfront spur. At low water, take the short path down to the gravel bank. High water covers the gravel. Stay out of the fenced Central shelter area. Parking costs $5 a day.",
     "currentStatus": {
-      "label": "open",
-      "summary": "The park is open from 7 a.m. to dusk with a $5 daily parking fee. The Central picnic shelter stays fenced after a fire. High water covers the gravel bank. It was bare in March 2026 with the East Fork gauge near Heisson at 12.8 feet, and that gauge read about 15 feet on December 21, so check it first.",
+      "label": "Unavailable",
+      "summary": "High water covers the gravel bank at Lewisville Park. No dry place to fish is confirmed until the river drops. The park is open from 7 a.m. to dusk.",
       "checkedAt": "2026-12-21"
     },
     "retentionNotes": "Mouth to Big Eddy: selective gear, except barbed hooks allowed, so use qualifying artificial lures, no bait/scent. Release cutthroat and wild rainbow. September 16-December 31 salmon minimum 12 inches, daily 6 with at most 2 adults, hatchery Chinook/coho only. Trout season September 16-March 15 and Saturday before Memorial Day-July 15. Salmon/steelhead endorsement applies.",
@@ -9880,7 +9870,7 @@
       "notes": ""
     },
     "unknowns": [
-      "No recent East Fork report shows how often bank anglers keep a fish here."
+      "The river level that uncovers the gravel bank."
     ],
     "researchLog": [
       "New source class: Estuary Partnership restoration access update; distinguished Lewisville's open ramp from Daybreak closure.",
@@ -9897,7 +9887,7 @@
       "2026-11-05: Access/status review: County river access remains available through the park paths. The Central picnic-shelter fire area stays fenced off; use the established river route outside that enclosure.",
       "2026-12-12 Clark County confirms the park hours and the separate fenced Central picnic shelter area.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the county park page, the river rules, water advisories, and WDFW plant data, and opened the March 2026 aerial. The park is open and only the Central shelter area is fenced. Steelhead months were lowered because regular hatchery planting ended in 2014. No ground elevation describes the present gravel, because the 2017 lidar shows the river surface there (151.1 feet, NAVD88). The status now names the East Fork gauge near Heisson."
+      "2026-12-21: Read the county park page, the river rules, water advisories, and WDFW plant data, and opened the March 2026 aerial. The park is open and only the Central shelter area is fenced. Steelhead months were lowered because regular hatchery planting ended in 2014. No ground elevation describes the present gravel, because the 2017 lidar shows the river surface there (151.1 feet, NAVD88). The river was 2 to 3 feet higher at the Heisson gauge on December 21 than when the gravel was pictured bare, so the fishing point came off the map and the spot is unavailable."
     ],
     "generalAreaName": "Lewisville Regional Park",
     "waterSpeedNote": "Expect a slow drift in the margin beside the selected north-bank gravel opening. This is a bank-layout assessment. Riffles elsewhere along the park and faster water farther out are separate positions; rainfall can shorten the usable slow edge.",
@@ -9930,27 +9920,28 @@
     },
     "checkedAt": "2026-10-28",
     "accessAudit": {
-      "status": "supported",
+      "status": "unresolved",
       "checkedAt": "2026-12-21",
-      "summary": "Park in the riverfront spur and take the short path down to the gravel bank. Stay out of the fenced Central shelter area. High winter water covers most of the gravel.",
+      "summary": "Park in the riverfront spur. At low water, take the short path down to the gravel bank. High water covers the gravel. Stay out of the fenced Central shelter area.",
       "parkingVerified": true,
-      "fishingVerified": true,
-      "routeVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
       "sourceIds": [
         "lewisville-county",
         "audit-aerial-20261028",
         "aerial-20261221"
       ],
       "findings": [
-        "The fishing spot is on the gravel bank inside the county park, below the riverfront path. High water covers it."
+        "The county lists the park as open from 7 a.m. to dusk, with a $5 daily parking fee.",
+        "A paved path and a picnic lawn lead from the riverfront lot to a small gravel edge under trees. High water covers the gravel."
       ],
       "coordinateMethod": "Returned ArcGIS export extent in EPSG:4326, visual pixel selection, rounded to five decimal places; retained supported original points and explicit manager coordinates where noted."
     },
     "availability": {
-      "active": true,
-      "reason": "The park is open from 7 a.m. to dusk with a $5 daily parking fee. The Central picnic shelter stays fenced after a fire. High water covers the gravel bank. It was bare in March 2026 with the East Fork gauge near Heisson at 12.8 feet, and that gauge read about 15 feet on December 21, so check it first.",
+      "active": false,
+      "reason": "High water covers the gravel bank at Lewisville Park. No dry place to fish is confirmed until the river drops. The park is open from 7 a.m. to dusk.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-30",
       "sourceUrls": [
         "https://clark.wa.gov/public-works/lewisville-regional-park",
         "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n",
@@ -10004,7 +9995,10 @@
           "lewis-rules"
         ]
       }
-    ]
+    ],
+    "pinGaps": {
+      "fishing": "The gravel edge is about level with the river in the 2017 elevation survey, and the river was higher on December 21. The gravel was bare in March 2026 with the East Fork gauge near Heisson at 12.8 feet. That gauge read about 15 feet on December 21."
+    }
   },
   {
     "id": "klineline-pond",
@@ -34864,7 +34858,7 @@
       "lng": -122.388666,
       "label": "Brushy bench west of the footbridge",
       "confidence": "Supported by the manager’s description and aerial imagery",
-      "notes": "From the lot, take the switchback trail toward the footbridge. Leave the trail on the north bank just before the bridge and step down to the brushy bench beside it. A narrow strip of gravel shows below the bench at low water.",
+      "notes": "From the lot, take the switchback trail toward the footbridge. Leave the trail on the north bank just before the bridge, cross a low swale, and step up to the brushy bench beside the river. High water can fill the swale before it reaches the bench, so turn back if it holds water.",
       "sourceIds": [
         "east-greenway",
         "audit-aerial-20261028"
@@ -34885,9 +34879,9 @@
         10,
         18
       ],
-      "description": "From the lot, take the switchback trail toward the footbridge. Leave the trail on the north bank just before the bridge and step down to the brushy bench beside it. A narrow strip of gravel shows below the bench at low water."
+      "description": "From the lot, take the switchback trail toward the footbridge. Leave the trail on the north bank just before the bridge, cross a low swale, and step up to the brushy bench beside the river. High water can fill the swale before it reaches the bench, so turn back if it holds water."
     },
-    "accessNotes": "From the lot, take the switchback trail toward the footbridge. Leave the trail on the north bank just before the bridge and step down to the brushy bench beside it. A narrow strip of gravel shows below the bench at low water.",
+    "accessNotes": "From the lot, take the switchback trail toward the footbridge. Leave the trail on the north bank just before the bridge, cross a low swale, and step up to the brushy bench beside the river. High water can fill the swale before it reaches the bench, so turn back if it holds water.",
     "currentStatus": {
       "label": "",
       "summary": "Still listed as public. No closure notice was found for the path from the parking area to the water. High water covers the gravel below the bench.",
@@ -37473,7 +37467,7 @@
       "lng": -122.58883,
       "label": "Parking at Daybreak Regional Park",
       "confidence": "Supported by the manager’s description and aerial imagery",
-      "notes": "Park in the upper lot, east of Daybreak Road.",
+      "notes": "Park in the upper lot east of Daybreak Road. At low water, follow the park path north to the broad gravel bar. High water covers the low ground behind the bar and can cover the bar. Stay on the south bank, and do not wade across channels.",
       "sourceIds": [
         "ef-project",
         "ef-map",
@@ -37483,25 +37477,11 @@
         "audit-aerial-20261028"
       ]
     },
-    "fishing": {
-      "lat": 45.814439,
-      "lng": -122.589,
-      "label": "Upper-park gravel bar at Daybreak",
-      "confidence": "Supported by the manager’s description and aerial imagery",
-      "notes": "From the upper lot east of Daybreak Road, follow the park path north to the broad gravel bar. Stay on the south bank, and do not wade across channels. At high flow the bar narrows, and the low ground behind it can hold water.",
-      "sourceIds": [
-        "ef-project",
-        "ef-map",
-        "ef-county",
-        "ef-park",
-        "audit-ef-project",
-        "audit-aerial-20261028"
-      ]
-    },
+    "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Fresh Esri aerial inspection, actual export extents, manager access descriptions and applicable public-land maps",
-      "notes": "The upper lot is east of Daybreak Road. The fishing spot is on the upper park’s gravel bar, away from the lower-park restoration and the closed boat ramp. Aerials from 2023 and March 2026 show that the river has shifted north.",
+      "notes": "A lawn and a gap in the brush lead from the paved upper lot to a broad gravel bar. The bar is wide and dry in the March 2026 image.",
       "sourceIds": [
         "ef-project",
         "ef-map",
@@ -37517,18 +37497,20 @@
         3,
         8
       ],
-      "description": "From the upper lot east of Daybreak Road, follow the park path north to the broad gravel bar. Stay on the south bank, and do not wade across channels. At high flow the bar narrows, and the low ground behind it can hold water."
+      "description": "Park in the upper lot east of Daybreak Road. At low water, follow the park path north to the broad gravel bar. High water covers the low ground behind the bar and can cover the bar. Stay on the south bank, and do not wade across channels."
     },
-    "accessNotes": "From the upper lot east of Daybreak Road, follow the park path north to the broad gravel bar. Stay on the south bank, and do not wade across channels. At high flow the bar narrows, and the low ground behind it can hold water.",
+    "accessNotes": "Park in the upper lot east of Daybreak Road. At low water, follow the park path north to the broad gravel bar. High water covers the low ground behind the bar and can cover the bar. Stay on the south bank, and do not wade across channels.",
     "currentStatus": {
-      "label": "open",
-      "summary": "The upper park is open from 7 a.m. to dusk. Clark County lists only the Daybreak boat ramp as closed. High water covers part of the bar. It was wide and dry in March 2026 with the East Fork gauge near Heisson at 12.8 feet, and that gauge read about 15 feet on December 21, so check it first.",
+      "label": "Unavailable",
+      "summary": "No dry place to fish on the gravel bar is confirmed until the river drops. The upper park is open from 7 a.m. to dusk, and the Daybreak boat ramp is closed.",
       "checkedAt": "2026-12-21"
     },
     "retentionNotes": "Lower East Fork selective-gear rules prohibit bait and scent; use artificial lures with single-point hooks. Barbed hooks are allowed, but ordinary treble-hook spinners need a single-hook conversion. Release wild rainbow and all cutthroat trout. September 16-December 31 salmon minimum is 12 inches and the limit is 6, including no more than 2 adults; keep only hatchery Chinook and hatchery coho. Salmon and steelhead fishing also requires the Columbia River endorsement. Gamefish close March 16 until the Saturday before Memorial Day, and July 16-September 15. Hatchery steelhead have a 20-inch minimum and a statewide daily limit of 2 during an open salmon or gamefish season.",
     "seasonNotes": "Hatchery coho and Chinook are the main fish to keep, from September 16 through December 31. WDFW ended regular hatchery steelhead planting here in 2014 to protect the wild run, so a hatchery steelhead is usually a stray from another river. Release wild steelhead, wild rainbow trout, and all cutthroat trout. Fishing closes March 16, opens from the Saturday before Memorial Day through July 15, and opens again September 16.",
     "crowdNotes": "The upper bend has enough open gravel for separated positions when exposed. Busy swimming afternoons reduce that space.",
-    "unknowns": [],
+    "unknowns": [
+      "The river level that uncovers the gravel bar."
+    ],
     "researchLog": [
       "2026-10-27: Reconciled current project-partner reopening notices with older county closure notices. Inspected satellite imagery and project maps; did not treat old gravel-pit shorelines as current.",
       "Ratings are personal-fit judgments about the selected bank. Revisit them after current bank reports or new imagery.",
@@ -37538,14 +37520,14 @@
       "2026-10-31 privacy review: Privacy judgment: The selected gravel bar has room for anglers to spread out, but it is exposed to people using the same beach and nearby park approach. Trees screen much of the road and lawn behind the bar, providing only partial privacy at the water. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the county park page, the restoration partner's access list, the river rules, water advisories, and WDFW plant data, and opened the March 2026 aerial. The upper park stays open. Steelhead months were lowered because regular hatchery planting ended in 2014. No ground elevation describes the present bar, because the river has shifted since the 2019 lidar. The fishing point is about 15 meters back from the March 2026 waterline, and the status now names the East Fork gauge near Heisson."
+      "2026-12-21: Read the county park page, the restoration partner's access list, the river rules, water advisories, and WDFW plant data, and opened the March 2026 aerial. The upper park stays open. Steelhead months were lowered because regular hatchery planting ended in 2014. No ground elevation describes the present bar, because the river has shifted since the 2019 lidar. The higher park bank behind the bar is about 80 feet above sea level and about 90 meters from the water, too far for a cast. The fishing point came off the map, and the spot is unavailable."
     ],
     "overallReason": "A short walk from the upper park reaches an inside-bend gravel bank. The upper park stayed open during downstream restoration, and the closed boat ramp is a separate access.",
     "availability": {
-      "active": true,
-      "reason": "The upper park is open from 7 a.m. to dusk. Clark County lists only the Daybreak boat ramp as closed. High water covers part of the bar. It was wide and dry in March 2026 with the East Fork gauge near Heisson at 12.8 feet, and that gauge read about 15 feet on December 21, so check it first.",
+      "active": false,
+      "reason": "No dry place to fish on the gravel bar is confirmed until the river drops. The upper park is open from 7 a.m. to dusk, and the Daybreak boat ramp is closed.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-30",
       "sourceUrls": [
         "https://clark.wa.gov/public-works/daybreak-regional-park",
         "https://www.estuarypartnership.org/our-work/habitat-restoration/east-fork-lewis-river-reconnection-project",
@@ -37593,12 +37575,12 @@
       ]
     },
     "accessAudit": {
-      "status": "supported",
+      "status": "unresolved",
       "checkedAt": "2026-12-21",
-      "summary": "From the upper lot east of Daybreak Road, follow the park path north to the broad gravel bar. Stay on the south bank, and do not wade across channels. At high flow the bar narrows, and the low ground behind it can hold water.",
+      "summary": "Park in the upper lot east of Daybreak Road. At low water, follow the park path north to the broad gravel bar. High water covers the low ground behind the bar and can cover the bar. Stay on the south bank, and do not wade across channels.",
       "parkingVerified": true,
-      "fishingVerified": true,
-      "routeVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
       "sourceIds": [
         "ef-project",
         "ef-map",
@@ -37610,7 +37592,8 @@
         "aerial-20261221"
       ],
       "findings": [
-        "The upper lot is east of Daybreak Road. The fishing spot is on the upper park’s gravel bar, away from the lower-park restoration and the closed boat ramp. Aerials from 2023 and March 2026 show that the river has shifted north."
+        "The county lists the upper park as open from 7 a.m. to dusk, with only the boat ramp closed.",
+        "A lawn and a gap in the brush lead from the paved upper lot to a broad gravel bar. The bar is wide and dry in the March 2026 image."
       ],
       "coordinateMethod": "Returned ArcGIS export extent in EPSG:4326, visual pixel selection, rounded to five decimal places; retained supported original points and explicit manager coordinates where noted."
     },
@@ -37648,7 +37631,10 @@
           "east-lewis-rules"
         ]
       }
-    ]
+    ],
+    "pinGaps": {
+      "fishing": "The river has moved since the 2019 elevation survey, so the height of the bar is not known. The bar was wide and dry in March 2026 with the East Fork gauge near Heisson at 12.8 feet. That gauge read about 15 feet on December 21."
+    }
   },
   {
     "id": "lake-river-division-street-bank",
@@ -41757,7 +41743,7 @@
     "accessNotes": "Parking is on the Port’s public gravel, and the fishing spot is on the dry beach. The route stays west of the industrial training areas. From the public gravel parking at Austin Point, walk west to the open sand, then along the dry beach. Stay inside the Port public recreation area and outside fenced or leased training areas. Get a free beach day-use pass from the Port office. Vehicle gates or barricades can limit entry around New Year’s. Confirm the holiday parking approach with the Port before driving out.",
     "currentStatus": {
       "label": "Beach pass required",
-      "summary": "Get a free beach day-use pass from the Port office. Vehicle gates or barricades can limit entry around New Year’s. Confirm the holiday parking approach with the Port before driving out.",
+      "summary": "Get a free beach day-use pass from the Port office. Vehicle gates or barricades can limit entry around New Year’s. Confirm the holiday parking approach with the Port before driving out. High water can cover the lower beach.",
       "checkedAt": "2026-12-21"
     },
     "retentionNotes": "November 1 to December 31: 6 salmon and steelhead a day, up to 2 adults. Keep hatchery coho and hatchery steelhead, and release Chinook. January 1 through February: 6 a day, up to 2 adult hatchery Chinook, 2 hatchery steelhead, or 1 of each. March: up to 1 adult hatchery Chinook, 2 hatchery steelhead, or 1 of each. Salmon and steelhead are closed April 1 to May 15 and closed at night all year. Barbless hooks, the Columbia River Salmon and Steelhead Endorsement, and a catch record card are required. Hatchery cutthroat: 2 a day, at least 12 inches, May 16 to March 31. Use a Washington license from this shore. Smallmouth bass and panfish follow the game-fish limits.",
@@ -41826,7 +41812,7 @@
     },
     "availability": {
       "active": true,
-      "reason": "The Port of Woodland keeps this beach open to people who hold its free day-use pass. Get the pass from the Port office. Vehicle gates or barricades can limit entry around New Year’s.",
+      "reason": "The Port of Woodland keeps this beach open to people who hold its free day-use pass. Get the pass from the Port office. Vehicle gates or barricades can limit entry around New Year’s. High water can cover the lower beach.",
       "checkedAt": "2026-12-21",
       "nextReviewAt": "2027-01-04",
       "sourceUrls": [
@@ -42137,7 +42123,7 @@
     "accessNotes": "The Port notice effective February 1, 2025 restricts public use to the WDFW strip. The parking and the beach are both inside the WDFW boundary. The broader Port waterfront is leased and cannot be treated as public shore. Take the WDFW access road to the gravel parking inside the narrow public strip. Walk directly west to its beach. Stay between the signed public boundaries and do not spread north or south onto leased Port frontage. A WDFW vehicle pass or Discover Pass is required.",
     "currentStatus": {
       "label": "",
-      "summary": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+      "summary": "Still listed as public. No closure notice was found for the path from the parking area to the water. High water can cover the lower beach.",
       "checkedAt": "2026-12-21"
     },
     "retentionNotes": "November 1 to December 31: 6 salmon and steelhead a day, up to 2 adults. Keep hatchery coho and hatchery steelhead, and release Chinook. January 1 through February: 6 a day, up to 2 adult hatchery Chinook, 2 hatchery steelhead, or 1 of each. March: up to 1 adult hatchery Chinook, 2 hatchery steelhead, or 1 of each. Salmon and steelhead are closed April 1 to May 15 and closed at night all year. Barbless hooks, the Columbia River Salmon and Steelhead Endorsement, and a catch record card are required. Hatchery cutthroat: 2 a day, at least 12 inches, May 16 to March 31. Use a Washington license from this shore. Smallmouth bass and panfish follow the game-fish limits.",
@@ -42204,7 +42190,7 @@
     },
     "availability": {
       "active": true,
-      "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+      "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water. High water can cover the lower beach.",
       "checkedAt": "2026-12-21",
       "nextReviewAt": "2027-01-18",
       "sourceUrls": [
@@ -43247,6 +43233,14 @@
         "kind": "aerial imagery",
         "supports": "The wooded west peninsula and NW Toenjes Road passing under the Interstate 5 bridges.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "census-roads-20261221",
+        "title": "U.S. Census Bureau road map: NW Toenjes Road",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8",
+        "kind": "road map",
+        "supports": "NW Toenjes Road joins other roads only at NW Pacific Highway, between NW Bolen Street and NW Bratton Road.",
+        "checkedAt": "2026-12-21"
       }
     ],
     "parking": null,
@@ -43254,7 +43248,7 @@
     "visualVerification": {
       "status": "checked",
       "method": "Fresh Esri aerial inspection, actual export extents, manager access descriptions and applicable public-land maps",
-      "notes": "WDFW maps place the walk-in fishery on the west peninsula, and its management plan describes parking below I-5 off Toenjes Road. Trees cover the road end, so the exact parking and casting spots are not mapped.",
+      "notes": "NW Toenjes Road curves under both bridge decks, which hide the parking area. Cottonwoods cover the peninsula down to the water.",
       "sourceIds": [
         "access",
         "water-trail-plan",
@@ -43271,12 +43265,12 @@
         3,
         12
       ],
-      "description": "Use NW Toenjes Road to the small WDFW parking area below Interstate 5, then follow the walk-in route on the west peninsula. Stay on the west bank."
+      "description": "WDFW describes a small parking area below Interstate 5 off NW Toenjes Road, with a walk-in route on the west peninsula. Stay on the west bank."
     },
-    "accessNotes": "WDFW describes a small parking area directly below the Interstate 5 overpass off NW Toenjes Road and walk-in access only. Use NW Toenjes Road to the small WDFW parking area below Interstate 5, then follow the walk-in route on the west peninsula. Stay on the west bank.",
+    "accessNotes": "WDFW describes a small parking area below Interstate 5 off NW Toenjes Road, with a walk-in route on the west peninsula. Stay on the west bank.",
     "currentStatus": {
-      "label": "",
-      "summary": "WDFW lists this walk-in unit as public. Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road turns off inside that stretch, so confirm the highway is open before driving.",
+      "label": "Unavailable",
+      "summary": "Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
       "checkedAt": "2026-12-21"
     },
     "retentionNotes": "East Fork Lewis rules apply. Game-fish season runs from the Saturday before Memorial Day through July 15, then September 16 through March 15. Selective gear rules prohibit bait, although barbed hooks are allowed here. Use unscented artificial lures with single-point hooks; ordinary treble-hook spinners need a single-hook conversion. Release cutthroat and wild rainbow trout. Hatchery Chinook/coho retention has a September 16-December 31 season and adult-limit restrictions. Verify current emergency changes.",
@@ -43287,9 +43281,8 @@
       "notes": ""
     },
     "unknowns": [
-      "Exact bank opening and personal-space capacity remain unverified.",
-      "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found.",
-      "WDFW maps place the walk-in fishery on the west peninsula, and its management plan describes parking below I-5 off Toenjes Road. Trees cover the road end, so the exact parking and casting spots are not mapped."
+      "When NW Pacific Highway will reopen.",
+      "Where a dry place to stand is on the wooded shore."
     ],
     "researchLog": [
       "2026-10-27: Compared named official and regional access inventories with the existing site to avoid duplicates.",
@@ -43303,7 +43296,7 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the WDFW unit page and plan, access alerts, river rules, and the county road notice, and opened the aerials. The unit is public. A mudslide closed the highway approach on December 21, so the notice was added with a two-day follow-up."
+      "2026-12-21: Read the WDFW unit page and plan, access alerts, river rules, and the county road notice, and opened the aerials. The unit is public. A mudslide closed the highway on December 21. Census road data shows that NW Toenjes Road meets only that closed stretch, so the spot is unavailable until the highway reopens. Dry footing on the wooded shore must also be confirmed."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -43343,8 +43336,8 @@
       ]
     },
     "availability": {
-      "active": true,
-      "reason": "WDFW lists this walk-in unit as public. Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road turns off inside that stretch, so confirm the highway is open before driving.",
+      "active": false,
+      "reason": "Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
       "checkedAt": "2026-12-21",
       "nextReviewAt": "2026-12-23",
       "sourceUrls": [
@@ -43352,17 +43345,18 @@
         "https://wdfw.wa.gov/sites/default/files/publications/02059/draft-wdfw02059.pdf",
         "https://clark.wa.gov/public-works/mudslide-closes-nw-pacific-highway-northwest-la-center",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8"
       ]
     },
     "checkedAt": "2026-10-28",
     "accessAudit": {
-      "status": "supported",
+      "status": "unresolved",
       "checkedAt": "2026-12-21",
-      "summary": "WDFW maps place the walk-in fishery on the west peninsula, and its management plan describes parking below I-5 off Toenjes Road. Trees cover the road end, so the exact parking and casting spots are not mapped.",
+      "summary": "WDFW describes a small parking area below Interstate 5 off NW Toenjes Road, with a walk-in route on the west peninsula. Stay on the west bank.",
       "parkingVerified": false,
       "fishingVerified": false,
-      "routeVerified": true,
+      "routeVerified": false,
       "sourceIds": [
         "access",
         "water-trail-plan",
@@ -43370,7 +43364,8 @@
         "audit-two-forks-plan",
         "audit-aerial-20261028",
         "audit-aerial-20261028-1",
-        "aerial-20261221"
+        "aerial-20261221",
+        "census-roads-20261221"
       ],
       "findings": [
         "WDFW maps place the walk-in fishery on the west peninsula, and its management plan describes parking below I-5 off Toenjes Road. Trees cover the road end, so the exact parking and casting spots are not mapped.",
@@ -43396,7 +43391,7 @@
     "fishingBackground": "Hatchery coho and Chinook enter the lower East Fork in fall. WDFW ended regular hatchery steelhead planting here in 2014 and manages the river for wild steelhead, which must be released.",
     "pinGaps": {
       "parking": "WDFW describes a small parking area directly below the Interstate 5 overpass off NW Toenjes Road. The bridge decks hide it in aerial images.",
-      "fishing": "Public access is on the west peninsula. Tree cover hides the shore, so no dry standing place can be picked from an aerial image."
+      "fishing": "Public access is on the west peninsula. Trees hide the shore, and no dry place to stand is confirmed."
     },
     "scheduledClosures": [
       {
@@ -48652,7 +48647,7 @@
       "2026-11-27: Lewis: 11 surveyed bank anglers reported no salmon or steelhead Nov 16–22. The preceding week, 18 bank anglers kept two coho. Across both weeks: 2 kept per 29 anglers (0.07 per angler). These are river-wide bank interviews. They do not measure other species or the catch at this bank.",
       "2026-12-04: Six Lewis bank anglers reported no salmon or steelhead Nov 23-29. Across the two most recent weeks, 0 kept by 17 surveyed bank anglers. This supports modest early-December keeper prospects; it does not measure other species or this bank in isolation.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the WDFW and PacifiCorp access pages, rules, and creel reports. Moved the fishing spot about 20 m west to visible gravel, added the January salmon rule, and lowered December through February. The state parcel layer shows no private parcel at the strip, the managed access parcel is within 5 meters, and WDFW lists PacifiCorp as the site’s manager. The strip is at 24.7 feet (NAVD88), about 3.7 feet above the river surface in the 2023 lidar."
+      "2026-12-21: Read the WDFW and PacifiCorp access pages, rules, and creel reports. Moved the fishing spot about 20 m west to visible gravel, added the January salmon rule, and lowered December through February. The state parcel layer shows no private parcel at the strip, the managed access parcel is within 5 meters, and WDFW lists PacifiCorp as the site’s manager. The strip is at 24.7 feet (NAVD88), about 3 feet above the river surface in the 2023 lidar."
     ],
     "overallReason": "An easy public launch beside a slower river channel, with some bank space away from boats. The large gravel island across the water requires a boat.",
     "checkedAt": "2026-10-28",
@@ -70974,9 +70969,9 @@
     "scoreReasons": {
       "seclusion": "Judgment: The narrow tree-lined public parcel provides some visual cover from Sportsman Road. The nearby bridge, neighboring residences and shared bank entry limit how hidden the actual fishing position is likely to feel.",
       "bankQuantity": "WDFW supports bank access, but the narrow public parcel and tree cover limit the supported amount of usable shoreline.",
-      "bankQuality": "Exact dry footing, overhead branches, and landing space remain unresolved.",
+      "bankQuality": "No rating until a dry place to stand is confirmed.",
       "accessEase": "WDFW gives a short approach from signed Sportsman Road parking, with the final bank path under trees.",
-      "waterManageability": "The chosen edge lies along the broad pool west of the bridge. It is suited to slower presentations at ordinary lower flow; riffles upstream and rising winter water are faster.",
+      "waterManageability": "The bank lies along a broad pool west of the bridge, which is slow at lower water. The riffles upstream and rising winter water are faster.",
       "scenery": "Forested slopes, river views and the Gorge landscape make this an attractive place to spend time.",
       "seasonalProspects": "Fall hatchery salmon and winter hatchery steelhead are the main keeper fish. Trout must be at least 14 inches, which limits casual trout success. Winter is rated a little lower because salmon close after December 31, and six bank anglers surveyed by WDFW on the river from November 16 to December 13 caught nothing. All fishing is closed March 16 to the Friday before Memorial Day.",
       "evidence": "Official access and fishing rules were cross-checked with inspected aerial imagery. Fish prospects are a judgment from the listed fishery evidence, separate from this confidence score."
@@ -71200,12 +71195,12 @@
         3,
         8
       ],
-      "description": "Cross the Canyon Creek Road bridge, turn onto Sportsman Road, and use the signed WDFW parking. Follow only the established river-access path within the narrow public parcel north of the road. Stay off adjoining residential ground."
+      "description": "Cross the Canyon Creek Road bridge and turn onto Sportsman Road. WDFW lists parking and bank access within a narrow public parcel north of the road. Stay off adjoining residential ground."
     },
-    "accessNotes": "Cross the Canyon Creek Road bridge, turn onto Sportsman Road, and use the signed WDFW parking. Follow only the established river-access path within the narrow public parcel north of the road. Stay off adjoining residential ground.",
+    "accessNotes": "Cross the Canyon Creek Road bridge and turn onto Sportsman Road. WDFW lists parking and bank access within a narrow public parcel north of the road. Stay off adjoining residential ground.",
     "currentStatus": {
-      "label": "",
-      "summary": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+      "label": "Unavailable",
+      "summary": "WDFW lists parking and bank access here. Trees hide the path to the water, and no dry place to fish is confirmed at winter river levels.",
       "checkedAt": "2026-12-21"
     },
     "retentionNotes": "This bank is between the County Line boat ramp and the Salmon Falls bridge. Salmon August 1 to December 31: 6 a day, at least 12 inches, up to 3 adults with at most 2 Chinook. Keep only hatchery Chinook and hatchery coho. Game fish are open from the Saturday before Memorial Day to March 15. Hatchery steelhead: 3 a day, at least 20 inches. Trout: 2 a day, at least 14 inches. All fishing is closed March 16 to the Friday before Memorial Day. A night closure and anti-snagging rules apply August 1 to October 31. When the temporary fish weir is in the river, the water from 1,000 feet below it to 200 feet above it is closed. The Columbia River Salmon and Steelhead Endorsement (age 15 and older) and a catch record card are required for salmon and steelhead.",
@@ -71216,7 +71211,8 @@
       "notes": ""
     },
     "unknowns": [
-      "WDFW documents public parking and bank access, but dense trees hide the exact parking spot and dry standing position."
+      "Where the parking surface is.",
+      "Where a dry place to stand is at winter river levels."
     ],
     "researchLog": [
       "2026-10-27: Added during a geographic inventory of public parks, shore access, boat launches and waterbody listings. Inspected aerial imagery and checked the cited manager, regulations and advisory sources.",
@@ -71229,13 +71225,13 @@
       "2026-11-05: Retried Skamania County notice sources and checked additional OHA/state sources. County HTTP 403 prevents resolving the August 27 notice; no clearance or access-status change is inferred.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the WDFW access page and boundary, paddling guide, rules, and creel reports. Added the limits for this part of the river and the March 16 to May 28 closure, and lowered ratings for winter and the closed months."
+      "2026-12-21: Read the WDFW access page and boundary, paddling guide, rules, and creel reports. Added the limits for this part of the river and the March 16 to May 28 closure, and lowered ratings for winter and the closed months. No source or image shows dry footing at winter river levels, so the spot is unavailable."
     ],
     "overallReason": "A public bank entry near the Mercantile bridge with a broad pool and hatchery-fish seasons.",
     "checkedAt": "2026-10-27",
     "availability": {
-      "active": true,
-      "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+      "active": false,
+      "reason": "WDFW lists parking and bank access here. Trees hide the path to the water, and no dry place to fish is confirmed at winter river levels.",
       "checkedAt": "2026-12-21",
       "nextReviewAt": "2027-01-18",
       "sourceUrls": [
@@ -71285,12 +71281,12 @@
       ]
     },
     "accessAudit": {
-      "status": "supported",
+      "status": "unresolved",
       "checkedAt": "2026-12-21",
-      "summary": "WDFW lists public parking and bank access reached from Sportsman Road. Trees hide the exact parking surface and the last stretch to the bank, so neither is mapped.",
+      "summary": "Cross the Canyon Creek Road bridge and turn onto Sportsman Road. WDFW lists parking and bank access within a narrow public parcel north of the road. Stay off adjoining residential ground.",
       "parkingVerified": false,
       "fishingVerified": false,
-      "routeVerified": true,
+      "routeVerified": false,
       "sourceIds": [
         "steel",
         "audit-wdfw-boundary",
@@ -71322,7 +71318,7 @@
     "fishingBackground": "The pool is part of the established Washougal salmon and hatchery steelhead fishery.",
     "pinGaps": {
       "parking": "WDFW lists one parking area off Sportsman Road. Trees hide its surface, and the visible gravel fork may be a shared driveway.",
-      "fishing": "Trees hide the last stretch of the public path to the bank, so the exact standing position is not mapped."
+      "fishing": "Trees hide the last stretch of the path and the bank. No dry place to stand is confirmed."
     },
     "scheduledClosures": [
       {
@@ -73142,8 +73138,8 @@
     "waterSpeedCheckedAt": "2026-12-21",
     "waterSpeedNote": "The selected eddy and pool margin are slow. Fish above the small drop and avoid the main current tongue; high flows can erase the quiet margin.",
     "region": "Upper Washougal",
-    "lat": 45.62131,
-    "lng": -122.26876,
+    "lat": 45.621376,
+    "lng": -122.268638,
     "driveMinutes": null,
     "species": [
       "trout",
@@ -73368,11 +73364,11 @@
       ]
     },
     "fishing": {
-      "lat": 45.62131,
-      "lng": -122.26876,
-      "label": "Upper rocky beach at the pool",
+      "lat": 45.621376,
+      "lng": -122.268638,
+      "label": "Upper beach at the pool",
       "confidence": "Approximate imagery-mapped point",
-      "notes": "Dry shore position mapped from inspected imagery. Follow the public walking route; use stable dry footing at the current waterline.",
+      "notes": "Fish from the open upper beach at the foot of the path. High water can cover the lower beach.",
       "sourceIds": [
         "bigeddy",
         "bigeddyroute",
@@ -73423,7 +73419,7 @@
       "2026-11-05: Retried Skamania County notice sources and checked additional OHA/state sources. County HTTP 403 prevents resolving the August 27 notice; no clearance or access-status change is inferred.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the city and Oregon Discovery pages, rules, and creel reports. Moved the parking spot about 75 m west to the shoulder where vehicles are parked in 2023. Added full limits and the March 16 closure, and lowered winter and March ratings. The fishing point is on the upper beach at 261.1 feet (NAVD88), about 3 feet above the river surface in the 2017 lidar."
+      "2026-12-21: Read the city and Oregon Discovery pages, rules, and creel reports. Moved the parking spot about 75 m west to the shoulder where vehicles are parked in 2023. Added full limits and the March 16 closure, and lowered winter and March ratings. The fishing point is on the upper beach at 262.9 feet (NAVD88), 4.7 feet above the river surface in the 2017 lidar."
     ],
     "overallReason": "A broad rocky beach on a slow pool, with a steep short descent and excellent river scenery.",
     "checkedAt": "2026-10-27",
@@ -96854,7 +96850,7 @@
     },
     "retentionNotes": "Mainstem Yamhill coho retention runs August 1 through October 31, with bait allowed below the North and South Fork junction. Smallmouth and panfish follow Willamette Zone limits. Trout harvest is May 22 through October 31, two fish of at least eight inches.",
     "seasonNotes": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable.",
-    "crowdNotes": "Wooded paths and separate openings allow some separation from ordinary park visitors. Roads, boats and park activity determine the sound level independently of room to fish.",
+    "crowdNotes": "The short landing leaves little room between anglers. Boaters and paddlers use the ramp.",
     "history": {
       "visited": false,
       "notes": ""
@@ -96873,7 +96869,7 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Corrected the inherited statewide bass meal limits against OHA current fish-advisory guidance.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
-      "2026-12-21: The landing is open. The parking spot moved about 160 meters southeast to the lot by the boat ramp. The landing is at 78.3 feet (NAVD88). The South Yamhill at McMinnville stood at 32.28 to 37.46 feet on December 21, up from 9.1 feet in the September 2025 aerial, so the landing is taken to be under water and the spot is unavailable."
+      "2026-12-21: The landing is open. The parking spot moved about 160 meters southeast to the lot by the boat ramp. The landing is below about 78 feet (NAVD88), the river surface in the lidar. The South Yamhill at McMinnville stood at 32.28 to 37.46 feet on December 21, up from 9.1 feet in the September 2025 aerial, so the landing is taken to be under water and the spot is unavailable."
     ],
     "overallReason": "A public ramp on the lower Yamhill with slow water and a credible smallmouth and crappie fishery. The short bank makes room less dependable than at a lake.",
     "checkedAt": "2026-10-27",
@@ -96956,11 +96952,11 @@
         "A separate wooded bank elsewhere is not part of the supported selected position."
       ],
       "physicalSpaceScore": 6,
-      "physicalSpaceReason": "Wooded paths and separate openings allow some separation from ordinary park visitors."
+      "physicalSpaceReason": "The short landing leaves little room between anglers."
     },
     "fishingBackground": "Lower Yamhill smallmouth and panfish are identified in the Marine Board river guide; coho is an additional seasonal opportunity.",
     "pinGaps": {
-      "fishing": "The landing is about 78 feet above sea level. On December 21 the river stood near 99 feet at the McMinnville gauge upstream and above 72 feet in the Willamette downstream, which puts it at or above the landing. Brush and steep ground cover the rest of the bank."
+      "fishing": "The landing is below about 78 feet above sea level. On December 21 the river stood near 99 feet at the McMinnville gauge upstream and above 72 feet in the Willamette downstream, an estimated 80 to 88 feet here. Brush and steep ground cover the rest of the bank."
     }
   },
   {
@@ -96998,10 +96994,10 @@
     },
     "scoreReasons": {
       "seclusion": "Privacy judgment: Trees and understory separate the river edge from the road and nearby fields, and meandering paths offer some separation between openings. Visitors exploring the old locks and picnic areas can still pass close to the fishing bank.",
-      "bankQuantity": "The rating counts accessible casting frontage, rather than total park acreage.",
-      "bankQuality": "Open casting lanes exist at the chosen entry; the description identifies vegetation and footing limits.",
+      "bankQuantity": "Park paths reach a sloping bank with openings between the trees. High water covers most of it.",
+      "bankQuality": "Trees and uneven ground near the old locks limit some casts.",
       "accessEase": "A gravel lot is about 70 meters from the river, with uneven paths near the old locks.",
-      "waterManageability": "The selected pool-side bank should hold a controlled presentation; the faster constriction or flooded channel is a different fishing position.",
+      "waterManageability": "The pool below the locks is slow at ordinary levels. High water brings a stronger current to the bank.",
       "scenery": "The rating reflects the visible river, trees and surrounding development.",
       "evidence": "Park information, the fishing inventory, and aerial images support this spot. The scores are judgments that can change with experience.",
       "seasonalProspects": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable."
@@ -97215,7 +97211,7 @@
       "lng": -123.10355,
       "label": "Gravel lot at the end of Locks Road",
       "confidence": "Matched to aerial imagery",
-      "notes": "Park in the county lot at the end of Locks Road and follow the public paths toward the old locks. Keep away from unstable masonry, and do not cross into adjoining fields.",
+      "notes": "Follow Locks Road past the house to the gravel lot at its end. When the river is low, take the park paths west toward the old locks and the river. Keep off the old concrete and out of the neighboring fields.",
       "sourceIds": [
         "aerial-20261221",
         "manager-20261221",
@@ -97236,12 +97232,12 @@
         2,
         5
       ],
-      "description": "From the gravel lot, take the park paths west to the river below the old locks. The ground is uneven near the concrete."
+      "description": "Follow Locks Road past the house to the gravel lot at its end. When the river is low, take the park paths west toward the old locks and the river. Keep off the old concrete and out of the neighboring fields."
     },
-    "accessNotes": "Follow Locks Road past the house to the gravel lot at its end. Take the park paths west toward the old locks and the river. Keep off the old concrete and out of the neighboring fields.",
+    "accessNotes": "Follow Locks Road past the house to the gravel lot at its end. When the river is low, take the park paths west toward the old locks and the river. Keep off the old concrete and out of the neighboring fields.",
     "currentStatus": {
-      "label": "Available",
-      "summary": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+      "label": "Unavailable",
+      "summary": "The Yamhill is high, and the bank below the old locks slopes into it. No dry place to fish is confirmed until the river drops.",
       "checkedAt": "2026-12-21"
     },
     "retentionNotes": "Mainstem Yamhill coho retention runs August 1 through October 31, with bait allowed below the North and South Fork junction. Smallmouth and panfish follow Willamette Zone limits. Trout harvest is May 22 through October 31, two fish of at least eight inches.",
@@ -97252,7 +97248,7 @@
       "notes": ""
     },
     "unknowns": [
-      "The exact place to stand, which depends on the water level."
+      "The river level that uncovers a safe place to stand."
     ],
     "researchLog": [
       "2026-10-27: Cross-checked the complete Marine Board launch inventory, manager pages and regional fishing sources.",
@@ -97266,7 +97262,7 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Corrected the inherited statewide bass meal limits against OHA current fish-advisory guidance.",
       "2026-12-16: Rechecked due waterQuality review against live OHA HABs ArcGIS REST (64 records) and OHA fish consumption advisories; no new local advisory change.",
-      "2026-12-21: The parking spot was in the yard of a house. It now marks the gravel lot at the end of Locks Road. Trees still hide the shore opening."
+      "2026-12-21: The parking spot was in the yard of a house. It now marks the gravel lot at the end of Locks Road. Trees hide the shore. The bank is at 81 to 90 feet and the lot at 91 to 92 feet (NAVD88), while the South Yamhill at McMinnville stood at 99.5 feet and was rising, so no dry footing is confirmed and the spot is unavailable."
     ],
     "overallReason": "A wooded county park beside the old Yamhill locks. Smallmouth, crappie and seasonal coho give it a useful mix, with uneven rock footing near the old structures.",
     "checkedAt": "2026-10-27",
@@ -97298,10 +97294,10 @@
       "reviewedAt": "2026-12-21"
     },
     "availability": {
-      "active": true,
-      "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+      "active": false,
+      "reason": "The Yamhill is high, and the bank below the old locks slopes into it. No dry place to fish is confirmed until the river drops.",
       "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-18",
+      "nextReviewAt": "2026-12-30",
       "sourceUrls": [
         "https://www.yamhillcounty.gov/Facilities/Facility/Details/Lafayette-Locks-Historical-Park-19",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
@@ -97322,12 +97318,12 @@
       "category": "fish-consumption"
     },
     "accessAudit": {
-      "status": "supported",
+      "status": "unresolved",
       "checkedAt": "2026-12-21",
-      "summary": "The park lot is at the end of Locks Road, and the paths lead west to the river. The exact shore opening is hidden by trees.",
+      "summary": "Follow Locks Road past the house to the gravel lot at its end. When the river is low, take the park paths west toward the old locks and the river. Keep off the old concrete and out of the neighboring fields.",
       "parkingVerified": true,
       "fishingVerified": false,
-      "routeVerified": true,
+      "routeVerified": false,
       "sourceIds": [
         "aerial-20261221",
         "manager-20261221",
@@ -97351,7 +97347,7 @@
     },
     "fishingBackground": "Lower Yamhill smallmouth and panfish are identified in the Marine Board river guide; coho is an additional seasonal opportunity.",
     "pinGaps": {
-      "fishing": "Park paths and a hand launch reach the river here. Trees hide the shore opening in both aerial images."
+      "fishing": "The bank rises from the river to about 90 feet above sea level. On December 21 the river here was an estimated 85 to 92 feet and rising. Trees hide the shore."
     }
   },
   {
@@ -114193,7 +114189,7 @@
       "salmon",
       "crappie"
     ],
-    "description": "A public launch with a useful beach beyond the busiest ramp area, offering more room than the dock alone.",
+    "description": "A public launch with a small gravel beach beyond the ramp. High water covers the beach.",
     "scores": {
       "seclusion": 4,
       "bankQuantity": 5,
@@ -114477,7 +114473,7 @@
     },
     "retentionNotes": "Smallmouth bass and panfish have no daily limit in this reach. Coho, hatchery Chinook, and hatchery steelhead may be kept all year, and bait is allowed. An Oregon license is required, with a Combined Angling Tag for salmon or steelhead.",
     "seasonNotes": "Late spring through early fall favors smallmouth and crappie. October coho can add an opportunity where fish pass these banks; winter warmwater action is slower.",
-    "crowdNotes": "A public launch with a useful beach beyond the busiest ramp area, offering more room than the dock alone. The usable edge can provide separate fishing positions beyond the entrance. Peak summer weekends bring more swimmers, paddlers, and anglers.",
+    "crowdNotes": "At low water, a small gravel beach beyond the ramp fits a few anglers. Swimmers, paddlers, and anglers fill it on summer weekends.",
     "history": {
       "visited": false,
       "notes": ""
@@ -115256,7 +115252,7 @@
     },
     "retentionNotes": "Smallmouth bass and panfish have no daily limit in this reach. Coho, hatchery Chinook, and hatchery steelhead may be kept all year, and bait is allowed. An Oregon license is required, with a Combined Angling Tag for salmon or steelhead.",
     "seasonNotes": "Late spring through early fall favors smallmouth and crappie. October coho can add an opportunity where fish pass these banks; winter warmwater action is slower.",
-    "crowdNotes": "An undeveloped public landing with gravel beach and room to spread out when water is low. The usable edge can provide separate fishing positions beyond the entrance. Peak summer weekends bring more swimmers, paddlers, and anglers.",
+    "crowdNotes": "At low water, one opening at the ramp fits one or two anglers. Paddlers also use it.",
     "history": {
       "visited": false,
       "notes": ""
@@ -115402,7 +115398,7 @@
     },
     "scoreReasons": {
       "seclusion": "Trees screen the shore from the lot. Boats, the ramp, and the opposite gravel bar still have a view of it.",
-      "bankQuantity": "Several usable bank openings or a substantial stretch of shore support moving between positions.",
+      "bankQuantity": "A long gravel shore appears when the river is low. High water covers it.",
       "bankQuality": "Roots, vegetation, rocks or a sloping edge restrict some casting angles.",
       "accessEase": "A paved lot is about 100 meters from the shore. The state park requires a day-use parking permit.",
       "waterManageability": "This reach has a steady river current, with slower edges available beside the gravel.",
@@ -115753,7 +115749,7 @@
         "This score applies to the bank beside the launch. A route farther along the shore remains unverified."
       ],
       "physicalSpaceScore": 7,
-      "physicalSpaceReason": "A public launch and gravel edge beside the east ferry landing. The usable edge can provide separate fishing positions beyond the entrance."
+      "physicalSpaceReason": "At low water, the long gravel shore gives anglers room to spread out."
     },
     "fishingBackground": "The Willamette supports useful smallmouth fishing, with crappie in quieter water and salmon during the runs. Shoreline structure gives these accesses a credible warmwater purpose.",
     "seasonalOverride": {
@@ -116680,7 +116676,7 @@
       "salmon",
       "crappie"
     ],
-    "description": "A large county riverside park with stairs down to a beach and room beyond the picnic area.",
+    "description": "A large county riverside park. A sandy opening and a long gravel strip appear when the river is low.",
     "scores": {
       "seclusion": 7,
       "bankQuantity": 6,
@@ -116965,7 +116961,7 @@
     },
     "retentionNotes": "Smallmouth bass and panfish have no daily limit in this reach. Coho, hatchery Chinook, and hatchery steelhead may be kept all year, and bait is allowed. An Oregon license is required, with a Combined Angling Tag for salmon or steelhead.",
     "seasonNotes": "Late spring through early fall favors smallmouth and crappie. October coho can add an opportunity where fish pass these banks; winter warmwater action is slower.",
-    "crowdNotes": "A large county riverside park with stairs down to a beach and room beyond the picnic area. The usable edge can provide separate fishing positions beyond the entrance. Peak summer weekends bring more swimmers, paddlers, and anglers.",
+    "crowdNotes": "At low water, a sandy opening and a gravel strip give anglers room to spread out. Swimmers, paddlers, and anglers fill both on summer weekends.",
     "history": {
       "visited": false,
       "notes": ""
@@ -117060,7 +117056,7 @@
         "The public park route is supported, but the final beach opening is unresolved. Trees provide an inland buffer; the amount of screening at a particular dry stance remains uncertain."
       ],
       "physicalSpaceScore": 8,
-      "physicalSpaceReason": "A large county riverside park with stairs down to a beach and room beyond the picnic area. The usable edge can provide separate fishing positions beyond the entrance."
+      "physicalSpaceReason": "At low water, a sandy opening and a gravel strip give anglers room to spread out."
     },
     "fishingBackground": "The Willamette supports useful smallmouth fishing, with crappie in quieter water and salmon during the runs. Shoreline structure gives these accesses a credible warmwater purpose.",
     "pinGaps": {
@@ -120903,8 +120899,7 @@
       "notes": ""
     },
     "unknowns": [
-      "Whether the city lists this dock for fishing by name.",
-      "Water depth and trail flooding this week."
+      "Whether the city lists this dock for fishing by name."
     ],
     "researchLog": [
       "2026-10-27: Added after a geographic review of agency fishing, county and city park inventories, Oregon Marine Board launch records, local water-trail access descriptions, and aerial imagery.",
@@ -121441,7 +121436,7 @@
       "salmon",
       "crappie"
     ],
-    "description": "A spacious wooded state-park access with trails to several gravel-bank openings.",
+    "description": "A spacious wooded state-park access. Trails reach several gravel openings when the river is low.",
     "scores": {
       "seclusion": 7,
       "bankQuantity": 7,
@@ -121773,7 +121768,7 @@
     },
     "retentionNotes": "Smallmouth bass and panfish have no daily limit in this reach. Coho, hatchery Chinook, and hatchery steelhead may be kept all year, and bait is allowed. An Oregon license is required, with a Combined Angling Tag for salmon or steelhead.",
     "seasonNotes": "Late spring through early fall favors smallmouth and crappie. October coho can add an opportunity where fish pass these banks; winter warmwater action is slower.",
-    "crowdNotes": "A spacious wooded state-park access with trails to several gravel-bank openings. The usable edge can provide separate fishing positions beyond the entrance. Peak summer weekends bring more swimmers, paddlers, and anglers.",
+    "crowdNotes": "At low water, trails reach several gravel openings, which give anglers room to spread out. Summer weekends bring swimmers and paddlers.",
     "history": {
       "visited": false,
       "notes": ""
@@ -121871,7 +121866,7 @@
         "The exact standing position is unpinned, so screening varies among the established openings."
       ],
       "physicalSpaceScore": 9,
-      "physicalSpaceReason": "A spacious wooded state-park access with trails to several gravel-bank openings. The usable edge can provide separate fishing positions beyond the entrance."
+      "physicalSpaceReason": "At low water, trails reach several gravel openings."
     },
     "fishingBackground": "The Willamette supports useful smallmouth fishing, with crappie in quieter water and salmon during the runs. Shoreline structure gives these accesses a credible warmwater purpose.",
     "pinGaps": {
@@ -135873,7 +135868,7 @@
       "lng": -122.59145,
       "label": "Lower lot car stalls, Daybreak Regional Park",
       "confidence": "Supported by the manager’s description and aerial imagery",
-      "notes": "The restoration partner lists no restriction for Lower Daybreak, and the county notice ended its closure on October 15, 2026. An October 2026 photograph shows a new paved path, a gravel path, a round viewpoint, and a graded bank with log structures. The parking point is in the car stalls along the west curb of the lower lot. The boat ramp is closed until further notice.",
+      "notes": "From the lower lot west of Daybreak Road, a paved path leads to the river. Stay clear of new plantings, log structures, and posted barriers. The boat ramp is closed until further notice.",
       "sourceIds": [
         "ef-project-20261221",
         "ef-park",
@@ -135903,19 +135898,19 @@
         5,
         12
       ],
-      "description": "From the lower lot west of Daybreak Road, follow the paved path to the river. Fish from open bank beside the path, clear of new plantings, log structures, and posted barriers."
+      "description": "From the lower lot west of Daybreak Road, a paved path leads to the river. Stay clear of new plantings, log structures, and posted barriers. The boat ramp is closed until further notice."
     },
-    "accessNotes": "The restoration partner lists no restriction for Lower Daybreak, and the county notice ended its closure on October 15, 2026. An October 2026 photograph shows a new paved path, a gravel path, a round viewpoint, and a graded bank with log structures. The parking point is in the car stalls along the west curb of the lower lot. The boat ramp is closed until further notice. From the lower lot west of Daybreak Road, follow the paved path to the river. Fish from open bank beside the path, clear of new plantings, log structures, and posted barriers.",
+    "accessNotes": "From the lower lot west of Daybreak Road, a paved path leads to the river. Stay clear of new plantings, log structures, and posted barriers. The boat ramp is closed until further notice.",
     "currentStatus": {
-      "label": "open",
-      "summary": "The lower park is open from 7 a.m. to dusk. Planting continues this winter, so obey posted barriers. The boat ramp is closed until further notice.",
+      "label": "Unavailable",
+      "summary": "The lower park is open from 7 a.m. to dusk. Its riverbank was rebuilt in fall 2026, and no dry place to fish is confirmed at winter river levels.",
       "checkedAt": "2026-12-21"
     },
     "retentionNotes": "Lower East Fork selective-gear rules prohibit bait and scent; use artificial lures with single-point hooks. Barbed hooks are allowed, but ordinary treble-hook spinners need a single-hook conversion. Release wild rainbow and all cutthroat trout. September 16-December 31 salmon minimum is 12 inches and the limit is 6, including no more than 2 adults; keep only hatchery Chinook and hatchery coho. Salmon and steelhead fishing also requires the Columbia River endorsement. Gamefish close March 16 until the Saturday before Memorial Day, and July 16-September 15. Hatchery steelhead have a 20-inch minimum and a statewide daily limit of 2 during an open salmon or gamefish season.",
     "seasonNotes": "Hatchery coho and Chinook are the main fish to keep, from September 16 through December 31. WDFW ended regular hatchery steelhead planting here in 2014 to protect the wild run, so a hatchery steelhead is usually a stray from another river. Release wild steelhead, wild rainbow trout, and all cutthroat trout. Fishing closes March 16, opens from the Saturday before Memorial Day through July 15, and opens again September 16.",
     "crowdNotes": "The extended path allows anglers to spread along separate openings. The entire planted bank is not usable standing room.",
     "unknowns": [
-      "The aerial images predate the rebuilt bank, so the exact place to stand has not been mapped."
+      "Where the rebuilt bank stays dry at winter river levels."
     ],
     "researchLog": [
       "2026-10-27: Reconciled current project-partner reopening notices with older county closure notices. Inspected satellite imagery and project maps; did not treat old gravel-pit shorelines as current.",
@@ -135927,12 +135922,12 @@
       "2026-11-01: Reinspected area imagery for roads, shoreline, vegetation and physical obstacles. Pin-gap explanations distinguish closures, missing legal routes and unresolved coordinates. This image review alone does not refresh fishing rules or advisory dates.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the county park page and closure notice, the partner's access list and October 2026 photograph, the river rules, and WDFW plant data. Moved parking from the trailer stalls to the car stalls. The fishing spot stays unmapped until an aerial shows the rebuilt bank."
+      "2026-12-21: Read the county park page and closure notice, the partner's access list and October 2026 photograph, the river rules, and WDFW plant data. Moved parking from the trailer stalls to the car stalls. No aerial or survey shows the height of the rebuilt bank, so no dry footing is confirmed and the spot is unavailable."
     ],
     "overallReason": "The reopened lower park adds a longer riverside walk with room to leave the bridge area behind. The new bank has planted sections and wood structures, so use established openings.",
     "availability": {
-      "active": true,
-      "reason": "The lower park reopened in October 2026 after river restoration. Park in the lower lot and follow the rebuilt path to the river. The boat ramp is closed until further notice.",
+      "active": false,
+      "reason": "The lower park is open from 7 a.m. to dusk. Its riverbank was rebuilt in fall 2026, and no dry place to fish is confirmed at winter river levels.",
       "checkedAt": "2026-12-21",
       "nextReviewAt": "2027-01-18",
       "sourceUrls": [
@@ -135983,12 +135978,12 @@
       ]
     },
     "accessAudit": {
-      "status": "supported",
+      "status": "unresolved",
       "checkedAt": "2026-12-21",
-      "summary": "The restoration partner lists no restriction for Lower Daybreak, and the county notice ended its closure on October 15, 2026. An October 2026 photograph shows a new paved path, a gravel path, a round viewpoint, and a graded bank with log structures. The parking point is in the car stalls along the west curb of the lower lot. The boat ramp is closed until further notice.",
+      "summary": "From the lower lot west of Daybreak Road, a paved path leads to the river. Stay clear of new plantings, log structures, and posted barriers. The boat ramp is closed until further notice.",
       "parkingVerified": true,
       "fishingVerified": false,
-      "routeVerified": true,
+      "routeVerified": false,
       "sourceIds": [
         "ef-project",
         "ef-map",
@@ -136022,7 +136017,7 @@
     },
     "fishingBackground": "Hatchery coho and Chinook enter the lower East Fork in fall. WDFW ended regular hatchery steelhead planting here in 2014 and manages the river for wild steelhead, which must be released.",
     "pinGaps": {
-      "fishing": "The bank was rebuilt between August and October 2026. The newest aerial image is from March 2026, so it cannot show where the new path meets the water."
+      "fishing": "The bank was rebuilt between August and October 2026. The newest aerial image and the elevation survey are older, so neither shows where the bank stays dry."
     },
     "scheduledClosures": [
       {
@@ -136515,7 +136510,7 @@
     "waterSpeedCheckedAt": "2026-12-21",
     "region": "Battle Ground · Clark County",
     "lat": 45.82813,
-    "lng": -122.63958,
+    "lng": -122.63978,
     "driveMinutes": null,
     "species": [
       "trout",
@@ -136791,10 +136786,10 @@
     },
     "fishing": {
       "lat": 45.82813,
-      "lng": -122.63958,
-      "label": "Graded gravel shore at Cemetery Bend, approximate",
+      "lng": -122.63978,
+      "label": "Top of the graded shore at Cemetery Bend, approximate",
       "confidence": "Supported by the manager’s description and aerial imagery",
-      "notes": "Park at the Pioneer Cemetery trailhead and walk the public greenway road north. The fishing point marks a graded gravel shore with log structures on the west bank, inside county greenway land.",
+      "notes": "Walk the greenway road north and turn east at the graded clearing. Fish from the top of the graded shore, beside the trees. High water covers the lower part.",
       "sourceIds": [
         "ef-project-20261221",
         "audit-county-boundary",
@@ -136847,7 +136842,7 @@
       "2026-10-31 privacy review: Privacy judgment: The wooded walk and river bend put the selected gravel margin well away from the developed park lawns and roads. Trees screen the inland approach and the separate bank openings provide room, although people using the same river bend can still see you. This updates the privacy judgment only. The earlier physical-room assessment is retained separately for existing space constraints. Access, fishing and advisory dates are unchanged.",
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the partner's access list, the November 2026 trail guide, county park boundaries, and the river rules, and opened the aerials. The old fishing point was under trees away from the water, so it moved to the graded shore reached from the greenway road."
+      "2026-12-21: Read the partner's access list, the November 2026 trail guide, county park boundaries, and the river rules, and opened the aerials. The old fishing point was under trees away from the water, so it moved to the graded shore reached from the greenway road. The fishing point sits at the top of the graded shore, where the ground beside it was not reworked and is at 27.3 feet (NAVD88)."
     ],
     "overallReason": "A quiet wooded walk from Pioneer Cemetery reaches the lower East Fork greenway. It is a strong option for space, with more walking and fewer immediate bank openings than a developed park.",
     "availability": {

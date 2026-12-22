@@ -19,8 +19,10 @@ The Washington spots are on the East Fork and North Fork Lewis rivers, around Wo
 
 | State | Changed | Unresolved | Verified unchanged |
 | --- | --- | --- | --- |
-| Washington | 31 | 14 | 0 |
-| Oregon | 26 | 24 | 1 |
+| Washington | 26 | 19 | 0 |
+| Oregon | 18 | 32 | 1 |
+
+A spot is unresolved when an unconfirmed fact about its access, parking, or footing keeps it off the map. A spot closed by a confirmed notice counts as changed.
 
 Every record has new review dates, because at least one source was read for each part of it.
 
@@ -29,15 +31,19 @@ Every record has new review dates, because at least one source was read for each
 - **Mission Lake, closed through January 2.** [Oregon State Parks](https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99) closed the Mission Lake and Filbert Grove lots and trails at Willamette Mission State Park for flooding from December 20 through January 2. A dated closure turns directions off until January 3. The lot and dock are now mapped for when it ends.
 - **Waterloo Park on the South Santiam, available again.** [Travel Oregon](https://traveloregon.com/things-to-do/outdoor-recreation/boating-jet-boating/waterloo-park/) lists fishing there and says the A-loop is open all year. Aerial images show a marked day-use lot and an open beach by the ramp, and both are now mapped. High water can cover the beach.
 - **Holmes Road Park at Devils Lake, available again.** The city's park page describes the paved lot and wooden dock, the Marine Board reports the park open, and the aerial image matches. Both are now mapped.
-- **Seven Willamette and Yamhill spots, unavailable until the river drops.** Water covers the only open bank at Rogers Landing, San Salvador Landing, Wheatland boat ramp, Spring Valley, Keizer Rapids, Spong's Landing, and Dayton Landing. The next review is December 30, when the river is forecast to be lower.
+- **Eight Willamette and Yamhill spots, unavailable until the river drops.** Water covers the only open bank at Rogers Landing, San Salvador Landing, Wheatland boat ramp, Spring Valley, Keizer Rapids, Spong's Landing, and Dayton Landing. At Lafayette Locks, the bank slopes from about 81 to 90 feet and the river was an estimated 85 to 92 feet. The next review is December 30, when the river is forecast to be lower.
+- **Three East Fork Lewis parks, unavailable.** High water covers the gravel at Lewisville Park and may cover the bar at the upper Daybreak park. Both are due for review on December 30. The lower Daybreak bank was rebuilt in fall 2026, and no image or survey shows where it stays dry.
+- **Two Forks, unavailable while the highway is closed.** [Clark County closed NW Pacific Highway](https://clark.wa.gov/public-works/mudslide-closes-nw-pacific-highway-northwest-la-center) from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, the only road to the WDFW parking area, turns off inside that stretch. The next review is December 23.
 - **Washougal at Three Mile, unavailable until the river drops.** The gravel shelf is about half a foot above the river surface in the 2017 elevation survey, and the river was high on December 21. The next review is also December 30.
-- **Washougal County Line launch and the Goerig Park bank in Woodland, unavailable.** The rocks at County Line are bare only at low water, and winter water covers the foot of the steep bank at Goerig Park.
+- **Washougal County Line launch, Washougal Steel Bridge, and the Goerig Park bank in Woodland, unavailable.** The rocks at County Line are bare only at low water, and winter water covers the foot of the steep bank at Goerig Park. Trees hide the bank at Steel Bridge, so no dry footing is confirmed there.
+
+Publishing an availability record alone cannot reopen a spot closed for high water. Its access audit is unresolved, so the review that reopens it must also publish a corrected access audit, with the fishing point and the route confirmed.
 
 Two spots keep their unavailable status with new evidence. Lucia Falls has a mapped rock bank outside the closed water, but the rock was pictured dry at 704 cubic feet per second and the river ran at 2,330 to 3,100 on December 20 and 21. Wennerberg Park in Carlton has a mapped lot, but no path to the river is confirmed.
 
 ## Corrected map points
 
-The review moved, added, or removed a parking or fishing point at 44 spots. Eight lost their fishing point because no dry place to stand is confirmed there. These saved points would have sent a visitor to the wrong place:
+The review moved, added, or removed a parking or fishing point at 45 spots. Ten lost their fishing point because no dry place to stand is confirmed there. These saved points would have sent a visitor to the wrong place:
 
 - **Devils Lake East Day Use:** the fishing point was on a private lawn. It is now on the public dock.
 - **Silverton Reservoir:** the parking point was among private homes, about 170 meters from the city's lot. It is now in the lot.
@@ -49,13 +55,13 @@ The review moved, added, or removed a parking or fishing point at 44 spots. Eigh
 
 Several points that had been withheld are now supported by images and manager pages, including parking at Ediger Landing and Spong's Landing, and both parking and fishing at Minto-Brown Island Park. The Lewis River hatchery walk-in bank gained a fishing point.
 
-River points were settled by numbers. For 39 spots, the ledger's `checks.waterLevel` gives the ground elevation, the nearest gauge's December 21 reading, and the datum, or says which of those is unknown. Where the ground had no clear margin, the point moved uphill, the status names the gauge to check, or the spot is unavailable. Rogers Landing's aerial is from September 16, 2025, at low water, so it cannot show whether the beach is dry in winter.
+River spots were settled by numbers. For 44 spots, the ledger's `checks.waterLevel` gives the ground elevation, the nearest gauge's December 21 reading, and the datum, or says which of those is unknown. All 27 available river spots also have `checks.waterMargin`, which gives the ground's height above the water in feet, as a lower bound, or names the dock shown above it. A spot without either is unavailable. Rogers Landing's aerial is from September 16, 2025, at low water, so it cannot show whether the beach is dry in winter.
 
 ## Closures and notices with dates
 
 - **East Fork Lewis River:** state rules close all fishing from March 16 through May 28, 2027, and from July 16 through September 15, 2027. Nine banks carry both closures.
 - **Washougal River:** six lower-river banks carry a closure from March 16 through April 15, 2027. Steel Bridge and the club property carry one from March 16 through May 28.
-- **Two Forks:** [Clark County closed NW Pacific Highway](https://clark.wa.gov/public-works/mudslide-closes-nw-pacific-highway-northwest-la-center) from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. The walk-in unit is open. Its text tells visitors to confirm the road first, and the next review is December 23.
+- **Two Forks:** the county's December 21 mudslide closure of NW Pacific Highway has no posted end date.
 - **Round Lake and Lacamas Lake:** [Camas closed the trails at Round Lake Dam](https://www.cityofcamas.us/parksrec/page/round-lake-dam-trail-closure-122126) on December 21 because of high water. Three spots there stay off until an open trail and dry ground are confirmed.
 - **Danger Park:** the restoration partner keeps the park and its river access closed through the winter of 2027.
 
@@ -73,7 +79,7 @@ The Oregon Fishing Club says it stocks its lakes and ponds two or three times a 
 
 ## Unresolved spots
 
-All 38 are unavailable on the map. The ledger lists the open questions for each.
+All 51 are unavailable on the map. The ledger lists the open questions for each.
 
 - **Club properties, 21 spots:** the member entrance, parking, and permitted bank are unknown.
 - **Lucia Falls:** no source confirms dry, safe footing on the rock bank at winter river levels.
@@ -82,7 +88,10 @@ All 38 are unavailable on the map. The ledger lists the open questions for each.
 - **Moulton Falls:** no safe path to the river is confirmed outside the closed water.
 - **Yale Bridge stairs on Lake Merwin:** PacifiCorp has not said whether fishing is allowed from the landing.
 - **Lacamas Heritage Park, Leadbetter launch, and Round Lake:** dry ground or an open trail is unconfirmed after the December 21 high water.
-- **Washougal at Three Mile and County Line, and the Goerig Park bank:** dry footing at winter river levels is unconfirmed.
+- **Washougal at Three Mile, County Line, and Steel Bridge, and the Goerig Park bank:** dry footing at winter river levels is unconfirmed.
+- **Lewisville Park and the upper and lower Daybreak banks:** dry footing is unconfirmed until the river drops or a new image shows the rebuilt bank.
+- **Two Forks:** the reopening date of NW Pacific Highway and dry footing on the wooded shore are unknown.
+- **Rogers Landing, San Salvador Landing, Wheatland boat ramp, Spong's Landing, Keizer Rapids, Spring Valley, Dayton Landing, and Lafayette Locks:** the river level that uncovers a dry place to fish is unknown or not yet reached.
 - **Lower Lacamas Creek:** it is closed until May 29, 2027, and no path down to the water has been found.
 - **Wennerberg Park:** no path from the lot to a dry place on the bank is confirmed.
 - **Joe Dancer Park:** a flood collapsed the old ramp, and no safe path to the river has been found.

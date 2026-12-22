@@ -26,23 +26,23 @@
   },
   "dispositionsByState": {
     "WA": {
-      "changed": 31,
-      "unresolved": 14
+      "unresolved": 19,
+      "changed": 26
     },
     "OR": {
-      "changed": 26,
-      "unresolved": 24,
+      "unresolved": 32,
+      "changed": 18,
       "verified unchanged": 1
     }
   },
   "effectiveAvailabilityByState": {
     "WA": {
-      "active": 30,
-      "inactive": 15
+      "inactive": 20,
+      "active": 25
     },
     "OR": {
-      "inactive": 32,
-      "active": 19
+      "inactive": 33,
+      "active": 18
     }
   },
   "earlierProposals": {
@@ -93,6 +93,30 @@
   },
   "statusChanges": [
     {
+      "id": "daybreak-regional-park-upper-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "No dry place to fish on the gravel bar is confirmed until the river drops. The upper park is open from 7 a.m. to dusk, and the Daybreak boat ramp is closed."
+    },
+    {
+      "id": "daybreak-lower-restored-trail",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The lower park is open from 7 a.m. to dusk. Its riverbank was rebuilt in fall 2026, and no dry place to fish is confirmed at winter river levels."
+    },
+    {
+      "id": "lewisville-regional-park",
+      "from": "active",
+      "to": "inactive",
+      "reason": "High water covers the gravel bank at Lewisville Park. No dry place to fish is confirmed until the river drops. The park is open from 7 a.m. to dusk."
+    },
+    {
+      "id": "east-fork-two-forks-walk-in-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch."
+    },
+    {
       "id": "lewis-goerig-hayes-bridge-bank",
       "from": "active",
       "to": "inactive",
@@ -109,6 +133,12 @@
       "from": "active",
       "to": "inactive",
       "reason": "WDFW keeps this launch open all year, but the rocks beside it are bare only at low water. No dry place to fish is confirmed at winter river levels."
+    },
+    {
+      "id": "washougal-steel-bridge-sportsman-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "WDFW lists parking and bank access here. Trees hide the path to the water, and no dry place to fish is confirmed at winter river levels."
     },
     {
       "id": "or-rogers-bank",
@@ -157,6 +187,12 @@
       "from": "active",
       "to": "inactive",
       "reason": "High water on the Yamhill covers the gravel landing at Dayton. No dry place to fish is confirmed until the river drops."
+    },
+    {
+      "id": "yamhill-lafayette",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The Yamhill is high, and the bank below the old locks slopes into it. No dry place to fish is confirmed until the river drops."
     },
     {
       "id": "south-santiam-waterloo-park-bank",
@@ -1925,9 +1961,9 @@
     {
       "batch": "O13",
       "url": "https://www.linncountyor.gov/parksrec",
-      "result": "HTTP 403, 2026-12-21 19:44 Pacific, for the main, Lewis Creek, Waterloo and Sunnyside pages",
+      "result": "HTTP 403, 2026-12-21 19:44 Pacific, for the main, Lewis Creek, Waterloo, and Sunnyside pages",
       "alternatives": [
-        "The state boating list names the county ramps, parking and fees.",
+        "The state boating list names the county ramps, parking, and fees.",
         "The Marine Board report gives current status at Foster Reservoir.",
         "Two web searches found no closure notice."
       ],
@@ -1943,8 +1979,8 @@
       "url": "https://www.silverton.or.us/publicworks/page/silverton-reservoir-marine-park",
       "result": "HTTP 404 after a redirect to silvertonoregon.gov",
       "alternatives": [
-        "The search index shows the city page with fee, kiosk, pier and rules.",
-        "The state boating list shows the lot, docks and fee."
+        "The search index shows the city page with fee, kiosk, pier, and rules.",
+        "The state boating list shows the lot, docks, and fee."
       ],
       "affects": [
         "or-silverton-bank"
@@ -1989,7 +2025,7 @@
       "url": "https://www.co.tillamook.or.us/parks/page/boat-launches",
       "result": "ECONNRESET twice, 2026-12-21 19:33 and 19:34 Pacific",
       "alternatives": [
-        "The state boating-access layer names both county ramps, their owner and parking."
+        "The state boating-access layer names both county ramps, their owner, and parking."
       ],
       "affects": []
     },
@@ -2017,6 +2053,18 @@
   ],
   "unresolved": [
     {
+      "id": "daybreak-regional-park-upper-bank",
+      "open": [
+        "The river level that uncovers the gravel bar."
+      ]
+    },
+    {
+      "id": "daybreak-lower-restored-trail",
+      "open": [
+        "Where the rebuilt bank stays dry at winter river levels."
+      ]
+    },
+    {
       "id": "east-fork-county-yard-bank",
       "open": [
         "May visitors park in the gravel pullout at the bend of NE Bennett Road and NE 269th Street, outside the county yard fence?",
@@ -2028,6 +2076,19 @@
       "open": [
         "Where may visitors park near the Bjur Road gate when no project event is running?",
         "Is there a walkable public route from the gate to the river through the rebuilt channels?"
+      ]
+    },
+    {
+      "id": "lewisville-regional-park",
+      "open": [
+        "The river level that uncovers the gravel bank."
+      ]
+    },
+    {
+      "id": "east-fork-two-forks-walk-in-bank",
+      "open": [
+        "When NW Pacific Highway will reopen.",
+        "Where a dry place to stand is on the wooded shore."
       ]
     },
     {
@@ -2102,9 +2163,64 @@
       ]
     },
     {
+      "id": "washougal-steel-bridge-sportsman-bank",
+      "open": [
+        "Where the parking surface is.",
+        "Where a dry place to stand is at winter river levels."
+      ]
+    },
+    {
       "id": "ofc-washougal-river",
       "open": [
         "Where the member entrance and parking are, and which bank members may fish."
+      ]
+    },
+    {
+      "id": "or-rogers-bank",
+      "open": [
+        "When the river will drop enough to uncover the beach."
+      ]
+    },
+    {
+      "id": "or-san-salvador-bank",
+      "open": [
+        "The river level that uncovers the opening."
+      ]
+    },
+    {
+      "id": "or-wheatland-bank",
+      "open": [
+        "The river level that uncovers the gravel shore."
+      ]
+    },
+    {
+      "id": "or-spongs-bank",
+      "open": [
+        "The river level that uncovers the sandy opening."
+      ]
+    },
+    {
+      "id": "or-keizer-bank",
+      "open": [
+        "The river level that uncovers the gravel beside the ramp."
+      ]
+    },
+    {
+      "id": "or-spring-valley-bank",
+      "open": [
+        "The river level that uncovers a shore opening."
+      ]
+    },
+    {
+      "id": "yamhill-dayton",
+      "open": [
+        "The river level that uncovers the landing."
+      ]
+    },
+    {
+      "id": "yamhill-lafayette",
+      "open": [
+        "The river level that uncovers a safe place to stand."
       ]
     },
     {
@@ -2261,7 +2377,7 @@
       "state": "WA",
       "batch": "W01",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -2271,6 +2387,7 @@
         "fishingBackground",
         "lat",
         "parking",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "scheduledClosures",
@@ -2278,13 +2395,14 @@
         "seasonNotes",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
       "pinMoves": {
         "fishing": {
@@ -2292,27 +2410,26 @@
             "lat": 45.81457,
             "lng": -122.589
           },
-          "to": {
-            "lat": 45.814439,
-            "lng": -122.589
-          }
+          "to": null
         }
       },
       "checks": {
         "access": "The county park page lists 7 a.m. to dusk hours, 97 parking spaces, and six accessible spaces, with only the boat ramp closed. The August closure notice covered the lower park and left the upper park open, and the partner page lists no upper-park restriction. The March 2026 aerial joins the paved lot, the lawn, and the gravel bar.",
-        "directions": "The live parking and fishing buttons match the saved points. Parking falls in the paved upper lot and the fishing point falls on dry gravel in the March 2026 image.",
+        "directions": "The live map offers directions here. They turn off when this record is published.",
         "rules": "WAC 220-312-030 and the WDFW rules booklet, both read today, keep this reach open through March 15 with selective gear, barbed hooks allowed, and release of wild rainbow and all cutthroat trout. Salmon retention ends December 31: six fish, up to two adults, hatchery Chinook and hatchery coho only. No emergency rule names the East Fork Lewis River.",
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 6 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
         "scores": "All seven stored scores and the space score of 8 fit the image: a wide open gravel bar, a short park walk, and easy visibility from the shared beach. None changed.",
-        "waterLevel": "Ground: not known, because the river has shifted since the 2019 lidar. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. The bar was wide and dry on March 22, 2026 at 12.7 to 12.9 feet. The status names the gauge."
+        "waterLevel": "Ground: not known, because the river has shifted since the 2019 lidar. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. The bar was wide and dry on March 22, 2026 at 12.7 to 12.9 feet. The old park bank behind it is at 80.3 feet NAVD88 but about 90 meters from the water. No margin is shown."
       },
       "imagery": {
         "observation": "Parking is in the paved upper lot. A lawn and a gap in the brush lead to a broad gravel bar where the fishing point sits. The bar is open to view from the lawn edge and the far bank.",
         "limits": "Esri image from March 22, 2026, at about 704 cubic feet per second. NAIP is from 2023 and shows the old channel. The bar is likely narrower at today's flow."
       },
-      "remaining": []
+      "remaining": [
+        "The river level that uncovers the gravel bar."
+      ]
     },
     {
       "id": "daybreak-lower-restored-trail",
@@ -2320,7 +2437,7 @@
       "state": "WA",
       "batch": "W01",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -2347,7 +2464,7 @@
         "waterSpeedNote"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
       "pinMoves": {
         "parking": {
@@ -2363,19 +2480,20 @@
       },
       "checks": {
         "access": "The county closure notice for the lower park ran from August 3 to October 15, and the partner page lists only the boat ramp as closed at Daybreak. The partner's October 2026 photograph shows the finished path, viewpoint, and graded south bank.",
-        "directions": "The live parking button matched the saved point, which sat among long trailer stalls. It moves to the car stalls on the west curb. The fishing point stays blank because no image shows the rebuilt bank from above.",
+        "directions": "The live map offers parking only. It turns off when this record is published.",
         "rules": "WAC 220-312-030 and the WDFW rules booklet, both read today, keep this reach open through March 15 with selective gear, barbed hooks allowed, and release of wild rainbow and all cutthroat trout. Salmon retention ends December 31: six fish, up to two adults, hatchery Chinook and hatchery coho only. No emergency rule names the East Fork Lewis River.",
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 6 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "All seven stored scores hold. The October 2026 photograph shows a long graded bank broken up by wood and plantings, which fits 7 for usable bank and 5 for privacy beside a public path."
+        "scores": "All seven stored scores hold. The October 2026 photograph shows a long graded bank broken up by wood and plantings, which fits 7 for usable bank and 5 for privacy beside a public path.",
+        "waterLevel": "Ground: not known, because the bank was rebuilt after the 2019 lidar and the March 2026 aerial. The lower lot is at 77.5 feet NAVD88 (USGS 3DEP, 2019 lidar), and the river just upstream was at 72.3 feet in the same survey. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. No margin is shown for the rebuilt bank."
       },
       "imagery": {
         "observation": "The old parking point was between trailer stalls. Standard stalls line the west curb beside the trail entrance. The partner photograph shows a paved path, a gravel path, a viewpoint, and logs along a graded bank.",
         "limits": "Aerials are from March 22, 2026, and 2023, before the August to October 2026 work."
       },
       "remaining": [
-        "The aerial images predate the rebuilt bank, so the exact place to stand has not been mapped."
+        "Where the rebuilt bank stays dry at winter river levels."
       ]
     },
     {
@@ -2468,19 +2586,22 @@
           },
           "to": {
             "lat": 45.82813,
-            "lng": -122.63958
+            "lng": -122.63978
           }
         }
       },
       "checks": {
         "access": "The partner page lists no restriction at Cemetery Bend, and an October article relayed its earlier status as open. The Oregon Hikers page, edited November 12, 2026, marks the greenway hike open from Pioneer Cemetery with 7 a.m. to dusk hours and warns that the corridor road floods in winter. County park data places the new point on greenway land. The partner’s page saved October 28 listed Cemetery Bend as open. Its current page no longer names Cemetery Bend, and its trail restriction covers the upstream Danger Park segment.",
-        "directions": "The live buttons match the saved points. The saved fishing point is under trees 15 to 25 meters from the water, so it moves to the graded gravel shore about 280 meters north, near the old road.",
+        "directions": "The live buttons match the parking point. The live fishing point is under trees 15 to 25 meters from the water, so it moves to the top of the graded shore about 280 meters north, near the old road.",
         "rules": "WAC 220-312-030 and the WDFW rules booklet, both read today, keep this reach open through March 15 with selective gear, barbed hooks allowed, and release of wild rainbow and all cutthroat trout. Salmon retention ends December 31: six fish, up to two adults, hatchery Chinook and hatchery coho only. No emergency rule names the East Fork Lewis River.",
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 6 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
         "scores": "Research confidence drops from 8 to 7 because the shore changed after the newest image. The other scores and the space score of 9 fit the wooded walk and separate openings.",
-        "waterLevel": "Ground: 28.2 feet NAVD88 (USGS 3DEP, 2019 lidar); the bank was regraded after that survey. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. The river surface is 18.2 feet in the same lidar, when the gauge read 11.7 feet."
+        "waterLevel": "Ground: 27.3 feet NAVD88 (USGS 3DEP, 2019 lidar) at the top of the graded shore, beside trees that the grading left in place. The river surface is 18.2 feet in the same lidar, when the East Fork gauge near Heisson (USGS 14222500, zero at 356.8 feet NGVD29) read 11.7 feet. That gauge read 14.8 to 15.6 feet on December 21, which puts the river near 22 feet here. The margin is about 5 feet. The old road to it is at 24.8 feet or more at the two low points measured.",
+        "waterMargin": {
+          "feet": 5
+        }
       },
       "imagery": {
         "observation": "Parking is at the road end beside the cemetery. An old road runs north through trees. A cleared strip leads east to a graded gravel shore with logs at the water. Woods screen the shore from the west.",
@@ -2587,7 +2708,7 @@
       "state": "WA",
       "batch": "W01",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -2595,6 +2716,7 @@
         "currentStatus",
         "fishing",
         "parking",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "scheduledClosures",
@@ -2609,24 +2731,33 @@
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 1,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.81693,
+            "lng": -122.54042
+          },
+          "to": null
+        }
+      },
       "checks": {
         "access": "The county park page lists the park open from 7 a.m. to dusk, a $5 daily parking fee all year, and the Central shelter area fenced and closed. The partner page lists the Lewisville ramp as open. The riverfront lot and path are outside the fenced area.",
-        "directions": "The live buttons match the saved points. Parking is in the riverfront lot, and the fishing point is on a small gravel edge below the picnic lawn.",
+        "directions": "The live map offers directions here. They turn off when this record is published.",
         "rules": "WAC 220-312-030 and the WDFW rules booklet, both read today, keep this reach open through March 15 with selective gear, barbed hooks allowed, and release of wild rainbow and all cutthroat trout. Salmon retention ends December 31: six fish, up to two adults, hatchery Chinook and hatchery coho only. No emergency rule names the East Fork Lewis River.",
         "waterAdvisories": "The state fish-consumption page still gives statewide limits on bass and advises against eating northern pikeminnow. The state toxic algae page lists no lake above guidelines, and county advisory pages name no East Fork water.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 4 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
         "scores": "All seven stored scores and the space score of 6 hold. The March 2026 image shows a much narrower gravel edge than summer images, which the usable-bank and casting reasons already allow for.",
-        "waterLevel": "Ground: 151.1 feet NAVD88 (USGS 3DEP, 2017 lidar), which is the river surface in that survey. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. The gravel was bare on March 22, 2026 at 12.7 to 12.9 feet. The status names the gauge."
+        "waterLevel": "Ground: 151.1 feet NAVD88 (USGS 3DEP, 2017 lidar), which is the river surface in that survey. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. The gravel was bare on March 22, 2026 at 12.7 to 12.9 feet. The margin is zero or less."
       },
       "imagery": {
         "observation": "Parking is in the lot. A paved path and picnic lawn lead to a small gravel edge under trees at the fishing point. Trees screen the lot, but lawn visitors can see the bank.",
         "limits": "March 22, 2026, at about 704 cubic feet per second. Today's higher flow leaves less gravel."
       },
       "remaining": [
-        "No recent East Fork report shows how often bank anglers keep a fish here."
+        "The river level that uncovers the gravel bank."
       ]
     },
     {
@@ -2692,7 +2823,10 @@
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 4 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
         "scores": "Scenery drops from 7 to 5 because the beach sits directly beside the freeway bridges. The other scores and the space score of 7 fit a broad shared beach.",
-        "waterLevel": "Ground: 15.1 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The forecast crest of 8.71 feet at St. Helens is about 13.0 feet NAVD88, which leaves about 2 feet."
+        "waterLevel": "Ground: 15.1 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The forecast crest of 8.71 feet at St. Helens is about 13.0 feet NAVD88, which leaves about 2 feet.",
+        "waterMargin": {
+          "feet": 2.1
+        }
       },
       "imagery": {
         "observation": "A gravel lot east of the bridges connects by gravel to a sand beach beside the northbound bridge. The beach is open to the lot, the bridge, and boats.",
@@ -2708,7 +2842,7 @@
       "state": "WA",
       "batch": "W01",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -2731,25 +2865,25 @@
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 4,
       "checks": {
-        "access": "The WDFW unit page still offers walk-in bank fishing from NW Toenjes Road with a Discover Pass or Vehicle Access Pass, and the unit plan places parking directly below Interstate 5. WDFW access alerts name no closure here. A mudslide closed NW Pacific Highway between NW Bolen Street and NW Bratton Road today, and NW Toenjes Road branches off inside that stretch.",
-        "directions": "The live site shows only a general area map, with no parking or fishing button to switch off during the highway closure. The decks and trees still hide both points.",
+        "access": "The WDFW unit page still offers walk-in bank fishing from NW Toenjes Road, and the unit plan places parking below Interstate 5. A mudslide closed NW Pacific Highway between NW Bolen Street and NW Bratton Road today. Census road data shows that NW Toenjes Road joins the network only inside that stretch.",
+        "directions": "The live site shows only a general area map, with no parking or fishing button. The decks and trees hide both places.",
         "rules": "WAC 220-312-030 and the WDFW rules booklet, both read today, keep this reach open through March 15 with selective gear, barbed hooks allowed, and release of wild rainbow and all cutthroat trout. Salmon retention ends December 31: six fish, up to two adults, hatchery Chinook and hatchery coho only. No emergency rule names the East Fork Lewis River.",
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 4 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "All seven stored scores hold. Dense cottonwoods support 8 for privacy and 4 for casting. The space score stays blank."
+        "scores": "All seven stored scores hold. Dense cottonwoods support 8 for privacy and 4 for casting. The space score stays blank.",
+        "waterLevel": "Ground: not known, because trees hide the shore and no standing place is mapped. Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet NAVD88 on December 21, with a forecast crest near 13.0 feet. Tides from the Columbia reach this bank. No margin is shown."
       },
       "imagery": {
         "observation": "NW Toenjes Road curves under both bridge decks. No parking surface is visible beside it. Cottonwoods cover the peninsula down to the water.",
         "limits": "April 14, 2025. The decks hide the parking area and the canopy hides the shore."
       },
       "remaining": [
-        "Exact bank opening and personal-space capacity remain unverified.",
-        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found.",
-        "WDFW maps place the walk-in fishery on the west peninsula, and its management plan describes parking below I-5 off Toenjes Road. Trees cover the road end, so the exact parking and casting spots are not mapped."
+        "When NW Pacific Highway will reopen.",
+        "Where a dry place to stand is on the wooded shore."
       ]
     },
     {
@@ -2804,7 +2938,10 @@
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 4 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
         "scores": "All seven stored scores and the space score of 4 fit one small landing with brush on both sides. None changed.",
-        "waterLevel": "Ground: 18.4 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Tides from the Columbia reach this bank. The margin is about 5 feet at the forecast crest of 13.0 feet."
+        "waterLevel": "Ground: 18.4 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Tides from the Columbia reach this bank. The margin is about 5 feet at the forecast crest of 13.0 feet.",
+        "waterMargin": {
+          "feet": 5.4
+        }
       },
       "imagery": {
         "observation": "A gravel loop and a short gravel path end at a small open landing. Brush lines the shore on both sides, and arriving paddlers can see the landing.",
@@ -2851,7 +2988,10 @@
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 4 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
         "scores": "All seven stored scores and the space score of 3 fit a tiny shared clearing beside the bridge. None changed.",
-        "waterLevel": "Ground: 16.8 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Tides from the Columbia reach this bank. The margin is about 4 feet at the forecast crest of 13.0 feet."
+        "waterLevel": "Ground: 16.8 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Tides from the Columbia reach this bank. The margin is about 4 feet at the forecast crest of 13.0 feet.",
+        "waterMargin": {
+          "feet": 3.8
+        }
       },
       "imagery": {
         "observation": "A gravel lane passes under the bridge to a small turnaround. A narrow open strip leads west to a bank clearing. The bridge and turnaround overlook it.",
@@ -2914,7 +3054,10 @@
         "stocking": "Rivers here carry no stocking record. WDFW plant data for the North Fork in 2026 shows about 264,600 summer and 163,900 late-winter steelhead smolts, 1.98 million coho yearlings, and 1.13 million spring Chinook yearlings, which support this bank's keeper fishing.",
         "prospects": "The monthly scores hold. A short lower score of 4 runs from December 21 through December 28 because WDFW surveyed 27 Lewis bank anglers from November 16 to December 13, and none kept a fish. Three boats kept three coho in the week ending December 6. The survey covers the whole river.",
         "scores": "All seven stored scores and the space score of 5 fit an open lawn shared with campers and launch users. None changed.",
-        "waterLevel": "Ground: 15.0 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The margin is about 2 feet at the forecast crest of 13.0 feet."
+        "waterLevel": "Ground: 15.0 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The margin is about 2 feet at the forecast crest of 13.0 feet.",
+        "waterMargin": {
+          "feet": 2
+        }
       },
       "imagery": {
         "observation": "Vehicles park on the paved area. Open grass runs to the river west of the ramp, with a tree line to the west. The ramp, dock, and lawn all have a clear view of the bank.",
@@ -3002,7 +3145,10 @@
         "stocking": "Rivers here carry no stocking record. WDFW plant data for the North Fork in 2026 shows about 264,600 summer and 163,900 late-winter steelhead smolts, 1.98 million coho yearlings, and 1.13 million spring Chinook yearlings, which support this bank's keeper fishing.",
         "prospects": "The monthly scores hold. A short lower score of 4 runs from December 21 through December 28 because WDFW surveyed 27 Lewis bank anglers from November 16 to December 13, and none kept a fish. Three boats kept three coho in the week ending December 6. The survey covers the whole river.",
         "scores": "All seven stored scores and the space score of 7 fit a long shore east of a busy one-lane ramp. None changed. Brush covers the bank west of the ramp, so the east side stays the better choice.",
-        "waterLevel": "Ground: 19.3 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The margin is about 6 feet at the forecast crest of 13.0 feet."
+        "waterLevel": "Ground: 19.3 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The margin is about 6 feet at the forecast crest of 13.0 feet.",
+        "waterMargin": {
+          "feet": 6.3
+        }
       },
       "imagery": {
         "observation": "The gravel lot reaches the top of the bank. A narrow sand and gravel shore runs east from the ramp, with brush in places. The ramp, lot, and passing boats have a view of anglers.",
@@ -3165,7 +3311,10 @@
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "The saved December and January ratings of 4 fit the evidence. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish.",
         "scores": "All seven scores and the space score of 8 fit the aerials: paved path, open bank, and trees on both sides.",
-        "waterLevel": "Ground: 51.2 feet NAVD88 (USGS 3DEP). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 33.1 feet in the same lidar. The bank is high and steep."
+        "waterLevel": "Ground: 51.2 feet NAVD88 (USGS 3DEP). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 33.1 feet in the same lidar. The bank is high and steep. The margin is about 17 feet.",
+        "waterMargin": {
+          "feet": 17
+        }
       },
       "imagery": {
         "observation": "The parking spot is in the paved lot. A paved path leads to the fishing spot at the lawn edge by trees, with more gravel to the west.",
@@ -3228,7 +3377,10 @@
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "December drops from 7 to 5, and January and February from 7 to 5. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish. Coho retention ends December 31. A short rating of 4 runs through December 28.",
         "scores": "The seven suitability scores and space score hold. The aerial shows open gravel beside the ramp with clear views from the lot and the river.",
-        "waterLevel": "Ground: 38.6 feet NAVD88 (USGS 3DEP, 2023 lidar). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 35.0 feet in the same lidar."
+        "waterLevel": "Ground: 38.6 feet NAVD88 (USGS 3DEP, 2023 lidar). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 35.0 feet in the same lidar. At the December 21 release the river is about one foot higher than in the lidar, which leaves about 2.5 feet.",
+        "waterMargin": {
+          "feet": 2.5
+        }
       },
       "imagery": {
         "observation": "The parking spot is in the gravel lot and the fishing spot is on dry gravel beside the ramp. Trees stand behind the lot. The bank is open to the river.",
@@ -3290,7 +3442,10 @@
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "December drops from 7 to 5, and January and February from 7 to 5. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish. Coho retention ends December 31. A short rating of 4 runs through December 28.",
         "scores": "Scores hold. The evidence reason was corrected because the current WDFW page does not mention bank fishing. PacifiCorp does.",
-        "waterLevel": "Ground: 24.7 feet NAVD88 (USGS 3DEP, 2023 lidar). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 21.0 feet in the same lidar."
+        "waterLevel": "Ground: 24.7 feet NAVD88 (USGS 3DEP, 2023 lidar). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface beside the point is 21.7 feet in the same lidar. A rise of about one foot leaves about 2 feet.",
+        "waterMargin": {
+          "feet": 2
+        }
       },
       "imagery": {
         "observation": "The parking spot is in the gravel lot. The 2023 aerial shows a narrow gravel strip below the trees southwest of the lot. The ramp is at the lot’s northwest end.",
@@ -3349,7 +3504,10 @@
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "December drops from 7 to 5, and January and February from 7 to 5. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish. Coho retention ends December 31. A short rating of 4 runs through December 28.",
         "scores": "Scores hold. The accessEase reason now describes the walk. The bar is open to the road, which fits the privacy score of 4.",
-        "waterLevel": "Ground: 39.0 feet NAVD88 (USGS 3DEP). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 35.0 feet in the same lidar."
+        "waterLevel": "Ground: 39.0 feet NAVD88 (USGS 3DEP). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 35.0 feet in the same lidar. At the December 21 release the river is about one foot higher than in the lidar, which leaves about 3 feet.",
+        "waterMargin": {
+          "feet": 3
+        }
       },
       "imagery": {
         "observation": "Both aerials show a gravel bar between the hatchery road and the river, with vehicles on the road shoulder. A line and structure that match the fish ladder are about 75 m upstream of the fishing spot.",
@@ -3397,7 +3555,10 @@
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "December drops from 7 to 5, and January and February from 7 to 5. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish. Coho retention ends December 31. A short rating of 4 runs through December 28.",
         "scores": "Scores hold. The aerial shows a wide wooded buffer between the road and the gravel at the creek mouth, which fits the privacy score of 8.",
-        "waterLevel": "Ground: 44.2 feet NAVD88 (USGS 3DEP). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 36.1 feet in the same lidar."
+        "waterLevel": "Ground: 44.2 feet NAVD88 (USGS 3DEP). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 36.1 feet in the same lidar. At the December 21 release the river is about one foot higher than in the lidar, which leaves about 6 feet.",
+        "waterMargin": {
+          "feet": 6
+        }
       },
       "imagery": {
         "observation": "The parking spot is under trees at Old Lewis River Road. The fishing spot is on the gravel bar at the creek mouth, with forest between them.",
@@ -3603,7 +3764,10 @@
         "stocking": "No stocking section applies to this Columbia River bank.",
         "prospects": "December and January ratings hold. WDFW mainstem surveys ended October 31, so no recent bank catch data exists for this reach.",
         "scores": "Scores hold. The aerials show a wide, open beach with room to spread out and little screening.",
-        "waterLevel": "Ground: 14.6 feet NAVD88 (USGS 3DEP, 2010 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The margin is about 1.6 feet at the forecast crest of 13.0 feet."
+        "waterLevel": "Ground: 14.6 feet NAVD88 (USGS 3DEP, 2010 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The margin is about 1.6 feet at the forecast crest of 13.0 feet.",
+        "waterMargin": {
+          "feet": 1.6
+        }
       },
       "imagery": {
         "observation": "The parking spot is on gravel and the fishing spot is on the upper beach by shrubs. The beach is wide and open.",
@@ -3649,7 +3813,10 @@
         "stocking": "No stocking section applies to this Columbia River bank.",
         "prospects": "December and January ratings hold. WDFW mainstem surveys ended October 31, so no recent bank catch data exists for this reach.",
         "scores": "Scores hold. The aerials show an open beach on a narrow public strip.",
-        "waterLevel": "Ground: 14.6 feet NAVD88 (USGS 3DEP, 2010 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The site is downstream of the gauge, where the river is lower. The margin is at least 1.6 feet at the forecast crest."
+        "waterLevel": "Ground: 14.6 feet NAVD88 (USGS 3DEP, 2010 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The site is downstream of the gauge, where the river is lower. The margin is at least 1.6 feet at the forecast crest.",
+        "waterMargin": {
+          "feet": 1.6
+        }
       },
       "imagery": {
         "observation": "The parking spot is beside the gravel lot and the fishing spot is on the beach, both inside the public strip. The beach is open.",
@@ -3707,7 +3874,10 @@
         "stocking": "No stocking section applies to this Columbia River bank.",
         "prospects": "December and January ratings hold. WDFW mainstem surveys ended October 31, so no recent bank catch data exists for this reach.",
         "scores": "Scores hold. The aerials show a long, open beach beside park paths and the lodge.",
-        "waterLevel": "Ground: 14.6 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The site is downstream of the gauge. The Kalama gauge (NWS KLMW1) peaked at 8.64 feet on December 21 and gives no datum. The margin is about 2 feet."
+        "waterLevel": "Ground: 14.6 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The site is downstream of the gauge. The Kalama gauge (NWS KLMW1) peaked at 8.64 feet on December 21 and gives no datum. The margin is about 2 feet.",
+        "waterMargin": {
+          "feet": 1.6
+        }
       },
       "imagery": {
         "observation": "The parking spot is in a striped lot. A park path leads to the fishing spot on the sand west of the lodge. The beach is open.",
@@ -3813,7 +3983,10 @@
         "stocking": "No stocking section applies to this river bank.",
         "prospects": "WDFW describes slower winter crappie fishing, so December and January ratings of 3 hold.",
         "scores": "Scores hold. The aerials show a long, open beach beside the waterfront path. The parking reason was updated.",
-        "waterLevel": "Ground: 16.5 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Lake River joins the Columbia near St. Helens. The margin is about 3.5 feet at the forecast crest."
+        "waterLevel": "Ground: 16.5 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Lake River joins the Columbia near St. Helens. The margin is about 3.5 feet at the forecast crest.",
+        "waterMargin": {
+          "feet": 3.5
+        }
       },
       "imagery": {
         "observation": "Cars park along Division Street. A path crosses to a wide gravel and sand beach. The new fishing spot is on dry beach north of the launch lane.",
@@ -3858,7 +4031,10 @@
         "stocking": "No stocking section applies to this river bank.",
         "prospects": "WDFW describes slower winter crappie fishing, so December and January ratings of 3 hold.",
         "scores": "Scores hold. The aerials show a short grassy bank beside the docks and picnic tables, open to view.",
-        "waterLevel": "Ground: 17.9 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Lake River joins the Columbia near St. Helens. The margin is about 5 feet at the forecast crest."
+        "waterLevel": "Ground: 17.9 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Lake River joins the Columbia near St. Helens. The margin is about 5 feet at the forecast crest.",
+        "waterMargin": {
+          "feet": 4.9
+        }
       },
       "imagery": {
         "observation": "The parking spot is in the launch lot. The fishing spot is on the grassy bank north of the docks, near picnic tables, with shrubs at the edge.",
@@ -4161,7 +4337,10 @@
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 6 hold for winter hatchery steelhead. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish. That is too few to lower the rating.",
         "scores": "Scores hold. The aerials show a brushy bench in view of the footbridge, with trees behind it.",
-        "waterLevel": "Ground: 20.0 feet NAVD88 (USGS 3DEP, 2019 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 14.0 feet in the same lidar."
+        "waterLevel": "Ground: 20.0 feet NAVD88 (USGS 3DEP, 2010 lidar). The river surface is 14.1 feet in the same lidar. Washougal at Washougal (NWS WASW1): stage 7.4 to 8.4 feet on December 21. Its page gives no datum. Allowing a rise of up to 4.4 feet puts the river at 18.5 feet at most, a margin of at least 1.5 feet. A swale at about 17.4 to 18 feet lies between the trail and the bench, and the walk warns about it.",
+        "waterMargin": {
+          "feet": 1.5
+        }
       },
       "imagery": {
         "observation": "The parking spot is in the lot beside NE 3rd Loop. A trail leads to the footbridge. The fishing spot is a brushy bench about 8 to 10 meters back from the river, with gravel at the water’s edge in the 2023 aerial.",
@@ -4221,7 +4400,10 @@
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 6 hold for winter hatchery steelhead. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish. That is too few to lower the rating.",
         "scores": "Scores hold. The aerials show one open gravel beach beside the lot, with houses across the river.",
-        "waterLevel": "Ground: 30.8 feet NAVD88 (USGS 3DEP, 2019 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 24.0 feet in the same lidar."
+        "waterLevel": "Ground: 30.8 feet NAVD88 (USGS 3DEP, 2010 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 24.0 feet in the same lidar. Allowing a rise of up to 4.4 feet since the lidar leaves at least 2.4 feet.",
+        "waterMargin": {
+          "feet": 2.4
+        }
       },
       "imagery": {
         "observation": "The parking spot is in the city lot. A short path leads to the gravel bar. The bar is smaller in March 2026 than in 2023, and the fishing spot is on dry gravel in both.",
@@ -4293,7 +4475,10 @@
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 5 hold. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish. The short rating that ended November 9 stays as history.",
         "scores": "Scores hold. The accessEase score of 8 already described the lower lot. The aerials show open lawn behind the bank and homes across the river.",
-        "waterLevel": "Ground: 50.2 feet NAVD88 (USGS 3DEP, 2019 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 42.9 feet in the same lidar."
+        "waterLevel": "Ground: 50.2 feet NAVD88 (USGS 3DEP, 2019 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 42.9 feet in the same lidar. Allowing a rise of up to 4.4 feet since the lidar leaves at least 2.9 feet.",
+        "waterMargin": {
+          "feet": 2.9
+        }
       },
       "imagery": {
         "observation": "The old parking point is on the street south of the park. A paved lot with cars sits about 25 m from the fishing spot. A path runs west from the ramp below a rock bank.",
@@ -4429,7 +4614,7 @@
       "state": "WA",
       "batch": "W03",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -4453,23 +4638,25 @@
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 4,
       "checks": {
         "access": "WDFW lists Steel Bridge as open year-round, with one lot, a restroom, and no closure. A paddling guide places the access a few hundred feet down Sportsman Road. Trees hide the lot and the bank path.",
-        "directions": "The live map was read today. Its directions buttons match the saved points and status. Parking and fishing buttons stay off because neither spot is confirmed.",
+        "directions": "The live map offers no parking or fishing button here, because neither place is confirmed.",
         "rules": "WAC 220-312-030 and the eRegulations page (updated October 5) were read. The full limits, the December 31 salmon end date, and the March 16 closure are now in the notes. No emergency rule names this river. This bank follows the rules above the County Line ramp.",
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory. The Skamania County news list has no water notice for this river.",
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December, January, and February drop from 7 to 6. March, April, and May drop because all fishing is closed March 16 to May 28. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish.",
-        "scores": "Scores hold. The bank score stays empty because trees hide the footing. The narrow wooded parcel fits room 5 and privacy 5."
+        "scores": "Scores hold. The bank score stays empty because trees hide the footing. The narrow wooded parcel fits room 5 and privacy 5.",
+        "waterLevel": "Ground: not known, because trees hide the bank and no standing place is mapped. Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. No margin is shown."
       },
       "imagery": {
         "observation": "A gravel fork is visible near the WDFW map point, but it may serve nearby houses. Trees cover the river bank and any path to it.",
         "limits": "Captured in October 2024 and in 2023. Tree cover hides the lot, the restroom, and the bank."
       },
       "remaining": [
-        "WDFW documents public parking and bank access, but dense trees hide the exact parking spot and dry standing position."
+        "Where the parking surface is.",
+        "Where a dry place to stand is at winter river levels."
       ]
     },
     {
@@ -4521,23 +4708,26 @@
             "lng": -122.2688
           },
           "to": {
-            "lat": 45.62131,
-            "lng": -122.26876
+            "lat": 45.621376,
+            "lng": -122.268638
           }
         }
       },
       "checks": {
         "access": "The city tourism page describes the beach and shoulder parking, and the county owns the beach parcel. The old parking spot was in trees below the road, so it moved about 75 m west to where vehicles are parked in the 2023 aerial. No parking ban was found.",
-        "directions": "The live map was read today. Its directions buttons match the saved points and status. The parking button will need the new point.",
+        "directions": "The live buttons lead to a parking point under trees and a fishing point lower on the beach. Both move.",
         "rules": "WAC 220-312-030 and the eRegulations page (updated October 5) were read. The full limits, the December 31 salmon end date, and the March 16 closure are now in the notes. No emergency rule names this river.",
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory.",
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December, January, and February drop from 7 to 6, matching the other lower-river banks on the same fish run. March drops from 5 to 3 because fishing closes on March 16. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish.",
         "scores": "Scores hold. The aerials show a broad, open pebble beach below a wooded slope.",
-        "waterLevel": "Ground: 261.1 feet NAVD88 (USGS 3DEP, 2017 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 258.2 feet in the same lidar."
+        "waterLevel": "Ground: 262.9 feet NAVD88 (USGS 3DEP, 2017 lidar). The river surface is 258.2 feet in the same lidar. Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The East Fork Lewis near Heisson, used as a guide, read 12.8 feet or more in April 2017, the month of the lidar, and at most 15.6 feet on December 21, a rise of no more than 2.8 feet. The margin is at least 1.9 feet.",
+        "waterMargin": {
+          "feet": 1.9
+        }
       },
       "imagery": {
-        "observation": "The fishing spot is on a broad, dry beach in both aerials. The old parking point was in tree cover below the road. Vehicles are parked on the river side of the road about 75 m farther west.",
+        "observation": "The fishing spot is on an open strip of the upper beach at the edge of the trees. Vehicles are parked on the river side of the road about 75 m farther west than the live parking point.",
         "limits": "Captured in October 2024 and in 2023. Trees hide most of the shoulder and the path. High water can cover part of the beach."
       },
       "remaining": []
@@ -4620,7 +4810,10 @@
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 3 hold. Smallmouth are slow in cold water, coho close after December 31, and mainstem surveys do not resume until February.",
         "scores": "Scores hold. The aerials show a long, open floating dock with no screening.",
-        "waterLevel": "The fishing point is on a floating dock, which rises with the river. Columbia at Vancouver (USGS 14144700): gage height 4.62 to 7.56 feet on December 21, zero at 1.82 feet NGVD29."
+        "waterLevel": "The fishing point is on a floating dock, which rises with the river. Columbia at Vancouver (USGS 14144700): gage height 4.62 to 7.56 feet on December 21, zero at 1.82 feet NGVD29.",
+        "waterMargin": {
+          "structure": "floating dock that rises with the river"
+        }
       },
       "imagery": {
         "observation": "The parking spot is in the city lot. A walkway and gangway lead to the long floating dock, and the fishing spot is on its deck.",
@@ -4684,7 +4877,10 @@
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 3 hold. Smallmouth are slow in cold water, coho close after December 31, and mainstem surveys do not resume until February.",
         "scores": "Room drops from 9 to 7, and the space score from 9 to 7, because the March 2026 aerial shows the whole beach under water at an ordinary spring level. Other scores hold.",
-        "waterLevel": "Ground: 20.9 feet NAVD88 (USGS 3DEP, 2010 lidar). Columbia at Vancouver (USGS 14144700): gage height 4.62 to 7.56 feet on December 21, about 10 to 13 feet NAVD88 (zero at 1.82 feet NGVD29, plus about 3.5 feet). This site is upstream, where the river is slightly higher. The point is at the foot of the log steps. The sand below it is at about 14.6 feet and can flood."
+        "waterLevel": "Ground: 20.9 feet NAVD88 (USGS 3DEP, 2010 lidar). Columbia at Vancouver (USGS 14144700): gage height 4.62 to 7.56 feet on December 21, about 10 to 13 feet NAVD88 (zero at 1.82 feet NGVD29, plus about 3.5 feet). This site is upstream, where the river is slightly higher. The point is at the foot of the log steps. The sand below it is at about 14.6 feet and can flood. The margin is at least 6 feet at the forecast crest.",
+        "waterMargin": {
+          "feet": 6
+        }
       },
       "imagery": {
         "observation": "In 2023 the fishing spot is on dry upper sand of a wide beach. In March 2026 water covers the beach to the brush. The path from the parking lane is clear in both.",
@@ -4700,13 +4896,14 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
         "availability",
         "crowdNotes",
         "currentStatus",
+        "description",
         "fishing",
         "parking",
         "pinGaps",
@@ -4749,7 +4946,7 @@
       "checks": {
         "access": "The county page and the Marine Board report were read on December 21, and both list the landing as open. The river covers the beach.",
         "directions": "The live map offers directions here. They turn off when this record is published.",
-        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
+        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook, and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
@@ -4770,7 +4967,7 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -4802,7 +4999,7 @@
       "checks": {
         "access": "The state boating list shows ODFW ownership and parking, and the water trail page describes the public ramp. The September 2025 image shows a track to the water at low water.",
         "directions": "The live map offers parking only. No fishing point is added, because the river covers the opening.",
-        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
+        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook, and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
@@ -4823,7 +5020,7 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -4875,7 +5072,7 @@
       "checks": {
         "access": "The state park notice dated December 20 says this ramp stays open while other parts of the park are flooded. The river covers the gravel shore, so no fishing point is mapped.",
         "directions": "The live buttons lead to the ferry road and landing. Parking now marks the boat ramp lot, and the fishing point is removed.",
-        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
+        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook, and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
@@ -4944,14 +5141,17 @@
         }
       },
       "checks": {
-        "access": "The county page lists beach access, fishing and a ramp, and the state list shows parking. The summer image shows cars parked on the upper gravel, so parking is now mapped.",
+        "access": "The county page lists beach access, fishing, and a ramp, and the state list shows parking. The summer image shows cars parked on the upper gravel, so parking is now mapped.",
         "directions": "The live map offers the fishing point only. A parking point is added, and the fishing point is at the edge of the upper gravel.",
-        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
+        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook, and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
         "scores": "All scores hold for normal river levels.",
-        "waterLevel": "Ground: 102.4 feet NAVD88 (Oregon lidar); parking 102.9. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). The waterline in the February 3, 2024 aerial, at 16.1 to 16.9 feet, is at 101.1 to 101.5 feet. The margin is about one foot, so the status names the gauge."
+        "waterLevel": "Ground: 102.4 feet NAVD88 (Oregon lidar); parking 102.9. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). The waterline in the February 3, 2024 aerial, at 16.1 to 16.9 feet, is at 101.1 to 101.5 feet. The margin is at least half a foot. The gauge peaked at 16.4 feet on December 21 and is forecast to fall. The status names the gauge.",
+        "waterMargin": {
+          "feet": 0.5
+        }
       },
       "imagery": {
         "observation": "A wide gravel bar lies north of the ferry landing. In summer, cars park on it well away from the ferry lane. In the winter image, high water covers much of the bar.",
@@ -5014,7 +5214,7 @@
         }
       },
       "checks": {
-        "access": "The state park page posts a flood closure of the Mission Lake lot and trails for December 20 to January 2. The image shows the lot, ramp and dock, so both spots are now mapped for reopening.",
+        "access": "The state park page posts a flood closure of the Mission Lake lot and trails for December 20 to January 2. The image shows the lot, ramp, and dock, so both spots are now mapped for reopening.",
         "directions": "The live map shows this lake as available with no directions. This closes it through January 2, after which both buttons appear.",
         "rules": "The 2027 booklet keeps warmwater fishing open all year in lakes. The December 18 state updates do not name this lake.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
@@ -5036,13 +5236,14 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
         "availability",
         "crowdNotes",
         "currentStatus",
+        "description",
         "lat",
         "lng",
         "parking",
@@ -5076,7 +5277,7 @@
       "checks": {
         "access": "The Marion County page returned HTTP 401. Its text in the search index says the park is open year-round for day use, with a $5 pass. The images show marked stalls and a path to the river. No dry shore shows in the February 2024 image, taken with the Salem gauge near its December 21 level.",
         "directions": "The live map offers no directions here. A parking point is added.",
-        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
+        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook, and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
@@ -5097,7 +5298,7 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -5139,7 +5340,7 @@
       "checks": {
         "access": "The city page and the Marine Board report were read on December 21, and both list the park as open. The river covers the gravel beside the ramp, and brush covers the bank above it, so no fishing point is mapped.",
         "directions": "The live map offers directions here. They turn off when this record is published.",
-        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
+        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook, and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
@@ -5202,12 +5403,15 @@
       "checks": {
         "access": "The Marine Board report read on December 21 lists the park open with docks in place. The fishing point is on the grass beside the top of the ramp.",
         "directions": "The live buttons match the saved points.",
-        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
+        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook, and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
         "scores": "Room to fish drops from 7 to 5 because high water covers the short gravel shore.",
-        "waterLevel": "Ground: 136.5 feet NAVD88 (Oregon lidar). Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). The margin is about 10 feet."
+        "waterLevel": "Ground: 136.5 feet NAVD88 (Oregon lidar) or 131.6 feet (USGS 3DEP), because the point is on a steep edge. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). The margin is at least 5.6 feet.",
+        "waterMargin": {
+          "feet": 5.6
+        }
       },
       "imagery": {
         "observation": "A gravel lot under the highway bridges leads to a two-lane ramp and an L-shaped dock. A gravel shore lies just south of the ramp in summer and is under water in the winter image.",
@@ -5221,13 +5425,14 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
         "availability",
         "crowdNotes",
         "currentStatus",
+        "description",
         "fishing",
         "pinGaps",
         "privacyReview",
@@ -5259,7 +5464,7 @@
       "checks": {
         "access": "The state park page read on December 21 lists no closure and describes a summer gravel beach. The state list says the site is open for day use all year. No dry shore shows at the current river level.",
         "directions": "The live map offers directions here. They turn off when this record is published.",
-        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
+        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook, and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
@@ -5305,12 +5510,15 @@
       "checks": {
         "access": "The state boating list shows the city’s public dock and parking. The image matches both points. No closure notice was found.",
         "directions": "The live buttons match the saved points.",
-        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
+        "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook, and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
         "scores": "All scores hold.",
-        "waterLevel": "The fishing point is on a floating dock, which rises with the river. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet)."
+        "waterLevel": "The fishing point is on a floating dock, which rises with the river. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet).",
+        "waterMargin": {
+          "structure": "floating dock that rises with the river"
+        }
       },
       "imagery": {
         "observation": "A gangway leads from the park path to a long floating dock, with a tour boat moored at its north end. The parking lot and the south end of the dock are both visible.",
@@ -5380,15 +5588,18 @@
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "The ODFW schedule through December 2027 has no row for this park.",
         "prospects": "December and January stay at 3.",
-        "scores": "Room to fish drops from 6 to 3 and privacy from 5 to 4 because the mapped spot is one small dock beside a trail."
+        "scores": "Room to fish drops from 6 to 3 and privacy from 5 to 4 because the mapped spot is one small dock beside a trail.",
+        "waterLevel": "The fishing point is on a dock. The February 3, 2024 aerial, taken with the Willamette at Salem (USGS 14191000) at 16.1 to 16.9 feet, shows the dock and the trail above water. That gauge peaked at 16.4 feet on December 21 and is forecast to fall. The trail is at 126.9 feet NAVD88 (USGS 3DEP), and the river was at about 126.0 feet.",
+        "waterMargin": {
+          "structure": "dock shown above water at a slightly higher river level"
+        }
       },
       "imagery": {
         "observation": "A small dock reaches into the pond near the River Road entrance, beside a wide gravel trail. Parking Lot 1 is about 250 meters northeast, off the park road. Water lilies ring the pond in summer, and the pond is open water in the winter image.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": [
-        "Whether the city lists this dock for fishing by name.",
-        "Water depth and trail flooding this week."
+        "Whether the city lists this dock for fishing by name."
       ]
     },
     {
@@ -5397,11 +5608,12 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "fishing",
         "lat",
@@ -5450,7 +5662,7 @@
         "stocking": "This river spot has no stocking record.",
         "prospects": "December and January stay at 2.",
         "scores": "Room to fish drops from 4 to 3. The rest hold.",
-        "waterLevel": "Ground: 78.3 feet NAVD88 (Oregon lidar). South Yamhill at McMinnville (USGS 14194150): gage height 32.28 to 37.46 feet on December 21, or 94.0 to 99.2 feet NAVD88 (zero at 61.70 feet NAVD88). Willamette at Newberg (USGS 14197900): 66.07 to 68.95 feet on December 21. The site file gives a zero of 0.0 feet NGVD29, which makes that about 69.6 to 72.5 feet NAVD88. The landing lies between the two gauges, and an even slope puts the river near 80 feet there. It read 9.1 feet at McMinnville on the date of the aerial."
+        "waterLevel": "Ground: below 78.3 feet NAVD88, which is the river surface in the Oregon lidar. South Yamhill at McMinnville (USGS 14194150): gage height 32.28 to 37.46 feet on December 21, or 94.0 to 99.2 feet NAVD88 (zero at 61.70 feet NAVD88). Willamette at Newberg (USGS 14197900): 66.07 to 68.95 feet on December 21. The site file gives a zero of 0.0 feet NGVD29, which makes that about 69.6 to 72.5 feet NAVD88. The landing lies between the two gauges, and estimates put the river at 80 to 88 feet there. It read 9.1 feet at McMinnville on the date of the aerial."
       },
       "imagery": {
         "observation": "A gravel lot stretches southeast from the footbridge. Its far end has parked cars, and a short lane leads from there to the boat ramp.",
@@ -5466,7 +5678,7 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -5486,7 +5698,7 @@
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
       "pinMoves": {
         "parking": {
@@ -5502,19 +5714,20 @@
       },
       "checks": {
         "access": "The county page and the state boating list were read today and show the park lot at the end of the road. The image shows the saved parking spot was in a house yard, so it moved.",
-        "directions": "The live parking button leads to a house yard. It is corrected here. No fishing point is offered.",
+        "directions": "The live parking button leads to a house yard. The parking point moves to the lot, and directions turn off when this record is published.",
         "rules": "The 2027 booklet closes coho November 1 to July 31 and requires trout release until May 22. Bass and panfish stay open. The state updates do not change this.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December and January stay at 2.",
-        "scores": "All scores hold."
+        "scores": "All scores hold.",
+        "waterLevel": "Ground: the bank below the old locks slopes from about 81 to 90 feet NAVD88, and the lot is at 91 to 92 feet (USGS 3DEP). South Yamhill at McMinnville (USGS 14194150), upstream: 37.78 feet and rising on the evening of December 21, or 99.5 feet NAVD88 (zero at 61.70 feet NAVD88). An estimate between that gauge and the Willamette at Newberg puts the river at 85 to 92 feet here. No margin is shown."
       },
       "imagery": {
         "observation": "The park lot is a gravel clearing at the end of Locks Road, about 70 meters from the river and the old locks. Trees hide the paths and the shore.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
-        "The exact place to stand, which depends on the water level."
+        "The river level that uncovers a safe place to stand."
       ]
     },
     {
@@ -5664,13 +5877,13 @@
         }
       },
       "checks": {
-        "access": "ODFW’s page was read today and still describes public ownership, the locked gate and the walk in. The fishing point sat in trees at the water’s edge and now marks a nearby opening.",
+        "access": "ODFW’s page was read today and still describes public ownership, the locked gate, and the walk in. The fishing point sat in trees at the water’s edge and now marks a nearby opening.",
         "directions": "The live buttons match the saved points.",
-        "rules": "The 2027 booklet keeps the same bass, crappie and catfish limits and night closure. The state updates dated December 18 do not name this water.",
+        "rules": "The 2027 booklet keeps the same bass, crappie, and catfish limits and night closure. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "The ODFW schedule through December 2027 has no row for this pond.",
         "prospects": "The monthly pattern stays: warmwater fish peak from May to August, and December and January stay at 3.",
-        "scores": "All seven stored scores hold. Two reasons were rewritten to match the gate, trail and wooded shore."
+        "scores": "All seven stored scores hold. Two reasons were rewritten to match the gate, trail, and wooded shore."
       },
       "imagery": {
         "observation": "A farm road ends at the trees on the south corner of the pond, about 45 meters from the water. The pond edge is mostly wooded, with a small bare opening on the southeast shore. The interstate runs along the west side.",
@@ -5722,13 +5935,13 @@
         }
       },
       "checks": {
-        "access": "The city page read today says the west side, dog park, disc golf course and lake access are open. The east side and restrooms are closed. The fishing point moved from the lawn to the water’s edge.",
+        "access": "The city page read today says the west side, dog park, disc golf course, and lake access are open. The east side and restrooms are closed. The fishing point moved from the lawn to the water’s edge.",
         "directions": "The live buttons match the saved points.",
         "rules": "General 2027 lake rules apply. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "The 2027 booklet repeats the saved PFOS limits. The OHA algae list names no advisory here.",
         "stocking": "ODFW again says the lake was stocked recently, without a date. The December 21 to 25 plan for 1,500 is already saved.",
         "prospects": "December stays at 7 with a planned plant this week.",
-        "scores": "All scores hold. The shore is open, long and in plain view of path users."
+        "scores": "All scores hold. The shore is open, long, and in plain view of path users."
       },
       "imagery": {
         "observation": "A path follows the west shore between open lawn and the water, with several gaps in the low brush at the edge.",
@@ -5764,7 +5977,7 @@
       "effectiveActive": false,
       "liveOverrideRevision": 2,
       "checks": {
-        "access": "The news report was read again and still describes private ownership and barriers. A search found no purchase, reopening or replacement parking. The property listing page returned HTTP 403.",
+        "access": "The news report was read again and still describes private ownership and barriers. A search found no purchase, reopening, or replacement parking. The property listing page returned HTTP 403.",
         "directions": "The live map shows directions off, which matches the inactive listing.",
         "rules": "General 2027 lake rules apply, but no permitted route to the bank is known. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
@@ -5837,7 +6050,7 @@
         }
       },
       "checks": {
-        "access": "The city moved its website and the park page now returns HTTP 404. The search index still shows the city page with the $5 daily fee, card kiosk, fishing pier and day-use rule, and the state boating list shows the lot, docks and fee. The image shows both saved points were wrong.",
+        "access": "The city moved its website and the park page now returns HTTP 404. The search index still shows the city page with the $5 daily fee, card kiosk, fishing pier, and day-use rule, and the state boating list shows the lot, docks, and fee. The image shows both saved points were wrong.",
         "directions": "The live buttons match the saved points, but both points were wrong and are corrected here.",
         "rules": "General 2027 lake rules apply. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
@@ -5941,7 +6154,7 @@
       "checks": {
         "access": "ODFW’s 2022 notice says an automated gate opened the ponds all year. Its easy-angling page still says the gate closes during waterfowl season and anglers can walk in. The 2027 booklet gives winter hours of 6 a.m. to 7 p.m.",
         "directions": "The live buttons match the saved points.",
-        "rules": "The 2027 booklet keeps the hours, bag limits and ban on floating craft. The state updates dated December 18 do not name this water.",
+        "rules": "The 2027 booklet keeps the hours, bag limits, and ban on floating craft. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "The ODFW schedule retrieved today matches the saved weeks.",
         "prospects": "December stays at 5. The next planned trout are 800 large fish on February 8.",
@@ -6152,14 +6365,17 @@
         }
       },
       "checks": {
-        "access": "The image shows a marked day-use lot, a road and an open beach by the ramp, and the state list confirms parking there. Linn County’s pages returned HTTP 403. Travel Oregon lists the park’s A-loop as open all year. The Marine Board access report does not cover this ramp.",
+        "access": "The image shows a marked day-use lot, a road, and an open beach by the ramp, and the state list confirms parking there. Linn County’s pages returned HTTP 403. Travel Oregon lists the park’s A-loop as open all year. The Marine Board access report does not cover this ramp.",
         "directions": "The live map shows directions off. The new parking and fishing points replace the missing and wooded ones.",
         "rules": "The 2027 booklet allows hatchery steelhead all year in this reach. The fly and bobber restriction covers only the short reach at the falls, downstream. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December and January stay at 4: hatchery steelhead are open, and trout may not be kept until May 22.",
         "scores": "Ease of access is now 8. Privacy drops from 6 to 4 and room to fish from 6 to 4 because the usable spot is a small beach beside the ramp.",
-        "waterLevel": "Ground: 395.7 feet NAVD88 (Oregon lidar). South Santiam at Waterloo (USGS 14187500): gage height 6.00 to 6.29 feet on December 21, zero at 370.39 feet NGVD29. The gauge is below Waterloo Falls, so it gives the change in level only. The river surface beside the beach is 390.3 feet in the lidar, and the gauge was 2.7 feet lower on the date of the aerial."
+        "waterLevel": "Ground: 395.7 feet NAVD88 (Oregon lidar). South Santiam at Waterloo (USGS 14187500): gage height 6.00 to 6.29 feet on December 21, zero at 370.39 feet NGVD29. The gauge is below Waterloo Falls, so it gives the change in level only. The river surface beside the beach is 390.3 feet in the lidar, and the gauge was 2.7 feet lower on the date of the aerial. A 2.7-foot rise puts the river at 393 feet at most. The lowest ground reading at the point is 394.3 feet (USGS 3DEP), a margin of at least 1.3 feet.",
+        "waterMargin": {
+          "feet": 1.3
+        }
       },
       "imagery": {
         "observation": "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank to the west. The park is about 900 meters upstream of Waterloo Falls.",
@@ -6218,7 +6434,7 @@
         "rules": "General 2027 lake rules apply. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "OHA still lists Foster Lake below the recreation guideline with no toxin detected, from August 6.",
         "stocking": "The ODFW schedule retrieved today matches the saved weeks.",
-        "prospects": "November, December and January drop by one because the reservoir is at 11 percent of storage and the next stocking is March 22.",
+        "prospects": "November, December, and January drop by one because the reservoir is at 11 percent of storage and the next stocking is March 22.",
         "scores": "All stored suitability scores hold.",
         "waterLevel": "Ground: 648.1 feet NAVD88 (Oregon lidar). Foster Lake (USGS 14186600): 621.2 feet NGVD29 on December 21, about 624.7 feet NAVD88. The margin is about 23 feet."
       },
@@ -6291,7 +6507,7 @@
         "rules": "General 2027 lake rules apply. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "OHA still lists Foster Lake below the recreation guideline with no toxin detected, from August 6.",
         "stocking": "The ODFW schedule retrieved today matches the saved weeks.",
-        "prospects": "November, December and January drop by one, matching Sunnyside, because of the drawdown.",
+        "prospects": "November, December, and January drop by one, matching Sunnyside, because of the drawdown.",
         "scores": "All stored suitability scores hold."
       },
       "imagery": {
@@ -6335,7 +6551,7 @@
       "effectiveActive": true,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The city page read today describes the pond, three accessible docks, paved path and 33-space lot. No closure notice was found.",
+        "access": "The city page read today describes the pond, three accessible docks, paved path, and 33-space lot. No closure notice was found.",
         "directions": "The live buttons match the saved points.",
         "rules": "General 2027 lake rules apply. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
