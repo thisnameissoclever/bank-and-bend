@@ -28,14 +28,13 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
   const others=groups.current.flatMap(g=>{const other=items.get(g.id);return g.id!==spot.id&&other?footprint(other,g.memberIds.length):[]});
   const places=placePins(item??null,item?footprint(item,members(spot.id)):[],points,others),base=item??m.project([spot.lat,spot.lng],zoom);
   accessPins.current.forEach((pin,i)=>{
-   const {x,y,below}=places[i];
-   // A pin moved off its point stays anchored to the spot, so it moves with the marker while the map zooms.
-   const moved=below||x!==points[i].x||y!==points[i].y;
-   const dx=moved?Math.round(x-base.x):0,dy=moved?Math.round(y-base.y):0,placed=moved?`${below},${dx},${dy}`:'';
+   const {x,y,angle}=places[i],turn=angle===null?null:Math.round(angle);
+   // A moved pin stays anchored to the spot, so it moves with the marker while the map zooms.
+   const dx=turn===null?0:Math.round(x-base.x),dy=turn===null?0:Math.round(y-base.y),placed=turn===null?'':`${turn},${dx},${dy}`;
    if(placed===pin.placed)return;pin.placed=placed;
    const {kind}=pin;
-   pin.marker.setLatLng(moved?[spot.lat,spot.lng]:pin.point);
-   pin.marker.setIcon(L.divIcon({className:'access-pin '+(kind==='P'?'parking':'fishing')+(below?' below':''),html:`<b>${kind}</b>`,iconSize:below?[32,32]:[28,28],iconAnchor:below?[16-dx,-dy]:moved?[14-dx,28-dy]:[14,28],tooltipAnchor:below?[dx,dy+16]:moved?[dx,dy-14]:[0,0]}));
+   pin.marker.setLatLng(turn===null?pin.point:[spot.lat,spot.lng]);
+   pin.marker.setIcon(L.divIcon({className:'access-pin '+(kind==='P'?'parking':'fishing')+(turn===null?'':' moved'),html:turn===null?`<b>${kind}</b>`:`<b style="--pin-angle:${turn}deg">${kind}</b>`,iconSize:[28,28],iconAnchor:[14-dx,28-dy],tooltipAnchor:turn===null?[0,0]:[dx,dy-14]}));
   });
  };
  const [fontsLoaded,setFontsLoaded]=useState(false);

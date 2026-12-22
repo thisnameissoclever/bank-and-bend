@@ -89,3 +89,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-22: Pins never overlap
 
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): the two access pins never overlap, and an inspection of a spot the filters hide ends when the selection or the filters change.
+
+## 2026-12-22: One search places the access pins
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): a moved pin takes the nearest place clear of the selected marker and the other pin, and points back at its true point.

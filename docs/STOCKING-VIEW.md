@@ -40,7 +40,7 @@ Markers regroup when the zoom, the set of spots, the sort choice, the selection,
 
 A selected spot's parking and fishing pins show from zoom 12 on both maps. Selecting from the list goes to the closer of the current zoom and 11, so the pins show at once for a visitor already at 12 or closer and stay hidden otherwise. “Inspect parking & bank on satellite” lands at 12 or closer on a 390 by 780 px map for every spot with both pins, which a test checks against `data/spots.json`. It also moves the map to an open spot that the filters hide, and shows that spot's pins without a marker until another spot is selected or the filters change.
 
-A pin sits on its point, tip down, unless its body would cover the selected marker's circle, flag, badge, or `+N`. It then hangs below the marker with its tip up, at its point's own horizontal position, and on the point itself when the point is low enough. The two pins never overlap. Two hanging pins that would collide spread in the order of their points, a hanging pin steps aside from one that stays on its point, and of two points too close for both pins the lower one turns its pin under it. Hanging pins shift a little left or right when that keeps another marker or pin readable. The placement is worked out again at each zoom, and `lib/marker-groups.ts` holds the rule.
+A pin sits on its point, tip down, when that keeps it off the selected marker and the other pin. Otherwise it moves the shortest distance that does, at most 96 px, preferring places that cover no other marker and keep the two pins' lines from crossing, and its sharp corner points back at its true point. `lib/marker-groups.ts` holds the search and works it out again at each zoom.
 
 ## Map key
 

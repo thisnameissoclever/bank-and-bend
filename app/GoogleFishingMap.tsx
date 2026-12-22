@@ -39,7 +39,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
  const counts=useRef(new Map<string,{pin:Pin;activate:(event:MouseEvent)=>void}>()),projector=useRef<google.maps.OverlayView|null>(null),grouper=useRef(createGrouper()),flags=useRef(createFlagMeasure());
  const drawnZoom=useRef<number|undefined>(undefined),zooming=useRef(false),counting=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{});
  const itemsRef=useRef<(ids?:string[])=>MarkerItem[]>(()=>[]);
- // Shows the selected spot's pins from zoom 12, and hangs any that would cover its marker just below it.
+ // Shows the selected spot's pins from zoom 12, and moves any that would cover its marker or each other.
  const showPins=()=>{
   const m=map.current,spot=latest.current.selected;if(!m)return;const show=pinsShown(m.getZoom()??0);
   for(const {pin} of pins.current)if(!!pin.getMap()!==show)pin.setMap(show?m:null);
@@ -51,12 +51,12 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   const others=groups.current.flatMap(g=>{const other=items.get(g.id);return g.id!==spot.id&&other?footprint(other,g.memberIds.length):[]});
   const places=placePins(item??null,item?footprint(item,members(spot.id)):[],points,others),base=item??pixel(spot);
   pins.current.forEach(({pin,point},i)=>{
-   const {x,y,below}=places[i];
-   // A pin moved off its point stays anchored to the spot, so it moves with the marker while the map zooms.
-   const moved=below||x!==points[i].x||y!==points[i].y,dx=Math.round(x-base.x),dy=Math.round(y-base.y);
-   pin.element.classList.toggle('below',below);
-   pin.element.style.transform=below?`translate(calc(-50% + ${dx}px),${dy}px)`:moved?`translate(calc(-50% + ${dx}px),calc(-100% + ${dy}px))`:'';
-   pin.setPosition(moved?{lat:spot.lat,lng:spot.lng}:point);
+   const {x,y,angle}=places[i];
+   // A moved pin stays anchored to the spot, so it moves with the marker while the map zooms.
+   pin.element.classList.toggle('moved',angle!==null);
+   if(angle===null)pin.element.style.removeProperty('--pin-angle');else pin.element.style.setProperty('--pin-angle',`${Math.round(angle)}deg`);
+   pin.element.style.transform=angle===null?'':`translate(calc(-50% + ${Math.round(x-base.x)}px),calc(-100% + ${Math.round(y-base.y)}px))`;
+   pin.setPosition(angle===null?point:{lat:spot.lat,lng:spot.lng});
   });
  };
  const [projected,setProjected]=useState(false),[fontsLoaded,setFontsLoaded]=useState(false);
@@ -131,7 +131,10 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
     focusAfterZoom.current=event.detail===0?id:null;zooming.current=true;positioned.current=true;
     // The second tap of a double tap lands on a marker sliding past, so markers wait for the zoom to end.
     counting.current=true;
+    const from=m.getZoom(),at=m.getCenter();
     m.setZoom(next.zoom);m.setCenter(center);
+    // A clamped zoom can leave the map where it was, and then no idle follows to clear the flags.
+    const now=m.getCenter();if(m.getZoom()===from&&now?.lat()===at?.lat()&&now?.lng()===at?.lng())zooming.current=counting.current=false;
    };
    let entry=counts.current.get(id);
    if(!entry){

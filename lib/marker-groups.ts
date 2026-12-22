@@ -15,65 +15,59 @@ export const GROUP_FIT_ZOOM=15;
 export const PIN_ZOOM=12;
 export const pinsShown=(zoom:number)=>zoom>=PIN_ZOOM;
 
-/** A parking or fishing pin. x and y are its tip: down on its point, or up when it hangs below a marker. */
-export type PinPlace={x:number;y:number;below:boolean};
-// The selected marker's circle is drawn 1.2 times its size. A pin on its point fills 28 px above it. A hanging
-// pin is 32 px square, and its tip goes no higher than 27 px under the marker's center.
-const SELECTED_RADIUS=25,PIN_BODY=28,HANG=27,HANGING=32;
-const body=(p:Point):Box=>({left:p.x-PIN_BODY/2,top:p.y-PIN_BODY,right:p.x+PIN_BODY/2,bottom:p.y});
-const hangBody=(x:number,y:number):Box=>({left:x-HANGING/2,top:y,right:x+HANGING/2,bottom:y+HANGING});
-const pinBox=(p:PinPlace)=>p.below?hangBody(p.x,p.y):body(p);
-
 /**
- * Two pins on points close together would overlap. The lower one turns its tip up under its own point, or else
- * one of them steps aside or up, whichever keeps both off the marker.
+ * A parking or fishing pin. x and y are the bottom center of its 28 px square. angle is null for a pin on its point.
+ * For a moved pin it is the direction, in degrees, from the square's center to its true point.
  */
-function separate(places:PinPlace[],own:Box[]){
- const [first,second]=places,lower=first.y>second.y?first:second,upper=lower===first?second:first;
- const fits=(moved:PinPlace,other:PinPlace)=>!overlaps([pinBox(moved)],[pinBox(other),...own],0);
- const apart=PIN_BODY+1;
- const moves:[PinPlace,PinPlace,PinPlace][]=[
-  [lower,{x:lower.x,y:lower.y,below:true},upper],
-  [lower,{x:upper.x-apart,y:lower.y,below:false},upper],[lower,{x:upper.x+apart,y:lower.y,below:false},upper],
-  [upper,{x:upper.x,y:lower.y-apart,below:false},lower],
-  [upper,{x:lower.x-apart,y:upper.y,below:false},lower],[upper,{x:lower.x+apart,y:upper.y,below:false},lower],
- ];
- const move=moves.find(([,moved,other])=>fits(moved,other));
- if(move)Object.assign(move[0],move[1]);
-}
+export type PinPlace={x:number;y:number;angle:number|null};
+// The selected marker's circle is drawn 1.2 times its size.
+const SELECTED_RADIUS=25,PIN=28,HALF=PIN/2;
+// A pin moves at most this far. Covering a neighbor, or crossing the two pins' lines back, costs as much as distance squared.
+const REACH=96,NEIGHBOR=576,CROSS=2000;
+const body=(p:Point):Box=>({left:p.x-HALF,top:p.y-PIN,right:p.x+HALF,bottom:p.y});
+const turn=(a:Point,b:Point,c:Point)=>Math.sign((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x));
+const crosses=(a:Point,b:Point,c:Point,d:Point)=>turn(a,b,c)*turn(a,b,d)<0&&turn(c,d,a)*turn(c,d,b)<0;
 
 /**
- * Where the selected spot's pins go. `footprintBoxes` is what that spot's marker draws. A pin that would cover
- * any of it from its point hangs below the marker instead, at its own x with its tip up, and on the point itself
- * when the point is low enough. The two pins never overlap: two hanging pins spread in the order of their points,
- * a hanging pin steps aside from one on its point, and either shifts when that keeps another marker readable.
+ * Where the selected spot's pins go. `footprintBoxes` is what that spot's marker draws. No pin covers any of it or
+ * its circle, the two pins never overlap, and no pin moves more than 96 px. Among the places that satisfy this, the
+ * pins move the least, cover the fewest neighboring markers, and keep the lines to their points from crossing.
+ * A marker of null, for a spot the filters hide, leaves only the pins to keep apart.
  */
 export function placePins(marker:Point|null,footprintBoxes:Box[],points:Point[],others:Box[]):PinPlace[]{
- // A spot the filters hide has no marker to keep clear of.
- if(!marker){
-  const places=points.map(p=>({x:p.x,y:p.y,below:false}));
-  if(places.length===2&&overlaps([body(places[0])],[body(places[1])],0))separate(places,[]);
-  return places;
+ const own=marker?[...footprintBoxes,{left:marker.x-SELECTED_RADIUS,top:marker.y-SELECTED_RADIUS,right:marker.x+SELECTED_RADIUS,bottom:marker.y+SELECTED_RADIUS}]:[];
+ const near=(b:Box)=>points.some(p=>b.left<p.x+REACH+HALF&&b.right>p.x-REACH-HALF&&b.top<p.y+REACH&&b.bottom>p.y-REACH-PIN);
+ const boxes=[...own,...others.filter(near)];
+ // The candidates are complete: the nearest free place along each axis is the point itself, against a box's edge,
+ // or one pin width from either, and two pins that push each other apart sit around their midpoint.
+ const spread=(values:number[])=>[...new Set(values.flatMap(v=>[v,v-PIN,v+PIN]))];
+ const middle=(axis:'x'|'y')=>points.length===2?[(points[0][axis]+points[1][axis])/2-HALF,(points[0][axis]+points[1][axis])/2+HALF]:[];
+ const xs=spread([...points.map(p=>p.x),...boxes.flatMap(b=>[b.left-HALF,b.right+HALF]),...middle('x')]);
+ const ys=spread([...points.map(p=>p.y),...boxes.flatMap(b=>[b.top,b.bottom+PIN]),...middle('y')]);
+ const lists=points.map(p=>{
+  const list:{x:number;y:number;cost:number}[]=[];
+  for(const x of xs)for(const y of ys){
+   const distance=(x-p.x)**2+(y-p.y)**2;if(distance>REACH**2)continue;
+   const pin=body({x,y});if(overlaps([pin],own,0))continue;
+   const moved=x!==p.x||y!==p.y;
+   list.push({x,y,cost:distance+(moved?NEIGHBOR*others.filter(o=>overlaps([pin],[o],0)).length:0)});
+  }
+  return list.sort((a,b)=>a.cost-b.cost||a.y-b.y||a.x-b.x);
+ });
+ let best:Point[]=lists.map((list,i)=>list[0]??points[i]);
+ if(points.length===2){
+  const [first,second]=lists;let total=Infinity;
+  for(const a of first){
+   if(!second.length||a.cost+second[0].cost>=total)break;
+   for(const b of second){
+    const sum=a.cost+b.cost;if(sum>=total)break;
+    if(overlaps([body(a)],[body(b)],0))continue;
+    const full=sum+(crosses({x:a.x,y:a.y-HALF},points[0],{x:b.x,y:b.y-HALF},points[1])?CROSS:0);
+    if(full<total){total=full;best=[a,b];}
+   }
+  }
  }
- const {x,y}=marker;
- const own=[...footprintBoxes,{left:x-SELECTED_RADIUS,top:y-SELECTED_RADIUS,right:x+SELECTED_RADIUS,bottom:y+SELECTED_RADIUS}];
- const places:PinPlace[]=points.map(p=>overlaps([body(p)],own,0)?{x:p.x,y:Math.max(y+HANG,p.y),below:true}:{x:p.x,y:p.y,below:false});
- const hanging=places.filter(p=>p.below).sort((a,b)=>a.x-b.x),onPoint=places.filter(p=>!p.below);
- if(hanging.length===2){
-  const [left,right]=hanging,apart=HANGING+2;
-  if(right.x-left.x<apart&&Math.abs(right.y-left.y)<HANGING){const middle=(left.x+right.x)/2;left.x=middle-apart/2;right.x=middle+apart/2;}
- }
- if(onPoint.length===2&&overlaps([body(onPoint[0])],[body(onPoint[1])],0))separate(places,own);
- else{
-  const exact=onPoint.map(body);
-  // Shifts that clear a pin on its point, then the nearest of them that covers the fewest other markers.
-  const aside=hanging.flatMap(p=>exact.flatMap(e=>[e.left-HANGING/2-1-p.x,e.right+HANGING/2+1-p.x]));
-  const covered=(shift:number)=>hanging.reduce((sum,p)=>sum+[...others,...exact].filter(b=>overlaps([hangBody(p.x+shift,p.y)],[b],0)).length,0);
-  const shifts=[0,-18,18,...aside].filter(shift=>hanging.every(p=>!overlaps([hangBody(p.x+shift,p.y)],exact,0))).sort((a,b)=>Math.abs(a)-Math.abs(b));
-  const shift=shifts.reduce((best,next)=>covered(next)<covered(best)?next:best,shifts[0]??0);
-  for(const p of hanging)p.x+=shift;
- }
- return places;
+ return best.map(({x,y},i)=>{const p=points[i];return {x,y,angle:x===p.x&&y===p.y?null:Math.atan2(p.y-(y-HALF),p.x-x)*180/Math.PI};});
 }
 
 export const countWidth=(count:number)=>30+7.5*String(count).length;

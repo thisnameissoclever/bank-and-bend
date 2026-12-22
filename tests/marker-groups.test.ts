@@ -165,37 +165,88 @@ test('“Inspect parking & bank on satellite” keeps both pins on a phone map f
 
 const chosen={x:100,y:100,flagWidth:33};
 const leaderBoxes=(members=0,flagWidth=33)=>footprint(item('s',100,100,{flagWidth}),members);
-const pins=(points:{x:number;y:number}[],others:Box[]=[],footprintBoxes=leaderBoxes())=>placePins(chosen,footprintBoxes,points,others);
-const on=(x:number,y:number)=>({x,y,below:false}),hung=(x:number,y:number)=>({x,y,below:true});
-test('a pin clear of the selected marker stays on its point',()=>{
- assert.deepEqual(pins([{x:100,y:180},{x:40,y:100}]),[on(100,180),on(40,100)]);
+const circle:Box={left:75,top:75,right:125,bottom:125};
+type At={x:number;y:number};
+const filled=(pin:At):Box=>({left:pin.x-14,top:pin.y-28,right:pin.x+14,bottom:pin.y});
+const meet=(a:Box,b:Box)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+const moved=(pin:At,point:At)=>Math.hypot(pin.x-point.x,pin.y-point.y);
+const spots=(pins:At[])=>pins.map(({x,y})=>[x,y]);
+/** What no placement may break: the marker stays clear, the pins stay apart, and neither goes far. */
+function broken(marker:Box[],points:At[],placed:At[],reach:number){
+ const boxes=placed.map(filled);
+ if(boxes.length===2&&meet(boxes[0],boxes[1]))return 'the pins overlap';
+ if(boxes.some(pin=>marker.some(box=>meet(pin,box))))return 'a pin covers the marker';
+ return placed.some((pin,i)=>moved(pin,points[i])>reach+1e-9)?'a pin moved too far':'';
+}
+const neighbor:Box={left:44,top:129,right:86,bottom:171};
+const neighborSets:Box[][]=[[],[neighbor],[{left:120,top:40,right:162,bottom:82},{left:30,top:40,right:72,bottom:82},{left:79,top:135,right:121,bottom:177},{left:185,top:80,right:227,bottom:122}]];
+
+test('a pin takes the nearest place clear of the marker, a neighbor, and the other pin',()=>{
+ assert.deepEqual(spots(placePins(chosen,leaderBoxes(0,0),[{x:62,y:78},{x:250,y:30}],[neighbor])),[[61,78],[250,30]]);
+ assert.deepEqual(spots(placePins(chosen,leaderBoxes(0,0),[{x:42,y:30},{x:66,y:45}],[])),[[40,30],[68,45]]);
+ for(const gap of [53,60,70])assert.deepEqual(spots(placePins(chosen,leaderBoxes(),[{x:100,y:100+gap},{x:100,y:100}],[])),[[100,100+gap],[100,75]],`parking ${gap} px below`);
 });
-test('a pin whose point is under the marker hangs below it, at its own x',()=>{
- assert.deepEqual(pins([{x:100,y:100}]),[hung(100,127)]);
- assert.deepEqual(pins([{x:118,y:84}]),[hung(118,127)]);
- assert.deepEqual(pins([{x:145,y:100}]),[hung(145,127)]);
- assert.deepEqual(pins([{x:145,y:100}],[],leaderBoxes(0,0)),[on(145,100)]);
+test('wherever the two points are, the pins stay apart, off the marker, close, and exact when already clear',()=>{
+ const grid:At[]=[];
+ for(let x=10;x<=230;x+=33)for(let y=20;y<=220;y+=29)grid.push({x,y});
+ for(const [members,flagWidth] of [[0,0],[0,33],[3,33]]){
+  const own=leaderBoxes(members,flagWidth),marker=[...own,circle];
+  for(const others of neighborSets)for(const parking of grid)for(const fishing of grid){
+   const points=[parking,fishing],placed=placePins(chosen,own,points,others),name=()=>JSON.stringify({members,flagWidth,others:others.length,points,placed});
+   const why=broken(marker,points,placed,64);if(why)assert.fail(`${why}: ${name()}`);
+   const clear=!points.some(p=>marker.some(box=>meet(filled(p),box)))&&!meet(filled(parking),filled(fishing));
+   if(clear&&placed.some(pin=>pin.angle!==null))assert.fail(`a clear pin moved: ${name()}`);
+  }
+ }
 });
-test('a pin whose body would cover the circle, the flag, or +N hangs too, with its tip on its point where that is clear',()=>{
- assert.deepEqual(pins([{x:100,y:130}]),[hung(100,130)],'30 px straight below the center');
- assert.deepEqual(pins([{x:130,y:120}]),[hung(130,127)],'just below the flag');
- assert.deepEqual(pins([{x:155,y:100}]),[hung(155,127)],'just past the end of the flag');
- assert.deepEqual(pins([{x:185,y:100}]),[on(185,100)],'no +N there without members');
- assert.deepEqual(pins([{x:185,y:100}],[],leaderBoxes(3)),[hung(185,127)],'beside +N');
+test('the pins move no farther than a search of every pixel finds',()=>{
+ let seed=1;const random=(low:number,high:number)=>low+(seed=seed*48271%2147483647)%(high-low+1);
+ const own=leaderBoxes(3),marker=[...own,circle],square=(pin:At,point:At)=>(pin.x-point.x)**2+(pin.y-point.y)**2;
+ for(let k=0;k<25;k++){
+  const points=[{x:random(50,150),y:random(60,150)},{x:random(50,150),y:random(60,150)}];
+  const [first,second]=points.map(p=>{
+   const free:{x:number;y:number;cost:number}[]=[];
+   for(let x=p.x-90;x<=p.x+90;x++)for(let y=p.y-90;y<=p.y+90;y++)if(!marker.some(box=>meet(filled({x,y}),box)))free.push({x,y,cost:square({x,y},p)});
+   return free.sort((a,b)=>a.cost-b.cost);
+  });
+  let best=Infinity;
+  for(const a of first){if(a.cost+second[0].cost>=best)break;for(const b of second){if(a.cost+b.cost>=best)break;if(!meet(filled(a),filled(b))){best=a.cost+b.cost;break}}}
+  const cost=placePins(chosen,own,points,[]).reduce((sum,pin,i)=>sum+square(pin,points[i]),0);
+  assert.ok(cost<=best+1,`${JSON.stringify(points)}: ${cost} against ${best}`);
+ }
 });
-test('two hanging pins that would collide spread in the order of their real positions',()=>{
- assert.deepEqual(pins([{x:90,y:100},{x:100,y:100}]),[hung(78,127),hung(112,127)]);
- assert.deepEqual(pins([{x:100,y:100},{x:90,y:100}]),[hung(112,127),hung(78,127)],'parking east of fishing');
- assert.deepEqual(pins([{x:80,y:100},{x:130,y:100}]),[hung(80,127),hung(130,127)],'far enough apart to keep their places');
+test('a moved pin knows the direction of its point',()=>{
+ const points=[{x:100,y:180},{x:100,y:100}],[parking,fishing]=placePins(chosen,leaderBoxes(),points,[]);
+ assert.equal(parking.angle,null);
+ assert.equal(fishing.angle,90,'straight down, from the square above the marker');
+ for(const other of [[{x:42,y:30},{x:66,y:45}],[{x:70,y:100},{x:150,y:100}]]){
+  placePins(chosen,leaderBoxes(),other,[]).forEach((pin,i)=>{
+   if(pin.angle===null){assert.deepEqual([pin.x,pin.y],[other[i].x,other[i].y]);return}
+   const x=other[i].x-pin.x,y=other[i].y-(pin.y-14);
+   assert.ok(Math.abs(pin.angle-Math.atan2(y,x)*180/Math.PI)<1e-9,`${pin.angle}`);
+  });
+ }
 });
-test('a hanging pin moves aside from another spot and from a pin on its point',()=>{
- const other:Box={left:105,top:130,right:147,bottom:172};
- assert.deepEqual(pins([{x:100,y:100}],[other]),[hung(82,127)]);
- assert.deepEqual(pins([{x:100,y:100}],[{...other,left:40,right:82}]),[hung(100,127)]);
- assert.deepEqual(pins([{x:100,y:100},{x:122,y:160}]),[hung(91,127),on(122,160)]);
+test('pins of a spot the map has no marker for stay apart',()=>{
+ assert.deepEqual(spots(placePins(null,[],[{x:100,y:180},{x:40,y:100}],[])),[[100,180],[40,100]]);
+ const points=[{x:100,y:100},{x:105,y:108}];
+ assert.equal(broken([],points,placePins(null,[],points,[]),64),'');
 });
-test('a hanging pin keeps its place when nothing nearby is clear',()=>{
- assert.deepEqual(pins([{x:100,y:100}],[{left:0,top:100,right:200,bottom:200}]),[hung(100,127)]);
+test('every spot with both pins keeps the rules from zoom 12 to 18',()=>{
+ const data=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
+ const world=(p:{lat:number;lng:number},zoom:number)=>{const size=256*2**zoom,sin=Math.sin(p.lat*Math.PI/180);return {x:(p.lng+180)/360*size,y:(.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*size}};
+ const both=data.flatMap(spot=>{const parking=supportedPin(spot,'parking'),fishing=supportedPin(spot,'fishing');return parking&&fishing?[{spot,parking,fishing}]:[]});
+ assert.ok(both.length>100,`${both.length} spots have both pins`);
+ for(let zoom=12;zoom<=18;zoom++){
+  const markers=data.map(spot=>({...item(spot.id,0,0,{flagWidth:33}),...world(spot,zoom)}));
+  for(const {spot,parking,fishing} of both){
+   const center=world(spot,zoom),own=footprint({...item(spot.id,0,0,{flagWidth:33,paid:!!spot.paidFishing}),...center},12);
+   const others=markers.filter(m=>m.id!==spot.id&&Math.abs(m.x-center.x)<400&&Math.abs(m.y-center.y)<400).flatMap(m=>footprint(m,0));
+   const points=[world(parking,zoom),world(fishing,zoom)];
+   const why=broken([...own,{left:center.x-25,top:center.y-25,right:center.x+25,bottom:center.y+25}],points,placePins(center,own,points,others),96);
+   if(why)assert.fail(`${spot.id} at zoom ${zoom}: ${why}`);
+  }
+ }
 });
 
 test('a new flag text of the same width, or new filters or stocking options, regroups; a road time does not',()=>{
@@ -206,36 +257,4 @@ test('a new flag text of the same width, or new filters or stocking options, reg
  assert.deepEqual(after(reordered),['a'],'a road time only reorders');
  assert.deepEqual(after([{...items[1],flag:'8d'},items[0]]),['b'],'flag text');
  assert.deepEqual(after(reordered,{...view,filters:'{"state":["OR"]}'}),['b'],'filters or stocking options');
-});
-
-// The square each placed pin fills, as app/globals.css draws it.
-const filled=(pin:{x:number;y:number;below:boolean}):Box=>pin.below?{left:pin.x-16,top:pin.y,right:pin.x+16,bottom:pin.y+32}:{left:pin.x-14,top:pin.y-28,right:pin.x+14,bottom:pin.y};
-const meet=(a:Box,b:Box)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
-test('a hanging fishing pin moves off a parking pin that stays on its point below it',()=>{
- for(const gap of [53,60,70]){
-  const [parking,fishing]=pins([{x:100,y:100+gap},{x:100,y:100}]);
-  assert.deepEqual(parking,on(100,100+gap));
-  assert.ok(!meet(filled(parking),filled(fishing)),`parking ${gap} px below: ${JSON.stringify(fishing)}`);
- }
-});
-test('pins of a spot the map has no marker for stay readable too',()=>{
- assert.deepEqual(placePins(null,[],[{x:100,y:180},{x:40,y:100}],[]),[on(100,180),on(40,100)]);
- const [parking,fishing]=placePins(null,[],[{x:100,y:100},{x:105,y:108}],[]);
- assert.ok(!meet(filled(parking),filled(fishing)),JSON.stringify([parking,fishing]));
-});
-test('wherever the two points are, the pins never overlap and never cover the selected marker',()=>{
- const spots:{x:number;y:number}[]=[];
- for(let x=16;x<=226;x+=6)for(let y=34;y<=208;y+=6)spots.push({x,y});
- for(const [members,flagWidth] of [[0,0],[0,33],[3,33],[12,0]]){
-  const own=leaderBoxes(members,flagWidth),circle={left:75,top:75,right:125,bottom:125},marker=[...own,circle];
-  let bad='';
-  for(const parking of spots){
-   for(const fishing of spots){
-    const [p,f]=placePins(chosen,own,[parking,fishing],[]).map(filled);
-    if(meet(p,f)||marker.some(box=>meet(p,box)||meet(f,box))){bad=JSON.stringify({members,flagWidth,parking,fishing,p,f});break}
-   }
-   if(bad)break;
-  }
-  assert.equal(bad,'');
- }
 });
