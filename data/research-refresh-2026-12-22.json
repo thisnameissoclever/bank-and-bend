@@ -22497,5 +22497,83 @@
         ]
       }
     ]
+  },
+  "permissionFollowUp": {
+    "checkedAt": "2026-12-22",
+    "baselineCommit": "b4125b8",
+    "sharedAvailabilityRevision": 593,
+    "availabilityProposal": "data/availability-proposals-2026-12-25.json",
+    "scope": "Permission to fish at two Metro parks and at the Grays River Covered Bridge. The counts above leave these reviews out. The same change points 81 links from the retiring USGS service to each gauge’s page. No reading was taken again, so those checked dates stay.",
+    "records": [
+      {
+        "id": "gleason-broughton-bank",
+        "name": "Gleason launch and Broughton Beach",
+        "state": "OR",
+        "researchedAt": "2026-12-22",
+        "disposition": "changed",
+        "changedFields": [
+          "accessAudit",
+          "availability",
+          "currentStatus",
+          "fishing",
+          "pinGaps",
+          "researchLog",
+          "scoreReasons",
+          "sources",
+          "unknowns",
+          "walk"
+        ],
+        "activeAtBaseline": false,
+        "effectiveActive": true,
+        "liveOverrideRevision": null,
+        "checks": {
+          "access": "Metro’s code allows fishing only where a park rule names the place. The July 2026 administrative rules name no Metro park, and Metro promotes the adjoining ramp for fishing. No notice bars fishing from the beach.",
+          "waterMargin": {
+            "status": "pass",
+            "feet": 3.34,
+            "required": 2,
+            "validThrough": "2026-12-29"
+          }
+        }
+      },
+      {
+        "id": "chinook-landing-north-beach",
+        "name": "Chinook Landing north beach",
+        "state": "OR",
+        "researchedAt": "2026-12-22",
+        "disposition": "changed",
+        "changedFields": [
+          "accessAudit",
+          "availability",
+          "researchLog",
+          "sources"
+        ],
+        "activeAtBaseline": false,
+        "effectiveActive": false,
+        "liveOverrideRevision": 3,
+        "checks": {
+          "access": "Metro and the state both promote the park for fishing. The Metro rule no longer keeps the spot off. High water on the low beach does."
+        }
+      },
+      {
+        "id": "grays-covered-bridge-north-bank",
+        "name": "Grays River · Covered Bridge north bank",
+        "state": "WA",
+        "researchedAt": "2026-12-22",
+        "disposition": "changed",
+        "changedFields": [
+          "accessAudit",
+          "researchLog",
+          "sources",
+          "unknowns"
+        ],
+        "activeAtBaseline": true,
+        "effectiveActive": true,
+        "liveOverrideRevision": null,
+        "checks": {
+          "access": "The May 2021 visitor guide says land on both sides is open to the public for fishing and that the north end belongs to the Sorenson family."
+        }
+      }
+    ]
   }
 }

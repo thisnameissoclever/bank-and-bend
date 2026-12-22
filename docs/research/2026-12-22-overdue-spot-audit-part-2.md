@@ -240,3 +240,10 @@ The backlog check still listed three spots outside this audit after it was publi
 - **Rainbow Trout Farm:** same status. It opens on weekends only in January and February. Its stocking review found no delivery dates.
 
 The [second availability proposal](../../data/availability-proposals-2026-12-24.json) holds these three records at revision 2, read on December 22 when the global revision was 590. The live site still closes Independence on January 1 until it is applied.
+
+## Permission follow-up
+
+- **Broughton Beach is available again.** Metro’s code allows fishing only where a park rule names the place. No rule names any Metro park, and Metro promotes the ramp beside the beach for fishing. The new fishing point is 3.3 feet above the highest water expected through December 29.
+- **Chinook Landing stays off because of high water.** Permission no longer keeps it off.
+- **The Covered Bridge north bank stays available.** A 2021 visitor guide from the local newspaper also says the private land there is open to the public for fishing.
+- **USGS links:** 81 links now open each gauge’s page, because the service they used [shuts off on February 22, 2027](https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/).
