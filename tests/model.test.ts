@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color,MAX_DRIVE_MINUTES,splitSentences,withoutRepeatedSentences,directionParagraphs,pinRows,gettingToTheWater,statesFishingLicense} from '../lib/model.ts';
+import {pinIsApproximate,supportedPin,DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color,MAX_DRIVE_MINUTES,splitSentences,withoutRepeatedSentences,directionParagraphs,pinRows,gettingToTheWater,statesFishingLicense} from '../lib/model.ts';
 import {stockingSpecies} from '../lib/stocking-view.ts';
 import type {StockingEvent} from '../lib/stocking.ts';
 import {pacificDate,seasonAssessment,validSeasonality,validSeasonalOverride} from '../lib/seasonality.ts';
@@ -276,6 +276,10 @@ test('Getting to the water text shows each sentence once',()=>{
   const all=texts.flatMap(splitSentences).map(x=>x.toLowerCase());
   assert.equal(new Set(all).size,all.length,spot.id);
   assert.ok(texts.join(' ').length<=[spot.walk.description,spot.accessNotes,spot.parking?.notes??'',spot.fishing?.notes??''].join(' ').length,spot.id);
+  const sentences=(source:string[])=>source.flatMap(splitSentences).map(x=>x.toLowerCase().replace(/\s+/g,' '));
+  const shown=sentences(texts),supported=(['parking','fishing'] as const).flatMap(kind=>{const pin=supportedPin(spot,kind);return pin?[{letter:kind==='parking'?'P':'F',pin}]:[]});
+  for(const sentence of sentences([spot.walk.description,spot.accessNotes,...supported.map(x=>x.pin.notes)]))assert.ok(shown.some(x=>x.includes(sentence)),`${spot.id} drops: ${sentence}`);
+  for(const {letter,pin} of supported)if(pinIsApproximate(pin))assert.ok(pins.some(row=>row.letter===letter&&row.approximate),`${spot.id} drops its approximate ${letter} row`);
  }
 });
 
