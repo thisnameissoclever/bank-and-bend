@@ -106,6 +106,9 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .google-pin:focus-visible{outline:3px solid #eef2bc;outline-offset:5px;border-radius:50%}
 .google-pin.fit-marker{width:42px;height:42px}
 .google-pin.access-pin{transform:translate(-50%,-100%)}
+.access-pin.below b{position:relative;z-index:0;width:32px;height:32px;transform:none;background:none;border:0;border-radius:0;box-shadow:none}
+.access-pin.below b::before{content:'';position:absolute;z-index:-1;left:5px;top:5px;width:22px;height:22px;box-sizing:border-box;border:2px solid var(--pine);border-radius:0 5px 5px 5px;background:#17251f;box-shadow:0 2px 4px #0003;transform:rotate(45deg)}
+.access-pin.fishing.below b{background:none}.access-pin.fishing.below b::before{background:var(--pine)}
 .google-pin.current-location-pin,.google-pin.home-pin{width:26px;height:26px;display:grid;place-items:center}
 .google-map-zoom{position:absolute;z-index:500;right:12px;bottom:48px;display:grid;border-radius:5px;overflow:hidden;box-shadow:0 2px 8px #0008}
 .google-map-zoom button{background:#162a22;color:#e6eee3;border:0;width:34px;height:34px;font-size:25px;cursor:pointer}

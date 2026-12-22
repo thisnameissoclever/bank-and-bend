@@ -1,6 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,groupView,PIN_ZOOM,SPLIT_ZOOM,type Box,type MarkerItem} from '../lib/marker-groups.ts';
+import {readFileSync} from 'node:fs';
+import {supportedPin,type Spot} from '../lib/model.ts';
+import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,groupView,placePins,pinsShown,PIN_ZOOM,SPLIT_ZOOM,type Box,type MarkerItem} from '../lib/marker-groups.ts';
 
 const item=(id:string,x:number,y=0,extra:Partial<MarkerItem>={}):MarkerItem=>({id,x,y,flagWidth:0,paid:false,...extra});
 const leaders=(groups:{id:string}[])=>groups.map(g=>g.id);
@@ -49,7 +51,7 @@ test('labels use the singular for one spot',()=>{
  assert.ok(countWidth(12)>countWidth(4));
 });
 test('a road time reorder keeps the same leaders',()=>{
- const group=createGrouper(),view={zoom:9,selectedId:null,sort:'drive',weights:'w'};
+ const group=createGrouper(),view={zoom:9,selectedId:null,sort:'drive',weights:'w',filters:'f'};
  const first=group([item('a',0),item('b',20)],view);
  assert.deepEqual(leaders(first),['a']);
  assert.deepEqual(leaders(group([item('b',20),item('a',0)],view)),['a'],'reorder alone');
@@ -62,7 +64,7 @@ test('a road time reorder keeps the same leaders',()=>{
  }
 });
 test('a changed set of spots or flag width regroups',()=>{
- const group=createGrouper(),view={zoom:9,selectedId:null,sort:'recent',weights:'w'};
+ const group=createGrouper(),view={zoom:9,selectedId:null,sort:'recent',weights:'w',filters:'f'};
  group([item('a',0),item('b',70)],view);
  assert.equal(group([item('a',0,0,{flagWidth:40}),item('b',70)],view).length,1);
  assert.equal(group([item('b',70)],view).length,1);
@@ -143,4 +145,52 @@ test('+N from zoom 15 always raises the zoom, and never past 18',()=>{
  }
  assert.deepEqual(groupView([item('a',0),item('m',30)],{...options,zoom:15}),{zoom:17,x:0,y:0});
 });
-test('parking and fishing pins start at zoom 13',()=>{assert.equal(PIN_ZOOM,13)});
+test('parking and fishing pins show from zoom 12, past where a list selection lands',()=>{
+ assert.deepEqual([9,11,11.5,12,12.5,16].map(pinsShown),[false,false,false,true,true,true]);
+});
+test('“Inspect parking & bank on satellite” keeps both pins on a phone map for every spot that has them',()=>{
+ const data=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
+ const world=(p:{lat:number;lng:number})=>{const size=256*2**12,sin=Math.sin(p.lat*Math.PI/180);return {x:(p.lng+180)/360*size,y:(.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*size}};
+ let checked=0;
+ for(const spot of data){
+  const parking=supportedPin(spot,'parking'),fishing=supportedPin(spot,'fishing');if(!parking||!fishing)continue;checked++;
+  // The same fit both maps make: 95 px of padding, half zoom steps on Leaflet and whole ones on Google.
+  for(const snap of [.5,1]){
+   const {zoom}=fitView([world(parking),world(fishing)],{zoom:12,width:390,height:780,padding:{top:95,right:95,bottom:95,left:95},snap,maxZoom:18});
+   assert.ok(pinsShown(zoom),`${spot.id} fits at ${zoom}`);
+  }
+ }
+ assert.ok(checked>100,`${checked} spots have both pins`);
+});
+
+const chosen={x:100,y:100,flagWidth:33};
+test('a pin clear of the selected marker stays on its point',()=>{
+ assert.deepEqual(placePins(chosen,[{x:100,y:180},{x:40,y:100}],[]),[{x:100,y:180,below:false},{x:40,y:100,below:false}]);
+});
+test('a pin under the circle or the flag hangs just below the marker, tip up',()=>{
+ for(const point of [{x:100,y:100},{x:118,y:84},{x:145,y:100}])assert.deepEqual(placePins(chosen,[point],[]),[{x:100,y:127,below:true}]);
+ assert.deepEqual(placePins({...chosen,flagWidth:0},[{x:145,y:100}],[]),[{x:145,y:100,below:false}]);
+});
+test('two pins under the marker hang side by side, parking first',()=>{
+ assert.deepEqual(placePins(chosen,[{x:90,y:100},{x:100,y:100}],[]),[{x:83,y:127,below:true},{x:117,y:127,below:true}]);
+});
+test('a hanging pin moves aside from another spot and from a pin on its point',()=>{
+ const other:Box={left:95,top:130,right:137,bottom:172};
+ assert.deepEqual(placePins({...chosen,flagWidth:0},[{x:100,y:100}],[{...other,left:105,right:147}]),[{x:82,y:127,below:true}]);
+ assert.deepEqual(placePins({...chosen,flagWidth:0},[{x:100,y:100}],[{...other,left:40,right:82}]),[{x:100,y:127,below:true}]);
+ const [hanging,exact]=placePins({...chosen,flagWidth:0},[{x:100,y:100},{x:122,y:160}],[]);
+ assert.deepEqual([hanging,exact],[{x:82,y:127,below:true},{x:122,y:160,below:false}]);
+});
+test('a hanging pin stays centered when no nearby place is clear',()=>{
+ assert.deepEqual(placePins(chosen,[{x:100,y:100}],[{left:0,top:100,right:200,bottom:200}]),[{x:100,y:127,below:true}]);
+});
+
+test('a new flag text of the same width, or new filters or stocking options, regroups; a road time does not',()=>{
+ const view={zoom:9,selectedId:null,sort:'drive',weights:'w',filters:'{"state":["WA"]}'};
+ const items=[item('a',0,0,{flagWidth:33,flag:'7d'}),item('b',20,0,{flagWidth:33,flag:'9d'})];
+ const reordered=[items[1],items[0]];
+ const after=(next:MarkerItem[],context=view)=>{const group=createGrouper();group(items,view);return leaders(group(next,context))};
+ assert.deepEqual(after(reordered),['a'],'a road time only reorders');
+ assert.deepEqual(after([{...items[1],flag:'8d'},items[0]]),['b'],'flag text');
+ assert.deepEqual(after(reordered,{...view,filters:'{"state":["OR"]}'}),['b'],'filters or stocking options');
+});

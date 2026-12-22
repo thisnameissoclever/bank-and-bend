@@ -64,6 +64,10 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[SOURCES]](SOURCES.md): gives the request for the USGS Water Data API, which replaces `waterservices.usgs.gov`. `scripts/check-water-levels.ts` now reads it.
 - [[METHODOLOGY]](METHODOLOGY.md): a gauge whose newest reading is more than 36 hours old has no reading.
 
+## 2026-12-22: Map pins and grouping rules
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): parking and fishing pins show from zoom 12 and hang below the selected marker when they would sit under it. Filters and stocking options now regroup markers, and the side detail panel counts as a control a fit avoids.
+
 ## 2026-12-22: overlapping plan windows
 
 - [[STOCKING]](STOCKING.md): Later plans can include a window that is already running, which reads "Now through" its last day.

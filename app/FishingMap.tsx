@@ -22,11 +22,15 @@ export function createFlagMeasure(){
   clear(){widths.clear()},
  };
 }
-/** Everything drawn over the map that a fit keeps markers clear of, measured in map pixels. */
+/**
+ * Everything drawn over the map that a fit keeps markers clear of, measured in map pixels. That includes the side
+ * detail panel where it covers the map. The phone's bottom sheet is left out.
+ */
 const OBSTACLES='.map-top > *, .map-legend, .map-tools, .leaflet-control-zoom, .google-map-zoom, .leaflet-control-scale, .leaflet-control-attribution, .gm-style-cc';
 export function mapObstacles(container:HTMLElement){
  const area=container.getBoundingClientRect();
- return [...container.closest('.map-area')?.querySelectorAll(OBSTACLES)??[]].map(element=>element.getBoundingClientRect()).filter(box=>box.width&&box.height)
+ const panel=matchMedia('(min-width:761px)').matches?container.closest('.workspace')?.querySelector('.detail-panel[role="region"]'):null;
+ return [...container.closest('.map-area')?.querySelectorAll(OBSTACLES)??[],...panel?[panel]:[]].map(element=>element.getBoundingClientRect()).filter(box=>box.width&&box.height)
   .map(box=>({left:box.left-area.left,top:box.top-area.top,right:box.right-area.left,bottom:box.bottom-area.top}));
 }
 export default function FishingMap(props:FishingMapProps){

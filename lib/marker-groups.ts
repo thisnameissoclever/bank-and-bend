@@ -1,6 +1,6 @@
 // Screen-space grouping for map markers, shared by the Leaflet and Google maps. No DOM here.
 // Items arrive in list order, so the spot the list ranks first is the one a group shows.
-export type MarkerItem={id:string;x:number;y:number;flagWidth:number;paid:boolean};
+export type MarkerItem={id:string;x:number;y:number;flagWidth:number;paid:boolean;flag?:string};
 export type MarkerGroup={id:string;memberIds:string[]};
 export type Point={x:number;y:number};
 export type Padding={top:number;right:number;bottom:number;left:number};
@@ -11,8 +11,31 @@ export type FitView={zoom:number;x:number;y:number};
 export const SPLIT_ZOOM=18;
 /** The closest zoom a fit of a group's spots chooses. */
 export const GROUP_FIT_ZOOM=15;
-/** Parking and fishing pins show from this zoom, so they never cover a selected marker's score farther out. */
-export const PIN_ZOOM=13;
+/** Parking and fishing pins show from this zoom. A list selection lands at 11, and Inspect parking & bank at 12 or closer. */
+export const PIN_ZOOM=12;
+export const pinsShown=(zoom:number)=>zoom>=PIN_ZOOM;
+
+/** A parking or fishing pin. On its point, x and y are that point with the tip down. Below a marker, they are its upward tip. */
+export type PinPlace={x:number;y:number;below:boolean};
+// The selected marker's circle is drawn 1.2 times its size. A hanging pin is 32 px square with its tip just under it.
+const SELECTED_RADIUS=25,HANG=27,HANGING=32;
+
+/**
+ * Where the selected spot's pins go. A pin whose point is under the marker's circle or flag hangs just below
+ * the marker, and two such pins hang side by side. They shift aside when that keeps another marker or pin readable.
+ */
+export function placePins(marker:Point&{flagWidth:number},points:Point[],others:Box[]):PinPlace[]{
+ const {x,y,flagWidth}=marker;
+ const under=(p:Point)=>Math.hypot(p.x-x,p.y-y)<=SELECTED_RADIUS||flagWidth>0&&p.x>=x+14&&p.x<=x+14+flagWidth&&Math.abs(p.y-y)<=12;
+ const hanging=points.filter(under).length,top=y+HANG;
+ // A pin that stays on its point takes 28 px above it.
+ const blocked=[...others,...points.filter(p=>!under(p)).map(p=>({left:p.x-14,top:p.y-28,right:p.x+14,bottom:p.y}))];
+ const spread=hanging>1?[-17,17]:[0];
+ const covered=(shift:number)=>spread.reduce((sum,dx)=>{const center=x+shift+dx;return sum+blocked.filter(b=>overlaps([{left:center-HANGING/2,top,right:center+HANGING/2,bottom:top+HANGING}],[b],0)).length},0);
+ const shift=[0,-18,18].reduce((best,next)=>covered(next)<covered(best)?next:best);
+ let used=0;
+ return points.map(p=>under(p)?{x:x+shift+spread[used++],y:top,below:true}:{x:p.x,y:p.y,below:false});
+}
 
 export const countWidth=(count:number)=>30+7.5*String(count).length;
 /** Where the +N tab starts, right of the marker's center. It is tucked 12 px under the flag, or under the circle. */
@@ -53,15 +76,15 @@ export function groupMarkers(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{
  return leaders.map(l=>({id:l.item.id,memberIds:l.members}));
 }
 
-export type GroupContext={zoom:number;selectedId:string|null;sort:string;weights:string};
+export type GroupContext={zoom:number;selectedId:string|null;sort:string;weights:string;filters:string};
 /**
- * Keeps the last grouping until the zoom, the set of spots, a flag or badge width, the selection,
- * the sort choice, or the weights change. A reorder alone, such as an arriving road time, and a pan keep the same leaders.
+ * Keeps the last grouping until the zoom, the set of spots, a flag or badge, the selection, the sort choice,
+ * the filters or stocking options, or the weights change. A reorder alone, such as an arriving road time, and a pan keep the same leaders.
  */
 export function createGrouper(){
  let last='',groups:MarkerGroup[]=[];
  return (items:MarkerItem[],context:GroupContext):MarkerGroup[]=>{
-  const next=JSON.stringify([context.zoom,context.selectedId,context.sort,context.weights,items.map(i=>`${i.id}:${i.flagWidth}:${Number(i.paid)}`).sort()]);
+  const next=JSON.stringify([context.zoom,context.selectedId,context.sort,context.weights,context.filters,items.map(i=>`${i.id}:${i.flag??''}:${i.flagWidth}:${Number(i.paid)}`).sort()]);
   if(next!==last){last=next;groups=groupMarkers(items,{selectedId:context.selectedId,zoom:context.zoom});}
   return groups;
  };
