@@ -22503,7 +22503,7 @@
     "baselineCommit": "b4125b8",
     "sharedAvailabilityRevision": 593,
     "availabilityProposal": "data/availability-proposals-2026-12-25.json",
-    "scope": "Permission to fish at three Metro sites and at the Grays River Covered Bridge. The counts above leave these reviews out. The same change points 81 links from the retiring USGS service to each gauge’s page. No reading was taken again, so those checked dates stay. The other spots kept off over permission were reread under the same rule. Each has another obstacle, such as private land or no confirmed bank, so none changed.",
+    "scope": "Permission to fish at three Metro sites, the Grays River Covered Bridge, and Lower Millennium on Oswego Lake. The counts above leave these reviews out. The same change points 81 links from the retiring USGS service to each gauge’s page. No reading was taken again, so those checked dates stay. The other spots kept off over permission were reread under the same rule. Each has another obstacle, such as private land or no confirmed bank, so none changed.",
     "records": [
       {
         "id": "gleason-broughton-bank",
@@ -22598,6 +22598,38 @@
         "liveOverrideRevision": null,
         "checks": {
           "access": "Metro bans fishing beside the launch and from the dock. No other open public bank is confirmed at the ramp."
+        }
+      },
+      {
+        "id": "or-oswego-bank",
+        "name": "Oswego Lake Lower Millennium steps",
+        "state": "OR",
+        "researchedAt": "2026-12-22",
+        "disposition": "changed",
+        "changedFields": [
+          "accessAudit",
+          "accessNotes",
+          "availability",
+          "currentStatus",
+          "description",
+          "fishing",
+          "fishingBackground",
+          "parking",
+          "pinGaps",
+          "researchLog",
+          "scoreReasons",
+          "scores",
+          "sources",
+          "unknowns",
+          "visualVerification",
+          "walk"
+        ],
+        "activeAtBaseline": false,
+        "effectiveActive": false,
+        "liveOverrideRevision": null,
+        "checks": {
+          "access": "City rules bar fishing only where signs say so. The city counted 253 people fishing here in summer 2025, and police sent anglers here in June 2026. The city’s parking map shows a 24-hour lot across State Street.",
+          "waterLevel": "The lake has been 10 feet below its regular level since October 23. Refilling starts January 1 and should finish by April."
         }
       }
     ]

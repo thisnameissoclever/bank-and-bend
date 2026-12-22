@@ -50,4 +50,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 ## 2026-12-22: permission on public land
 
-- [[METHODOLOGY]](METHODOLOGY.md): bank fishing on public land counts as allowed when a search of the manager’s rules, notices, and pages finds nothing against it. A general rule that limits fishing to designated places does not turn a spot off when the manager promotes that site for fishing.
+- [[METHODOLOGY]](METHODOLOGY.md): bank fishing on public land counts as allowed when a search of the manager’s rules, notices, and pages finds nothing against it. A general rule that limits fishing to designated places does not turn a spot off when the manager promotes that site, or the one beside it, for fishing and no notice bars it.

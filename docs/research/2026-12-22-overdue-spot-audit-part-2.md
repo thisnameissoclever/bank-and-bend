@@ -13,6 +13,7 @@
 - [Sources that could not be read](#sources-that-could-not-be-read)
 - [Shared availability proposal](#shared-availability-proposal)
 - [Three later status reviews](#three-later-status-reviews)
+- [Permission follow-up](#permission-follow-up)
 
 ## Scope
 
@@ -204,7 +205,7 @@ The other 156 are unavailable:
 - **Ground above high water:** the 23 spots on this list that the [high-water check](#high-water-check) turned off.
 - **Low lake:** Hagg Lake at Sain Creek, the Dam Overlook, and the Elks area, and the Taidnapam North trail on Riffe Lake.
 - **Club properties:** the member entrance, parking, and permitted bank are unknown at eight Oregon Fishing Club properties: Hartland Lake, the Clackamas, Eagle Creek #3, the Molalla, the Pudding, Twin Oaks Pond, Erickson Lakes and Pond, and Big Creek.
-- **Permission or terms from an operator or owner:** Felida Moorage, Red Barn, Camp Kalama, Mahaffey's, Lake Mayfield Resort, Columbus Park, Salmon Shores, Black Lake Grocery, Riverbend on the Nisqually, West Sunny Sands, Indian Springs, Zeek Creek, Coal Creek Slough, Beacon Rock moorage, Bingen Marina Park, Herman Creek, Sauvie Island ferry ramp, Broughton Beach, Sportcraft Landing, Boones Ferry Landing, Lower Millennium on Oswego Lake, and Cook Park.
+- **Permission or terms from an operator or owner:** Felida Moorage, Red Barn, Camp Kalama, Mahaffey's, Lake Mayfield Resort, Columbus Park, Salmon Shores, Black Lake Grocery, Riverbend on the Nisqually, West Sunny Sands, Indian Springs, Zeek Creek, Coal Creek Slough, Beacon Rock moorage, Bingen Marina Park, Herman Creek, Sauvie Island ferry ramp, Broughton Beach, Sportcraft Landing, Boones Ferry Landing, Lower Millennium on Oswego Lake, and Cook Park. The [permission follow-up](#permission-follow-up) settles permission for Broughton Beach and Lower Millennium.
 - **Legal parking:** Hog Island, Toledo First Street, Prichard's, Schaefer County Park, Satterlund, Ahlberg Park, Greenleaf Lake, the Drano Lake and Wind River county launches, Revenue Bridge, the two Memaloose banks and the Riverside Trail beach on the upper Clackamas, Good's Bridge, Oak Grove, Timber Road bridge, Pittsburg, Big Eddy on the Nehalem, and the Columbia Slough launches at Columbia Boulevard, Airport Way, Simpson Street, and the headwaters.
 - **Public access:** Olequa Crossing, Avery Park, The Dalles Dam north shore, and Skamokawa Creek at Vista Park.
 - **A route to dry, open bank:** Vancouver Lake south launch, the Salmon Creek greenway, Kalama Falls Hatchery, Lions Pride Park, Abernathy Creek, Oakville, Fort Borst at the Chehalis, the Discovery Trail, Wilbur Parkins Park, Gate Road on the Black River, Kenneydell Park, Chambers Lake, Lake St. Clair east, the Lake Lawrence county shore, the Offutt Lake state ramp, upper Elochoman, the Deep River Oneida site, two Brooks Slough sites, Ashes Lake, three Klickitat banks, Big Cedars, Mirror Pond, Tucker Park, the Cedar Creek mouth, Oxbow's Coho shore, Tualatin Community Park, the Stark Street ramp, Scaponia Park, Smith and Bybee, and three Sauvie Island lakes.
@@ -247,4 +248,5 @@ The [second availability proposal](../../data/availability-proposals-2026-12-24.
 - **Chinook Landing stays off because of high water.** Metro lists the park among its ramps for fishing access.
 - **The Sauvie Island ferry ramp stays off.** Metro bans fishing beside the launch and from the dock, and no other public place to fish is confirmed there.
 - **The Covered Bridge north bank stays available.** A 2021 visitor guide from the local newspaper also says the private land there is open to the public for fishing.
+- **Lower Millennium on Oswego Lake stays off because the lake is low.** Fishing from its steps is allowed: the city [counted 253 people fishing there](https://www.ci.oswego.or.us/sites/default/files/fileattachments/10.21.2025%20-%20Report%20on%20Lake%20Access%20at%20Lower%20Millennium%20Plaza%20Park%20for%20Summer%202025.pdf) in summer 2025. The lake was [lowered 10 feet for repairs](https://lakeoswegoreview.com/2026/11/09/what-goes-down-during-the-oswego-lake-drawdown) and should be full again by April.
 - **USGS links:** 81 links now open each gauge’s page, because the service they used [shuts off on February 22, 2027](https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/).

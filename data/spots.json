@@ -96955,7 +96955,9 @@
         "https://www.oregonmetro.gov/parks-and-cemeteries/boat-ramps",
         "https://ecode360.com/49319860",
         "https://myodfw.com/articles/regulation-updates",
-        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://www.oregonmetro.gov/sites/default/files/2026-12/metro-administrative-rules-complete-20260716.pdf",
+        "https://water.noaa.gov/gauges/bono3"
       ]
     },
     "waterQuality": {
@@ -137456,25 +137458,25 @@
       "crappie",
       "perch"
     ],
-    "description": "Concrete platforms at Lower Millennium Plaza Park are the public entry to Oswego Lake. Permission to cast from them is not confirmed.",
+    "description": "Concrete steps at Lower Millennium Plaza Park are the only public bank on Oswego Lake. Crappie and yellow perch live in the lake.",
     "scores": {
       "seclusion": 2,
       "bankQuantity": 3,
-      "bankQuality": null,
-      "accessEase": null,
+      "bankQuality": 7,
+      "accessEase": 8,
       "waterManageability": 10,
       "scenery": 8,
-      "evidence": 7,
+      "evidence": 8,
       "seasonalProspects": null
     },
     "scoreReasons": {
       "seclusion": "Judgment: The Lower Millennium platforms form part of an open downtown lakefront used by pedestrians and visitors. The public steps and neighboring marina offer direct sightlines to an angler, and the limited platform area provides little separation.",
       "bankQuantity": "Public frontage is limited to the small platforms. Private docks and shore surround them.",
-      "bankQuality": "No rating until fishing from the platforms is confirmed.",
-      "accessEase": "No rating until fishing from the platforms is confirmed.",
+      "bankQuality": "The steps give firm footing and an open cast over still water. People walking behind you limit the backcast.",
+      "accessEase": "The city lot is across State Street, with a marked crosswalk to the plaza. The last few steps go down to the water.",
       "waterManageability": "The protected lake basin is still, suitable for a float and small warmwater lures.",
       "scenery": "Wooded water, natural shore and river or lake views make this especially attractive.",
-      "evidence": "City pages confirm public entry to the water. They do not confirm fishing from the platforms.",
+      "evidence": "City records confirm people fish from the steps. Catches from them are not documented.",
       "seasonalProspects": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable."
     },
     "sources": [
@@ -137840,27 +137842,103 @@
         "kind": "rules",
         "supports": "Fishing is prohibited in city parks where signs are posted.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "city-access-report-20261222",
+        "title": "City report on lake access, summer 2025",
+        "url": "https://www.ci.oswego.or.us/sites/default/files/fileattachments/10.21.2025%20-%20Report%20on%20Lake%20Access%20at%20Lower%20Millennium%20Plaza%20Park%20for%20Summer%202025.pdf",
+        "supports": "The city’s park ranger counted 253 people fishing at Lower Millennium Plaza Park from May 26 to October 12, 2025.",
+        "checkedAt": "2026-12-22",
+        "publishedAt": "2025-10-21",
+        "kind": "manager"
+      },
+      {
+        "id": "police-log-20261222",
+        "title": "Lake Oswego Review police log",
+        "url": "https://lakeoswegoreview.com/2026/07/09/lake-oswego-police-log-an-unusual-dominoes-delivery-a-dad-throwing-shoes-at-people-and-more",
+        "supports": "On June 29, 2026, police told young people fishing at the North Shore Bridge to move to Millennium Plaza Park.",
+        "checkedAt": "2026-12-22",
+        "publishedAt": "2026-07-09",
+        "kind": "local news"
+      },
+      {
+        "id": "drawdown-20261222",
+        "title": "Lake Oswego Review on the Oswego Lake drawdown",
+        "url": "https://lakeoswegoreview.com/2026/11/09/what-goes-down-during-the-oswego-lake-drawdown",
+        "supports": "The lake has been 10 feet below its regular level since October 23. It starts refilling on January 1 and should be back to its regular level by April.",
+        "checkedAt": "2026-12-22",
+        "publishedAt": "2026-11-09",
+        "kind": "local news"
+      },
+      {
+        "id": "drawdown-city-20261222",
+        "title": "City page on the 2026 drawdown",
+        "url": "https://www.ci.oswego.or.us/building/2026-oswego-lake-draw-down",
+        "supports": "The drawdown began October 1, 2026. Refilling with rainwater begins January 1, 2027.",
+        "checkedAt": "2026-12-22",
+        "kind": "manager"
+      },
+      {
+        "id": "parking-map-20261222",
+        "title": "Lake Oswego downtown parking map",
+        "url": "https://www.ci.oswego.or.us/sites/default/files/Downtown_Parking_0.pdf",
+        "supports": "The city lot on Foothills Road, across State Street from the plaza, allows 24-hour parking.",
+        "checkedAt": "2026-12-22",
+        "publishedAt": "2022-04-28",
+        "kind": "manager map"
+      },
+      {
+        "id": "aerial-20261222",
+        "title": "Esri image of the plaza and the Foothills Road lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13654896.10,5687441.26,-13654736.10,5687601.26&bboxSR=3857&imageSR=3857&size=1000,1000&format=jpg&f=image",
+        "supports": "Wide concrete steps run along the plaza’s southwest edge at the water. The lot is across State Street, and a marked crosswalk is at the south end of the plaza. Image captured March 22, 2026, before the drawdown.",
+        "checkedAt": "2026-12-22",
+        "kind": "aerial"
       }
     ],
-    "parking": null,
-    "fishing": null,
+    "parking": {
+      "lat": 45.41782,
+      "lng": -122.66296,
+      "label": "Foothills Road city lot",
+      "confidence": "Matched to the city parking map and aerial imagery",
+      "notes": "The city’s 2022 map shows 24-hour parking here. Check the posted limit.",
+      "sourceIds": [
+        "parking-map-20261222",
+        "aerial-20261222"
+      ]
+    },
+    "fishing": {
+      "lat": 45.41761,
+      "lng": -122.66377,
+      "label": "Lower Millennium steps",
+      "confidence": "Supported by city records and aerial imagery",
+      "notes": "Concrete steps at the water’s edge. Swimmers and paddlers use them too.",
+      "sourceIds": [
+        "aerial-20261222",
+        "city-access-report-20261222",
+        "manager-20261221"
+      ]
+    },
     "visualVerification": {
       "status": "checked",
       "method": "Esri satellite imagery, manager access descriptions and public-land mapping",
-      "notes": "Lower Millennium Plaza is a paved square between the railway and State Street, at the northeast corner of the lake. Concrete edges meet the water on its southwest side. A building and private docks are next to it.",
+      "notes": "Wide concrete steps run along the plaza’s southwest edge at the water. The city lot is across State Street, and a marked crosswalk is at the south end of the plaza. The image is from March 2026, before the lake was lowered.",
       "sourceIds": [
-        "aerial-20261221"
+        "aerial-20261222"
       ]
     },
     "walk": {
-      "minutes": null,
-      "description": "The plaza is beside State Street. Check the signs before you fish."
+      "minutes": [
+        2,
+        4
+      ],
+      "description": "Cross State Street at the marked crosswalk south of the lot. The plaza is on the other side, and the steps are at its southwest edge."
     },
-    "accessNotes": "Check the signs at Lower Millennium Plaza or ask Lake Oswego Parks & Recreation whether fishing is allowed.",
+    "accessNotes": "Park in the city lot on Foothills Road and cross State Street at the marked crosswalk. The city opens the steps from one hour before sunrise to one hour after sunset. Do not leave gear unattended.",
     "currentStatus": {
-      "label": "Fishing permission not confirmed",
-      "summary": "The city opens these platforms for swimming and paddling. Whether posted signs allow fishing is not confirmed.",
-      "checkedAt": "2026-12-21"
+      "label": "Lake lowered until spring",
+      "summary": "The lake is 10 feet below its regular level. It starts refilling on January 1 and should be full by April.",
+      "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Keep up to five bass a day, with no more than three over 15 inches. Bluegill, crappie, and other panfish have no daily limit. An Oregon license is required.",
     "seasonNotes": "Spring and fall can draw crappie into reachable cover and support useful bank fishing. Winter schools often hold deeper, which can limit shore reach. These moderate monthly judgments use the established local fishery and species behavior; the actual bank depth, fish size and current catch rate remain variable.",
@@ -137870,7 +137948,7 @@
       "notes": ""
     },
     "unknowns": [
-      "Whether posted signs allow fishing from the platforms.",
+      "Whether the water reaches the steps before the lake is full.",
       "Where an angler can stand clear of swimmers and boats."
     ],
     "researchLog": [
@@ -137895,7 +137973,8 @@
       "2026-12-12: The city’s 2025 report counted 253 fishing entries into the lake. Shore casting from the entrance platforms still needs confirmation.",
       "2026-12-12: OHA lifted the Oswego Lake cyanobacteria precaution on November 23. OHA recommends up to two bass meals per month for children under six and anyone who is pregnant, may become pregnant, or is nursing, and up to six for everyone else.",
       "2026-12-16 stocking review: Rechecked Oswego Lake across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
-      "2026-12-21: The city lists the plaza for swimming and paddling, and its rules let signs prohibit fishing. Permission to cast from the platforms is still not confirmed."
+      "2026-12-21: The city lists the plaza for swimming and paddling, and its rules let signs prohibit fishing. Permission to cast from the platforms is still not confirmed.",
+      "2026-12-22: Fishing from the steps is allowed. The city’s ranger counted 253 people fishing there in summer 2025, and police sent anglers there in June 2026. The spot stays off because the lake is 10 feet low until it refills, which should finish by April. Parking and fishing points now come from the city’s parking map and the March 2026 aerial."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -137938,32 +138017,38 @@
     },
     "availability": {
       "active": false,
-      "reason": "The city opens Lower Millennium Plaza Park for swimming and paddling, and its rules let posted signs prohibit fishing. Whether signs allow casting from the platforms needs to be checked on site or with Lake Oswego Parks & Recreation.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-02-15",
+      "reason": "The lake has been lowered 10 feet for repairs, so the water is well below the steps. It starts refilling on January 1 and should be back to its regular level by April. Fishing from the steps is allowed when the lake is full.",
+      "checkedAt": "2026-12-22",
+      "nextReviewAt": "2027-03-15",
       "sourceUrls": [
-        "https://www.ci.oswego.or.us/citymanager/oswego-lake",
+        "https://lakeoswegoreview.com/2026/11/09/what-goes-down-during-the-oswego-lake-drawdown",
+        "https://www.ci.oswego.or.us/building/2026-oswego-lake-draw-down",
+        "https://www.ci.oswego.or.us/sites/default/files/fileattachments/10.21.2025%20-%20Report%20on%20Lake%20Access%20at%20Lower%20Millennium%20Plaza%20Park%20for%20Summer%202025.pdf",
         "https://www.ci.oswego.or.us/parksrec/parks-rules",
-        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13655022.90,5687350.28,-13654709.48,5687663.70&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image"
+        "https://lakeoswegoreview.com/2026/07/09/lake-oswego-police-log-an-unusual-dominoes-delivery-a-dad-throwing-shoes-at-people-and-more"
       ]
     },
     "checkedAt": "2026-10-27",
     "accessAudit": {
-      "status": "unresolved",
-      "checkedAt": "2026-12-21",
-      "summary": "The city opens the plaza for swimming and paddling, but permission to fish from its platforms is not confirmed.",
-      "parkingVerified": false,
-      "fishingVerified": false,
-      "routeVerified": false,
+      "status": "supported",
+      "checkedAt": "2026-12-22",
+      "summary": "The city lets the public fish from these steps, and a city lot is across State Street. The steps are out of use for fishing while the lake is lowered.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
       "sourceIds": [
-        "aerial-20261221",
+        "aerial-20261222",
         "manager-20261221",
-        "city-park-rules-20261221"
+        "city-park-rules-20261221",
+        "city-access-report-20261222",
+        "police-log-20261222",
+        "parking-map-20261222",
+        "drawdown-20261222"
       ],
       "findings": [
-        "The public may enter the lake from one hour before sunrise to one hour after sunset.",
-        "City rules prohibit fishing where signs are posted."
+        "City rules prohibit fishing only where signs say so. The city’s ranger counted 253 people fishing here in summer 2025.",
+        "In June 2026, police sent people fishing elsewhere on the lake to Millennium Plaza Park.",
+        "The lake has been 10 feet low since October 23, 2026."
       ]
     },
     "privacyReview": {
@@ -137977,11 +138062,7 @@
       "physicalSpaceScore": 4,
       "physicalSpaceReason": "Small platforms put everyone close together."
     },
-    "fishingBackground": "City planning material documents crappie and yellow perch in Oswego Lake, and a dated angler report supports crappie catches from a boat. Public platform access is new, so its bank success is less established.",
-    "pinGaps": {
-      "parking": "Public parking is available downtown. No space has been mapped for this spot.",
-      "fishing": "The city names the platforms for entering the water. A place to cast has not been confirmed."
-    },
+    "fishingBackground": "City planning material documents crappie and yellow perch in Oswego Lake. The city counted 253 people fishing from these steps in summer 2025, but not what they caught.",
     "stocking": {
       "waterbody": "Oswego Lake",
       "status": "no-record",
