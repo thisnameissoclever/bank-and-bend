@@ -119676,10 +119676,11 @@
     },
     "visualVerification": {
       "status": "checked",
-      "method": "Esri satellite imagery, manager access descriptions and public-land mapping",
+      "method": "Esri satellite imagery from July 13, 2025, USGS NAIP imagery from July 11, 2022, manager access descriptions and public-land mapping",
       "notes": "The park has a paved lot on the north shore, two boat docks beside the ramp, and a small platform over the water just west of it.",
       "sourceIds": [
-        "aerial-20261221"
+        "aerial-20261221",
+        "aerial-naip-20220711"
       ]
     },
     "walk": {
@@ -119795,7 +119796,8 @@
     "privacyReview": {
       "checkedAt": "2026-12-21",
       "sourceIds": [
-        "aerial-20261221"
+        "aerial-20261221",
+        "aerial-naip-20220711"
       ],
       "limitations": [
         "Privacy is a layout-based estimate. Visitor use, water level and seasonal vegetation can change sightlines."
