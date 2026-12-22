@@ -51,6 +51,11 @@
             "change": "reason wording"
           },
           {
+            "spotId": "lacamas-lake-heritage-park",
+            "expectedRevision": 7,
+            "change": "reason wording and refill timing"
+          },
+          {
             "spotId": "mayfield-lake-park-bank",
             "expectedRevision": 1,
             "change": "reason wording"
@@ -61,9 +66,9 @@
             "change": "reason wording"
           }
         ],
-        "note": "These three spots have saved shared records, so their reworded data/spots.json reasons reach visitors only after the proposal is applied. Each record keeps the saved active state, dates, closure start, and sources and changes only the reason. The file's other 66 records were applied earlier and match the live records. The file's top-level applied value is false while the 3 are pending. They stay in this file because the apply script accepts one dated file name per day.",
-        "formatCheck": "validateAvailabilityProposal accepted all 69 records against data/spots.json. A dry run of processAvailabilityProposal against the public /api/availability snapshot read on 2026-12-21 (global revision 418) found 66 identical records and 3 that would write at the expected revisions.",
-        "overrideCheck": "Of the 13 spots whose availability reason this update rewrites, only these three have saved shared records. The ten Willamette and Multnomah Channel spots below have none, so data/spots.json governs them."
+        "note": "These four spots have saved shared records, so their reworded data/spots.json reasons reach visitors only after the proposal is applied. Each record keeps the saved active state, dates, closure start, and sources and changes only the reason. The Lacamas reason also adds the refill timing from the City of Camas drawdown notice. The file's other 66 records were applied earlier and match the live records. The file's top-level applied value is false while the 4 are pending. They stay in this file because the apply script accepts one dated file name per day.",
+        "formatCheck": "validateAvailabilityProposal accepted all 70 records against data/spots.json. A dry run of processAvailabilityProposal against the public /api/availability snapshot read on 2026-12-21 (global revision 418) found 66 identical records and 4 that would write at the expected revisions.",
+        "overrideCheck": "Of the 14 spots whose availability reason this update rewrites, only these four have saved shared records. The ten Willamette and Multnomah Channel spots have none, so data/spots.json governs them."
       }
     ],
     "sourceRecordChanges": {
@@ -198,13 +203,16 @@
     "visitorWording": {
       "fieldsRewritten": 158,
       "rule": "Visitor-facing spot text no longer refers to this record, this entry, or this listing. Research log lines are dated history and keep their wording. References to an agency record, such as OHA's Foster Lake record, stay.",
-      "dranoRuleCheck": "WAC 220-312-030 opens Drano Lake salmon March 16 through December 31. The prospects rationale says salmon cannot be kept in January, February, or the first half of March. The retention notes now cover every period in the rule: hatchery steelhead from January 1 through March 15, the March 16 to June 30, July, August to October, and November to December limits, the steelhead closures in July through October, the Wednesday and October Tuesday-to-Wednesday closures, the night closure, and the anti-snagging rule. The 12-inch salmon minimum comes from the statewide freshwater rule, WAC 220-313-010, and the 2026-2027 WDFW pamphlet repeats it for each Drano salmon period. The notes also give the statewide adult lengths, the rule to stop fishing for salmon after keeping the adult part of the daily limit, and the 20-inch hatchery steelhead minimum from WAC 220-310-090.",
+      "dranoRuleCheck": "WAC 220-312-030 opens Drano Lake salmon March 16 through December 31. The prospects rationale says salmon cannot be kept in January, February, or the first half of March. The retention notes now cover every period in the rule: hatchery steelhead from January 1 through March 15, the March 16 to June 30, July, August to October, and November to December limits, the steelhead closures in July through October, the Wednesday and October Tuesday-to-Wednesday closures, the night closure, and the anti-snagging rule. The 12-inch salmon minimum comes from the statewide freshwater rule, WAC 220-313-010, and the 2026-2027 WDFW pamphlet repeats it for each Drano salmon period. The notes also give the statewide adult lengths, the rule to stop fishing for salmon after keeping the adult part of the daily limit, and the 20-inch hatchery steelhead minimum from WAC 220-310-090. Both Drano listings carry these notes and the Columbia River Salmon and Steelhead Endorsement, which the pamphlet requires there for ages 15 and older.",
       "anglerTextRewritten": "Ten privacy, room, overall, and background texts at Silver Lake Resort, Cowlitz Mission Bar, Haapa Boat Launch, Kress Lake, and Washougal Hathaway now describe the angler without a gender, and 20 sentences that began with a lowercase \"an angler\" are capitalized. The lowercase came from the stored text.",
       "sourceTitleDateSuffixes": "Removed the trailing retrieved-date parenthetical from 670 source titles. Each source's checkedAt already held that date, so no date changed.",
-      "latestDeliveryDates": "Eleven source descriptions that gave the latest WDFW delivery as an ISO date now give it as May 15, 2026.",
+      "latestDeliveryDates": "Eleven source descriptions that gave the latest WDFW delivery as an ISO date now write it in words. The Icehouse Lake description states that it was true on December 12, because a December 15 delivery is also stored.",
       "localLimitsReasons": "The availability reason on ten Willamette and Multnomah Channel spots pointed visitors to access notes for local limits. Eight now state the limit from the access notes, and Sellwood Riverfront and Meldrum Bar, whose notes list none, keep only the first sentence.",
       "otherRewrites": "Rewrote the Mayfield Lake Park and East Fork Lucia availability reasons, the Salmon Creek Klineline evidence reason, the Hartman Pond visual check note and first access finding, and the Lewis and Clark River and Necanicum water quality limitations so they describe the spot for an angler.",
-      "blackStatewideQuery": "The description on the Black Lake statewide WDFW plant record now matches its title: a statewide query on waters named Black, of which only the Black Lake (Thurston County) rows apply. All five Black Lake accesses cite it."
+      "blackStatewideQuery": "The description on the Black Lake statewide WDFW plant record now matches its title: a statewide query on waters named Black, of which only the Black Lake (Thurston County) rows apply. All five Black Lake accesses cite it.",
+      "sharedSourceCards": "Rewrote 160 source titles and descriptions on 4,081 cards so they say what the source covers instead of how it was checked. Each string was shared by five or more cards. IDs, URLs, kinds, and dates of those cards are unchanged by the rewrite.",
+      "logFactsAdded": "Added three facts from the research log to the spot pages: the Lacamas Lake refill timing, the Columbus Park office check-in, and the Moore Creek changing room closure. The Timothy Lake 1,400 trophy trout plan was already stored.",
+      "firsthandSources": "The firsthand observation sources on six listings now use neutral IDs. The Cowlitz Mission Bar description and its source describe the angler without a gender."
     }
   },
   "reachAndIdentityChecks": [

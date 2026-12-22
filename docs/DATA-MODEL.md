@@ -245,7 +245,7 @@ Each event:
 | 1 | `fry`, `fingerling`, `smolt`, `juvenile`, or `put, grow and take` (also without commas or with `&`) | Young fish |
 | 2 | `fishPerPound` of 3 or fewer, so each fish weighs at least a third of a pound | Catchable fish |
 | 3 | `legal`, `catchable`, `jumbo`, `brood`, `adult`, `trophy`, or the word `one-pound` | Catchable fish |
-| 4 | A stated weight of 1 to 20 lb per fish, such as `1 lbs`, `1.5 lb`, `2-pound`, or `at least 1 lb`. The figure must not follow a digit, comma, or period, so `0.1 lb` does not count, and a figure over 20 is read as a total. A total weight such as `15 lb total` is the weight of the whole load, not of each fish: when the text contains `total`, no stated weight in it makes fish catchable. | Catchable fish |
+| 4 | A stated weight of 1 to 20 lb per fish, such as `1 lbs`, `1.5 lb`, `2-pound`, or `at least 1 lb`. The figure must not follow a digit, comma, or period, so `0.1 lb` does not count, and a figure over 20 is read as a total. A total weight such as `15 lb total` is the weight of the whole load, not of each fish. When the text contains `total`, a stated weight counts only if it is marked per fish with `each`, `apiece`, `per fish`, or `average`, as in `1.5 lb each, 15 lb total`. | Catchable fish |
 | 5 | `yearling` | Young fish |
 | 6 | None of these | Unknown size |
 
