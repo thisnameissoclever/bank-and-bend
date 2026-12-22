@@ -81,3 +81,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - Research record: the [2026-12-21 stocking refresh](research/2026-12-21-stocking.md) places C.D. Hale Road on the East Fork Lewis. The Estuary Partnership page says the road ends at the Lewis River, just downstream of the East Fork. The 2012 water trail plan describes the shoreline as the East Fork, and the USGS river lines put the East Fork about 40 meters away and the Lewis River about 290, so the spot follows East Fork rules.
 - The same record covers the bull trout warning at 12 Clackamas and North Fork Reservoir spots, the kokanee rule, and which river spots were checked by name only.
+
+## 2026-12-22: permission on public land
+
+- [[METHODOLOGY]](METHODOLOGY.md): bank fishing on public land counts as allowed when a search of the manager’s rules, notices, and pages finds nothing against it. A general rule that limits fishing to designated places does not turn a spot off when the manager promotes that site, or the one beside it, for fishing and no notice bars it.
