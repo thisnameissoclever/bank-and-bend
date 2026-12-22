@@ -20,11 +20,24 @@ export function stockingSpecies(species:string):string{
  const value=species.trim().toLowerCase();
  return ['rainbow','brown','cutthroat','brook','tiger'].includes(value)?value+' trout':value;
 }
+/**
+ * A stated weight per fish of 1 lb or more, such as "1 lbs", "1.5 lb", "2-pound", or "at least 1 lb".
+ * A figure over 20 lb is read as a total, not a fish, and a decimal such as "0.1 lb" is never read as "1 lb".
+ */
+function statedWeight(text:string):boolean{
+ for(const match of text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)[ -](?:lbs?|pounds?)\b/g)){
+  const pounds=Number(match[1]);
+  if(pounds>=1&&pounds<=20)return true;
+ }
+ return false;
+}
 // The size class comes from words in lifeStage and size. An event with none of them is 'unknown', which the default Catchable filter hides. See docs/DATA-MODEL.md#stocking.
 export function stockingSize(event:StockingEvent):StockingSize{
  const text=`${event.lifeStage??''} ${event.size??''}`.toLowerCase();
- if(/fry|fingerling|smolt|juvenile/.test(text))return 'young';
- if(/legal|catchable|jumbo|brood|adult|trophy/.test(text))return 'catchable';
+ if(/fry|fingerling|smolt|juvenile|put,? grow,? (and|&) take/.test(text))return 'young';
+ // A fish at 3 per pound or fewer (a third of a pound or more) is catchable, even when the record calls it a yearling.
+ if(event.fishPerPound&&event.fishPerPound<=3)return 'catchable';
+ if(/legal|catchable|jumbo|brood|adult|trophy|\bone-pound\b/.test(text)||statedWeight(text))return 'catchable';
  if(/yearling/.test(text))return 'young';
  return 'unknown';
 }
