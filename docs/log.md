@@ -46,3 +46,6 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[STOCKING]](STOCKING.md): Stocking sources keep one link per host and path, titled by the first cited title that names the water, otherwise the first that isn't bookkeeping.
 - Source cards in `data/spots.json` shared by five or more cards now say what the source covers instead of how it was checked. No page rule changed.
 - Research record: [2026-12-21 stocking refresh](research/2026-12-21-stocking.md).
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): grouped map markers with the `+N` button, fits that keep markers clear of the map's controls, parking and fishing pins from zoom 13, and the foldable map key, which now shows on phones.
+- [[DATA-MODEL]](DATA-MODEL.md): the research log stays in the stored research, `/api/corpus`, and the download; spot pages no longer show it.
+- [[ARCHITECTURE]](ARCHITECTURE.md): the map key's fold choice is stored on the device.

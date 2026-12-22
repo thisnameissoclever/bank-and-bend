@@ -11,13 +11,16 @@ export type FitView={zoom:number;x:number;y:number};
 export const SPLIT_ZOOM=18;
 /** The closest zoom a fit of a group's spots chooses. */
 export const GROUP_FIT_ZOOM=15;
+/** Parking and fishing pins show from this zoom, so they never cover a selected marker's score farther out. */
+export const PIN_ZOOM=13;
 
-export const countWidth=(count:number)=>35+7.5*String(count).length;
+export const countWidth=(count:number)=>30+7.5*String(count).length;
 /** Where the +N tab starts, right of the marker's center. It is tucked 12 px under the flag, or under the circle. */
 export const countOffset=(flagWidth:number)=>flagWidth?flagWidth+2:9;
 export const countLabel=(count:number,name:string)=>`Zoom in to ${count} more ${count===1?'spot':'spots'} near ${name}`;
 
-function footprint(item:MarkerItem,members:number):Box[]{
+/** The boxes a leader draws: its circle, its flag, its badge, and its +N when it has members. */
+export function footprint(item:MarkerItem,members:number):Box[]{
  const {x,y,flagWidth,paid}=item;
  const boxes:Box[]=[{left:x-21,top:y-21,right:x+21,bottom:y+21}];
  if(flagWidth)boxes.push({left:x+14,top:y-12,right:x+14+flagWidth,bottom:y+12});
@@ -79,20 +82,59 @@ export function fitView(points:Point[],{zoom,width,height,padding,snap,maxZoom}:
  return {zoom:fitted,x:(minX+maxX)/2+(padding.right-padding.left)/2/shrink,y:(minY+maxY)/2+(padding.bottom-padding.top)/2/shrink};
 }
 
-export type ClearOptions={zoom:number;width:number;height:number;key:Box|null;topControls:number;phone:boolean;snap:number;maxZoom:number};
-/** Keeps a fit below the top controls, left of the map tools, and clear of the map key on whichever side leaves the closer zoom. */
-export function fitClearOfKey(points:Point[],{key,topControls,phone,...options}:ClearOptions):FitView&{padding:Padding}{
- // The top controls grow when the active-filter bar shows, so their measured bottom edge can raise the top padding.
- const base:Padding={top:Math.max(phone?130:125,topControls+30),right:phone?110:150,bottom:70,left:phone?40:60};
- const paddings:Padding[]=key?[
-  {...base,left:Math.max(base.left,key.right+38)},
-  {...base,bottom:Math.max(base.bottom,options.height-key.top+38)},
- ]:[base];
- return paddings.map(padding=>({...fitView(points,{...options,padding}),padding})).sort((a,b)=>b.zoom-a.zoom)[0];
+// Room kept between a footprint and the map's edge, and between a footprint and a control.
+const MARGIN=8,CLEARANCE=4;
+export type ClearOptions={zoom:number;width:number;height:number;obstacles:Box[];snap:number;minZoom:number;maxZoom:number;selectedId?:string|null};
+
+/** The point nearest (x,y) that lies inside the range and strictly inside none of the blocked boxes. */
+function freePoint(range:Box,blocked:Box[],x:number,y:number):Point|null{
+ const within=(value:number,low:number,high:number)=>value>=low&&value<=high;
+ let best:Point|null=null,distance=Infinity;
+ // A free area's nearest point is at the wanted position, a range end, or a blocked box's edge.
+ const columns=[x,range.left,range.right,...blocked.flatMap(b=>[b.left,b.right])].filter(v=>within(v,range.left,range.right)).sort((a,b)=>Math.abs(a-x)-Math.abs(b-x));
+ for(const column of columns){
+  if((column-x)**2>=distance)break;
+  const here=blocked.filter(b=>column>b.left&&column<b.right);
+  for(const row of [y,range.top,range.bottom,...here.flatMap(b=>[b.top,b.bottom])]){
+   const next=(column-x)**2+(row-y)**2;
+   if(next<distance&&within(row,range.top,range.bottom)&&!here.some(b=>row>b.top&&row<b.bottom)){best={x:column,y:row};distance=next;}
+  }
+ }
+ return best;
 }
 
-/** Selecting +N fits the group. When that would not zoom in, it zooms in two levels around the leader. */
-export function groupView(leader:Point,members:Point[],options:Omit<ClearOptions,'maxZoom'>):FitView{
- const fit=fitClearOfKey([leader,...members],{...options,maxZoom:GROUP_FIT_ZOOM});
- return fit.zoom>options.zoom?{zoom:fit.zoom,x:fit.x,y:fit.y}:{zoom:Math.min(SPLIT_ZOOM,options.zoom+2),x:leader.x,y:leader.y};
+/**
+ * The closest view in which every spot is on the map and every drawn footprint is inside it and clear of each obstacle.
+ * It tries each zoom step from close to far, centered first and then shifted just enough to clear the obstacles.
+ * Items are pixels at the current zoom from either map, and the returned center is in those same pixels.
+ * Obstacles are in map pixels. When no view qualifies, the plain bounds fit is returned.
+ */
+export function fitMarkers(items:MarkerItem[],{zoom,width,height,obstacles,snap,minZoom,maxZoom,selectedId=null}:ClearOptions):FitView{
+ for(let next=Math.floor(maxZoom/snap)*snap;next>=minZoom;next-=snap){
+  const scale=2**(next-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
+  const xs=scaled.map(p=>p.x),ys=scaled.map(p=>p.y);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  if(maxX-minX>width||maxY-minY>height)continue;
+  const byId=new Map(scaled.map(i=>[i.id,i]));
+  const boxes=groupMarkers(scaled,{selectedId,zoom:next}).flatMap(g=>footprint(byId.get(g.id)!,g.memberIds.length));
+  // How far the scaled points can move onto the map with every spot and footprint still inside it.
+  const range:Box={
+   left:Math.max(MARGIN-Math.min(...boxes.map(b=>b.left)),-minX),right:Math.min(width-MARGIN-Math.max(...boxes.map(b=>b.right)),width-maxX),
+   top:Math.max(MARGIN-Math.min(...boxes.map(b=>b.top)),-minY),bottom:Math.min(height-MARGIN-Math.max(...boxes.map(b=>b.bottom)),height-maxY),
+  };
+  if(range.left>range.right||range.top>range.bottom)continue;
+  // The moves that would put a footprint on an obstacle.
+  const blocked=obstacles.flatMap(o=>boxes.map(b=>({left:o.left-CLEARANCE-b.right,right:o.right+CLEARANCE-b.left,top:o.top-CLEARANCE-b.bottom,bottom:o.bottom+CLEARANCE-b.top})));
+  const clamp=(value:number,low:number,high:number)=>Math.min(high,Math.max(low,value));
+  const move=freePoint(range,blocked,clamp((width-minX-maxX)/2,range.left,range.right),clamp((height-minY-maxY)/2,range.top,range.bottom));
+  if(move)return {zoom:next,x:(width/2-move.x)/scale,y:(height/2-move.y)/scale};
+ }
+ const plain=fitView(items,{zoom,width,height,padding:{top:65,right:55,bottom:65,left:55},snap,maxZoom});
+ return {...plain,zoom:Math.max(minZoom,plain.zoom)};
+}
+
+/** Selecting +N fits the group, whose leader comes first. When that would not zoom in, it zooms in two levels around the leader. */
+export function groupView(group:MarkerItem[],options:Omit<ClearOptions,'maxZoom'|'selectedId'>):FitView{
+ const leader=group[0],fit=fitMarkers(group,{...options,maxZoom:GROUP_FIT_ZOOM,selectedId:leader.id});
+ return fit.zoom>options.zoom?fit:{zoom:Math.min(SPLIT_ZOOM,options.zoom+2),x:leader.x,y:leader.y};
 }

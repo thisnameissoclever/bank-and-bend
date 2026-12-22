@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {groupMarkers,createGrouper,countLabel,countWidth,fitView,fitClearOfKey,groupView,SPLIT_ZOOM,type MarkerItem} from '../lib/marker-groups.ts';
+import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,groupView,PIN_ZOOM,SPLIT_ZOOM,type Box,type MarkerItem} from '../lib/marker-groups.ts';
 
 const item=(id:string,x:number,y=0,extra:Partial<MarkerItem>={}):MarkerItem=>({id,x,y,flagWidth:0,paid:false,...extra});
 const leaders=(groups:{id:string}[])=>groups.map(g=>g.id);
@@ -86,23 +86,61 @@ test('the fit center leaves the asked padding and respects the zoom limit',()=>{
  assert.equal(view.x,50-100/8);
  assert.equal(fitView([{x:5,y:5},{x:5,y:5}],{zoom:9,...size,padding:none,snap:.5,maxZoom:12}).zoom,12);
 });
-test('fits clear the key on whichever side leaves the closer zoom',()=>{
- const points=[{x:0,y:0},{x:700,y:10}],key={left:22,top:560,right:194,bottom:734};
- const wide=fitClearOfKey(points,{zoom:9,...size,key,topControls:62,phone:false,snap:.5,maxZoom:15});
- assert.equal(wide.padding.left,60);assert.ok(wide.padding.bottom>=800-560,'a wide group clears the key from above');
- const tall=fitClearOfKey([{x:0,y:0},{x:10,y:600}],{zoom:9,...size,key,topControls:62,phone:false,snap:.5,maxZoom:15});
- assert.ok(tall.padding.left>=194,'a tall group clears the key from the side');assert.equal(tall.padding.bottom,70);
- const open=fitClearOfKey(points,{zoom:9,...size,key:null,topControls:62,phone:false,snap:.5,maxZoom:15});
- assert.deepEqual(open.padding,{top:125,right:150,bottom:70,left:60});
- assert.equal(fitClearOfKey(points,{zoom:9,...size,key:null,topControls:117,phone:true,snap:.5,maxZoom:15}).padding.top,147,'the phone filter bar raises the top padding');
+const box=(left:number,top:number,right:number,bottom:number):Box=>({left,top,right,bottom});
+/** The footprints a fit draws, in map pixels, and the points they stand on. */
+function drawn(items:MarkerItem[],view:{zoom:number;x:number;y:number},from:number,area:{width:number;height:number}){
+ const scale=2**(view.zoom-from),screen=items.map(i=>({...i,x:(i.x-view.x)*scale+area.width/2,y:(i.y-view.y)*scale+area.height/2}));
+ const groups=groupMarkers(screen,{zoom:view.zoom});
+ return {screen,groups,boxes:groups.flatMap(g=>footprint(screen.find(i=>i.id===g.id)!,g.memberIds.length))};
+}
+function assertClear(items:MarkerItem[],view:{zoom:number;x:number;y:number},from:number,area:{width:number;height:number},obstacles:Box[]){
+ const {screen,boxes}=drawn(items,view,from,area);
+ for(const p of screen)assert.ok(p.x>=0&&p.x<=area.width&&p.y>=0&&p.y<=area.height,`${p.id} is on the map`);
+ for(const b of boxes){
+  assert.ok(b.left>=0&&b.top>=0&&b.right<=area.width&&b.bottom<=area.height,'inside the map '+JSON.stringify(b));
+  for(const o of obstacles)assert.ok(!(b.left<o.right&&o.left<b.right&&b.top<o.bottom&&o.top<b.bottom),'clear of '+JSON.stringify(o));
+ }
+}
+const fitOptions={zoom:9,...size,snap:.5,minZoom:6,maxZoom:12};
+test('a fit centers the spots when nothing is in the way',()=>{
+ const items=[item('a',0),item('b',200,100)],view=fitMarkers(items,{...fitOptions,obstacles:[]});
+ assert.deepEqual(view,{zoom:11,x:100,y:50});
+ assertClear(items,view,9,size,[]);
+});
+test('a fit uses the room beside a corner obstacle instead of padding a whole side',()=>{
+ // Two spots on a diagonal leave the key's corner empty, so the key costs no zoom.
+ const items=[item('north',600,0),item('south',0,600,{flagWidth:34})],key=[box(0,600,200,800)];
+ const clear=fitMarkers(items,{...fitOptions,obstacles:[]}),view=fitMarkers(items,{...fitOptions,obstacles:key});
+ assert.equal(view.zoom,clear.zoom);
+ assertClear(items,view,9,size,key);
+});
+test('a fit shifts off center to clear an obstacle before it zooms out',()=>{
+ const items=[item('a',0),item('b',0,100)],bar=[box(0,0,1000,300)];
+ const view=fitMarkers(items,{...fitOptions,obstacles:bar});
+ assert.equal(view.zoom,11);assert.ok(view.y<50,'the map centers above the spots, so they sit lower');
+ assertClear(items,view,9,size,bar);
+});
+test('a fit counts flags, badges and +N tabs at the zoom it tests',()=>{
+ const items=[item('a',0,0,{flagWidth:60,paid:true}),item('b',2),item('c',200)],tools=[box(940,0,1000,800)];
+ const view=fitMarkers(items,{...fitOptions,obstacles:tools});
+ assertClear(items,view,9,size,tools);
+});
+test('a fit on whole zooms stays whole',()=>{
+ const view=fitMarkers([item('a',0),item('b',300)],{...fitOptions,snap:1,obstacles:[box(0,0,1000,100)]});
+ assert.ok(Number.isInteger(view.zoom));
+});
+test('when no view clears everything, the plain bounds fit is used',()=>{
+ const items=[item('a',0),item('b',200)],everything=[box(0,0,1000,800)];
+ assert.deepEqual(fitMarkers(items,{...fitOptions,obstacles:everything}),fitView(items,{...fitOptions,padding:{top:65,right:55,bottom:65,left:55}}));
 });
 test('+N from zoom 15 always raises the zoom, and never past 18',()=>{
- const leader={x:0,y:0},options={...size,key:null,topControls:0,phone:false,snap:.5};
+ const options={...size,obstacles:[box(0,700,200,800)],snap:.5,minZoom:6};
  for(const zoom of [9,14.5,15,15.5,16,17,17.5]){
-  for(const members of [[{x:0,y:0}],[{x:30,y:0}],[{x:400,y:300}]]){
-   const view=groupView(leader,members,{...options,zoom});
+  for(const member of [item('m',0),item('m',30),item('m',400,300)]){
+   const view=groupView([item('a',0),member],{...options,zoom});
    assert.ok(view.zoom>zoom&&view.zoom<=18,`from ${zoom} to ${view.zoom}`);
   }
  }
- assert.deepEqual(groupView(leader,[{x:30,y:0}],{...options,zoom:15}),{zoom:17,x:0,y:0});
+ assert.deepEqual(groupView([item('a',0),item('m',30)],{...options,zoom:15}),{zoom:17,x:0,y:0});
 });
+test('parking and fishing pins start at zoom 13',()=>{assert.equal(PIN_ZOOM,13)});

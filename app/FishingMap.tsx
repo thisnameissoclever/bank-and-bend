@@ -22,20 +22,13 @@ export function createFlagMeasure(){
   clear(){widths.clear()},
  };
 }
-/** The map key's current box in map pixels, so a fit can stay clear of it whether it is open or folded. */
-export function mapKeyBox(container:HTMLElement){
- const key=container.closest('.map-area')?.querySelector('.map-legend')?.getBoundingClientRect();
- if(!key?.width)return null;
+/** Everything drawn over the map that a fit keeps markers clear of, measured in map pixels. */
+const OBSTACLES='.map-top > *, .map-legend, .map-tools, .leaflet-control-zoom, .google-map-zoom, .leaflet-control-scale, .leaflet-control-attribution, .gm-style-cc';
+export function mapObstacles(container:HTMLElement){
  const area=container.getBoundingClientRect();
- return {left:key.left-area.left,top:key.top-area.top,right:key.right-area.left,bottom:key.bottom-area.top};
+ return [...container.closest('.map-area')?.querySelectorAll(OBSTACLES)??[]].map(element=>element.getBoundingClientRect()).filter(box=>box.width&&box.height)
+  .map(box=>({left:box.left-area.left,top:box.top-area.top,right:box.right-area.left,bottom:box.bottom-area.top}));
 }
-/** How far the controls over the top of the map reach down, in map pixels. */
-export function mapTopControls(container:HTMLElement){
- const controls=container.closest('.map-area')?.querySelectorAll('.map-top *')??[];
- const top=container.getBoundingClientRect().top;
- return Math.max(0,...[...controls].map(element=>{const box=element.getBoundingClientRect();return box.width?box.bottom-top:0}));
-}
-export const isPhoneWidth=()=>window.matchMedia('(max-width:760px)').matches;
 export default function FishingMap(props:FishingMapProps){
  const initialView=useRef<MapState>({});
  const [config,setConfig]=useState<{browserKey:string|null}|null>(null);

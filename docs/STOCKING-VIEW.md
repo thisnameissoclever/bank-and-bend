@@ -26,11 +26,19 @@ A passed plan counts as a delivery on its window's last day, under the condition
 
 Both tabs group map markers that would overlap at the current zoom. The spot the list ranks first leads its group and keeps its own score and flag; a selected spot always leads. A `+N` button after the flag counts the other spots. They leave the map and the tab order, and the list still shows each one. `lib/marker-groups.ts` holds the rules for both map providers.
 
-Selecting `+N` fits the group clear of the top controls, map tools, and map key, up to zoom 15. When that would not zoom in, the map zooms in two levels around the leader, up to 18. From zoom 18, overlapping spots are drawn ungrouped. “Fit all visible spots” uses the same clearances.
+“Fit all visible spots” and `+N` choose the closest zoom step at which every spot is on the map and every drawn marker, with its flag, badge, and `+N`, is inside it and clear of the top controls, the active-filter bar, the map key, the map tools, the zoom buttons, the scale bar, and the attribution. Each zoom is tried centered first, then shifted just enough to clear those controls. When no view qualifies, the map uses a plain bounds fit. The Google map uses whole zooms.
+
+`+N` fits its group up to zoom 15. When that would not zoom in, the map zooms in two levels around the leader, up to 18. From zoom 18, overlapping spots are drawn ungrouped.
+
+> ⚠️ The width `countWidth` gives a `+N` tab decides how many markers a regional view can hold. A few pixels wider folded the default desktop view from 19 markers to 15.
 
 Markers regroup when the zoom, the set of spots, the sort choice, the selection, the scoring weights, or a flag changes. A pan or a reorder alone, such as an arriving road time, keeps the leaders.
 
 > ⚠️ `+N` is its own marker beside the leader. Both are buttons, and a button inside a button breaks keyboard and screen-reader use.
+
+## Parking and fishing pins
+
+A selected spot's parking and fishing pins show from zoom 13 on both maps. Farther out they would cover the marker's score. “Inspect parking & bank on satellite” zooms past 13.
 
 ## Map key
 
