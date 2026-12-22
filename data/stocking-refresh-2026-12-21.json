@@ -403,6 +403,47 @@
             "upper-clackamas-riverside-trail-bank"
           ],
           "proposal": "data/availability-proposals-2026-12-25.json"
+        },
+        "eastForkLewis": {
+          "date": "2026-12-22",
+          "accessId": "east-fork-cd-hale-road-bank",
+          "rule": "WAC 220-312-030(46)(d)",
+          "monthlyScores": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            3,
+            5,
+            4,
+            3
+          ],
+          "scoreSource": "east-fork-paradise-point-bank",
+          "closuresAdded": [
+            "2027-03-16..2027-05-28",
+            "2027-07-16..2027-09-15"
+          ],
+          "riverSpotsCompared": 321
+        },
+        "bullTroutWarning": {
+          "date": "2026-12-22",
+          "source": "https://www.fws.gov/sites/default/files/documents/2026-01/clack-bt-reintroduction-project-2023-annual-report.pdf",
+          "accessIds": [
+            "north-fork-reservoir-lower-bank",
+            "upper-clackamas-moore-bank",
+            "upper-clackamas-hole-bank",
+            "upper-clackamas-sandstone-bank",
+            "upper-clackamas-big-eddy-bank",
+            "upper-clackamas-big-cliff-bank",
+            "upper-clackamas-memaloose-weigh-bank",
+            "upper-clackamas-memaloose-bridge-bank",
+            "upper-clackamas-alder-flat-bank",
+            "upper-clackamas-riverside-trail-bank"
+          ]
         }
       }
     }
