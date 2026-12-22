@@ -3025,7 +3025,7 @@
     "waterLevels": {
       "question": "Does the place to stand stay above the highest water expected, with the required margin?",
       "method": "scripts/check-water-levels.ts computes every figure. data/water-checks.json holds the inputs and results.",
-      "computedAt": "2026-12-22T13:43:20.407Z",
+      "computedAt": "2026-12-22T13:57:48.299Z",
       "spotsChecked": 159,
       "passed": 121,
       "short": 34,
@@ -3128,7 +3128,7 @@
         "wintler-beach-east-bank",
         "yale-park-south-bank"
       ],
-      "reviewMovedEarlier": 117,
+      "reviewMovedEarlier": 121,
       "leftOutAsNotConnected": 50,
       "closedUntilNextReview": [
         "haldeman-pond-south-bank",
@@ -3177,6 +3177,16 @@
           "to": {
             "lat": 45.611462,
             "lng": -122.605266
+          }
+        },
+        "fishing": {
+          "from": {
+            "lat": 45.6105,
+            "lng": -122.60435
+          },
+          "to": {
+            "lat": 45.610545,
+            "lng": -122.60435
           }
         }
       },
@@ -3317,7 +3327,19 @@
       },
       "remaining": [
         "No recent catch count specific to this beach was found. Water depth and current within casting range were not measured."
-      ]
+      ],
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.612783,
+            "lng": -122.62922
+          },
+          "to": {
+            "lat": 45.612873,
+            "lng": -122.629156
+          }
+        }
+      }
     },
     {
       "id": "vancouver-lake-flushing-channel-shore",
@@ -3492,6 +3514,7 @@
         "sources",
         "unknowns",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
@@ -3868,7 +3891,7 @@
             "lng": -122.659695
           },
           "to": {
-            "lat": 45.70733,
+            "lat": 45.707308,
             "lng": -122.65952
           }
         }
@@ -4023,6 +4046,7 @@
       "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
         "fishing",
@@ -4032,11 +4056,13 @@
         "privacyReview",
         "researchLog",
         "retentionNotes",
+        "scoreReasons",
         "seasonalOverride",
         "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
@@ -4261,7 +4287,7 @@
       },
       "checks": {
         "access": "WDFW lists the site open year-round with one lot, two accessible stalls, and one restroom. The boundary service shows no closure.",
-        "directions": "Both live buttons match the saved points. Parking is in the gravel lot and the fishing spot is on dry bank, both inside the WDFW boundary.",
+        "directions": "Both live buttons match the saved points. Parking is in the gravel lot and the fishing spot is on the bank, both inside the WDFW boundary.",
         "rules": "WAC 220-312-030 read today: hatchery steelhead and hatchery salmon are open on this reach now and in January, with an adult salmon limit of two from January 1. The emergency rules and errata pages name no Kalama rule. The fly-only rule here ended October 31.",
         "waterAdvisories": "State toxic algae list, Cowlitz County algae page, Cowlitz alert page, and the state fish advisory page were read today. None names this water. Statewide mercury advice covers bass and northern pikeminnow only.",
         "stocking": "This river spot has no saved stocking record. The state fish plant data was read for hatchery runs.",
@@ -4752,7 +4778,7 @@
       },
       "checks": {
         "access": "The county page describes a 65-acre park with easy access to the South Toutle for fishing. The county FAQ lists hours of dawn to 10 p.m. No seasonal closure was found.",
-        "directions": "The saved parking point sat on the park road, so it moves to the paved stalls by the playground, inside the county park parcel. The fishing spot holds on dry park-side bank.",
+        "directions": "The saved parking point sat on the park road, so it moves to the paved stalls by the playground, inside the county park parcel. The fishing spot holds on the park-side bank.",
         "rules": "WAC 220-312-030 read today: the South Fork is open under selective gear rules through March 15 and from April 16. It is closed March 16 through April 15. Salmon closed November 30. WDFW lists the South Fork weir as removed. No emergency rule names it.",
         "waterAdvisories": "State toxic algae list, Cowlitz County algae page, Cowlitz alert page, and the state fish advisory page were read today. None names this water. Statewide mercury advice covers bass and northern pikeminnow only.",
         "stocking": "This river spot has no saved stocking record. State data shows 20,000 to 24,000 summer steelhead smolts a year in the South Fork since 2023 and no winter steelhead.",
@@ -5285,7 +5311,7 @@
           },
           "to": {
             "lat": 46.413632,
-            "lng": -122.891088
+            "lng": -122.891023
           }
         }
       },
@@ -5429,7 +5455,19 @@
       },
       "remaining": [
         "How fast the water runs close to the bank at different flows."
-      ]
+      ],
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 46.458255,
+            "lng": -122.807949
+          },
+          "to": {
+            "lat": 46.458255,
+            "lng": -122.807982
+          }
+        }
+      }
     },
     {
       "id": "cowlitz-toledo-front-street-bank",
@@ -6095,7 +6133,19 @@
       "remaining": [
         "The condition of the fishing dock.",
         "No recent catch report is specific to this shore."
-      ]
+      ],
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 46.562078,
+            "lng": -122.537711
+          },
+          "to": {
+            "lat": 46.562078,
+            "lng": -122.537613
+          }
+        }
+      }
     },
     {
       "id": "mayfield-lake-resort-guest-bank",
@@ -6868,7 +6918,7 @@
         "stocking": "WDFW records match the saved 800 trout on November 24 and 1,200 on November 25. The December records list no newer delivery here. WDFW says the pond is usually stocked again in late December or January.",
         "prospects": "December and January stay at 8 because 2,000 trout of about one pound arrived in late November. The early December boost has ended.",
         "scores": "All scores hold. The earlier reason for manageable water described another place.",
-        "waterLevel": "Ground: 179.2 feet NAVD88 (lidar). The pond is near the Chehalis and Skookumchuck rivers. The Chehalis at Centralia is forecast to crest at 161.3 feet NAVD88. The margin is about 17.9 feet."
+        "waterLevel": "Left out of the water check. The pond stands near 178.2 feet, about 17 feet above the expected Chehalis crest. This holds for the water levels expected through December 29."
       },
       "imagery": {
         "observation": "Cars are parked in a row beside the pond. A paved path runs south to the fishing point, which is dry grass a few steps from the water.",
@@ -6933,7 +6983,7 @@
         "stocking": "WDFW records still show March 19, 2026 as the latest delivery, with 3,000 rainbow trout.",
         "prospects": "December and January stay at 5. The last trout delivery was nine months ago.",
         "scores": "Casting quality drops from 6 to 5 because brush narrows the opening. Research confidence drops from 9 to 8. The scenery reason now describes this lake.",
-        "waterLevel": "Ground: 169.6 feet NAVD88 (lidar). The lake is beside the Chehalis River. The Chehalis at Centralia is forecast to crest at 161.3 feet NAVD88. The margin is about 8.3 feet."
+        "waterLevel": "Left out of the water check. The lake stands near 168.4 feet, about 7 feet above the expected Chehalis crest. This holds for the water levels expected through December 29."
       },
       "imagery": {
         "observation": "The parking point is on the gravel street end. A brush band lines the lake, with a bare gap about 50 m from the parking point.",
@@ -8695,7 +8745,7 @@
       },
       "checks": {
         "access": "The marina’s fishing and policy pages were read today. Anglers are welcome, parking is $6 per day, and the fish cleaning station is at the start of the dike. No closure is posted.",
-        "directions": "The parking point is inside the striped main lot. The fishing point moved about 30 m north, from ground below today’s high tide to the dry bank top at the start of the dike.",
+        "directions": "The parking point is inside the striped main lot. The fishing point moved about 30 m north, from ground below today’s high tide to the bank top at the start of the dike.",
         "rules": "WAC 220-312-060 was read today. Through December 31, hatchery coho and hatchery steelhead may be kept. From January 1 through February 28, hatchery Chinook and hatchery steelhead may be kept. No emergency rule changes this reach.",
         "waterAdvisories": "The state algae list shows no lake above guidelines. The health department’s lower Columbia sturgeon and lamprey meal limits and its statewide bass and northern pikeminnow advice still stand.",
         "stocking": "This river bank has no saved stocking record. The WDFW fish plant data read today lists no catchable-fish delivery here.",
@@ -8761,7 +8811,7 @@
             "lng": -123.330441
           },
           "to": {
-            "lat": 46.226404,
+            "lat": 46.226341,
             "lng": -123.330431
           }
         }
@@ -9069,6 +9119,16 @@
           "to": {
             "lat": 46.3551,
             "lng": -123.58159
+          }
+        },
+        "fishing": {
+          "from": {
+            "lat": 46.35494,
+            "lng": -123.58151
+          },
+          "to": {
+            "lat": 46.354985,
+            "lng": -123.58151
           }
         }
       },
@@ -9468,7 +9528,7 @@
             "lng": -123.460624
           },
           "to": {
-            "lat": 46.2687,
+            "lat": 46.268722,
             "lng": -123.46235
           }
         }
@@ -9547,8 +9607,8 @@
             "lng": -123.365347
           },
           "to": {
-            "lat": 46.150435,
-            "lng": -123.365477
+            "lat": 46.15048,
+            "lng": -123.365509
           }
         }
       },
@@ -10162,7 +10222,7 @@
           },
           "to": {
             "lat": 45.69202,
-            "lng": -121.88156
+            "lng": -121.881592
           }
         }
       },
@@ -10233,7 +10293,7 @@
           },
           "to": {
             "lat": 45.69478,
-            "lng": -121.87758
+            "lng": -121.877612
           }
         }
       },
@@ -10376,8 +10436,8 @@
             "lng": -121.90971
           },
           "to": {
-            "lat": 45.66967,
-            "lng": -121.9097
+            "lat": 45.669688,
+            "lng": -121.909661
           }
         }
       },
@@ -10693,8 +10753,8 @@
             "lng": -121.129096
           },
           "to": {
-            "lat": 45.62635,
-            "lng": -121.12952
+            "lat": 45.626328,
+            "lng": -121.129552
           }
         }
       },
@@ -11620,7 +11680,7 @@
             "lng": -121.61798
           },
           "to": {
-            "lat": 45.716248,
+            "lat": 45.716226,
             "lng": -121.617656
           }
         }
@@ -11911,7 +11971,19 @@
       },
       "remaining": [
         "No recent catch count was found for this beach."
-      ]
+      ],
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.70843,
+            "lng": -121.77803
+          },
+          "to": {
+            "lat": 45.708452,
+            "lng": -121.77803
+          }
+        }
+      }
     },
     {
       "id": "wind-river-county-launch-bank",
@@ -12271,7 +12343,7 @@
             "lng": -122.127025
           },
           "to": {
-            "lat": 45.577082,
+            "lat": 45.576988,
             "lng": -122.126516
           }
         }
@@ -12479,7 +12551,7 @@
             "lng": -122.24841
           },
           "to": {
-            "lat": 45.544389,
+            "lat": 45.544411,
             "lng": -122.24841
           }
         }
@@ -12632,7 +12704,19 @@
         "observation": "Cars park in stalls along the canal wall. The boat ramp and dock are south of the fishing spot.",
         "limits": "Signs that mark fishing areas cannot be read from the image."
       },
-      "remaining": []
+      "remaining": [],
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.667441,
+            "lng": -121.896869
+          },
+          "to": {
+            "lat": 45.667419,
+            "lng": -121.896869
+          }
+        }
+      }
     },
     {
       "id": "blackberry-beach-columbia-bank",
@@ -12675,7 +12759,7 @@
             "lng": -121.854103
           },
           "to": {
-            "lat": 45.685674,
+            "lat": 45.685652,
             "lng": -121.853831
           }
         }
@@ -12968,7 +13052,7 @@
             "lng": -121.526501
           },
           "to": {
-            "lat": 45.716726,
+            "lat": 45.716748,
             "lng": -121.525332
           }
         }
@@ -13960,7 +14044,7 @@
         "stocking": "This river spot has no stocking record.",
         "prospects": "December and January stay as saved. Winter steelhead run from December through March.",
         "scores": "Room to fish drops from 8 to 7, and bank quality drops from 8 to 7, because shrubs now cover much of the gravel.",
-        "waterLevel": "Ground 697.8 feet in the 2011 USGS 3DEP survey. The water can reach 697.8 feet NAVD88, from lidar water surface 693.7 plus the 4.1-foot rise at Sandy near Marmot. The margin is -0.1 feet, and the check requires 3. It falls short through December 29. The gauge is about 80 meters upstream, and the river falls 3 to 7 feet between them.",
+        "waterLevel": "Ground 697.8 feet in the 2011 USGS 3DEP survey. The water can reach 697.8 feet NAVD88, from lidar water surface 693.7 plus the 4.1-foot rise at Sandy near Marmot. The margin is -0.1 feet, and the check requires 3. It falls short through December 29. The gauge is about 70 meters downstream. The level is estimated because the riverbed moved after Marmot Dam came out in 2007.",
         "waterMargin": {
           "status": "short",
           "feet": -0.06,
@@ -14020,7 +14104,7 @@
             "lng": -122.04045
           },
           "to": {
-            "lat": 45.38155,
+            "lat": 45.381572,
             "lng": -122.0409
           }
         }
@@ -14104,7 +14188,19 @@
       },
       "remaining": [
         "How much of the sand is dry at high water."
-      ]
+      ],
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.514928,
+            "lng": -122.350158
+          },
+          "to": {
+            "lat": 45.514941,
+            "lng": -122.35014
+          }
+        }
+      }
     },
     {
       "id": "sandy-oxbow-coho-bank",
@@ -14736,8 +14832,8 @@
             "lng": -122.349057
           },
           "to": {
-            "lat": 45.297787,
-            "lng": -122.349034
+            "lat": 45.29767,
+            "lng": -122.349174
           }
         }
       },
@@ -15668,7 +15764,19 @@
       },
       "remaining": [
         "Shoreline and footing depend on water level."
-      ]
+      ],
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.371617,
+            "lng": -122.605558
+          },
+          "to": {
+            "lat": 45.371662,
+            "lng": -122.605558
+          }
+        }
+      }
     },
     {
       "id": "meldrum-bar-south-bank",
@@ -15706,7 +15814,7 @@
           },
           "to": {
             "lat": 45.376446,
-            "lng": -122.615328
+            "lng": -122.615296
           }
         }
       },
@@ -16091,7 +16199,7 @@
           },
           "to": {
             "lat": 45.267143,
-            "lng": -122.710588
+            "lng": -122.71062
           }
         }
       },
@@ -16631,7 +16739,7 @@
             "lng": -122.774819
           },
           "to": {
-            "lat": 45.293439,
+            "lat": 45.293484,
             "lng": -122.77434
           }
         }
@@ -16831,7 +16939,7 @@
           "from": null,
           "to": {
             "lat": 45.262646,
-            "lng": -122.843667
+            "lng": -122.843641
           }
         }
       },
@@ -17155,7 +17263,7 @@
           "from": null,
           "to": {
             "lat": 45.352282,
-            "lng": -122.66895
+            "lng": -122.668918
           }
         }
       },
@@ -17547,8 +17655,8 @@
             "lng": -122.659655
           },
           "to": {
-            "lat": 45.41034,
-            "lng": -122.659799
+            "lat": 45.41025,
+            "lng": -122.659831
           }
         }
       },
@@ -17618,7 +17726,7 @@
           },
           "to": {
             "lat": 45.42269,
-            "lng": -122.658054
+            "lng": -122.658086
           }
         }
       },
@@ -19760,8 +19868,8 @@
         }
       },
       "checks": {
-        "access": "The city lists Hawkins Park for fishing with $5 daily parking and posts no closure. The September 2025 aerial shows the lot, the lawn, and the opening above the creek, which answers the question about the last steps. The lawn edge gives winter footing in place of the gravel bar.",
-        "directions": "The live map shows directions off. The parking point was under trees at the edge of the lot, and the bank point was at the corner of the lot behind brush. They are now in the lot and at the opening, and directions can turn on.",
+        "access": "The city lists Hawkins Park for fishing with $5 daily parking and posts no closure. The September 2025 aerial shows the lot, the lawn, and the opening above the creek, which answers the question about the last steps.",
+        "directions": "The live map shows directions off. The parking point was under trees at the edge of the lot, and the bank point was at the corner of the lot behind brush. They are now in the lot and at the opening. The high-water check keeps the spot and its directions off.",
         "rules": "The 2027 booklet opens Rock Creek in Clatsop and Columbia counties for hatchery steelhead through March 31 and closes it from September 1 to November 30.",
         "waterAdvisories": "OHA’s algae table and map and its fish advisory page name no notice for this water. No recent local sample was found.",
         "stocking": "ODFW’s trout schedule lists no plants in this stream. Hatchery steelhead in this basin are released in the North Fork.",
@@ -21127,6 +21235,16 @@
             "lat": 45.890446,
             "lng": -122.806386
           }
+        },
+        "fishing": {
+          "from": {
+            "lat": 45.890516,
+            "lng": -122.806116
+          },
+          "to": {
+            "lat": 45.890516,
+            "lng": -122.806142
+          }
         }
       },
       "checks": {
@@ -21878,8 +21996,8 @@
             "lng": -122.890947
           },
           "to": {
-            "lat": 46.03633,
-            "lng": -122.89158
+            "lat": 46.036519,
+            "lng": -122.891774
           }
         }
       },

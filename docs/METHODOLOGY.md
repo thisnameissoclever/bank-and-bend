@@ -188,7 +188,7 @@ It covers every available spot on connected water: a river, tidal water, a sloug
 | Water | The highest of the last 7 days of readings, the whole forecast, and the predicted tide plus the current surge. A reservoir uses the operator's stated maximum. Where two gauges bracket a bank, the higher one counts. |
 | Water with no gauge | The lidar water surface plus the largest rise at the comparable gauges named in the entry. The rise starts from the lowest stage since at least early September. If the river is more than 30 meters from the point, `riverAt` gives a place in the river. |
 | Lake or pond beside a river | `ownSurface` adds the highest level any survey shows for the lake or pond, because it can stand above the river. |
-| Margin | 2 feet with a gauge on the same reach, and 3 feet where the level is estimated. A gauge is on the same reach only when the river falls no more than 2 feet between it and the bank, with no dam, weir, or falls between them. |
+| Margin | 2 feet with a gauge on the same reach. 3 feet where the level comes from another reach or river, or where the river falls more than 2 feet or passes a dam, weir, or falls before the gauge. |
 | Floating dock | The shore end or the gangway top must pass, because people have to reach the dock. |
 | Fixed pier | Its deck height must pass, or a dated image must show it usable at higher water. |
 | Missing reading, survey, or datum | The result is unknown, which never counts as a pass. |

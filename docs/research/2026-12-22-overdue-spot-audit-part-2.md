@@ -74,7 +74,7 @@ Five checks covered all 221 spots that were available in either state, including
 
 ### High-water check
 
-The [methodology](../METHODOLOGY.md#check-the-place-to-stand-against-high-water) gives the rules. `data/water-checks.json` holds every reading, ground height, and result. A spot passes with at least 2 feet of margin when a gauge measures its own reach, and 3 feet when the level is estimated. Review dates cannot pass the end of the forecast, so 30 available spots now have an earlier one than before this audit.
+The [methodology](../METHODOLOGY.md#check-the-place-to-stand-against-high-water) gives the rules. `data/water-checks.json` holds every reading, ground height, and result. A spot passes with at least 2 feet of margin when a gauge measures its own reach, and 3 feet where the level comes from another reach or river, or where the river falls more than 2 feet or passes a dam, weir, or falls before the gauge. Review dates cannot pass the end of the forecast, so 32 available spots now have an earlier one than before this audit.
 
 These 32 spots turned off because the margin is too small. No higher open ground was found within about 15 meters on the same public bank. Heights are feet above the NAVD88 datum.
 
@@ -126,7 +126,7 @@ Mayfield Lake Park was already closed through January 1. Its bank is 1.0 foot ab
 
 Sellwood, Rivervilla, and Cedaroak fall short partly because the check uses the higher of the two gauges on either side of them. High Rocks passes with a margin of 3.3 feet, because three lidar surveys put its pool at least 3.7 feet below the river at the gauge.
 
-The file lists 50 available lakes and ponds that high water cannot reach, with the reason for each. Nine of them stay dry only at the water levels expected through December 29, because a larger flood could reach them. Each has a review by that date. Five connected spots were closed on the check date and have no result yet: Horsethief Lake, Haldeman Pond, Sturgeon Lake, Swift Forest Camp, and the Taidnapam fishing bridge. Each has a review on or before the day it reopens.
+The file lists 50 available lakes and ponds that high water cannot reach, with the reason for each. Thirteen of them stay dry only at the water levels expected through December 29, because a larger flood could reach them. Each has a review by that date. Five connected spots were closed on the check date and have no result yet: Horsethief Lake, Haldeman Pond, Sturgeon Lake, Swift Forest Camp, and the Taidnapam fishing bridge. Each has a review on or before the day it reopens.
 
 ## Permission to fish
 
