@@ -71,7 +71,7 @@ Every published record has these fields.
 | `currentStatus` | `label`, `summary`, and `checkedAt`. Display text only; it has no effect on availability, and the detail panel shows it only while the spot is active. The app shows `open` as "Documented access", shows a caution style for `restricted` and `advisory unresolved`, and flags a `checkedAt` older than 14 days. The generic labels `Available candidate` and `Public bank candidate` are hidden. Any other label is shown in sentence case, with only its first letter capitalized. An empty `label` shows no heading, and the box is hidden when both `label` and `summary` are empty. |
 | `history` | `visited` must be `false` (tested). Write `{"visited": false, "notes": ""}` on new records. Some older records keep a research note in `notes`, and the public corpus blanks it. Visits belong in private journals. |
 | `unknowns` | Open questions, shown as "Remaining questions". |
-| `researchLog` | At least one line (tested). Append a dated line for each material check or change. |
+| `researchLog` | At least one line (tested). Append a dated line for each material check or change. It stays in the stored research, `/api/corpus`, and the download; spot pages do not show it. |
 | `checkedAt` | A date. Set it when you add the record. |
 | `accessAudit`, `availability`, `privacyReview`, `waterQuality`, `seasonality` | Required objects, described below. |
 

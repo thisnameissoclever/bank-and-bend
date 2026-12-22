@@ -6,6 +6,9 @@ updated: 2026-12-21
 sources:
   - code: lib/stocking-view.ts
   - code: app/StockingView.tsx
+  - code: lib/marker-groups.ts
+  - code: app/LeafletFishingMap.tsx
+  - code: app/GoogleFishingMap.tsx
 verified_at: 8550fd2
 ---
 
@@ -17,7 +20,21 @@ A card leads with the age of the latest delivery, then its date, date range or m
 
 The green map flag shows the same age in short form, such as “11d”, “8mo”, “2y”, “10-14d” or “this mo”. It shows “Planned” when the filters match only current or upcoming stocking plans.
 
-A passed plan counts as a delivery on its window's last day, under the conditions in [Stocking](STOCKING.md#evidence-and-fields). Only a review with a confirmed-record or schedule-only status counts one. The card shows the plan's window marked “scheduled” in place of “Confirmed”, and marks a previous delivery the same way. On the map the flag has a dashed border, the marker's title and accessible name end with “· scheduled”, and the legend reads “Dashed: scheduled”. The legend is hidden on narrow screens. When a passed plan and a recorded delivery compete for the latest one, a delivery recorded on or after the plan window's first day comes first.
+A passed plan counts as a delivery on its window's last day, under the conditions in [Stocking](STOCKING.md#evidence-and-fields). Only a review with a confirmed-record or schedule-only status counts one. The card shows the plan's window marked “scheduled” in place of “Confirmed”, and marks a previous delivery the same way. On the map the flag has a dashed border, the marker's title and accessible name end with “· scheduled”, and the map key reads “Dashed: scheduled”. When a passed plan and a recorded delivery compete for the latest one, a delivery recorded on or after the plan window's first day comes first.
+
+## Grouped markers
+
+Both tabs group map markers that would overlap at the current zoom. The spot the list ranks first leads its group and keeps its own score and flag; a selected spot always leads. A `+N` button after the flag counts the other spots. They leave the map and the tab order, and the list still shows each one. `lib/marker-groups.ts` holds the rules for both map providers.
+
+Selecting `+N` fits the group clear of the top controls, map tools, and map key, up to zoom 15. When that would not zoom in, the map zooms in two levels around the leader, up to 18. From zoom 18, overlapping spots are drawn ungrouped. “Fit all visible spots” uses the same clearances.
+
+Markers regroup when the zoom, the set of spots, the sort choice, the selection, the scoring weights, or a flag changes. A pan or a reorder alone, such as an arriving road time, keeps the leaders.
+
+> ⚠️ `+N` is its own marker beside the leader. Both are buttons, and a button inside a button breaks keyboard and screen-reader use.
+
+## Map key
+
+The key's header folds it to its title. It starts open on desktop and folded on phones, in both tabs, and the device remembers the visitor's choice. The map never pans on its own to clear the key.
 
 ## Inclusion and filters
 
@@ -36,4 +53,4 @@ Stocking recency, size/species selections and sort live in the authenticated pre
 
 ## Verification
 
-`tests/stocking-view.test.ts` covers DST calendar arithmetic, invalid/future dates, plans versus delivery, OR filtering, multi-species deliveries, discontinued programs, recent sorting, shared links and preference validation. Browser QA covers score-plus-age flags, recency filtering, history navigation, scrolling and the narrow layout.
+`tests/stocking-view.test.ts` covers DST calendar arithmetic, invalid/future dates, plans versus delivery, OR filtering, multi-species deliveries, discontinued programs, recent sorting, shared links and preference validation. `tests/marker-groups.test.ts` covers grouping, leaders, and fit zooms. Browser QA covers grouping, focus after `+N`, the folded key, score-plus-age flags, recency filtering, history navigation, scrolling and the narrow layout.

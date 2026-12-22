@@ -23,3 +23,7 @@ test('configured private names are removed without changing source URLs',()=>{
  assert.equal(publicText('https://example.org/hometown-moorage','Alex Example','HomeTown'),'https://example.org/hometown-moorage');
  assert.equal(publicText('https://www.google.com/maps/dir/HomeTown/pond','Alex Example','HomeTown'),'https://www.google.com/maps');
 });
+test('the download and /api/corpus keep the research log',()=>{
+ const spot=raw.find(s=>s.researchLog.length)!;
+ assert.ok(publicSpot(spot).researchLog.length);
+});

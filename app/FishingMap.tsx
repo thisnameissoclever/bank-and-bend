@@ -7,6 +7,35 @@ import {GOOGLE_AUTH_FAILURE} from '../lib/google-maps-loader';
 const LeafletFishingMap=lazy(()=>import('./LeafletFishingMap'));
 const GoogleFishingMap=lazy(()=>import('./GoogleFishingMap'));
 export type FishingMapProps=ComponentProps<typeof LeafletMap>;
+/** The rendered width of a stocking flag, which the marker grouping counts as part of the marker. */
+export function createFlagMeasure(){
+ const widths=new Map<string,number>();
+ return {
+  width(container:HTMLElement,{flag,assumed}:{flag:string;assumed:boolean}):number{
+   const key=`${flag}|${assumed}`;const known=widths.get(key);if(known)return known;
+   const probe=document.createElement('div');probe.className='fit-marker has-stocking';probe.style.cssText='position:absolute;left:0;top:0;visibility:hidden';
+   const element=document.createElement('b');element.className='stocking-flag'+(assumed?' assumed':'');element.textContent=flag;
+   probe.appendChild(element);container.appendChild(probe);const width=element.offsetWidth;probe.remove();
+   if(width)widths.set(key,width);
+   return width;
+  },
+  clear(){widths.clear()},
+ };
+}
+/** The map key's current box in map pixels, so a fit can stay clear of it whether it is open or folded. */
+export function mapKeyBox(container:HTMLElement){
+ const key=container.closest('.map-area')?.querySelector('.map-legend')?.getBoundingClientRect();
+ if(!key?.width)return null;
+ const area=container.getBoundingClientRect();
+ return {left:key.left-area.left,top:key.top-area.top,right:key.right-area.left,bottom:key.bottom-area.top};
+}
+/** How far the controls over the top of the map reach down, in map pixels. */
+export function mapTopControls(container:HTMLElement){
+ const controls=container.closest('.map-area')?.querySelectorAll('.map-top *')??[];
+ const top=container.getBoundingClientRect().top;
+ return Math.max(0,...[...controls].map(element=>{const box=element.getBoundingClientRect();return box.width?box.bottom-top:0}));
+}
+export const isPhoneWidth=()=>window.matchMedia('(max-width:760px)').matches;
 export default function FishingMap(props:FishingMapProps){
  const initialView=useRef<MapState>({});
  const [config,setConfig]=useState<{browserKey:string|null}|null>(null);
