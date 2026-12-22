@@ -149,7 +149,9 @@ Keep three dates apart: when the sample was taken, when the authority posted, an
 
 ## River flow
 
-[USGS instantaneous values](https://waterservices.usgs.gov/nwis/iv/) return discharge for a gauge. Earlier reviews used `?format=json&sites=<gauge id>&parameterCd=00060&startDT=<date>&endDT=<date>`.
+[USGS continuous values](https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous) return the level or discharge at a gauge. Ask `/items?f=json&monitoring_location_id=USGS-<gauge id>&parameter_code=00060&time=<start>/<end>&limit=10000`. Parameter `00065` is the level in feet. Without `limit` the service returns only 10 rows. When more rows exist, the answer has a `next` link. Rows come in no set order. Without a key, USGS allows about 50 requests an hour, so name several gauges in one request, separated by commas.
+
+> ⚠️ Do not use `waterservices.usgs.gov`, which earlier reviews cite. [USGS slows it on purpose](https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/) by 2 seconds a request from November 16, 2026, and by 10 seconds from January 11, 2027. It turns the service off on February 22, 2027.
 
 A gauge reports flow at the gauge. Use it as context for water control and timing on that reach. Judge the current at the supported bank from the bank itself, as [Scoring](SCORING.md#factor-boundaries) describes.
 

@@ -15,7 +15,7 @@ import {catalogProblems, evaluateCheck, LIMIT_VALID_DAYS, OBSERVATION_DAYS, type
 
 const CHECKS_FILE = 'data/water-checks.json';
 const DAY = 86_400_000;
-const USGS_BATCH = 5;
+const USGS_TURNS = 3;
 const FEET_PER_METER = 3.280839895;
 const MODELS = 'https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/';
 const GROUND_SERVICES = [
@@ -53,22 +53,43 @@ async function inTurns<T>(items: T[], workers: number, run: (item: T) => Promise
 type Reading = {time: number; stage: number};
 const highest = (values: Reading[]) => values.reduce<Reading | null>((high, value) => (!high || value.stage > high.stage ? value : high), null);
 
+// USGS slows its older service, waterservices.usgs.gov, on purpose from November 16, 2026 and
+// retires it on February 22, 2027. This service replaces it. Without a key it allows few
+// requests an hour, so one request asks for every station that reports a parameter.
+const USGS_READINGS = 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items';
+
 // The station id may name the USGS parameter, as in 14243550:63160. Gauge height is the default.
-// USGS drops large requests, so each one asks for a few stations.
+// A station with no values is asked for again after the others. A request that loses any page
+// counts for none of its stations, because the lost page may hold the highest level.
 async function usgsReadings(stations: string[], since: number, problems: string[]): Promise<Map<string, Reading[]>> {
   const found = new Map<string, Reading[]>();
-  const groups = [...Map.groupBy(stations, station => station.split(':')[1] ?? '00065')]
-    .flatMap(([parameter, all]) => Array.from({length: Math.ceil(all.length / USGS_BATCH)}, (_, index) => ({parameter, group: all.slice(index * USGS_BATCH, (index + 1) * USGS_BATCH)})));
-  await inTurns(groups, 3, async ({parameter, group}) => {
-    const sites = group.map(station => station.split(':')[0]);
-    const data = await getJson(`https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${sites.join(',')}&parameterCd=${parameter}&siteStatus=all&startDT=${new Date(since).toISOString()}`).catch(error => { problems.push(`USGS: ${error.message}`); return {}; });
-    for (const series of data.value?.timeSeries ?? []) {
-      const site = series.sourceInfo.siteCode[0].value;
-      const station = group.find(item => item.split(':')[0] === site)!;
-      const readings = series.values.flatMap((block: any) => block.value).map((item: any) => ({time: Date.parse(item.dateTime), stage: Number(item.value)})).filter((item: Reading) => item.stage > -900);
-      found.set(station, [...(found.get(station) ?? []), ...readings]);
+  let waiting = stations;
+  for (let turn = 0; waiting.length && turn < USGS_TURNS; turn++) {
+    if (turn) await pause(5000 * turn);
+    const last = turn === USGS_TURNS - 1;
+    for (const [parameter, group] of Map.groupBy(waiting, station => station.split(':')[1] ?? '00065')) {
+      const byId = new Map(group.map(station => [`USGS-${station.split(':')[0]}`, station]));
+      const query = new URLSearchParams({f: 'json', monitoring_location_id: [...byId.keys()].join(','), parameter_code: parameter, time: `${new Date(since).toISOString()}/..`, limit: '10000', skipGeometry: 'true', properties: 'monitoring_location_id,time,value,unit_of_measure'});
+      const readings = new Map<string, Reading[]>();
+      try {
+        for (let page: string | undefined = `${USGS_READINGS}?${query}`; page;) {
+          const data = await getJson(page);
+          for (const {properties: {monitoring_location_id: id, time, value, unit_of_measure: unit}} of data.features) {
+            const station = byId.get(id);
+            if (!station || value === null || value === '' || !Number.isFinite(Number(value))) continue;
+            if (unit !== 'ft') throw new Error(`${station} reports in ${unit}`);
+            if (!readings.has(station)) readings.set(station, []);
+            readings.get(station)!.push({time: Date.parse(time), stage: Number(value)});
+          }
+          page = data.links?.find((link: any) => link.rel === 'next')?.href;
+        }
+        for (const [station, values] of readings) found.set(station, values);
+      } catch (error) {
+        if (last) problems.push(`USGS: ${(error as Error).message}`);
+      }
     }
-  });
+    waiting = stations.filter(station => !found.has(station));
+  }
   return found;
 }
 

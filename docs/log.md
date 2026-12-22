@@ -42,3 +42,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[METHODOLOGY]](METHODOLOGY.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md): `scripts/check-water-levels.ts` now compares every place to stand on connected water with the highest water expected. A spot stays available only with a passing result, and its review date cannot pass the end of the forecast. A lake or pond beside a river also uses its own highest surveyed level, and a reason for leaving a spot out can end on a date.
 - [[DATA-MODEL]](DATA-MODEL.md): lists `data/water-checks.json`.
+
+## 2026-12-22: USGS readings move to the new service
+
+- [[SOURCES]](SOURCES.md): gives the request for the USGS Water Data API, which replaces `waterservices.usgs.gov`. `scripts/check-water-levels.ts` now reads it.
