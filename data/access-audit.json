@@ -1787,25 +1787,25 @@
     "freshVisualAccessCount": 416
   },
   "latestResearchRefresh": {
-    "checkedAt": "2026-12-21",
-    "report": "docs/research/2026-12-21-overdue-spot-audit.md",
-    "ledger": "data/research-refresh-2026-12-21.json",
-    "availabilityProposal": "data/availability-proposals-2026-12-22.json",
-    "availabilityProposalsStaged": 41,
-    "availabilityWritesApplied": 0,
+    "checkedAt": "2026-12-22",
+    "report": "docs/research/2026-12-22-overdue-spot-audit-part-2.md",
+    "ledger": "data/research-refresh-2026-12-22.json",
+    "availabilityProposal": "data/availability-proposals-2026-12-23.json",
+    "availabilityProposalsStaged": 104,
+    "availabilityWritesApplied": 1,
     "totalLocations": 487,
-    "reviewedLocations": 96,
+    "reviewedLocations": 307,
     "dispositionsByState": {
       "WA": {
-        "unresolved": 19,
-        "changed": 26
+        "changed": 86,
+        "unresolved": 59
       },
       "OR": {
-        "unresolved": 33,
-        "changed": 17,
-        "verified unchanged": 1
+        "changed": 87,
+        "unresolved": 75
       }
-    }
+    },
+    "note": "One shared record was written during the review: hood-river-lower-footbridge-bank was paused at revision 3 on December 22, 2026."
   },
   "latestExpansion": {
     "checkedAt": "2026-11-15",
@@ -2978,37 +2978,37 @@
     ]
   },
   "currentCorpusSummary": {
-    "assessedAt": "2026-12-21",
+    "assessedAt": "2026-12-22",
     "count": 487,
     "statusCounts": {
-      "supported": 306,
-      "unresolved": 161,
-      "blocked": 20
+      "supported": 247,
+      "unresolved": 217,
+      "blocked": 23
     },
     "sourceAvailabilityByState": {
-      "WA": {
-        "active": 112,
-        "inactive": 97
-      },
-      "OR": {
-        "active": 159,
-        "inactive": 119
-      }
-    },
-    "effectiveAvailabilityByState": {
       "WA": {
         "active": 109,
         "inactive": 100
       },
       "OR": {
-        "active": 159,
-        "inactive": 119
+        "active": 119,
+        "inactive": 159
       }
     },
-    "effectiveAvailabilityBasis": "Applies scheduledClosures, inactiveFrom, and accessAudit to the checked-in catalog on 2026-12-21. Saved shared records are in data/availability-proposals-2026-12-22.json until applied.",
+    "effectiveAvailabilityByState": {
+      "WA": {
+        "active": 103,
+        "inactive": 106
+      },
+      "OR": {
+        "active": 117,
+        "inactive": 161
+      }
+    },
+    "effectiveAvailabilityBasis": "Applies scheduledClosures, inactiveFrom, and accessAudit to the checked-in catalog on 2026-12-22. Saved shared records are in data/availability-proposals-2026-12-23.json until applied.",
     "recordedVisualReviewCount": 487,
-    "missingParking": 150,
-    "missingFishing": 205,
+    "missingParking": 133,
+    "missingFishing": 229,
     "allMissingPinsExplained": true
   },
   "previousCorpusSummary": {
@@ -3330,5 +3330,60 @@
     },
     "additionsSinceCount": 482,
     "pinCountingNote": "missingParking (159) and missingFishing (197) count listings with null coordinates. UI navigation disables directions through supportedPin() on 201 parking and 209 fishing entries because inactive unresolved or blocked listings retain verified pins that stay hidden while inactive."
+  },
+  "previousResearchRefresh20261221": {
+    "checkedAt": "2026-12-21",
+    "report": "docs/research/2026-12-21-overdue-spot-audit.md",
+    "ledger": "data/research-refresh-2026-12-21.json",
+    "availabilityProposal": "data/availability-proposals-2026-12-22.json",
+    "availabilityProposalsStaged": 41,
+    "availabilityWritesApplied": 0,
+    "totalLocations": 487,
+    "reviewedLocations": 96,
+    "dispositionsByState": {
+      "WA": {
+        "unresolved": 19,
+        "changed": 26
+      },
+      "OR": {
+        "unresolved": 33,
+        "changed": 17,
+        "verified unchanged": 1
+      }
+    }
+  },
+  "previousCorpusSummary20261221": {
+    "assessedAt": "2026-12-21",
+    "count": 487,
+    "statusCounts": {
+      "supported": 306,
+      "unresolved": 161,
+      "blocked": 20
+    },
+    "sourceAvailabilityByState": {
+      "WA": {
+        "active": 112,
+        "inactive": 97
+      },
+      "OR": {
+        "active": 159,
+        "inactive": 119
+      }
+    },
+    "effectiveAvailabilityByState": {
+      "WA": {
+        "active": 109,
+        "inactive": 100
+      },
+      "OR": {
+        "active": 159,
+        "inactive": 119
+      }
+    },
+    "effectiveAvailabilityBasis": "Applies scheduledClosures, inactiveFrom, and accessAudit to the checked-in catalog on 2026-12-21. Saved shared records are in data/availability-proposals-2026-12-22.json until applied.",
+    "recordedVisualReviewCount": 487,
+    "missingParking": 150,
+    "missingFishing": 205,
+    "allMissingPinsExplained": true
   }
 }
