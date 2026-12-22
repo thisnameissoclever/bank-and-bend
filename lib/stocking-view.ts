@@ -21,10 +21,10 @@ export function stockingSpecies(species:string):string{
  const value=species.trim().toLowerCase();
  return ['rainbow','brown','cutthroat','brook','tiger'].includes(value)?value+' trout':value;
 }
-/** True when the words beside a weight say it is per fish: "1.5 lb each", "1.5 lb apiece", "1.5 lb per fish", "1.5 lb average", or "average weight 1.5 lb". */
+/** True when the words beside a weight say it is per fish: "1.5 lb each", "1.5 lb apiece", "1.5 lb per fish", "1.5 lb/fish", "1.5 lb average", "1.5 lb avg", or "average weight 1.5 lb". */
 function markedPerFish(before:string,after:string):boolean{
  if(/^\s*total/.test(after))return false;
- return /^\s*(?:each|apiece|per fish|average(?!\s+(?:weight\s+)?(?:of\s+)?\d))\b/.test(after)||/\baverag(?:e|ing)(?: weight)?(?: of| about)?:?\s*$/.test(before);
+ return /^\s*(?:each|apiece|per fish|\/\s*fish|(?:average|avg)(?!\.?\s+(?:weight\s+)?(?:of\s+)?\d))\b/.test(after)||/\b(?:average|averaging|avg\.?)(?: weight)?(?: of| about)?:?\s*$/.test(before);
 }
 /**
  * A stated weight per fish of 1 lb or more, such as "1 lbs", "1.5 lb", "2-pound", or "at least 1 lb".

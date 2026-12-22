@@ -197,8 +197,8 @@ test('put, grow and take fish are young',()=>{
 });
 
 test('a total weight is not a weight per fish',()=>{
- for(const size of ['15 lb total','1,015 lb total','2 pounds total','15-lb total','Total 2 pounds','15 lbs. total','total weight 15 lb','0.5 lb average 15 lb total','total 15 lb average 0.5 lb'])assert.equal(stockingSize(event({size,lifeStage:undefined})),'unknown',size);
- for(const size of ['15 lb','1.5 lb each, 300 lb total','1.5 lb each, 15 lb total','15 lb total, 1.5 lb each','1.5 lb. apiece, 15 lb total','total 15 lb, 1.5 lb per fish','15 lb total, average weight 1.5 lb','1.5 lb average, 15 lb total'])assert.equal(stockingSize(event({size,lifeStage:undefined})),'catchable',size);
+ for(const size of ['15 lb total','1,015 lb total','2 pounds total','15-lb total','Total 2 pounds','15 lbs. total','total weight 15 lb','0.5 lb average 15 lb total','total 15 lb average 0.5 lb','0.5 lb avg 15 lb total','15 lb total/40 fish'])assert.equal(stockingSize(event({size,lifeStage:undefined})),'unknown',size);
+ for(const size of ['15 lb','1.5 lb each, 300 lb total','1.5 lb each, 15 lb total','15 lb total, 1.5 lb each','1.5 lb. apiece, 15 lb total','total 15 lb, 1.5 lb per fish','15 lb total, average weight 1.5 lb','1.5 lb average, 15 lb total','1.5 lb/fish, 15 lb total','1.5 lb / fish, 15 lb total','1.5 lb avg, 15 lb total','1.5 lb avg., 15 lb total','15 lb total, avg 1.5 lb'])assert.equal(stockingSize(event({size,lifeStage:undefined})),'catchable',size);
 });
 
 test('office lists show each office on its own rows, never summed and never as alternatives',()=>{
