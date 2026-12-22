@@ -70,7 +70,7 @@ Every published record has these fields.
 | `walk` | `{"minutes": [low, high], "description": "..."}`. Use `"minutes": null` when the route is uncertain. The walk filter compares the high value. |
 | `currentStatus` | `label`, `summary`, and `checkedAt`. Display text only; it has no effect on availability, and the detail panel shows it only while the spot is active. The app shows `open` as "Documented access", shows a caution style for `restricted` and `advisory unresolved`, and flags a `checkedAt` older than 14 days. The generic labels `Available candidate` and `Public bank candidate` are hidden. Any other label is shown in sentence case, with only its first letter capitalized. An empty `label` shows no heading, and the box is hidden when both `label` and `summary` are empty. |
 | `history` | `visited` must be `false` (tested). Write `{"visited": false, "notes": ""}` on new records. Some older records keep a research note in `notes`, and the public corpus blanks it. Visits belong in private journals. |
-| `unknowns` | Open questions, shown as "Remaining questions". |
+| `unknowns` | Open questions, shown as "What we don’t know". |
 | `researchLog` | At least one line (tested). Append a dated line for each material check or change. |
 | `checkedAt` | A date. Set it when you add the record. |
 | `accessAudit`, `availability`, `privacyReview`, `waterQuality`, `seasonality` | Required objects, described below. |
@@ -137,7 +137,7 @@ Rules for freshness:
 - Keep retrieval, publication, sample, and event dates separate.
 - Earlier reviews set the next stocking review about a week out, the next water-quality review 14 days out, matching the advisory panel's 14-day age notice, and the next availability review at the date the obstacle could change. Use those as starting points.
 
-Confidence is recorded in four places: `scores.evidence` for the record as a whole, each pin's `confidence` text, `visualVerification.status` (`checked` or `partial`), and `waterSpeedBasis`. Put specific doubts in `unknowns`, a `limitation` field, or `privacyReview.limitations`.
+Confidence is recorded in four places: `scores.evidence` for the record as a whole, each pin's `confidence` text, `visualVerification.status` (`checked` or `partial`), and `waterSpeedBasis`. Put specific doubts in `unknowns`, a `limitation` field, or `privacyReview.limitations`. Write every field a visitor reads as plain sentences about the place. Labels such as "Judgment:" and "Access review, <date>:" are allowed only in `researchLog` (tested), and notes about how a search was run belong there too.
 
 ## Scores stored on a spot
 

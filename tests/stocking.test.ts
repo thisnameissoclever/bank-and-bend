@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {stockingEventLabel,stockingEventText,sortedStockingEvents} from '../lib/stocking.ts';
+import {stockingEventLabel,stockingEventText,sortedStockingEvents,splitStockingEvents,stockingDateLabel,stockingRowText,specificStockingNote,GENERIC_STOCKING_SENTENCES} from '../lib/stocking.ts';
 import type {StockingEvent} from '../lib/stocking.ts';
 import type {Spot} from '../lib/model.ts';
 import {validSeasonDate} from '../lib/seasonality.ts';
@@ -75,4 +75,53 @@ test('Battle Ground keeps the jumbo allocation separate from pending and deliver
  assert.equal(delivery.species,'rainbow trout');
  assert.equal(delivery.fishPerPound,0.8);
  assert.ok(delivery.sourceIds.includes('wdfw-fish-plants-data-20261126'));
+});
+
+test('upcoming and last-60-day events stay visible and older ones move to the past list',()=>{
+ const on=(date:string,extra:Partial<StockingEvent>={}):StockingEvent=>({...plan,date,through:undefined,...extra});
+ const today='2026-12-22';
+ const upcoming=on('2027-03-08',{through:'2027-03-12'}),edge=on('2026-10-23',{status:'confirmed'}),ranged=on('2026-10-01',{through:'2026-10-23'}),old=on('2026-10-22');
+ assert.deepEqual(splitStockingEvents([upcoming,edge,ranged,old],today),{shown:[upcoming,edge,ranged],past:[old]});
+ const month=on('2026-10-01',{datePrecision:'month',status:'confirmed'}),oldMonth=on('2026-09-01',{datePrecision:'month',status:'confirmed'});
+ assert.deepEqual(splitStockingEvents([month,oldMonth],today),{shown:[month],past:[oldMonth]});
+ const older=on('2026-04-13');
+ assert.deepEqual(splitStockingEvents([old,older],today),{shown:[old],past:[older]});
+ assert.deepEqual(splitStockingEvents([older,old],today),{shown:[old],past:[older]});
+ assert.deepEqual(splitStockingEvents([],today),{shown:[],past:[]});
+});
+
+test('stocking row dates read as words',()=>{
+ const label=(date:string,through?:string,datePrecision?:'month')=>stockingDateLabel({...plan,date,through,datePrecision});
+ assert.equal(label('2027-03-08','2027-03-12'),'March 8 to 12, 2027');
+ assert.equal(label('2027-03-29','2027-04-02'),'March 29 to April 2, 2027');
+ assert.equal(label('2026-12-28','2027-01-02'),'December 28, 2026 to January 2, 2027');
+ assert.equal(label('2026-11-23'),'November 23, 2026');
+ assert.equal(label('2026-11-23','2026-11-23'),'November 23, 2026');
+ assert.equal(label('2026-05-01','2026-05-31','month'),'May 2026');
+});
+
+test('a size that only repeats the count is merged into one phrase',()=>{
+ const row=(quantity:number|null,size:string|null)=>stockingRowText({...plan,quantity,size});
+ assert.equal(row(500,'500 legal-size'),'500 legal-size rainbow trout');
+ assert.equal(row(1000,'1,000 trophy'),'1,000 trophy rainbow trout');
+ assert.equal(row(2244,'2,000 legal-size, 244 trophy'),'2,244 rainbow trout · 2,000 legal-size, 244 trophy');
+ assert.equal(row(500,'400 legal-size'),'500 rainbow trout · 400 legal-size');
+ assert.equal(row(1000,'Trophy'),'1,000 rainbow trout · Trophy');
+ assert.equal(row(null,null),'Rainbow trout · Quantity not reported');
+});
+
+test('generic sentences are removed from stocking notes and the rest is unchanged',()=>{
+ const text='Alpha has 0.4 lb fish. Zebra boilerplate. Omega stays.';
+ GENERIC_STOCKING_SENTENCES.push(/^Zebra boilerplate\.$/);
+ try{
+  assert.equal(specificStockingNote(text),'Alpha has 0.4 lb fish. Omega stays.');
+  assert.equal(specificStockingNote('Zebra boilerplate.'),'');
+  assert.equal(specificStockingNote('Omega stays.'),'Omega stays.');
+  assert.equal(specificStockingNote(''),'');
+ }finally{GENERIC_STOCKING_SENTENCES.pop()}
+});
+test('stocking notes drop the sentences every record shares and keep the specific ones',()=>{
+ assert.equal(specificStockingNote('ODFW publishes planned weeks, and plants can move or be canceled. These plants apply to the west pond only. Completed release records give no count of fish remaining.'),'These plants apply to the west pond only.');
+ assert.equal(specificStockingNote('ODFW water-specific schedule. ODFW office: Clackamas. Dates and amounts may change. The combined quantity for this week is unknown.'),'The combined quantity for this week is unknown.');
+ assert.equal(specificStockingNote('Nothing shows whether any of them reached this bank.'),'Nothing shows whether any of them reached this bank.');
 });
