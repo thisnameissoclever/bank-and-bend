@@ -25,6 +25,22 @@
 - [[ARCHITECTURE]](ARCHITECTURE.md): hosting, storage, authentication, and environment variables
 - [[IMAGERY]](IMAGERY.md): satellite layers and their fallback
 
+## Decisions
+
+Read these before designing or changing the apps, comments, accounts, notifications, or scoring weights. Each records a decision the owner made and its reason.
+
+- [[0001-google-or-apple-maps]](adr/0001-google-or-apple-maps.md): the map uses Google's maps, never an OpenStreetMap-based one
+- [[0002-expo-app-with-shared-logic]](adr/0002-expo-app-with-shared-logic.md): the apps are a native Expo interface sharing logic with the site, and when the site may move to the same code
+- [[0003-app-updates-and-version-compatibility]](adr/0003-app-updates-and-version-compatibility.md): over-the-air updates, store updates, and the minimum version
+- [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md): on-device data first, background refresh, and offline behavior
+- [[0005-comments]](adr/0005-comments.md): public and private comments, photos, and names
+- [[0006-accounts-sign-in-and-onboarding]](adr/0006-accounts-sign-in-and-onboarding.md): what needs an account, sign-in methods, onboarding, and permissions
+- [[0007-notifications]](adr/0007-notifications.md): every notification, its default, and where it is decided
+- [[0008-personal-scoring-weights]](adr/0008-personal-scoring-weights.md): private weights per person, starting from the owner's values
+- [[0009-administrator-and-admin-panel]](adr/0009-administrator-and-admin-panel.md): the administrator account and its panel
+- [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md): build routes, test devices, and hosted cost
+- [[0011-store-requirements-and-listing]](adr/0011-store-requirements-and-listing.md): store rules and listing claims
+
 ## History
 
 - [[lessons-learned]](lessons-learned.md): mistakes from past updates and how to avoid them

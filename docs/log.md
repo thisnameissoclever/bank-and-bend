@@ -51,3 +51,10 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-22: permission on public land
 
 - [[METHODOLOGY]](METHODOLOGY.md): bank fishing on public land counts as allowed when a search of the manager’s rules, notices, and pages finds nothing against it. A general rule that limits fishing to designated places does not turn a spot off when the manager promotes that site, or the one beside it, for fishing and no notice bars it.
+
+## 2026-12-22: decision records for the Android and iPhone apps
+
+- Added `adr/` with eleven decision records from the owner's design interview: the map source, the Expo app, updates, offline behavior, comments, accounts and sign-in, notifications, personal scoring weights, the administrator, builds and cost, and store requirements.
+- [[IMAGERY]](IMAGERY.md): states that Google's map is the primary map, that OpenStreetMap-based and other low-detail sources are ruled out, and that the USGS layers are the fallback.
+- `index.md` lists the records under Decisions, and `CLAUDE.md` adds `adr/` to the layout. `AGENTS.md` carries the map rule and points to the records. The root `CONTEXT.md` holds the glossary.
+- [[lessons-learned]](lessons-learned.md): added the lesson to write an owner decision down in the session that hears it.
