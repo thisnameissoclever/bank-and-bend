@@ -93,3 +93,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-22: One search places the access pins
 
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): a moved pin takes the nearest place clear of the selected marker and the other pin, and points back at its true point.
+
+## 2026-12-22: Inspect and the strip beside the detail panel
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): Inspect parking & bank keeps the pins and marker clear of the map controls, and the controls and fits use the strip the side detail panel leaves.

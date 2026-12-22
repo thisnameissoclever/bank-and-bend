@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {supportedPin,type Spot} from '../lib/model.ts';
-import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,groupView,placePins,pinsShown,PIN_ZOOM,SPLIT_ZOOM,type Box,type MarkerItem} from '../lib/marker-groups.ts';
+import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,fitAccess,groupView,placePins,pinsShown,PIN_ZOOM,SPLIT_ZOOM,type Box,type MarkerItem} from '../lib/marker-groups.ts';
 
 const item=(id:string,x:number,y=0,extra:Partial<MarkerItem>={}):MarkerItem=>({id,x,y,flagWidth:0,paid:false,...extra});
 const leaders=(groups:{id:string}[])=>groups.map(g=>g.id);
@@ -148,16 +148,43 @@ test('+N from zoom 15 always raises the zoom, and never past 18',()=>{
 test('parking and fishing pins show from zoom 12, past where a list selection lands',()=>{
  assert.deepEqual([9,11,11.5,12,12.5,16].map(pinsShown),[false,false,false,true,true,true]);
 });
-test('“Inspect parking & bank on satellite” keeps both pins on a phone map for every spot that has them',()=>{
+test('a fit uses only the strip the side panel leaves, and centers there when nothing fits',()=>{
+ const items=[item('a',0,0,{flagWidth:33}),item('b',300,100)],covered=400;
+ const view=fitMarkers(items,{...fitOptions,covered,obstacles:[]});
+ assertClear(items,view,9,size,[box(size.width-covered,0,size.width,size.height)]);
+ // Spots too far apart for a 96 px strip even at the widest zoom: the largest group shows whole in it.
+ const region=[item('lone',0,0),item('a',9000,3000),item('b',9001,3000),item('c',9002,3000)];
+ const narrow=fitMarkers(region,{...fitOptions,covered:size.width-96,obstacles:[]}),scale=2**(narrow.zoom-9);
+ assert.equal(narrow.zoom,6);
+ const shown=footprint(item('a',(9000-narrow.x)*scale+size.width/2,(3000-narrow.y)*scale+size.height/2),2);
+ assert.ok(shown.every(b=>b.left>=0&&b.right<=96&&b.top>=0&&b.bottom<=size.height),JSON.stringify(shown));
+});
+test('Inspect parking & bank leaves both pins and the marker clear of the map controls, for every spot that has them',()=>{
  const data=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
  const world=(p:{lat:number;lng:number})=>{const size=256*2**12,sin=Math.sin(p.lat*Math.PI/180);return {x:(p.lng+180)/360*size,y:(.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*size}};
+ const markers=data.map(spot=>({...item(spot.id,0,0,{flagWidth:33}),...world(spot)}));
+ // The top row, the open key, the map buttons, and the zoom buttons, about where each map puts them.
+ const maps=[
+  {width:390,height:716,obstacles:[box(12,14,378,60),box(12,436,170,656),box(341,510,378,588),box(346,620,378,690)]},
+  {width:682,height:824,covered:0,obstacles:[box(22,22,660,60),box(22,540,194,758),box(621,620,660,696),box(630,710,672,780)]},
+ ];
  let checked=0;
  for(const spot of data){
   const parking=supportedPin(spot,'parking'),fishing=supportedPin(spot,'fishing');if(!parking||!fishing)continue;checked++;
-  // The same fit both maps make: 95 px of padding, half zoom steps on Leaflet and whole ones on Google.
-  for(const snap of [.5,1]){
-   const {zoom}=fitView([world(parking),world(fishing)],{zoom:12,width:390,height:780,padding:{top:95,right:95,bottom:95,left:95},snap,maxZoom:18});
-   assert.ok(pinsShown(zoom),`${spot.id} fits at ${zoom}`);
+  const points=[world(parking),world(fishing)],here={id:spot.id,...world(spot)};
+  const near=markers.filter(m=>Math.abs(m.x-here.x)<60&&Math.abs(m.y-here.y)<60);
+  for(const {width,height,obstacles} of maps)for(const snap of [.5,1]){
+   const view=fitAccess(near,here,points,{zoom:12,width,height,obstacles,snap,minZoom:6,maxZoom:18});
+   assert.ok(pinsShown(view.zoom),`${spot.id} fits at ${view.zoom}`);
+   const scale=2**(view.zoom-12),screen=(p:{x:number;y:number})=>({x:(p.x-view.x)*scale+width/2,y:(p.y-view.y)*scale+height/2});
+   const drawn=near.map(m=>({...m,...screen(m)})),marker=drawn.find(m=>m.id===spot.id)!,groups=groupMarkers(drawn,{selectedId:spot.id,zoom:view.zoom});
+   const leader=(id:string)=>footprint(drawn.find(m=>m.id===id)!,groups.find(g=>g.id===id)!.memberIds.length);
+   const own=leader(spot.id),others=groups.flatMap(g=>g.id===spot.id?[]:leader(g.id));
+   const pins=placePins(marker,own,points.map(screen),others).map(filled);
+   for(const part of [...own,...pins]){
+    assert.ok(part.left>=0&&part.top>=0&&part.right<=width&&part.bottom<=height,`${spot.id} off a ${width} px map`);
+    assert.ok(!obstacles.some(o=>meet(part,o)),`${spot.id} under a control on a ${width} px map at ${view.zoom}`);
+   }
   }
  }
  assert.ok(checked>100,`${checked} spots have both pins`);
@@ -186,7 +213,7 @@ test('a pin takes the nearest place clear of the marker, a neighbor, and the oth
  assert.deepEqual(spots(placePins(chosen,leaderBoxes(0,0),[{x:42,y:30},{x:66,y:45}],[])),[[40,30],[68,45]]);
  for(const gap of [53,60,70])assert.deepEqual(spots(placePins(chosen,leaderBoxes(),[{x:100,y:100+gap},{x:100,y:100}],[])),[[100,100+gap],[100,75]],`parking ${gap} px below`);
 });
-test('wherever the two points are, the pins stay apart, off the marker, close, and exact when already clear',()=>{
+test('pins stay apart, off the marker, and close, and each stays on its point unless it would cover the marker or the two need room',()=>{
  const grid:At[]=[];
  for(let x=10;x<=230;x+=33)for(let y=20;y<=220;y+=29)grid.push({x,y});
  for(const [members,flagWidth] of [[0,0],[0,33],[3,33]]){
@@ -214,6 +241,26 @@ test('the pins move no farther than a search of every pixel finds',()=>{
   const cost=placePins(chosen,own,points,[]).reduce((sum,pin,i)=>sum+square(pin,points[i]),0);
   assert.ok(cost<=best+1,`${JSON.stringify(points)}: ${cost} against ${best}`);
  }
+});
+test('a pin against a box edge is not rejected for rounding at fractional screen positions',()=>{
+ const marker=item('a',511.7985993208847,482.2301335907201);
+ const points=[{x:553.5245147821007,y:456.6329305206271},{x:477.40478490789224,y:534.8226091946906}];
+ const others=[{left:532.2696423101861,top:413.9609041647233,right:574.2696423101861,bottom:455.9609041647233}];
+ const [,fishing]=placePins(marker,footprint(marker,0),points,others);
+ assert.ok(Math.abs(fishing.y-535.23013359072)<1e-6&&fishing.x===points[1].x,`${fishing.x},${fishing.y}`);
+});
+test('the lines from two moved pins to their points do not cross when another place costs little more',()=>{
+ const marker=item('a',248.84335272889615,272.01469099653474,{flagWidth:33});
+ const points=[{x:287.22038519380044,y:249.4630242798839},{x:270.29693648963024,y:276.4288977753215}];
+ const placed=placePins(marker,footprint(marker,0),points,[]).map(p=>[Math.round(p.x),Math.round(p.y)]);
+ assert.deepEqual(placed,[[293,249],[265,247]]);
+});
+test('markers too far off to reach change nothing, however many there are',()=>{
+ const others=Array.from({length:600},(_,i)=>footprint(item('o'+i,(i%30)*97.3-1400,Math.floor(i/30)*89.7-900,{flagWidth:33}),i%4)).flat();
+ const points=[{x:120.4,y:130.7},{x:88.2,y:95.1}];
+ const near=others.filter(b=>points.some(p=>b.left<p.x+110&&b.right>p.x-110&&b.top<p.y+96&&b.bottom>p.y-124));
+ assert.ok(near.length>0&&near.length<others.length/4,`${near.length} of ${others.length}`);
+ assert.deepEqual(placePins(chosen,leaderBoxes(),points,others),placePins(chosen,leaderBoxes(),points,near));
 });
 test('a moved pin knows the direction of its point',()=>{
  const points=[{x:100,y:180},{x:100,y:100}],[parking,fishing]=placePins(chosen,leaderBoxes(),points,[]);

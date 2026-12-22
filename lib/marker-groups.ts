@@ -24,6 +24,9 @@ export type PinPlace={x:number;y:number;angle:number|null};
 const SELECTED_RADIUS=25,PIN=28,HALF=PIN/2;
 // A pin moves at most this far. Covering a neighbor, or crossing the two pins' lines back, costs as much as distance squared.
 const REACH=96,NEIGHBOR=576,CROSS=2000;
+// Screen pixels are fractions, so a pin against an edge can round to just inside it. That is a touch, not an overlap.
+const TOUCH=-1e-6;
+const selectedCircle=({x,y}:Point):Box=>({left:x-SELECTED_RADIUS,top:y-SELECTED_RADIUS,right:x+SELECTED_RADIUS,bottom:y+SELECTED_RADIUS});
 const body=(p:Point):Box=>({left:p.x-HALF,top:p.y-PIN,right:p.x+HALF,bottom:p.y});
 const turn=(a:Point,b:Point,c:Point)=>Math.sign((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x));
 const crosses=(a:Point,b:Point,c:Point,d:Point)=>turn(a,b,c)*turn(a,b,d)<0&&turn(c,d,a)*turn(c,d,b)<0;
@@ -35,22 +38,29 @@ const crosses=(a:Point,b:Point,c:Point,d:Point)=>turn(a,b,c)*turn(a,b,d)<0&&turn
  * A marker of null, for a spot the filters hide, leaves only the pins to keep apart.
  */
 export function placePins(marker:Point|null,footprintBoxes:Box[],points:Point[],others:Box[]):PinPlace[]{
- const own=marker?[...footprintBoxes,{left:marker.x-SELECTED_RADIUS,top:marker.y-SELECTED_RADIUS,right:marker.x+SELECTED_RADIUS,bottom:marker.y+SELECTED_RADIUS}]:[];
+ const own=marker?[...footprintBoxes,selectedCircle(marker)]:[];
  const near=(b:Box)=>points.some(p=>b.left<p.x+REACH+HALF&&b.right>p.x-REACH-HALF&&b.top<p.y+REACH&&b.bottom>p.y-REACH-PIN);
- const boxes=[...own,...others.filter(near)];
+ const nearby=others.filter(near),boxes=[...own,...nearby];
  // The candidates are complete: the nearest free place along each axis is the point itself, against a box's edge,
  // or one pin width from either, and two pins that push each other apart sit around their midpoint.
  const spread=(values:number[])=>[...new Set(values.flatMap(v=>[v,v-PIN,v+PIN]))];
  const middle=(axis:'x'|'y')=>points.length===2?[(points[0][axis]+points[1][axis])/2-HALF,(points[0][axis]+points[1][axis])/2+HALF]:[];
  const xs=spread([...points.map(p=>p.x),...boxes.flatMap(b=>[b.left-HALF,b.right+HALF]),...middle('x')]);
  const ys=spread([...points.map(p=>p.y),...boxes.flatMap(b=>[b.top,b.bottom+PIN]),...middle('y')]);
+ // Each column of candidates is checked against only the boxes beside it.
+ const beside=(list:Box[],x:number)=>list.filter(b=>x-HALF<b.right+TOUCH&&b.left<x+HALF+TOUCH);
  const lists=points.map(p=>{
   const list:{x:number;y:number;cost:number}[]=[];
-  for(const x of xs)for(const y of ys){
-   const distance=(x-p.x)**2+(y-p.y)**2;if(distance>REACH**2)continue;
-   const pin=body({x,y});if(overlaps([pin],own,0))continue;
-   const moved=x!==p.x||y!==p.y;
-   list.push({x,y,cost:distance+(moved?NEIGHBOR*others.filter(o=>overlaps([pin],[o],0)).length:0)});
+  for(const x of xs){
+   const across=(x-p.x)**2;if(across>REACH**2)continue;
+   const mine=beside(own,x),theirs=beside(nearby,x);
+   for(const y of ys){
+    const distance=across+(y-p.y)**2;if(distance>REACH**2)continue;
+    const pin=body({x,y});if(overlaps([pin],mine,TOUCH))continue;
+    let cost=distance;
+    if(x!==p.x||y!==p.y)for(const box of theirs)if(pin.top<box.bottom+TOUCH&&box.top<pin.bottom+TOUCH)cost+=NEIGHBOR;
+    list.push({x,y,cost});
+   }
   }
   return list.sort((a,b)=>a.cost-b.cost||a.y-b.y||a.x-b.x);
  });
@@ -61,7 +71,7 @@ export function placePins(marker:Point|null,footprintBoxes:Box[],points:Point[],
    if(!second.length||a.cost+second[0].cost>=total)break;
    for(const b of second){
     const sum=a.cost+b.cost;if(sum>=total)break;
-    if(overlaps([body(a)],[body(b)],0))continue;
+    if(overlaps([body(a)],[body(b)],TOUCH))continue;
     const full=sum+(crosses({x:a.x,y:a.y-HALF},points[0],{x:b.x,y:b.y-HALF},points[1])?CROSS:0);
     if(full<total){total=full;best=[a,b];}
    }
@@ -140,7 +150,8 @@ export function fitView(points:Point[],{zoom,width,height,padding,snap,maxZoom}:
 
 // Room kept between a footprint and the map's edge, and between a footprint and a control.
 const MARGIN=8,CLEARANCE=4;
-export type ClearOptions={zoom:number;width:number;height:number;obstacles:Box[];snap:number;minZoom:number;maxZoom:number;selectedId?:string|null};
+/** covered is the width the side detail panel hides at the map's right edge. A fit uses only the strip beside it. */
+export type ClearOptions={zoom:number;width:number;height:number;obstacles:Box[];covered?:number;snap:number;minZoom:number;maxZoom:number;selectedId?:string|null};
 
 /** The point nearest (x,y) that lies inside the range and strictly inside none of the blocked boxes. */
 function freePoint(range:Box,blocked:Box[],x:number,y:number):Point|null{
@@ -160,12 +171,29 @@ function freePoint(range:Box,blocked:Box[],x:number,y:number):Point|null{
 }
 
 /**
+ * How far to move everything so that each box is inside the map and clear of each obstacle, as close to the wanted
+ * move as possible. `keep` limits the move. Returns null when no move does it.
+ */
+function clearMove(boxes:Box[],keep:Box,width:number,height:number,obstacles:Box[],wanted:Point):Point|null{
+ const range:Box={
+  left:Math.max(MARGIN-Math.min(...boxes.map(b=>b.left)),keep.left),right:Math.min(width-MARGIN-Math.max(...boxes.map(b=>b.right)),keep.right),
+  top:Math.max(MARGIN-Math.min(...boxes.map(b=>b.top)),keep.top),bottom:Math.min(height-MARGIN-Math.max(...boxes.map(b=>b.bottom)),keep.bottom),
+ };
+ if(range.left>range.right||range.top>range.bottom)return null;
+ // The moves that would put a box on an obstacle.
+ const blocked=obstacles.flatMap(o=>boxes.map(b=>({left:o.left-CLEARANCE-b.right,right:o.right+CLEARANCE-b.left,top:o.top-CLEARANCE-b.bottom,bottom:o.bottom+CLEARANCE-b.top})));
+ const clamp=(value:number,low:number,high:number)=>Math.min(high,Math.max(low,value));
+ return freePoint(range,blocked,clamp(wanted.x,range.left,range.right),clamp(wanted.y,range.top,range.bottom));
+}
+
+/**
  * The closest view in which every spot is on the map and every drawn footprint is inside it and clear of each obstacle.
  * It tries each zoom step from close to far, centered first and then shifted just enough to clear the obstacles.
  * Items are pixels at the current zoom from either map, and the returned center is in those same pixels.
- * Obstacles are in map pixels. When no view qualifies, the plain bounds fit is returned.
+ * Obstacles are in map pixels. When no view qualifies, the plain bounds fit of the uncovered strip is returned.
  */
-export function fitMarkers(items:MarkerItem[],{zoom,width,height,obstacles,snap,minZoom,maxZoom,selectedId=null}:ClearOptions):FitView{
+export function fitMarkers(items:MarkerItem[],{zoom,width:full,height,obstacles,covered=0,snap,minZoom,maxZoom,selectedId=null}:ClearOptions):FitView{
+ const width=full-covered;
  for(let next=Math.floor(maxZoom/snap)*snap;next>=minZoom;next-=snap){
   const scale=2**(next-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
   const xs=scaled.map(p=>p.x),ys=scaled.map(p=>p.y);
@@ -173,20 +201,51 @@ export function fitMarkers(items:MarkerItem[],{zoom,width,height,obstacles,snap,
   if(maxX-minX>width||maxY-minY>height)continue;
   const byId=new Map(scaled.map(i=>[i.id,i]));
   const boxes=groupMarkers(scaled,{selectedId,zoom:next}).flatMap(g=>footprint(byId.get(g.id)!,g.memberIds.length));
-  // How far the scaled points can move onto the map with every spot and footprint still inside it.
-  const range:Box={
-   left:Math.max(MARGIN-Math.min(...boxes.map(b=>b.left)),-minX),right:Math.min(width-MARGIN-Math.max(...boxes.map(b=>b.right)),width-maxX),
-   top:Math.max(MARGIN-Math.min(...boxes.map(b=>b.top)),-minY),bottom:Math.min(height-MARGIN-Math.max(...boxes.map(b=>b.bottom)),height-maxY),
-  };
-  if(range.left>range.right||range.top>range.bottom)continue;
-  // The moves that would put a footprint on an obstacle.
-  const blocked=obstacles.flatMap(o=>boxes.map(b=>({left:o.left-CLEARANCE-b.right,right:o.right+CLEARANCE-b.left,top:o.top-CLEARANCE-b.bottom,bottom:o.bottom+CLEARANCE-b.top})));
-  const clamp=(value:number,low:number,high:number)=>Math.min(high,Math.max(low,value));
-  const move=freePoint(range,blocked,clamp((width-minX-maxX)/2,range.left,range.right),clamp((height-minY-maxY)/2,range.top,range.bottom));
-  if(move)return {zoom:next,x:(width/2-move.x)/scale,y:(height/2-move.y)/scale};
+  // Every spot and every footprint stays inside the map.
+  const move=clearMove(boxes,{left:-minX,right:width-maxX,top:-minY,bottom:height-maxY},width,height,obstacles,{x:(width-minX-maxX)/2,y:(height-minY-maxY)/2});
+  if(move)return {zoom:next,x:(full/2-move.x)/scale,y:(height/2-move.y)/scale};
  }
  const plain=fitView(items,{zoom,width,height,padding:{top:65,right:55,bottom:65,left:55},snap,maxZoom});
- return {...plain,zoom:Math.max(minZoom,plain.zoom)};
+ const fitted=Math.max(minZoom,plain.zoom);
+ if(!covered)return {...plain,zoom:fitted};
+ // A narrow strip cannot hold the whole region, so it shows the marker that stands for the most spots.
+ const scale=2**(fitted-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
+ const largest=groupMarkers(scaled,{selectedId,zoom:fitted}).reduce((a,b)=>b.memberIds.length>a.memberIds.length?b:a);
+ const leader=scaled.find(i=>i.id===largest.id)!,boxes=footprint(leader,largest.memberIds.length);
+ const middle=(Math.min(...boxes.map(b=>b.left))+Math.max(...boxes.map(b=>b.right)))/2;
+ return {zoom:fitted,x:(middle+covered/2)/scale,y:leader.y/scale};
+}
+
+/** The closest zoom for a spot with no pins to inspect. */
+export const INSPECT_SPOT_ZOOM=16;
+/**
+ * The view for Inspect parking & bank: both pins, and the spot's marker with its tag and +N, on the map and clear of
+ * each obstacle. It starts from the plain fit of the pins and zooms out until the pins, placed as they will be drawn,
+ * qualify. Items are the filtered spots. The spot has no marker when the filters hide it.
+ */
+export function fitAccess(items:MarkerItem[],spot:{id:string}&Point,points:Point[],{zoom,width:full,height,obstacles,covered=0,snap,minZoom,maxZoom}:ClearOptions):FitView{
+ const width=full-covered,targets:Point[]=points.length?points:[spot];
+ const closest=points.length?Math.max(PIN_ZOOM,fitView(points,{zoom,width,height,padding:{top:95,right:95,bottom:95,left:95},snap,maxZoom}).zoom):INSPECT_SPOT_ZOOM;
+ const lowest=points.length?Math.max(minZoom,PIN_ZOOM):minZoom;
+ const middle=(values:number[])=>(Math.min(...values)+Math.max(...values))/2;
+ const center={x:middle(targets.map(p=>p.x)),y:middle(targets.map(p=>p.y))};
+ for(let next=closest;next>=lowest;next-=snap){
+  const scale=2**(next-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
+  const byId=new Map(scaled.map(i=>[i.id,i])),marker=byId.get(spot.id);
+  const groups=groupMarkers(scaled,{selectedId:spot.id,zoom:next});
+  const drawn=(id:string)=>footprint(byId.get(id)!,groups.find(g=>g.id===id)!.memberIds.length);
+  const own=marker?drawn(spot.id):[],others=groups.flatMap(g=>g.id===spot.id?[]:drawn(g.id));
+  const scaledPoints=targets.map(p=>({x:p.x*scale,y:p.y*scale}));
+  const places=points.length?placePins(marker??null,own,scaledPoints,others):[];
+  const boxes=[
+   ...own,...marker?[selectedCircle(marker)]:[],...places.map(body),
+   ...scaledPoints.map(p=>({left:p.x,right:p.x,top:p.y,bottom:p.y})),
+  ];
+  const move=clearMove(boxes,{left:-Infinity,right:Infinity,top:-Infinity,bottom:Infinity},width,height,obstacles,{x:width/2-center.x*scale,y:height/2-center.y*scale});
+  if(move)return {zoom:next,x:(full/2-move.x)/scale,y:(height/2-move.y)/scale};
+ }
+ // No view qualifies, so the pins go in the middle of the uncovered strip.
+ return {zoom:closest,x:center.x+covered/2/2**(closest-zoom),y:center.y};
 }
 
 /** Selecting +N fits the group, whose leader comes first. When that would not zoom in, it zooms in two levels around the leader. */
