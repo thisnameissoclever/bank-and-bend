@@ -63,3 +63,9 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[IMAGERY]](IMAGERY.md): states that Google's map is the primary map and that the USGS layers are the fallback, with a warning that links the map-source record.
 - `index.md` lists the records under Decisions, and `CLAUDE.md` adds `adr/` to the layout. `AGENTS.md` carries the map rule and points to the records. The root `CONTEXT.md` holds the glossary.
 - [[lessons-learned]](lessons-learned.md): added the lesson to write an owner decision down in the session that hears it.
+
+## 2026-12-22: the open items in the app decision records are settled
+
+- [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md): the list file and detail files are no longer a proposal.
+- [[0007-notifications]](adr/0007-notifications.md): moving to a new place sends no nearby notification.
+- [[0008-personal-scoring-weights]](adr/0008-personal-scoring-weights.md): the research file uses the default weights, and the administrator can change the defaults in the admin panel.
