@@ -210,7 +210,7 @@ test('no connected spot is available without a passing result or past its valid 
 });
 
 test('spots off for high water give no advice about where to stand', () => {
-  const advice = /\bdry (?:\S+ )?(?:bank|ground|lawn|sand|gravel|grass|shore|margin|footing|bench)\b|\bstay on the (?:upper |near )?(?:bank|beach|lawn|strip)|\b(?:fish|cast) from the\b|\bstand (?:on|at) the\b/i;
+  const advice = /\bdry (?:\S+ )?(?:bank|ground|lawn|sand|gravel|grass|shore|margin|footing|bench)\b|\bstay on the (?:upper |near )?(?:bank|beach|lawn|strip)|\b(?:fish|cast) from the\b|\bstand (?:on|at) the\b|\bstep down (?:to|onto) the\b/i;
   const off = new Set(checks.spots.filter(item => item.result?.status !== 'pass').map(item => item.id));
   const spots: {id: string; walk?: {description?: string}; accessNotes?: string; fishing?: {label?: string; notes?: string} | null; parking?: {notes?: string} | null; scoreReasons?: {accessEase?: string}}[] = JSON.parse(readFileSync('data/spots.json', 'utf8'));
   for (const spot of spots.filter(item => off.has(item.id))) {
