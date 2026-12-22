@@ -2,7 +2,7 @@
 title: Stocking maintenance
 type: guide
 created: 2026-11-02
-updated: 2026-12-21
+updated: 2026-12-22
 sources:
   - code: lib/stocking.ts
 verified_at: 698e6cb

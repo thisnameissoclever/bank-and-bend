@@ -294,6 +294,7 @@ test('the license box is replaced only when the fishing text already says what i
  assert.equal(statesFishingLicense(spot('The hatchery platform requires a license. The county frontage is below the bridge.',['salmon'])),false);
  assert.equal(statesFishingLicense(spot('A license and sturgeon endorsement are required.',['sturgeon'])),true);
  assert.equal(statesFishingLicense(spot('Buy a tag.',['steelhead'])),false);
+ assert.equal(statesFishingLicense(spot('A license is required. Coho may be kept.',['perch'])),false);
 });
 test('visitor text carries no research labels',()=>{
  const label=/(^|[.!?:]\s)((privacy |usual-year )?(judgment|inference)( reviewed [^:.]{4,20})?|(access|water|privacy) review(, [^:.]{4,20})?):|(^|[.!?]\s)(usual-year )?judgment from /i;
