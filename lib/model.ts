@@ -69,7 +69,7 @@ export function color(score:number|null){if(score===null)return '#64736c';const 
 export function accessIsSupported(s:Spot):boolean{return s.accessAudit?.status==='supported'&&s.accessAudit.routeVerified===true;}
 // Effective availability: an unsupported access audit forces inactive, then a scheduled closure applies, then inactiveFrom. See docs/METHODOLOGY.md#active-inactive-and-temporarily-closed.
 export function editableAvailabilityFor(s:Spot):Availability{
- const a=s.availability??{active:true,reason:'Included as a candidate. Review the dated access and fishing conditions below.',checkedAt:s.currentStatus.checkedAt,sourceUrls:[]};
+ const a=s.availability??{active:true,reason:'Check the access and fishing notes below before you go.',checkedAt:s.currentStatus.checkedAt,sourceUrls:[]};
  const audit=s.accessAudit;
  if(!accessIsSupported(s)){
   if(!a.active&&(!audit||a.checkedAt>=audit.checkedAt))return {...a,active:false};
@@ -91,11 +91,18 @@ export function supportedPin(s:Spot,kind:'parking'|'fishing'):Pin|null{
 // The words in a pin's confidence text decide the "Approx. point" label.
 export function pinIsApproximate(pin:Pin):boolean{return /approx|area|entry|entrance/i.test(pin.confidence);}
 export function visuallyInspected(s:Spot):boolean{return ['checked','partial'].includes(s.visualVerification.status)&&s.visualVerification.sourceIds.some(id=>s.sources.some(source=>source.id===id));}
+// Short source-link labels: each URL's hostname without www, numbered in order when a hostname repeats.
+export function availabilitySourceLabels(urls:string[]):string[]{
+ const labels=urls.map(url=>{try{return new URL(url).hostname.replace(/^www\./i,'')||'Source'}catch{return 'Source'}});
+ const totals=new Map<string,number>(),seen=new Map<string,number>();
+ for(const label of labels)totals.set(label,(totals.get(label)??0)+1);
+ return labels.map(label=>{if(totals.get(label)===1)return label;const n=(seen.get(label)??0)+1;seen.set(label,n);return label+' '+n});
+}
 export function missingPinReason(s:Spot,kind:'parking'|'fishing'):string{return s.pinGaps?.[kind]||s.accessAudit?.summary||s.accessNotes||'The research does not yet identify a supported '+(kind==='parking'?'public parking area':'fishing position')+'.';}
 export function navigationFor(s:Spot,kind:'parking'|'fishing'){
  const pin=supportedPin(s,kind),availability=availabilityFor(s);
  if(!availability.active)return {href:null,label:'Unavailable',reason:availability.reason};
- if(!pin)return {href:null,label:'Pin unavailable',reason:missingPinReason(s,kind)};
+ if(!pin)return {href:null,label:'',reason:missingPinReason(s,kind)};
  return {href:mapsPin(pin),label:pinIsApproximate(pin)?'Approx. point':'Open map pin',reason:pin.label+' · '+pin.confidence};
 }
 

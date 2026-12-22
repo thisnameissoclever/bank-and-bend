@@ -64,7 +64,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   const ids=new Set(spots.map(s=>s.id));for(const [id,p]of markers.current)if(!ids.has(id)){p.setMap(null);markers.current.delete(id)}
   for(const s of spots){
    const score=overall(s,weights),visited=recordFor(s,journal).visited;
-   const name=`${s.name}${s.paidFishing?', paid fishing':''}${availabilityFor(s).active?'':' (inactive)'}, fit ${formatScore(score)} out of 10${stocking&&stockingDay?", "+stockingRecency(stockingSummary(s.stocking,stocking,stockingDay)):""}`;
+   const name=`${s.name}${s.paidFishing?', paid fishing':''}${availabilityFor(s).active?'':' (unavailable)'}, fit ${formatScore(score)} out of 10${stocking&&stockingDay?", "+stockingRecency(stockingSummary(s.stocking,stocking,stockingDay)):""}`;
    let pin=markers.current.get(s.id);
    if(!pin){pin=createPin(m,{lat:s.lat,lng:s.lng},'fit-marker',name,()=>callback.current(s.id));markers.current.set(s.id,pin)}
    else pin.setPosition({lat:s.lat,lng:s.lng});

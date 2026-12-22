@@ -29,3 +29,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[DATA-MODEL]](DATA-MODEL.md): a swept water-quality record gets its next review 14 days out, matching the advisory panel's 14-day age notice. The example spot uses that date.
 - [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md): the review backlog check also lists a water-quality record checked 14 or more days ago, from the first day the advisory panel shows "Review is over 14 days old". The audit skills set that 14-day date.
 - [[METHODOLOGY]](METHODOLOGY.md), [[SCORING]](SCORING.md): a passed scheduled stocking window keeps its stored `scheduled` status. Unless a source shows it was canceled or diverted, or a confirmed delivery of the same species already covers it, display and scoring treat it as delivered on its last day, labeled as a planned date. AGENTS.md holds the rule.
+
+## 2026-12-21: plain availability wording
+
+- [[DATA-MODEL]](DATA-MODEL.md): an empty `currentStatus.label` shows no heading, and the status box is hidden when both `label` and `summary` are empty. Generic candidate labels and dated review summaries were cleared from the research so the detail panel shows only facts a visitor can use.
