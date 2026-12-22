@@ -244,7 +244,7 @@ The [second availability proposal](../../data/availability-proposals-2026-12-24.
 ## Permission follow-up
 
 - **Broughton Beach is available again.** Metro’s code allows fishing only in designated places, but no rule names a fishing place at any Metro park, and Metro promotes the ramp beside the beach for fishing access. The new fishing point is 3.3 feet above the highest water expected through December 29.
-- **Chinook Landing stays off because of high water.** Permission no longer keeps it off.
+- **Chinook Landing stays off because of high water.** Metro lists the park among its ramps for fishing access.
 - **The Sauvie Island ferry ramp stays off.** Metro bans fishing beside the launch and from the dock, and no other public place to fish is confirmed there.
 - **The Covered Bridge north bank stays available.** A 2021 visitor guide from the local newspaper also says the private land there is open to the public for fishing.
 - **USGS links:** 81 links now open each gauge’s page, because the service they used [shuts off on February 22, 2027](https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/).
