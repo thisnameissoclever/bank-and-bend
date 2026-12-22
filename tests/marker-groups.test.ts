@@ -90,13 +90,13 @@ test('the fit center leaves the asked padding and respects the zoom limit',()=>{
 });
 const box=(left:number,top:number,right:number,bottom:number):Box=>({left,top,right,bottom});
 /** The footprints a fit draws, in map pixels, and the points they stand on. */
-function drawn(items:MarkerItem[],view:{zoom:number;x:number;y:number},from:number,area:{width:number;height:number}){
+function ownBoxes(items:MarkerItem[],view:{zoom:number;x:number;y:number},from:number,area:{width:number;height:number}){
  const scale=2**(view.zoom-from),screen=items.map(i=>({...i,x:(i.x-view.x)*scale+area.width/2,y:(i.y-view.y)*scale+area.height/2}));
  const groups=groupMarkers(screen,{zoom:view.zoom});
  return {screen,groups,boxes:groups.flatMap(g=>footprint(screen.find(i=>i.id===g.id)!,g.memberIds.length))};
 }
 function assertClear(items:MarkerItem[],view:{zoom:number;x:number;y:number},from:number,area:{width:number;height:number},obstacles:Box[]){
- const {screen,boxes}=drawn(items,view,from,area);
+ const {screen,boxes}=ownBoxes(items,view,from,area);
  for(const p of screen)assert.ok(p.x>=0&&p.x<=area.width&&p.y>=0&&p.y<=area.height,`${p.id} is on the map`);
  for(const b of boxes){
   assert.ok(b.left>=0&&b.top>=0&&b.right<=area.width&&b.bottom<=area.height,'inside the map '+JSON.stringify(b));
@@ -164,25 +164,38 @@ test('“Inspect parking & bank on satellite” keeps both pins on a phone map f
 });
 
 const chosen={x:100,y:100,flagWidth:33};
+const leaderBoxes=(members=0,flagWidth=33)=>footprint(item('s',100,100,{flagWidth}),members);
+const pins=(points:{x:number;y:number}[],others:Box[]=[],footprintBoxes=leaderBoxes())=>placePins(chosen,footprintBoxes,points,others);
+const on=(x:number,y:number)=>({x,y,below:false}),hung=(x:number,y:number)=>({x,y,below:true});
 test('a pin clear of the selected marker stays on its point',()=>{
- assert.deepEqual(placePins(chosen,[{x:100,y:180},{x:40,y:100}],[]),[{x:100,y:180,below:false},{x:40,y:100,below:false}]);
+ assert.deepEqual(pins([{x:100,y:180},{x:40,y:100}]),[on(100,180),on(40,100)]);
 });
-test('a pin under the circle or the flag hangs just below the marker, tip up',()=>{
- for(const point of [{x:100,y:100},{x:118,y:84},{x:145,y:100}])assert.deepEqual(placePins(chosen,[point],[]),[{x:100,y:127,below:true}]);
- assert.deepEqual(placePins({...chosen,flagWidth:0},[{x:145,y:100}],[]),[{x:145,y:100,below:false}]);
+test('a pin whose point is under the marker hangs below it, at its own x',()=>{
+ assert.deepEqual(pins([{x:100,y:100}]),[hung(100,127)]);
+ assert.deepEqual(pins([{x:118,y:84}]),[hung(118,127)]);
+ assert.deepEqual(pins([{x:145,y:100}]),[hung(145,127)]);
+ assert.deepEqual(pins([{x:145,y:100}],[],leaderBoxes(0,0)),[on(145,100)]);
 });
-test('two pins under the marker hang side by side, parking first',()=>{
- assert.deepEqual(placePins(chosen,[{x:90,y:100},{x:100,y:100}],[]),[{x:83,y:127,below:true},{x:117,y:127,below:true}]);
+test('a pin whose body would cover the circle, the flag, or +N hangs too, with its tip on its point where that is clear',()=>{
+ assert.deepEqual(pins([{x:100,y:130}]),[hung(100,130)],'30 px straight below the center');
+ assert.deepEqual(pins([{x:130,y:120}]),[hung(130,127)],'just below the flag');
+ assert.deepEqual(pins([{x:155,y:100}]),[hung(155,127)],'just past the end of the flag');
+ assert.deepEqual(pins([{x:185,y:100}]),[on(185,100)],'no +N there without members');
+ assert.deepEqual(pins([{x:185,y:100}],[],leaderBoxes(3)),[hung(185,127)],'beside +N');
+});
+test('two hanging pins that would collide spread in the order of their real positions',()=>{
+ assert.deepEqual(pins([{x:90,y:100},{x:100,y:100}]),[hung(78,127),hung(112,127)]);
+ assert.deepEqual(pins([{x:100,y:100},{x:90,y:100}]),[hung(112,127),hung(78,127)],'parking east of fishing');
+ assert.deepEqual(pins([{x:80,y:100},{x:130,y:100}]),[hung(80,127),hung(130,127)],'far enough apart to keep their places');
 });
 test('a hanging pin moves aside from another spot and from a pin on its point',()=>{
- const other:Box={left:95,top:130,right:137,bottom:172};
- assert.deepEqual(placePins({...chosen,flagWidth:0},[{x:100,y:100}],[{...other,left:105,right:147}]),[{x:82,y:127,below:true}]);
- assert.deepEqual(placePins({...chosen,flagWidth:0},[{x:100,y:100}],[{...other,left:40,right:82}]),[{x:100,y:127,below:true}]);
- const [hanging,exact]=placePins({...chosen,flagWidth:0},[{x:100,y:100},{x:122,y:160}],[]);
- assert.deepEqual([hanging,exact],[{x:82,y:127,below:true},{x:122,y:160,below:false}]);
+ const other:Box={left:105,top:130,right:147,bottom:172};
+ assert.deepEqual(pins([{x:100,y:100}],[other]),[hung(82,127)]);
+ assert.deepEqual(pins([{x:100,y:100}],[{...other,left:40,right:82}]),[hung(100,127)]);
+ assert.deepEqual(pins([{x:100,y:100},{x:122,y:160}]),[hung(82,127),on(122,160)]);
 });
-test('a hanging pin stays centered when no nearby place is clear',()=>{
- assert.deepEqual(placePins(chosen,[{x:100,y:100}],[{left:0,top:100,right:200,bottom:200}]),[{x:100,y:127,below:true}]);
+test('a hanging pin keeps its place when nothing nearby is clear',()=>{
+ assert.deepEqual(pins([{x:100,y:100}],[{left:0,top:100,right:200,bottom:200}]),[hung(100,127)]);
 });
 
 test('a new flag text of the same width, or new filters or stocking options, regroups; a road time does not',()=>{

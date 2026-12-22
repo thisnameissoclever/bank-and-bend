@@ -11,30 +11,37 @@ export type FitView={zoom:number;x:number;y:number};
 export const SPLIT_ZOOM=18;
 /** The closest zoom a fit of a group's spots chooses. */
 export const GROUP_FIT_ZOOM=15;
-/** Parking and fishing pins show from this zoom. A list selection lands at 11, and Inspect parking & bank at 12 or closer. */
+/** Parking and fishing pins show from this zoom. A list selection keeps a closer zoom or goes to 11, and Inspect parking & bank lands at 12 or closer. */
 export const PIN_ZOOM=12;
 export const pinsShown=(zoom:number)=>zoom>=PIN_ZOOM;
 
-/** A parking or fishing pin. On its point, x and y are that point with the tip down. Below a marker, they are its upward tip. */
+/** A parking or fishing pin. x and y are its tip: down on its point, or up when it hangs below a marker. */
 export type PinPlace={x:number;y:number;below:boolean};
-// The selected marker's circle is drawn 1.2 times its size. A hanging pin is 32 px square with its tip just under it.
-const SELECTED_RADIUS=25,HANG=27,HANGING=32;
+// The selected marker's circle is drawn 1.2 times its size. A pin on its point fills 28 px above it. A hanging
+// pin is 32 px square, and its tip goes no higher than 27 px under the marker's center.
+const SELECTED_RADIUS=25,PIN_BODY=28,HANG=27,HANGING=32;
+const body=(p:Point):Box=>({left:p.x-PIN_BODY/2,top:p.y-PIN_BODY,right:p.x+PIN_BODY/2,bottom:p.y});
 
 /**
- * Where the selected spot's pins go. A pin whose point is under the marker's circle or flag hangs just below
- * the marker, and two such pins hang side by side. They shift aside when that keeps another marker or pin readable.
+ * Where the selected spot's pins go. `footprintBoxes` is what that spot's marker draws. A pin that would cover
+ * any of it from its point hangs below the marker instead, at its own x with its tip up, and on the point itself
+ * when the point is low enough. Hanging pins that would collide spread in the order of their points, and shift
+ * aside when that keeps another marker or pin readable.
  */
-export function placePins(marker:Point&{flagWidth:number},points:Point[],others:Box[]):PinPlace[]{
- const {x,y,flagWidth}=marker;
- const under=(p:Point)=>Math.hypot(p.x-x,p.y-y)<=SELECTED_RADIUS||flagWidth>0&&p.x>=x+14&&p.x<=x+14+flagWidth&&Math.abs(p.y-y)<=12;
- const hanging=points.filter(under).length,top=y+HANG;
- // A pin that stays on its point takes 28 px above it.
- const blocked=[...others,...points.filter(p=>!under(p)).map(p=>({left:p.x-14,top:p.y-28,right:p.x+14,bottom:p.y}))];
- const spread=hanging>1?[-17,17]:[0];
- const covered=(shift:number)=>spread.reduce((sum,dx)=>{const center=x+shift+dx;return sum+blocked.filter(b=>overlaps([{left:center-HANGING/2,top,right:center+HANGING/2,bottom:top+HANGING}],[b],0)).length},0);
+export function placePins(marker:Point,footprintBoxes:Box[],points:Point[],others:Box[]):PinPlace[]{
+ const {x,y}=marker;
+ const own=[...footprintBoxes,{left:x-SELECTED_RADIUS,top:y-SELECTED_RADIUS,right:x+SELECTED_RADIUS,bottom:y+SELECTED_RADIUS}];
+ const places=points.map(p=>overlaps([body(p)],own,0)?{x:p.x,y:Math.max(y+HANG,p.y),below:true}:{x:p.x,y:p.y,below:false});
+ const hanging=places.filter(p=>p.below).sort((a,b)=>a.x-b.x);
+ if(hanging.length===2){
+  const [left,right]=hanging,apart=HANGING+2;
+  if(right.x-left.x<apart&&Math.abs(right.y-left.y)<HANGING){const middle=(left.x+right.x)/2;left.x=middle-apart/2;right.x=middle+apart/2;}
+ }
+ const blocked=[...others,...places.filter(p=>!p.below).map(body)];
+ const covered=(shift:number)=>hanging.reduce((sum,p)=>sum+blocked.filter(b=>overlaps([{left:p.x+shift-HANGING/2,top:p.y,right:p.x+shift+HANGING/2,bottom:p.y+HANGING}],[b],0)).length,0);
  const shift=[0,-18,18].reduce((best,next)=>covered(next)<covered(best)?next:best);
- let used=0;
- return points.map(p=>under(p)?{x:x+shift+spread[used++],y:top,below:true}:{x:p.x,y:p.y,below:false});
+ for(const p of hanging)p.x+=shift;
+ return places;
 }
 
 export const countWidth=(count:number)=>30+7.5*String(count).length;

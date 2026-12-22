@@ -7,7 +7,7 @@ import {Spot,Journal,REGION_CENTER,overall,color,scoreInk,recordFor,availability
 import type {LocationFix} from '../lib/location-watch';
 import {satelliteLayer} from '../lib/satellite-layer';
 import {MAP_STATE_KEY,readMapState,mergeMapState,shouldCenterSelection,type MapState} from '../lib/map-state';
-import {createGrouper,countLabel,countOffset,countWidth,fitMarkers,footprint,groupView,placePins,pinsShown,type Box,type MarkerItem} from '../lib/marker-groups';
+import {createGrouper,countLabel,countOffset,countWidth,fitMarkers,footprint,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
 import {createFlagMeasure,mapObstacles} from './FishingMap';
 export default function FishingMap({origin,spots,selected,onSelect,layer,action,journal,weights,initialView,stocking,stockingDay,sortChoice,filterChoice}:{origin:LocationFix|null;spots:Spot[];selected:Spot|null;onSelect:(id:string)=>void;layer:'map'|'satellite';action:{type:string;nonce:number};journal:Journal;weights:ScoreWeights;initialView?:MapState;stocking?:StockingOptions;stockingDay?:string;sortChoice:string;filterChoice:string}){
  const el=useRef<HTMLDivElement>(null),map=useRef<Leaflet.Map|null>(null),lib=useRef<typeof Leaflet|null>(null),markers=useRef<Leaflet.LayerGroup|null>(null),pins=useRef<Leaflet.LayerGroup|null>(null),tiles=useRef<Leaflet.GridLayer|null>(null),callback=useRef(onSelect),originMarker=useRef<Leaflet.Marker|null>(null),accuracyCircle=useRef<Leaflet.Circle|null>(null),initialLocationCentered=useRef(false);
@@ -17,14 +17,16 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
  // World pixels at a zoom, unrounded, so the grouping a fit predicts is the grouping drawn.
  const itemsRef=useRef<(ids?:string[])=>MarkerItem[]>(()=>[]);
  // The selected spot's pins, and what else is drawn, so a pin under the marker can hang clear of it.
- const accessPins=useRef<{kind:'P'|'F';marker:Leaflet.Marker;point:[number,number];placed:string}[]>([]),others=useRef<Box[]>([]);
+ const accessPins=useRef<{kind:'P'|'F';marker:Leaflet.Marker;point:[number,number];placed:string}[]>([]),groups=useRef<MarkerGroup[]>([]);
  const showPins=()=>{
   const m=map.current,L=lib.current,layer=pins.current,spot=selectedRef.current;if(!m||!L||!layer)return;
   if(!pinsShown(m.getZoom())){layer.remove();return;}
   layer.addTo(m);if(!spot)return;
   const zoom=m.getZoom(),points=accessPins.current.map(p=>m.project(p.point,zoom));
-  const item=itemsRef.current().find(i=>i.id===spot.id);
-  const places=item?placePins(item,points,others.current):points.map(p=>({x:p.x,y:p.y,below:false}));
+  const items=new Map(itemsRef.current().map(i=>[i.id,i])),item=items.get(spot.id);
+  const members=(id:string)=>groups.current.find(g=>g.id===id)?.memberIds.length??0;
+  const others=groups.current.flatMap(g=>{const other=items.get(g.id);return g.id!==spot.id&&other?footprint(other,g.memberIds.length):[]});
+  const places=item?placePins(item,footprint(item,members(spot.id)),points,others):points.map(p=>({x:p.x,y:p.y,below:false}));
   accessPins.current.forEach((pin,i)=>{
    const {x,y,below}=places[i];
    // A hanging pin stays anchored to the spot, so it moves with the marker while the map zooms.
@@ -37,8 +39,10 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
  };
  const [fontsLoaded,setFontsLoaded]=useState(false);
  useEffect(()=>{let cancelled=false;void document.fonts.ready.then(()=>{if(!cancelled){flags.current.clear();setFontsLoaded(true)}});return()=>{cancelled=true}},[]);
- useEffect(()=>{let cancelled=false;let observer:ResizeObserver|undefined;try{savedView.current=initialView??readMapState(localStorage.getItem(MAP_STATE_KEY))}catch{}import('leaflet').then(L=>{if(cancelled||!el.current)return;lib.current=L;initialLocationCentered.current=!!savedView.current.center||!!selectedRef.current;const m=L.map(el.current,{zoomControl:false,minZoom:6,maxZoom:19,zoomSnap:.5}).setView(savedView.current.center||REGION_CENTER,savedView.current.zoom??9);map.current=m;const persist=()=>{const point=m.getCenter();const center:[number,number]=[Number(point.lat.toFixed(6)),Number((((point.lng+180)%360+360)%360-180).toFixed(6))];try{localStorage.setItem(MAP_STATE_KEY,JSON.stringify(mergeMapState(localStorage.getItem(MAP_STATE_KEY),{center,zoom:m.getZoom()})))}catch{}};m.on('moveend zoomend',persist);m.on('dragstart zoomstart',()=>{initialLocationCentered.current=true});m.on('zoomstart',()=>{zooming.current=true});const settled=()=>{zooming.current=false;draw.current();showPins()};m.on('zoomend',()=>{settled();const id=focusAfterZoom.current;focusAfterZoom.current=null;if(id)(m.getContainer().querySelector<HTMLElement>(`[data-spot="${id}"]`)??m.getContainer()).focus({preventScroll:true})});// Dragging stops a flight without a zoomend.
-m.on('dragstart moveend',()=>{if(!zooming.current)return;focusAfterZoom.current=null;settled()});L.control.zoom({position:'bottomright'}).addTo(m);L.control.scale({position:'bottomleft',imperial:true,metric:false}).addTo(m);markers.current=L.layerGroup().addTo(m);pins.current=L.layerGroup();observer=new ResizeObserver(()=>m.invalidateSize());observer.observe(el.current);setReady(true)}).catch(()=>setFailed(true));return()=>{cancelled=true;observer?.disconnect();map.current?.remove();map.current=null}} ,[]);
+ useEffect(()=>{let cancelled=false;let observer:ResizeObserver|undefined;try{savedView.current=initialView??readMapState(localStorage.getItem(MAP_STATE_KEY))}catch{}import('leaflet').then(L=>{if(cancelled||!el.current)return;lib.current=L;initialLocationCentered.current=!!savedView.current.center||!!selectedRef.current;const m=L.map(el.current,{zoomControl:false,minZoom:6,maxZoom:19,zoomSnap:.5}).setView(savedView.current.center||REGION_CENTER,savedView.current.zoom??9);map.current=m;const persist=()=>{const point=m.getCenter();const center:[number,number]=[Number(point.lat.toFixed(6)),Number((((point.lng+180)%360+360)%360-180).toFixed(6))];try{localStorage.setItem(MAP_STATE_KEY,JSON.stringify(mergeMapState(localStorage.getItem(MAP_STATE_KEY),{center,zoom:m.getZoom()})))}catch{}};m.on('moveend zoomend',persist);m.on('dragstart zoomstart',()=>{initialLocationCentered.current=true});m.on('zoomstart',()=>{zooming.current=true});const settled=()=>{zooming.current=false;draw.current();showPins()};m.on('zoomend',()=>{settled();const id=focusAfterZoom.current;focusAfterZoom.current=null;if(id)(m.getContainer().querySelector<HTMLElement>(`[data-spot="${id}"]`)??m.getContainer()).focus({preventScroll:true})});// Dragging stops a flight without a zoomend. A resize or an arrow key fires moveend while the flight goes on,
+// so wait two frames and settle only when the flight has drawn none and no zoom animation is running.
+let frames=0;m.on('move',event=>{if((event as {flyTo?:boolean}).flyTo)frames++});
+m.on('dragstart moveend',()=>{if(!zooming.current)return;const seen=frames;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cancelled||!zooming.current||frames!==seen||m.getPane('mapPane')!.classList.contains('leaflet-zoom-anim'))return;focusAfterZoom.current=null;settled()}))});L.control.zoom({position:'bottomright'}).addTo(m);L.control.scale({position:'bottomleft',imperial:true,metric:false}).addTo(m);markers.current=L.layerGroup().addTo(m);pins.current=L.layerGroup();observer=new ResizeObserver(()=>m.invalidateSize());observer.observe(el.current);setReady(true)}).catch(()=>setFailed(true));return()=>{cancelled=true;observer?.disconnect();map.current?.remove();map.current=null}} ,[]);
  useEffect(()=>{
   if(!ready||!map.current||!lib.current)return;const L=lib.current,m=map.current;
   if(!origin){originMarker.current?.remove();originMarker.current=null;accuracyCircle.current?.remove();accuracyCircle.current=null;return;}
@@ -72,11 +76,9 @@ m.on('dragstart moveend',()=>{if(!zooming.current)return;focusAfterZoom.current=
   const entries=new Map(spots.map(s=>[s.id,{s,v:overall(s,weights),visited:recordFor(s,journal).visited,stock:stocking&&stockingDay?stockingMarker(s.stocking,stocking,stockingDay):null}] as const));
   itemsRef.current=ids=>(ids?ids.map(id=>entries.get(id)!):[...entries.values()]).map(({s,stock})=>{const p=m.project([s.lat,s.lng],m.getZoom());return {id:s.id,x:p.x,y:p.y,flag:stock?.flag,flagWidth:stock?flags.current.width(m.getContainer(),stock):0,paid:!!s.paidFishing}});
   const items=itemsRef.current();
-  const groups=grouper.current(items,{zoom:m.getZoom(),selectedId:selected?.id??null,sort:sortChoice,weights:JSON.stringify(weights),filters:filterChoice});
+  groups.current=grouper.current(items,{zoom:m.getZoom(),selectedId:selected?.id??null,sort:sortChoice,weights:JSON.stringify(weights),filters:filterChoice});
   const flagWidths=new Map(items.map(i=>[i.id,i.flagWidth]));
-  const byId=new Map(items.map(i=>[i.id,i]));
-  others.current=groups.filter(g=>g.id!==selected?.id).flatMap(g=>footprint(byId.get(g.id)!,g.memberIds.length));
-  const views=groups.map(({id,memberIds})=>{const {s,v,visited,stock}=entries.get(id)!;return {id,memberIds,name:s.name,point:[s.lat,s.lng] as [number,number],flagWidth:flagWidths.get(id)!,selected:s.id===selected?.id,
+  const views=groups.current.map(({id,memberIds})=>{const {s,v,visited,stock}=entries.get(id)!;return {id,memberIds,name:s.name,point:[s.lat,s.lng] as [number,number],flagWidth:flagWidths.get(id)!,selected:s.id===selected?.id,
    className:'fit-marker '+(stocking?'has-stocking ':'')+(s.id===selected?.id?'is-selected':'')+(!availabilityFor(s).active?' inactive-marker':''),
    html:`<span style="--score:${color(v)};color:${scoreInk(v)}">${formatScore(v)}${visited?'<i>✓</i>':''}</span>${s.paidFishing?'<b class="paid-marker" aria-hidden="true">$</b>':''}${stock?'<b class="stocking-flag'+(stock.assumed?' assumed':'')+'">'+stock.flag+'</b>':''}`,
    title:s.name+(s.paidFishing?", paid fishing":"")+(!availabilityFor(s).active?' (unavailable)':'')+', fit '+(v??'unknown')+' out of 10'+(stock?', '+stock.label:'')}});

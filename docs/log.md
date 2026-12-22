@@ -72,3 +72,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[STOCKING]](STOCKING.md): Later plans can include a window that is already running, which reads "Now through" its last day.
 - Research record: the [2026-12-21 stocking refresh](research/2026-12-21-stocking.md) lists the source card and Drano Lake corrections made after the merge.
+
+## 2026-12-22: Pin placement and Inspect on a filtered-out spot
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): a pin hangs when its body would cover anything the selected marker draws, a list selection keeps a closer zoom or goes to 11, and Inspect parking & bank moves the map to a spot the filters hide.

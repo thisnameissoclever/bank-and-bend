@@ -38,11 +38,9 @@ Markers regroup when the zoom, the set of spots, the sort choice, the selection,
 
 ## Parking and fishing pins
 
-A selected spot's parking and fishing pins show from zoom 12 on both maps. A selection from the list lands at 11, where they stay hidden. “Inspect parking & bank on satellite” lands at 12 or closer on a 390 by 780 px map for every spot with both pins, which a test checks against `data/spots.json`.
+A selected spot's parking and fishing pins show from zoom 12 on both maps. Selecting from the list goes to the closer of the current zoom and 11, so the pins show at once for a visitor already at 12 or closer and stay hidden otherwise. “Inspect parking & bank on satellite” lands at 12 or closer on a 390 by 780 px map for every spot with both pins, which a test checks against `data/spots.json`. It also moves the map to an open spot that the filters hide, and shows that spot's pins without a marker.
 
-A pin whose point is clear of the selected marker sits on its point, tip down. A pin whose point is under the marker's circle or flag hangs just below the marker with its tip up, so the score and stocking age stay readable. Two such pins hang side by side. A hanging pin shifts a little left or right when that keeps another marker or pin readable. The placement is worked out again at each zoom, and `lib/marker-groups.ts` holds the rule.
-
-> ⚠️ A pin whose point is just below the circle or flag counts as clear, so its body can still cover the edge of the score or flag.
+A pin sits on its point, tip down, unless its body would cover the selected marker's circle, flag, badge, or `+N`. It then hangs below the marker with its tip up, at its point's own horizontal position, and on the point itself when the point is low enough. Two hanging pins that would collide spread in the order of their points. Hanging pins shift a little left or right when that keeps another marker or pin readable. The placement is worked out again at each zoom, and `lib/marker-groups.ts` holds the rule.
 
 ## Map key
 
