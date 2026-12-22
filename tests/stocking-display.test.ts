@@ -72,7 +72,7 @@ for(const today of TODAYS){
     if(d.planned.inProgress)assert.match(d.planned.dateText,/^Now through /);else checkPrecision(d.planned,r.events,where+' planned');
    }
    for(const w of d.otherDeliveries){checkRows(w.rows,where+' earlier');checkPrecision(w,r.events,where+' earlier');assert.ok(w.ageText,where+': earlier delivery without an age');}
-   for(const w of d.laterPlans){checkRows(w.rows,where+' later');checkPrecision(w,r.events,where+' later');assert.ok(w.start>today,where+': later plan not in the future');}
+   for(const w of d.laterPlans){checkRows(w.rows,where+' later');assert.ok(w.end>=today,where+': past window shown as a later plan');assert.equal(w.inProgress,w.start<=today,where+': later plan start');if(w.inProgress)assert.match(w.dateText,/^Now through /);else checkPrecision(w,r.events,where+' later');}
    assert.doesNotMatch(JSON.stringify(d),/no delivery reported|missed|planned date|Also:|young fish only/i,where);
    checked++;
   }

@@ -2,7 +2,7 @@
 title: Spot records and research files
 type: reference
 created: 2026-12-19
-updated: 2026-12-21
+updated: 2026-12-22
 sources:
   - code: lib/model.ts
   - code: lib/availability.ts
@@ -39,6 +39,7 @@ What a record in `data/spots.json` holds, which values the app accepts, how date
 | `data/spots.json` | Every access record. An array of spot objects. |
 | `data/coverage-audit.json` | The running ledger of coverage candidates and decisions. |
 | `data/access-audit.json` | Summaries and corrections from access reviews. |
+| `data/water-checks.json` | Gauges, ground heights, and results for the [high-water check](UPDATE-PROTOCOL.md#high-water-check). |
 | `data/*-YYYY-MM-DD.json` | Dated ledgers: what one review checked, found, and proposed. |
 | `docs/research/YYYY-MM-DD-*.md` | The written report for a review. |
 | `lib/corpus-date.ts` | `CORPUS_DATE`, the research date shown in the app. Set it to the date of each published research update. |
@@ -195,7 +196,7 @@ Confidence is recorded in four places: `scores.evidence` for the record as a who
 
 A shared availability write, through the owner's editor or a proposal file, also requires a reason of 3 to 1,600 characters, any `nextReviewAt` to be on or after `checkedAt`, at most 20 public `http` or `https` URLs, and no keys beyond these six. It is rejected when `active` is `true` and the published access audit is unsupported.
 
-A proposal file is named `data/availability-proposals-YYYY-MM-DD.json`. The apply script reads `records[]`, and from each record only `spotId`, `expectedRevision`, and `availability`. Spot IDs must exist in `data/spots.json` and appear once. `expectedRevision` is the spot's current revision from `/api/availability`, or `0` when it has no saved record. Other keys, such as `checkedAt` and `baseGlobalRevision` at the top, are notes for readers. So is `applied`: the [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) compares each record with the live site. [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) covers the write.
+A proposal file is named `data/availability-proposals-YYYY-MM-DD.json`. When that date already has an applied file, use the next free date: the apply script accepts only this name, and the review backlog check treats the file whose name sorts later as the newer proposal. The apply script reads `records[]`, and from each record only `spotId`, `expectedRevision`, and `availability`. Spot IDs must exist in `data/spots.json` and appear once. `expectedRevision` is the spot's current revision from `/api/availability`, or `0` when it has no saved record. Other keys, such as `checkedAt` and `baseGlobalRevision` at the top, are notes for readers. So is `applied`: the [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) compares each record with the live site. [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) covers the write.
 
 `scheduledClosures` is an optional array of closures with confirmed dates:
 

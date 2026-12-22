@@ -34,6 +34,10 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[DATA-MODEL]](DATA-MODEL.md): the generic `currentStatus` labels are hidden, other labels show in sentence case, an empty `currentStatus.label` shows no heading, and the status box is hidden when both `label` and `summary` are empty. Generic candidate labels and dated review summaries were cleared from the research so the detail panel shows only facts a visitor can use.
 
+## 2026-12-21: second proposal file on one date
+
+- [[DATA-MODEL]](DATA-MODEL.md): a run that needs a second availability proposal on one date names its file with the next free date.
+
 ## 2026-12-21: stocking summary in the detail panel
 
 - [[STOCKING]](STOCKING.md): the passed-plan rule now reads as AGENTS.md words it, replacing the rule that a passed week stays scheduled until a source confirms it. A new section describes the detail panel summary from `lib/stocking-display.ts`: the last catchable delivery and its "scheduled" marker, ages in months for month windows, the young-fish line and its 3-year window, Next planned decided per water, office rows that are never summed, and source links.
@@ -49,3 +53,13 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): grouped map markers with the `+N` button, fits that keep markers clear of the map's controls, parking and fishing pins from zoom 13, and the foldable map key, which now shows on phones.
 - [[DATA-MODEL]](DATA-MODEL.md): the research log stays in the stored research, `/api/corpus`, and the download; spot pages no longer show it.
 - [[ARCHITECTURE]](ARCHITECTURE.md): the map key's fold choice is stored on the device.
+
+## 2026-12-22: high-water check
+
+- [[METHODOLOGY]](METHODOLOGY.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md): `scripts/check-water-levels.ts` now compares every place to stand on connected water with the highest water expected. A spot stays available only with a passing result, and its review date cannot pass the end of the forecast. A lake or pond beside a river also uses its own highest surveyed level, and a reason for leaving a spot out can end on a date.
+- [[DATA-MODEL]](DATA-MODEL.md): lists `data/water-checks.json`.
+
+## 2026-12-22: USGS readings move to the new service
+
+- [[SOURCES]](SOURCES.md): gives the request for the USGS Water Data API, which replaces `waterservices.usgs.gov`. `scripts/check-water-levels.ts` now reads it.
+- [[METHODOLOGY]](METHODOLOGY.md): a gauge whose newest reading is more than 36 hours old has no reading.

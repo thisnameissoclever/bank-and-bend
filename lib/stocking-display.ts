@@ -404,6 +404,10 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
  }
  return {
   heading,cards:true,lastCatchable,youngLine,planned,otherDeliveries,
-  laterPlans:review.status==='discontinued'?[]:upcoming.slice(1).map(group=>({...base(group,today,false,state),inProgress:false})),
+  laterPlans:review.status==='discontinued'?[]:upcoming.slice(1).map(group=>{
+   // Two plans can overlap, so a later plan may also have started.
+   const window=base(group,today,true,state), inProgress=window.start<=today;
+   return inProgress?{...window,dateText:stockingPlanDateText(group[0],today),inProgress}:{...base(group,today,false,state),inProgress};
+  }),
  };
 }

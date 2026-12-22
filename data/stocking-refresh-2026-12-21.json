@@ -43,32 +43,39 @@
     "availabilityProposals": [
       {
         "file": "data/availability-proposals-2026-12-21.json",
-        "applied": false,
+        "withdrawn": "2026-12-22",
         "records": [
           {
             "spotId": "east-fork-lucia-upstream-bank",
             "expectedRevision": 2,
-            "change": "reason wording"
+            "change": "reason wording",
+            "liveRevision": 3,
+            "replacedBy": "data/availability-proposals-2026-12-22.json"
           },
           {
             "spotId": "lacamas-lake-heritage-park",
             "expectedRevision": 7,
-            "change": "reason wording and refill timing"
+            "change": "reason wording and refill timing",
+            "liveRevision": 8,
+            "replacedBy": "data/availability-proposals-2026-12-22.json"
           },
           {
             "spotId": "mayfield-lake-park-bank",
             "expectedRevision": 1,
-            "change": "reason wording"
+            "change": "reason wording",
+            "liveRevision": 2,
+            "replacedBy": "data/availability-proposals-2026-12-23.json"
           },
           {
             "spotId": "sandy-oxbow-coho-bank",
             "expectedRevision": 3,
-            "change": "reason wording"
+            "change": "reason wording",
+            "liveRevision": 4,
+            "replacedBy": "data/availability-proposals-2026-12-23.json"
           }
         ],
-        "note": "These four spots have saved shared records, so their reworded data/spots.json reasons reach visitors only after the proposal is applied. Each record keeps the saved active state, dates, closure start, and sources and changes only the reason. The Lacamas reason also adds the refill timing from the City of Camas drawdown notice. The file's other 66 records were applied earlier and match the live records. The file's top-level applied value is false while the 4 are pending. They stay in this file because the apply script accepts one dated file name per day.",
-        "formatCheck": "validateAvailabilityProposal accepted all 70 records against data/spots.json. A dry run of processAvailabilityProposal against the public /api/availability snapshot read on 2026-12-21 (global revision 418) found 66 identical records and 4 that would write at the expected revisions.",
-        "overrideCheck": "Of the 14 spots whose availability reason this update rewrites, only these four have saved shared records. The ten Willamette and Multnomah Channel spots have none, so data/spots.json governs them."
+        "note": "Withdrawn before it was applied. The overdue-spot audit wrote newer reasons for these four spots, and a read of the shared records on 2026-12-22 found them live at the liveRevision values. The four records were removed from the file, which keeps its 66 applied records.",
+        "overrideCheck": "Of the 14 spots whose availability reason this update rewrites, only these four had saved shared records. The ten Willamette and Multnomah Channel spots had none. The overdue-spot audit has since replaced those ten reasons in data/spots.json."
       }
     ],
     "sourceRecordChanges": {
@@ -198,7 +205,7 @@
         "rowland-lake-south-highway-bank",
         "timber-linn-lake-north-bank"
       ],
-      "note": "The remaining records were outside this update's scope and stay open work for the next stocking run. The full check without --kinds also exited 1, listing 362 due and 16 undated availability records, 240 old status summaries, 97 due water-quality records, and 145 unapplied proposal records."
+      "note": "The remaining records were outside this update's scope. The overdue-spot audit of December 21 and 22 reviewed them. The full check without --kinds also exited 1, listing 362 due and 16 undated availability records, 240 old status summaries, 97 due water-quality records, and 145 unapplied proposal records."
     },
     "visitorWording": {
       "fieldsRewritten": 158,
@@ -207,15 +214,15 @@
       "anglerTextRewritten": "Ten privacy, room, overall, and background texts at Silver Lake Resort, Cowlitz Mission Bar, Haapa Boat Launch, Kress Lake, and Washougal Hathaway now describe the angler without a gender, and 20 sentences that began with a lowercase \"an angler\" are capitalized. The lowercase came from the stored text.",
       "sourceTitleDateSuffixes": "Removed the trailing retrieved-date parenthetical from 670 source titles. Each source's checkedAt already held that date, so no date changed.",
       "latestDeliveryDates": "Eleven source descriptions that gave the latest WDFW delivery as an ISO date now write it in words. The Icehouse Lake description states that it was true on December 12, because a December 15 delivery is also stored.",
-      "localLimitsReasons": "The availability reason on ten Willamette and Multnomah Channel spots pointed visitors to access notes for local limits. Eight now state the limit from the access notes, and Sellwood Riverfront and Meldrum Bar, whose notes list none, keep only the first sentence.",
-      "otherRewrites": "Rewrote the Mayfield Lake Park and East Fork Lucia availability reasons, the Salmon Creek Klineline evidence reason, the Hartman Pond visual check note and first access finding, and the Lewis and Clark River and Necanicum water quality limitations so they describe the spot for an angler.",
+      "localLimitsReasons": "The availability reason on ten Willamette and Multnomah Channel spots pointed visitors to access notes for local limits. Eight now state the limit from the access notes, and Sellwood Riverfront and Meldrum Bar, whose notes list none, keep only the first sentence. The overdue-spot audit has since replaced all ten reasons.",
+      "otherRewrites": "Rewrote the Mayfield Lake Park and East Fork Lucia availability reasons, the Salmon Creek Klineline evidence reason, the Hartman Pond visual check note and first access finding, and the Lewis and Clark River and Necanicum water quality limitations so they describe the spot for an angler. The overdue-spot audit has since replaced the Mayfield, East Fork Lucia, and Hartman texts, and it found a dock at Hartman Pond.",
       "blackStatewideQuery": "The description on the Black Lake statewide WDFW plant record now matches its title: a statewide query on waters named Black, of which only the Black Lake (Thurston County) rows apply. All five Black Lake accesses cite it.",
       "sharedSourceCards": "Rewrote 160 distinct source titles and descriptions, in 4,081 fields on 3,556 cards, so they say what the source covers instead of how it was checked. Each string was shared by five or more cards. IDs, URLs, kinds, and dates of those cards are unchanged by the rewrite.",
-      "driveTimeCards": "The 14 drive-time cards now say that they link to a Google Maps driving route and that the app calculates drive times from the location a visitor shares. Four of them have a new neutral source ID.",
-      "odfwNovemberCards": "The 24 cards for ODFW's November 19 Willamette report give its date, name the two lakes it reported as stocked, and say that its table does not confirm a delivery elsewhere. Seven of them also state the November 5 listing for the week of November 2, which stored plans cite.",
-      "roadEstimateStarts": "The spot records and the coverage audit no longer name or link the starting place of a road estimate. The estimated times are unchanged.",
-      "logFactsAdded": "Added three facts from the research log to the spot pages: the Lacamas Lake refill timing, the Columbus Park office check-in, and the Moore Creek changing room closure. The Timothy Lake 1,400 trophy trout plan was already stored.",
-      "firsthandSources": "The firsthand observation sources on six listings now use neutral IDs. The Cowlitz Mission Bar description and its source describe the angler without a gender."
+      "driveTimeCards": "The 14 drive-time cards now say that they hold an older estimate no longer in use and that the app calculates drive times from the location a visitor shares. Four of them have a new neutral source ID.",
+      "odfwNovemberCards": "The 24 cards for ODFW's November 19 Willamette report give its date and say that it reported recent stocking at Turner Lake and Walter Wirth Lake. Those are the only lakes then in this catalog that it named as stocked. The cards say that its table does not confirm a delivery elsewhere. Seven of them also state the November 5 listing for the week of November 2, which stored plans cite.",
+      "roadEstimateStarts": "The spot records and the coverage audit no longer name or link the starting place of a road estimate. The estimated times are unchanged. Descriptions no longer call a spot close or a drive short without saying from where.",
+      "logFactsAdded": "Added three facts from the research log to the spot pages: the Lacamas Lake refill timing (in the description, because a saved shared record supplies the reason), the Columbus Park office check-in, and the Moore Creek changing room closure. The Timothy Lake 1,400 trophy trout plan was already stored.",
+      "firsthandSources": "The firsthand observation sources on six listings now use neutral IDs. The Cowlitz Mission Bar source describes the angler without a gender."
     }
   },
   "reachAndIdentityChecks": [
