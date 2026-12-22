@@ -58,7 +58,7 @@ const thousands=(text:string)=>text.replace(/\b\d{4,}\b/g,digits=>Number(digits)
 const listJoin=(items:string[])=>items.length<3?items.join(' and '):items.slice(0,-1).join(', ')+', and '+items[items.length-1];
 
 /** A month-precision event, or a plan window from the 1st to a month's last day, reads as months. */
-function monthWindow(event:StockingEvent):boolean{
+export function stockingMonthWindow(event:StockingEvent):boolean{
  if(event.datePrecision==='month')return true;
  return event.status==='scheduled'&&!!event.through&&event.date.slice(8)==='01'&&monthEnd(event.through)===event.through;
 }
@@ -66,7 +66,7 @@ function monthWindow(event:StockingEvent):boolean{
 /** The date at the stored precision: a month, a range, or a day. The year appears when asked or outside today's year. */
 export function stockingDateText(event:StockingEvent,today:string,withYear=false):string{
  const last=eventEnd(event), year=withYear||last.slice(0,4)!==today.slice(0,4);
- if(monthWindow(event)){
+ if(stockingMonthWindow(event)){
   const first=format(event.date,{month:'long'}), final=format(last,{month:'long'});
   const sameYear=event.date.slice(0,4)===last.slice(0,4);
   if(!sameYear)return format(event.date,{month:'long',year:'numeric'})+' to '+format(last,{month:'long',year:'numeric'});
@@ -135,11 +135,12 @@ export const SIZE_NOT_STATED='size not stated';
  * Size fields that hold a research note instead of a size.
  * "Size not stated in the weekly table" and "Hatchery trout; delivery count not specified in the report" become "size not stated".
  * "trophy, separate schedule row" keeps its size word: "trophy".
+ * A delivery report with no size stores the planned one: "legal-size, as scheduled" reads "legal-size (scheduled size)".
  */
 export function stockingSizeWords(raw:string):string{
  const text=raw.trim();
  if(/\bnot (stated|specified)\b/i.test(text))return SIZE_NOT_STATED;
- return text.replace(/,\s*separate schedule row$/i,'');
+ return text.replace(/,\s*separate schedule row$/i,'').replace(/,\s*as scheduled$/i,' (scheduled size)');
 }
 
 /**
@@ -161,10 +162,12 @@ function sizeWords(event:StockingEvent):string{
 const SIZE_ORDER=[/legal|catchable/,/trophy/,/jumbo/,/brood/];
 const sizeRank=(text:string)=>{const index=SIZE_ORDER.findIndex(pattern=>pattern.test(text));return index<0?SIZE_ORDER.length:index;};
 const sizeAndWeight=(event:StockingEvent)=>[sizeWords(event),weightText(event)].filter((part):part is string=>!!part).join(' \u00b7 ');
+/** "catchable, plus jumbo (at least 1 lb)": a plain "and" would read a later size's minimum weight as covering both sizes. */
+const joinSizes=(sizes:string[])=>sizes.slice(1).some(size=>size.includes('(at least'))?sizes.slice(0,-1).join(', ')+', plus '+sizes[sizes.length-1]:sizes.join(' and ');
 
 function rowFor(events:StockingEvent[],office:string|null):StockingDisplayRow{
  const first=events[0];
- const parts=[[...new Set(events.map(sizeAndWeight))].sort((a,b)=>sizeRank(a)-sizeRank(b)).join(' and ')];
+ const parts=[joinSizes([...new Set(events.map(sizeAndWeight))].sort((a,b)=>sizeRank(a)-sizeRank(b)))];
  if(events.some(event=>event.status==='confirmed'&&event.quantity===null))parts.push('count not reported');
  const classes=events.map(stockingSize);
  return {
@@ -226,7 +229,7 @@ function base(group:StockingEvent[],today:string,withYear:boolean,state?:string)
 function delivery(group:StockingEvent[],today:string,assumed:boolean,state?:string):StockingDisplayDelivery{
  const window=base(group,today,true,state);
  // A window given only as months reads its age in months. An assumed delivery dates from the window's last month.
- const ageText=monthWindow(group[0])?stockingMonthAgeText(assumed?window.end:window.start,window.end,today)
+ const ageText=stockingMonthWindow(group[0])?stockingMonthAgeText(assumed?window.end:window.start,window.end,today)
   :assumed?stockingAgeText(window.end,today):stockingAgeRangeText(window.start,window.end,today);
  return {...window,assumed,ageText};
 }
@@ -236,6 +239,18 @@ export function stockingPlanCovered(plan:StockingEvent,confirmed:StockingEvent[]
  const species=stockingSpecies(plan.species), last=eventEnd(plan);
  return confirmed.some(event=>stockingSpecies(event.species)===species&&event.date<=last&&eventEnd(event)>=plan.date);
 }
+
+/**
+ * Passed plans that count as deliveries: no confirmed delivery of the same species covers the window, and no note cancels or diverts it.
+ * The stocking panel and the Stocking list both use this rule.
+ */
+export function stockingAssumedPlans(events:StockingEvent[],today:string):StockingEvent[]{
+ const confirmed=events.filter(event=>event.status==='confirmed'&&event.quantity!==0&&event.date<=today);
+ return events.filter(plan=>plan.status==='scheduled'&&plan.quantity!==0&&eventEnd(plan)<today&&!stockingPlanCovered(plan,confirmed)&&!stockingPlanCancelled(plan.notes));
+}
+
+/** Keeps a date, a weight, and "on" with the word after it when a line wraps. */
+export const stockingWrapText=(text:string)=>text.replace(/ on (?=[A-Z])/g,' on\u00a0').replace(/(\d) lb\b/g,'$1\u00a0lb').replace(/\b([A-Z][a-z]{2}) (\d{1,2})\b/g,'$1\u00a0$2').replace(/, (\d{4})\b/g,',\u00a0$1');
 
 const PLAN_SOURCE=/\bplan(ned)?\b|\bschedul|\bweekly\b/i;
 const NOT_A_PLAN=/management plan|method/i;
@@ -335,7 +350,7 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
  const heading=review.status==='no-record'?withAgency(`No ${year} stocking found`,context.state):review.status==='discontinued'?withAgency('Stocking ended',context.state):null;
  const confirmed=review.events.filter(event=>event.status==='confirmed'&&event.quantity!==0&&event.date<=today);
  const plans=review.events.filter(event=>event.status==='scheduled'&&event.quantity!==0);
- const assumed=plans.filter(plan=>eventEnd(plan)<today&&!stockingPlanCovered(plan,confirmed)&&!stockingPlanCancelled(plan.notes));
+ const assumed=stockingAssumedPlans(review.events,today);
  // Newest first. An assumed plan ranks by its first day, so a recorded delivery dated on or after that day comes ahead of it.
  const rank=(entry:Entry)=>entry.assumed?entry.group[0].date:eventEnd(entry.group[0]);
  const entries:Entry[]=[...groups(confirmed).map(group=>({group,assumed:false})),...groups(assumed).map(group=>({group,assumed:true}))]

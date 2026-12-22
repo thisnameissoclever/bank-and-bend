@@ -24,7 +24,10 @@ export type StockingReview={
  events:StockingEvent[];
 };
 
-/** A passed schedule date remains a plan until a source confirms delivery. */
+/**
+ * The label for the stored status. A passed plan keeps its stored `scheduled` status, so it reads "Scheduled" here;
+ * the stocking summary in lib/stocking-display.ts treats it as delivered on its window's last day.
+ */
 export function stockingEventLabel(event:StockingEvent):string{
  return event.status==='confirmed'?'Confirmed delivery':'Scheduled';
 }

@@ -9,7 +9,7 @@ sources:
   - code: lib/seasonality.ts
   - code: lib/stocking.ts
   - code: lib/stocking-view.ts
-verified_at: 7bc210a
+verified_at: 8550fd2
 ---
 
 # Spot records and research files
@@ -237,18 +237,20 @@ Each event:
 | `fishPerPound`, `lifeStage`, `notes` | Optional detail from the source. |
 | `sourceIds` | At least one, all resolving (tested). |
 
-The Stocking view sorts each event into a size class by searching `lifeStage` and `size` together for these words, in this order:
+`stockingSize` in `lib/stocking-view.ts` sorts each event into a size class by searching `lifeStage` and `size` together, applying these rules in order:
 
-| Order | Words found | Class |
+| Order | Rule | Class |
 | --- | --- | --- |
-| 1 | `fry`, `fingerling`, `smolt`, `juvenile` | Young fish |
-| 2 | `legal`, `catchable`, `jumbo`, `brood`, `adult`, `trophy` | Catchable fish |
-| 3 | `yearling` | Young fish |
-| 4 | None of these | Unknown size |
+| 1 | `fry`, `fingerling`, `smolt`, `juvenile`, or `put, grow and take` (also without commas or with `&`) | Young fish |
+| 2 | `fishPerPound` of 3 or fewer, so each fish weighs at least a third of a pound | Catchable fish |
+| 3 | `legal`, `catchable`, `jumbo`, `brood`, `adult`, `trophy`, or the word `one-pound` | Catchable fish |
+| 4 | A stated weight of 1 to 20 lb per fish, such as `1 lbs`, `1.5 lb`, `2-pound`, or `at least 1 lb`. The figure must not follow a digit, comma, or period, so `0.1 lb` does not count, and a figure over 20 is read as a total. | Catchable fish |
+| 5 | `yearling` | Young fish |
+| 6 | None of these | Unknown size |
 
-Catchable fish is the default filter, so an event whose text has none of these words is hidden until the visitor selects Unknown size. Keep the agency's size label in `size` or `lifeStage`.
+Catchable fish is the default filter, so an event no rule places is hidden until the visitor selects Unknown size. Keep the agency's size label in `size` or `lifeStage`. When a report confirms a scheduled week without giving a size, `size` may repeat the schedule's label followed by `as scheduled`, and the note says the report gives no size.
 
-All accesses on one water carry the same events. Quantities describe the waterbody delivery.
+Give every access on one water the same events. Quantities describe the waterbody delivery, so never add them across accesses. The detail panel decides Next planned for the whole water from the plans and sources of all its accesses.
 
 ## Water quality
 

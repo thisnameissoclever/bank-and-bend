@@ -89,11 +89,44 @@ test('matching deliveries use the latest end across overlapping ranges and exact
  assert.equal(stockingSummary(otherSpecies,recent,today).qualifies,true);
  assert.equal(stockingSummary(otherSpecies,{...recent,species:['rainbow trout']},today).qualifies,false);
 });
-test('plans do not become deliveries when their dates pass',()=>{
+test('a plan does not count as a delivery while its window is still open',()=>{
  const r=review([event({status:'scheduled',date:'2026-11-01',through:'2026-11-30'})],'schedule-only');
  const s=stockingSummary(r,DEFAULT_STOCKING,today);assert.equal(s.qualifies,true);assert.equal(s.date,null);assert.equal(s.latest.length,0);assert.equal(stockingFlag(r,DEFAULT_STOCKING,today),'Planned');
  assert.equal(stockingSummary(r,{...DEFAULT_STOCKING,days:7},today).qualifies,false);
- assert.equal(activelyStocked(r,'2026-12-01'),false);
+ assert.equal(activelyStocked(r,'2026-12-01'),true);
+});
+test('a passed plan counts as a delivery dated by the last day of its window',()=>{
+ const plan=event({status:'scheduled',date:'2026-10-19',through:'2026-10-23'});
+ const r=review([plan],'schedule-only');
+ const week={...DEFAULT_STOCKING,days:14};
+ const s=stockingSummary(r,week,today);
+ assert.equal(s.qualifies,true);assert.equal(s.assumed,true);assert.equal(s.date,'2026-10-23');assert.equal(s.days,11);assert.deepEqual(s.latest,[plan]);assert.deepEqual(s.plans,[]);
+ assert.equal(stockingRecency(s),'11 days ago');assert.equal(stockingFlag(r,week,today),'11d');
+ assert.equal(stockingSummary(r,{...DEFAULT_STOCKING,days:7},today).qualifies,false);
+ assert.equal(activelyStocked(r,'2027-10-23'),true);assert.equal(activelyStocked(r,'2027-10-24'),false);
+ const spots=[{name:'Confirmed earlier',stocking:review([event({date:'2026-10-20'})])},{name:'Passed plan',stocking:r}];
+ assert.deepEqual(recentStockingFirst(spots,DEFAULT_STOCKING,today).map(spot=>spot.name),['Passed plan','Confirmed earlier']);
+});
+test('a passed month plan reads as its month, as in the panel',()=>{
+ const r=review([event({status:'scheduled',date:'2026-10-01',through:'2026-10-31'})],'schedule-only');
+ const s=stockingSummary(r,{...DEFAULT_STOCKING,days:7},today);
+ assert.equal(s.qualifies,true);assert.equal(s.days,null);assert.equal(s.date,'2026-10-31');
+ assert.equal(stockingRecency(s),'October 2026');assert.equal(stockingFlag(r,DEFAULT_STOCKING,today),'Oct');
+});
+test('a covered or cancelled passed plan is not a delivery, and a recorded delivery in the window comes first',()=>{
+ const plan=event({status:'scheduled',date:'2026-10-19',through:'2026-10-23'});
+ const recorded=event({date:'2026-10-20'});
+ const covered=stockingSummary(review([plan,recorded]),DEFAULT_STOCKING,today);
+ assert.equal(covered.assumed,false);assert.deepEqual(covered.latest,[recorded]);assert.equal(covered.previous,null);
+ for(const notes of ['Cancelled for low water.','Fish diverted to another lake.']){
+  const s=stockingSummary(review([{...plan,notes}],'schedule-only'),DEFAULT_STOCKING,today);
+  assert.equal(s.latest.length,0);assert.equal(s.qualifies,false);
+ }
+ const brown=event({date:'2026-10-21',species:'Brown'});
+ const both=stockingSummary(review([plan,brown]),DEFAULT_STOCKING,today);
+ assert.deepEqual(both.latest,[brown]);assert.equal(both.assumed,false);assert.equal(both.previous,plan);
+ // The covering record hidden by a species filter still covers the plan.
+ assert.equal(stockingSummary(review([plan,event({date:'2026-10-20',lifeStage:'fry',size:'200/lb'})]),DEFAULT_STOCKING,today).latest.length,0);
 });
 test('same-day species remain separate, size and species use OR within each group',()=>{
  const r=review([event(),event({species:'Brown',quantity:500}),event({date:today,lifeStage:'fry',size:'200/lb'}),event({date:'2026-10-26'})]);

@@ -1,0 +1,737 @@
+{
+  "checkedAt": "2026-12-21",
+  "nextReviewAt": "2026-12-24",
+  "baselineCommit": "8550fd261bba4b4f3684e3feb50adb1fffac41a6",
+  "comparisonAudit": "data/stocking-refresh-2026-12-16.json",
+  "liveReadback": {
+    "performed": false,
+    "reason": "These changes are not yet published. Read the corpus at https://bankandbend.com/api/corpus after the deployment and compare the changed stocking fields."
+  },
+  "inventory": {
+    "scope": "Washington waters in the Thurston County table of the WDFW 2026 annual plan that Bank & Bend maps, the Skamania County table for Icehouse Lake, and six Oregon waters whose April or May confirmations were reread.",
+    "waterGroupsReviewed": 17,
+    "accessesReviewed": 29,
+    "thurstonWaterGroups": 10,
+    "thurstonAccesses": 18,
+    "accessIdsAddedInThisRefresh": []
+  },
+  "confirmedPlantsAdded": [],
+  "agencyDatasetFreshness": {
+    "wdfwSocrataDatasetId": "6fex-3r7d",
+    "thurstonCounty2026Rows": 103,
+    "thurstonCounty2026CountQuery": 103,
+    "thurstonCounty2026NewestRelease": "2026-12-04",
+    "wdfwLatestAnnualPlan": "WDFW 2026 annual trout and kokanee stocking plan, wdfw02693.pdf, 17 pages, PDF modification date 2026-03-04"
+  },
+  "result": {
+    "newlyDocumentedDatedDeliveriesAtMappedSites": 0,
+    "planRowsStored": 56,
+    "planRowsPerWater": {
+      "Black Lake (Thurston)": 3,
+      "Lake Lawrence (Thurston)": 3,
+      "Deep Lake (Thurston County)": 1,
+      "Offutt Lake (Thurston)": 5,
+      "Hicks Lake": 2,
+      "Long’s Pond": 4,
+      "Long Lake": 3,
+      "Lake St. Clair": 5,
+      "Pattison Lake": 1,
+      "Ward Lake": 2
+    },
+    "confirmedSizesSetFromSchedule": 6,
+    "reviewDatesUpdated": 18,
+    "availabilityProposals": [],
+    "sourceRecordChanges": {
+      "titlesChanged": 274,
+      "titleChangeRule": "Source titles name the publication and, where the link is specific, the water. Check dates, query wording, and date ranges were removed because checkedAt and publishedAt hold them.",
+      "kindsChanged": {
+        "agency to stocking schedule": 12,
+        "agency to stocking plan": 1
+      },
+      "idRenamed": {
+        "from": "paid-lake-stocking",
+        "to": "offutt-lake-plants",
+        "accessIds": [
+          "offut-lake-resort",
+          "offutt-lake-wdfw-public-ramp-bank"
+        ],
+        "reason": "Black Lake used the same ID for a different fish-plant query. The Black Lake record was removed and its events cite black-launch-plants."
+      },
+      "duplicatePlanRecordsMerged": [
+        {
+          "keep": "black-launch-plan",
+          "removed": "wa-annual-plan-2026-rechecked-20261101",
+          "accessIds": [
+            "black-lake-thurston-wdfw-bank",
+            "black-lake-kenneydell-park-bank"
+          ]
+        },
+        {
+          "keep": "lawrence-plants-plan",
+          "removed": "wa-annual-plan-2026-rechecked-20261101",
+          "accessIds": [
+            "lake-lawrence-wdfw-west-ramp-bank",
+            "lake-lawrence-county-shore"
+          ]
+        },
+        {
+          "keep": "wa-plan-scope-20261101",
+          "removed": "wa-annual-plan-2026-rechecked-20261101",
+          "accessIds": [
+            "deep-lake-millersylvania-bank"
+          ]
+        },
+        {
+          "keep": "wa-2026-plan",
+          "removed": "wa-plan-scope-20261101",
+          "accessIds": [
+            "carlisle-lake-onalaska"
+          ]
+        }
+      ],
+      "mergeRule": "The ID cited by earlier records is kept, with the current title, kind stocking plan, the later checkedAt, and the per-water plan text.",
+      "duplicatePlanRecordsKept": [
+        {
+          "accessIds": [
+            "wallace-pond-ray-road-north-pier"
+          ],
+          "ids": [
+            "wallace-east-plan",
+            "wa-annual-plan-2026-rechecked-20261101"
+          ],
+          "reason": "Both IDs are cited by earlier ledgers for Wallace Pond."
+        }
+      ]
+    },
+    "publication": "Not published. The changes are on a branch with the Stocking display change."
+  },
+  "reachAndIdentityChecks": [
+    "Thurston County fish plant data release locations were matched to stored waters by name: BLACK LK, LK LAWRENCE, DEEP LK, OFFUTT LK, HICKS LK, LONGS PD, LONG LK, LK ST CLAIR, PATTISON LK, WARD LK, and SUMMIT LK, each with (THUR). LONGS PD and LONG LK stay separate waters.",
+    "COLUMBUS PRK PD (THUR), with 1,020 rainbow trout on May 8, 2026, is a separate pond. The columbus-park access is on Black Lake, so the rows were not applied to it.",
+    "Ward Lake sits on page 16. Its kokanee row of 30,000 in June is in the Fry/Fingerlings (2025) column, a prior-year release, so it was not stored as a 2026 plan.",
+    "The unnamed row at the top of page 16 (30,000 rainbow trout in April and May and 500 jumbos in April) continues the Thurston table from page 15 and most likely belongs to Summit Lake (Thurston). It is recorded as a lead and not stored.",
+    "The Lake St. Clair September put, grow and take plan of 15,000 cutthroat is covered by the stored September 16 release of 15,000 cutthroat fingerlings at 29.9 fish per pound.",
+    "The Offutt Lake October put, grow and take plan of 10,000 rainbow trout has no October 2026 release at OFFUTT LK (THUR). It stays scheduled and, with no cancellation in the sources, counts as delivered on October 31."
+  ],
+  "waterGroupsReviewed": [
+    {
+      "state": "WA",
+      "waterbody": "Black Lake (Thurston)",
+      "accessIds": [
+        "columbus-park",
+        "salmon-shores",
+        "black-lake-grocery",
+        "black-lake-thurston-wdfw-bank",
+        "black-lake-kenneydell-park-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-12",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-03-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 36000,
+          "size": "catchable rainbow"
+        },
+        {
+          "window": [
+            "2026-04-01",
+            "2026-04-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        },
+        {
+          "window": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        }
+      ],
+      "outcome": "Added 3 scheduled month windows per access from the Thurston County table on page 15 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake Lawrence (Thurston)",
+      "accessIds": [
+        "lake-lawrence-wdfw-west-ramp-bank",
+        "lake-lawrence-county-shore"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-12",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-03-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 25000,
+          "size": "catchable rainbow"
+        },
+        {
+          "window": [
+            "2026-03-01",
+            "2026-03-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        },
+        {
+          "window": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        }
+      ],
+      "outcome": "Added 3 scheduled month windows per access from the Thurston County table on page 15 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Deep Lake (Thurston County)",
+      "accessIds": [
+        "deep-lake-millersylvania-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-12",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-04-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 11000,
+          "size": "catchable rainbow"
+        }
+      ],
+      "outcome": "Added 1 scheduled month windows per access from the Thurston County table on page 15 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Offutt Lake (Thurston)",
+      "accessIds": [
+        "offut-lake-resort",
+        "offutt-lake-wdfw-public-ramp-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-03-01",
+            "2026-04-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": 8000,
+          "size": "catchable rainbow"
+        },
+        {
+          "window": [
+            "2026-10-01",
+            "2026-10-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 10000,
+          "size": "put, grow and take"
+        },
+        {
+          "window": [
+            "2026-04-01",
+            "2026-04-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        },
+        {
+          "window": [
+            "2026-05-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        },
+        {
+          "window": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        }
+      ],
+      "outcome": "Added 5 scheduled month windows per access from the Thurston County table on page 15 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Hicks Lake",
+      "accessIds": [
+        "hicks-lake-wanschers-bank",
+        "hicks-lake-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-04-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 11100,
+          "size": "catchable rainbow"
+        },
+        {
+          "window": [
+            "2026-04-01",
+            "2026-04-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": 1800,
+          "size": "jumbo rainbow, at least 1 lb"
+        }
+      ],
+      "outcome": "Added 2 scheduled month windows per access from the Thurston County table on page 15 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Long’s Pond",
+      "accessIds": [
+        "longs-pond-woodland-fishing-dock"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-12",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-03-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 4600,
+          "size": "catchable rainbow"
+        },
+        {
+          "window": [
+            "2026-04-01",
+            "2026-04-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        },
+        {
+          "window": [
+            "2026-05-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        },
+        {
+          "window": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        }
+      ],
+      "outcome": "Added 4 scheduled month windows per access from the Thurston County table on page 15 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Long Lake",
+      "accessIds": [
+        "long-lake-thurston-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-04-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 28200,
+          "size": "catchable rainbow"
+        },
+        {
+          "window": [
+            "2026-03-01",
+            "2026-03-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        },
+        {
+          "window": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        }
+      ],
+      "outcome": "Added 3 scheduled month windows per access from the Thurston County table on page 15 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake St. Clair",
+      "accessIds": [
+        "saint-clair-lake-wdfw-bank",
+        "saint-clair-lake-wdfw-east-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-12",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-03-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 23000,
+          "size": "catchable rainbow"
+        },
+        {
+          "window": [
+            "2026-04-01",
+            "2026-04-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        },
+        {
+          "window": [
+            "2026-10-01",
+            "2026-10-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 lb"
+        },
+        {
+          "window": [
+            "2026-09-01",
+            "2026-09-30"
+          ],
+          "species": "coastal cutthroat trout",
+          "quantity": 15000,
+          "size": "put, grow and take"
+        },
+        {
+          "window": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "species": "coastal cutthroat trout",
+          "quantity": 700,
+          "size": "jumbo, at least 1 lb"
+        }
+      ],
+      "outcome": "Added 5 scheduled month windows per access from the Thurston County table on page 15 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Pattison Lake",
+      "accessIds": [
+        "pattison-lake-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-04-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 30000,
+          "size": "catchable rainbow"
+        }
+      ],
+      "outcome": "Added 1 scheduled month windows per access from the Thurston County table on page 15 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Ward Lake",
+      "accessIds": [
+        "ward-lake-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "planRowsAdded": [
+        {
+          "window": [
+            "2026-04-01",
+            "2026-05-31"
+          ],
+          "species": "rainbow trout",
+          "quantity": 4500,
+          "size": "catchable rainbow"
+        },
+        {
+          "window": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "species": "rainbow trout",
+          "quantity": 300,
+          "size": "jumbo rainbow, at least 1 lb"
+        }
+      ],
+      "outcome": "Added 2 scheduled month windows per access from the Thurston County table on page 16 of the 2026 annual plan. Every 2026 release at this water in the Thurston County fish plant data is already stored."
+    },
+    {
+      "state": "OR",
+      "waterbody": "Loren's Pond",
+      "accessIds": [
+        "lorens-pond-east-fishing-pad"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-16",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\". Review dates are unchanged because the other sources were not swept."
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lake Lytle",
+      "accessIds": [
+        "lake-lytle-highway-fishing-deck",
+        "lake-lytle-12th-avenue-north-shore"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-16",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\". Review dates are unchanged because the other sources were not swept."
+    },
+    {
+      "state": "OR",
+      "waterbody": "Town Lake, Tillamook County",
+      "accessIds": [
+        "town-lake-tillamook-fishing-dock"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-16",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\". Review dates are unchanged because the other sources were not swept."
+    },
+    {
+      "state": "OR",
+      "waterbody": "Cape Meares Lake",
+      "accessIds": [
+        "cape-meares-lake-bayocean-fishing-dock",
+        "cape-meares-lake-bayocean-roadside-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-16",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\". Review dates are unchanged because the other sources were not swept."
+    },
+    {
+      "state": "OR",
+      "waterbody": "Nedonna Pond",
+      "accessIds": [
+        "nedonna-pond-west-side-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-14",
+      "updatedCheckedAt": "2026-12-14",
+      "updatedNextReviewAt": "2027-03-12",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "outcome": "Unchanged. The April 13 week note gives only the planned count of 300, and the April 23 report gives no size, so the confirmed week keeps a null size."
+    },
+    {
+      "state": "OR",
+      "waterbody": "Timothy Lake",
+      "accessIds": [
+        "timothy-lake-cove-day-use-bank",
+        "timothy-lake-pine-point-fishing-deck",
+        "timothy-lake-west-shore-day-use-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-12",
+      "updatedCheckedAt": "2026-12-12",
+      "updatedNextReviewAt": "2027-01-08",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "outcome": "Unchanged. The June 11 report says only that regular trout stocking began in May, which supports the stored month-precision May delivery from May 1 through May 31 and nothing narrower. It covers the May weekly plans, and the June 1 week plans remain assumed deliveries."
+    },
+    {
+      "state": "WA",
+      "waterbody": "Icehouse Lake",
+      "accessIds": [
+        "icehouse-lake-roadside-bank"
+      ],
+      "status": "confirmed-record",
+      "previousCheckedAt": "2026-12-16",
+      "updatedCheckedAt": "2026-12-16",
+      "updatedNextReviewAt": "2026-12-24",
+      "proposedUpdate": false,
+      "hasScheduledPlans": true,
+      "outcome": "Unchanged. Page 13 of the 2026 annual plan lists 30 December jumbo rainbow trout for Icehouse Lake and 30 for Little Ash Lake, matching the stored plan rows. Goose Lake (Skamania) lists 12,000 catchables in May and June. The December 15 release of 2,500 legal rainbow is a separate catchable delivery."
+    }
+  ],
+  "claimReview": {
+    "leads": [
+      {
+        "state": "WA",
+        "waterbody": "Summit Lake (Thurston County)",
+        "accessIds": [
+          "summit-lake-thurston-wdfw-bank"
+        ],
+        "source": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+        "page": 16,
+        "claim": "30,000 rainbow trout in April and May and 500 jumbos in April",
+        "open": "The row has no water name. Confirm it belongs to Summit Lake from a WDFW table or the plan text before storing it."
+      }
+    ],
+    "keptAsIs": [
+      {
+        "accessIds": [
+          "rowland-lake-south-highway-bank"
+        ],
+        "reason": "Rowland Lake south basin stays no-record. Its summary says plants go to North Rowland, and no source names a south basin release."
+      },
+      {
+        "accessIds": [
+          "nedonna-pond-west-side-bank"
+        ],
+        "reason": "The April 13 week note and the April 23 report give no size."
+      },
+      {
+        "accessIds": [
+          "timothy-lake-cove-day-use-bank",
+          "timothy-lake-pine-point-fishing-deck",
+          "timothy-lake-west-shore-day-use-bank"
+        ],
+        "reason": "The June 11 report supports only a May start."
+      }
+    ]
+  },
+  "sourceRequestScope": "Anonymous public HTTPS requests on December 21, 2026",
+  "sourceRequests": {
+    "wa-annual-plan": {
+      "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW annual stocking plan (PDF)",
+      "contribution": "Pages 13, 15, and 16 were rendered and read. Page 15 and the top of page 16 hold the Thurston County table, and page 13 the Skamania County table."
+    },
+    "wa-thurston-2026": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 103,
+      "contribution": "Every 2026 Thurston County release through December 4. All releases at the ten mapped waters are stored."
+    },
+    "wa-thurston-2026-count": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24select=count%28%2A%29&%24where=county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 1,
+      "contribution": "Count query returned 103, matching the row query, so the row query was not truncated."
+    },
+    "or-northwest-april-23": {
+      "url": "https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "ODFW recreation report archive",
+      "contribution": "Names Town Lake, Nedonna Pond, Lake Lytle, Cape Meares Lake, and Loren’s Pond among waters with a second stocking the week of April 13. It gives no size or count."
+    },
+    "or-timothy-june-11": {
+      "url": "https://www.oregonfishreports.com/fish_reports/239347/regular-trout-stockings.php",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "ODFW recreation report archive",
+      "contribution": "Says regular trout stockings began in May. It gives no day, size, or count."
+    }
+  },
+  "failedSourceAttempts": [],
+  "limitations": [
+    "Annual plan month windows are allocations, not announced delivery dates. Where WDFW splits a jumbo allocation across months without a split, each month stores a null quantity.",
+    "Only the Thurston County fish plant data was reread for completed releases. The other Washington and Oregon stocking sources were not swept, so those records keep their earlier review dates.",
+    "The sizes set from the schedule describe the planned batch. The delivery reports give no size."
+  ]
+}

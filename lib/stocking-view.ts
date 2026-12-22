@@ -1,4 +1,5 @@
 import {stockingWindowLabel,type StockingEvent,type StockingReview} from './stocking.ts';
+import {eventEnd,stockingAssumedPlans,stockingDateText,stockingMonthWindow} from './stocking-display.ts';
 
 export type StockingSize='catchable'|'young'|'unknown';
 export type StockingOptions={days:number;sizes:StockingSize[];species:string[];sort:string};
@@ -51,9 +52,21 @@ function confirmedAge(event:StockingEvent,today:string):number|null{
  return stockingDaysAgo(event.through,today);
 }
 
+/** The date a delivery counts from. A passed plan counts from the last day of its window. */
+export const stockingDeliveryDate=(event:StockingEvent)=>event.status==='scheduled'?eventEnd(event):event.date;
+/** The window text for a delivery, or null when its day is shown instead. A passed month plan reads as its months. */
+export function stockingDeliveryWindow(event:StockingEvent,compact=false):string|null{
+ if(event.status!=='scheduled'||!stockingMonthWindow(event))return stockingWindowLabel(event,compact);
+ const end=eventEnd(event);
+ if(!compact)return stockingDateText(event,end,true);
+ const month=(date:string)=>new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',timeZone:'UTC'});
+ return month(event.date)===month(end)?month(end):month(event.date)+'-'+month(end);
+}
+
 /** A historical delivery alone never qualifies a discontinued stocking program. */
 export function activelyStocked(review:StockingReview|undefined,today:string):boolean{
  if(!review||review.status==='discontinued')return false;
+ if(stockingAssumedPlans(review.events,today).some(plan=>{const days=stockingDaysAgo(eventEnd(plan),today);return days!==null&&days<=365;}))return true;
  return review.events.some(event=>{
   if(event.quantity===0)return false;
   if(event.status==='confirmed'){const days=confirmedAge(event,today);return days!==null&&days<=365;}
@@ -62,39 +75,45 @@ export function activelyStocked(review:StockingReview|undefined,today:string):bo
 }
 export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string){
  const events=(review?.events??[]).filter(e=>e.quantity!==0&&matchesEvent(e,options));
- const confirmed=events.filter(event=>event.status==='confirmed')
+ // Passed plans are judged against every record, so a size or species filter never turns a covered plan into a delivery.
+ const assumedPlans=new Set(stockingAssumedPlans(review?.events??[],today));
+ // As in the panel, a passed plan ranks by its first day, so a recorded delivery on or after that day comes ahead of it.
+ const rank=(event:StockingEvent)=>event.status==='scheduled'?event.date:eventEnd(event);
+ const deliveries=events.filter(event=>event.status==='confirmed'||assumedPlans.has(event))
   .flatMap(event=>{
-   const age=confirmedAge(event,today);
+   const age=event.status==='confirmed'?confirmedAge(event,today):stockingDaysAgo(eventEnd(event),today);
    return age===null?[]:[{event,age}];
   })
-  .sort((a,b)=>a.age-b.age||b.event.date.localeCompare(a.event.date));
+  .sort((a,b)=>rank(b.event).localeCompare(rank(a.event))||Number(a.event.status==='scheduled')-Number(b.event.status==='scheduled')
+   ||a.age-b.age||b.event.date.localeCompare(a.event.date));
  // A month-only delivery and an exact delivery on its first possible day are distinct records.
- const first=confirmed[0]?.event;
- const date=first?.date??null;
- const sameWindow=(e:StockingEvent)=>e.date===date&&e.datePrecision===first?.datePrecision
-  &&(e.through??e.date)===(first?.through??first?.date);
- const latest=confirmed.filter(({event})=>sameWindow(event)).map(({event})=>event);
+ const first=deliveries[0]?.event;
+ const date=first?stockingDeliveryDate(first):null;
+ const assumed=first?.status==='scheduled';
+ const sameWindow=(e:StockingEvent)=>e.status===first?.status&&e.date===first.date&&e.datePrecision===first.datePrecision
+  &&(e.through??e.date)===(first.through??first.date);
+ const latest=deliveries.filter(({event})=>sameWindow(event)).map(({event})=>event);
  const plans=events.filter(e=>e.status==='scheduled'&&(e.through??e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
- const imprecise=first?.datePrecision==='month'||(first?.through&&first.through!==first.date);
- const days=imprecise?null:confirmed[0]?.age??null;
- const hasDelivery=confirmed.some(({age})=>age<=(options.days||365));
+ const imprecise=!!first&&(assumed?stockingMonthWindow(first):first.datePrecision==='month'||(!!first.through&&first.through!==first.date));
+ const days=imprecise?null:deliveries[0]?.age??null;
+ const hasDelivery=deliveries.some(({age})=>age<=(options.days||365));
  const qualifies=activelyStocked(review,today)&&(hasDelivery||(options.days===0&&plans.length>0));
- return {date,days,latest,plans,previous:confirmed.find(({event})=>!sameWindow(event))?.event??null,qualifies};
+ return {date,days,latest,assumed,plans,previous:deliveries.find(({event})=>!sameWindow(event))?.event??null,qualifies};
 }
 export function stockingRecency({days,latest}:ReturnType<typeof stockingSummary>):string{
- const window=latest[0]&&stockingWindowLabel(latest[0]);
+ const window=latest[0]&&stockingDeliveryWindow(latest[0]);
  return window||(days===null?'No confirmed date':days===0?'Today':days===1?'1 day ago':`${days} days ago`);
 }
 export function stockingFlag(review:StockingReview|undefined,options:StockingOptions,today:string):string{
  const s=stockingSummary(review,options,today);
- const window=s.latest[0]&&stockingWindowLabel(s.latest[0],true);
+ const window=s.latest[0]&&stockingDeliveryWindow(s.latest[0],true);
  return window||(s.days===null?'Planned':s.days===0?'Today':`${s.days}d`);
 }
 export function stockingFilterCount(options:StockingOptions):number{return Number(options.days>0)+Number(options.sizes.length>0)+Number(options.species.length>0);}
 export function recentStockingFirst<T extends {name:string;stocking?:StockingReview}>(spots:T[],options:StockingOptions,today:string):T[]{
  return spots.map(spot=>{
   const [delivery]=stockingSummary(spot.stocking,options,today).latest;
-  const lastPossibleDate=delivery?.through||delivery?.date||'';
+  const lastPossibleDate=!delivery?'':delivery.status==='scheduled'?eventEnd(delivery):delivery.through||delivery.date;
   return {spot,lastPossibleDate};
  }).sort((a,b)=>b.lastPossibleDate.localeCompare(a.lastPossibleDate)||a.spot.name.localeCompare(b.spot.name)).map(({spot})=>spot);
 }

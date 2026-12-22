@@ -33,3 +33,10 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-21: plain availability wording
 
 - [[DATA-MODEL]](DATA-MODEL.md): the generic `currentStatus` labels are hidden, other labels show in sentence case, an empty `currentStatus.label` shows no heading, and the status box is hidden when both `label` and `summary` are empty. Generic candidate labels and dated review summaries were cleared from the research so the detail panel shows only facts a visitor can use.
+
+## 2026-12-21: stocking summary in the detail panel
+
+- [[STOCKING]](STOCKING.md): the passed-plan rule now reads as AGENTS.md words it, replacing the rule that a passed week stays scheduled until a source confirms it. A new section describes the detail panel summary from `lib/stocking-display.ts`: the last catchable delivery and its "scheduled" marker, ages in months for month windows, the young-fish line and its 3-year window, Next planned decided per water, office rows that are never summed, and source links.
+- [[DATA-MODEL]](DATA-MODEL.md): the size table adds put, grow and take as young fish, and 3 fish per pound or fewer, `one-pound`, and a stated weight of 1 to 20 lb as catchable fish. A confirmed week with no reported size may repeat the schedule's label followed by `as scheduled`. The same-water rule says quantities are never added across accesses and Next planned is decided for the whole water.
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): a passed plan counts as a delivery for inclusion, the flag, and recency. The size rules are linked from Stocking fields instead of repeated.
+- Research record: [2026-12-21 stocking refresh](research/2026-12-21-stocking.md).

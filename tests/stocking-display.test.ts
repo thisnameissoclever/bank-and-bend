@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import type {StockingEvent,StockingReview} from '../lib/stocking.ts';
 import type {Source,Spot} from '../lib/model.ts';
 import {stockingSize} from '../lib/stocking-view.ts';
-import {ASSUMED_MARKER,NONE_CONFIRMED_TEXT,NONE_ANNOUNCED_TEXT,NO_SCHEDULE_TEXT,eventEnd,stockingDisplay,stockingAgeText,stockingAgeRangeText,stockingDateText,stockingSizeWords,stockingSourceLinks,stockingWaterContext,stockingPlanCancelled,stockingIsPlanSource,stockingOfficeLabel,PRIVATE_HEADING,YOUNG_LINE_YEARS,stockingMonthAgeText,type StockingDisplay,type StockingDisplayRow} from '../lib/stocking-display.ts';
+import {ASSUMED_MARKER,NONE_CONFIRMED_TEXT,NONE_ANNOUNCED_TEXT,NO_SCHEDULE_TEXT,eventEnd,stockingDisplay,stockingAgeText,stockingAgeRangeText,stockingDateText,stockingSizeWords,stockingSourceLinks,stockingWaterContext,stockingPlanCancelled,stockingIsPlanSource,stockingOfficeLabel,PRIVATE_HEADING,YOUNG_LINE_YEARS,stockingWrapText,stockingAssumedPlans,stockingMonthAgeText,type StockingDisplay,type StockingDisplayRow} from '../lib/stocking-display.ts';
 
 const spots=(JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[]).filter(spot=>spot.stocking);
 const TODAYS=['2026-12-21','2026-06-15','2027-03-10'];
@@ -126,7 +126,7 @@ test('a running window stays in Next planned even when a same-species delivery f
  const plan=plannedOf(d);
  assert.equal(plan.inProgress,true);
  assert.equal(plan.dateText,'Now through Dec 31');
- assert.deepEqual(plan.rows.map(row=>[row.label,row.detail]),[['Rainbow trout','catchable and jumbo (at least 1 lb)']]);
+ assert.deepEqual(plan.rows.map(row=>[row.label,row.detail]),[['Rainbow trout','catchable, plus jumbo (at least 1 lb)']]);
  assert.equal(head(d).dateText,'Nov 23, 2026');
  const spot=spots.find(s=>s.id==='klineline-pond')!;
  const klineline=plannedOf(stockingDisplay(spot.stocking!,'2026-12-21',contextOf(spot)));
@@ -486,4 +486,10 @@ test('plan sources name a plan, a schedule, planned stocking, or a weekly listin
   const report=spot.sources.find(s=>s.title==='ODFW Willamette Zone fishing report')!;
   assert.equal(stockingIsPlanSource(report),true,id+': the Willamette report stays a plan source through its kind');
  }
+});
+test('wrapping keeps a date, a weight, and "on" with the word after them',()=>{
+ assert.equal(stockingWrapText('20 kokanee on May 18, 2026, 1 lb'),'20 kokanee on\u00a0May\u00a018,\u00a02026, 1\u00a0lb');
+});
+test('a planned size stored on a confirmed delivery reads as the scheduled size',()=>{
+ assert.equal(stockingSizeWords('legal-size, as scheduled'),'legal-size (scheduled size)');
 });

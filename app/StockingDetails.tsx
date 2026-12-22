@@ -1,30 +1,48 @@
 import type {Spot} from '../lib/model';
 import {pacificDate} from '../lib/seasonality';
-import {stockingEventLabel,stockingEventText,stockingMonthLabel,sortedStockingEvents} from '../lib/stocking';
-import type {StockingEvent} from '../lib/stocking';
+import {stockingDisplay,stockingWaterContext,stockingSourceLinks,stockingWrapText,ASSUMED_MARKER,LAST_CATCHABLE_LABEL,NONE_ANNOUNCED_TEXT,NONE_CONFIRMED_TEXT,NO_SCHEDULE_TEXT,type StockingDisplayDelivery,type StockingDisplayPlan,type StockingDisplayRow} from '../lib/stocking-display';
 import styles from './StockingDetails.module.css';
 
-export default function StockingDetails({spot}:{spot:Spot}){
+function Rows({rows}:{rows:StockingDisplayRow[]}){
+ return <ul className={styles.rows}>{rows.flatMap((row,i)=>{
+  const item=<li key={i}><span>{row.label}</span><span>{stockingWrapText(row.detail)}</span></li>;
+  return row.office&&row.office!==rows[i-1]?.office?[<li key={'office-'+i} className={styles.office}>{row.office}</li>,item]:[item];
+ })}</ul>;
+}
+function When({window}:{window:StockingDisplayDelivery|StockingDisplayPlan}){
+ const delivery='assumed' in window?window:null;
+ const note=[delivery?.ageText,delivery?.assumed?ASSUMED_MARKER:''].filter(Boolean).join(' \u00b7 ');
+ return <div className={styles.when}><b>{window.dateText}</b>{note&&<span>{note}</span>}</div>;
+}
+function Windows({title,windows}:{title:string;windows:(StockingDisplayDelivery|StockingDisplayPlan)[]}){
+ if(!windows.length)return null;
+ return <details><summary>{title}</summary><ul className={styles.windows}>{windows.map((window,i)=><li key={i}><When window={window}/><Rows rows={window.rows}/></li>)}</ul></details>;
+}
+
+export default function StockingDetails({spot,spots}:{spot:Spot;spots:Spot[]}){
  const review=spot.stocking;
  if(!review)return null;
- const today=pacificDate();
- const events=sortedStockingEvents(review.events,today);
- const sources=spot.sources.filter(source=>review.sourceIds.includes(source.id));
- const eventRow=(event:StockingEvent,index:number)=><li key={`${event.status}-${event.date}-${event.species}-${index}`}>
-  <div className={styles.eventHeader}>
-   <b className={event.status==='confirmed'?styles.confirmed:styles.scheduled}>{stockingEventLabel(event)}</b>
-   <span>{stockingMonthLabel(event)??(event.date+(event.through&&event.through!==event.date?' to '+event.through:''))}</span>
-  </div>
-  <p>{stockingEventText(event)}</p>
-  {event.notes&&<p className={styles.muted}>{event.notes}</p>}
- </li>;
- return <section className={styles.panel} aria-label="Latest stocking information">
-  <h3>Stocking</h3>
-  <p>{review.summary}</p>
-  {events.length>0&&<ul className={styles.events}>{events.slice(0,3).map(eventRow)}</ul>}
-  {events.length>3&&<details className={styles.more}><summary>More stocking records ({events.length-3})</summary><ul className={styles.events}>{events.slice(3).map(eventRow)}</ul></details>}
-  {review.limitation&&<p className={styles.muted}>{review.limitation}</p>}
-  <div className={styles.dates}><span>Checked {review.checkedAt}</span><span>{review.nextReviewAt<today?'Review overdue':'Next review'} {review.nextReviewAt}</span></div>
-  <details className={styles.more}><summary>Stocking sources ({sources.length})</summary><ul>{sources.map(source=><li key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><p className={styles.muted}>{source.supports}</p></li>)}</ul></details>
+ const display=stockingDisplay(review,pacificDate(),stockingWaterContext(spots,spot));
+ const sources=stockingSourceLinks(review,spot.sources);
+ const last=display.lastCatchable, planned=display.planned;
+ const colon=(display.youngLine?.indexOf(':')??-1)+1;
+ const checked=new Date(review.checkedAt+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+ return <section className={styles.stocking} aria-label="Stocking">
+  <div className={styles.head}><h3>Stocking</h3><span>Checked {checked}</span></div>
+  {display.heading&&<div className={styles.statusline}>{display.heading}</div>}
+  {display.cards&&<>
+   {last!==null&&<div className={styles.group}>
+    <div className={styles.label+' '+styles.confirmed}>{LAST_CATCHABLE_LABEL}</div>
+    {last==='none-confirmed'?<div className={styles.empty}>{NONE_CONFIRMED_TEXT}</div>:<><When window={last}/><Rows rows={last.rows}/></>}
+   </div>}
+   {display.youngLine&&<p className={styles.young}><b>{display.youngLine.slice(0,colon)}</b>{stockingWrapText(display.youngLine.slice(colon))}</p>}
+   {planned!==null&&<div className={styles.group}>
+    <div className={styles.label+' '+styles.planned}>Next planned</div>
+    {typeof planned==='string'?<div className={styles.empty}>{planned==='none-announced'?NONE_ANNOUNCED_TEXT:NO_SCHEDULE_TEXT}</div>:<><When window={planned}/><Rows rows={planned.rows}/></>}
+   </div>}
+   <Windows title="Later plans" windows={display.laterPlans}/>
+   <Windows title="Earlier deliveries" windows={display.earlierDeliveries}/>
+  </>}
+  <details><summary>Stocking sources</summary><ul className={styles.sources}>{sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>)}</ul></details>
  </section>;
 }

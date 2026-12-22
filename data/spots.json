@@ -13365,11 +13365,11 @@
       },
       {
         "id": "wa-2026-plan",
-        "title": "WDFW 2026 trout and kokanee stocking plan",
+        "title": "WDFW 2026 annual trout and kokanee stocking plan",
         "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
         "checkedAt": "2026-12-03",
         "kind": "stocking plan",
-        "supports": "Spring trout plans establish managed fisheries. A plan is not proof of a completed delivery.",
+        "supports": "Spring trout plans establish managed fisheries. A plan is not proof of a completed delivery. No additional November or December allocation is listed for this water.",
         "publishedAt": "2026"
       },
       {
@@ -13461,14 +13461,6 @@
         "checkedAt": "2026-12-03",
         "kind": "agency",
         "supports": "Latest recorded delivery: 2026-04-23, 283 rainbow (0.14 fish per pound, approximately 7.14 lb each; legals). The state record reports 283 large rainbows April 23 at 0.14 fish per pound. A local April report described more than 300 roughly seven-pound trout; retain that historical report as an attributed account and use the state count for the delivery table."
-      },
-      {
-        "id": "wa-plan-scope-20261101",
-        "title": "WDFW 2026 annual trout and kokanee stocking plan",
-        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-03",
-        "kind": "agency",
-        "supports": "Checked the relevant county plan. No additional November-December allocation is listed for this water. The annual plan excludes high-lake fry and fingerling plants and is not proof that an unlisted fishery has no fish."
       },
       {
         "id": "state-fish-guidance-20261105",
@@ -13610,7 +13602,8 @@
       "2026-12-03 completed-plant update: WDFW confirms 1,500 rainbow trout delivered November 26 at 1.00 fish per pound, about one pound each. Planned quantities were not counted as delivered. Delivery records do not establish fish remaining, current catch rates, legal retention on a trip date or current access.",
       "2026-12-12 Confirmed Carlisle Lake is open year-round and the named landlocked salmon rule applies.",
       "2026-12-16 stocking review: Rechecked Carlisle Lake against the WDFW Fish Plants open-data feed (updated 2026-12-16T18:53:27Z). Confirmed no new completed deliveries since the prior review. Initial browser-header requests to WDFW HTML pages returned HTTP 403, while the WDFW Fish Plants open-data feed verified completed releases and the plain user-agent statewide stocking plan check returned HTTP 200 confirming the 2026 annual plan stays latest.",
-      "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change."
+      "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
+      "2026-12-21: Merged the duplicate records for the WDFW 2026 annual stocking plan into wa-2026-plan."
     ],
     "overallReason": "The managed rainbow fishery combines ordinary catchable plants, broad public bank access and a confirmed school release of more than 300 approximately seven-pound trout on April 23, 2026. This creates strong general dinner-fish potential with ordinary bank tackle. The 0.9-mile public loop and multiple shore openings give anglers room to walk beyond the launch and seek 50-100 ft spacing.",
     "seasonalCheckedAt": "2026-10-26",
@@ -13686,7 +13679,7 @@
       "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "wa-stocking-20261101-carlisle-lake-onalaska",
-        "wa-plan-scope-20261101",
+        "wa-2026-plan",
         "wdfw-completed-plants-20261203",
         "wdfw-fish-plants-data-20261203",
         "wdfw-fish-plants-data-20261216"
@@ -20820,7 +20813,9 @@
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Deep Lake (Thurston County), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Deep Lake (Thurston County), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Deep Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Deep Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Merged the duplicate records for the WDFW 2026 annual stocking plan into wa-plan-scope-20261101.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "overallReason": "Stocked trout, calm water and multiple public bank options make this a strong fit. The drive is longer, and vegetation limits the total casting shoreline.",
     "sources": [
@@ -20960,9 +20955,9 @@
         "id": "wa-plan-scope-20261101",
         "title": "WDFW 2026 annual trout and kokanee stocking plan",
         "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-03",
-        "kind": "agency",
-        "supports": "Checked the relevant county plan. No additional November-December allocation is listed for this water. The annual plan excludes high-lake fry and fingerling plants and is not proof that an unlisted fishery has no fish."
+        "checkedAt": "2026-12-21",
+        "kind": "stocking plan",
+        "supports": "The annual plan lists 11,000 catchable rainbow trout for April-May at Deep Lake (Thurston). WDFW gives no exact delivery dates. No November or December allocation is listed. The plan excludes high-lake fry and fingerling plants."
       },
       {
         "id": "state-fish-guidance-20261105",
@@ -21020,14 +21015,6 @@
         "publishedAt": "2026-11-12",
         "kind": "agency",
         "supports": "Thurston County toxic algae advisories for Offutt and Pattison lakes and absence of advisories on other county lakes"
-      },
-      {
-        "id": "wa-annual-plan-2026-rechecked-20261101",
-        "title": "WDFW 2026 annual trout and kokanee stocking plan",
-        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-21",
-        "kind": "agency",
-        "supports": "The annual plan lists 11,000 catchable rainbow trout for April-May at Deep Lake (Thurston). WDFW gives no exact delivery dates."
       }
     ],
     "seasonality": {
@@ -21088,13 +21075,12 @@
       "status": "confirmed-record",
       "summary": "WDFW records 550 rainbow trout delivered November 10 at 0.73 fish per pound, about 1.37 pounds each.",
       "limitation": "Confirmed delivery does not establish current fish remaining or catches at the dock.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "wa-stocking-20261101-deep-lake-millersylvania-bank",
         "wa-plan-scope-20261101",
-        "deep-lake-millersylvania-bank-review-20261113-18",
-        "wa-annual-plan-2026-rechecked-20261101"
+        "deep-lake-millersylvania-bank-review-20261113-18"
       ],
       "events": [
         {
@@ -21154,7 +21140,7 @@
           "quantity": 11000,
           "size": "catchable rainbow",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "wa-plan-scope-20261101"
           ],
           "notes": "The annual plan allocates 11,000 catchables to April-May. These are month windows, not announced delivery dates."
         }
@@ -143240,8 +143226,8 @@
         "supports": "Lake species, fishing season and public/private access."
       },
       {
-        "id": "paid-lake-stocking",
-        "title": "WDFW Fish Plants: Offutt Lake",
+        "id": "offutt-lake-plants",
+        "title": "WDFW fish plant records: Offutt Lake",
         "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25OFFUTT%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
         "checkedAt": "2026-12-03",
         "kind": "agency",
@@ -143462,7 +143448,9 @@
       "2026-12-16 stocking review: Rechecked Offutt Lake (Thurston) against the WDFW Fish Plants open-data feed (updated 2026-12-16T18:53:27Z). Confirmed no new completed deliveries since the prior review. Initial browser-header requests to WDFW HTML pages returned HTTP 403, while the WDFW Fish Plants open-data feed verified completed releases and the plain user-agent statewide stocking plan check returned HTTP 200 confirming the 2026 annual plan stays latest.",
       "2026-12-16 prospects review: Thurston County still lists an active toxic-algae warning and catch-and-release advice at Offutt Lake. Washington State Toxic Algae homepage now shows no lake above guidelines and has no sample newer than December 1 (below 0.160 ug/L, missing sample location). Kept catch-and-release meal advice active so dinner prospects remain unrated until the county lifts the warning.",
       "2026-12-16: Thurston County still lists Offutt Lake under an active toxic algae catch-and-release advisory; nwtoxicalgae.org home now reports no lake above guidelines while December 1 stays the latest lab row.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Offutt Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Offutt Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Renamed the Offutt Lake fish-plant source from paid-lake-stocking to offutt-lake-plants, because Black Lake used the same ID for a different query.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -143546,10 +143534,10 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms 900 rainbow trout delivered to Offutt Lake in Thurston County on November 23 at 0.72 fish per pound, about 1.39 pounds each.",
       "limitation": "The lake-level delivery does not verify current paid dock availability, fish remaining, catch rates, or legal retention. This access has zero evidence-based scores, so its current-season score remains null.",
-      "checkedAt": "2026-12-16",
+      "checkedAt": "2026-12-21",
       "nextReviewAt": "2026-12-24",
       "sourceIds": [
-        "paid-lake-stocking",
+        "offutt-lake-plants",
         "wdfw-completed-plants-20261126",
         "wdfw-fish-plants-data-20261126",
         "wdfw-fish-plants-data-20261216",
@@ -143566,7 +143554,7 @@
           "fishPerPound": 1.1,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -143579,7 +143567,7 @@
           "fishPerPound": 2.4,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -143592,7 +143580,7 @@
           "fishPerPound": 2.5,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -143605,7 +143593,7 @@
           "fishPerPound": 2.5,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -143618,7 +143606,7 @@
           "fishPerPound": 0.23,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -144436,7 +144424,8 @@
       "2026-11-26 stocking finding: Added the confirmed November 23 Black Lake delivery of 3,045 legal-size rainbow trout. The access remains inactive; stocking alone does not reopen it.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Black Lake (Thurston), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-12 Confirmed the day-use car fee, office check-in, and waterfront hours from the operator. The operator map shows where cars park by zone, but does not assign an exact day-fishing position.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -144513,8 +144502,8 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms four 2026 Thurston County Black Lake rainbow trout deliveries through November 23. The latest delivered 3,045 trout averaging about two thirds of a pound.",
       "limitation": "Release counts cover one lake and must be counted once. Current catch and fish remaining near each shore are unknown. Check each access separately.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "black-launch-plants",
         "wdfw-completed-plants-20261126",
@@ -144821,7 +144810,8 @@
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Black Lake (Thurston), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-11-26 stocking finding: Added the confirmed November 23 Black Lake delivery of 3,045 legal-size rainbow trout. The access remains inactive; stocking alone does not reopen it.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Black Lake (Thurston), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -144899,8 +144889,8 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms four 2026 Thurston County Black Lake rainbow trout deliveries through November 23. The latest delivered 3,045 trout averaging about two thirds of a pound.",
       "limitation": "Release counts cover one lake and must be counted once. Current catch and fish remaining near each shore are unknown. Check each access separately.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "black-launch-plants",
         "wdfw-completed-plants-20261126",
@@ -145215,7 +145205,8 @@
       "2026-11-26 stocking review: Rechecked the cited stocking sources for Black Lake (Thurston), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events were preserved; plans remain scheduled without explicit delivery evidence. Access, advisory and availability dates are unchanged. See docs/research/2026-11-26-stocking.md.",
       "2026-11-26 stocking finding: Added the confirmed November 23 Black Lake delivery of 3,045 legal-size rainbow trout. The access remains inactive; stocking alone does not reopen it.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Black Lake (Thurston), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -145293,8 +145284,8 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms four 2026 Thurston County Black Lake rainbow trout deliveries through November 23. The latest delivered 3,045 trout averaging about two thirds of a pound.",
       "limitation": "Release counts cover one lake and must be counted once. Current catch and fish remaining near each shore are unknown. Check each access separately.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "black-launch-plants",
         "wdfw-completed-plants-20261126",
@@ -145608,7 +145599,8 @@
       "2026-12-12 coordinate recheck. The old marker falls beside a residence. Lacey identifies a park lot at Wanschers Community Park. The exact lot coordinate needs a separate check.",
       "2026-12-16 stocking review: Rechecked Hicks Lake against the WDFW Fish Plants open-data feed (updated 2026-12-16T18:53:27Z). Confirmed no new completed deliveries since the prior review. Initial browser-header requests to WDFW HTML pages returned HTTP 403, while the WDFW Fish Plants open-data feed verified completed releases and the plain user-agent statewide stocking plan check returned HTTP 200 confirming the 2026 annual plan stays latest.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Hicks Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Hicks Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "overallReason": "A wooded city park with documented west-shore bank fishing for trout, crappie and perch.",
     "checkedAt": "2026-11-15",
@@ -145679,7 +145671,7 @@
       "status": "confirmed-record",
       "summary": "Latest matching completed release: 2026-04-21: 2600 Rainbow trout (Legals · 2.3 fish/lb).",
       "limitation": "Release records do not count fish remaining. Small fish do not establish near-term keeper opportunity.",
-      "checkedAt": "2026-12-16",
+      "checkedAt": "2026-12-21",
       "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "expansion-stocking",
@@ -145981,7 +145973,8 @@
       "2026-12-12 Replaced the WDFW Hicks Lake parking point using the gravel lot in a wider aerial and the parcel boundary. Withheld the inland fishing point pending a dry stance clear of the launch.",
       "2026-12-16 stocking review: Rechecked Hicks Lake against the WDFW Fish Plants open-data feed (updated 2026-12-16T18:53:27Z). Confirmed no new completed deliveries since the prior review. Initial browser-header requests to WDFW HTML pages returned HTTP 403, while the WDFW Fish Plants open-data feed verified completed releases and the plain user-agent statewide stocking plan check returned HTTP 200 confirming the 2026 annual plan stays latest.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Hicks Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Hicks Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "overallReason": "A separate, compact bank option at the public launch on Hicks Lake.",
     "checkedAt": "2026-11-15",
@@ -146054,7 +146047,7 @@
       "status": "confirmed-record",
       "summary": "Latest matching completed release: 2026-04-21: 2600 Rainbow trout (Legals · 2.3 fish/lb).",
       "limitation": "Release records do not count fish remaining. Small fish do not establish near-term keeper opportunity.",
-      "checkedAt": "2026-12-16",
+      "checkedAt": "2026-12-21",
       "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "expansion-stocking",
@@ -146364,7 +146357,8 @@
       "2026-12-12 Confirmed and recorded the WDFW launch's published seasonal gate dates separately from the lake's fishing season.",
       "2026-12-16 stocking review: Rechecked Ward Lake against the WDFW Fish Plants open-data feed (updated 2026-12-16T18:53:27Z). Confirmed no new completed deliveries since the prior review. Initial browser-header requests to WDFW HTML pages returned HTTP 403, while the WDFW Fish Plants open-data feed verified completed releases and the plain user-agent statewide stocking plan check returned HTTP 200 confirming the 2026 annual plan stays latest.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Ward Lake as scheduled month windows, read from the rendered Thurston County table on page 16 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Ward Lake as scheduled month windows, read from the rendered Thurston County table on page 16 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "overallReason": "WDFW identifies bank fishing around the east-side launch. Recent cutthroat releases are documented, but vehicle access dates conflict with the current year-round fishing list.",
     "checkedAt": "2026-11-15",
@@ -146432,7 +146426,7 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms 765 rainbow trout delivered November 24 at 1.50 fish per pound, about 0.67 pound each. The access remains inactive because winter vehicle entry has not been confirmed.",
       "limitation": "Delivery records do not establish fish remaining, current catch rates, legal retention on a trip date or current access. Stocking does not resolve the winter gate uncertainty.",
-      "checkedAt": "2026-12-16",
+      "checkedAt": "2026-12-21",
       "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "expansion-stocking",
@@ -146722,7 +146716,8 @@
       "2026-11-26 stocking finding: Added the confirmed November 24 WDFW catchable-table delivery of 483 legal-size rainbow trout. The underlying Fish Plants dataset had not yet returned that row at retrieval time.",
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Long’s Pond, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Long's Pond as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Long's Pond as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "overallReason": "An accessible community pond for eligible youth, senior and disabled anglers. The city’s current rules describe who may fish.",
     "checkedAt": "2026-11-15",
@@ -146790,8 +146785,8 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms 483 rainbow trout delivered to Long’s Pond on November 24 at 1.50 fish per pound, about 0.67 pound each.",
       "limitation": "The November 24 catchable row identifies Long’s Pond in Thurston County. The release count gives no estimate of fish remaining.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "expansion-stocking",
         "wdfw-completed-plants-20261126",
@@ -147192,7 +147187,8 @@
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Long Lake, including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-16 stocking review: Rechecked Long Lake against the WDFW Fish Plants open-data feed (updated 2026-12-16T18:53:27Z). Confirmed no new completed deliveries since the prior review. Initial browser-header requests to WDFW HTML pages returned HTTP 403, while the WDFW Fish Plants open-data feed verified completed releases and the plain user-agent statewide stocking plan check returned HTTP 200 confirming the 2026 annual plan stays latest.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Long Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Long Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "overallReason": "A year-round trout and perch option with limited bank at the WDFW access, separate from the city swimming park.",
     "checkedAt": "2026-11-15",
@@ -147261,7 +147257,7 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms 900 rainbow trout delivered to Long Lake in Thurston County on November 23 at 0.72 fish per pound, about 1.39 pounds each.",
       "limitation": "The release is matched to LONG LK (THUR), not Long’s Pond. Delivery does not establish fish remaining, current catch rates, legal retention or current access.",
-      "checkedAt": "2026-12-16",
+      "checkedAt": "2026-12-21",
       "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "expansion-stocking",
@@ -147644,7 +147640,8 @@
       "2026-12-12 initial coordinate recheck. The former marker was offshore, with no platform beneath it. A later centered image located the replacement dry grass verge.",
       "2026-12-12 Placed the new Lake St. Clair fishing point on the public grass verge south of the west-facing ramps. Checked it in a centered image and against the WDFW parcel.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Lake St. Clair as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Lake St. Clair as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "overallReason": "A public launch with a usable stretch of shore on a multi-basin trout and panfish lake.",
     "checkedAt": "2026-11-15",
@@ -147717,8 +147714,8 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms 713 rainbow trout delivered November 24 at 1.50 fish per pound, about 0.67 pound each. The September 16 plant was 15,000 coastal cutthroat fingerlings.",
       "limitation": "The release records give no estimate of fish remaining or catches from shore.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "expansion-stocking",
         "wdfw-st-clair-catchable-20261212",
@@ -148260,7 +148257,8 @@
       "2026-12-16 stocking review: Rechecked Pattison Lake against the WDFW Fish Plants open-data feed (updated 2026-12-16T18:53:27Z). Confirmed no new completed deliveries since the prior review. Initial browser-header requests to WDFW HTML pages returned HTTP 403, while the WDFW Fish Plants open-data feed verified completed releases and the plain user-agent statewide stocking plan check returned HTTP 200 confirming the 2026 annual plan stays latest.",
       "2026-12-16 prospects review: Thurston County still lists an active toxic-algae warning and catch-and-release advice at Pattison Lake. Washington State Toxic Algae homepage now shows no lake above guidelines and has no sample newer than December 1 (below 0.160 ug/L, missing sample location). Kept catch-and-release meal advice active so dinner prospects remain unrated until the county lifts the warning.",
       "2026-12-16: Thurston County still lists Pattison Lake under an active toxic algae catch-and-release advisory; nwtoxicalgae.org home now reports no lake above guidelines while December 1 stays the latest lab row.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Pattison Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Pattison Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "overallReason": "A public trout, crappie and perch access with a small casting area. An active toxic-algae advisory currently makes this a poor keeper-fishing choice.",
     "checkedAt": "2026-11-15",
@@ -148334,7 +148332,7 @@
       "status": "confirmed-record",
       "summary": "Latest matching completed release: 2026-04-24: 2140 Rainbow trout (Legals · 2.5 fish/lb).",
       "limitation": "Release records do not count fish remaining. Small fish do not establish near-term keeper opportunity.",
-      "checkedAt": "2026-12-16",
+      "checkedAt": "2026-12-21",
       "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "expansion-stocking",
@@ -155564,7 +155562,8 @@
     "researchLog": [
       "December 12, 2026. Matched the public pond and dedicated pad to two independent aerial providers and the agency access description. The public city-center road screen was approximately 123 minutes to the pond lot before traffic.",
       "2026-12-14: The April 23 report confirms a second trout plant during the week of April 13. The count and exact day remain unknown.",
-      "2026-12-16 stocking review: Rechecked Loren's Pond across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits."
+      "2026-12-16 stocking review: Rechecked Loren's Pond across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
+      "2026-12-21: Set the size of the confirmed April 13 week to the legal-size listed by the schedule the note cites. The delivery report gives no size."
     ],
     "overallReason": "A short, supported route to still-water fishing with a better spring trout window.",
     "checkedAt": "2026-12-12",
@@ -155693,13 +155692,13 @@
           "status": "confirmed",
           "species": "rainbow trout",
           "quantity": null,
-          "size": null,
+          "size": "legal-size, as scheduled",
           "sourceIds": [
             "odfw-lorens-april-confirmed-20261214",
             "lorens-stock",
             "lorens-odfw-fishery"
           ],
-          "notes": "The April 13 through 17 schedule listed 1,500 legal-size rainbow trout. The April 23 report confirms delivery that week. The exact day, size, and delivered count are unknown."
+          "notes": "The April 13 through 17 schedule listed 1,500 legal-size rainbow trout. The April 23 report confirms delivery that week. The size shown is the scheduled size. The report gives no day, size, or delivered count."
         }
       ]
     },
@@ -156309,7 +156308,8 @@
     "researchLog": [
       "December 12, 2026. Oregon’s dated aerial and the agency parking description support the highway approach. The public road estimate was 137.4 minutes to the lake-side shoulder. The city’s north-end project is a separate access.",
       "2026-12-14: Reconciled the 2026 and 2027 Oregon schedules. Each office entry remains a plan until a delivery report identifies the batch.",
-      "2026-12-16 stocking review: Rechecked Lake Lytle across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits."
+      "2026-12-16 stocking review: Rechecked Lake Lytle across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
+      "2026-12-21: Set the size of the confirmed April 13 week to the legal-size listed by the schedule the note cites. The delivery report gives no size."
     ],
     "overallReason": "A short, public route to a stocked trout lake, with visible highway traffic and weeds that can reduce usable casting water.",
     "seasonality": {
@@ -156402,13 +156402,13 @@
           "status": "confirmed",
           "species": "trout",
           "quantity": null,
-          "size": null,
+          "size": "legal-size, as scheduled",
           "sourceIds": [
             "lytle-april",
             "lytle-stock",
             "odfw-schedule-20261214-a6f3f44595"
           ],
-          "notes": "The schedule listed 2,000 legal-size trout. The delivery report gives no day, count, or size."
+          "notes": "The schedule listed 2,000 legal-size trout. The size shown is the scheduled size. The delivery report gives no day, count, or size."
         },
         {
           "date": "2027-03-15",
@@ -161530,7 +161530,8 @@
       "2026-12-12 stocking review: ODFW’s June 19 recreation report confirms an unscheduled transfer from the Cedar Creek Hatchery show pond. The report gives no delivery date, count, or measured size. The April delivery week remains documented separately.",
       "2026-12-12 stocking review. ODFW confirmed September 2026 trophy trout stocking in its September 24 report. The report gives no delivery day or quantity. The scheduled September quantity remains a plan.",
       "2026-12-14: Reconciled the 2026 and 2027 Oregon schedules. Each office entry remains a plan until a delivery report identifies the batch.",
-      "2026-12-16 stocking review: Rechecked Town Lake, Tillamook County across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits."
+      "2026-12-16 stocking review: Rechecked Town Lake, Tillamook County across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
+      "2026-12-21: Set the size of the confirmed April 13 week to the legal-size listed by the schedule the note cites. The delivery report gives no size."
     ],
     "overallReason": "The established stocked fishery is worth tracking. A visit needs confirmed roadside parking and an open foot route to the deck.",
     "seasonality": {
@@ -161627,13 +161628,13 @@
           "status": "confirmed",
           "species": "trout",
           "quantity": null,
-          "size": null,
+          "size": "legal-size, as scheduled",
           "sourceIds": [
             "town-april-actual",
             "town-stock",
             "odfw-schedule-20261214-d1d91d5aef"
           ],
-          "notes": "The schedule listed 1,750 legal-size trout for the week. The delivery report gives no day, count, or size."
+          "notes": "The schedule listed 1,750 legal-size trout for the week. The size shown is the scheduled size. The delivery report gives no day, count, or size."
         },
         {
           "date": "2026-04-27",
@@ -162835,7 +162836,9 @@
     ],
     "researchLog": [
       "December 12, 2026. Checked the agency shore description, legal parking, both ramp margins, exact pins, emergency rules, county and state water notices and 2026 delivery rows. The outer screening estimate to the lot was 123 minutes from public Vancouver city center.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Merged the duplicate records for the WDFW 2026 annual stocking plan into black-launch-plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "sources": [
       {
@@ -162912,11 +162915,11 @@
       },
       {
         "id": "black-launch-plan",
-        "title": "WDFW 2026 trout and kokanee stocking plan",
+        "title": "WDFW 2026 annual trout and kokanee stocking plan",
         "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-12",
+        "checkedAt": "2026-12-21",
         "kind": "stocking plan",
-        "supports": "Separate annual allocation for Black Lake, Thurston County."
+        "supports": "The annual plan lists 36,000 catchable rainbow trout for March-May and 3,100 jumbo rainbow trout across April and November at Black Lake (Thurston). WDFW gives no exact delivery dates."
       },
       {
         "id": "black-launch-health",
@@ -162981,14 +162984,6 @@
         "checkedAt": "2026-12-12",
         "kind": "state regulation",
         "supports": "Statewide lake trout and smallmouth bass limits."
-      },
-      {
-        "id": "wa-annual-plan-2026-rechecked-20261101",
-        "title": "WDFW 2026 annual trout and kokanee stocking plan",
-        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-21",
-        "kind": "agency",
-        "supports": "The annual plan lists 36,000 catchable rainbow trout for March-May and 3,100 jumbo rainbow trout across April and November at Black Lake (Thurston). WDFW gives no exact delivery dates."
       }
     ],
     "seasonality": {
@@ -163046,14 +163041,13 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms four 2026 Thurston County Black Lake rainbow trout deliveries through November 23. The latest delivered 3,045 trout averaging about two thirds of a pound.",
       "limitation": "Release counts cover one lake and must be counted once. Current catch and fish remaining near each shore are unknown. Check each access separately.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "black-launch-plants",
         "black-launch-plan",
         "wdfw-completed-plants-20261126",
-        "wdfw-fish-plants-data-20261126",
-        "wa-annual-plan-2026-rechecked-20261101"
+        "wdfw-fish-plants-data-20261126"
       ],
       "events": [
         {
@@ -163122,7 +163116,7 @@
           "quantity": 36000,
           "size": "catchable rainbow",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "black-launch-plan"
           ],
           "notes": "The annual plan allocates 36,000 catchables to March-May. These are month windows, not announced delivery dates."
         },
@@ -163134,7 +163128,7 @@
           "quantity": null,
           "size": "jumbo rainbow, at least 1 lb",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "black-launch-plan"
           ],
           "notes": "3,100 jumbos are allocated across April and November; the split is unspecified. These are month windows, not announced delivery dates."
         },
@@ -163146,7 +163140,7 @@
           "quantity": null,
           "size": "jumbo rainbow, at least 1 lb",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "black-launch-plan"
           ],
           "notes": "3,100 jumbos are allocated across April and November; the split is unspecified. These are month windows, not announced delivery dates."
         }
@@ -163742,7 +163736,9 @@
     ],
     "researchLog": [
       "December 12, 2026. Checked both launch sides, the visible state and county boundary, centered parking and fishing pins, public lake rules, statewide and emergency rules, six confirmed 2026 delivery records and the county toxin advisory lift. The public road screen to the state lot was 141 minutes.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Lake Lawrence as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Lake Lawrence as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Merged the duplicate records for the WDFW 2026 annual stocking plan into lawrence-plants-plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "sources": [
       {
@@ -163827,11 +163823,11 @@
       },
       {
         "id": "lawrence-plants-plan",
-        "title": "WDFW 2026 trout and kokanee stocking plan",
+        "title": "WDFW 2026 annual trout and kokanee stocking plan",
         "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-12",
+        "checkedAt": "2026-12-21",
         "kind": "stocking plan",
-        "supports": "The annual Lake Lawrence allocation and relative size categories are separate from actual hatchery deliveries."
+        "supports": "The annual plan lists 25,000 catchable rainbow trout for March-May and 1,300 jumbo rainbow trout across March and November at Lawrence Lake (Thurston). WDFW gives no exact delivery dates."
       },
       {
         "id": "lawrence-health",
@@ -163856,14 +163852,6 @@
         "checkedAt": "2026-12-12",
         "kind": "public health",
         "supports": "Statewide consumption guidance."
-      },
-      {
-        "id": "wa-annual-plan-2026-rechecked-20261101",
-        "title": "WDFW 2026 annual trout and kokanee stocking plan",
-        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-21",
-        "kind": "agency",
-        "supports": "The annual plan lists 25,000 catchable rainbow trout for March-May and 1,300 jumbo rainbow trout across March and November at Lawrence Lake (Thurston). WDFW gives no exact delivery dates."
       }
     ],
     "seasonality": {
@@ -163921,12 +163909,11 @@
       "status": "confirmed-record",
       "summary": "The November 23 delivery added 1,260 rainbow trout averaging about 0.67 pound. WDFW lists six 2026 deliveries totaling 26,836 rainbow trout.",
       "limitation": "Releases apply across the lake. Landing conditions, catch rates and the number of fish remaining by this bank are unknown.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "lawrence-plants",
-        "lawrence-plants-plan",
-        "wa-annual-plan-2026-rechecked-20261101"
+        "lawrence-plants-plan"
       ],
       "events": [
         {
@@ -164021,7 +164008,7 @@
           "quantity": 25000,
           "size": "catchable rainbow",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "lawrence-plants-plan"
           ],
           "notes": "The annual plan allocates 25,000 catchables to March-May. These are month windows, not announced delivery dates."
         },
@@ -164033,7 +164020,7 @@
           "quantity": null,
           "size": "jumbo rainbow, at least 1 lb",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "lawrence-plants-plan"
           ],
           "notes": "1,300 jumbos are allocated across March and November; the split is unspecified. These are month windows, not announced delivery dates."
         },
@@ -164045,7 +164032,7 @@
           "quantity": null,
           "size": "jumbo rainbow, at least 1 lb",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "lawrence-plants-plan"
           ],
           "notes": "1,300 jumbos are allocated across March and November; the split is unspecified. These are month windows, not announced delivery dates."
         }
@@ -165971,7 +165958,8 @@
       "December 12, 2026. The public fishing dock is a separate site from Marine Board asset 257. The nearby boat-ramp road screen was 122.8 minutes from the public Vancouver screening origin. Oregon aerials confirmed the dock crosspiece and peninsula lot. The dike margins and roadside approach need specific dry footing and route evidence.",
       "2026-12-12 stocking review. ODFW confirmed September 2026 trophy trout stocking in its September 24 report. ODFW also mentions extra fish from a family event at Cape Meares. The report gives no delivery day or quantity. The scheduled September quantity remains a plan.",
       "2026-12-14: Reconciled the 2026 and 2027 Oregon schedules. Each office entry remains a plan until a delivery report identifies the batch.",
-      "2026-12-16 stocking review: Rechecked Cape Meares Lake across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits."
+      "2026-12-16 stocking review: Rechecked Cape Meares Lake across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
+      "2026-12-21: Set the size of the confirmed April 13 week to the legal-size listed by the schedule the note cites. The delivery report gives no size."
     ],
     "overallReason": "The public deck reaches a stocked coastal lake. A narrow roadside segment leaves the legal, continuous walk to the gangway unresolved.",
     "seasonality": {
@@ -166108,13 +166096,13 @@
           "status": "confirmed",
           "species": "trout",
           "quantity": null,
-          "size": null,
+          "size": "legal-size, as scheduled",
           "sourceIds": [
             "cape-april",
             "cape-stock",
             "odfw-schedule-20261214-3b8adcd16b"
           ],
-          "notes": "ODFW confirms the week. The schedule listed 3,000 legal-size trout. The agency gives no actual delivery count or size for this batch."
+          "notes": "ODFW confirms the week. The schedule listed 3,000 legal-size trout. The size shown is the scheduled size. The agency gives no delivery count or size for this batch."
         },
         {
           "date": "2026-04-27",
@@ -168680,7 +168668,9 @@
       "December 13, 2026. The paved WDFW parking row and ramp are distinct from the densely wooded county shoreline east of the launch. The parking point falls on the paved lot inside the state launch parcel in a new image centered on the coordinate. Trees and shadow obscure where a pedestrian can cross into the county land and reach dry casting ground. The WDFW lot is confirmed. The final walk through the wooded county shore and somewhere dry to cast east of the launch still need confirmation.",
       "2026-12-13: Moved the general-area marker from the WDFW facility point to the separate county parcel east of the ramp. The state lot serves both research records. The county fishing coordinate stays withheld.",
       "2026-12-13: WDFW identifies fishing on both properties. The Lake Management District independently identifies the undeveloped county park beside the state launch. A centered image and parcel intersection locate the county-side map center, while canopy hides the county foot route.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Lake Lawrence as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Lake Lawrence as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Merged the duplicate records for the WDFW 2026 annual stocking plan into lawrence-plants-plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "checkedAt": "2026-12-13",
     "sources": [
@@ -168742,11 +168732,11 @@
       },
       {
         "id": "lawrence-plants-plan",
-        "title": "WDFW 2026 trout and kokanee stocking plan",
+        "title": "WDFW 2026 annual trout and kokanee stocking plan",
         "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-12",
+        "checkedAt": "2026-12-21",
         "kind": "stocking plan",
-        "supports": "The annual Lake Lawrence allocation and relative size categories are separate from actual hatchery deliveries."
+        "supports": "The annual plan lists 25,000 catchable rainbow trout for March-May and 1,300 jumbo rainbow trout across March and November at Lawrence Lake (Thurston). WDFW gives no exact delivery dates."
       },
       {
         "id": "lawrence-health",
@@ -168835,14 +168825,6 @@
         "kind": "aerial imagery",
         "checkedAt": "2026-12-13",
         "supports": "The paved WDFW parking row and ramp are distinct from the densely wooded county shoreline east of the launch. The parking point falls on the paved lot inside the state launch parcel in a new image centered on the coordinate. Trees and shadow obscure where a pedestrian can cross into the county land and reach dry casting ground."
-      },
-      {
-        "id": "wa-annual-plan-2026-rechecked-20261101",
-        "title": "WDFW 2026 annual trout and kokanee stocking plan",
-        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-21",
-        "kind": "agency",
-        "supports": "The annual plan lists 25,000 catchable rainbow trout for March-May and 1,300 jumbo rainbow trout across March and November at Lawrence Lake (Thurston). WDFW gives no exact delivery dates."
       }
     ],
     "scores": {
@@ -168910,12 +168892,11 @@
       "status": "confirmed-record",
       "summary": "The November 23 delivery added 1,260 rainbow trout averaging about 0.67 pound. WDFW lists six 2026 deliveries totaling 26,836 rainbow trout.",
       "limitation": "The releases apply to the whole lake. Catch rates and how many trout are within reach of the county bank are unknown.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "lawrence-plants",
-        "lawrence-plants-plan",
-        "wa-annual-plan-2026-rechecked-20261101"
+        "lawrence-plants-plan"
       ],
       "events": [
         {
@@ -169010,7 +168991,7 @@
           "quantity": 25000,
           "size": "catchable rainbow",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "lawrence-plants-plan"
           ],
           "notes": "The annual plan allocates 25,000 catchables to March-May. These are month windows, not announced delivery dates."
         },
@@ -169022,7 +169003,7 @@
           "quantity": null,
           "size": "jumbo rainbow, at least 1 lb",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "lawrence-plants-plan"
           ],
           "notes": "1,300 jumbos are allocated across March and November; the split is unspecified. These are month windows, not announced delivery dates."
         },
@@ -169034,7 +169015,7 @@
           "quantity": null,
           "size": "jumbo rainbow, at least 1 lb",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "lawrence-plants-plan"
           ],
           "notes": "1,300 jumbos are allocated across March and November; the split is unspecified. These are month windows, not announced delivery dates."
         }
@@ -170006,7 +169987,9 @@
       "December 13, 2026. Thurston County manages Kenneydell Park and its beach, trails, and parking on the east side of Black Lake. Kenneydell Park has public shore fishing. The exact approach and casting position outside the swim enclosure still need confirmation.",
       "December 13, 2026. The waterfront frame shows the documented swimming enclosure and additional narrow structures farther north. The original inland frame misses the lake. A centered sports-field frame shows the marked public parking rows east of Fairview Road. Kenneydell’s sports-field lot is confirmed. The swimming beach is closed to fishing, and a separate permitted casting point has yet to be located.",
       "2026-12-13: WDFW lists Kenneydell as a distinct place for fishing. County records designate a swimming area. The centered image locates the sports-field lot but leaves the exact approach to permitted fishing shore open.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Black Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Merged the duplicate records for the WDFW 2026 annual stocking plan into black-launch-plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "checkedAt": "2026-12-13",
     "sources": [
@@ -170076,11 +170059,11 @@
       },
       {
         "id": "black-launch-plan",
-        "title": "WDFW 2026 trout and kokanee stocking plan",
+        "title": "WDFW 2026 annual trout and kokanee stocking plan",
         "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-12",
+        "checkedAt": "2026-12-21",
         "kind": "stocking plan",
-        "supports": "Separate annual allocation for Black Lake, Thurston County."
+        "supports": "The annual plan lists 36,000 catchable rainbow trout for March-May and 3,100 jumbo rainbow trout across April and November at Black Lake (Thurston). WDFW gives no exact delivery dates."
       },
       {
         "id": "black-launch-health",
@@ -170209,14 +170192,6 @@
         "kind": "fishery manager",
         "checkedAt": "2026-12-13",
         "supports": "Identifies Kenneydell Park and the separate boat launch as places to fish from shore."
-      },
-      {
-        "id": "wa-annual-plan-2026-rechecked-20261101",
-        "title": "WDFW 2026 annual trout and kokanee stocking plan",
-        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
-        "checkedAt": "2026-12-21",
-        "kind": "agency",
-        "supports": "The annual plan lists 36,000 catchable rainbow trout for March-May and 3,100 jumbo rainbow trout across April and November at Black Lake (Thurston). WDFW gives no exact delivery dates."
       }
     ],
     "scores": {
@@ -170286,14 +170261,13 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms four 2026 Thurston County Black Lake rainbow trout deliveries through November 23. The latest delivered 3,045 trout averaging about two thirds of a pound.",
       "limitation": "The releases apply to the whole lake. The location and number of trout within reach of the park fishing area are unknown.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "black-launch-plants",
         "black-launch-plan",
         "wdfw-completed-plants-20261126",
-        "wdfw-fish-plants-data-20261126",
-        "wa-annual-plan-2026-rechecked-20261101"
+        "wdfw-fish-plants-data-20261126"
       ],
       "events": [
         {
@@ -170362,7 +170336,7 @@
           "quantity": 36000,
           "size": "catchable rainbow",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "black-launch-plan"
           ],
           "notes": "The annual plan allocates 36,000 catchables to March-May. These are month windows, not announced delivery dates."
         },
@@ -170374,7 +170348,7 @@
           "quantity": null,
           "size": "jumbo rainbow, at least 1 lb",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "black-launch-plan"
           ],
           "notes": "3,100 jumbos are allocated across April and November; the split is unspecified. These are month windows, not announced delivery dates."
         },
@@ -170386,7 +170360,7 @@
           "quantity": null,
           "size": "jumbo rainbow, at least 1 lb",
           "sourceIds": [
-            "wa-annual-plan-2026-rechecked-20261101"
+            "black-launch-plan"
           ],
           "notes": "3,100 jumbos are allocated across April and November; the split is unspecified. These are month windows, not announced delivery dates."
         }
@@ -170946,7 +170920,9 @@
       "2026-12-16 stocking review: Rechecked Offutt Lake (Thurston) against the WDFW Fish Plants open-data feed (updated 2026-12-16T18:53:27Z). Confirmed no new completed deliveries since the prior review. Initial browser-header requests to WDFW HTML pages returned HTTP 403, while the WDFW Fish Plants open-data feed verified completed releases and the plain user-agent statewide stocking plan check returned HTTP 200 confirming the 2026 annual plan stays latest.",
       "2026-12-16 prospects review: Thurston County still lists an active toxic-algae warning and catch-and-release advice at Offutt Lake. Washington State Toxic Algae homepage now shows no lake above guidelines and has no sample newer than December 1 (below 0.160 ug/L, missing sample location). Kept catch-and-release meal advice active so dinner prospects remain unrated until the county lifts the warning.",
       "2026-12-16: Thurston County still lists Offutt Lake under an active toxic algae catch-and-release advisory; nwtoxicalgae.org home now reports no lake above guidelines while December 1 stays the latest lab row.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Offutt Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Offutt Lake as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Renamed the Offutt Lake fish-plant source from paid-lake-stocking to offutt-lake-plants, because Black Lake used the same ID for a different query.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "checkedAt": "2026-12-13",
     "sources": [
@@ -170999,8 +170975,8 @@
         "supports": "The state clearing leads toward a short opening. Nearby docks lie beyond tree cover. Canopy hides the transition to the bank. Identify a dry public route separate from neighboring docks after county guidance changes. Trees cover the last steps to shore. A dry stance and current county health guidance still need confirmation."
       },
       {
-        "id": "paid-lake-stocking",
-        "title": "WDFW Fish Plants: Offutt Lake",
+        "id": "offutt-lake-plants",
+        "title": "WDFW fish plant records: Offutt Lake",
         "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25OFFUTT%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
         "checkedAt": "2026-12-03",
         "kind": "agency",
@@ -171218,10 +171194,10 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms 900 rainbow trout delivered to Offutt Lake in Thurston County on November 23 at 0.72 fish per pound, about 1.39 pounds each.",
       "limitation": "These releases apply across Offutt Lake. The number of keepable trout still present by the state ramp is unknown.",
-      "checkedAt": "2026-12-16",
+      "checkedAt": "2026-12-21",
       "nextReviewAt": "2026-12-24",
       "sourceIds": [
-        "paid-lake-stocking",
+        "offutt-lake-plants",
         "wdfw-completed-plants-20261126",
         "wdfw-fish-plants-data-20261126",
         "wdfw-fish-plants-data-20261216",
@@ -171238,7 +171214,7 @@
           "fishPerPound": 1.1,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -171251,7 +171227,7 @@
           "fishPerPound": 2.4,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -171264,7 +171240,7 @@
           "fishPerPound": 2.5,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -171277,7 +171253,7 @@
           "fishPerPound": 2.5,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -171290,7 +171266,7 @@
           "fishPerPound": 0.23,
           "lifeStage": "Legals",
           "sourceIds": [
-            "paid-lake-stocking"
+            "offutt-lake-plants"
           ]
         },
         {
@@ -180123,7 +180099,8 @@
     "researchLog": [
       "2026-12-14 reassessed the December 13 Washington lead 78. Inspected the public shoreline and supporting source material. WDFW confirms shore access at both sites. The public footprint, legal visitor parking, and dry fishing approach on the east side still need confirmation.",
       "2026-12-16: Populated missing waterQuality record from live WA state and county bloom and fish-consumption advisory checks.",
-      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Lake St. Clair as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan."
+      "2026-12-21: Added the WDFW 2026 annual trout and kokanee stocking plan rows for Lake St. Clair as scheduled month windows, read from the rendered Thurston County table on page 15 of the plan.",
+      "2026-12-21: Rechecked WDFW fish plant data for Thurston County releases since January 1, 2026 (103 rows, matching the count query, newest December 4). Every 2026 release at this water is already stored, so the stocking summary still holds."
     ],
     "checkedAt": "2026-12-14",
     "seasonalCheckedAt": "2026-12-14",
@@ -180211,8 +180188,8 @@
       "status": "confirmed-record",
       "summary": "WDFW confirms 713 rainbow trout delivered November 24 at 1.50 fish per pound, about 0.67 pound each. The September 16 plant was 15,000 coastal cutthroat fingerlings.",
       "limitation": "The release records give no estimate of fish remaining or catches from shore.",
-      "checkedAt": "2026-12-12",
-      "nextReviewAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-24",
       "sourceIds": [
         "expansion-stocking",
         "wdfw-st-clair-catchable-20261212",
@@ -185099,7 +185076,8 @@
       "The 2024 aerial and centered frame identify the public gravel lot beyond the inlet and a small structure beside the ramp. No separate designated fishing deck is visible.",
       "The December 14 lake-wide stocking review applies to this access. Its opening and directions are assessed separately.",
       "The city’s project overview describes Phase 1 parking and restroom work and a conceptual Phase 3 fishing dock. The Marine Board reports the parking area open during construction. Availability of individual spaces depends on the work and signs.",
-      "2026-12-16 stocking review: Rechecked Lake Lytle across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits."
+      "2026-12-16 stocking review: Rechecked Lake Lytle across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
+      "2026-12-21: Set the size of the confirmed April 13 week to the legal-size listed by the schedule the note cites. The delivery report gives no size."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -185148,13 +185126,13 @@
           "status": "confirmed",
           "species": "trout",
           "quantity": null,
-          "size": null,
+          "size": "legal-size, as scheduled",
           "sourceIds": [
             "lytle-april",
             "lytle-stock",
             "odfw-schedule-20261214-a6f3f44595"
           ],
-          "notes": "The schedule listed 2,000 legal-size trout. The delivery report gives no day, count, or size."
+          "notes": "The schedule listed 2,000 legal-size trout. The size shown is the scheduled size. The delivery report gives no day, count, or size."
         },
         {
           "date": "2027-03-15",
@@ -186115,7 +186093,8 @@
       "The existing dock marker and the separate roadside ramp are about 400 meters apart. The old roadside account does not establish usable footing outside traffic today.",
       "The focused 2024 aerial shows the V-shaped intersection, a narrow lake-side road shoulder, and rock and vegetation between the road and water.",
       "The December 14 lake-wide stocking review applies to this access. Its opening and directions are assessed separately.",
-      "2026-12-16 stocking review: Rechecked Cape Meares Lake across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits."
+      "2026-12-16 stocking review: Rechecked Cape Meares Lake across the complete 2026 (958 rows) and 2027 (1,019 rows) ODFW schedules and regional recreation reports (still dated December 10, 2026). All saved stocking records match with zero new deliveries or schedule edits.",
+      "2026-12-21: Set the size of the confirmed April 13 week to the legal-size listed by the schedule the note cites. The delivery report gives no size."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -186165,13 +186144,13 @@
           "status": "confirmed",
           "species": "trout",
           "quantity": null,
-          "size": null,
+          "size": "legal-size, as scheduled",
           "sourceIds": [
             "cape-april",
             "cape-stock",
             "odfw-schedule-20261214-3b8adcd16b"
           ],
-          "notes": "ODFW confirms the week. The schedule listed 3,000 legal-size trout. The agency gives no actual delivery count or size for this batch."
+          "notes": "ODFW confirms the week. The schedule listed 3,000 legal-size trout. The size shown is the scheduled size. The agency gives no delivery count or size for this batch."
         },
         {
           "date": "2026-04-27",
