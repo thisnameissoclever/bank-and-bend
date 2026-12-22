@@ -120,6 +120,17 @@ test('a negation before cancelled or diverted, with hasn\'t, hadn\'t, didn\'t, o
  for(const notes of ["The stocking has been cancelled.","WDFW did cancel this week."])assert.equal(stockingPlanCancelled(notes),true,notes);
 });
 
+test('the second of two overlapping plan windows says it is running once it starts',()=>{
+ const stored=review([event({date:'2026-04-01',through:'2026-06-30',status:'scheduled',size:'catchable rainbow'}),event({date:'2026-06-01',through:'2026-06-30',status:'scheduled',quantity:200,size:'jumbo rainbow'})],'schedule-only');
+ const both=stockingDisplay(stored,'2026-06-15');
+ assert.deepEqual([plannedOf(both).dateText,plannedOf(both).inProgress],['Now through Jun 30',true]);
+ assert.deepEqual(both.laterPlans.map(w=>[w.start,w.dateText,w.inProgress]),[['2026-06-01','Now through Jun 30',true]]);
+ const before=stockingDisplay(stored,'2026-05-31');
+ assert.equal(plannedOf(before).inProgress,true);
+ assert.deepEqual(before.laterPlans.map(w=>[w.start,w.inProgress]),[['2026-06-01',false]]);
+ assert.doesNotMatch(before.laterPlans[0].dateText,/^Now through/);
+});
+
 test('a running window stays in Next planned even when a same-species delivery falls inside it',()=>{
  const window=(size:string)=>event({date:'2026-11-01',through:'2026-12-31',status:'scheduled',quantity:null,size});
  const d=stockingDisplay(review([event({date:'2026-11-23'}),window('catchable rainbow'),window('jumbo rainbow, at least 1 lb')]),'2026-12-21');

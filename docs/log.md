@@ -63,3 +63,8 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[SOURCES]](SOURCES.md): gives the request for the USGS Water Data API, which replaces `waterservices.usgs.gov`. `scripts/check-water-levels.ts` now reads it.
 - [[METHODOLOGY]](METHODOLOGY.md): a gauge whose newest reading is more than 36 hours old has no reading.
+
+## 2026-12-22: overlapping plan windows
+
+- [[STOCKING]](STOCKING.md): Later plans can include a window that is already running, which reads "Now through" its last day.
+- Research record: the [2026-12-21 stocking refresh](research/2026-12-21-stocking.md) lists the source card and Drano Lake corrections made after the merge.
