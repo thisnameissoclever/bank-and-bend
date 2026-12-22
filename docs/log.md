@@ -33,3 +33,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-21: plain availability wording
 
 - [[DATA-MODEL]](DATA-MODEL.md): the generic `currentStatus` labels are hidden, other labels show in sentence case, an empty `currentStatus.label` shows no heading, and the status box is hidden when both `label` and `summary` are empty. Generic candidate labels and dated review summaries were cleared from the research so the detail panel shows only facts a visitor can use.
+
+## 2026-12-21: second proposal file on one date
+
+- [[DATA-MODEL]](DATA-MODEL.md): a run that needs a second availability proposal on one date names its file with the next free date.
