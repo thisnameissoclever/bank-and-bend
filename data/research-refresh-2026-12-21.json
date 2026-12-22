@@ -6,7 +6,7 @@
     "https://bankandbend.com/api/corpus",
     "https://bankandbend.com/api/availability"
   ],
-  "scope": "Part 1 of the overdue-spot audit approved on December 21, 2026. It covers the finished batches; the rest follow in part 2.",
+  "scope": "Part 1 of the overdue-spot audit approved on December 21, 2026. It covers 96 of the 403 listed spots. The audit is unfinished: the other listed spots follow in part 2.",
   "evidenceReport": "docs/research/2026-12-21-overdue-spot-audit.md",
   "availabilityProposal": "data/availability-proposals-2026-12-22.json",
   "listedAccesses": 403,
@@ -26,23 +26,23 @@
   },
   "dispositionsByState": {
     "WA": {
-      "changed": 35,
-      "unresolved": 10
+      "changed": 34,
+      "unresolved": 11
     },
     "OR": {
-      "changed": 27,
-      "unresolved": 23,
+      "changed": 26,
+      "unresolved": 24,
       "verified unchanged": 1
     }
   },
   "effectiveAvailabilityByState": {
     "WA": {
-      "active": 34,
-      "inactive": 11
+      "active": 33,
+      "inactive": 12
     },
     "OR": {
-      "active": 26,
-      "inactive": 25
+      "active": 24,
+      "inactive": 27
     }
   },
   "earlierProposals": {
@@ -93,10 +93,10 @@
   },
   "statusChanges": [
     {
-      "id": "east-fork-lucia-upstream-bank",
-      "from": "inactive",
-      "to": "active",
-      "reason": "The county park is open from 7 a.m. to dusk. The paved trail passes a rock bank about 500 feet above Lucia Falls, outside the closed water. Fishing stays closed from Big Eddy through 100 feet above the falls."
+      "id": "or-wheatland-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The river covers the gravel shore and reaches the trees. No dry place to fish is confirmed until the water drops. The boat ramp itself is open."
     },
     {
       "id": "or-mission-lake-bank",
@@ -105,16 +105,22 @@
       "reason": "Flooding has closed the Mission Lake day-use lot and trails through January 2."
     },
     {
+      "id": "or-keizer-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The river covers the gravel beside the ramp, and trees and brush cover the rest of the shore. No dry place to fish is confirmed until the water drops."
+    },
+    {
       "id": "south-santiam-waterloo-park-bank",
       "from": "inactive",
       "to": "active",
-      "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water."
+      "reason": "Linn County’s Waterloo Park offers fishing on the South Santiam and keeps its A-loop open all year. A paved day-use lot leads to a small beach beside the boat ramp. High water can cover the beach."
     },
     {
       "id": "devils-lake-holmes-road-bank",
       "from": "inactive",
       "to": "active",
-      "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water."
+      "reason": "Lincoln City lists a paved lot, stairs, and fishing docks at this park, and the Marine Board reports it open. The lot and the dock both show in the aerial."
     }
   ],
   "failedRequests": [
@@ -243,13 +249,12 @@
       "url": "https://oregonfishingclub.com/",
       "result": "HTTP 403, \"Sorry, you have been blocked\", 2026-12-21 19:25 Pacific. The property and membership pages returned the same.",
       "alternatives": [
+        "The bundled headless browser, using its own identity and the site’s 10-second crawl delay, read the home, questions, map, and property pages with HTTP 200 between 21:05 and 21:12 Pacific the same day.",
         "Internet Archive index: HTTP 503, temporarily offline, 19:26.",
         "Internet Archive copy of the FAQ page: HTTP 429, request refused, 19:30.",
         "Web search: general club descriptions only, with nothing on this entrance or 2026 fees."
       ],
-      "affects": [
-        "ofc-washougal-river"
-      ]
+      "affects": []
     },
     {
       "batch": "W03",
@@ -387,20 +392,12 @@
       "url": "https://oregonfishingclub.com/",
       "result": "HTTP 403, \"Sorry, you have been blocked\", 2026-12-21 19:25 Pacific. The property, FAQ, and map pages returned the same.",
       "alternatives": [
+        "The bundled headless browser, using its own identity and the site’s 10-second crawl delay, read the home, questions, map, and property pages with HTTP 200 between 21:05 and 21:12 Pacific the same day.",
         "Internet Archive index: HTTP 503, temporarily offline, 19:26.",
         "Internet Archive copy of the FAQ page: HTTP 429, request refused, 19:30.",
         "Web search: general club descriptions only, with nothing on these waters, their entrances, or 2026 fees."
       ],
-      "affects": [
-        "ofc-salmon-river-otis",
-        "ofc-wilson-river",
-        "ofc-trask-river-2",
-        "ofc-nestucca-pipeline",
-        "ofc-nestucca-river-1",
-        "ofc-burdick-pond",
-        "ofc-brookside-inn-pond",
-        "ofc-turner-lake"
-      ]
+      "affects": []
     },
     {
       "batch": "O14",
@@ -425,24 +422,12 @@
       "url": "https://oregonfishingclub.com/",
       "result": "HTTP 403, \"Sorry, you have been blocked\", 2026-12-21 19:25 Pacific. The property, FAQ, and map pages returned the same.",
       "alternatives": [
+        "The bundled headless browser, using its own identity and the site’s 10-second crawl delay, read the home, questions, map, and property pages with HTTP 200 between 21:05 and 21:12 Pacific the same day.",
         "Internet Archive index: HTTP 503, temporarily offline, 19:26.",
         "Internet Archive copy of the FAQ page: HTTP 429, request refused, 19:30.",
         "Web search: general club descriptions only, with nothing on these waters, their entrances, or 2026 fees."
       ],
-      "affects": [
-        "ofc-south-santiam-bates-bridge",
-        "ofc-north-santiam-park",
-        "ofc-big-little-tree-lakes",
-        "ofc-schmadeke-pond",
-        "ofc-north-santiam-river",
-        "ofc-highland-ponds",
-        "ofc-blue-den-lake-pond",
-        "ofc-summerlin-ponds",
-        "ofc-crabtree-creek-pond",
-        "ofc-north-santiam-pond",
-        "ofc-tom-molly-ponds",
-        "ofc-howell-ponds"
-      ]
+      "affects": []
     }
   ],
   "unresolved": [
@@ -465,6 +450,12 @@
       "open": [
         "Where may a bank angler park for the pedestrian-only C.D. Hale Road water access?",
         "Is there dry footing outside the hand launch at winter water levels?"
+      ]
+    },
+    {
+      "id": "east-fork-lucia-upstream-bank",
+      "open": [
+        "Whether the rock bank is dry and safe to stand on at winter river levels."
       ]
     },
     {
@@ -510,8 +501,13 @@
     {
       "id": "ofc-washougal-river",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules. Its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
+      ]
+    },
+    {
+      "id": "yamhill-wennerberg",
+      "open": [
+        "Which path reaches the river, and whether the bank there is dry."
       ]
     },
     {
@@ -537,141 +533,121 @@
     {
       "id": "ofc-salmon-river-otis",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-wilson-river",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-trask-river-2",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-nestucca-pipeline",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-nestucca-river-1",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-burdick-pond",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-brookside-inn-pond",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-turner-lake",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-south-santiam-bates-bridge",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-north-santiam-park",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-big-little-tree-lakes",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-schmadeke-pond",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-north-santiam-river",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-highland-ponds",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-blue-den-lake-pond",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-summerlin-ponds",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-crabtree-creek-pond",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-north-santiam-pond",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-tom-molly-ponds",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
       "id": "ofc-howell-ponds",
       "open": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     }
   ],
@@ -687,7 +663,9 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "fishing",
         "fishingBackground",
+        "parking",
         "privacyReview",
         "researchLog",
         "scheduledClosures",
@@ -778,7 +756,9 @@
         "observation": "The old parking point was between trailer stalls. Standard stalls line the west curb beside the trail entrance. The partner photograph shows a paved path, a gravel path, a viewpoint, and logs along a graded bank.",
         "limits": "Aerials are from March 22, 2026, and 2023, before the August to October 2026 work."
       },
-      "remaining": []
+      "remaining": [
+        "The aerial images predate the rebuilt bank, so the exact place to stand has not been mapped."
+      ]
     },
     {
       "id": "east-fork-county-yard-bank",
@@ -794,6 +774,7 @@
         "currentStatus",
         "description",
         "fishingBackground",
+        "overallReason",
         "pinGaps",
         "privacyReview",
         "researchLog",
@@ -874,7 +855,7 @@
         }
       },
       "checks": {
-        "access": "The partner page lists no restriction at Cemetery Bend, and an October article relayed its earlier status as open. The Oregon Hikers page, edited November 12, 2026, marks the greenway hike open from Pioneer Cemetery with 7 a.m. to dusk hours and warns that the corridor road floods in winter. County park data places the new point on greenway land.",
+        "access": "The partner page lists no restriction at Cemetery Bend, and an October article relayed its earlier status as open. The Oregon Hikers page, edited November 12, 2026, marks the greenway hike open from Pioneer Cemetery with 7 a.m. to dusk hours and warns that the corridor road floods in winter. County park data places the new point on greenway land. The partner’s page saved October 28 listed Cemetery Bend as open. Its current page no longer names Cemetery Bend, and its trail restriction covers the upstream Danger Park segment.",
         "directions": "The live buttons match the saved points. The saved fishing point is under trees 15 to 25 meters from the water, so it moves to the graded gravel shore about 280 meters north, near the old road.",
         "rules": "WAC 220-312-030 and the WDFW rules booklet, both read today, keep this reach open through March 15 with selective gear, barbed hooks allowed, and release of wild rainbow and all cutthroat trout. Salmon retention ends December 31: six fish, up to two adults, hatchery Chinook and hatchery coho only. No emergency rule names the East Fork Lewis River.",
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
@@ -886,7 +867,10 @@
         "observation": "Parking is at the road end beside the cemetery. An old road runs north through trees. A cleared strip leads east to a graded gravel shore with logs at the water. Woods screen the shore from the west.",
         "limits": "Esri image from September 19, 2025, at about 35 cubic feet per second, and NAIP from before the grading. High winter water will cover part of this shore."
       },
-      "remaining": []
+      "remaining": [
+        "Restoration work continued after the newest aerial image, so the shape and planting of the shore may differ.",
+        "No source gives the water level at which the old road floods."
+      ]
     },
     {
       "id": "east-fork-bjur-road",
@@ -901,6 +885,7 @@
         "availability",
         "currentStatus",
         "fishingBackground",
+        "overallReason",
         "privacyReview",
         "researchLog",
         "scoreReasons",
@@ -971,7 +956,9 @@
         "observation": "A road junction with shoulder parking, ponds, and woods between the road and the river.",
         "limits": "September 19, 2025, before restoration finished. The reopened trail layout is not visible."
       },
-      "remaining": []
+      "remaining": [
+        "The partner gives no exact reopening date after the winter of 2027."
+      ]
     },
     {
       "id": "lewisville-regional-park",
@@ -982,8 +969,11 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "scheduledClosures",
@@ -1013,7 +1003,9 @@
         "observation": "Parking is in the lot. A paved path and picnic lawn lead to a small gravel edge under trees at the fishing point. Trees screen the lot, but lawn visitors can see the bank.",
         "limits": "March 22, 2026, at about 704 cubic feet per second. Today's higher flow leaves less gravel."
       },
-      "remaining": []
+      "remaining": [
+        "No recent East Fork report shows how often bank anglers keep a fish here."
+      ]
     },
     {
       "id": "east-fork-paradise-point-bank",
@@ -1083,7 +1075,9 @@
         "observation": "A gravel lot east of the bridges connects by gravel to a sand beach beside the northbound bridge. The beach is open to the lot, the bridge, and boats.",
         "limits": "Esri image from April 14, 2025, at about 665 cubic feet per second. The beach will be smaller during high winter water."
       },
-      "remaining": []
+      "remaining": [
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+      ]
     },
     {
       "id": "east-fork-two-forks-walk-in-bank",
@@ -1107,6 +1101,7 @@
         "seasonNotes",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
@@ -1128,7 +1123,11 @@
         "observation": "NW Toenjes Road curves under both bridge decks. No parking surface is visible beside it. Cottonwoods cover the peninsula down to the water.",
         "limits": "April 14, 2025. The decks hide the parking area and the canopy hides the shore."
       },
-      "remaining": []
+      "remaining": [
+        "Exact bank opening and personal-space capacity remain unverified.",
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found.",
+        "WDFW maps place the walk-in fishery on the west peninsula, and its management plan describes parking below I-5 off Toenjes Road. Trees cover the road end, so the exact parking and casting spots are not mapped."
+      ]
     },
     {
       "id": "east-fork-john-pollock-bank",
@@ -1139,9 +1138,12 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
         "fishingBackground",
+        "parking",
         "privacyReview",
         "researchLog",
         "scheduledClosures",
@@ -1169,7 +1171,9 @@
         "observation": "A gravel loop and a short gravel path end at a small open landing. Brush lines the shore on both sides, and arriving paddlers can see the landing.",
         "limits": "April 14, 2025, at about 665 cubic feet per second. High water can cover the landing."
       },
-      "remaining": []
+      "remaining": [
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+      ]
     },
     {
       "id": "east-fork-timmens-landing-bank",
@@ -1180,9 +1184,12 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
         "fishingBackground",
+        "parking",
         "privacyReview",
         "researchLog",
         "scheduledClosures",
@@ -1210,7 +1217,10 @@
         "observation": "A gravel lane passes under the bridge to a small turnaround. A narrow open strip leads west to a bank clearing. The bridge and turnaround overlook it.",
         "limits": "April 14, 2025, at about 665 cubic feet per second. Leaf cover hides part of the bank edge."
       },
-      "remaining": []
+      "remaining": [
+        "Current lower-lot capacity and any new parking restrictions need a posted-sign check.",
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+      ]
     },
     {
       "id": "lewis-pekin-ferry-private-bank",
@@ -1221,9 +1231,12 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
         "paidFishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -1252,7 +1265,10 @@
         "observation": "Vehicles park on the paved area. Open grass runs to the river west of the ramp, with a tree line to the west. The ramp, dock, and lawn all have a clear view of the bank.",
         "limits": "April 14, 2025. Winter water can cover the lower grass."
       },
-      "remaining": []
+      "remaining": [
+        "The operator does not post a day-use price on its own page.",
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+      ]
     },
     {
       "id": "east-fork-cd-hale-road-bank",
@@ -1307,6 +1323,8 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -1333,7 +1351,9 @@
         "observation": "The gravel lot reaches the top of the bank. A narrow sand and gravel shore runs east from the ramp, with brush in places. The ramp, lot, and passing boats have a view of anglers.",
         "limits": "April 14, 2025, and 2023. Tide and river level change the width of the shore."
       },
-      "remaining": []
+      "remaining": [
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+      ]
     },
     {
       "id": "east-fork-lucia-upstream-bank",
@@ -1341,7 +1361,7 @@
       "state": "WA",
       "batch": "W01",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -1372,7 +1392,7 @@
         "waterSpeedNote"
       ],
       "activeAtBaseline": false,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 2,
       "pinMoves": {
         "parking": {
@@ -1391,7 +1411,7 @@
         }
       },
       "checks": {
-        "access": "The county page lists the park open from 7 a.m. to dusk with 47 spaces and no water contact, and the county fishing page bars fishing only close to the falls. County park data places the bank inside the park and lists fishing there. WDFW survey notes count anglers at the upper end of the park. The March 2026 and NAIP images show the paved trail passing directly above open rock about 500 feet upstream of the falls, which answers the old question about dry footing beyond the closed water.",
+        "access": "The county page lists the park open from 7 a.m. to dusk with 47 spaces and no water contact, and the county fishing page bars fishing only close to the falls. County park data places the bank inside the park and lists fishing there. WDFW survey notes count anglers at the upper end of the park. The March 2026 and NAIP images show the paved trail passing directly above open rock about 500 feet upstream of the falls, which answers the old question about dry footing beyond the closed water. The image shows the rock dry at about 704 cubic feet per second. The river ran at 2,330 to 3,100 on December 20 and 21, so winter footing is unconfirmed and the spot stays unavailable.",
         "directions": "The live site showed no parking or fishing button. Both points are now mapped: a stall in the paved lot and open rock below the trail, about 7 meters from the March waterline.",
         "rules": "WAC 220-312-030, read today, closes the river from Big Eddy to 100 feet above Lucia Falls. The reach above is open through March 15 with selective gear and release of wild rainbow and all cutthroat trout. Hatchery salmon retention runs through December 31. No emergency rule names this river.",
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
@@ -1403,7 +1423,9 @@
         "observation": "Cars park in a striped lot with a paved path on its east side. The trail runs along the river above open rock well upstream of the falls, and a short spur drops toward the water. Homes face the bank from the south side.",
         "limits": "Esri image from March 22, 2026, at about 704 cubic feet per second, and NAIP at summer flow. Trees hide the middle of the trail, and higher water covers part of the rock."
       },
-      "remaining": []
+      "remaining": [
+        "Whether the rock bank is dry and safe to stand on at winter river levels."
+      ]
     },
     {
       "id": "east-fork-moulton-upstream-bank",
@@ -1418,6 +1440,7 @@
         "availability",
         "currentStatus",
         "fishingBackground",
+        "overallReason",
         "pinGaps",
         "privacyReview",
         "researchLog",
@@ -1459,8 +1482,11 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -1486,7 +1512,10 @@
         "observation": "The parking spot is in the paved lot. A paved path leads to the fishing spot at the lawn edge by trees, with more gravel to the west.",
         "limits": "Captured in July 2025 and in 2023, at summer flow. Winter flow can cover the gravel."
       },
-      "remaining": []
+      "remaining": [
+        "Live flow and usable gravel width for the trip date.",
+        "No bank creel sample isolated to Haapa."
+      ]
     },
     {
       "id": "lewis-cedar-creek-launch-bank",
@@ -1499,6 +1528,8 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -1527,7 +1558,9 @@
         "observation": "The parking spot is in the gravel lot and the fishing spot is on dry gravel beside the ramp. Trees stand behind the lot. The bank is open to the river.",
         "limits": "Captured in July 2025 and in 2023, at summer flow. Winter water can narrow the gravel."
       },
-      "remaining": []
+      "remaining": [
+        "Fresh floods can change the confluence gravel and the amount of dry bank."
+      ]
     },
     {
       "id": "lewis-island-ramp-bank",
@@ -1544,6 +1577,7 @@
         "fishing",
         "lat",
         "lng",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -1552,6 +1586,7 @@
         "seasonalOverride",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
@@ -1567,8 +1602,8 @@
             "lng": -122.681547
           },
           "to": {
-            "lat": 45.93906,
-            "lng": -122.68179
+            "lat": 45.939098,
+            "lng": -122.681818
           }
         }
       },
@@ -1585,7 +1620,9 @@
         "observation": "The parking spot is in the gravel lot. The 2023 aerial shows a narrow gravel strip below the trees southwest of the lot. The ramp is at the lot’s northwest end.",
         "limits": "The 2025 aerial shows less of the strip because of glare, shade, and trees. Its width changes with flow. The strip lies just outside the WDFW boundary, on the river side."
       },
-      "remaining": []
+      "remaining": [
+        "Who owns the gravel strip just outside the state’s mapped access area."
+      ]
     },
     {
       "id": "lewis-hatchery-walk-in-bank",
@@ -1643,7 +1680,9 @@
         "observation": "Both aerials show a gravel bar between the hatchery road and the river, with vehicles on the road shoulder. A line and structure that match the fish ladder are about 75 m upstream of the fishing spot.",
         "limits": "Captured in July 2025 and in 2023. Signs and the ends of the cork line are not visible, and high water can narrow the bar."
       },
-      "remaining": []
+      "remaining": [
+        "Aerials do not show the parking signs or the exact ends of the cable and cork line. Follow the markers on site."
+      ]
     },
     {
       "id": "lewis-johnson-creek-walk-in-bank",
@@ -1656,6 +1695,8 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -1701,6 +1742,7 @@
         "fishing",
         "lat",
         "lng",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -1742,7 +1784,9 @@
         "observation": "The parking spot is in the gravel lot. The old fishing point fell in the river. The new point is on the green bank strip between the lot and the water.",
         "limits": "Brush hides the descent path. Captured in July 2025 and in 2023, so current erosion is unknown."
       },
-      "remaining": []
+      "remaining": [
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+      ]
     },
     {
       "id": "merwin-yale-bridge-stairs-bank",
@@ -1756,11 +1800,13 @@
         "accessNotes",
         "availability",
         "currentStatus",
+        "overallReason",
         "parking",
         "pinGaps",
         "privacyReview",
         "researchLog",
         "retentionNotes",
+        "scoreReasons",
         "seasonality",
         "sources",
         "stocking",
@@ -1787,7 +1833,7 @@
         "directions": "The live map shows this listing as inactive, which matches the saved status.",
         "rules": "WAC 220-312-030 applies landlocked salmon rules to Lake Merwin and closes the water from the cable crossing 1,300 yards below Yale Dam up to the dam. The kokanee limit was added. No emergency rule names the lake.",
         "waterAdvisories": "The state algae list shows no lake above guidelines. Clark County lists no current advisory, and DOH names no Lake Merwin advisory.",
-        "stocking": "WDFW plant data confirms the December 8 release of 49,921 kokanee as the newest plant. The saved events match the data.",
+        "stocking": "WDFW plant data confirms the December 8 release of 49,921 kokanee as the newest plant. The saved events match the data. The rows for this water in the state’s 2026 plan were compared with the saved text on December 21, and the months, sizes, and totals agree.",
         "prospects": "December and January ratings of 5 hold for a reservoir with small new kokanee and limited shore access.",
         "scores": "Room, casting, access, and water scores stay empty because no fishing position is confirmed. Privacy 3, scenery 9, and evidence 5 hold."
       },
@@ -1809,8 +1855,11 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "seasonNotes",
@@ -1830,7 +1879,7 @@
         "directions": "The live map was read today. Its directions buttons match the saved points and status.",
         "rules": "The lake is open all year under statewide limits, with no special rule for the Cowlitz County lake in eRegulations. No emergency rule names it.",
         "waterAdvisories": "The state list shows no lake above guidelines, and Cowlitz County posts no algae advisory. Statewide bass and northern pikeminnow advice applies.",
-        "stocking": "WDFW plant data shows no delivery after May 15, 2026. The annual plan still lists December catchable and jumbo rainbow. Last year’s December plant was on December 17.",
+        "stocking": "WDFW plant data shows no delivery after May 15, 2026. The annual plan still lists December catchable and jumbo rainbow. Last year’s December plant was on December 17. The rows for this water in the state’s 2026 plan were compared with the saved text on December 21, and the months, sizes, and totals agree.",
         "prospects": "December 7 and January 8 hold, because trout plants are planned for December and January and the water is cool.",
         "scores": "Scores hold. The aerials show a long open lawn and rock edge with no screening."
       },
@@ -1838,7 +1887,9 @@
         "observation": "The parking spot is in the city lot. A level lawn and path lead to the fishing spot on the rock edge. The bank is open to the whole park.",
         "limits": "The July 2025 aerial shows an event crowd, which is not typical. The other aerial is from 2023."
       },
-      "remaining": []
+      "remaining": [
+        "The city’s posted closing time and newest lake test results could not be read."
+      ]
     },
     {
       "id": "austin-point-columbia-beach",
@@ -1849,8 +1900,11 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -1876,7 +1930,10 @@
         "observation": "The parking spot is on gravel and the fishing spot is on the upper beach by shrubs. The beach is wide and open.",
         "limits": "Captured in April 2025 and in 2023. Beach width changes with river level and tide, and gates are not visible."
       },
-      "remaining": []
+      "remaining": [
+        "Exact posted public-use boundary and any temporary vehicle restrictions need a visit-day check.",
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+      ]
     },
     {
       "id": "martin-bar-columbia-public-strip",
@@ -1889,9 +1946,12 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
+        "scoreReasons",
         "seasonality",
         "sources",
         "visualVerification",
@@ -1914,7 +1974,9 @@
         "observation": "The parking spot is beside the gravel lot and the fishing spot is on the beach, both inside the public strip. The beach is open.",
         "limits": "Property lines are not visible on the ground in aerials. Captured in April 2025 and in 2023."
       },
-      "remaining": []
+      "remaining": [
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+      ]
     },
     {
       "id": "kalama-marine-rasmussen-beach",
@@ -1930,6 +1992,7 @@
         "currentStatus",
         "description",
         "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -1968,6 +2031,8 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "scoreReasons",
@@ -1988,7 +2053,7 @@
         "directions": "The live map was read today. Its directions buttons match the saved points and status.",
         "rules": "The lake follows statewide limits, with no special rule in eRegulations. No emergency rule names it.",
         "waterAdvisories": "The state list shows no lake above guidelines, and Cowlitz County posts no algae advisory. Statewide bass and northern pikeminnow advice applies.",
-        "stocking": "WDFW plant data shows no delivery after November 25. The annual plan includes catchable rainbow for November and December with no December count. The saved events match.",
+        "stocking": "WDFW plant data shows no delivery after November 25. The annual plan includes catchable rainbow for November and December with no December count. The saved events match. The rows for this water in the state’s 2026 plan were compared with the saved text on December 21, and the months, sizes, and totals agree.",
         "prospects": "December 8 and January 8 hold after the late November plants. The December 3 to 9 boost has ended.",
         "scores": "Scores hold. The aerials show a small open bank beside the lot with trees on both sides."
       },
@@ -1996,7 +2061,10 @@
         "observation": "The parking spot is in the lot under the tree edge. The fishing spot is on the grassy edge just north of the ramp, with a second clear opening farther north.",
         "limits": "Trees hide parts of the trail. Captured in June 2025 and in 2023."
       },
-      "remaining": []
+      "remaining": [
+        "No recent catch report shows keeper-size crappie here.",
+        "Shore plants and mud change with the season."
+      ]
     },
     {
       "id": "lake-river-division-street-bank",
@@ -2013,6 +2081,7 @@
         "fishing",
         "lat",
         "lng",
+        "parking",
         "privacyReview",
         "researchLog",
         "scoreReasons",
@@ -2052,7 +2121,10 @@
         "observation": "Cars park along Division Street. A path crosses to a wide gravel and sand beach. The new fishing spot is on dry beach north of the launch lane.",
         "limits": "Captured in April 2025 and in 2023. The beach narrows at high water, and new barriers would not appear."
       },
-      "remaining": []
+      "remaining": [
+        "Port redevelopment could change parking or the open shoreline. Follow posted signs.",
+        "No count of typical crowds was found."
+      ]
     },
     {
       "id": "lake-river-mill-street-bank",
@@ -2066,6 +2138,8 @@
         "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "scoreReasons",
@@ -2091,7 +2165,10 @@
         "observation": "The parking spot is in the launch lot. The fishing spot is on the grassy bank north of the docks, near picnic tables, with shrubs at the edge.",
         "limits": "Captured in April 2025 and in 2023. River level changes the usable edge."
       },
-      "remaining": []
+      "remaining": [
+        "The amount of bank above water and clear of launch operations changes with river level.",
+        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+      ]
     },
     {
       "id": "battle-ground-lake",
@@ -2106,6 +2183,8 @@
         "crowdNotes",
         "currentStatus",
         "description",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "seasonNotes",
@@ -2125,7 +2204,7 @@
         "directions": "The live map was read today. Its directions buttons match the saved points and status.",
         "rules": "The lake follows statewide limits, open all year. No special rule or emergency rule names it.",
         "waterAdvisories": "Clark County lists no current advisory for the lake. E. coli testing resumes in May 2027. Statewide bass and northern pikeminnow advice applies.",
-        "stocking": "WDFW plant data shows no delivery after November 23, and the statewide December list has none for this lake. The saved events match. The annual plan still lists November-December fish.",
+        "stocking": "WDFW plant data shows no delivery after November 23, and the statewide December list has none for this lake. The saved events match. The annual plan still lists November-December fish. The rows for this water in the state’s 2026 plan were compared with the saved text on December 21, and the months, sizes, and totals agree.",
         "prospects": "December 8 and January 8 hold. The lake was stocked in both months last winter, and 3,000 trout went in on November 20 and 23. The short boost that ended December 7 stays as history.",
         "scores": "All seven scores and the space score of 3 fit the aerials: one shared T-shaped dock, a wooded shore, and few openings."
       },
@@ -2133,7 +2212,9 @@
         "observation": "The parking spot is in the paved day-use lot. The fishing spot is on the T-shaped dock, with a paved path to it. Trees reach the water around most of the lake.",
         "limits": "Esri captured this area in March 2026. The USGS image year is not listed. Tree cover hides parts of the trail."
       },
-      "remaining": []
+      "remaining": [
+        "No bank with reliable privacy was found away from the pier."
+      ]
     },
     {
       "id": "lacamas-lake-heritage-park",
@@ -2147,6 +2228,7 @@
         "accessNotes",
         "availability",
         "currentStatus",
+        "overallReason",
         "parking",
         "pinGaps",
         "privacyReview",
@@ -2170,7 +2252,7 @@
         "directions": "The live map shows parking and fishing directions off, which matches the inactive status.",
         "rules": "Statewide lake limits apply, with no special rule for Lacamas Lake. No emergency rule names it.",
         "waterAdvisories": "Clark County lists no current advisory for this lake, and its last 2026 samples were below state guidelines. Camas ended its 2026 testing on November 30 with no advisory all year. Statewide bass and northern pikeminnow advice applies.",
-        "stocking": "WDFW plant data shows no delivery after October 27. The plan lists December catchable rainbow, so the saved scheduled event stays.",
+        "stocking": "WDFW plant data shows no delivery after October 27. The plan lists December catchable rainbow, so the saved scheduled event stays. The rows for this water in the state’s 2026 plan were compared with the saved text on December 21, and the months, sizes, and totals agree.",
         "prospects": "December and January ratings of 6 hold for a lake stocked in October with more trout planned.",
         "scores": "The bank score stays empty because no dry fishing position is confirmed. The other scores fit the aerials."
       },
@@ -2196,6 +2278,7 @@
         "availability",
         "currentStatus",
         "description",
+        "overallReason",
         "parking",
         "pinGaps",
         "privacyReview",
@@ -2243,6 +2326,7 @@
         "accessNotes",
         "availability",
         "currentStatus",
+        "overallReason",
         "parking",
         "pinGaps",
         "privacyReview",
@@ -2266,7 +2350,7 @@
         "directions": "The live map shows parking and fishing directions off, which matches the inactive status.",
         "rules": "Statewide lake limits apply, with no special rule for Lacamas Lake. No emergency rule names it.",
         "waterAdvisories": "Clark County lists no current advisory for this lake, and its last 2026 samples were below state guidelines. Camas ended its 2026 testing on November 30 with no advisory all year. Statewide bass and northern pikeminnow advice applies.",
-        "stocking": "WDFW plant data shows no delivery after October 27. The plan lists December catchable rainbow, so the saved scheduled event stays.",
+        "stocking": "WDFW plant data shows no delivery after October 27. The plan lists December catchable rainbow, so the saved scheduled event stays. The rows for this water in the state’s 2026 plan were compared with the saved text on December 21, and the months, sizes, and totals agree.",
         "prospects": "December and January ratings of 5 hold for one small opening on a lake stocked in October.",
         "scores": "Scores hold. The aerials show a compact, exposed launch opening next to the road."
       },
@@ -2290,6 +2374,7 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "parking",
         "pinGaps",
         "privacyReview",
         "researchLog",
@@ -2334,11 +2419,15 @@
         "availability",
         "currentStatus",
         "fishing",
+        "fishingBackground",
+        "lat",
+        "lng",
         "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
         "scheduledClosures",
+        "scoreReasons",
         "seasonality",
         "sources",
         "unknowns",
@@ -2350,8 +2439,20 @@
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 1,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.58568,
+            "lng": -122.3895
+          },
+          "to": {
+            "lat": 45.585565,
+            "lng": -122.388666
+          }
+        }
+      },
       "checks": {
-        "access": "The City of Camas lists the 2.2-mile trail as open year-round and lists fishing. No closure is posted. Adjoining parcels have a park land-use code. The gauge at Washougal read 7.5 feet on December 21, down from 8.4 feet the day before and about 2 feet above late November.",
+        "access": "The City of Camas lists the 2.2-mile trail as open year-round and lists fishing. No closure is posted. Adjoining parcels have a park land-use code. The gauge at Washougal read 7.5 feet on December 21, down from 8.4 feet the day before and about 2 feet above late November. The widest dry gravel in both aerials is beside the bridge, so the fishing point is there.",
         "directions": "The live map was read today. Its directions buttons match the saved points and status.",
         "rules": "WAC 220-312-030 and the eRegulations page (updated October 5) were read. The full limits, the December 31 salmon end date, and the March 16 closure are now in the notes. No emergency rule names this river.",
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory.",
@@ -2363,7 +2464,9 @@
         "observation": "The parking spot is in the lot beside NE 3rd Loop. A trail leads to the footbridge. The fishing spot is dry gravel in 2023 and at the water’s edge in March 2026.",
         "limits": "Captured in March 2026 and in 2023, with one closer view of unlisted year. Trees hide the last steps."
       },
-      "remaining": []
+      "remaining": [
+        "The footing on the last short descent and the depth at the pool edge."
+      ]
     },
     {
       "id": "washougal-river-sandy-swimming-hole",
@@ -2377,6 +2480,8 @@
         "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -2405,7 +2510,9 @@
         "observation": "The parking spot is in the city lot. A short path leads to the gravel bar. The bar is smaller in March 2026 than in 2023, and the fishing spot is on dry gravel in both.",
         "limits": "Captured in March 2026 and in 2023. Winter high water can cover more of the bar."
       },
-      "remaining": []
+      "remaining": [
+        "How much gravel stays dry at winter river levels."
+      ]
     },
     {
       "id": "washougal-hathaway-bank",
@@ -2462,7 +2569,10 @@
         "observation": "The old parking point is on the street south of the park. A paved lot with cars sits about 25 m from the fishing spot. A path runs west from the ramp below a rock bank.",
         "limits": "Captured in March 2026 and in 2023. The river touches the lower path in March 2026."
       },
-      "remaining": []
+      "remaining": [
+        "How the slow bank water changes with river level.",
+        "WDFW’s recent surveys covered only six bank anglers on the whole river, so they cannot show a catch rate at this park."
+      ]
     },
     {
       "id": "washougal-three-mile-bank",
@@ -2473,6 +2583,7 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
         "privacyReview",
@@ -2484,6 +2595,7 @@
         "seasonality",
         "sources",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
@@ -2562,7 +2674,10 @@
         "observation": "The parking spot is under trees beside a small clearing. In October 2024 a structure that resembles a fish weir stood at the old fishing point. The new point is on dry rock on the east bank.",
         "limits": "Captured in October 2024 and in 2023. Trees hide the lot, and shade covers part of the bank in 2023."
       },
-      "remaining": []
+      "remaining": [
+        "Trees hide the individual parking spaces.",
+        "How much of the rocky bank stays dry at winter river levels."
+      ]
     },
     {
       "id": "washougal-steel-bridge-sportsman-bank",
@@ -2573,8 +2688,10 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
+        "fishingBackground",
         "pinGaps",
         "privacyReview",
         "researchLog",
@@ -2584,7 +2701,9 @@
         "seasonNotes",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
@@ -2604,7 +2723,9 @@
         "observation": "A gravel fork is visible near the WDFW map point, but it may serve nearby houses. Trees cover the river bank and any path to it.",
         "limits": "Captured in October 2024 and in 2023. Tree cover hides the lot, the restroom, and the bank."
       },
-      "remaining": []
+      "remaining": [
+        "WDFW documents public parking and bank access, but dense trees hide the exact parking spot and dry standing position."
+      ]
     },
     {
       "id": "washougal-big-eddy-bank",
@@ -2673,11 +2794,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
         "retentionNotes",
         "scheduledClosures",
+        "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
@@ -2688,25 +2811,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is in roadside woods beside Washougal River Road. A paved lot and buildings lie to the southwest, homes are nearby, and the river is about 90 to 100 m southeast. No marked club entrance is visible. State parcel and BLM data show private land at the map point. No public entrance or parking was found.",
+        "access": "The map point is in roadside woods beside Washougal River Road. A paved lot and buildings lie to the southwest, homes are nearby, and the river is about 90 to 100 m southeast. No marked club entrance is visible. State parcel and BLM data show private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area button, which matches the saved record.",
         "rules": "WAC 220-312-030 was read for the water between the County Line ramp and Salmon Falls. The limits and the March 16 to May 28 closure were added.",
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Department of Health page and the Skamania County news list name no Washougal River advisory.",
         "stocking": "No stocking record belongs to this river property.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a rating.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The map point is in roadside woods beside Washougal River Road. A paved lot and buildings lie to the southwest, homes are nearby, and the river is about 90 to 100 m southeast. No marked club entrance is visible.",
         "limits": "Captured in July 2025 and in 2023. Neither image identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules. Its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -2720,6 +2838,8 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -2746,7 +2866,9 @@
         "observation": "The parking spot is in the city lot. A walkway and gangway lead to the long floating dock, and the fishing spot is on its deck.",
         "limits": "Captured in March 2026 and in 2023. The gangway slope changes with river level."
       },
-      "remaining": []
+      "remaining": [
+        "Recent bank catch rates and how busy the dock is."
+      ]
     },
     {
       "id": "cottonwood-beach-washougal-bank",
@@ -2762,6 +2884,7 @@
         "crowdNotes",
         "currentStatus",
         "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -2791,7 +2914,9 @@
         "observation": "In 2023 the fishing spot is on dry upper sand of a wide beach. In March 2026 water covers the beach to the brush. The path from the parking lane is clear in both.",
         "limits": "Captured in March 2026 and in 2023. The dry edge at today’s level was not seen."
       },
-      "remaining": []
+      "remaining": [
+        "How much sand is dry at the current river level."
+      ]
     },
     {
       "id": "or-rogers-bank",
@@ -2804,10 +2929,9 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "fishing",
-        "lat",
-        "lng",
         "parking",
         "privacyReview",
         "researchLog",
@@ -2834,16 +2958,6 @@
           "to": {
             "lat": 45.28645,
             "lng": -122.966736
-          }
-        },
-        "fishing": {
-          "from": {
-            "lat": 45.286095,
-            "lng": -122.965956
-          },
-          "to": {
-            "lat": 45.285939,
-            "lng": -122.965968
           }
         }
       },
@@ -2873,11 +2987,13 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "description",
         "fishing",
         "lat",
         "lng",
+        "parking",
         "pinGaps",
         "privacyReview",
         "researchLog",
@@ -2887,6 +3003,7 @@
         "seasonalOverride",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
@@ -2917,7 +3034,9 @@
         "observation": "A gravel road passes a farm yard and ends in a dirt parking area above the river. A short worn track runs about 30 meters to a gap in the trees at the water. Dense trees cover the rest of the bank.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Whether high water covers the opening at the river."
+      ]
     },
     {
       "id": "or-wheatland-bank",
@@ -2930,12 +3049,14 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "description",
         "fishing",
         "lat",
         "lng",
         "parking",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -2944,13 +3065,14 @@
         "seasonalOverride",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
       "pinMoves": {
         "parking": {
@@ -2968,10 +3090,7 @@
             "lat": 45.089991,
             "lng": -123.044021
           },
-          "to": {
-            "lat": 45.092348,
-            "lng": -123.042172
-          }
+          "to": null
         }
       },
       "checks": {
@@ -2987,7 +3106,9 @@
         "observation": "The Willamette Mission State Park boat ramp is about 300 meters north of the ferry landing. It has a paved trailer lot, a ramp in a narrow cut and a gravel shore along the river. The saved points were on the ferry road and at the ferry landing.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "The river level that uncovers the gravel shore."
+      ]
     },
     {
       "id": "or-ediger-bank",
@@ -3000,6 +3121,7 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "fishing",
         "lat",
@@ -3026,8 +3148,8 @@
         "parking": {
           "from": null,
           "to": {
-            "lat": 45.091256,
-            "lng": -123.046215
+            "lat": 45.091011,
+            "lng": -123.04696
           }
         },
         "fishing": {
@@ -3036,8 +3158,8 @@
             "lng": -123.046164
           },
           "to": {
-            "lat": 45.090975,
-            "lng": -123.045674
+            "lat": 45.091019,
+            "lng": -123.046566
           }
         }
       },
@@ -3054,7 +3176,9 @@
         "observation": "A wide gravel bar lies north of the ferry landing. In summer, cars park on it well away from the ferry lane. In the winter image, high water covers much of the bar.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "How soft the upper gravel is after high water."
+      ]
     },
     {
       "id": "or-mission-lake-bank",
@@ -3067,6 +3191,7 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "fishing",
         "lat",
@@ -3120,7 +3245,9 @@
         "observation": "The park’s south road leads to a small paved lot, a ramp and a dock on Mission Lake. In the winter image, high water surrounds the dock and covers the ramp.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Whether the lot reopens on January 3 or stays flooded."
+      ]
     },
     {
       "id": "or-spongs-bank",
@@ -3133,6 +3260,7 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "fishing",
         "lat",
@@ -3168,7 +3296,7 @@
           "from": null,
           "to": {
             "lat": 45.017355,
-            "lng": -123.073683
+            "lng": -123.07362
           }
         }
       },
@@ -3185,7 +3313,10 @@
         "observation": "A paved loop with marked stalls sits beside the park lawn. A worn path leads west through a gap in the trees to a small sandy opening. A longer gravel strip appears along the shore at low water and is covered in the winter image.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Whether today’s river level leaves the sandy opening dry.",
+        "Winter gate hours."
+      ]
     },
     {
       "id": "or-keizer-bank",
@@ -3198,11 +3329,14 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "description",
         "fishing",
         "lat",
         "lng",
+        "parking",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -3211,13 +3345,14 @@
         "seasonalOverride",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
       "pinMoves": {
         "fishing": {
@@ -3225,10 +3360,7 @@
             "lat": 44.9907,
             "lng": -123.053908
           },
-          "to": {
-            "lat": 44.990623,
-            "lng": -123.054738
-          }
+          "to": null
         }
       },
       "checks": {
@@ -3244,7 +3376,9 @@
         "observation": "The paved lot leads to a boat ramp with a long dock. A small gravel patch lies just east of the ramp. The saved fishing point was under trees on top of the bank, and dense brush lines the shore there.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "The river level that uncovers the gravel beside the ramp."
+      ]
     },
     {
       "id": "or-wallace-bank",
@@ -3257,10 +3391,12 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "fishing",
         "lat",
         "lng",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -3284,8 +3420,8 @@
             "lng": -123.046531
           },
           "to": {
-            "lat": 44.944608,
-            "lng": -123.046224
+            "lat": 44.944711,
+            "lng": -123.04651
           }
         }
       },
@@ -3315,6 +3451,7 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "privacyReview",
         "researchLog",
@@ -3346,7 +3483,9 @@
         "observation": "The park road ends in a small paved turnaround with parking. Trees cover the bank between it and the river, about 40 meters away. A mowed trail runs south beside the trees.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Which shore openings are dry at today’s river level."
+      ]
     },
     {
       "id": "or-salem-riverfront-bank",
@@ -3358,7 +3497,10 @@
       "changedFields": [
         "accessAudit",
         "availability",
+        "crowdNotes",
         "currentStatus",
+        "fishing",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -3386,7 +3528,10 @@
         "observation": "A gangway leads from the park path to a long floating dock, with a tour boat moored at its north end. The saved points match the parking lot and the south end of the dock.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Whether high water has closed the dock gangway.",
+        "Posted fishing limits on the dock."
+      ]
     },
     {
       "id": "or-minto-bank",
@@ -3399,6 +3544,7 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "description",
         "fishing",
@@ -3452,7 +3598,10 @@
         "observation": "A small dock reaches into the pond near the River Road entrance, beside a wide gravel trail. Parking Lot 1 is about 250 meters northeast, off the park road. Water lilies ring the pond in summer, and the pond is open water in the winter image.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Whether the city lists this dock for fishing by name.",
+        "Water depth and trail flooding this week."
+      ]
     },
     {
       "id": "yamhill-dayton",
@@ -3491,8 +3640,8 @@
             "lng": -123.072314
           },
           "to": {
-            "lat": 45.221983,
-            "lng": -123.070903
+            "lat": 45.221942,
+            "lng": -123.071041
           }
         },
         "fishing": {
@@ -3501,8 +3650,8 @@
             "lng": -123.072301
           },
           "to": {
-            "lat": 45.221687,
-            "lng": -123.070332
+            "lat": 45.22172,
+            "lng": -123.070487
           }
         }
       },
@@ -3519,7 +3668,9 @@
         "observation": "A gravel lot stretches southeast from the footbridge. Its far end has parked cars, and a short lane leads from there to the boat ramp. The saved fishing point was beside the footbridge, above steep brush.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Exact shoreline footing depends on water level."
+      ]
     },
     {
       "id": "yamhill-lafayette",
@@ -3540,6 +3691,7 @@
         "scoreReasons",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
@@ -3573,7 +3725,9 @@
         "observation": "The park lot is a gravel clearing at the end of Locks Road, about 70 meters from the river and the old locks. The saved parking point was in the yard of a house near the park entrance. Trees hide the paths and the shore.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "The exact place to stand, which depends on the water level."
+      ]
     },
     {
       "id": "yamhill-wennerberg",
@@ -3581,7 +3735,7 @@
       "state": "OR",
       "batch": "O12",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
@@ -3592,9 +3746,12 @@
         "privacyReview",
         "researchLog",
         "scheduledClosures",
+        "scoreReasons",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
@@ -3612,7 +3769,7 @@
       },
       "checks": {
         "access": "The city page read today still lists river access at the park. The image shows a gravel lot at the north entrance, so parking is now mapped. No shore opening is visible.",
-        "directions": "The live map shows directions off. A dated closure keeps them off through May 21, and the parking button returns on May 22.",
+        "directions": "The live map shows directions off, and they stay off until a path to the bank is confirmed.",
         "rules": "The 2027 booklet requires release of all trout until May 22 and lists no coho season on the North Fork. The state updates do not change this.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "This river spot has no stocking record.",
@@ -3623,7 +3780,9 @@
         "observation": "A gravel lot sits at the north entrance beside the ball fields. The river loops around the north, west and south sides of the park behind trees and brush. No clear opening at the water is visible.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Which path reaches the river, and whether the bank there is dry."
+      ]
     },
     {
       "id": "yamhill-joe-dancer",
@@ -3638,11 +3797,15 @@
         "availability",
         "currentStatus",
         "description",
+        "overallReason",
+        "parking",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "scoreReasons",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "waterQuality",
         "waterSpeedCheckedAt"
@@ -3678,11 +3841,13 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "description",
         "fishing",
         "lat",
         "lng",
+        "parking",
         "privacyReview",
         "researchLog",
         "scoreReasons",
@@ -3704,8 +3869,8 @@
             "lng": -122.853188
           },
           "to": {
-            "lat": 45.173803,
-            "lng": -122.853217
+            "lat": 45.173739,
+            "lng": -122.853176
           }
         }
       },
@@ -3735,10 +3900,12 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "fishing",
         "lat",
         "lng",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -3791,6 +3958,7 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "privacyReview",
         "researchLog",
@@ -3834,6 +4002,7 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "fishing",
         "lat",
@@ -3890,7 +4059,10 @@
         "observation": "The park has a paved lot on the north shore, two boat docks beside the ramp and a small platform over the water just west of it. The saved parking point was among private homes about 170 meters to the northwest, and the saved fishing point was in the parking lot.",
         "limits": "Esri image captured July 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Whether the city has changed its hours or fee since its website moved.",
+        "Current water level and crowding."
+      ]
     },
     {
       "id": "or-turner-bank",
@@ -3903,11 +4075,13 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "description",
         "fishing",
         "lat",
         "lng",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -3961,6 +4135,7 @@
         "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
         "privacyReview",
         "researchLog",
         "seasonality",
@@ -3986,7 +4161,11 @@
         "observation": "The parking lot and the paved fishing platform on the central pond both match the saved points. Paved paths link them, and neighboring ponds have open edges and brush.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Current dinner-size panfish availability and any recent trout planting delivery.",
+        "Current vegetation at more distant pond edges.",
+        "Recent toxin sampling was not established."
+      ]
     },
     {
       "id": "timber-linn-lake-north-bank",
@@ -4023,7 +4202,10 @@
         "observation": "The north lot faces the lake across a narrow strip of grass and gravel. The saved parking and fishing points match the lot and the open edge.",
         "limits": "Esri image captured March 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Current catch rates and trout sizes from the north bank.",
+        "Conditions at the gravel edge after rain and any event parking charges."
+      ]
     },
     {
       "id": "waverly-lake-park-bank",
@@ -4080,7 +4262,10 @@
         "observation": "The park lot is at the northeast end. Paved paths lead around the north side to a small building and a dock over open water. Trees screen most of the bank, and the saved fishing point was on the path behind them. Lily pads cover much of the lake in summer.",
         "limits": "Esri image captured March 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Current attendance, water level and posted on-site restrictions.",
+        "Aerial capture date and ground-level footing are not established."
+      ]
     },
     {
       "id": "freeway-lakes-east-park-bank",
@@ -4119,7 +4304,10 @@
         "observation": "The gravel lot sits beside the eastern pond, with a gravel edge at the water and trees along the rest of the shore. The saved points match both.",
         "limits": "Esri image captured August 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Current attendance, water level and posted on-site restrictions.",
+        "Aerial capture date and ground-level footing are not established."
+      ]
     },
     {
       "id": "south-santiam-waterloo-park-bank",
@@ -4168,13 +4356,13 @@
             "lng": -122.818464
           },
           "to": {
-            "lat": 44.491232,
-            "lng": -122.817854
+            "lat": 44.491168,
+            "lng": -122.817831
           }
         }
       },
       "checks": {
-        "access": "The image shows a marked day-use lot, a road and an open beach by the ramp, and the state list confirms parking there. Linn County’s pages returned HTTP 403. The Marine Board access report read today lists no closure here, and a search found none.",
+        "access": "The image shows a marked day-use lot, a road and an open beach by the ramp, and the state list confirms parking there. Linn County’s pages returned HTTP 403. Travel Oregon lists the park’s A-loop as open all year. The Marine Board access report does not cover this ramp.",
         "directions": "The live map shows directions off. The new parking and fishing points replace the missing and wooded ones.",
         "rules": "The 2027 booklet allows hatchery steelhead all year in this reach. The fly and bobber restriction covers only the short reach at the falls, downstream. The state updates dated December 18 do not name this water.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
@@ -4186,7 +4374,10 @@
         "observation": "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank at the old fishing point. The park is about 900 meters upstream of Waterloo Falls.",
         "limits": "Esri image captured May 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "River level today, which can cover the beach.",
+        "The current day-use fee and winter hours."
+      ]
     },
     {
       "id": "foster-reservoir-sunnyside-bank",
@@ -4243,7 +4434,10 @@
         "observation": "The park lot leads to a boat ramp in a narrow cove. A gravel strip runs west from the lot to the shore beyond the ramp docks. The saved fishing point was beside the launch lane.",
         "limits": "Esri image captured July 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "Footing on the exposed lakebed.",
+        "Current reservoir level at the bank."
+      ]
     },
     {
       "id": "foster-reservoir-lewis-creek-bank",
@@ -4330,7 +4524,9 @@
         "availability",
         "currentStatus",
         "description",
+        "fishing",
         "overallReason",
+        "parking",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -4359,7 +4555,10 @@
         "observation": "A paved lot, a loop path and small docks surround the pond. The saved parking and fishing points match the lot and the open south bank. A prison and sewage ponds are nearby.",
         "limits": "Esri image captured June 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "A recent October catch report or confirmed autumn trout delivery was not found.",
+        "Current waterline footing and pond-specific algae sampling were not established."
+      ]
     },
     {
       "id": "ofc-salmon-river-otis",
@@ -4372,9 +4571,11 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
@@ -4385,25 +4586,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The river, the road bridge and fenced horse pasture on both sides are visible. A dirt track runs along the east side of the road. No club sign or marked lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The river, the road bridge and fenced horse pasture on both sides are visible. A dirt track runs along the east side of the road. No club sign or marked lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "The 2027 booklet opens hatchery and wild steelhead January 1 to March 31 on open sections, with one wild fish a day. Chinook season runs August 1 to December 31. ODFW lists the Salmon River open for Chinook through December 31, 2026.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
         "stocking": "No stocking record belongs to this river property.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The river, the road bridge and fenced horse pasture on both sides are visible. A dirt track runs along the east side of the road. No club sign or marked lot appears.",
         "limits": "Esri image captured March 2024; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -4417,9 +4613,11 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
@@ -4430,25 +4628,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is on the gravel lot at Tillamook County’s Sollie Smith boat ramp. Farm fields and private homes surround it. No club entrance appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The state boating-access layer lists that county ramp with parking.",
+        "access": "The map point is on the gravel lot at Tillamook County’s Sollie Smith boat ramp. Farm fields and private homes surround it. No club entrance appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The state boating-access layer lists that county ramp with parking. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "The 2027 booklet keeps hatchery steelhead open all year from Highway 101 to the South Fork. The December 18 state update closes targeting and keeping Chinook through December 31.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
         "stocking": "No stocking record belongs to this river property.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The map point is on the gravel lot at Tillamook County’s Sollie Smith boat ramp. Farm fields and private homes surround it. No club entrance appears.",
         "limits": "Esri image captured April 2024; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -4462,9 +4655,14 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "description",
+        "overallReason",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "retentionNotes",
+        "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
@@ -4475,25 +4673,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The river bends through dense forest with rapids. A road is visible on the north side. No parking area or trail to the bank appears. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The river bends through dense forest with rapids. A road is visible on the north side. No parking area or trail to the bank appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "The 2027 booklet keeps hatchery steelhead open all year on the mainstem to the forks. The December 18 state update closes targeting and keeping Chinook through December 31.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
         "stocking": "No stocking record belongs to this river property.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The river bends through dense forest with rapids. A road is visible on the north side. No parking area or trail to the bank appears.",
         "limits": "Esri image captured April 2024; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -4507,9 +4700,12 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "retentionNotes",
+        "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
@@ -4520,25 +4716,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is on the road to Tillamook County’s Three Rivers boat ramp, with a gravel lot about 130 meters north. Homes and farm drives line the road. BLM ownership data shows private land at the map point. No public entrance or parking was found. The state boating-access layer lists that county ramp with parking.",
+        "access": "The map point is on the road to Tillamook County’s Three Rivers boat ramp, with a gravel lot about 130 meters north. Homes and farm drives line the road. BLM ownership data shows private land at the map point. No public entrance or parking was found. The state boating-access layer lists that county ramp with parking. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
-        "rules": "The 2027 booklet keeps hatchery steelhead open all year. The December 18 state update closes targeting and keeping Chinook through December 31.",
+        "rules": "The 2027 booklet keeps the Nestucca up to the first bridge near Beaver open for hatchery steelhead all year and fall Chinook August 1 to December 31. The state’s December Chinook closure names Three Rivers, from its mouth to the hatchery deadline, and does not cover this reach.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
         "stocking": "No stocking record belongs to this river property.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The map point is on the road to Tillamook County’s Three Rivers boat ramp, with a gravel lot about 130 meters north. Homes and farm drives line the road.",
         "limits": "Esri image captured October 2019; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -4552,9 +4743,12 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "retentionNotes",
+        "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
@@ -4565,25 +4759,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is on a small gravel pull-in beside the highway next to a farm. The river bridge is about 150 meters northeast, and a farm track follows the field edge to the bank. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The map point is on a small gravel pull-in beside the highway next to a farm. The river bridge is about 150 meters northeast, and a farm track follows the field edge to the bank. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
-        "rules": "The 2027 booklet keeps hatchery steelhead open all year. The December 18 state update closes targeting and keeping Chinook through December 31.",
+        "rules": "The 2027 booklet keeps the Nestucca up to the first bridge near Beaver open for hatchery steelhead all year and fall Chinook August 1 to December 31. The state’s December Chinook closure names Three Rivers, from its mouth to the hatchery deadline, and does not cover this reach.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
         "stocking": "No stocking record belongs to this river property.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The map point is on a small gravel pull-in beside the highway next to a farm. The river bridge is about 150 meters northeast, and a farm track follows the field edge to the bank.",
         "limits": "Esri image captured April 2024; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -4597,10 +4786,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -4610,26 +4802,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The pond has dirt tracks along its east and north sides and lies about 50 meters from the river. A gravel pit is to the north. No marked member lot or gate appears. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The pond has dirt tracks along its east and north sides and lies about 50 meters from the river. A gravel pit is to the north. No marked member lot or gate appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The pond has dirt tracks along its east and north sides and lies about 50 meters from the river. A gravel pit is to the north. No marked member lot or gate appears.",
         "limits": "Esri image captured April 2024; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -4643,10 +4829,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -4656,26 +4845,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The pond lies along the west side of the road. A gravel opening beside its northeast end is visible, with no sign or marking to show who may park there. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The pond lies along the west side of the road. A gravel opening beside its northeast end is visible, with no sign or marking to show who may park there. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The pond lies along the west side of the road. A gravel opening beside its northeast end is visible, with no sign or marking to show who may park there.",
         "limits": "Esri image captured September 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -4689,10 +4872,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -4702,26 +4888,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The lake is southwest of the map point beside a farm and home. A track runs down its east shore to a small building at the water. No sign or marked lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The lake is southwest of the map point beside a farm and home. A track runs down its east shore to a small building at the water. No sign or marked lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The lake is southwest of the map point beside a farm and home. A track runs down its east shore to a small building at the water. No sign or marked lot appears.",
         "limits": "Esri image captured April 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -4792,7 +4972,10 @@
         "observation": "The lower lot has marked stalls. A floating dock surrounds the swimming area, starting beside the boat ramp. The earlier parking point was on the ramp approach, so it moved to the marked stalls, and the fishing point moved onto the dock deck.",
         "limits": "Esri image from July 2025 and NAIP from 2023. Current dock condition and lake level are not visible."
       },
-      "remaining": []
+      "remaining": [
+        "Current visitor numbers and lake level.",
+        "Dock condition today."
+      ]
     },
     {
       "id": "devils-lake-holmes-road-bank",
@@ -4842,8 +5025,8 @@
         "fishing": {
           "from": null,
           "to": {
-            "lat": 44.989884,
-            "lng": -123.995089
+            "lat": 44.989896,
+            "lng": -123.995055
           }
         }
       },
@@ -4860,7 +5043,9 @@
         "observation": "The paved lot, restroom building, ramp and two docks match the city’s description of the park. The wooden dock is below the trees about 55 meters north of the parking stalls. Lily pads surround it in the July image.",
         "limits": "Esri image from July 2025 and NAIP from 2023. Current dock condition and lake level are not visible."
       },
-      "remaining": []
+      "remaining": [
+        "Current visitor numbers and lake level."
+      ]
     },
     {
       "id": "devils-lake-east-day-use-bank",
@@ -4933,7 +5118,10 @@
         "observation": "The state park lot leads to a boat ramp with one dock and a second dock reached by a path across the picnic lawn. The earlier fishing point was on a private lawn about 170 meters east, beyond dense trees.",
         "limits": "Esri image from July 2025 and NAIP from 2023. Current dock condition and lake level are not visible."
       },
-      "remaining": []
+      "remaining": [
+        "Current visitor numbers and lake level.",
+        "Dock condition today."
+      ]
     },
     {
       "id": "ofc-south-santiam-bates-bridge",
@@ -4946,9 +5134,12 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "retentionNotes",
+        "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
@@ -4959,25 +5150,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The bridge, the east bank and several home driveways are visible. No marked club lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The bridge, the east bank and several home driveways are visible. No marked club lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "The 2027 booklet keeps hatchery steelhead open all year and hatchery Chinook open January 1 to August 31 on open South Santiam sections. Hatchery trout opens May 22.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
         "stocking": "No stocking record belongs to this river property.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The bridge, the east bank and several home driveways are visible. No marked club lot appears.",
         "limits": "Esri image captured July 2025; NAIP year not listed. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -4991,9 +5177,12 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "description",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
@@ -5004,25 +5193,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The river, homes, a school-style field and a paved lot are visible. Nothing marks a club entrance or bank trail. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The river, homes, a school-style field and a paved lot are visible. Nothing marks a club entrance or bank trail. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "The 2027 booklet keeps hatchery steelhead open all year and hatchery Chinook open January 1 to August 31 on open North Santiam sections. The river is closed from ODFW markers in Mill City up to the falls and from Packsaddle Park to Minto Dam.",
         "waterAdvisories": "OHA record 131 still lists the North Santiam from Bennett Dam to Big Cliff Reservoir as Precaution, with 0.3 ug/L microcystin and above the pet value. Bass and lamprey meal limits are unchanged.",
         "stocking": "No stocking record belongs to this river property.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The river, homes, a school-style field and a paved lot are visible. Nothing marks a club entrance or bank trail.",
         "limits": "Esri image captured July 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5036,10 +5220,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -5049,26 +5236,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is on a paved road between homes and young forest. Neither lake appears within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The map point is on a paved road between homes and young forest. Neither lake appears within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The map point is on a paved road between homes and young forest. Neither lake appears within 200 meters.",
         "limits": "Esri image captured June 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5082,10 +5263,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -5095,26 +5279,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The pond is about 40 meters north of the road. A cleared bank is visible at its northeast corner, and a small dirt opening lies south of the road. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The pond is about 40 meters north of the road. A cleared bank is visible at its northeast corner, and a small dirt opening lies south of the road. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The pond is about 40 meters north of the road. A cleared bank is visible at its northeast corner, and a small dirt opening lies south of the road.",
         "limits": "Esri image captured September 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5128,9 +5306,12 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "description",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
@@ -5141,25 +5322,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is beside an electric substation and fields. The river is about 400 meters north, across a railroad and farmland. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The map point is beside an electric substation and fields. The river is about 400 meters north, across a railroad and farmland. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "The 2027 booklet keeps hatchery steelhead open all year and hatchery Chinook open January 1 to August 31 on open North Santiam sections. The river is closed from ODFW markers in Mill City up to the falls and from Packsaddle Park to Minto Dam.",
         "waterAdvisories": "OHA record 131 still lists the North Santiam from Bennett Dam to Big Cliff Reservoir as Precaution, with 0.3 ug/L microcystin and above the pet value. Bass and lamprey meal limits are unchanged.",
         "stocking": "No stocking record belongs to this river property.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The map point is beside an electric substation and fields. The river is about 400 meters north, across a railroad and farmland.",
         "limits": "Esri image captured May 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5173,10 +5349,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -5186,26 +5365,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "Woods, homes and farm fields surround the map point. No pond is visible within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "Woods, homes and farm fields surround the map point. No pond is visible within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "Woods, homes and farm fields surround the map point. No pond is visible within 200 meters.",
         "limits": "Esri image captured June 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5219,10 +5392,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -5232,26 +5408,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is on a road between farm fields. No lake, island bridge or parking area is visible within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The map point is on a road between farm fields. No lake, island bridge or parking area is visible within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The map point is on a road between farm fields. No lake, island bridge or parking area is visible within 200 meters.",
         "limits": "Esri image captured May 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5265,10 +5435,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -5278,26 +5451,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "Two ponds are visible in the trees west of a group of cabins. The newer image shows the forest east and south of the cabins has been logged. BLM ownership data shows private land held by a company at the map point. No public entrance or parking was found.",
+        "access": "Two ponds are visible in the trees west of a group of cabins. The newer image shows the forest east and south of the cabins has been logged. BLM ownership data shows private land held by a company at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "Two ponds are visible in the trees west of a group of cabins. The newer image shows the forest east and south of the cabins has been logged.",
         "limits": "Esri image captured May 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5311,10 +5478,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -5324,26 +5494,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The pond lies between the road and the creek, with buildings and a gravel yard to its west. No marked member lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The pond lies between the road and the creek, with buildings and a gravel yard to its west. No marked member lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The pond lies between the road and the creek, with buildings and a gravel yard to its west. No marked member lot appears.",
         "limits": "Esri image captured May 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5357,10 +5521,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -5370,26 +5537,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "A small tree-lined pond is visible north of the highway behind a barn, and another lies to the east. No sign or marked lot shows which one the club uses. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "A small tree-lined pond is visible north of the highway behind a barn, and another lies to the east. No sign or marked lot shows which one the club uses. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "A small tree-lined pond is visible north of the highway behind a barn, and another lies to the east. No sign or marked lot shows which one the club uses.",
         "limits": "Esri image captured May 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5403,10 +5564,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -5416,26 +5580,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is on a road beside a farm field. One small rectangular pond is visible about 260 meters south, near a house. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The map point is on a road beside a farm field. One small rectangular pond is visible about 260 meters south, near a house. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The map point is on a road beside a farm field. One small rectangular pond is visible about 260 meters south, near a house.",
         "limits": "Esri image captured May 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     },
     {
@@ -5449,10 +5607,13 @@
         "accessAudit",
         "availability",
         "currentStatus",
+        "paidFishing",
         "pinGaps",
         "privacyReview",
         "researchLog",
+        "seasonality",
         "sources",
+        "stocking",
         "unknowns",
         "visualVerification",
         "waterQuality",
@@ -5462,26 +5623,20 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is on a road beside farm fields. Two ponds are visible about 450 meters northwest and another about 450 meters east. BLM ownership data shows private land at the map point. No public entrance or parking was found.",
+        "access": "The map point is on a road beside farm fields. Two ponds are visible about 450 meters northwest and another about 450 meters east. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
-        "stocking": "The November 2026 to December 2027 ODFW schedule has no entry for this private water. The club’s own stocking pages could not be read.",
-        "prospects": "Monthly prospects stay unrated. No current catch report or readable club page supports a monthly rating.",
+        "stocking": "The state schedule has no entry for this private water. The club’s questions page says it stocks its lakes and ponds two or three times a year and gives no dates.",
+        "prospects": "Monthly prospects stay unrated. The club’s property page names the fish and gives no catch report or season for this water.",
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
         "observation": "The map point is on a road beside farm fields. Two ponds are visible about 450 meters northwest and another about 450 meters east.",
         "limits": "Esri image captured September 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
-      "keptOldDate": {
-        "paidFishing": "The club website is the only source for fees and terms, and it refused every request.",
-        "seasonality": "The unrated prospects cite only the club’s property page, which refused every request.",
-        "stocking": "The club’s property and FAQ pages are the only stocking sources, and both refused every request."
-      },
       "remaining": [
-        "Where the member entrance and parking are, and which bank members may fish.",
-        "Whether the club still offers this property at the saved fees and rules; its website refused every request on December 21."
+        "Where the member entrance and parking are, and which bank members may fish."
       ]
     }
   ]

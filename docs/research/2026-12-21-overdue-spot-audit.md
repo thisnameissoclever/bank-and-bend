@@ -13,42 +13,45 @@
 
 ## Scope
 
-The review backlog check listed 403 spots on December 21. Each had an availability, stocking, or water-quality review that was due or had no date, or an earlier availability proposal the live site did not hold. This part covers 96 of them: 45 in Washington and 51 in Oregon. The [audit ledger](../../data/research-refresh-2026-12-21.json) gives the evidence, the image inspection, and the open questions for each one. The other 307 spots are outside this part.
+The review backlog check listed 403 spots on December 21. Each had an availability, stocking, or water-quality review that was due or had no date, or an earlier availability proposal the live site did not hold. This part covers 96 of them: 45 in Washington and 51 in Oregon. The [audit ledger](../../data/research-refresh-2026-12-21.json) gives the evidence, the image inspection, and the open questions for each one. **The audit is unfinished.** The other 307 spots still need review in part 2, and the 41 shared records in this part's proposal are not applied yet.
 
 The Washington spots are on the East Fork and North Fork Lewis rivers, around Woodland and Ridgefield, and around Battle Ground, Camas, and Washougal. The Oregon spots are on the Willamette from Newberg to Salem, on the Yamhill, around Marion and Linn counties, at Devils Lake, and on Oregon Fishing Club properties.
 
 | State | Changed | Unresolved | Verified unchanged |
 | --- | --- | --- | --- |
-| Washington | 35 | 10 | 0 |
-| Oregon | 27 | 23 | 1 |
+| Washington | 34 | 11 | 0 |
+| Oregon | 26 | 24 | 1 |
 
-Every record whose sources were read has new review dates. Fee, prospects, and stocking records for the club properties keep their earlier dates because the club's website refused every request.
+Every record has new review dates, because at least one source was read for each part of it.
 
 ## Changed availability
 
 - **Mission Lake, closed through January 2.** [Oregon State Parks](https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99) closed the Mission Lake and Filbert Grove lots and trails at Willamette Mission State Park for flooding from December 20 through January 2. A dated closure turns directions off until January 3. The lot and dock are now mapped for when it ends.
-- **Lucia Falls, available again.** The paved park trail passes an open rock bank about 500 feet above the falls. [Washington's fishing rules](https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030) close the water from Big Eddy through 100 feet above the falls, so this bank is outside the closure. Winter footing on the rock has not been seen.
-- **Waterloo Park on the South Santiam, available again.** The state boating list confirms parking there. Aerial images show a marked lot and an open beach by the ramp, and both are now mapped.
-- **Holmes Road Park at Devils Lake, available again.** The city's park page describes the paved lot and wooden dock, and the aerial image matches it. Both are now mapped.
-- **Wennerberg Park in Carlton, reopening by date.** The spot stays off until trout season opens. A dated closure through May 21 replaces the open-ended one, so the parking button returns on May 22.
+- **Waterloo Park on the South Santiam, available again.** [Travel Oregon](https://traveloregon.com/things-to-do/outdoor-recreation/boating-jet-boating/waterloo-park/) lists fishing there and says the A-loop is open all year. Aerial images show a marked day-use lot and an open beach by the ramp, and both are now mapped. High water can cover the beach.
+- **Holmes Road Park at Devils Lake, available again.** The city's park page describes the paved lot and wooden dock, the Marine Board reports the park open, and the aerial image matches. Both are now mapped.
+- **Wheatland boat ramp and Keizer Rapids, unavailable until the river drops.** At the December 21 river level, water covers the gravel at both banks and reaches the trees or brush. An aerial from February 3, 2024 shows both with the Salem gauge at about 16.4 feet, the same as on December 21. No dry place to stand is visible.
+
+Two spots keep their unavailable status with new evidence. Lucia Falls has a mapped rock bank outside the closed water, but the rock was pictured dry at 704 cubic feet per second and the river ran at 2,330 to 3,100 on December 20 and 21. Wennerberg Park in Carlton has a mapped lot, but no path to the river is confirmed.
 
 ## Corrected map points
 
-The review moved or added a parking or fishing point at 35 spots. These saved points would have sent a visitor to the wrong place:
+The review moved or added a parking or fishing point at 36 spots. These saved points would have sent a visitor to the wrong place:
 
 - **Devils Lake East Day Use:** the fishing point was on a private lawn. It is now on the public dock.
 - **Silverton Reservoir:** the parking point was among private homes, about 170 meters from the city's lot. It is now in the lot.
 - **Lafayette Locks:** the parking point was in the yard of a house. It is now in the gravel lot at the end of Locks Road.
-- **Wheatland Ferry:** both points were on the ferry road and landing. They now mark the state park boat ramp to the north, which the park's flood notice lists as open.
-- **Dayton Landing:** both points were by the footbridge, about 160 meters from the boat ramp. They now mark the ramp end of the lot.
+- **Wheatland Ferry:** both points were on the ferry road and landing. Parking now marks the state park boat ramp lot to the north. The fishing point is off the map until the river uncovers the gravel.
+- **Dayton Landing:** both points were by the footbridge, about 160 meters from the boat ramp. They now mark the ramp end of the lot and the upstream side of the landing.
 - **Paradise Point:** the parking and fishing points moved into the day-use lot and onto the beach.
 - **Hathaway Park:** the parking point moved from the street side of the park to the paved lower lot by the boat ramp.
 
 Several points that had been withheld are now supported by images and manager pages, including those at San Salvador, Ediger Landing, Spong's Landing, Minto-Brown Island Park, and the Lewis River hatchery walk-in bank.
 
+Each Willamette fishing point near Salem was checked against the February 2024 high-water aerial. Rogers Landing, Wallace Marine Park, Ediger Landing, and Spong's Landing mark ground that is dry in that image.
+
 ## Closures and notices with dates
 
-- **East Fork Lewis River:** state rules close all fishing from March 16 through May 28, 2027. Nine banks carry that closure.
+- **East Fork Lewis River:** state rules close all fishing from March 16 through May 28, 2027, and from July 16 through September 15, 2027. Nine banks carry both closures.
 - **Washougal River:** six lower-river banks carry a closure from March 16 through April 15, 2027. Steel Bridge and the club property carry one from March 16 through May 28.
 - **Two Forks:** [Clark County closed NW Pacific Highway](https://clark.wa.gov/public-works/mudslide-closes-nw-pacific-highway-northwest-la-center) from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. The walk-in unit is open. Its text tells visitors to confirm the road first, and the next review is December 23.
 - **Round Lake and Lacamas Lake:** [Camas closed the trails at Round Lake Dam](https://www.cityofcamas.us/parksrec/page/round-lake-dam-trail-closure-122126) on December 21 because of high water. Three spots there stay off until an open trail and dry ground are confirmed.
@@ -62,19 +65,23 @@ The Willamette at Salem was at 16.4 feet on December 21, and the [National Weath
 
 Prospects drop on the East Fork Lewis, where hatchery steelhead planting ended, and in winter on the upper Washougal banks. Room scores drop where the images show one small opening, such as at Mission Lake, Minto-Brown, San Salvador, and Keizer Rapids.
 
-The stocking pages and plant data showed no new plant for these waters. Battle Ground Lake, Horseshoe Lake, Kress Lake, Lacamas Lake, and Lake Merwin still need a row-by-row comparison with the state's 2026 stocking plan.
+The stocking pages and plant data showed no new plant for these waters. The saved text for Battle Ground Lake, Horseshoe Lake, Kress Lake, Lacamas Lake, and Lake Merwin agrees with those lakes' rows in the state's 2026 stocking plan. Part 2 adds the plan rows as scheduled events.
+
+The Oregon Fishing Club says it stocks its lakes and ponds two or three times a year and gives no dates. Its dues are $210 a quarter, up from the $200 in the records.
 
 ## Unresolved spots
 
-All 33 are unavailable on the map. The ledger lists the open questions for each.
+All 35 are unavailable on the map. The ledger lists the open questions for each.
 
 - **Club properties, 21 spots:** the member entrance, parking, and permitted bank are unknown.
+- **Lucia Falls:** no source confirms dry, safe footing on the rock bank at winter river levels.
 - **East Fork county yard and Bjur Road:** visitor parking and a path through the restored channels are unconfirmed.
 - **C.D. Hale Road:** no source shows where a bank angler may park.
 - **Moulton Falls:** no safe path to the river is confirmed outside the closed water.
 - **Yale Bridge stairs on Lake Merwin:** PacifiCorp has not said whether fishing is allowed from the landing.
 - **Lacamas Heritage Park, Leadbetter launch, and Round Lake:** dry ground or an open trail is unconfirmed after the December 21 high water.
 - **Lower Lacamas Creek:** it is closed until May 29, 2027, and no path down to the water has been found.
+- **Wennerberg Park:** no path from the lot to a dry place on the bank is confirmed.
 - **Joe Dancer Park:** a flood collapsed the old ramp, and no safe path to the river has been found.
 - **Walling Pond:** barriers block the old lot, and the owner's permission is unconfirmed.
 - **Lewis Creek Park on Foster Reservoir:** it is unknown whether the lot is open while the launch is closed for low water.
@@ -83,7 +90,7 @@ All 33 are unavailable on the map. The ledger lists the open questions for each.
 
 The ledger lists each failed request, its result, and the alternatives tried. The ones that affect a conclusion are:
 
-- `oregonfishingclub.com` answered every request with HTTP 403. The Internet Archive was unavailable. Club fees, prospects, and stocking records keep their earlier dates.
+- `oregonfishingclub.com` answered scripted requests with HTTP 403. The test browser then read its home, questions, map, and property pages normally, so the club records are current.
 - Linn County's park pages returned HTTP 403. The state boating list and the Marine Board's access report supplied ownership, parking, and current status.
 - The City of Woodland's pages returned HTTP 403. The state lake page, county parcel records, and Estuary Partnership pages supplied access.
 - Marion County's Spong's Landing page returned HTTP 401. Its text in a search index says the park is open all year with a $5 pass.

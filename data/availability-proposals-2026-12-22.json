@@ -1,14 +1,14 @@
 {
   "checkedAt": "2026-12-21",
   "baseGlobalRevision": 418,
-  "scope": "Part 1 of the overdue-spot audit approved on December 21, 2026. It covers the finished batches; the rest follow in part 2.",
+  "scope": "Part 1 of the overdue-spot audit approved on December 21, 2026. It covers 96 of the 403 listed spots. The audit is unfinished: the other listed spots follow in part 2.",
   "records": [
     {
       "spotId": "austin-point-columbia-beach",
       "expectedRevision": 4,
       "availability": {
         "active": true,
-        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+        "reason": "The Port of Woodland keeps this beach open to people who hold its free day-use pass. Get the pass from the Port office. Vehicle gates or barricades can limit entry around New Year’s.",
         "checkedAt": "2026-12-21",
         "nextReviewAt": "2027-01-04",
         "sourceUrls": [
@@ -39,7 +39,7 @@
       "expectedRevision": 3,
       "availability": {
         "active": true,
-        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water. High water can cover the beach. The river reached the brush in March 2026, with the Columbia at Vancouver near 7.8 feet, so check that gauge first.",
         "checkedAt": "2026-12-21",
         "nextReviewAt": "2027-01-18",
         "sourceUrls": [
@@ -133,10 +133,10 @@
       "spotId": "east-fork-lucia-upstream-bank",
       "expectedRevision": 2,
       "availability": {
-        "active": true,
-        "reason": "The county park is open from 7 a.m. to dusk. The paved trail passes a rock bank about 500 feet above Lucia Falls, outside the closed water. Fishing stays closed from Big Eddy through 100 feet above the falls.",
+        "active": false,
+        "reason": "The paved trail passes a rock bank about 500 feet above Lucia Falls, outside the closed water. No source confirms that the rock is dry and safe to stand on at winter river levels.",
         "checkedAt": "2026-12-21",
-        "nextReviewAt": "2027-01-18",
+        "nextReviewAt": "2027-02-15",
         "sourceUrls": [
           "https://clark.wa.gov/public-works/lucia-falls-regional-park",
           "https://clark.wa.gov/public-works/fishing",
@@ -354,7 +354,7 @@
       "expectedRevision": 2,
       "availability": {
         "active": true,
-        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water. High water can cover the gravel strip.",
         "checkedAt": "2026-12-21",
         "nextReviewAt": "2027-01-18",
         "sourceUrls": [
@@ -557,7 +557,7 @@
       "expectedRevision": 1,
       "availability": {
         "active": true,
-        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
+        "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water. High water can cover the gravel beside the footbridge.",
         "checkedAt": "2026-12-21",
         "nextReviewAt": "2027-01-18",
         "sourceUrls": [
@@ -633,8 +633,8 @@
       "spotId": "yamhill-wennerberg",
       "expectedRevision": 1,
       "availability": {
-        "active": true,
-        "reason": "The city lists river access at the park. Trout season runs from May 22 through October 31.",
+        "active": false,
+        "reason": "The city lists river access here, but no path from the lot to a dry place on the bank is confirmed. Trout, the only listed species here, must be released until May 22.",
         "checkedAt": "2026-12-21",
         "nextReviewAt": "2027-05-15",
         "sourceUrls": [
