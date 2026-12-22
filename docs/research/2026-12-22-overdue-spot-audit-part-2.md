@@ -12,6 +12,7 @@
 - [Unresolved spots](#unresolved-spots)
 - [Sources that could not be read](#sources-that-could-not-be-read)
 - [Shared availability proposal](#shared-availability-proposal)
+- [Three later status reviews](#three-later-status-reviews)
 
 ## Scope
 
@@ -229,3 +230,13 @@ One shared record was written during this review. The Hood River lower footbridg
 The other 203 reviewed spots, and 16 of the 25 outside spots that turned off, have no saved shared record. Their results take effect when `data/spots.json` is deployed. Deep Lake is one of them and keeps the closure that pull request #21 published.
 
 Of the 145 earlier proposal records still open at the start of the audit, part 1 covered 38. This part covers the other 107: the proposal replaces 41, and the published file replaces 66.
+
+## Three later status reviews
+
+The backlog check still listed three spots outside this audit after it was published, because their status summaries dated from November 5. All three were reviewed on December 22 and stay available. The counts above leave them out, and the ledger's `followUp` section holds their records.
+
+- **Independence Riverview Park:** the January 1 closing date is removed. [Voters passed the parks fee](https://www.ci.independence.or.us/community-services-and-parks-fee-officially-passes/), and the city expects [its first revenue in January](https://www.ci.independence.or.us/volunteers-help-prepare-parks-for-reopening/). The council backed keeping Riverview Park open. The city's [closure page](https://www.ci.independence.or.us/closure-faq/), last updated in August, still gives December 31 as the end date. The next review is December 29.
+- **Merwin Park:** same status. Winter hours run through March 31. [Parking costs $2](https://www.pacificorp.com/community/recreation/washington/lewis-river-fees.html) on Fridays, Saturdays, Sundays, and holidays from Memorial Day weekend through September 15.
+- **Rainbow Trout Farm:** same status. It opens on weekends only in January and February. Its stocking review found no delivery dates.
+
+The [second availability proposal](../../data/availability-proposals-2026-12-24.json) holds these three records at revision 2, read on December 22 when the global revision was 590. The live site still closes Independence on January 1 until it is applied.
