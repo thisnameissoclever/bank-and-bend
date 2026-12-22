@@ -39,11 +39,11 @@
       "Ward Lake": 2
     },
     "confirmedSizesSetFromSchedule": 6,
-    "reviewDatesUpdated": 18,
+    "reviewDatesUpdated": 24,
     "availabilityProposals": [],
     "sourceRecordChanges": {
-      "titlesChanged": 274,
-      "titleChangeRule": "Source titles name the publication and, where the link is specific, the water. Check dates, query wording, and date ranges were removed because checkedAt and publishedAt hold them.",
+      "titlesChanged": 367,
+      "titleChangeRule": "Source titles name the publication and, where the link is specific, the water. Check dates, query wording, and date ranges were removed because checkedAt and publishedAt hold them. A number range reads \"N to M\".",
       "kindsChanged": {
         "agency to stocking schedule": 12,
         "agency to stocking plan": 1
@@ -55,41 +55,19 @@
           "offut-lake-resort",
           "offutt-lake-wdfw-public-ramp-bank"
         ],
-        "reason": "Black Lake used the same ID for a different fish-plant query. The Black Lake record was removed and its events cite black-launch-plants."
+        "reason": "Black Lake used the same ID, paid-lake-stocking, for a statewide query of waters named Black. That record stays on the five Black Lake accesses, retitled \"WDFW fish plant records: waters named Black (statewide)\", because data/research-refresh-2026-12-12.json cites it. The Black Lake review and events cite black-launch-plants, the Thurston County query."
       },
       "duplicatePlanRecordsMerged": [
-        {
-          "keep": "black-launch-plan",
-          "removed": "wa-annual-plan-2026-rechecked-20261101",
-          "accessIds": [
-            "black-lake-thurston-wdfw-bank",
-            "black-lake-kenneydell-park-bank"
-          ]
-        },
-        {
-          "keep": "lawrence-plants-plan",
-          "removed": "wa-annual-plan-2026-rechecked-20261101",
-          "accessIds": [
-            "lake-lawrence-wdfw-west-ramp-bank",
-            "lake-lawrence-county-shore"
-          ]
-        },
-        {
-          "keep": "wa-plan-scope-20261101",
-          "removed": "wa-annual-plan-2026-rechecked-20261101",
-          "accessIds": [
-            "deep-lake-millersylvania-bank"
-          ]
-        },
         {
           "keep": "wa-2026-plan",
           "removed": "wa-plan-scope-20261101",
           "accessIds": [
             "carlisle-lake-onalaska"
-          ]
+          ],
+          "basis": "Both records were on main."
         }
       ],
-      "mergeRule": "The ID cited by earlier records is kept, with the current title, kind stocking plan, the later checkedAt, and the per-water plan text.",
+      "mergeRule": "The ID cited by earlier records is kept, with the current title, kind stocking plan, the later checkedAt, and both plan descriptions.",
       "duplicatePlanRecordsKept": [
         {
           "accessIds": [
@@ -101,9 +79,102 @@
           ],
           "reason": "Both IDs are cited by earlier ledgers for Wallace Pond."
         }
-      ]
+      ],
+      "dashTitlesReplaced": 88,
+      "kindsConfirmed": "The 12 ODFW Willamette Zone fishing report records point to a page whose weekly table lists planned stocking by week (the week of December 21, 2026 on December 21) and which says trout stocking is scheduled from December through March. The Deep Lake record points to the annual plan. All 13 kinds stay.",
+      "sourceDatesUpdated": 35,
+      "sourceDateRule": "checkedAt moved to 2026-12-21 only on records whose URL was retrieved that day: the annual plan, nine water-specific fish plant queries, and the archived April 23 and June 11 ODFW reports. The count covers records that also exist on main; offutt-lake-plants and the new plan records carry the same date.",
+      "existingPlanRecordsUpdated": [
+        {
+          "id": "black-launch-plan",
+          "accessIds": [
+            "black-lake-thurston-wdfw-bank",
+            "black-lake-kenneydell-park-bank"
+          ]
+        },
+        {
+          "id": "lawrence-plants-plan",
+          "accessIds": [
+            "lake-lawrence-wdfw-west-ramp-bank",
+            "lake-lawrence-county-shore"
+          ]
+        },
+        {
+          "id": "wa-plan-scope-20261101",
+          "accessIds": [
+            "deep-lake-millersylvania-bank"
+          ]
+        }
+      ],
+      "existingPlanRecordsRule": "Each of these accesses had one plan record on main. It now carries the current title, kind stocking plan, checkedAt 2026-12-21, and this water's allocations, and the new plan rows cite it."
     },
-    "publication": "Not published. The changes are on a branch with the Stocking display change."
+    "publication": "Not published. The changes are on a branch with the Stocking display change.",
+    "reviewDateRule": "The 18 Thurston accesses swept against the annual plan and the fish plant data, and the 6 Oregon accesses whose confirmed April 13 week changed from the reread April 23 report, have stocking checkedAt 2026-12-21 and nextReviewAt 2026-12-28.",
+    "reviewBacklog": {
+      "command": "node --experimental-strip-types scripts/check-review-backlog.ts --kinds stocking",
+      "ranAt": "2026-12-21",
+      "exitCode": 1,
+      "reads": "production /api/corpus and /api/availability, so it lists dates as published before this branch deploys",
+      "stockingDue": 47,
+      "stockingUndated": 0,
+      "clearedByThisBranch": [
+        "black-lake-grocery",
+        "black-lake-kenneydell-park-bank",
+        "black-lake-thurston-wdfw-bank",
+        "columbus-park",
+        "deep-lake-millersylvania-bank",
+        "lake-lawrence-county-shore",
+        "lake-lawrence-wdfw-west-ramp-bank",
+        "longs-pond-woodland-fishing-dock",
+        "saint-clair-lake-wdfw-bank",
+        "saint-clair-lake-wdfw-east-bank",
+        "salmon-shores"
+      ],
+      "stillDueAfterThisBranch": [
+        "blue-lake-regional-park",
+        "or-turner-bank",
+        "or-walter-bank",
+        "sheridan-pond-south-bank",
+        "battle-ground-lake",
+        "benson-lake-west-bank",
+        "foster-reservoir-lewis-creek-bank",
+        "foster-reservoir-sunnyside-bank",
+        "freeway-lakes-east-park-bank",
+        "goose-lake-skamania-day-use-bank",
+        "horseshoe-lake-woodland",
+        "klineline-pond",
+        "kress-lake",
+        "lacamas-lake-heritage-park",
+        "lacamas-leadbetter-launch-bank",
+        "lake-sacajawea-longview",
+        "little-ash-lake-shore",
+        "riffe-lake-north-shore",
+        "riffe-lake-taidnapam-fishing-bridge",
+        "riffe-lake-taidnapam-north-fishing-trail",
+        "riffe-mossyrock-park-bank",
+        "rowland-lake-north-bank",
+        "skookumchuck-schaefer-county-park-bank",
+        "spearfish-lake-southwest-bank",
+        "summit-lake-thurston-wdfw-bank",
+        "vancouver-lake-flushing-channel-shore",
+        "vancouver-lake-regional-park-bank",
+        "vancouver-lake-wdfw-south-bank",
+        "wallace-pond-ray-road-north-pier",
+        "wallace-pond-toledo",
+        "waverly-lake-park-bank",
+        "chambers-lake-chehalis-western-bank",
+        "brooks-slough-refuge-pump-pond",
+        "coldwater-lake-designated-shore",
+        "rowland-lake-south-highway-bank",
+        "timber-linn-lake-north-bank"
+      ],
+      "note": "The remaining records were outside this update's scope and stay open work for the next stocking run. The full check without --kinds also exited 1, listing 362 due and 16 undated availability records, 240 old status summaries, 97 due water-quality records, and 145 unapplied proposal records."
+    },
+    "visitorWording": {
+      "fieldsRewritten": 158,
+      "rule": "Visitor-facing spot text no longer refers to this record, this entry, or this listing. Research log lines are dated history and keep their wording. References to an agency record, such as OHA's Foster Lake record, stay.",
+      "dranoRuleCheck": "WAC 220-312-030 opens Drano Lake salmon March 16 through December 31. The prospects rationale now says salmon cannot be kept in January, February, or the first half of March. The stored retention notes describe only the October and November rules; the WAC also lists a Wednesday closure from the second Wednesday in April through June 30 and a hatchery steelhead limit of 2 from January 1 through March 15. Those notes were left for the next prospects review."
+    }
   },
   "reachAndIdentityChecks": [
     "Thurston County fish plant data release locations were matched to stored waters by name: BLACK LK, LK LAWRENCE, DEEP LK, OFFUTT LK, HICKS LK, LONGS PD, LONG LK, LK ST CLAIR, PATTISON LK, WARD LK, and SUMMIT LK, each with (THUR). LONGS PD and LONG LK stay separate waters.",
@@ -127,7 +198,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-12",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -171,7 +242,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-12",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -214,7 +285,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-12",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -240,7 +311,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -302,7 +373,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -336,7 +407,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-12",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -388,7 +459,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -432,7 +503,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-12",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -493,7 +564,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -518,7 +589,7 @@
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
       "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "planRowsAdded": [
@@ -551,11 +622,11 @@
       ],
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
-      "updatedCheckedAt": "2026-12-16",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
-      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\". Review dates are unchanged because the other sources were not swept."
+      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\"."
     },
     {
       "state": "OR",
@@ -566,11 +637,11 @@
       ],
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
-      "updatedCheckedAt": "2026-12-16",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
-      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\". Review dates are unchanged because the other sources were not swept."
+      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\"."
     },
     {
       "state": "OR",
@@ -580,11 +651,11 @@
       ],
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
-      "updatedCheckedAt": "2026-12-16",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
-      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\". Review dates are unchanged because the other sources were not swept."
+      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\"."
     },
     {
       "state": "OR",
@@ -595,11 +666,11 @@
       ],
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
-      "updatedCheckedAt": "2026-12-16",
-      "updatedNextReviewAt": "2026-12-24",
+      "updatedCheckedAt": "2026-12-21",
+      "updatedNextReviewAt": "2026-12-28",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
-      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\". Review dates are unchanged because the other sources were not swept."
+      "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\"."
     },
     {
       "state": "OR",
@@ -681,7 +752,44 @@
         ],
         "reason": "The June 11 report supports only a May start."
       }
-    ]
+    ],
+    "prospectsReview": {
+      "rule": "METHODOLOGY stocking step 7. A passed, uncanceled plan window counts as delivered. A monthly profile or a dated seasonalOverride changes only when the delivery changes likely bank prospects in the current or coming months. scores.seasonalProspects stays null.",
+      "judgments": [
+        {
+          "waterbody": "Offutt Lake (Thurston)",
+          "accessIds": [
+            "offut-lake-resort",
+            "offutt-lake-wdfw-public-ramp-bank"
+          ],
+          "assumed": "10,000 put, grow and take rainbow trout, October 2026",
+          "decision": "unchanged",
+          "reason": "Put, grow and take fish are young fish that do not add keepers this winter. Both accesses are inactive and keep all-unknown monthly profiles."
+        },
+        {
+          "waterbody": "Lake St. Clair",
+          "accessIds": [
+            "saint-clair-lake-wdfw-bank",
+            "saint-clair-lake-wdfw-east-bank"
+          ],
+          "assumed": "jumbo rainbow trout, October 2026, part of 1,200 split with April; 700 jumbo cutthroat, November 2026",
+          "decision": "unchanged",
+          "reason": "The fish plant data through December 4 records no release of 1 lb fish at LK ST CLAIR (THUR) in October or November; the November 24 release was 713 rainbow at 1.5 fish per pound. With no recorded jumbo release and no split for the October window, the windows do not support raising the west bank's December score of 5 or January score of 5. The east bank is inactive with an all-unknown profile."
+        },
+        {
+          "waterbody": "Lake Lawrence (Thurston)",
+          "accessIds": [
+            "lake-lawrence-wdfw-west-ramp-bank",
+            "lake-lawrence-county-shore"
+          ],
+          "assumed": "jumbo rainbow trout, March 2026, part of 1,300 split with November",
+          "decision": "unchanged",
+          "reason": "A March window nine months back does not bear on December or the coming months. The west ramp keeps its December score of 5 after its override ended December 20. The county shore is inactive with an all-unknown profile."
+        }
+      ],
+      "profilesChanged": 0,
+      "overridesAdded": 0
+    }
   },
   "sourceRequestScope": "Anonymous public HTTPS requests on December 21, 2026",
   "sourceRequests": {
@@ -726,6 +834,103 @@
       "error": null,
       "sourceClass": "ODFW recreation report archive",
       "contribution": "Says regular trout stockings began in May. It gives no day, size, or count."
+    },
+    "wa-plants-deep-lake-millersylvania-bank": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27DEEP+LK+%28THUR%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 98,
+      "contribution": "98 rows at Deep Lake (Thurston County), newest 2026-11-10. Every 2026 release is stored."
+    },
+    "wa-plants-offut-lake-resort": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25OFFUTT%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 6,
+      "contribution": "6 rows at Offutt Lake (Thurston), newest 2026-11-23. Every 2026 release is stored."
+    },
+    "wa-plants-black-lake-thurston-wdfw-bank": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 4,
+      "contribution": "4 rows at Black Lake (Thurston), newest 2026-11-23. Every 2026 release is stored."
+    },
+    "wa-plants-hicks-lake-wdfw-bank": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25HICKS%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 3,
+      "contribution": "3 rows at Hicks Lake, newest 2026-04-21. Every 2026 release is stored."
+    },
+    "wa-plants-ward-lake-wdfw-bank": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25WARD%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 13,
+      "contribution": "4 rows at Ward Lake, newest 2026-11-24. Every 2026 release is stored."
+    },
+    "wa-plants-long-lake-thurston-wdfw-bank": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25LONG%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 24,
+      "contribution": "6 rows at Long Lake, newest 2026-11-23. Every 2026 release is stored."
+    },
+    "wa-plants-saint-clair-lake-wdfw-bank": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25CLAIR%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 12,
+      "contribution": "12 rows at Lake St. Clair, newest 2026-11-24. Every 2026 release is stored."
+    },
+    "wa-plants-pattison-lake-wdfw-bank": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25PATTISON%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 4,
+      "contribution": "4 rows at Pattison Lake, newest 2026-04-24. Every 2026 release is stored."
+    },
+    "wa-plants-lake-lawrence-wdfw-west-ramp-bank": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25LAWRENCE%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "WDFW Fish Plants API (Socrata)",
+      "rows": 6,
+      "contribution": "6 rows at Lake Lawrence (Thurston), newest 2026-11-23. Every 2026 release is stored."
+    },
+    "or-willamette-zone": {
+      "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "ODFW recreation report",
+      "contribution": "Lists stocking by week, including the week of December 21, 2026, and says minimal trout stocking is scheduled from December through March. Confirms the stocking schedule kind on the 12 records that cite it."
+    },
+    "wa-wac-220-312-030": {
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+      "retrievedAt": "2026-12-21",
+      "status": 200,
+      "error": null,
+      "sourceClass": "Washington Administrative Code",
+      "contribution": "Drano Lake section: salmon and steelhead open March 16 through December 31; hatchery steelhead as game fish January 1 through March 15; weekly and night closures."
     }
   },
   "failedSourceAttempts": [],

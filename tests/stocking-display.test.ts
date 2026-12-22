@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import type {StockingEvent,StockingReview} from '../lib/stocking.ts';
 import type {Source,Spot} from '../lib/model.ts';
-import {stockingSize} from '../lib/stocking-view.ts';
+import {DEFAULT_STOCKING,stockingSize,stockingSummary} from '../lib/stocking-view.ts';
 import {ASSUMED_MARKER,NONE_CONFIRMED_TEXT,NONE_ANNOUNCED_TEXT,NO_SCHEDULE_TEXT,eventEnd,stockingDisplay,stockingAgeText,stockingAgeRangeText,stockingDateText,stockingSizeWords,stockingSourceLinks,stockingWaterContext,stockingPlanCancelled,stockingIsPlanSource,stockingOfficeLabel,PRIVATE_HEADING,YOUNG_LINE_YEARS,stockingWrapText,stockingAssumedPlans,stockingMonthAgeText,type StockingDisplay,type StockingDisplayRow} from '../lib/stocking-display.ts';
 
 const spots=(JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[]).filter(spot=>spot.stocking);
@@ -51,7 +51,7 @@ for(const today of TODAYS){
    assert.deepEqual(undefinedPaths(d),[],where+': undefined value');
    if(!d.cards){
     assert.ok(d.heading,where+': status without a heading');
-    assert.equal(d.lastCatchable,'none-confirmed');assert.equal(d.planned,null);assert.equal(d.youngLine,null);assert.equal(d.earlierDeliveries.length+d.laterPlans.length,0);
+    assert.equal(d.lastCatchable,'none-confirmed');assert.equal(d.planned,null);assert.equal(d.youngLine,null);assert.equal(d.otherDeliveries.length+d.laterPlans.length,0);
     checked++;continue;
    }
    if(d.lastCatchable===null)assert.equal(r.status,'no-record',where+': headline box dropped outside no-record');
@@ -71,7 +71,7 @@ for(const today of TODAYS){
     assert.ok(d.planned.end>=today,where+': past window shown as planned');
     if(d.planned.inProgress)assert.match(d.planned.dateText,/^Now through /);else checkPrecision(d.planned,r.events,where+' planned');
    }
-   for(const w of d.earlierDeliveries){checkRows(w.rows,where+' earlier');checkPrecision(w,r.events,where+' earlier');assert.ok(w.ageText,where+': earlier delivery without an age');}
+   for(const w of d.otherDeliveries){checkRows(w.rows,where+' earlier');checkPrecision(w,r.events,where+' earlier');assert.ok(w.ageText,where+': earlier delivery without an age');}
    for(const w of d.laterPlans){checkRows(w.rows,where+' later');checkPrecision(w,r.events,where+' later');assert.ok(w.start>today,where+': later plan not in the future');}
    assert.doesNotMatch(JSON.stringify(d),/no delivery reported|missed|planned date|Also:|young fish only/i,where);
    checked++;
@@ -94,11 +94,11 @@ test('coverage needs the same species inside the window',()=>{
  const plan=event({date:'2026-11-02',through:'2026-11-27',status:'scheduled',quantity:null,size:'catchable rainbow'});
  const trout=stockingDisplay(review([event({date:'2026-11-19',species:'rainbow'}),plan]),'2026-12-21');
  assert.equal(head(trout).assumed,false);
- assert.equal(trout.earlierDeliveries.length,0,'a covered plan is not also an assumed delivery');
+ assert.equal(trout.otherDeliveries.length,0,'a covered plan is not also an assumed delivery');
  const catfish=stockingDisplay(review([event({date:'2026-11-19',species:'channel catfish',size:'adult'}),plan]),'2026-12-21');
  // A catfish release does not cover a trout plan, so the plan still counts as delivered. The catfish, recorded after the window opened, leads.
  assert.equal(head(catfish).assumed,false);
- assert.deepEqual(catfish.earlierDeliveries.map(w=>[w.dateText,w.assumed]),[['Nov 2 to 27, 2026',true]]);
+ assert.deepEqual(catfish.otherDeliveries.map(w=>[w.dateText,w.assumed]),[['Nov 2 to 27, 2026',true]]);
 });
 
 test('a cancelled or diverted plan never counts as delivered, but a negated note does not cancel',()=>{
@@ -110,7 +110,7 @@ test('a cancelled or diverted plan never counts as delivered, but a negated note
  for(const notes of ['ODFW cancelled this stocking.','Fish were diverted to Henry Hagg Lake.']){
   const d=stockingDisplay(review([event({date:'2026-12-07',through:'2026-12-11',status:'scheduled',notes})],'schedule-only'),'2026-12-21');
   assert.equal(d.lastCatchable,'none-confirmed',notes);
-  assert.equal(d.earlierDeliveries.length,0,notes);
+  assert.equal(d.otherDeliveries.length,0,notes);
  }
 });
 
@@ -136,11 +136,11 @@ test('a running window stays in Next planned even when a same-species delivery f
 test('the headline is the last catchable delivery; a newer unknown-size delivery yields to it',()=>{
  const d=stockingDisplay(review([event({date:'2026-05-15'}),event({date:'2026-06-01',species:'trout',size:null,lifeStage:undefined,quantity:null})]),'2026-12-21');
  assert.equal(head(d).dateText,'May 15, 2026');
- assert.deepEqual(d.earlierDeliveries.map(w=>w.dateText),['Jun 1, 2026']);
- assert.equal(d.earlierDeliveries[0].rows[0].detail,'size not stated \u00b7 count not reported');
+ assert.deepEqual(d.otherDeliveries.map(w=>w.dateText),['Jun 1, 2026']);
+ assert.equal(d.otherDeliveries[0].rows[0].detail,'size not stated \u00b7 count not reported');
 });
 
-test('young deliveries from the headline on list each date with its own count, and leave Earlier deliveries',()=>{
+test('young deliveries from the headline on list each date with its own count, and leave Other deliveries',()=>{
  const d=stockingDisplay(review([
   event({date:'2026-05-15',fishPerPound:2.5,lifeStage:'Legals'}),
   fry({date:'2026-05-18',quantity:124200}),
@@ -155,25 +155,25 @@ test('young deliveries from the headline on list each date with its own count, a
  assert.equal(stockingDisplay(summit.stocking!,'2026-12-21',contextOf(summit)).youngLine,'Young fish: 203,950\u00a0kokanee\u00a0fry\u00a0on\u00a0May\u00a018 and 20,250\u00a0on\u00a0Oct\u00a014,\u00a02026');
  const pgt=stockingDisplay(review([event({date:'2026-05-15'}),event({date:'2026-10-14',quantity:10000,size:'put, grow and take',lifeStage:undefined})]),'2026-12-21');
  assert.equal(pgt.youngLine,'Young fish: 10,000 rainbow trout (put, grow and take), Oct 14, 2026','put, grow and take shows in parentheses');
- assert.deepEqual(d.earlierDeliveries.map(w=>w.dateText),['Mar 1, 2026'],'only the young delivery before the headline stays listed');
+ assert.deepEqual(d.otherDeliveries.map(w=>w.dateText),['Mar 1, 2026'],'only the young delivery before the headline stays listed');
  const sameDay=stockingDisplay(review([event({date:'2026-05-15',quantity:900}),event({date:'2026-05-15',species:'cutthroat',quantity:4000,size:null,fishPerPound:300,lifeStage:'Fry'})]),'2026-12-21');
  assert.deepEqual(head(sameDay).rows.map(row=>row.label),['900 rainbow trout']);
  assert.equal(sameDay.youngLine,'Young fish: 4,000 cutthroat fry, May 15, 2026');
- assert.equal(sameDay.earlierDeliveries.length,0);
+ assert.equal(sameDay.otherDeliveries.length,0);
 });
 
 test('with no catchable delivery the young-fish line shows the newest only, and a no-record spot drops the empty box',()=>{
  const d=stockingDisplay(review([smolt({date:'2025-05-07'}),smolt({date:'2024-05-01',quantity:20000})],'no-record'),'2026-12-21',{state:'WA'});
  assert.equal(d.lastCatchable,null);
  assert.equal(d.youngLine,'Young fish: 25,500 steelhead smolts, May 7, 2025');
- assert.deepEqual(d.earlierDeliveries.map(w=>w.dateText),['May 1, 2024']);
+ assert.deepEqual(d.otherDeliveries.map(w=>w.dateText),['May 1, 2024']);
  assert.equal(d.heading,'No 2026 stocking found \u00b7 WDFW');
  assert.equal(d.planned,'no-schedule');
  assert.equal(stockingDisplay(review([smolt({date:'2014-05-07'})]),'2026-12-21').lastCatchable,'none-confirmed','other statuses keep the box');
  const twoKinds=stockingDisplay(review([smolt({date:'2026-11-09',species:'steelhead',quantity:28900,lifeStage:'Yearling',fishPerPound:9}),smolt({date:'2026-11-09',quantity:11960,lifeStage:'Fingerling',fishPerPound:90})],'confirmed-record'),'2026-12-21');
  assert.equal(twoKinds.youngLine,'Young fish: 28,900 steelhead yearlings and 11,960 steelhead fingerlings, Nov 9, 2026');
  const single=stockingDisplay(review([smolt({date:'2025-05-07'})],'no-record'),'2026-12-21',{state:'WA'});
- assert.equal(single.earlierDeliveries.length,0,'the one young delivery is not listed twice');
+ assert.equal(single.otherDeliveries.length,0,'the one young delivery is not listed twice');
 });
 
 test('a yearling at catchable weight is catchable; light yearlings stay young',()=>{
@@ -191,14 +191,14 @@ test('put, grow and take fish are young',()=>{
  for(const size of ['put, grow and take','Put, Grow & Take','put grow and take'])assert.equal(stockingSize(event({size,lifeStage:undefined})),'young',size);
  for(const id of ['offut-lake-resort','offutt-lake-wdfw-public-ramp-bank']){
   const spot=spots.find(s=>s.id===id)!;
-  const october=stockingDisplay(spot.stocking!,'2026-12-21',contextOf(spot)).earlierDeliveries.find(w=>w.dateText==='October 2026')!;
+  const october=stockingDisplay(spot.stocking!,'2026-12-21',contextOf(spot)).otherDeliveries.find(w=>w.dateText==='October 2026')!;
   assert.deepEqual(october.rows.map(row=>[row.label,row.detail,row.sizeClass]),[['10,000 rainbow trout','put, grow and take','young']],id);
  }
 });
 
-test('a comma blocks a stated weight: "1,015 lb total" is not read as 15 lb',()=>{
- assert.equal(stockingSize(event({size:'1,015 lb total',lifeStage:undefined})),'unknown');
- assert.equal(stockingSize(event({size:'15 lb total',lifeStage:undefined})),'catchable','a bare 15 lb still reads as a weight');
+test('a total weight is not a weight per fish',()=>{
+ for(const size of ['15 lb total','1,015 lb total','Total 2 pounds'])assert.equal(stockingSize(event({size,lifeStage:undefined})),'unknown',size);
+ assert.equal(stockingSize(event({size:'15 lb',lifeStage:undefined})),'catchable');
 });
 
 test('office lists show each office on its own rows, never summed and never as alternatives',()=>{
@@ -218,7 +218,7 @@ test('office lists show each office on its own rows, never summed and never as a
  assert.equal(stockingOfficeLabel('','OR'),'Listed by ODFW');
  assert.equal(stockingOfficeLabel('N Willamette Watershed District','OR'),'Listed by ODFW N Willamette Watershed District');
  const hagg=spots.find(s=>s.id==='hagg-lake-sain-creek')!;
- const labels=stockingDisplay(hagg.stocking!,'2026-12-21',contextOf(hagg)).earlierDeliveries.flatMap(w=>w.rows.map(row=>row.office)).filter(Boolean);
+ const labels=stockingDisplay(hagg.stocking!,'2026-12-21',contextOf(hagg)).otherDeliveries.flatMap(w=>w.rows.map(row=>row.office)).filter(Boolean);
  assert.deepEqual([...new Set(labels)],['Listed by ODFW N Willamette Watershed District','Listed by ODFW Clackamas']);
  assert.doesNotMatch(JSON.stringify(d),/one of|\bor\b|4,050/i);
  const one=stockingDisplay(review([plan(2100,'legal-size','Clackamas office row.'),plan(550,'trophy','Clackamas office row.')],'schedule-only'),'2026-12-21');
@@ -232,7 +232,7 @@ test('private-managed and unavailable spots show only the status line',()=>{
   assert.equal(d.heading,status==='private-managed'?'Privately stocked \u00b7 no public dates':'Stocking records unavailable');
   assert.equal(d.planned,null);
   assert.equal(d.youngLine,null);
-  assert.equal(d.earlierDeliveries.length,0);
+  assert.equal(d.otherDeliveries.length,0);
  }
 });
 
@@ -244,11 +244,13 @@ test('Next planned reads None announced with a plan source and No schedule publi
  assert.equal(stockingDisplay(review([],'discontinued'),'2026-12-21',{state:'OR'}).planned,null);
 });
 
-test('source links keep one link per URL with the shortest non-bookkeeping title',()=>{
+test('source links keep one link per page, preferring a title that names the water and else the first',()=>{
  const source=(id:string,title:string,url:string):Source=>({id,kind:'agency',title,url,checkedAt:'2026-12-01',supports:''});
  const r={...review([]),sourceIds:['a','b','c','d']};
- const links=stockingSourceLinks(r,[source('a','WDFW Fish Plants: Silver Lake (Cowlitz County)','https://x/1'),source('b','WDFW Fish Plants','https://x/1'),source('c','WDFW Fish Plants cross-check','https://x/1'),source('d','Fish plants regional query','https://x/2')]);
- assert.deepEqual(links,[{url:'https://x/1',title:'WDFW Fish Plants',bookkeepingOnly:false},{url:'https://x/2',title:'Fish plants regional query',bookkeepingOnly:true}]);
+ const links=stockingSourceLinks(r,[source('a','WDFW Fish Plants cross-check','https://x/1'),source('b','WDFW Fish Plants: Silver Lake','https://x/1'),source('c','WDFW Fish Plants','https://x/1'),source('d','Fish plants regional query','https://x/2')]);
+ assert.deepEqual(links,[{url:'https://x/1',title:'WDFW Fish Plants: Silver Lake',bookkeepingOnly:false},{url:'https://x/2',title:'Fish plants regional query',bookkeepingOnly:true}]);
+ const water={...review([]),waterbody:'Mill Pond',sourceIds:['a','b']};
+ assert.deepEqual(stockingSourceLinks(water,[source('a','ODFW schedule','https://x/s?view=water'),source('b','ODFW schedule for Mill Pond','https://x/s?view=printable')]).map(link=>link.url),['https://x/s?view=printable']);
 });
 
 test('one access citing the schedule and its printable copy shows only the first',()=>{
@@ -283,20 +285,15 @@ test('source links checked against the raw cited titles and URLs',()=>{
   const links=stockingSourceLinks(spot.stocking!,spot.sources);
   const shown=links.map(link=>plain(link.title));
   assert.equal(new Set(shown).size,shown.length,spot.id+': a title shows twice: '+shown.join(' | '));
+  assert.equal(new Set(links.map(link=>page(link.url))).size,links.length,spot.id+': one page links twice');
   for(const link of links)assert.ok(cited.some(source=>source.url===link.url&&source.title===link.title),spot.id+': a link that no cited source has: '+link.title);
-  // Every cited URL keeps a link, unless another link carries the same title or a water-specific link covers its page.
-  for(const source of cited){
-   const kept=links.some(link=>link.url===source.url)||shown.includes(plain(source.title))
-    ||(!names(source.title)&&links.some(link=>names(link.title)&&page(link.url)===page(source.url)));
-   assert.ok(kept,spot.id+': lost '+source.title);
-  }
-  // A URL cited under a title that names the water shows that kind of title.
+  // Every cited page keeps a link, unless another link carries the same title.
+  for(const source of cited)assert.ok(links.some(link=>page(link.url)===page(source.url))||shown.includes(plain(source.title)),spot.id+': lost '+source.title);
+  // A page cited under a title that names the water shows that kind of title.
   for(const source of cited.filter(source=>names(source.title))){
-   const link=links.find(link=>link.url===source.url);
+   const link=links.find(link=>page(link.url)===page(source.url));
    if(link)assert.ok(names(link.title),spot.id+': '+source.url+' shows the general title '+link.title);
   }
-  // No general link shares a page with a water-specific link.
-  for(const link of links)if(!names(link.title))assert.ok(!links.some(other=>names(other.title)&&page(other.url)===page(link.url)),spot.id+': '+link.title);
  }
 });
 
@@ -314,14 +311,14 @@ test('the Young fish line shows only for young fish delivered within the last th
  assert.equal(YOUNG_LINE_YEARS,3);
  const old=stockingDisplay(review([smolt({date:'2014-05-07'})],'no-record'),'2026-12-21');
  assert.equal(old.youngLine,null);
- assert.deepEqual(old.earlierDeliveries.map(w=>w.dateText),['May 7, 2014'],'old young fish stay in Earlier deliveries');
+ assert.deepEqual(old.otherDeliveries.map(w=>w.dateText),['May 7, 2014'],'old young fish stay in Other deliveries');
  const edge=stockingDisplay(review([smolt({date:'2023-12-21'})],'no-record'),'2026-12-21');
  assert.match(edge.youngLine??'',/^Young fish: 25,500 steelhead smolts, Dec 21, 2023$/);
  for(const id of ['drano-lake-hatchery-road-bank','drano-county-launch-shore']){
   const spot=spots.find(s=>s.id===id)!;
   const d=stockingDisplay(spot.stocking!,'2026-12-21',contextOf(spot));
   assert.equal(d.youngLine,null,id);
-  assert.ok(d.earlierDeliveries.some(w=>w.dateText==='May 7, 2014'),id+': the 2014 smolts move to Earlier deliveries');
+  assert.ok(d.otherDeliveries.some(w=>w.dateText==='May 7, 2014'),id+': the 2014 smolts move to Other deliveries');
  }
 });
 
@@ -448,8 +445,8 @@ test('a recorded catchable delivery on or after a passed plan window starts take
  const d=stockingDisplay(review([event({date:'2026-11-24',quantity:713}),event({date:'2026-11-01',through:'2026-11-30',status:'scheduled',species:'coastal cutthroat trout',quantity:700,size:'jumbo, at least 1 lb'})]),'2026-12-21');
  assert.equal(head(d).dateText,'Nov 24, 2026');
  assert.equal(head(d).assumed,false);
- assert.equal(d.earlierDeliveries[0].dateText,'November 2026');
- assert.equal(d.earlierDeliveries[0].assumed,true);
+ assert.equal(d.otherDeliveries[0].dateText,'November 2026');
+ assert.equal(d.otherDeliveries[0].assumed,true);
  const before=stockingDisplay(review([event({date:'2026-10-30',quantity:713}),event({date:'2026-11-01',through:'2026-11-30',status:'scheduled',quantity:700,size:'jumbo, at least 1 lb'})]),'2026-12-21');
  assert.equal(head(before).assumed,true,'a delivery before the window starts does not outrank it');
  for(const id of ['saint-clair-lake-wdfw-bank','saint-clair-lake-wdfw-east-bank']){
@@ -457,7 +454,7 @@ test('a recorded catchable delivery on or after a passed plan window starts take
   const st=stockingDisplay(spot.stocking!,'2026-12-21',contextOf(spot));
   assert.equal(head(st).dateText,'Nov 24, 2026',id);
   assert.deepEqual(head(st).rows.map(row=>row.label),['713 rainbow trout'],id);
-  const cutthroat=st.earlierDeliveries.find(w=>w.dateText==='November 2026')!;
+  const cutthroat=st.otherDeliveries.find(w=>w.dateText==='November 2026')!;
   assert.equal(cutthroat.assumed,true,id);
   assert.equal(cutthroat.ageText,'last month',id);
   assert.deepEqual(cutthroat.rows.map(row=>[row.label,row.detail]),[['700 coastal cutthroat trout','jumbo (at least 1 lb)']],id);
@@ -491,5 +488,47 @@ test('wrapping keeps a date, a weight, and "on" with the word after them',()=>{
  assert.equal(stockingWrapText('20 kokanee on May 18, 2026, 1 lb'),'20 kokanee on\u00a0May\u00a018,\u00a02026, 1\u00a0lb');
 });
 test('a planned size stored on a confirmed delivery reads as the scheduled size',()=>{
- assert.equal(stockingSizeWords('legal-size, as scheduled'),'legal-size (scheduled size)');
+ assert.equal(stockingSizeWords('legal-size, as scheduled'),'legal-size');
+});
+
+test('a range of months that reaches the current month never reads "0 to"',()=>{
+ assert.equal(stockingMonthAgeText('2026-11-01','2026-12-31','2026-12-21'),'last month to this month');
+ assert.equal(stockingMonthAgeText('2026-09-01','2026-12-31','2026-12-21'),'3 months ago to this month');
+ for(const today of ['2026-04-20','2026-11-15','2026-12-21','2027-06-01'])for(const spot of spots){
+  const d=stockingDisplay(spot.stocking!,today,contextOf(spot));
+  assert.doesNotMatch(JSON.stringify(d),/\b0 to 1 months/,spot.id+' @ '+today);
+ }
+});
+
+test('only an active status counts a passed plan as delivered',()=>{
+ const plan=event({date:'2026-12-07',through:'2026-12-11',status:'scheduled'});
+ for(const status of ['confirmed-record','schedule-only'] as const)assert.deepEqual(stockingAssumedPlans(review([plan],status),'2026-12-21'),[plan],status);
+ for(const status of ['discontinued','no-record','private-managed','unavailable'] as const)assert.deepEqual(stockingAssumedPlans(review([plan],status),'2026-12-21'),[],status);
+ const ended=stockingDisplay(review([plan],'discontinued'),'2026-12-21');
+ assert.equal(ended.lastCatchable,'none-confirmed');
+ assert.equal(stockingSummary(review([plan],'discontinued'),DEFAULT_STOCKING,'2026-12-21').latest.length,0);
+});
+
+test('assumed plans are computed once per review and day',()=>{
+ const r=review([event({date:'2026-12-07',through:'2026-12-11',status:'scheduled'})],'schedule-only');
+ const first=stockingAssumedPlans(r,'2026-12-21');
+ assert.equal(stockingAssumedPlans(r,'2026-12-21'),first);
+ assert.deepEqual(stockingAssumedPlans(r,'2026-12-08'),[],'another day is computed on its own');
+});
+
+test('the panel headline and the Stocking list latest delivery agree for every stocked access',()=>{
+ const pick=(w:{dateText:string;ageText:string;assumed:boolean;start:string;end:string}|null)=>w&&[w.start,w.end,w.dateText,w.ageText,w.assumed];
+ for(const today of ['2026-04-20','2026-06-15','2026-11-15','2026-12-21','2027-03-10','2027-06-01']){
+  let compared=0;
+  for(const spot of spots){
+   const r=spot.stocking!, d=stockingDisplay(r,today,contextOf(spot));
+   // These spots show a status line and no delivery in the panel.
+   if(!d.cards)continue;
+   const headline=d.lastCatchable&&d.lastCatchable!=='none-confirmed'?d.lastCatchable:null;
+   const list=stockingSummary(r,DEFAULT_STOCKING,today,spot.state).delivery;
+   assert.deepEqual(pick(list),pick(headline),spot.id+' @ '+today);
+   if(headline)compared++;
+  }
+  assert.ok(compared>50,today);
+ }
 });

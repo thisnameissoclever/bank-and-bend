@@ -11,9 +11,13 @@ verified_at: 8550fd2
 
 # Stocking view
 
-The Stocking tab uses the same filtered locations as its map. The score circle shows overall fit. Its green flag shows the age of an exact-day delivery, or the reported month or date range when a confirmed delivery's day is unknown. The flag shows “Planned” when the filters match only current or upcoming stocking plans.
+The Stocking tab uses the same filtered locations as its map. The score circle shows overall fit.
 
-A passed plan counts as a delivery on its window's last day, under the conditions in [Stocking](STOCKING.md#evidence-and-fields). The card and map count its age from that day. A plan for whole months shows the months instead. The card marks the delivery “scheduled” in place of “Confirmed”, and marks a previous delivery the same way. When a passed plan and a recorded delivery compete for the latest one, a delivery recorded on or after the plan window's first day comes first.
+A card leads with the age of the latest delivery, then its date, date range or month, using the same words as the detail panel. Its fish rows also match the panel.
+
+The green map flag shows the same age in short form, such as “11d”, “8mo”, “2y”, “10-14d” or “this mo”. It shows “Planned” when the filters match only current or upcoming stocking plans.
+
+A passed plan counts as a delivery on its window's last day, under the conditions in [Stocking](STOCKING.md#evidence-and-fields). Only a review with a confirmed-record or schedule-only status counts one. The card shows the plan's window marked “scheduled” in place of “Confirmed”, and marks a previous delivery the same way. On the map the flag has a dashed border, the marker's title and accessible name end with “· scheduled”, and the legend reads “Dashed: scheduled”. The legend is hidden on narrow screens. When a passed plan and a recorded delivery compete for the latest one, a delivery recorded on or after the plan window's first day comes first.
 
 ## Inclusion and filters
 
@@ -25,7 +29,6 @@ Dates use Pacific calendar days. Same-day deliveries of different species or siz
 
 Any delivery that matches the size and species filters, recorded or a passed plan, can satisfy a lookback. For a reported delivery range, the last day counts for inclusion and recent sorting, including the cutoff day. A confirmed range is eligible on or after its last day, and the card and map still show the reported range or month. A passed plan is eligible from the day after its window ends.
 
-The list's footer reads “Passed plans count as stocked unless a source says otherwise.”
 
 ## Persistence
 

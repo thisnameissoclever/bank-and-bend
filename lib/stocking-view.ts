@@ -1,5 +1,5 @@
-import {stockingWindowLabel,type StockingEvent,type StockingReview} from './stocking.ts';
-import {eventEnd,stockingAssumedPlans,stockingDateText,stockingMonthWindow} from './stocking-display.ts';
+import type {StockingEvent,StockingReview} from './stocking.ts';
+import {ASSUMED_MARKER,eventEnd,stockingAssumedPlans,stockingDelivery} from './stocking-display.ts';
 
 export type StockingSize='catchable'|'young'|'unknown';
 export type StockingOptions={days:number;sizes:StockingSize[];species:string[];sort:string};
@@ -26,6 +26,8 @@ export function stockingSpecies(species:string):string{
  * A figure over 20 lb is read as a total, not a fish, and a decimal such as "0.1 lb" is never read as "1 lb".
  */
 function statedWeight(text:string):boolean{
+ // "15 lb total" is the weight of a whole load.
+ if(/\btotal\b/.test(text))return false;
  for(const match of text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)[ -](?:lbs?|pounds?)\b/g)){
   const pounds=Number(match[1]);
   if(pounds>=1&&pounds<=20)return true;
@@ -52,31 +54,21 @@ function confirmedAge(event:StockingEvent,today:string):number|null{
  return stockingDaysAgo(event.through,today);
 }
 
-/** The date a delivery counts from. A passed plan counts from the last day of its window. */
-export const stockingDeliveryDate=(event:StockingEvent)=>event.status==='scheduled'?eventEnd(event):event.date;
-/** The window text for a delivery, or null when its day is shown instead. A passed month plan reads as its months. */
-export function stockingDeliveryWindow(event:StockingEvent,compact=false):string|null{
- if(event.status!=='scheduled'||!stockingMonthWindow(event))return stockingWindowLabel(event,compact);
- const end=eventEnd(event);
- if(!compact)return stockingDateText(event,end,true);
- const month=(date:string)=>new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',timeZone:'UTC'});
- return month(event.date)===month(end)?month(end):month(event.date)+'-'+month(end);
-}
 
 /** A historical delivery alone never qualifies a discontinued stocking program. */
 export function activelyStocked(review:StockingReview|undefined,today:string):boolean{
  if(!review||review.status==='discontinued')return false;
- if(stockingAssumedPlans(review.events,today).some(plan=>{const days=stockingDaysAgo(eventEnd(plan),today);return days!==null&&days<=365;}))return true;
+ if(stockingAssumedPlans(review,today).some(plan=>{const days=stockingDaysAgo(eventEnd(plan),today);return days!==null&&days<=365;}))return true;
  return review.events.some(event=>{
   if(event.quantity===0)return false;
   if(event.status==='confirmed'){const days=confirmedAge(event,today);return days!==null&&days<=365;}
   return (event.through??event.date)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
  });
 }
-export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string){
+export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string,state?:string){
  const events=(review?.events??[]).filter(e=>e.quantity!==0&&matchesEvent(e,options));
  // Passed plans are judged against every record, so a size or species filter never turns a covered plan into a delivery.
- const assumedPlans=new Set(stockingAssumedPlans(review?.events??[],today));
+ const assumedPlans=new Set(review?stockingAssumedPlans(review,today):[]);
  // As in the panel, a passed plan ranks by its first day, so a recorded delivery on or after that day comes ahead of it.
  const rank=(event:StockingEvent)=>event.status==='scheduled'?event.date:eventEnd(event);
  const deliveries=events.filter(event=>event.status==='confirmed'||assumedPlans.has(event))
@@ -88,26 +80,30 @@ export function stockingSummary(review:StockingReview|undefined,options:Stocking
    ||a.age-b.age||b.event.date.localeCompare(a.event.date));
  // A month-only delivery and an exact delivery on its first possible day are distinct records.
  const first=deliveries[0]?.event;
- const date=first?stockingDeliveryDate(first):null;
  const assumed=first?.status==='scheduled';
  const sameWindow=(e:StockingEvent)=>e.status===first?.status&&e.date===first.date&&e.datePrecision===first.datePrecision
   &&(e.through??e.date)===(first.through??first.date);
  const latest=deliveries.filter(({event})=>sameWindow(event)).map(({event})=>event);
  const plans=events.filter(e=>e.status==='scheduled'&&(e.through??e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
- const imprecise=!!first&&(assumed?stockingMonthWindow(first):first.datePrecision==='month'||(!!first.through&&first.through!==first.date));
- const days=imprecise?null:deliveries[0]?.age??null;
+ // The latest delivery's dates, age and rows, built as the panel builds its headline.
+ const delivery=latest.length?stockingDelivery(latest,today,assumed,state):null;
  const hasDelivery=deliveries.some(({age})=>age<=(options.days||365));
  const qualifies=activelyStocked(review,today)&&(hasDelivery||(options.days===0&&plans.length>0));
- return {date,days,latest,assumed,plans,previous:deliveries.find(({event})=>!sameWindow(event))?.event??null,qualifies};
+ return {delivery,latest,assumed,plans,previous:deliveries.find(({event})=>!sameWindow(event))?.event??null,qualifies};
 }
-export function stockingRecency({days,latest}:ReturnType<typeof stockingSummary>):string{
- const window=latest[0]&&stockingDeliveryWindow(latest[0]);
- return window||(days===null?'No confirmed date':days===0?'Today':days===1?'1 day ago':`${days} days ago`);
+export function stockingRecency({delivery}:ReturnType<typeof stockingSummary>):string{
+ return delivery?.ageText??'No confirmed date';
+}
+/** An age short enough for a map flag: "11d", "8mo", "2y", "10-14d". */
+const shortAge=(age:string)=>age.replace(/^this month$/,'this mo').replace(/^(?:last month|(\d+) months ago) to this month$/,(_,n)=>`0-${n??1}mo`)
+ .replace(/^last month\b/,'1mo').replace(/^Today to /,'0 to ').replace(/ ago$/,'').replace(/ days?\b/g,'d').replace(/ months?\b/g,'mo').replace(/ years?\b/g,'y').replace(/ to /g,'-');
+/** What a map marker shows: the flag, the words that end its title, and whether the delivery is an assumed one. */
+export function stockingMarker(review:StockingReview|undefined,options:StockingOptions,today:string){
+ const s=stockingSummary(review,options,today);
+ return {flag:s.delivery?shortAge(s.delivery.ageText):'Planned',label:stockingRecency(s)+(s.assumed?' \u00b7 '+ASSUMED_MARKER:''),assumed:s.assumed};
 }
 export function stockingFlag(review:StockingReview|undefined,options:StockingOptions,today:string):string{
- const s=stockingSummary(review,options,today);
- const window=s.latest[0]&&stockingDeliveryWindow(s.latest[0],true);
- return window||(s.days===null?'Planned':s.days===0?'Today':`${s.days}d`);
+ return stockingMarker(review,options,today).flag;
 }
 export function stockingFilterCount(options:StockingOptions):number{return Number(options.days>0)+Number(options.sizes.length>0)+Number(options.species.length>0);}
 export function recentStockingFirst<T extends {name:string;stocking?:StockingReview}>(spots:T[],options:StockingOptions,today:string):T[]{

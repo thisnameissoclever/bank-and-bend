@@ -25,12 +25,13 @@ export type StockingDisplay={
  /**
   * Young fish, shown on its own line below the catchable box: "Young fish: 203,950 kokanee fry on May 18 and 20,250 on Oct 14, 2026".
   * It lists every young delivery from the headline delivery on, or the newest young delivery when no catchable delivery exists.
-  * It shows only when that newest young delivery ended within YOUNG_LINE_YEARS before today; otherwise those deliveries stay in Earlier deliveries.
+  * It shows only when that newest young delivery ended within YOUNG_LINE_YEARS before today; otherwise those deliveries stay in Other deliveries.
   */
  youngLine:string|null;
  /** null drops the card (discontinued, private-managed, unavailable). 'none-announced' when a plan source for this water exists, 'no-schedule' when none does. */
  planned:StockingDisplayPlan|'none-announced'|'no-schedule'|null;
- earlierDeliveries:StockingDisplayDelivery[];
+ /** Every delivery outside the headline box and the Young fish line. An entry can be newer than the headline: an unknown size, or a passed plan ranked by its first day. */
+ otherDeliveries:StockingDisplayDelivery[];
  laterPlans:StockingDisplayPlan[];
 };
 /** planSource: whether any access on this water cites a plan source or stores a plan. Without it, only this review's stored plans count. */
@@ -42,6 +43,7 @@ export const YOUNG_FISH_LABEL='Young fish';
 export const LAST_CATCHABLE_LABEL='Last catchable fish stocked';
 export const ASSUMED_MARKER='scheduled';
 export const PRIVATE_HEADING='Privately stocked \u00b7 no public dates';
+export const OTHER_DELIVERIES_LABEL='Other deliveries';
 /** The Young fish line shows only when its newest delivery ended within this many years before today. */
 export const YOUNG_LINE_YEARS=3;
 
@@ -100,6 +102,7 @@ export function stockingAgeText(date:string,today:string):string{
 function monthAge(date:string,today:string):string{
  const months=(Number(today.slice(0,4))-Number(date.slice(0,4)))*12+Number(today.slice(5,7))-Number(date.slice(5,7));
  if(months<=0)return 'this month';
+ // A range that ends in the current month reads "last month to this month" or "3 months ago to this month".
  if(months===1)return 'last month';
  return months<=24?`${months} months ago`:`${Math.floor(months/12)} years ago`;
 }
@@ -107,6 +110,7 @@ function monthAge(date:string,today:string):string{
 export function stockingMonthAgeText(start:string,end:string,today:string):string{
  const newest=monthAge(end>today?today:end,today), oldest=monthAge(start,today);
  if(newest===oldest)return newest;
+ if(newest==='this month')return `${oldest} to this month`;
  const n=(text:string)=>text==='this month'?0:text==='last month'?1:Number(/^\d+/.exec(text)?.[0]);
  if(/years/.test(oldest)||/years/.test(newest))return `${newest.replace(/ ago$/,'')} to ${oldest}`;
  return `${n(newest)} to ${n(oldest)} months ago`;
@@ -135,12 +139,12 @@ export const SIZE_NOT_STATED='size not stated';
  * Size fields that hold a research note instead of a size.
  * "Size not stated in the weekly table" and "Hatchery trout; delivery count not specified in the report" become "size not stated".
  * "trophy, separate schedule row" keeps its size word: "trophy".
- * A delivery report with no size stores the planned one: "legal-size, as scheduled" reads "legal-size (scheduled size)".
+ * A delivery report with no size stores the planned one: "legal-size, as scheduled" reads "legal-size".
  */
 export function stockingSizeWords(raw:string):string{
  const text=raw.trim();
  if(/\bnot (stated|specified)\b/i.test(text))return SIZE_NOT_STATED;
- return text.replace(/,\s*separate schedule row$/i,'').replace(/,\s*as scheduled$/i,' (scheduled size)');
+ return text.replace(/,\s*(separate schedule row|as scheduled)$/i,'');
 }
 
 /**
@@ -226,7 +230,8 @@ function base(group:StockingEvent[],today:string,withYear:boolean,state?:string)
  return {dateText:stockingDateText(group[0],today,withYear),start:group[0].date,end:eventEnd(group[0]),
   rows:separate?[...offices.entries()].sort((a,b)=>total(b[1])-total(a[1])).flatMap(([name,events])=>rows(events,stockingOfficeLabel(name,state))):rows(group)};
 }
-function delivery(group:StockingEvent[],today:string,assumed:boolean,state?:string):StockingDisplayDelivery{
+/** One delivery window as the panel shows it. The Stocking list and map use it too, so their dates, ages and rows match. */
+export function stockingDelivery(group:StockingEvent[],today:string,assumed:boolean,state?:string):StockingDisplayDelivery{
  const window=base(group,today,true,state);
  // A window given only as months reads its age in months. An assumed delivery dates from the window's last month.
  const ageText=stockingMonthWindow(group[0])?stockingMonthAgeText(assumed?window.end:window.start,window.end,today)
@@ -240,13 +245,29 @@ export function stockingPlanCovered(plan:StockingEvent,confirmed:StockingEvent[]
  return confirmed.some(event=>stockingSpecies(event.species)===species&&event.date<=last&&eventEnd(event)>=plan.date);
 }
 
+/** A plan's date as the panel and the Stocking list show it: a running window reads "Now through Dec 31". */
+export function stockingPlanDateText(plan:StockingEvent,today:string):string{
+ const end=eventEnd(plan);
+ if(plan.date>today)return stockingDateText(plan,today,true);
+ return 'Now through '+format(end,{month:'short',day:'numeric',...(end.slice(0,4)!==today.slice(0,4)?{year:'numeric' as const}:{})});
+}
+
+const ACTIVE_STATUSES:StockingReview['status'][]=['confirmed-record','schedule-only'];
+const assumedCache=new WeakMap<StockingReview,Map<string,StockingEvent[]>>();
 /**
  * Passed plans that count as deliveries: no confirmed delivery of the same species covers the window, and no note cancels or diverts it.
- * The stocking panel and the Stocking list both use this rule.
+ * Only a review with an active status has any. The stocking panel and the Stocking list both use this rule. Results are kept per review and day.
  */
-export function stockingAssumedPlans(events:StockingEvent[],today:string):StockingEvent[]{
- const confirmed=events.filter(event=>event.status==='confirmed'&&event.quantity!==0&&event.date<=today);
- return events.filter(plan=>plan.status==='scheduled'&&plan.quantity!==0&&eventEnd(plan)<today&&!stockingPlanCovered(plan,confirmed)&&!stockingPlanCancelled(plan.notes));
+export function stockingAssumedPlans(review:StockingReview,today:string):StockingEvent[]{
+ const byDay=assumedCache.get(review)??new Map<string,StockingEvent[]>();
+ assumedCache.set(review,byDay);
+ let plans=byDay.get(today);
+ if(!plans){
+  const confirmed=review.events.filter(event=>event.status==='confirmed'&&event.quantity!==0&&event.date<=today);
+  plans=ACTIVE_STATUSES.includes(review.status)?review.events.filter(plan=>plan.status==='scheduled'&&plan.quantity!==0&&eventEnd(plan)<today&&!stockingPlanCovered(plan,confirmed)&&!stockingPlanCancelled(plan.notes)):[];
+  byDay.set(today,plans);
+ }
+ return plans;
 }
 
 /** Keeps a date, a weight, and "on" with the word after it when a line wraps. */
@@ -275,29 +296,26 @@ export function stockingWaterContext(spots:Spot[],spot:Spot):StockingDisplayCont
 const BOOKKEEPING=/cross-check|regional query|\bchecked\b[^,;]*\d/i;
 export type StockingSourceLink={url:string;title:string;bookkeepingOnly:boolean};
 /**
- * One link per URL. Of several titles for one URL, the shortest that names the water wins, then the shortest that is not bookkeeping;
- * bookkeepingOnly marks a URL with no other title.
+ * One link per page or dataset (same host and path, any query or title). Of the sources cited for one page, the first that names this water wins,
+ * then the first that is not bookkeeping; bookkeepingOnly marks a page with no other title.
  * Links whose titles match, ignoring a "(printable)" suffix, show once: the first cited.
- * A general link to the same page or dataset (same host and path, any query) as a link that names this water does not show.
  * Links that name this water list first.
  */
 export function stockingSourceLinks(review:StockingReview,sources:Source[]):StockingSourceLink[]{
- const byUrl=new Map<string,string[]>();
+ const pages=new Map<string,Source[]>();
  for(const id of review.sourceIds){
   const source=sources.find(item=>item.id===id);
-  if(source)byUrl.set(source.url,[...(byUrl.get(source.url)??[]),source.title]);
+  if(source)pages.set(pageKey(source.url),[...(pages.get(pageKey(source.url))??[]),source]);
  }
- return [...byUrl.entries()].map(([url,titles])=>{
-  const clean=titles.filter(title=>!BOOKKEEPING.test(title));
-  const specific=clean.filter(title=>namesWater(title,review.waterbody));
-  const pool=specific.length?specific:clean.length?clean:titles;
-  return {url,title:[...pool].sort((a,b)=>a.length-b.length)[0],bookkeepingOnly:!clean.length};
+ return [...pages.values()].map(cited=>{
+  const clean=cited.filter(source=>!BOOKKEEPING.test(source.title));
+  const pick=clean.find(source=>namesWater(source.title,review.waterbody))??clean[0]??cited[0];
+  return {url:pick.url,title:pick.title,bookkeepingOnly:!clean.length};
  }).filter((link,index,links)=>links.findIndex(other=>sameTitle(other.title,link.title))===index)
-  .filter((link,_,links)=>namesWater(link.title,review.waterbody)||!links.some(other=>other!==link&&samePage(other.url,link.url)&&namesWater(other.title,review.waterbody)))
   // Links that name this water come first, then general ones such as plans and statewide records, each in cited order.
   .sort((a,b)=>Number(namesWater(b.title,review.waterbody))-Number(namesWater(a.title,review.waterbody)));
 }
-const samePage=(a:string,b:string)=>{try{const x=new URL(a),y=new URL(b);return x.host===y.host&&x.pathname===y.pathname;}catch{return false;}};
+const pageKey=(url:string)=>{try{const parsed=new URL(url);return parsed.host+parsed.pathname;}catch{return url;}};
 /** A title that names this water, by the waterbody name before any parenthesis. */
 const namesWater=(title:string,waterbody:string)=>{const name=waterbody.split('(')[0].trim().toLowerCase();return !!name&&title.toLowerCase().includes(name);};
 const sameTitle=(a:string,b:string)=>{const plain=(text:string)=>text.replace(/\s*\(printable\)$/i,'').trim().toLowerCase();return plain(a)===plain(b);};
@@ -327,7 +345,7 @@ function youngText(entries:Entry[],today:string):string{
   const countOn=(date:StockingEvent)=>events.filter(event=>windowKey(event)===windowKey(date)).reduce((sum,event)=>sum+(event.quantity??0),0).toLocaleString('en-US');
   const lastEnd=eventEnd(dates[dates.length-1].event);
   const dateTexts=dates.map((date,index)=>stockingDateText(date.event,index===dates.length-1?today:lastEnd,index===dates.length-1)+(date.assumed?` (${ASSUMED_MARKER})`:''));
-  // Put, grow and take is a stocking program, not a life stage: "10,000 rainbow trout (put, grow and take)".
+  // Put, grow and take is a stocking program. It shows in parentheses: "10,000 rainbow trout (put, grow and take)".
   const fish=PUT_GROW_TAKE.test(stage(events[0]))?`${events[0].species} (put, grow and take)`:`${events[0].species} ${stage(events[0])}`;
   // More than one date: each date carries its own count. "203,950 kokanee fry on May 18 and 20,250 on Oct 14, 2026".
   // Each count and its date stay together when the line wraps: their spaces are non-breaking.
@@ -344,13 +362,13 @@ function youngText(entries:Entry[],today:string):string{
 export function stockingDisplay(review:StockingReview,today:string,context:StockingDisplayContext={}):StockingDisplay{
  if(review.status==='private-managed'||review.status==='unavailable'){
   return {heading:review.status==='private-managed'?PRIVATE_HEADING:'Stocking records unavailable',cards:false,
-   lastCatchable:'none-confirmed',youngLine:null,planned:null,earlierDeliveries:[],laterPlans:[]};
+   lastCatchable:'none-confirmed',youngLine:null,planned:null,otherDeliveries:[],laterPlans:[]};
  }
  const year=review.checkedAt.slice(0,4);
  const heading=review.status==='no-record'?withAgency(`No ${year} stocking found`,context.state):review.status==='discontinued'?withAgency('Stocking ended',context.state):null;
  const confirmed=review.events.filter(event=>event.status==='confirmed'&&event.quantity!==0&&event.date<=today);
  const plans=review.events.filter(event=>event.status==='scheduled'&&event.quantity!==0);
- const assumed=stockingAssumedPlans(review.events,today);
+ const assumed=stockingAssumedPlans(review,today);
  // Newest first. An assumed plan ranks by its first day, so a recorded delivery dated on or after that day comes ahead of it.
  const rank=(entry:Entry)=>entry.assumed?entry.group[0].date:eventEnd(entry.group[0]);
  const entries:Entry[]=[...groups(confirmed).map(group=>({group,assumed:false})),...groups(assumed).map(group=>({group,assumed:true}))]
@@ -361,19 +379,19 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
  const headIndex=entries.findIndex(entry=>entry.group.some(event=>stockingSize(event)==='catchable'));
  const head=entries[headIndex];
  const state=context.state;
- const lastCatchable=head?delivery(head.group.filter(event=>stockingSize(event)!=='young'),today,head.assumed,state):review.status==='no-record'?null:'none-confirmed';
+ const lastCatchable=head?stockingDelivery(head.group.filter(event=>stockingSize(event)!=='young'),today,head.assumed,state):review.status==='no-record'?null:'none-confirmed';
  const candidates=head?entries.slice(0,headIndex+1).filter(hasYoung):entries.filter(hasYoung).slice(0,1);
- // Older young fish do not get the line: they stay in Earlier deliveries.
+ // Older young fish do not get the line: they stay in Other deliveries.
  const cutoff=String(Number(today.slice(0,4))-YOUNG_LINE_YEARS)+today.slice(4);
  const youngEntries=candidates.length&&eventEnd(candidates[0].group[0])>=cutoff?candidates:[];
  const youngLine=youngEntries.length?`${YOUNG_FISH_LABEL}: ${youngText(youngEntries,today)}`:null;
- const earlierDeliveries=entries.flatMap((entry,index)=>{
+ const otherDeliveries=entries.flatMap((entry,index)=>{
   if(index===headIndex){
    // The headline shows only catchable rows. Its young rows go to the line, or here when the line does not show.
    const young=entry.group.filter(event=>stockingSize(event)==='young');
-   return youngEntries.includes(entry)||!young.length?[]:[delivery(young,today,entry.assumed,state)];
+   return youngEntries.includes(entry)||!young.length?[]:[stockingDelivery(young,today,entry.assumed,state)];
   }
-  return youngEntries.includes(entry)&&onlyYoung(entry)?[]:[delivery(entry.group,today,entry.assumed,state)];
+  return youngEntries.includes(entry)&&onlyYoung(entry)?[]:[stockingDelivery(entry.group,today,entry.assumed,state)];
  });
 
  const upcoming=groups(plans.filter(plan=>eventEnd(plan)>=today)
@@ -381,12 +399,11 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
  const planSource=context.planSource??review.events.some(event=>event.status==='scheduled');
  let planned:StockingDisplay['planned']=review.status==='discontinued'?null:planSource?'none-announced':'no-schedule';
  if(upcoming[0]&&review.status!=='discontinued'){
-  const sample=upcoming[0][0], window=base(upcoming[0],today,true,state), inProgress=window.start<=today;
-  const endText=format(window.end,{month:'short',day:'numeric',...(window.end.slice(0,4)!==today.slice(0,4)?{year:'numeric' as const}:{})});
-  planned={...window,dateText:inProgress?`Now through ${endText}`:stockingDateText(sample,today,true),inProgress};
+  const sample=upcoming[0][0], window=base(upcoming[0],today,true,state);
+  planned={...window,dateText:stockingPlanDateText(sample,today),inProgress:window.start<=today};
  }
  return {
-  heading,cards:true,lastCatchable,youngLine,planned,earlierDeliveries,
+  heading,cards:true,lastCatchable,youngLine,planned,otherDeliveries,
   laterPlans:review.status==='discontinued'?[]:upcoming.slice(1).map(group=>({...base(group,today,false,state),inProgress:false})),
  };
 }

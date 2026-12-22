@@ -1,6 +1,6 @@
 import type {Spot} from '../lib/model';
-import {pacificDate} from '../lib/seasonality';
-import {stockingDisplay,stockingWaterContext,stockingSourceLinks,stockingWrapText,ASSUMED_MARKER,LAST_CATCHABLE_LABEL,NONE_ANNOUNCED_TEXT,NONE_CONFIRMED_TEXT,NO_SCHEDULE_TEXT,type StockingDisplayDelivery,type StockingDisplayPlan,type StockingDisplayRow} from '../lib/stocking-display';
+import {pacificDate,shortDate} from '../lib/seasonality';
+import {stockingDisplay,stockingWaterContext,stockingSourceLinks,stockingWrapText,ASSUMED_MARKER,LAST_CATCHABLE_LABEL,OTHER_DELIVERIES_LABEL,NONE_ANNOUNCED_TEXT,NONE_CONFIRMED_TEXT,NO_SCHEDULE_TEXT,type StockingDisplayDelivery,type StockingDisplayPlan,type StockingDisplayRow} from '../lib/stocking-display';
 import styles from './StockingDetails.module.css';
 
 function Rows({rows}:{rows:StockingDisplayRow[]}){
@@ -22,11 +22,12 @@ function Windows({title,windows}:{title:string;windows:(StockingDisplayDelivery|
 export default function StockingDetails({spot,spots}:{spot:Spot;spots:Spot[]}){
  const review=spot.stocking;
  if(!review)return null;
- const display=stockingDisplay(review,pacificDate(),stockingWaterContext(spots,spot));
+ const today=pacificDate();
+ const display=stockingDisplay(review,today,stockingWaterContext(spots,spot));
  const sources=stockingSourceLinks(review,spot.sources);
  const last=display.lastCatchable, planned=display.planned;
  const colon=(display.youngLine?.indexOf(':')??-1)+1;
- const checked=new Date(review.checkedAt+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+ const checked=shortDate(review.checkedAt,today);
  return <section className={styles.stocking} aria-label="Stocking">
   <div className={styles.head}><h3>Stocking</h3><span>Checked {checked}</span></div>
   {display.heading&&<div className={styles.statusline}>{display.heading}</div>}
@@ -41,7 +42,7 @@ export default function StockingDetails({spot,spots}:{spot:Spot;spots:Spot[]}){
     {typeof planned==='string'?<div className={styles.empty}>{planned==='none-announced'?NONE_ANNOUNCED_TEXT:NO_SCHEDULE_TEXT}</div>:<><When window={planned}/><Rows rows={planned.rows}/></>}
    </div>}
    <Windows title="Later plans" windows={display.laterPlans}/>
-   <Windows title="Earlier deliveries" windows={display.earlierDeliveries}/>
+   <Windows title={OTHER_DELIVERIES_LABEL} windows={display.otherDeliveries}/>
   </>}
   <details><summary>Stocking sources</summary><ul className={styles.sources}>{sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>)}</ul></details>
  </section>;

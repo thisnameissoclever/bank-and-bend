@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from 'react';
 import type {FishingMapProps} from './FishingMap';
 import {REGION_CENTER,overall,color,scoreInk,recordFor,availabilityFor,supportedPin,formatScore} from '../lib/model';
 import {MAP_STATE_KEY,readMapState,mergeMapState,shouldCenterSelection,type MapState} from '../lib/map-state';
-import {stockingFlag,stockingSummary,stockingRecency} from '../lib/stocking-view';
+import {stockingMarker} from '../lib/stocking-view';
 import {loadGoogleMaps} from '../lib/google-maps-loader';
 
 type Pin={element:HTMLButtonElement;setPosition:(point:google.maps.LatLngLiteral)=>void;setMap:(map:google.maps.Map|null)=>void};
@@ -63,8 +63,8 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   const m=map.current;if(!ready||!m)return;
   const ids=new Set(spots.map(s=>s.id));for(const [id,p]of markers.current)if(!ids.has(id)){p.setMap(null);markers.current.delete(id)}
   for(const s of spots){
-   const score=overall(s,weights),visited=recordFor(s,journal).visited;
-   const name=`${s.name}${s.paidFishing?', paid fishing':''}${availabilityFor(s).active?'':' (unavailable)'}, fit ${formatScore(score)} out of 10${stocking&&stockingDay?", "+stockingRecency(stockingSummary(s.stocking,stocking,stockingDay)):""}`;
+   const score=overall(s,weights),visited=recordFor(s,journal).visited,stock=stocking&&stockingDay?stockingMarker(s.stocking,stocking,stockingDay):null;
+   const name=`${s.name}${s.paidFishing?', paid fishing':''}${availabilityFor(s).active?'':' (unavailable)'}, fit ${formatScore(score)} out of 10${stock?', '+stock.label:''}`;
    let pin=markers.current.get(s.id);
    if(!pin){pin=createPin(m,{lat:s.lat,lng:s.lng},'fit-marker',name,()=>callback.current(s.id));markers.current.set(s.id,pin)}
    else pin.setPosition({lat:s.lat,lng:s.lng});
@@ -74,7 +74,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    const badge=document.createElement('span');badge.style.setProperty('--score',color(score));badge.style.color=scoreInk(score);badge.textContent=formatScore(score);
    if(visited){const tick=document.createElement('i');tick.textContent='✓';badge.appendChild(tick)}button.replaceChildren(badge);
    if(s.paidFishing){const paid=document.createElement("b");paid.className="paid-marker";paid.textContent="$";paid.setAttribute("aria-hidden","true");button.appendChild(paid)}
-   if(stocking&&stockingDay){const flag=document.createElement('b');flag.className='stocking-flag';flag.textContent=stockingFlag(s.stocking,stocking,stockingDay);button.appendChild(flag)}
+   if(stock){const flag=document.createElement('b');flag.className='stocking-flag'+(stock.assumed?' assumed':'');flag.textContent=stock.flag;button.appendChild(flag)}
   }
  },[ready,spots,selected?.id,journal,weights,stocking,stockingDay]);
  useEffect(()=>{
