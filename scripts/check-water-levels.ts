@@ -16,8 +16,8 @@ import {catalogProblems, evaluateCheck, LIMIT_VALID_DAYS, OBSERVATION_DAYS, type
 const CHECKS_FILE = 'data/water-checks.json';
 const DAY = 86_400_000;
 const USGS_TURNS = 3;
-// Most gauges report at least hourly. Foster Lake and Canby Ferry report once a day, and a day's
-// reading can be published hours late.
+// Most gauges report at least hourly. Foster Lake and Canby Ferry report about once a day, and a
+// day's reading can be published hours late. Canby Ferry sometimes skips days.
 const STALE_HOURS = 36;
 const FEET_PER_METER = 3.280839895;
 const MODELS = 'https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/';

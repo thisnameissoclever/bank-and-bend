@@ -184,7 +184,7 @@ test('a USGS missing-data value is not a reading', async t => {
 
 test('a gauge that stopped reporting has no reading', async t => {
   const old = '2026-12-20T12:00:00Z';
-  const flow = (time?: string): Reply => ({body: {observed: {primaryUnits: 'ft', data: time ? [{validTime: time, primary: 7}] : []}, forecast: {primaryUnits: 'ft', data: [{validTime: '2026-12-26T12:00:00Z', primary: 9}]}}});
+  const flow = (time?: string, primary = 7): Reply => ({body: {observed: {primaryUnits: 'ft', data: time ? [{validTime: time, primary}] : []}, forecast: {primaryUnits: 'ft', data: [{validTime: '2026-12-26T12:00:00Z', primary: 9}]}}});
   const usgs = (time: string): [string, Reply] => ['api.waterdata.usgs.gov', usgsPage([usgsValue('22', '7', 'ft', time)])];
   const river = (stations: Gauge['stations'], extra: Partial<Gauge> = {}): Record<string, Gauge> => ({river: {name: 'River', stations, toNavd88: 0, datumSource: 'Test', ...extra}});
   const stale: [Record<string, Gauge>, [string, Reply][], RegExp][] = [
@@ -201,15 +201,16 @@ test('a gauge that stopped reporting has no reading', async t => {
     t.mock.restoreAll();
   }
   // A daily gauge, a slow copy of a current gauge, and a place with only a forecast all count.
-  const current: [Record<string, Gauge>, [string, Reply][]][] = [
-    [river({nwps: 'RIVR'}), [['RIVR', flow('2026-12-21T05:00:00Z')]]],
-    [river({usgs: '22', nwps: 'RIVR'}), [usgs('2026-12-22T12:00:00Z'), ['RIVR', flow(old)]]],
-    [river({nwps: 'RIVR'}, {forecastOnly: true}), [['RIVR', flow()]]],
+  // The slow copy's higher level still sets the water.
+  const current: [Record<string, Gauge>, [string, Reply][], number][] = [
+    [river({nwps: 'RIVR'}), [['RIVR', flow('2026-12-21T05:00:00Z')]], 9],
+    [river({usgs: '22', nwps: 'RIVR'}), [usgs('2026-12-22T12:00:00Z'), ['RIVR', flow(old, 9.5)]], 9.5],
+    [river({nwps: 'RIVR'}, {forecastOnly: true}), [['RIVR', flow()]], 9],
   ];
-  for (const [gauges, replies] of current) {
+  for (const [gauges, replies, highest] of current) {
     answer(t, replies);
     assert.deepEqual(await readGauges(gauges, now), []);
-    assert.equal(gauges.river.reading?.highestStage, 9);
+    assert.equal(gauges.river.reading?.highestStage, highest);
     t.mock.restoreAll();
   }
 });

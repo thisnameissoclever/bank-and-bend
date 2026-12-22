@@ -144132,7 +144132,7 @@
         "title": "Rainbow Trout Farm: plan your visit",
         "url": "https://rainbowtroutfarm.com/plan-your-visit/",
         "kind": "manager",
-        "supports": "Ten ponds are stocked with fish grouped by size. The farm supplies poles and tackle and charges for the fish kept.",
+        "supports": "Ten ponds are stocked with fish grouped by size. The farm supplies poles and tackle and charges for each fish caught.",
         "checkedAt": "2026-12-22"
       },
       {
@@ -144205,10 +144205,10 @@
     "accessNotes": "Paid visitor access at the farm. Use its visitor parking and assigned fishing ponds.",
     "currentStatus": {
       "label": "",
-      "summary": "Ten ponds hold trout grouped by size. The farm supplies poles and tackle, and you pay for each trout you keep.",
+      "summary": "",
       "checkedAt": "2026-12-22"
     },
-    "retentionNotes": "Private pay-for-catch ponds. Each retained trout is purchased using the operator’s length-based price table; public-water bag limits are not a farm purchase allowance.",
+    "retentionNotes": "Private pay-for-catch ponds. You pay for each trout you catch, by length.",
     "seasonNotes": "Managed trout ponds are open Monday and Thursday-Sunday March-December, and weekends in January-February.",
     "crowdNotes": "Ten ponds give more room to choose a separate spot than a single crowded dock. The rural grounds are generally quieter than an urban park.",
     "history": {
@@ -144341,8 +144341,8 @@
     "stocking": {
       "waterbody": "Rainbow Trout Farm (Sandy)",
       "status": "private-managed",
-      "summary": "Privately managed rainbow-trout ponds, grouped by fish size. The operator supplies tackle and charges for retained fish. Stocking is continuous private management without a public dated delivery log.",
-      "limitation": "The operator confirms privately stocked ponds grouped by fish size, and the 2026 ODFW licensed propagator directory (checked HTTP 200 on December 16, 2026) lists Mike Kaiser's Rainbow Farm for U-Catch rainbow trout. No dated public delivery log or current fish count is published.",
+      "summary": "Privately managed rainbow-trout ponds, grouped by fish size. The operator supplies tackle and charges for each fish caught. Stocking is continuous private management without a public dated delivery log.",
+      "limitation": "The operator confirms privately stocked ponds grouped by fish size, and the 2026 ODFW licensed propagator directory lists Mike Kaiser's Rainbow Farm for U-Catch rainbow trout. No dated public delivery log or current fish count is published.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2027-01-18",
       "sourceIds": [
@@ -156958,7 +156958,7 @@
         "title": "City of Independence: city parks to reopen",
         "url": "https://www.ci.independence.or.us/city-parks-to-reopen/",
         "kind": "manager",
-        "supports": "On December 18 the city said parks would start to reopen the week of December 21, after the council changed the budget on December 17. Portable restrooms may be late at some parks.",
+        "supports": "On December 18 the city said parks would start to reopen the week of December 21, after the council changed the budget on December 17.",
         "checkedAt": "2026-12-22"
       },
       {
@@ -157032,6 +157032,14 @@
         "kind": "manager",
         "supports": "On December 14 the city said it expects revenue from the parks fee in January, earlier than planned. Volunteers cleaned up Riverview Park and four other parks, and safety inspections were set for that week.",
         "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "odfw-updates-20261222",
+        "title": "ODFW: fishing regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "kind": "regulation",
+        "supports": "Above Willamette Falls the only change listed is a two-rod allowance through December 31.",
+        "checkedAt": "2026-12-22"
       }
     ],
     "parking": {
@@ -157082,7 +157090,7 @@
     "accessNotes": "Use the public Riverview Park lot east of Main Street. Step onto the grass beside the lot, above the river, and fish from there. High water covers the gravel edge below. Stay within Riverview Park. The Willamette River Trail north of Ash Creek is closed.",
     "currentStatus": {
       "label": "",
-      "summary": "The Willamette River Trail north of Ash Creek is still listed as closed.",
+      "summary": "",
       "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Mainstem Willamette bass and warmwater fishing is open year-round; no bass bag limit in streams. Retain salmon only under the applicable above-Falls mainstem rules and current updates; release wild steelhead. Use of bait is allowed in the mainstem. Resident-fish mercury advice limits meals separately from legal retention.",
@@ -157121,7 +157129,8 @@
       "rationale": "Judgment: warmwater bank species strengthen as water warms and decline as shallow November water cools. Salmon passage and boat-only walleye reports do not establish shore keeper success.",
       "sourceIds": [
         "willamette-fishery",
-        "willamette-report"
+        "willamette-report",
+        "odfw-updates-20261222"
       ],
       "reviewedAt": "2026-11-05"
     },
@@ -157145,7 +157154,7 @@
     },
     "availability": {
       "active": true,
-      "reason": "Riverview Park is open, and the city plans to keep it open after December 31. A parks fee that voters approved in November will pay for it. The city’s closure page, last updated in August, still gives December 31 as the end date. High water covers the gravel edge below the grass.",
+      "reason": "Riverview Park is open, and the city plans to keep it open after December 31. A parks fee that voters approved in November will pay for it. The city’s closure page, last updated in August, still gives December 31 as the end date.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2026-12-29",
       "sourceUrls": [
