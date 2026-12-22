@@ -162,7 +162,7 @@
       "id": "or-mission-lake-bank",
       "from": "active",
       "to": "inactive",
-      "reason": "Oregon State Parks closed the Mission Lake lot and trails for flooding through January 2. High water also covers the ramp to the dock, and no dry way onto it is confirmed."
+      "reason": "Flooding has closed the Mission Lake day-use lot and trails through January 2."
     },
     {
       "id": "or-spongs-bank",
@@ -2406,7 +2406,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": false,
@@ -2738,7 +2739,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": false,
@@ -2798,7 +2800,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -3182,7 +3185,6 @@
         "crowdNotes",
         "currentStatus",
         "description",
-        "fishing",
         "fishingBackground",
         "lat",
         "lng",
@@ -3213,13 +3215,6 @@
           "to": {
             "lat": 45.84053,
             "lng": -122.4488
-          }
-        },
-        "fishing": {
-          "from": null,
-          "to": {
-            "lat": 45.8398,
-            "lng": -122.44435
           }
         }
       },
@@ -3264,7 +3259,8 @@
         "unknowns",
         "visualVerification",
         "walk",
-        "waterQuality"
+        "waterQuality",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": false,
       "effectiveActive": false,
@@ -3303,6 +3299,7 @@
         "privacyReview",
         "researchLog",
         "retentionNotes",
+        "scoreReasons",
         "seasonality",
         "sources",
         "visualVerification",
@@ -3362,7 +3359,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -3427,7 +3425,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -3492,7 +3491,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -3711,6 +3711,7 @@
         "parking",
         "privacyReview",
         "researchLog",
+        "scoreReasons",
         "seasonNotes",
         "seasonality",
         "sources",
@@ -3810,7 +3811,8 @@
         "sources",
         "visualVerification",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -3855,6 +3857,7 @@
         "privacyReview",
         "researchLog",
         "retentionNotes",
+        "scoreReasons",
         "seasonality",
         "sources",
         "visualVerification",
@@ -3907,6 +3910,7 @@
         "accessNotes",
         "availability",
         "currentStatus",
+        "description",
         "fishing",
         "fishingBackground",
         "parking",
@@ -4322,7 +4326,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -4379,13 +4384,15 @@
         "researchLog",
         "retentionNotes",
         "scheduledClosures",
+        "scoreReasons",
         "seasonality",
         "sources",
         "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -4587,7 +4594,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": false,
@@ -4697,7 +4705,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -4796,6 +4805,7 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
         "fishing",
@@ -5185,7 +5195,6 @@
         "availability",
         "crowdNotes",
         "currentStatus",
-        "fishing",
         "lat",
         "lng",
         "parking",
@@ -5193,6 +5202,7 @@
         "privacyReview",
         "researchLog",
         "retentionNotes",
+        "scheduledClosures",
         "scoreReasons",
         "scores",
         "seasonality",
@@ -5214,17 +5224,10 @@
             "lat": 45.078645,
             "lng": -123.051639
           }
-        },
-        "fishing": {
-          "from": null,
-          "to": {
-            "lat": 45.077949,
-            "lng": -123.051911
-          }
         }
       },
       "checks": {
-        "access": "The state park page posts a flood closure of the Mission Lake lot and trails for December 20 to January 2. The image shows the lot, ramp, and dock, so both spots are now mapped for reopening.",
+        "access": "The state park page posts a flood closure of the Mission Lake lot and trails for December 20 to January 2. The aerial shows the lot, ramp, and dock. The lot is mapped. The dock has no fishing point until the ramp is confirmed dry.",
         "directions": "The live map shows this lake as available with no directions. It turns off when this record is published.",
         "rules": "The 2027 booklet keeps warmwater fishing open all year in lakes. The December 18 state updates do not name this lake.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
@@ -5643,7 +5646,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": false,
@@ -5710,7 +5714,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": false,
@@ -5769,7 +5774,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": false,
       "effectiveActive": false,
@@ -5825,7 +5831,8 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": false,
       "effectiveActive": false,
@@ -5926,6 +5933,7 @@
         "privacyReview",
         "researchLog",
         "retentionNotes",
+        "scoreReasons",
         "seasonality",
         "sources",
         "stocking",
@@ -5977,6 +5985,7 @@
         "availability",
         "crowdNotes",
         "currentStatus",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -6072,7 +6081,11 @@
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "The schedule matches the saved February to June weeks. No source confirms the November 16 plan for 170 trophy trout.",
         "prospects": "The monthly pattern stays. December and January holdover fishing at 7 rests on the November plan and earlier plants.",
-        "scores": "All scores hold. Access is easier than described: parking is about 30 meters away."
+        "scores": "All scores hold. Access is easier than described: parking is about 30 meters away.",
+        "waterLevel": "The reservoir sits behind Silver Creek Dam, whose open spillway starts at 424 feet on the dam’s own gauge. A dam safety analysis says the pool stands at the spillway for about nine months a year. The July 13, 2025 aerial shows both docks beside the ramp above water. A state dam inspection two days later measured the pool at 428.5 feet, 4.5 feet above the spillway. The pool’s December 21 level is not published.",
+        "waterMargin": {
+          "structure": "The two docks beside the boat ramp, above water in the July 13, 2025 aerial with the pool about 4.5 feet above the spillway."
+        }
       },
       "imagery": {
         "observation": "The park has a paved lot on the north shore, two boat docks beside the ramp, and a small platform over the water just west of it.",
@@ -6104,6 +6117,7 @@
         "privacyReview",
         "researchLog",
         "retentionNotes",
+        "scoreReasons",
         "seasonality",
         "sources",
         "stocking",
@@ -6157,6 +6171,7 @@
         "fishing",
         "privacyReview",
         "researchLog",
+        "scoreReasons",
         "seasonality",
         "sources",
         "stocking",
@@ -6483,6 +6498,7 @@
         "lat",
         "lng",
         "parking",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "scoreReasons",
@@ -6514,10 +6530,7 @@
             "lat": 44.425475,
             "lng": -122.625494
           },
-          "to": {
-            "lat": 44.425337,
-            "lng": -122.625787
-          }
+          "to": null
         }
       },
       "checks": {

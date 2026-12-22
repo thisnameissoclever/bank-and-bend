@@ -28,7 +28,7 @@ Every record has new review dates, because at least one source was read for each
 
 ## Changed availability
 
-- **Mission Lake, unavailable.** [Oregon State Parks](https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99) closed the Mission Lake and Filbert Grove lots and trails at Willamette Mission State Park for flooding from December 20 through January 2. High water also covers the ramp to the dock, so the spot stays off until a review on January 2 confirms that the lot is open and the ramp is dry. The lot and dock are now mapped.
+- **Mission Lake, unavailable.** [Oregon State Parks](https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99) closed the Mission Lake and Filbert Grove lots and trails at Willamette Mission State Park for flooding from December 20 through January 2. High water also covers the ramp to the dock. The record keeps the closure's dates and also stays unavailable by itself, so the end of the closure cannot reopen it. A review on January 3 checks that the lot is open and the ramp is dry. The lot is now mapped, and the dock has no fishing point until the ramp is confirmed dry.
 - **Waterloo Park on the South Santiam, available again.** [Travel Oregon](https://traveloregon.com/things-to-do/outdoor-recreation/boating-jet-boating/waterloo-park/) lists fishing there and says the A-loop is open all year. Aerial images show a marked day-use lot and an open beach by the ramp, and both are now mapped. High water can cover the beach.
 - **Holmes Road Park at Devils Lake, available again.** The city's park page describes the paved lot and wooden dock, the Marine Board reports the park open, and the aerial image matches. Both are now mapped.
 - **Eight Willamette and Yamhill spots, unavailable until the river drops.** Water covers the only open bank at Rogers Landing, San Salvador Landing, Wheatland boat ramp, Spring Valley, Keizer Rapids, Spong's Landing, and Dayton Landing. At Lafayette Locks, the bank slopes from about 81 to 90 feet and the river was an estimated 85 to 92 feet. The next review is December 30, when the river is forecast to be lower.
@@ -43,7 +43,7 @@ Two spots keep their unavailable status with new evidence. Lucia Falls has a map
 
 ## Corrected map points
 
-The review moved, added, or removed a parking or fishing point at 45 spots. Ten lost their fishing point because no dry place to stand is confirmed there. These saved points would have sent a visitor to the wrong place:
+The review moved, added, or removed a parking or fishing point at 45 spots. Eleven lost their fishing point because no dry place to stand, or no safe way to it, is confirmed there. These saved points would have sent a visitor to the wrong place:
 
 - **Devils Lake East Day Use:** the fishing point was on a private lawn. It is now on the public dock.
 - **Silverton Reservoir:** the parking point was among private homes, about 170 meters from the city's lot. It is now in the lot.
@@ -55,7 +55,7 @@ The review moved, added, or removed a parking or fishing point at 45 spots. Ten 
 
 Several points that had been withheld are now supported by images and manager pages, including parking at Ediger Landing and Spong's Landing, and both parking and fishing at Minto-Brown Island Park. The Lewis River hatchery walk-in bank gained a fishing point.
 
-River spots were settled by numbers. For 45 spots, the ledger's `checks.waterLevel` gives the ground elevation, the nearest gauge's December 21 reading, and the datum, or says which of those is unknown. The rule also covers lakes and reservoirs whose level follows a river or a dam. All 28 available spots it covers (26 on rivers, the Minto-Brown dock, and Foster Reservoir at Sunnyside) also have `checks.waterMargin`, which gives the ground's height above the water in feet, as a lower bound, or names the dock shown above it. A spot without either is unavailable. Rogers Landing's aerial is from September 16, 2025, at low water, so it cannot show whether the beach is dry in winter.
+River spots were settled by numbers. For 46 spots, the ledger's `checks.waterLevel` gives the ground elevation, the nearest gauge's December 21 reading, and the datum, or says which of those is unknown. The rule also covers lakes and reservoirs whose level follows a river or a dam. All 29 available spots it covers (26 on rivers, the Minto-Brown dock, Foster Reservoir at Sunnyside, and Silverton Reservoir) also have `checks.waterMargin`, which gives the ground's height above the water in feet, as a lower bound, or names the dock shown above it. A spot without either is unavailable. Rogers Landing's aerial is from September 16, 2025, at low water, so it cannot show whether the beach is dry in winter.
 
 ## Closures and notices with dates
 
