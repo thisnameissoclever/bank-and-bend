@@ -19,7 +19,7 @@ function Windows({title,windows}:{title:string;windows:(StockingDisplayDelivery|
  return <details><summary>{title}</summary><ul className={styles.windows}>{windows.map((window,i)=><li key={i}><When window={window}/><Rows rows={window.rows}/></li>)}</ul></details>;
 }
 
-export default function StockingDetails({spot,spots}:{spot:Spot;spots:Spot[]}){
+export default function StockingDetails({spot,spots,hideHeading=false}:{spot:Spot;spots:Spot[];hideHeading?:boolean}){
  const review=spot.stocking;
  if(!review)return null;
  const today=pacificDate();
@@ -29,7 +29,7 @@ export default function StockingDetails({spot,spots}:{spot:Spot;spots:Spot[]}){
  const colon=(display.youngLine?.indexOf(':')??-1)+1;
  const checked=shortDate(review.checkedAt,today);
  return <section className={styles.stocking} aria-label="Stocking">
-  <div className={styles.head}><h3>Stocking</h3><span>Checked {checked}</span></div>
+  <div className={styles.head}>{!hideHeading&&<h3>Stocking</h3>}<span>Checked {checked}</span></div>
   {display.heading&&<div className={styles.statusline}>{display.heading}</div>}
   {display.cards&&<>
    {last!==null&&<div className={styles.group}>

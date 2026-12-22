@@ -28,7 +28,7 @@ export default function SeasonalityDetails({spot,date}:{spot:SeasonalSpotLike&{s
   </div>}
   {assessment.basis==='unknown'&&assessment.reviewedAt&&<p className={styles.muted}>Previous assessment: {day(assessment.reviewedAt)}</p>}
   <h4>Typical pattern by month</h4>
-  <p className={styles.muted}>These ratings estimate a typical year. Current access and retention conditions are listed separately.</p>
+  <p className={styles.muted}>These ratings estimate a typical year.</p>
   <ol className={styles.months} aria-label="Typical monthly prospects, rated from 1 to 10">
    {months.map((score,index)=><li key={MONTH_LABELS[index]} className={index===currentMonth?styles.currentMonth:undefined} aria-current={index===currentMonth?'true':undefined} aria-label={`${MONTH_LABELS[index]}: ${score===null?'unknown':score+' out of 10'}${index===currentMonth?', current month':''}`}>
     <span>{MONTH_SHORT_LABELS[index]}</span><b>{scoreText(score)}</b>

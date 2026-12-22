@@ -71,7 +71,7 @@ Every published record has these fields.
 | `walk` | `{"minutes": [low, high], "description": "..."}`. Use `"minutes": null` when the route is uncertain. The walk filter compares the high value. |
 | `currentStatus` | `label`, `summary`, and `checkedAt`. Display text only; it has no effect on availability, and the detail panel shows it only while the spot is active. The app shows `open` as "Documented access", shows a caution style for `restricted` and `advisory unresolved`, and flags a `checkedAt` older than 14 days. The generic labels `Available candidate` and `Public bank candidate` are hidden. Any other label is shown in sentence case, with only its first letter capitalized. An empty `label` shows no heading, and the box is hidden when both `label` and `summary` are empty. |
 | `history` | `visited` must be `false` (tested). Write `{"visited": false, "notes": ""}` on new records. Some older records keep a research note in `notes`, and the public corpus blanks it. Visits belong in private journals. |
-| `unknowns` | Open questions, shown as "Remaining questions". |
+| `unknowns` | Open questions, shown as "What we don’t know". |
 | `researchLog` | At least one line (tested). Append a dated line for each material check or change. It stays in the stored research, `/api/corpus`, and the download; spot pages do not show it. |
 | `checkedAt` | A date. Set it when you add the record. |
 | `accessAudit`, `availability`, `privacyReview`, `waterQuality`, `seasonality` | Required objects, described below. |
@@ -85,7 +85,7 @@ Optional fields: `scheduledClosures`, `seasonalOverride`, `stocking` (required f
 Coordinates are decimal degrees with north latitude positive and west longitude negative. Five or six decimal places are enough.
 
 - `lat` and `lng` place the map marker and the General area link. Use a sourced location for the area. When a supported fishing pin exists, the marker normally sits on it. The marker implies no permission to park or stand there. It must fall between 44 and 48 degrees north and 125 and 120 degrees west (tested).
-- `parking` and `fishing` are pins: `{"lat", "lng", "label", "confidence", "notes", "sourceIds"}`. Each needs at least one source ID that resolves, and must sit within 0.15 degrees of the marker (both tested).
+- `parking` and `fishing` are pins: `{"lat", "lng", "label", "confidence", "notes", "sourceIds"}`. Each needs at least one source ID that resolves, and must sit within 0.15 degrees of the marker (both tested). Getting to the water shows `walk.description`, `accessNotes`, and the pin notes with each sentence once. A pin gets a row there only when its notes add something or the point is approximate.
 - A parking pin sits inside the supported parking area. A fishing pin sits on usable land at the bank or on a permitted platform. Never use a waterbody center, a midriver point, or an offset from a launch.
 - A pin's button works only when `accessAudit.status` is `supported`, `routeVerified` is true, and the matching `parkingVerified` or `fishingVerified` is true.
 - The words in `confidence` change the label. If it contains `approx`, `area`, `entry`, or `entrance` in any letter case, the app shows the pin as "Approx. point" and marks its road time approximate. Use those words for an approximate point and avoid them for a precisely located one.
@@ -138,7 +138,7 @@ Rules for freshness:
 - Keep retrieval, publication, sample, and event dates separate.
 - Earlier reviews set the next stocking review about a week out, the next water-quality review 14 days out, matching the advisory panel's 14-day age notice, and the next availability review at the date the obstacle could change. Use those as starting points.
 
-Confidence is recorded in four places: `scores.evidence` for the record as a whole, each pin's `confidence` text, `visualVerification.status` (`checked` or `partial`), and `waterSpeedBasis`. Put specific doubts in `unknowns`, a `limitation` field, or `privacyReview.limitations`.
+Confidence is recorded in four places: `scores.evidence` for the record as a whole, each pin's `confidence` text, `visualVerification.status` (`checked` or `partial`), and `waterSpeedBasis`. Put specific doubts in `unknowns`, a `limitation` field, or `privacyReview.limitations`. Write every field a visitor reads as plain sentences about the place. Labels such as "Judgment:" and "Access review, <date>:" are allowed only in `researchLog` (tested), and notes about how a search was run belong there too.
 
 ## Scores stored on a spot
 

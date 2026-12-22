@@ -2,15 +2,21 @@
 title: Map imagery
 type: reference
 created: 2026-11-02
-updated: 2026-12-21
+updated: 2026-12-22
 sources:
   - code: lib/map-imagery.ts
   - code: lib/satellite-layer.ts
   - code: app/LeafletFishingMap.tsx
+  - code: app/FishingMap.tsx
+  - code: app/GoogleFishingMap.tsx
 verified_at: 698e6cb
 ---
 
 # Map imagery
+
+Google's map and satellite views are the primary map whenever the Google Maps key loads. The USGS layers described below are the Leaflet fallback for when Google's map cannot load.
+
+> ⚠️ Read [[0001-google-or-apple-maps]](adr/0001-google-or-apple-maps.md) before changing which map loads or adding a map source.
 
 Close views use the USGS NAIP image service. Wide views use the USGS ImageryOnly tile cache. The detailed layer requests the exact Web Mercator bounds at zooms 16 through 19, with 512 by 512 output rendered into 256 CSS-pixel tiles. RGB bands 0,1,2, JPEG quality 95 and bilinear resampling keep natural colors. Source resolution and capture date vary by area. Each image is checked for a fully transparent or nearly black response before display. The imagery servers support cross-origin pixel inspection. A blank response, network error or 30-second timeout triggers one fallback to the corresponding crop of an overview tile at zoom 15. The map identifies this lower-detail fallback while those tiles remain loaded. Failed overview requests show an error message. Removed tiles cancel pending requests. Use real detail from the image service wherever it is available. Enlarged overview imagery provides continuity during a failure. It cannot establish additional shoreline detail or verify current access. Keep the attribution visible and dark inversion confined to the topographic layer.
 

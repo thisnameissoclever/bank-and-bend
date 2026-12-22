@@ -194,7 +194,8 @@ function rows(events:StockingEvent[],office:string|null=null):StockingDisplayRow
  return [...merged.values()].map(group=>rowFor(group,office));
 }
 
-const COMBINED_UNKNOWN=/combined (planned )?quantity[^.]*unknown/i;
+/** A stored note says the offices' entries cannot be added together: the combined quantity is unknown, or the entries may overlap. */
+const MAY_OVERLAP=/combined (planned )?quantity[^.]*unknown|\bmay overlap\b/i;
 /** The office a schedule row came from, read from its stored note. An empty string when the list names no office. */
 function office(event:StockingEvent):string{
  const notes=event.notes??'';
@@ -220,13 +221,13 @@ function groups(events:StockingEvent[]):StockingEvent[][]{
 }
 const total=(group:StockingEvent[])=>group.reduce((sum,event)=>sum+(event.quantity??0),0);
 /**
- * A window's rows. When separate office lists share the window and a stored note says the combined quantity is unknown,
+ * A window's rows. When separate office lists share the window and a stored note says the combined quantity is unknown or the entries may overlap,
  * each office's rows carry the office name and are never summed with another office's.
  */
 function base(group:StockingEvent[],today:string,withYear:boolean,state?:string):WindowBase{
  const offices=new Map<string,StockingEvent[]>();
  for(const event of group)offices.set(office(event),[...(offices.get(office(event))??[]),event]);
- const separate=offices.size>1&&group.some(event=>COMBINED_UNKNOWN.test(event.notes??''));
+ const separate=offices.size>1&&group.some(event=>MAY_OVERLAP.test(event.notes??''));
  return {dateText:stockingDateText(group[0],today,withYear),start:group[0].date,end:eventEnd(group[0]),
   rows:separate?[...offices.entries()].sort((a,b)=>total(b[1])-total(a[1])).flatMap(([name,events])=>rows(events,stockingOfficeLabel(name,state))):rows(group)};
 }
