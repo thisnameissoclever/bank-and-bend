@@ -50,6 +50,8 @@ export type Gauge = {
   low?: {stage: number; date: string; note: string};
   // A gauge without its own forecast adds the rise forecast at this gauge.
   forecastFrom?: string;
+  // The Weather Service forecasts this place but publishes no readings for it.
+  forecastOnly?: true;
   // The highest stage a dam operator states. A ceiling holds without a forecast until its end date.
   // Other limits, such as a full powerhouse release, only raise the level and still need a forecast.
   limit?: {stage: number; ceiling: boolean; through?: string; note: string; url: string};

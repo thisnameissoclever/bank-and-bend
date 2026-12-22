@@ -98,7 +98,7 @@ const answer = (t: {mock: typeof import('node:test').mock}, replies: Replies) =>
   }) as never);
   return asked;
 };
-const usgsValue = (site: string, value: string | null, unit = 'ft') => ({properties: {monitoring_location_id: `USGS-${site}`, time: '2026-12-22T12:00:00+00:00', value, unit_of_measure: unit}});
+const usgsValue = (site: string, value: string | null, unit = 'ft', time = '2026-12-22T12:00:00+00:00') => ({properties: {monitoring_location_id: `USGS-${site}`, time, value, unit_of_measure: unit}});
 const usgsPage = (features: unknown[], next?: string): Reply => ({body: {features, links: next ? [{rel: 'next', href: next}] : []}});
 const twoStations = (): Record<string, Gauge> => ({
   creek: {name: 'Creek', stations: {usgs: '11'}, toNavd88: 100, datumSource: 'Test'},
@@ -159,6 +159,58 @@ test('every page of a USGS answer counts, and a lost page leaves its stations wi
     assert.ok((await readGauges(lost, now)).length);
     assert.equal(lost.creek.reading, null);
     assert.equal(lost.river.reading, null);
+  }
+});
+
+test('a USGS request names the time window, the parameter, and the row limit', async t => {
+  const asked = answer(t, [['parameter_code=63160', usgsPage([usgsValue('33', '12')])], ['api.waterdata.usgs.gov', usgsPage([usgsValue('11', '3'), usgsValue('22', '7')])]]);
+  const gauges = {...twoStations(), road: {name: 'Road', stations: {usgs: '33:63160'}, toNavd88: 0, datumSource: 'Test'} as Gauge};
+  assert.deepEqual(await readGauges(gauges, now), []);
+  assert.equal(gauges.road.reading?.highestStage, 12);
+  const names = ['monitoring_location_id', 'parameter_code', 'time', 'limit'];
+  assert.deepEqual(asked.map(url => names.map(name => new URL(url).searchParams.get(name))), [
+    ['USGS-11,USGS-22', '00065', '2026-12-15T13:00:00.000Z/..', '10000'],
+    ['USGS-33', '63160', '2026-12-15T13:00:00.000Z/..', '10000'],
+  ]);
+});
+
+test('a USGS missing-data value is not a reading', async t => {
+  answer(t, [['api.waterdata.usgs.gov', usgsPage([usgsValue('11', '-999999'), usgsValue('22', '-0.4')])]]);
+  const gauges = twoStations();
+  assert.match((await readGauges(gauges, now)).join(), /creek: USGS returned no values/);
+  assert.equal(gauges.creek.reading, null);
+  assert.equal(gauges.river.reading?.highestStage, -0.4);
+});
+
+test('a gauge that stopped reporting has no reading', async t => {
+  const old = '2026-12-20T12:00:00Z';
+  const flow = (time?: string): Reply => ({body: {observed: {primaryUnits: 'ft', data: time ? [{validTime: time, primary: 7}] : []}, forecast: {primaryUnits: 'ft', data: [{validTime: '2026-12-26T12:00:00Z', primary: 9}]}}});
+  const usgs = (time: string): [string, Reply] => ['api.waterdata.usgs.gov', usgsPage([usgsValue('22', '7', 'ft', time)])];
+  const river = (stations: Gauge['stations'], extra: Partial<Gauge> = {}): Record<string, Gauge> => ({river: {name: 'River', stations, toNavd88: 0, datumSource: 'Test', ...extra}});
+  const stale: [Record<string, Gauge>, [string, Reply][], RegExp][] = [
+    [river({usgs: '22'}), [usgs(old)], /river: the newest reading is 49 hours old/],
+    [river({nwps: 'RIVR'}), [['RIVR', flow(old)]], /river: the newest reading is 49 hours old/],
+    [river({nwps: 'RIVR'}), [['RIVR', flow()]], /river: no readings were returned/],
+    [river({usgs: '22', nwps: 'RIVR'}), [usgs(old), ['RIVR', flow(old)]], /river: the newest reading is 49 hours old/],
+    [river({tides: '1'}), [['product=water_level', {body: {data: [{t: '2026-12-20 12:00', v: '6.0'}]}}], ahead, ['product=predictions', {body: {predictions: [{t: '2026-12-20 12:00', v: '4.8'}]}}]], /river: No water level from the last day/],
+  ];
+  for (const [gauges, replies, problem] of stale) {
+    answer(t, replies);
+    assert.match((await readGauges(gauges, now)).join('; '), problem);
+    assert.equal(gauges.river.reading, null);
+    t.mock.restoreAll();
+  }
+  // A daily gauge, a slow copy of a current gauge, and a place with only a forecast all count.
+  const current: [Record<string, Gauge>, [string, Reply][]][] = [
+    [river({nwps: 'RIVR'}), [['RIVR', flow('2026-12-21T05:00:00Z')]]],
+    [river({usgs: '22', nwps: 'RIVR'}), [usgs('2026-12-22T12:00:00Z'), ['RIVR', flow(old)]]],
+    [river({nwps: 'RIVR'}, {forecastOnly: true}), [['RIVR', flow()]]],
+  ];
+  for (const [gauges, replies] of current) {
+    answer(t, replies);
+    assert.deepEqual(await readGauges(gauges, now), []);
+    assert.equal(gauges.river.reading?.highestStage, 9);
+    t.mock.restoreAll();
   }
 });
 

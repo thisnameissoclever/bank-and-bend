@@ -22367,5 +22367,133 @@
         "Whether the business now takes customers for fishing, and where they park and fish."
       ]
     }
-  ]
+  ],
+  "followUp": {
+    "checkedAt": "2026-12-22",
+    "baselineCommit": "be61695",
+    "sharedAvailabilityRevision": 590,
+    "availabilityProposal": "data/availability-proposals-2026-12-24.json",
+    "scope": "Three accesses outside the overdue list whose status summaries dated from November 5, 2026. The counts above leave them out.",
+    "failedRequests": [
+      {
+        "url": "https://www.ci.independence.or.us/wp-content/uploads/2026/11/City-of-Independence_November-20_2026.pdf",
+        "result": "A direct request returned a 146-byte refusal page.",
+        "alternatives": [
+          "A page-reading service returned the full newsletter."
+        ],
+        "affects": [
+          "willamette-independence-riverview-bank"
+        ]
+      },
+      {
+        "url": "https://www.oregonaquaculture.org/producers.html",
+        "result": "HTTP 404",
+        "alternatives": [
+          "The ODFW license list, the farm’s own pages, and the Travel Oregon listing."
+        ],
+        "affects": [
+          "rainbow-trout-farm-sandy"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "merwin-park-reservoir-bank",
+        "name": "Lake Merwin · Merwin Park bank",
+        "state": "WA",
+        "researchedAt": "2026-12-22",
+        "disposition": "changed",
+        "changedFields": [
+          "availability",
+          "currentStatus",
+          "researchLog",
+          "sources",
+          "waterQuality"
+        ],
+        "activeAtBaseline": true,
+        "effectiveActive": true,
+        "liveOverrideRevision": 2,
+        "checks": {
+          "access": "PacifiCorp lists the park open all year with bank fishing, 7:30 a.m. to 6 p.m. from October 1 through March 31. Its fee page gives a $2 parking charge on Fridays through Sundays and holidays from Memorial Day weekend through September 15.",
+          "rules": "No emergency rule names Lake Merwin, and WAC 220-312-030 lists no closed season for it.",
+          "waterAdvisories": "The state and county algae pages and the state fish advice list name no advisory for the lake.",
+          "waterMargin": {
+            "status": "pass",
+            "feet": 2.86,
+            "required": 2,
+            "validThrough": "2027-01-19"
+          }
+        },
+        "remaining": [
+          "Exact exposed shoreline at the current low reservoir level is not shown by the aerial."
+        ]
+      },
+      {
+        "id": "rainbow-trout-farm-sandy",
+        "name": "Rainbow Trout Farm · paid pond fishing",
+        "state": "OR",
+        "researchedAt": "2026-12-22",
+        "disposition": "changed",
+        "changedFields": [
+          "accessNotes",
+          "availability",
+          "currentStatus",
+          "paidFishing",
+          "researchLog",
+          "scoreReasons",
+          "seasonNotes",
+          "seasonality",
+          "sources",
+          "stocking",
+          "waterQuality"
+        ],
+        "activeAtBaseline": true,
+        "effectiveActive": true,
+        "liveOverrideRevision": 2,
+        "checks": {
+          "access": "The farm’s hours and prices match the listing. It opens on weekends only in January and February and posts no holiday hours.",
+          "waterAdvisories": "The Oregon algae and fish advice lists name no advisory for these ponds.",
+          "stocking": "ODFW’s 2026 license list still names the farm for rainbow trout and catch-your-own fishing. The farm’s visit page still describes ten stocked ponds. No source gives delivery dates."
+        },
+        "remaining": [
+          "Current pond assignments and fish availability by size."
+        ]
+      },
+      {
+        "id": "willamette-independence-riverview-bank",
+        "name": "Willamette River · Independence Riverview Park bank",
+        "state": "OR",
+        "researchedAt": "2026-12-22",
+        "disposition": "changed",
+        "changedFields": [
+          "accessAudit",
+          "availability",
+          "currentStatus",
+          "fishing",
+          "parking",
+          "researchLog",
+          "sources",
+          "waterQuality"
+        ],
+        "activeAtBaseline": true,
+        "effectiveActive": true,
+        "liveOverrideRevision": 2,
+        "checks": {
+          "access": "The January 1 closing date is gone. Voters passed the parks fee, the council backed keeping Riverview Park open, and the city expected to start reopening parks the week of December 21. The city’s closure page, last updated in August, still gives December 31 as the end date.",
+          "rules": "ODFW’s updates list one change above Willamette Falls, a two-rod allowance through December 31.",
+          "waterAdvisories": "The Oregon algae list names no advisory here. The mercury limits on resident fish still apply.",
+          "waterMargin": {
+            "status": "pass",
+            "feet": 3.06,
+            "required": 3,
+            "validThrough": "2026-12-29"
+          }
+        },
+        "remaining": [
+          "Whether the city posts a new end date for Riverview Park.",
+          "No recent shore-specific catch sample was found. Current regional walleye reports mostly describe boats."
+        ]
+      }
+    ]
+  }
 }

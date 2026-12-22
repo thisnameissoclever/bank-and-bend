@@ -191,7 +191,7 @@ It covers every available spot on connected water: a river, tidal water, a sloug
 | Margin | 2 feet with a gauge on the same reach. 3 feet where the level comes from another reach or river, or where the river falls more than 2 feet or passes a dam, weir, or falls before the gauge. |
 | Floating dock | The shore end or the gangway top must pass, because people have to reach the dock. |
 | Fixed pier | Its deck height must pass, or a dated image must show it usable at higher water. |
-| Missing reading, survey, or datum | The result is unknown, which never counts as a pass. |
+| Missing reading, survey, or datum | The result is unknown, which never counts as a pass. A gauge whose newest reading is more than 36 hours old has no reading. A place the Weather Service only forecasts is marked `forecastOnly`. |
 
 When a spot falls short, try once to move the point to higher ground on the same public bank, within about 15 meters. Confirm on an image that the new point is open, dry, reachable, and still fishable. Note the reason for a longer move in the spot's log. Otherwise turn the spot off with the reason that no place to stand is confirmed above high water. Remove the point only when it is wrong at normal levels.
 

@@ -46,3 +46,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-22: USGS readings move to the new service
 
 - [[SOURCES]](SOURCES.md): gives the request for the USGS Water Data API, which replaces `waterservices.usgs.gov`. `scripts/check-water-levels.ts` now reads it.
+- [[METHODOLOGY]](METHODOLOGY.md): a gauge whose newest reading is more than 36 hours old has no reading.

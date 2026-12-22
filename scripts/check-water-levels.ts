@@ -16,6 +16,9 @@ import {catalogProblems, evaluateCheck, LIMIT_VALID_DAYS, OBSERVATION_DAYS, type
 const CHECKS_FILE = 'data/water-checks.json';
 const DAY = 86_400_000;
 const USGS_TURNS = 3;
+// Most gauges report at least hourly. Foster Lake and Canby Ferry report once a day, and a day's
+// reading can be published hours late.
+const STALE_HOURS = 36;
 const FEET_PER_METER = 3.280839895;
 const MODELS = 'https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/';
 const GROUND_SERVICES = [
@@ -76,7 +79,8 @@ async function usgsReadings(stations: string[], since: number, problems: string[
           const data = await getJson(page);
           for (const {properties: {monitoring_location_id: id, time, value, unit_of_measure: unit}} of data.features) {
             const station = byId.get(id);
-            if (!station || value === null || value === '' || !Number.isFinite(Number(value))) continue;
+            // USGS marks missing data with a value such as -999999.
+            if (!station || value === null || value === '' || !(Number(value) > -900)) continue;
             if (unit !== 'ft') throw new Error(`${station} reports in ${unit}`);
             if (!readings.has(station)) readings.set(station, []);
             readings.get(station)!.push({time: Date.parse(time), stage: Number(value)});
@@ -126,13 +130,17 @@ export async function readGauges(gauges: Record<string, Gauge>, now: number): Pr
   // A gauge with any failed source has no reading, because the source that failed may hold the highest level.
   const failed = new Set<string>();
   const found = new Map<string, {observed: Reading | null; forecast: Reading | null; through: number | null}>();
-  await inTurns(Object.entries(gauges), 6, async ([key, {stations: {usgs: usgsId, nwps, tides}}]) => {
+  await inTurns(Object.entries(gauges), 6, async ([key, {stations: {usgs: usgsId, nwps, tides}, forecastOnly}]) => {
     const observed: Reading[] = [...(usgsId ? usgs.get(usgsId) ?? [] : [])];
     const forecast: Reading[] = [];
     const fail = (error: Error) => { failed.add(key); problems.push(`${key}: ${error.message}`); };
     if (usgsId && !observed.length) fail(new Error('USGS returned no values'));
     if (nwps) await weatherService(nwps, since).then(data => { observed.push(...data.observed); forecast.push(...data.forecast); }, fail);
     if (tides) await tideStation(tides, since, now).then(data => { observed.push(...data.observed); forecast.push(...data.forecast); }, fail);
+    // Two services may copy one gauge at different speeds, so its newest reading from either one counts.
+    const newest = observed.reduce((latest, item) => Math.max(latest, item.time), -Infinity);
+    const hours = (now - newest) / 3_600_000;
+    if (!failed.has(key) && (usgsId || nwps || tides) && !forecastOnly && !(hours <= STALE_HOURS)) fail(new Error(observed.length ? `the newest reading is ${Math.round(hours)} hours old` : 'no readings were returned'));
     found.set(key, {observed: highest(observed), forecast: highest(forecast), through: forecast.length ? Math.max(...forecast.map(item => item.time)) : null});
   });
   for (const [key, gauge] of Object.entries(gauges)) {
