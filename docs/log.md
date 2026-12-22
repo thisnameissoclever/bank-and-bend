@@ -43,4 +43,5 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[DATA-MODEL]](DATA-MODEL.md): `lib/stocking-display.ts` is listed as a source, and a weight in text that says `total`, such as `15 lb total`, never makes fish catchable.
 - [[STOCKING]](STOCKING.md): only `confirmed-record` and `schedule-only` reviews count a passed plan as delivered.
 - [[STOCKING]](STOCKING.md): Stocking sources keep one link per host and path, titled by the first cited title that names the water, otherwise the first that isn't bookkeeping.
+- Source cards in `data/spots.json` shared by five or more spots now say what the source covers instead of how it was checked. No page rule changed.
 - Research record: [2026-12-21 stocking refresh](research/2026-12-21-stocking.md).
