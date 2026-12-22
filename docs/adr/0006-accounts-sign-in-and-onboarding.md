@@ -12,7 +12,7 @@ verified_at: a8295d0
 
 # No account is required, and sign-in offers Google, Apple, and a password
 
-People can use the map, read research, and post public text comments without an account. An account is required to save a favorite, post a photo or a private comment, set custom weights, and receive favorite notifications. The owner wants the store listings to be able to say that no account is required ([[0011-store-requirements-and-listing]](0011-store-requirements-and-listing.md)).
+People can use the map and read research without an account. The owner wants the store listings to be able to say that no account is required ([[0011-store-requirements-and-listing]](0011-store-requirements-and-listing.md)). Other records say what an account adds: comments in [[0005-comments]](0005-comments.md), notifications in [[0007-notifications]](0007-notifications.md), and custom weights in [[0008-personal-scoring-weights]](0008-personal-scoring-weights.md). Favorites are below.
 
 ## Sign-in methods
 

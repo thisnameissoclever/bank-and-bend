@@ -29,8 +29,8 @@ Before this change each account keeps one private block of notes per spot. On 20
 
 - The owner said his notes can be public. Proposed, awaiting his word: each note is split at its date lines into public comments under his display name, text before the first date line becomes one comment dated by the record's last update, and he reviews the result before it is published, because the notes were written as private.
 - Notes saved by any other account before the change become private comments.
-- The original notes are kept until the owner confirms the result. Visit, rating, and last-visited entries stay as they are.
+- The original notes are kept. Visit, rating, and last-visited entries stay as they are.
 
 ## Consequences
 
-Both app stores set rules for public content: terms accepted before posting, a report button, a way to block a user, content filtering, and a published contact. The administrator moderates comments and accounts ([[0009-administrator-and-admin-panel]](0009-administrator-and-admin-panel.md)). Location data is stripped from uploaded photos.
+Both app stores set rules for public content: terms accepted before posting, a report button, a way to block a user, content filtering, and a published contact. [[0009-administrator-and-admin-panel]](0009-administrator-and-admin-panel.md) covers moderation. Location data is stripped from uploaded photos.

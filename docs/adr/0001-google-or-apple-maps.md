@@ -7,6 +7,8 @@ updated: 2026-12-22
 sources:
   - code: app/GoogleFishingMap.tsx
   - code: app/FishingMap.tsx
+  - code: app/LeafletFishingMap.tsx
+  - code: lib/travel.ts
 verified_at: a8295d0
 ---
 

@@ -4,6 +4,8 @@ type: reference
 status: accepted
 created: 2026-12-22
 updated: 2026-12-22
+sources:
+  - code: lib/travel.ts
 verified_at: a8295d0
 ---
 
@@ -17,7 +19,7 @@ Each release must satisfy the Apple App Store and Google Play. The requirements 
 - **Sign-in and account deletion.** [[0006-accounts-sign-in-and-onboarding]](0006-accounts-sign-in-and-onboarding.md) lists what each store requires.
 - **Public content.** [[0005-comments]](0005-comments.md) lists what both stores require.
 - **Over-the-air code.** Both stores allow interpreted code delivered outside review when it keeps the app's advertised purpose.
-- **Privacy forms.** Each store needs a privacy policy and a data form listing what leaves the device. A person's location is never stored on our server ([[0007-notifications]](0007-notifications.md)). Road-time estimates send the person's position to the routing service, and photos and account details are collected, so the policy and the forms must say so.
+- **Privacy forms.** Each store needs a privacy policy and a data form listing what leaves the device. Road-time estimates send the person's position to the routing service, and photos and account details are collected, so the policy and the forms must say so. [[0007-notifications]](0007-notifications.md) covers where location is kept.
 - **Permissions.** Location and notification prompts follow each platform's rules, including the limit on asking again.
 
 ## Listing claims
