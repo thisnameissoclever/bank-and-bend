@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color,MAX_DRIVE_MINUTES} from '../lib/model.ts';
+import {DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color,MAX_DRIVE_MINUTES,splitSentences,withoutRepeatedSentences} from '../lib/model.ts';
 import {stockingSpecies} from '../lib/stocking-view.ts';
 import type {StockingEvent} from '../lib/stocking.ts';
 import {pacificDate,seasonAssessment,validSeasonality,validSeasonalOverride} from '../lib/seasonality.ts';
@@ -263,4 +263,18 @@ test('every spot and stocking event uses only typed keys',()=>{
 });
 test('stored stocking species use the spelling the species filter shows',()=>{
  for(const s of data)for(const e of s.stocking?.events??[])assert.equal(e.species,stockingSpecies(e.species),s.id);
+});
+
+test('Getting to the water text shows each sentence once',()=>{
+ const walk='From the lot, walk west to the rock edge. The final steps are uneven.';
+ const access='The parking pin is in the city lot. From the lot, walk west to the rock edge. The final steps are uneven.';
+ const parking='The parking pin is in the city lot.';
+ assert.deepEqual(withoutRepeatedSentences([walk,access,parking,null]),[walk,'The parking pin is in the city lot.','','']);
+ assert.deepEqual(splitSentences('Park at Mt. Hood Rd. near St. Clair. Closed 6 p.m. Tuesdays. Walk 5 min.'),['Park at Mt. Hood Rd. near St. Clair.','Closed 6 p.m. Tuesdays.','Walk 5 min.']);
+ for(const spot of data){
+  const texts=withoutRepeatedSentences([spot.walk.description,spot.accessNotes,spot.parking?.notes,spot.fishing?.notes]);
+  const all=texts.flatMap(splitSentences).map(x=>x.toLowerCase());
+  assert.equal(new Set(all).size,all.length,spot.id);
+  assert.ok(texts.join(' ').length<=[spot.walk.description,spot.accessNotes,spot.parking?.notes??'',spot.fishing?.notes??''].join(' ').length,spot.id);
+ }
 });

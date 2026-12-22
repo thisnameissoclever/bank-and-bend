@@ -102,7 +102,6 @@ export function stockingAgeText(date:string,today:string):string{
 function monthAge(date:string,today:string):string{
  const months=(Number(today.slice(0,4))-Number(date.slice(0,4)))*12+Number(today.slice(5,7))-Number(date.slice(5,7));
  if(months<=0)return 'this month';
- // A range that ends in the current month reads "last month to this month" or "3 months ago to this month".
  if(months===1)return 'last month';
  return months<=24?`${months} months ago`:`${Math.floor(months/12)} years ago`;
 }
@@ -110,7 +109,8 @@ function monthAge(date:string,today:string):string{
 export function stockingMonthAgeText(start:string,end:string,today:string):string{
  const newest=monthAge(end>today?today:end,today), oldest=monthAge(start,today);
  if(newest===oldest)return newest;
- if(newest==='this month')return `${oldest} to this month`;
+ // Newest first, as every range reads: "this month to last month" or "this month to 3 months ago".
+ if(newest==='this month')return `this month to ${oldest}`;
  const n=(text:string)=>text==='this month'?0:text==='last month'?1:Number(/^\d+/.exec(text)?.[0]);
  if(/years/.test(oldest)||/years/.test(newest))return `${newest.replace(/ ago$/,'')} to ${oldest}`;
  return `${n(newest)} to ${n(oldest)} months ago`;

@@ -40,7 +40,32 @@
     },
     "confirmedSizesSetFromSchedule": 6,
     "reviewDatesUpdated": 24,
-    "availabilityProposals": [],
+    "availabilityProposals": [
+      {
+        "file": "data/availability-proposals-2026-12-21.json",
+        "applied": false,
+        "records": [
+          {
+            "spotId": "east-fork-lucia-upstream-bank",
+            "expectedRevision": 2,
+            "change": "reason wording"
+          },
+          {
+            "spotId": "mayfield-lake-park-bank",
+            "expectedRevision": 1,
+            "change": "reason wording"
+          },
+          {
+            "spotId": "sandy-oxbow-coho-bank",
+            "expectedRevision": 3,
+            "change": "reason wording"
+          }
+        ],
+        "note": "These three spots have saved shared records, so their reworded data/spots.json reasons reach visitors only after the proposal is applied. Each record keeps the saved active state, dates, closure start, and sources and changes only the reason. The file's other 66 records were applied earlier and match the live records.",
+        "formatCheck": "validateAvailabilityProposal accepted all 69 records against data/spots.json. A dry run of processAvailabilityProposal against the public /api/availability snapshot read on 2026-12-21 (global revision 418) found 66 identical records and 3 that would write at the expected revisions.",
+        "overrideCheck": "Of the 13 spots whose availability reason this update rewrites, only these three have saved shared records. The ten Willamette and Multnomah Channel spots below have none, so data/spots.json governs them."
+      }
+    ],
     "sourceRecordChanges": {
       "titlesChanged": 367,
       "titleChangeRule": "Source titles name the publication and, where the link is specific, the water. Check dates, query wording, and date ranges were removed because checkedAt and publishedAt hold them. A number range reads \"N to M\".",
@@ -81,7 +106,7 @@
         }
       ],
       "dashTitlesReplaced": 88,
-      "kindsConfirmed": "The 12 ODFW Willamette Zone fishing report records point to a page whose weekly table lists planned stocking by week (the week of December 21, 2026 on December 21) and which says trout stocking is scheduled from December through March. The Deep Lake record points to the annual plan. All 13 kinds stay.",
+      "kindsConfirmed": "The 12 ODFW Willamette Zone fishing report records point to a page whose weekly table lists planned stocking by week (the week of December 21, 2026 on December 21) and which says trout stocking is scheduled from December through March. The Deep Lake record points to the annual plan. All 13 kinds stay. The reread confirmed only the kind. Each record's description summarizes the dated snapshot behind its checkedAt, so the dates stay.",
       "sourceDatesUpdated": 35,
       "sourceDateRule": "checkedAt moved to 2026-12-21 only on records whose URL was retrieved that day: the annual plan, nine water-specific fish plant queries, and the archived April 23 and June 11 ODFW reports. The count covers records that also exist on main; offutt-lake-plants and the new plan records carry the same date.",
       "existingPlanRecordsUpdated": [
@@ -173,7 +198,13 @@
     "visitorWording": {
       "fieldsRewritten": 158,
       "rule": "Visitor-facing spot text no longer refers to this record, this entry, or this listing. Research log lines are dated history and keep their wording. References to an agency record, such as OHA's Foster Lake record, stay.",
-      "dranoRuleCheck": "WAC 220-312-030 opens Drano Lake salmon March 16 through December 31. The prospects rationale now says salmon cannot be kept in January, February, or the first half of March. The stored retention notes describe only the October and November rules; the WAC also lists a Wednesday closure from the second Wednesday in April through June 30 and a hatchery steelhead limit of 2 from January 1 through March 15. Those notes were left for the next prospects review."
+      "dranoRuleCheck": "WAC 220-312-030 opens Drano Lake salmon March 16 through December 31. The prospects rationale says salmon cannot be kept in January, February, or the first half of March. The retention notes now cover every period in the rule: hatchery steelhead from January 1 through March 15, the March 16 to June 30, July, August to October, and November to December limits, the steelhead closures in July through October, the Wednesday and October Tuesday-to-Wednesday closures, the night closure, and the anti-snagging rule. The earlier 12-inch salmon minimum is not in the Drano section of WAC 220-312-030 and was dropped.",
+      "anglerTextRewritten": "Ten privacy, room, overall, and background texts at Silver Lake Resort, Cowlitz Mission Bar, Haapa Boat Launch, Kress Lake, and Washougal Hathaway now describe the angler without a gender, and 20 sentences that began with a lowercase \"an angler\" are capitalized. The lowercase came from the stored text.",
+      "sourceTitleDateSuffixes": "Removed the trailing retrieved-date parenthetical from 670 source titles. Each source's checkedAt already held that date, so no date changed.",
+      "latestDeliveryDates": "Eleven source descriptions that gave the latest WDFW delivery as an ISO date now give it as May 15, 2026.",
+      "localLimitsReasons": "The availability reason on ten Willamette and Multnomah Channel spots pointed visitors to access notes for local limits. Eight now state the limit from the access notes, and Sellwood Riverfront and Meldrum Bar, whose notes list none, keep only the first sentence.",
+      "otherRewrites": "Rewrote the Mayfield Lake Park and East Fork Lucia availability reasons, the Salmon Creek Klineline evidence reason, the Hartman Pond visual check note and first access finding, and the Lewis and Clark River and Necanicum water quality limitations so they describe the spot for an angler.",
+      "blackStatewideQuery": "The description on the Black Lake statewide WDFW plant record now matches its title: a statewide query on waters named Black, of which only the Black Lake (Thurston County) rows apply. All five Black Lake accesses cite it."
     }
   },
   "reachAndIdentityChecks": [

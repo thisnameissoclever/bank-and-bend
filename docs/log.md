@@ -42,4 +42,5 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[STOCKING]](STOCKING.md): the evidence section says which review fields the detail panel shows. The checked date, a status line, the delivery and plan sections, and source titles appear; the review summary, limitation, next review date, event notes, and source descriptions stay in the record and the corpus. The collapsed lists are Later plans and Other deliveries, and an assumed delivery's map flag is dashed and marked "scheduled".
 - [[DATA-MODEL]](DATA-MODEL.md): `lib/stocking-display.ts` is listed as a source, and a weight in text that says `total`, such as `15 lb total`, never makes fish catchable.
 - [[STOCKING]](STOCKING.md): only `confirmed-record` and `schedule-only` reviews count a passed plan as delivered.
+- [[STOCKING]](STOCKING.md): Stocking sources keep one link per host and path, titled by the first cited title that names the water, otherwise the first that isn't bookkeeping.
 - Research record: [2026-12-21 stocking refresh](research/2026-12-21-stocking.md).

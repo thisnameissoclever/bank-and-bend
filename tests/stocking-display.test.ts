@@ -197,8 +197,8 @@ test('put, grow and take fish are young',()=>{
 });
 
 test('a total weight is not a weight per fish',()=>{
- for(const size of ['15 lb total','1,015 lb total','Total 2 pounds'])assert.equal(stockingSize(event({size,lifeStage:undefined})),'unknown',size);
- assert.equal(stockingSize(event({size:'15 lb',lifeStage:undefined})),'catchable');
+ for(const size of ['15 lb total','1,015 lb total','2 pounds total','15-lb total'])assert.equal(stockingSize(event({size,lifeStage:undefined})),'unknown',size);
+ for(const size of ['15 lb','1.5 lb each, 300 lb total','1.5 lb each, 15 lb total','15 lb total, 1.5 lb each'])assert.equal(stockingSize(event({size,lifeStage:undefined})),'catchable',size);
 });
 
 test('office lists show each office on its own rows, never summed and never as alternatives',()=>{
@@ -492,8 +492,8 @@ test('a planned size stored on a confirmed delivery reads as the scheduled size'
 });
 
 test('a range of months that reaches the current month never reads "0 to"',()=>{
- assert.equal(stockingMonthAgeText('2026-11-01','2026-12-31','2026-12-21'),'last month to this month');
- assert.equal(stockingMonthAgeText('2026-09-01','2026-12-31','2026-12-21'),'3 months ago to this month');
+ assert.equal(stockingMonthAgeText('2026-11-01','2026-12-31','2026-12-21'),'this month to last month');
+ assert.equal(stockingMonthAgeText('2026-09-01','2026-12-31','2026-12-21'),'this month to 3 months ago');
  for(const today of ['2026-04-20','2026-11-15','2026-12-21','2027-06-01'])for(const spot of spots){
   const d=stockingDisplay(spot.stocking!,today,contextOf(spot));
   assert.doesNotMatch(JSON.stringify(d),/\b0 to 1 months/,spot.id+' @ '+today);
@@ -517,7 +517,7 @@ test('assumed plans are computed once per review and day',()=>{
 });
 
 test('the panel headline and the Stocking list latest delivery agree for every stocked access',()=>{
- const pick=(w:{dateText:string;ageText:string;assumed:boolean;start:string;end:string}|null)=>w&&[w.start,w.end,w.dateText,w.ageText,w.assumed];
+ const pick=(w:{dateText:string;ageText:string;assumed:boolean;start:string;end:string;rows:StockingDisplayRow[]}|null)=>w&&[w.start,w.end,w.dateText,w.ageText,w.assumed,w.rows];
  for(const today of ['2026-04-20','2026-06-15','2026-11-15','2026-12-21','2027-03-10','2027-06-01']){
   let compared=0;
   for(const spot of spots){

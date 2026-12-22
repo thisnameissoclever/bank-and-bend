@@ -26,9 +26,8 @@ export function stockingSpecies(species:string):string{
  * A figure over 20 lb is read as a total, not a fish, and a decimal such as "0.1 lb" is never read as "1 lb".
  */
 function statedWeight(text:string):boolean{
- // "15 lb total" is the weight of a whole load.
- if(/\btotal\b/.test(text))return false;
- for(const match of text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)[ -](?:lbs?|pounds?)\b/g)){
+ // "15 lb total" is the weight of a whole load, so the figure directly before "total" is skipped.
+ for(const match of text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)[ -](?:lbs?|pounds?)\b(?!\s+total\b)/g)){
   const pounds=Number(match[1]);
   if(pounds>=1&&pounds<=20)return true;
  }
@@ -95,7 +94,8 @@ export function stockingRecency({delivery}:ReturnType<typeof stockingSummary>):s
  return delivery?.ageText??'No confirmed date';
 }
 /** An age short enough for a map flag: "11d", "8mo", "2y", "10-14d". */
-const shortAge=(age:string)=>age.replace(/^this month$/,'this mo').replace(/^(?:last month|(\d+) months ago) to this month$/,(_,n)=>`0-${n??1}mo`)
+const shortAge=(age:string)=>age.replace(/^this month$/,'this mo').replace(/^this month to (?:last month|(\d+) months ago)$/,(_,n)=>`0-${n??1}mo`)
+ .replace(/^this month to (\d+) years ago$/,'0mo-$1y')
  .replace(/^last month\b/,'1mo').replace(/^Today to /,'0 to ').replace(/ ago$/,'').replace(/ days?\b/g,'d').replace(/ months?\b/g,'mo').replace(/ years?\b/g,'y').replace(/ to /g,'-');
 /** What a map marker shows: the flag, the words that end its title, and whether the delivery is an assumed one. */
 export function stockingMarker(review:StockingReview|undefined,options:StockingOptions,today:string){

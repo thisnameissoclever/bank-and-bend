@@ -151,6 +151,8 @@ test('map markers use one short age format and mark an assumed delivery as sched
  assert.equal(marker({date:'2024-01-10'},'2027-01-03').flag,'2y');
  assert.equal(marker({date:'2026-11-01',datePrecision:'month'}).flag,'this mo');
  assert.equal(marker({date:'2026-09-01',through:'2026-11-03',datePrecision:'month'}).flag,'0-2mo');
+ assert.equal(marker({date:'2026-10-01',through:'2026-11-03',datePrecision:'month'}).flag,'0-1mo');
+ assert.equal(marker({date:'2023-10-01',through:'2026-11-03',datePrecision:'month'}).flag,'0mo-3y');
  assert.deepEqual(marker({status:'scheduled',date:'2026-11-09'}),{flag:'Planned',label:'No confirmed date',assumed:false});
 });
 test('recent sorting puts confirmed dates first and never mutates the input',()=>{
