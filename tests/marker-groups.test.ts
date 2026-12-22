@@ -144,6 +144,8 @@ test('+N from zoom 15 always raises the zoom, and never past 18',()=>{
   }
  }
  assert.deepEqual(groupView([item('a',0),item('m',30)],{...options,zoom:15}),{zoom:17,x:0,y:0});
+ // Beside the side panel, the leader centers in the strip that is left.
+ assert.deepEqual(groupView([item('a',0),item('m',30)],{...options,zoom:15,covered:904}),{zoom:17,x:113,y:0});
 });
 test('parking and fishing pins show from zoom 12, past where a list selection lands',()=>{
  assert.deepEqual([9,11,11.5,12,12.5,16].map(pinsShown),[false,false,false,true,true,true]);

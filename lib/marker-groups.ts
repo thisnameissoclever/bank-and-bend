@@ -208,10 +208,12 @@ export function fitMarkers(items:MarkerItem[],{zoom,width:full,height,obstacles,
  const plain=fitView(items,{zoom,width,height,padding:{top:65,right:55,bottom:65,left:55},snap,maxZoom});
  const fitted=Math.max(minZoom,plain.zoom);
  if(!covered)return {...plain,zoom:fitted};
- // A narrow strip cannot hold the whole region, so it shows the marker that stands for the most spots.
+ // A narrow strip cannot hold the whole region, so it shows one marker whole: the selected one, or else the marker
+ // that stands for the most spots.
  const scale=2**(fitted-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
- const largest=groupMarkers(scaled,{selectedId,zoom:fitted}).reduce((a,b)=>b.memberIds.length>a.memberIds.length?b:a);
- const leader=scaled.find(i=>i.id===largest.id)!,boxes=footprint(leader,largest.memberIds.length);
+ const groups=groupMarkers(scaled,{selectedId,zoom:fitted});
+ const shown=groups.find(g=>g.id===selectedId)??groups.reduce((a,b)=>b.memberIds.length>a.memberIds.length?b:a);
+ const leader=scaled.find(i=>i.id===shown.id)!,boxes=footprint(leader,shown.memberIds.length);
  const middle=(Math.min(...boxes.map(b=>b.left))+Math.max(...boxes.map(b=>b.right)))/2;
  return {zoom:fitted,x:(middle+covered/2)/scale,y:leader.y/scale};
 }
@@ -251,5 +253,7 @@ export function fitAccess(items:MarkerItem[],spot:{id:string}&Point,points:Point
 /** Selecting +N fits the group, whose leader comes first. When that would not zoom in, it zooms in two levels around the leader. */
 export function groupView(group:MarkerItem[],options:Omit<ClearOptions,'maxZoom'|'selectedId'>):FitView{
  const leader=group[0],fit=fitMarkers(group,{...options,maxZoom:GROUP_FIT_ZOOM,selectedId:leader.id});
- return fit.zoom>options.zoom?fit:{zoom:Math.min(SPLIT_ZOOM,options.zoom+2),x:leader.x,y:leader.y};
+ if(fit.zoom>options.zoom)return fit;
+ const zoom=Math.min(SPLIT_ZOOM,options.zoom+2);
+ return {zoom,x:leader.x+(options.covered??0)/2/2**(zoom-options.zoom),y:leader.y};
 }
