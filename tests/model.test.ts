@@ -290,7 +290,8 @@ test('the license box is replaced only when the fishing text already says what i
  assert.equal(statesFishingLicense(spot('An Oregon license is required.')),true);
  assert.equal(statesFishingLicense({...spot(''),fishingBackground:'Bring a fishing licence.'}),true);
  assert.equal(statesFishingLicense(spot('A license is required.',['trout','salmon'])),false);
- assert.equal(statesFishingLicense({...spot('A license is required.',['salmon']),retentionNotes:'Record each fish on a combined angling tag.'}),true);
+ assert.equal(statesFishingLicense({...spot('A license is required.',['salmon']),retentionNotes:'Record each fish on a combined angling tag.'}),false);
+ assert.equal(statesFishingLicense(spot('The hatchery platform requires a license. The county frontage is below the bridge.',['salmon'])),false);
  assert.equal(statesFishingLicense(spot('A license and sturgeon endorsement are required.',['sturgeon'])),true);
  assert.equal(statesFishingLicense(spot('Buy a tag.',['steelhead'])),false);
 });

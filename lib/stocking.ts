@@ -104,7 +104,7 @@ export const GENERIC_STOCKING_SENTENCES:RegExp[]=[
  // Research bookkeeping
  /^(This is a search result, not proof that fish have never been stocked|No (matching ODFW )?stocking (row|entry) does not (prove|establish) .*)\.$/,
  /^(Resident fish and older stocking|Existing (resident-fish evidence|access and advisory restrictions|consumption and algae findings)) remains? separate( evidence)?\.$/,
- /^(Release counts cover one lake and must be counted once|The reservoir totals apply once across the listings|Check each access separately|Resident fish and catch at each access require separate evidence)\.$/,
+ /^(Check each access separately|Resident fish and catch at each access require separate evidence)\.$/,
  /^(ODFW water-specific schedule|ODFW lists this stocking week|Clackamas office row|ODFW leaves the office blank|ODFW gives no office for this row)\.$/,
  /^ODFW office: .*\.$/,
  /^ODFW planned stocking week; completion was not confirmed\b.*$/,

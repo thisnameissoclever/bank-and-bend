@@ -135,7 +135,7 @@ Rules for freshness:
 - A `nextReviewAt` on or before today marks a record as due. It is a reminder of the next review. The [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) lists every due or undated record.
 - Every swept record gets a new `checkedAt` and `nextReviewAt`, including records with no change. An active spot whose status summary still holds also gets a new `currentStatus.checkedAt`. A record whose sources could not be read keeps its earlier dates.
 - Keep retrieval, publication, sample, and event dates separate.
-- Earlier reviews set the next stocking review about a week out, the next water-quality review 14 days out and the next availability review at the date the obstacle could change. Use those as starting points.
+- Earlier reviews set the next stocking review about a week out, the next water-quality review 14 days out, matching the advisory panel's 14-day age notice, and the next availability review at the date the obstacle could change. Use those as starting points.
 
 Confidence is recorded in four places: `scores.evidence` for the record as a whole, each pin's `confidence` text, `visualVerification.status` (`checked` or `partial`), and `waterSpeedBasis`. Put specific doubts in `unknowns`, a `limitation` field, or `privacyReview.limitations`. Write every field a visitor reads as plain sentences about the place. Labels such as "Judgment:" and "Access review, <date>:" are allowed only in `researchLog` (tested), and notes about how a search was run belong there too.
 

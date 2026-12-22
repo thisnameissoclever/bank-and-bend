@@ -1,4 +1,5 @@
 import type {Spot,WaterQuality} from '../lib/model';
+import {isStale} from '../lib/model';
 
 const labels:Record<WaterQuality['status'],string>={
  'none-reported':'No active advisory reported',
@@ -28,7 +29,7 @@ export default function WaterQualityDetails({spot}:{spot:Spot}){
   <p>{review.summary}</p>
   {review.limitation&&<p className="water-review-limit">{review.limitation}</p>}
   <div className="water-review-dates">
-   <span>Checked {review.checkedAt}</span>
+   <span>Checked {review.checkedAt}{isStale(review.checkedAt)?' · This check is more than 14 days old':''}</span>
    {review.sourceUpdatedAt&&<span>Source updated {review.sourceUpdatedAt}</span>}
    {review.lastSampleDate&&<span>Latest published sample {review.lastSampleDate}</span>}
   </div>

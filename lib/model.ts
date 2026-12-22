@@ -119,15 +119,15 @@ export function pinRows(s:Spot,directions:string[]):{letter:'P'|'F';label:string
  return (['parking','fishing'] as const).flatMap(kind=>{
   const pin=supportedPin(s,kind);
   if(!pin)return [];
-  const text=pin.notes.trim(),notes=shown.some(t=>t.includes(text))?'':text,approximate=/approx/i.test(pin.confidence);
+  const text=pin.notes.trim(),notes=shown.some(t=>t.includes(text))?'':text,approximate=pinIsApproximate(pin);
   if(notes)shown.push(notes);
   return notes||approximate?[{letter:kind==='parking'?'P' as const:'F' as const,label:pin.label,notes,approximate}]:[];
  });
 }
-// True when the fishing text already states the license, plus the tag or endorsement for salmon, steelhead and sturgeon.
+// True when the fishing text already states the license, plus the endorsement for salmon, steelhead and sturgeon.
 export function statesFishingLicense(s:Pick<Spot,'fishingBackground'|'seasonNotes'|'retentionNotes'|'species'>):boolean{
  const text=[s.fishingBackground,s.seasonNotes,s.retentionNotes].join(' ');
- return /licen[sc]e/i.test(text)&&(!s.species.some(x=>/salmon|steelhead|sturgeon/i.test(x))||/tag|endorsement|validation/i.test(text));
+ return /licen[sc]e/i.test(text)&&(!s.species.some(x=>/salmon|steelhead|sturgeon/i.test(x))||/\bendorsements?\b/i.test(text));
 }
 
 export function recordFor(s:Spot,j:Journal):JournalRecord{return j[s.id]??{visited:s.history.visited,rating:null,notes:'',lastVisited:'',favorite:false,revision:0}}
