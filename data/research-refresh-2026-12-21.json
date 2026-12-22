@@ -1,5 +1,5 @@
 {
-  "baselineCommit": "346cd7b",
+  "baselineCommit": "1f04514",
   "checkedAt": "2026-12-21",
   "sharedAvailabilityRevision": 418,
   "liveEndpoints": [
@@ -26,8 +26,8 @@
   },
   "dispositionsByState": {
     "WA": {
-      "changed": 34,
-      "unresolved": 11
+      "changed": 31,
+      "unresolved": 14
     },
     "OR": {
       "changed": 26,
@@ -37,12 +37,12 @@
   },
   "effectiveAvailabilityByState": {
     "WA": {
-      "active": 33,
-      "inactive": 12
+      "active": 30,
+      "inactive": 15
     },
     "OR": {
-      "active": 24,
-      "inactive": 27
+      "inactive": 32,
+      "active": 19
     }
   },
   "earlierProposals": {
@@ -93,6 +93,36 @@
   },
   "statusChanges": [
     {
+      "id": "lewis-goerig-hayes-bridge-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The gravel lot is open, but the bank drops steeply to the river, and high water covers its foot. No dry place to fish is confirmed."
+    },
+    {
+      "id": "washougal-three-mile-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "WDFW keeps this access open all year, but the gravel shelf is low and the river was high on December 21. No dry place to fish is confirmed until it drops."
+    },
+    {
+      "id": "washougal-county-line-hand-launch",
+      "from": "active",
+      "to": "inactive",
+      "reason": "WDFW keeps this launch open all year, but the rocks beside it are bare only at low water. No dry place to fish is confirmed at winter river levels."
+    },
+    {
+      "id": "or-rogers-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The Willamette covers the beach at Rogers Landing. No dry place to fish is confirmed until the river drops. The parking lot and boat ramp are open."
+    },
+    {
+      "id": "or-san-salvador-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The Willamette covers the one opening in the trees at San Salvador Landing. No dry place to fish is confirmed until the river drops."
+    },
+    {
       "id": "or-wheatland-bank",
       "from": "active",
       "to": "inactive",
@@ -105,22 +135,1577 @@
       "reason": "Flooding has closed the Mission Lake day-use lot and trails through January 2."
     },
     {
+      "id": "or-spongs-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The Willamette covers the sandy opening at Spong’s Landing, and trees cover the bank above it. No dry place to fish is confirmed until the river drops."
+    },
+    {
       "id": "or-keizer-bank",
       "from": "active",
       "to": "inactive",
       "reason": "The river covers the gravel beside the ramp, and trees and brush cover the rest of the shore. No dry place to fish is confirmed until the water drops."
     },
     {
+      "id": "or-spring-valley-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The Willamette covers the gravel beach at Spring Valley and reaches the trees. No dry place to fish is confirmed until the river drops. The park itself is open."
+    },
+    {
+      "id": "yamhill-dayton",
+      "from": "active",
+      "to": "inactive",
+      "reason": "High water on the Yamhill covers the gravel landing at Dayton. No dry place to fish is confirmed until the river drops."
+    },
+    {
       "id": "south-santiam-waterloo-park-bank",
       "from": "inactive",
       "to": "active",
-      "reason": "Linn County’s Waterloo Park offers fishing on the South Santiam and keeps its A-loop open all year. A paved day-use lot leads to a small beach beside the boat ramp. High water can cover the beach."
+      "reason": "Linn County’s Waterloo Park offers fishing on the South Santiam and keeps its A-loop open all year. A paved day-use lot leads to a small beach beside the boat ramp. High water covers the lower beach."
     },
     {
       "id": "devils-lake-holmes-road-bank",
       "from": "inactive",
       "to": "active",
       "reason": "Lincoln City lists a paved lot, stairs, and fishing docks at this park, and the Marine Board reports it open. The lot and the dock both show in the aerial."
+    }
+  ],
+  "remainingListed": [
+    {
+      "id": "lake-sacajawea-longview",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "silver-lake-resort-docks",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "wallace-pond-toledo",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "mayfield-ike-kinswa",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-mission-bar",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hagg-lake-sain-creek",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "vernonia-lake",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "trojan-pond",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "commonwealth-lake",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "blue-lake-regional-park",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "haydu-park",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "klineline-pond",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "rowland-lake-north-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "horsethief-lake-day-use-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "icehouse-lake-roadside-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "carlisle-lake-onalaska",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "fort-borst-pond",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "dorman-pond",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "bethany-lake",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "progress-lake",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "faraday-lake-north-shore",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "benson-lake-west-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hartman-pond-east-dock",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "spearfish-lake-southwest-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "drano-lake-hatchery-road-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "riffe-lake-north-shore",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "swofford-pond-northeast-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "deep-lake-millersylvania-bank",
+      "state": "WA",
+      "blocker": "Marked closed on December 21 in a separate record because State Parks shut Millersylvania. The full review is in part 2, and the closure notice is due for a recheck on December 23."
+    },
+    {
+      "id": "high-rocks-park-gladstone",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "riverside-park-clackamas",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "milo-mciver-riverbend-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sandy-dabney-riverfront-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sandy-oxbow-coho-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "west-salish-pond-northwest-platform",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kelley-point-willamette-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cathedral-park-downstream-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sellwood-riverfront-north-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "powers-marine-south-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cedaroak-upstream-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "meldrum-bar-south-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "clackamette-willamette-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "george-rogers-main-beach",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "haldeman-pond-south-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "gilbert-ramp-multnomah-channel-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "walton-beach-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "willow-bar-beach-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "prescott-beach-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "dibblee-beach-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "chinook-landing-north-beach",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "rooster-rock-slough-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "lewis-clark-sandy-north-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "mirror-pond-north-entry",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sturgeon-lake-oak-island-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "willamette-park-west-linn-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "wintler-beach-east-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "marine-park-east-beach",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "beacon-rock-moorage-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "rock-cove-fairgrounds-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "stevenson-leavens-point-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "stevenson-pebble-beach-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "vancouver-lake-regional-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "vancouver-lake-wdfw-south-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "frenchmans-bar-columbia-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "blurock-landing-columbia-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "langsdorf-landing-slough-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "salmon-creek-felida-greenway-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "lake-river-felida-moorage-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "salmon-creek-klineline-stream-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-fishermans-loop-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-sportsmans-club-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-modrow-bridge-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-beginners-hole-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-hand-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-prichard-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-red-barn-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-gerhart-gardens-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-al-helenberg-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-lions-pride-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-cook-ferry-trail-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-hog-island-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-olequa-crossing-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-i5-mandy-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-wallace-bar-easement",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-toledo-front-street-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-toledo-first-street-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-blue-creek-public-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "toutle-tower-bridge-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "toutle-harry-gardner-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "willow-grove-columbia-beach",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "coal-creek-slough-launch-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "silver-lake-kerr-road-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "silver-lake-streeters-docks",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-county-line-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "elochoman-marina-launch-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "abernathy-creek-walk-in-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cowlitz-barrier-dam-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "mayfield-mossyrock-hatchery-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "riffe-mossyrock-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "plummer-brick-wagner-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "elochoman-beaver-creek-easement",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "elochoman-upper-public-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "puget-island-wdfw-beach",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "puget-island-svensen-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "skamokawa-vista-columbia-beach",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "grays-satterlund-walk-in-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "grays-rosburg-launch-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "little-ash-lake-shore",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "ashes-lake-culvert-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tunnel-lake-west-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "greenleaf-lake-city-launch",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "gillette-lake-pct-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hamilton-island-launch-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hamilton-island-west-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "bonneville-north-shore-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "home-valley-columbia-beach",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "wind-river-county-launch-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "drano-county-launch-shore",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "stevenson-bobs-beach-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "bingen-marina-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "bingen-sailboard-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "white-salmon-northwestern-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "little-white-big-cedars-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "dougs-beach-shore",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "little-white-moss-creek-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-farmington",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-scholls",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-eagle-landing",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-king-city",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-99w",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-jurgens",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-cook",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-tualatin-community",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-browns-ferry",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "tualatin-stark",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hagg-a-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hagg-c-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hagg-dam-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hagg-elks-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "gleason-broughton-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "eastbank-duckworth-fishing",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "smith-bybee-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "slough-columbia-blvd",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "slough-elrod",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "slough-airport",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "slough-simpson",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "slough-headwaters",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "fairview-lakeshore-platform",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sauvie-ferry-ramp-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hadleys-landing-dock",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sauvie-little-mcnary",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sauvie-steelman-west",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-rainier-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-mayger-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-jones-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-pixie-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-grey-cliffs-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "chapman-landing-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "clatskanie-city-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "beaver-landing-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "westport-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "nehalem-anderson",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "nehalem-pittsburg",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "nehalem-big-eddy",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "scaponia-creek-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sauvie-mud-lake-trail-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "nehalem-timber-bridge",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "swan-island-ramp-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hawkins-rock-creek-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-barton-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-carver-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-cross-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-feldheimer-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-bonnie-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-eagle-fern-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-timber-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-estacada-mciver-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-feyrer-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-knights-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-wagon-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-goods-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-canby-river-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-molalla-state-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-hebb-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-boones-marina-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-boones-park-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-memorial-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-tryon-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-milwaukie-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-mary-young-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-maddax-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-burnside-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-swiftshore-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-fields-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-tualatin-space-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-shipley-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-river-run-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-cove-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-oak-grove-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-wilsonville-pond-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-champoeg-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-butteville-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-sportcraft-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-mciver-upper-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-oswego-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-rivervilla-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-culvert-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-elk-rock-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "or-meadowbrook-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "mt-hood-pond-north-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "east-salish-pond-north-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sandy-glenn-otto-beach",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sandy-dodge-confluence-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sandy-hatchery-cedar-mouth",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sandy-revenue-bridge-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sandy-marmot-gravel-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "sandy-barlow-carry-in-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "dalton-point-east-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "rooster-rock-columbia-beach",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "cascade-locks-canal-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "blackberry-beach-columbia-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "herman-creek-lagoon-south-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "viento-columbia-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hood-river-lower-footbridge-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hood-river-hook-inner-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hood-nichols-basin-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hood-tucker-park-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hood-punchbowl-confluence-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "frog-lake-west-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "mosier-rock-creek-beach",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "east-pond-klineline",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "grays-covered-bridge-north-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "upper-clackamas-moore-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "upper-clackamas-hole-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "upper-clackamas-sandstone-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "ofc-rainier-lakes-pond",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "ofc-molalla-river",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "ofc-hartland-lake",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "ofc-clackamas-river",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "ofc-big-creek",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "ofc-eagle-creek-3",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "ofc-twin-oaks-pond",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "ofc-pudding-river-at-pats-acres",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "indian-springs-trout-farm",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "zeek-creek",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "offut-lake-resort",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "silver-cove-resort",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbus-park",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "salmon-shores",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "black-lake-grocery",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "hicks-lake-wanschers-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "longs-pond-woodland-fishing-dock",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "long-lake-thurston-wdfw-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "saint-clair-lake-wdfw-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "pattison-lake-wdfw-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-celilo-park-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "deschutes-state-recreation-east-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "nisqually-riverbend",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "rio-park-marine-park-west-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "upper-clackamas-big-eddy-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "upper-clackamas-big-cliff-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "upper-clackamas-memaloose-weigh-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "upper-clackamas-memaloose-bridge-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "upper-clackamas-alder-flat-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "upper-clackamas-riverside-trail-bank",
+      "state": "OR",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "summit-lake-thurston-wdfw-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "black-lake-thurston-wdfw-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "goose-lake-skamania-day-use-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "lake-lawrence-wdfw-west-ramp-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "riffe-lake-taidnapam-fishing-bridge",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "skookumchuck-schaefer-county-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "wallace-pond-ray-road-north-pier",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "lake-lawrence-county-shore",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "riffe-lake-taidnapam-north-fishing-trail",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-camp-kalama-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "black-lake-kenneydell-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "chambers-lake-chehalis-western-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "offutt-lake-wdfw-public-ramp-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "grays-ahlberg-park-south-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "west-sunny-sands-guest-shore",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "fort-borst-chehalis-downstream-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "chehalis-rainbow-falls-state-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "skookumchuck-rotary-riverside-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "little-white-salmon-oklahoma-campground-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "chehalis-river-discovery-trail-south-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "chehalis-lintott-alexander-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "newaukum-stan-hedwall-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "vancouver-lake-flushing-channel-shore",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-falls-hatchery-outside-fishway",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-julia-butler-hansen-whitetail-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "klickitat-mineral-springs-campground-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "klickitat-horseshoe-bend-walk-in",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "klickitat-turkey-hole-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "kalama-mahaffeys-campground-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "mayfield-lake-resort-guest-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "brooks-slough-sr4-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "skamokawa-creek-vista-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-avery-park-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "black-river-gate-road-wildlife-trail",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "coldwater-lake-designated-shore",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "columbia-the-dalles-north-shore-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "chehalis-oakville-downstream-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "skookumchuck-wilbur-parkins-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "skookumchuck-wildlife-area-downstream-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "saint-clair-lake-wdfw-east-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "rowland-lake-south-highway-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "deep-river-oneida-bank",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
+    },
+    {
+      "id": "brooks-slough-refuge-pump-pond",
+      "state": "WA",
+      "blocker": "Not yet reviewed, in part 2."
     }
   ],
   "failedRequests": [
@@ -465,6 +2050,12 @@
       ]
     },
     {
+      "id": "lewis-goerig-hayes-bridge-bank",
+      "open": [
+        "Whether a safe path reaches a dry place at the foot of the bank."
+      ]
+    },
+    {
       "id": "merwin-yale-bridge-stairs-bank",
       "open": [
         "Does PacifiCorp allow fishing from the Yale Bridge stairs or landing?",
@@ -496,6 +2087,18 @@
       "id": "lacamas-creek-third-avenue-bank",
       "open": [
         "Is there a legal, dry path from the Lacamas Creek Trail down to a fishing spot near Third Avenue?"
+      ]
+    },
+    {
+      "id": "washougal-three-mile-bank",
+      "open": [
+        "The river level that uncovers the gravel shelf."
+      ]
+    },
+    {
+      "id": "washougal-county-line-hand-launch",
+      "open": [
+        "Whether any bank beside the launch is dry at winter river levels."
       ]
     },
     {
@@ -661,10 +2264,12 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
         "fishing",
         "fishingBackground",
+        "lat",
         "parking",
         "privacyReview",
         "researchLog",
@@ -681,6 +2286,18 @@
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 0,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.81457,
+            "lng": -122.589
+          },
+          "to": {
+            "lat": 45.814439,
+            "lng": -122.589
+          }
+        }
+      },
       "checks": {
         "access": "The county park page lists 7 a.m. to dusk hours, 97 parking spaces, and six accessible spaces, with only the boat ramp closed. The August closure notice covered the lower park and left the upper park open, and the partner page lists no upper-park restriction. The March 2026 aerial joins the paved lot, the lawn, and the gravel bar.",
         "directions": "The live parking and fishing buttons match the saved points. Parking falls in the paved upper lot and the fishing point falls on dry gravel in the March 2026 image.",
@@ -688,7 +2305,8 @@
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 6 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "All seven stored scores and the space score of 8 fit the image: a wide open gravel bar, a short park walk, and easy visibility from the shared beach. None changed."
+        "scores": "All seven stored scores and the space score of 8 fit the image: a wide open gravel bar, a short park walk, and easy visibility from the shared beach. None changed.",
+        "waterLevel": "Ground: not known, because the river has shifted since the 2019 lidar. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. The bar was wide and dry on March 22, 2026 at 12.7 to 12.9 feet. The status names the gauge."
       },
       "imagery": {
         "observation": "Parking is in the paved upper lot. A lawn and a gap in the brush lead to a broad gravel bar where the fishing point sits. The bar is open to view from the lawn edge and the far bank.",
@@ -861,7 +2479,8 @@
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 6 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "Research confidence drops from 8 to 7 because the shore changed after the newest image. The other scores and the space score of 9 fit the wooded walk and separate openings."
+        "scores": "Research confidence drops from 8 to 7 because the shore changed after the newest image. The other scores and the space score of 9 fit the wooded walk and separate openings.",
+        "waterLevel": "Ground: 28.2 feet NAVD88 (USGS 3DEP, 2019 lidar); the bank was regraded after that survey. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. The river surface is 18.2 feet in the same lidar, when the gauge read 11.7 feet."
       },
       "imagery": {
         "observation": "Parking is at the road end beside the cemetery. An old road runs north through trees. A cleared strip leads east to a graded gravel shore with logs at the water. Woods screen the shore from the west.",
@@ -927,9 +2546,11 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
         "fishingBackground",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "scoreReasons",
@@ -997,7 +2618,8 @@
         "waterAdvisories": "The state fish-consumption page still gives statewide limits on bass and advises against eating northern pikeminnow. The state toxic algae page lists no lake above guidelines, and county advisory pages name no East Fork water.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 4 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "All seven stored scores and the space score of 6 hold. The March 2026 image shows a much narrower gravel edge than summer images, which the usable-bank and casting reasons already allow for."
+        "scores": "All seven stored scores and the space score of 6 hold. The March 2026 image shows a much narrower gravel edge than summer images, which the usable-bank and casting reasons already allow for.",
+        "waterLevel": "Ground: 151.1 feet NAVD88 (USGS 3DEP, 2017 lidar), which is the river surface in that survey. East Fork Lewis near Heisson (USGS 14222500): gage height 14.8 to 15.6 feet on December 21, zero at 356.8 feet NGVD29. The gravel was bare on March 22, 2026 at 12.7 to 12.9 feet. The status names the gauge."
       },
       "imagery": {
         "observation": "Parking is in the lot. A paved path and picnic lawn lead to a small gravel edge under trees at the fishing point. Trees screen the lot, but lawn visitors can see the bank.",
@@ -1057,8 +2679,8 @@
             "lng": -122.7106
           },
           "to": {
-            "lat": 45.87303,
-            "lng": -122.71118
+            "lat": 45.872985,
+            "lng": -122.71117
           }
         }
       },
@@ -1069,7 +2691,8 @@
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 4 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "Scenery drops from 7 to 5 because the beach sits directly beside the freeway bridges. The other scores and the space score of 7 fit a broad shared beach."
+        "scores": "Scenery drops from 7 to 5 because the beach sits directly beside the freeway bridges. The other scores and the space score of 7 fit a broad shared beach.",
+        "waterLevel": "Ground: 15.1 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The forecast crest of 8.71 feet at St. Helens is about 13.0 feet NAVD88, which leaves about 2 feet."
       },
       "imagery": {
         "observation": "A gravel lot east of the bridges connects by gravel to a sand beach beside the northbound bridge. The beach is open to the lot, the bridge, and boats.",
@@ -1143,6 +2766,8 @@
         "currentStatus",
         "fishing",
         "fishingBackground",
+        "lat",
+        "lng",
         "parking",
         "privacyReview",
         "researchLog",
@@ -1152,12 +2777,25 @@
         "seasonality",
         "sources",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 2,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.85712,
+            "lng": -122.67199
+          },
+          "to": {
+            "lat": 45.857085,
+            "lng": -122.67203
+          }
+        }
+      },
       "checks": {
         "access": "The partner launch page lists the La Center water trail park with a gravel lot for about 20 cars and no parking fee, and its older photographs show the site closed by high water in April 2017. No current closure notice was found. The Lewis River forecast at Woodland stays near 10 to 12 feet through December 29, well under its 24-foot flood stage.",
         "directions": "The live buttons match the saved points. Parking is in the gravel loop, and the fishing point is at the end of the gravel path by the water.",
@@ -1165,7 +2803,8 @@
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 4 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "All seven stored scores and the space score of 4 fit one small landing with brush on both sides. None changed."
+        "scores": "All seven stored scores and the space score of 4 fit one small landing with brush on both sides. None changed.",
+        "waterLevel": "Ground: 18.4 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Tides from the Columbia reach this bank. The margin is about 5 feet at the forecast crest of 13.0 feet."
       },
       "imagery": {
         "observation": "A gravel loop and a short gravel path end at a small open landing. Brush lines the shore on both sides, and arriving paddlers can see the landing.",
@@ -1211,7 +2850,8 @@
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data shows no regular steelhead smolt release in the East Fork since April 2013, one release of 10,289 summer smolts on April 15, 2021, and no coho or Chinook smolts.",
         "prospects": "Lowered the months that counted on hatchery steelhead, because WDFW ended regular planting here in 2014 and its plant data confirms it. December drops from 4 to 3. The Heisson gauge read about 2,270 cubic feet per second this evening against a December 21 median near 1,010, after daily means of 2,860 and 2,800 on December 19 and 20.",
-        "scores": "All seven stored scores and the space score of 3 fit a tiny shared clearing beside the bridge. None changed."
+        "scores": "All seven stored scores and the space score of 3 fit a tiny shared clearing beside the bridge. None changed.",
+        "waterLevel": "Ground: 16.8 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Tides from the Columbia reach this bank. The margin is about 4 feet at the forecast crest of 13.0 feet."
       },
       "imagery": {
         "observation": "A gravel lane passes under the bridge to a small turnaround. A narrow open strip leads west to a bank clearing. The bridge and turnaround overlook it.",
@@ -1235,6 +2875,7 @@
         "availability",
         "currentStatus",
         "fishing",
+        "lat",
         "paidFishing",
         "parking",
         "privacyReview",
@@ -1246,12 +2887,25 @@
         "sources",
         "unknowns",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 2,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.86876,
+            "lng": -122.73169
+          },
+          "to": {
+            "lat": 45.86863,
+            "lng": -122.73169
+          }
+        }
+      },
       "checks": {
         "access": "The operator's pages, read today, still advertise day access and river access, and warn that the launch and parking close for some events. Its events page lists only July and August 2026 dates, with nothing in December or January. The Estuary Partnership page lists a $5 day pass.",
         "directions": "The live buttons match the saved points. Parking is on the paved area by the park building, and the fishing point is on riverfront grass west of the ramp.",
@@ -1259,7 +2913,8 @@
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data for the North Fork in 2026 shows about 264,600 summer and 163,900 late-winter steelhead smolts, 1.98 million coho yearlings, and 1.13 million spring Chinook yearlings, which support this bank's keeper fishing.",
         "prospects": "The monthly scores hold. A short lower score of 4 runs from December 21 through December 28 because WDFW surveyed 27 Lewis bank anglers from November 16 to December 13, and none kept a fish. Three boats kept three coho in the week ending December 6. The survey covers the whole river.",
-        "scores": "All seven stored scores and the space score of 5 fit an open lawn shared with campers and launch users. None changed."
+        "scores": "All seven stored scores and the space score of 5 fit an open lawn shared with campers and launch users. None changed.",
+        "waterLevel": "Ground: 15.0 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The margin is about 2 feet at the forecast crest of 13.0 feet."
       },
       "imagery": {
         "observation": "Vehicles park on the paved area. Open grass runs to the river west of the ramp, with a tree line to the west. The ramp, dock, and lawn all have a clear view of the bank.",
@@ -1321,6 +2976,7 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
         "fishing",
@@ -1345,7 +3001,8 @@
         "waterAdvisories": "Clark County's advisory page names Columbia River shoreline mats only, its regional alert data shows no current advisory, the state toxic algae page lists no lake above guidelines, and the state fish-consumption page names no advice for this river. The county does not sample this bank.",
         "stocking": "Rivers here carry no stocking record. WDFW plant data for the North Fork in 2026 shows about 264,600 summer and 163,900 late-winter steelhead smolts, 1.98 million coho yearlings, and 1.13 million spring Chinook yearlings, which support this bank's keeper fishing.",
         "prospects": "The monthly scores hold. A short lower score of 4 runs from December 21 through December 28 because WDFW surveyed 27 Lewis bank anglers from November 16 to December 13, and none kept a fish. Three boats kept three coho in the week ending December 6. The survey covers the whole river.",
-        "scores": "All seven stored scores and the space score of 7 fit a long shore east of a busy one-lane ramp. None changed. Brush covers the bank west of the ramp, so the east side stays the better choice."
+        "scores": "All seven stored scores and the space score of 7 fit a long shore east of a busy one-lane ramp. None changed. Brush covers the bank west of the ramp, so the east side stays the better choice.",
+        "waterLevel": "Ground: 19.3 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The margin is about 6 feet at the forecast crest of 13.0 feet."
       },
       "imagery": {
         "observation": "The gravel lot reaches the top of the bank. A narrow sand and gravel shore runs east from the ramp, with brush in places. The ramp, lot, and passing boats have a view of anglers.",
@@ -1494,7 +3151,8 @@
         "sources",
         "visualVerification",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -1506,7 +3164,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines, and the county has no advisory posted. The Washington Department of Health (DOH) publication list names no Lewis River advisory. Statewide bass and northern pikeminnow advice still applies.",
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "The saved December and January ratings of 4 fit the evidence. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish.",
-        "scores": "All seven scores and the space score of 8 fit the aerials: paved path, open bank, and trees on both sides."
+        "scores": "All seven scores and the space score of 8 fit the aerials: paved path, open bank, and trees on both sides.",
+        "waterLevel": "Ground: 51.2 feet NAVD88 (USGS 3DEP). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 33.1 feet in the same lidar. The bank is high and steep."
       },
       "imagery": {
         "observation": "The parking spot is in the paved lot. A paved path leads to the fishing spot at the lawn edge by trees, with more gravel to the west.",
@@ -1526,9 +3185,12 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
         "fishing",
+        "lat",
+        "lng",
         "parking",
         "privacyReview",
         "researchLog",
@@ -1539,12 +3201,25 @@
         "seasonality",
         "sources",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 2,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.936525,
+            "lng": -122.62051
+          },
+          "to": {
+            "lat": 45.93654,
+            "lng": -122.620648
+          }
+        }
+      },
       "checks": {
         "access": "WDFW lists Cedar Creek as open year-round with no closure, and PacifiCorp lists the launch for fishing. Both points lie inside the WDFW access boundary.",
         "directions": "The live map was read today. Its directions buttons match the saved points and status.",
@@ -1552,7 +3227,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines, and the county has no advisory posted. The Washington Department of Health (DOH) publication list names no Lewis River advisory.",
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "December drops from 7 to 5, and January and February from 7 to 5. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish. Coho retention ends December 31. A short rating of 4 runs through December 28.",
-        "scores": "The seven suitability scores and space score hold. The aerial shows open gravel beside the ramp with clear views from the lot and the river."
+        "scores": "The seven suitability scores and space score hold. The aerial shows open gravel beside the ramp with clear views from the lot and the river.",
+        "waterLevel": "Ground: 38.6 feet NAVD88 (USGS 3DEP, 2023 lidar). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 35.0 feet in the same lidar."
       },
       "imagery": {
         "observation": "The parking spot is in the gravel lot and the fishing spot is on dry gravel beside the ramp. Trees stand behind the lot. The bank is open to the river.",
@@ -1586,7 +3262,6 @@
         "seasonalOverride",
         "seasonality",
         "sources",
-        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
@@ -1608,21 +3283,20 @@
         }
       },
       "checks": {
-        "access": "WDFW lists Island as open year-round with no closure, and PacifiCorp lists it for fishing. The old fishing spot was under trees at the water edge, so it moved about 20 m west to a visible gravel strip.",
+        "access": "WDFW lists Island as open year-round with no closure, and PacifiCorp lists it for fishing. The state parcel layer shows no private parcel at the gravel strip, the managed access parcel is within 5 meters, and WDFW lists PacifiCorp as the site’s manager.",
         "directions": "The live map was read today. Its directions buttons match the saved points and status. The fishing button will need the new point.",
         "rules": "WAC 220-312-030 and the 2026-27 eRegulations page were read. This bank lies downstream of Johnson Creek. The January 1 change was added. No emergency rule names this river.",
         "waterAdvisories": "The state algae list shows no lake above guidelines, and the county has no advisory posted. The Washington Department of Health (DOH) publication list names no Lewis River advisory.",
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "December drops from 7 to 5, and January and February from 7 to 5. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish. Coho retention ends December 31. A short rating of 4 runs through December 28.",
-        "scores": "Scores hold. The evidence reason was corrected because the current WDFW page does not mention bank fishing. PacifiCorp does."
+        "scores": "Scores hold. The evidence reason was corrected because the current WDFW page does not mention bank fishing. PacifiCorp does.",
+        "waterLevel": "Ground: 24.7 feet NAVD88 (USGS 3DEP, 2023 lidar). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 21.0 feet in the same lidar."
       },
       "imagery": {
         "observation": "The parking spot is in the gravel lot. The 2023 aerial shows a narrow gravel strip below the trees southwest of the lot. The ramp is at the lot’s northwest end.",
         "limits": "The 2025 aerial shows less of the strip because of glare, shade, and trees. Its width changes with flow. The strip lies just outside the WDFW boundary, on the river side."
       },
-      "remaining": [
-        "Who owns the gravel strip just outside the state’s mapped access area."
-      ]
+      "remaining": []
     },
     {
       "id": "lewis-hatchery-walk-in-bank",
@@ -1674,7 +3348,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines, and the county has no advisory posted. The Washington Department of Health (DOH) publication list names no Lewis River advisory.",
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "December drops from 7 to 5, and January and February from 7 to 5. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish. Coho retention ends December 31. A short rating of 4 runs through December 28.",
-        "scores": "Scores hold. The accessEase reason now describes the walk. The bar is open to the road, which fits the privacy score of 4."
+        "scores": "Scores hold. The accessEase reason now describes the walk. The bar is open to the road, which fits the privacy score of 4.",
+        "waterLevel": "Ground: 39.0 feet NAVD88 (USGS 3DEP). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 35.0 feet in the same lidar."
       },
       "imagery": {
         "observation": "Both aerials show a gravel bar between the hatchery road and the river, with vehicles on the road shoulder. A line and structure that match the fish ladder are about 75 m upstream of the fishing spot.",
@@ -1693,55 +3368,10 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
-        "availability",
-        "currentStatus",
-        "fishing",
-        "parking",
-        "privacyReview",
-        "researchLog",
-        "retentionNotes",
-        "scoreReasons",
-        "seasonNotes",
-        "seasonalOverride",
-        "seasonality",
-        "sources",
-        "visualVerification",
-        "waterQuality",
-        "waterSpeedCheckedAt"
-      ],
-      "activeAtBaseline": true,
-      "effectiveActive": true,
-      "liveOverrideRevision": 2,
-      "checks": {
-        "access": "PacifiCorp lists walk-in fishing, a restroom, and picnic tables here, with no closure. Its 2022 plan gives the parking coordinates and maps the public trail.",
-        "directions": "The live map was read today. Its directions buttons match the saved points and status.",
-        "rules": "WAC 220-312-030 and the 2026-27 eRegulations page were read. The creek mouth divides two reaches. The January 1 change was added. No emergency rule names this river.",
-        "waterAdvisories": "The state algae list shows no lake above guidelines, and the county has no advisory posted. The Washington Department of Health (DOH) publication list names no Lewis River advisory.",
-        "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
-        "prospects": "December drops from 7 to 5, and January and February from 7 to 5. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish. Coho retention ends December 31. A short rating of 4 runs through December 28.",
-        "scores": "Scores hold. The aerial shows a wide wooded buffer between the road and the gravel at the creek mouth, which fits the privacy score of 8."
-      },
-      "imagery": {
-        "observation": "The parking spot is under trees at Old Lewis River Road. The fishing spot is on the gravel bar at the creek mouth, with forest between them.",
-        "limits": "Tree cover hides the trail and lot surface. Captured in July 2025 and in 2023."
-      },
-      "remaining": []
-    },
-    {
-      "id": "lewis-goerig-hayes-bridge-bank",
-      "name": "Lewis River: Goerig Park / Hayes Road Bridge",
-      "state": "WA",
-      "batch": "W02",
-      "researchedAt": "2026-12-21",
-      "disposition": "changed",
-      "changedFields": [
-        "accessAudit",
         "accessNotes",
         "availability",
         "currentStatus",
         "fishing",
-        "lat",
-        "lng",
         "parking",
         "privacyReview",
         "researchLog",
@@ -1759,33 +3389,81 @@
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 2,
+      "checks": {
+        "access": "PacifiCorp lists walk-in fishing, a restroom, and picnic tables here, with no closure. Its 2022 plan gives the parking coordinates and maps the public trail.",
+        "directions": "The live map was read today. Its directions buttons match the saved points and status.",
+        "rules": "WAC 220-312-030 and the 2026-27 eRegulations page were read. The creek mouth divides two reaches. The January 1 change was added. No emergency rule names this river.",
+        "waterAdvisories": "The state algae list shows no lake above guidelines, and the county has no advisory posted. The Washington Department of Health (DOH) publication list names no Lewis River advisory.",
+        "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
+        "prospects": "December drops from 7 to 5, and January and February from 7 to 5. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish. Coho retention ends December 31. A short rating of 4 runs through December 28.",
+        "scores": "Scores hold. The aerial shows a wide wooded buffer between the road and the gravel at the creek mouth, which fits the privacy score of 8.",
+        "waterLevel": "Ground: 44.2 feet NAVD88 (USGS 3DEP). Lewis at Ariel (USGS 14220500): gage height 2.81 to 2.85 feet on December 21, or 51.0 feet NAVD88 (zero at 48.2 feet NAVD88), upstream of this point. The river surface is 36.1 feet in the same lidar."
+      },
+      "imagery": {
+        "observation": "The parking spot is under trees at Old Lewis River Road. The fishing spot is on the gravel bar at the creek mouth, with forest between them.",
+        "limits": "Tree cover hides the trail and lot surface. Captured in July 2025 and in 2023."
+      },
+      "remaining": []
+    },
+    {
+      "id": "lewis-goerig-hayes-bridge-bank",
+      "name": "Lewis River: Goerig Park / Hayes Road Bridge",
+      "state": "WA",
+      "batch": "W02",
+      "researchedAt": "2026-12-21",
+      "disposition": "unresolved",
+      "changedFields": [
+        "accessAudit",
+        "accessNotes",
+        "availability",
+        "currentStatus",
+        "fishing",
+        "lat",
+        "lng",
+        "parking",
+        "pinGaps",
+        "privacyReview",
+        "researchLog",
+        "retentionNotes",
+        "scoreReasons",
+        "seasonNotes",
+        "seasonalOverride",
+        "seasonality",
+        "sources",
+        "unknowns",
+        "visualVerification",
+        "walk",
+        "waterQuality",
+        "waterSpeedCheckedAt"
+      ],
+      "activeAtBaseline": true,
+      "effectiveActive": false,
+      "liveOverrideRevision": 2,
       "pinMoves": {
         "fishing": {
           "from": {
             "lat": 45.9063,
             "lng": -122.7369
           },
-          "to": {
-            "lat": 45.90615,
-            "lng": -122.73672
-          }
+          "to": null
         }
       },
       "checks": {
-        "access": "The Estuary Partnership describes a free gravel lot for at least 12 vehicles and a steep, eroded bank at low water. The old fishing spot was in the river, so it moved to the bank. A December 21 mudslide closed part of NW Pacific Highway northwest of La Center. The approach over the bridge from Woodland is separate.",
-        "directions": "The live map was read today. Its directions buttons match the saved points and status. The fishing button will need the new point.",
+        "access": "The Estuary Partnership describes a free gravel lot for at least 12 vehicles and a steep, eroded bank at low water. The foot of the bank is under water at the forecast river level. A December 21 mudslide closed part of NW Pacific Highway northwest of La Center. The approach over the bridge from Woodland is separate.",
+        "directions": "The live map offers directions here. They turn off when this record is published.",
         "rules": "WAC 220-312-030 and the 2026-27 eRegulations page were read. The full limits and the January 1 change were added. No emergency rule names this river.",
         "waterAdvisories": "The state algae list shows no lake above guidelines, and the county has no advisory posted. The Washington Department of Health (DOH) publication list names no Lewis River advisory.",
         "stocking": "No stocking section applies to this river bank. WDFW plant data was read for the region.",
         "prospects": "The monthly ratings of 5 for December and January hold. A short rating of 4 runs through December 28. WDFW surveyed 27 Lewis bank anglers from November 16 to December 13 and none kept a fish.",
-        "scores": "Scores hold. The aerials show a small, brushy bank beside the bridge, which fits the low room and casting scores."
+        "scores": "Scores hold. The aerials show a small, brushy bank beside the bridge, which fits the low room and casting scores.",
+        "waterLevel": "Ground: 8.9 feet NAVD88 (USGS 3DEP, 2019 lidar). Lewis at Woodland, beside this bridge (NWS LRWW1): forecast 9.4 to 12.9 feet NAVD88 from December 21 through 31. The gauge posts no observed readings. The foot of the bank is under water at the forecast level."
       },
       "imagery": {
         "observation": "The parking spot is in the gravel lot. The old fishing point fell in the river. The new point is on the green bank strip between the lot and the water.",
         "limits": "Brush hides the descent path. Captured in July 2025 and in 2023, so current erosion is unknown."
       },
       "remaining": [
-        "Current crowding and exact usable bank length were inferred from layout; no occupancy survey was found."
+        "Whether a safe path reaches a dry place at the foot of the bank."
       ]
     },
     {
@@ -1924,7 +3602,8 @@
         "waterAdvisories": "DOH sturgeon, lamprey, bass, and northern pikeminnow advice was read and still matches. The state algae list covers lakes and shows none above guidelines.",
         "stocking": "No stocking section applies to this Columbia River bank.",
         "prospects": "December and January ratings hold. WDFW mainstem surveys ended October 31, so no recent bank catch data exists for this reach.",
-        "scores": "Scores hold. The aerials show a wide, open beach with room to spread out and little screening."
+        "scores": "Scores hold. The aerials show a wide, open beach with room to spread out and little screening.",
+        "waterLevel": "Ground: 14.6 feet NAVD88 (USGS 3DEP, 2010 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The margin is about 1.6 feet at the forecast crest of 13.0 feet."
       },
       "imagery": {
         "observation": "The parking spot is on gravel and the fishing spot is on the upper beach by shrubs. The beach is wide and open.",
@@ -1944,6 +3623,7 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
         "fishing",
@@ -1968,7 +3648,8 @@
         "waterAdvisories": "DOH sturgeon, lamprey, bass, and northern pikeminnow advice was read and still matches. The state algae list covers lakes and shows none above guidelines.",
         "stocking": "No stocking section applies to this Columbia River bank.",
         "prospects": "December and January ratings hold. WDFW mainstem surveys ended October 31, so no recent bank catch data exists for this reach.",
-        "scores": "Scores hold. The aerials show an open beach on a narrow public strip."
+        "scores": "Scores hold. The aerials show an open beach on a narrow public strip.",
+        "waterLevel": "Ground: 14.6 feet NAVD88 (USGS 3DEP, 2010 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The site is downstream of the gauge, where the river is lower. The margin is at least 1.6 feet at the forecast crest."
       },
       "imagery": {
         "observation": "The parking spot is beside the gravel lot and the fishing spot is on the beach, both inside the public strip. The beach is open.",
@@ -1992,6 +3673,7 @@
         "currentStatus",
         "description",
         "fishing",
+        "lng",
         "parking",
         "privacyReview",
         "researchLog",
@@ -2005,6 +3687,18 @@
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 0,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 46.003194,
+            "lng": -122.846752
+          },
+          "to": {
+            "lat": 46.003194,
+            "lng": -122.846623
+          }
+        }
+      },
       "checks": {
         "access": "The Port of Kalama lists the beach for fishing and closes the park at 11 p.m. The Port owns the parking land. County alerts show no relevant closure.",
         "directions": "The live map was read today. Its directions buttons match the saved points and status.",
@@ -2012,7 +3706,8 @@
         "waterAdvisories": "DOH sturgeon, lamprey, bass, and northern pikeminnow advice was read and still matches. The state algae list covers lakes and shows none above guidelines.",
         "stocking": "No stocking section applies to this Columbia River bank.",
         "prospects": "December and January ratings hold. WDFW mainstem surveys ended October 31, so no recent bank catch data exists for this reach.",
-        "scores": "Scores hold. The aerials show a long, open beach beside park paths and the lodge."
+        "scores": "Scores hold. The aerials show a long, open beach beside park paths and the lodge.",
+        "waterLevel": "Ground: 14.6 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. The site is downstream of the gauge. The Kalama gauge (NWS KLMW1) peaked at 8.64 feet on December 21 and gives no datum. The margin is about 2 feet."
       },
       "imagery": {
         "observation": "The parking spot is in a striped lot. A park path leads to the fishing spot on the sand west of the lodge. The beach is open.",
@@ -2029,9 +3724,11 @@
       "disposition": "changed",
       "changedFields": [
         "accessAudit",
+        "accessNotes",
         "availability",
         "currentStatus",
         "fishing",
+        "fishingBackground",
         "parking",
         "privacyReview",
         "researchLog",
@@ -2115,7 +3812,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines. Clark County lists no current advisory for Vancouver Lake, which drains into Lake River.",
         "stocking": "No stocking section applies to this river bank.",
         "prospects": "WDFW describes slower winter crappie fishing, so December and January ratings of 3 hold.",
-        "scores": "Scores hold. The aerials show a long, open beach beside the waterfront path. The parking reason was updated."
+        "scores": "Scores hold. The aerials show a long, open beach beside the waterfront path. The parking reason was updated.",
+        "waterLevel": "Ground: 16.5 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Lake River joins the Columbia near St. Helens. The margin is about 3.5 feet at the forecast crest."
       },
       "imagery": {
         "observation": "Cars park along Division Street. A path crosses to a wide gravel and sand beach. The new fishing spot is on dry beach north of the launch lane.",
@@ -2159,7 +3857,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines. Clark County lists no current advisory for Vancouver Lake, which drains into Lake River.",
         "stocking": "No stocking section applies to this river bank.",
         "prospects": "WDFW describes slower winter crappie fishing, so December and January ratings of 3 hold.",
-        "scores": "Scores hold. The aerials show a short grassy bank beside the docks and picnic tables, open to view."
+        "scores": "Scores hold. The aerials show a short grassy bank beside the docks and picnic tables, open to view.",
+        "waterLevel": "Ground: 17.9 feet NAVD88 (USGS 3DEP, 2019 lidar). Columbia at St. Helens (NOAA 9439201): 9.3 to 12.2 feet on December 21, NAVD88. Lake River joins the Columbia near St. Helens. The margin is about 5 feet at the forecast crest."
       },
       "imagery": {
         "observation": "The parking spot is in the launch lot. The fishing spot is on the grassy bank north of the docks, near picnic tables, with shrubs at the edge.",
@@ -2417,11 +4116,14 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
+        "description",
         "fishing",
         "fishingBackground",
         "lat",
         "lng",
+        "overallReason",
         "parking",
         "privacyReview",
         "researchLog",
@@ -2452,16 +4154,17 @@
         }
       },
       "checks": {
-        "access": "The City of Camas lists the 2.2-mile trail as open year-round and lists fishing. No closure is posted. Adjoining parcels have a park land-use code. The gauge at Washougal read 7.5 feet on December 21, down from 8.4 feet the day before and about 2 feet above late November. The widest dry gravel in both aerials is beside the bridge, so the fishing point is there.",
+        "access": "The City of Camas lists the 2.2-mile trail as open year-round and lists fishing. No closure is posted. Adjoining parcels have a park land-use code. The gauge at Washougal read 7.5 feet on December 21, down from 8.4 feet the day before and about 2 feet above late November. The fishing point is on a dry, brushy bench beside the bridge, on land with a park land-use code.",
         "directions": "The live map was read today. Its directions buttons match the saved points and status.",
         "rules": "WAC 220-312-030 and the eRegulations page (updated October 5) were read. The full limits, the December 31 salmon end date, and the March 16 closure are now in the notes. No emergency rule names this river.",
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory.",
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 6 hold for winter hatchery steelhead. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish. That is too few to lower the rating.",
-        "scores": "Scores hold. The aerials show a small gravel margin in view of the footbridge, with trees behind it."
+        "scores": "Scores hold. The aerials show a brushy bench in view of the footbridge, with trees behind it.",
+        "waterLevel": "Ground: 20.0 feet NAVD88 (USGS 3DEP, 2019 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 14.0 feet in the same lidar."
       },
       "imagery": {
-        "observation": "The parking spot is in the lot beside NE 3rd Loop. A trail leads to the footbridge. The fishing spot is dry gravel in 2023 and at the water’s edge in March 2026.",
+        "observation": "The parking spot is in the lot beside NE 3rd Loop. A trail leads to the footbridge. The fishing spot is a brushy bench about 8 to 10 meters back from the river, with gravel at the water’s edge in the 2023 aerial.",
         "limits": "Captured in March 2026 and in 2023, with one closer view of unlisted year. Trees hide the last steps."
       },
       "remaining": [
@@ -2481,6 +4184,7 @@
         "availability",
         "currentStatus",
         "fishing",
+        "lat",
         "parking",
         "privacyReview",
         "researchLog",
@@ -2497,6 +4201,18 @@
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 1,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.58845,
+            "lng": -122.36682
+          },
+          "to": {
+            "lat": 45.58854,
+            "lng": -122.36682
+          }
+        }
+      },
       "checks": {
         "access": "The City of Washougal lists fishing and parking, open 8 a.m. to dusk, with no closure. The county lists the city as owner. The gauge at Washougal read 7.5 feet on December 21, down from 8.4 feet the day before and about 2 feet above late November.",
         "directions": "The live map was read today. Its directions buttons match the saved points and status.",
@@ -2504,7 +4220,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory.",
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 6 hold for winter hatchery steelhead. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish. That is too few to lower the rating.",
-        "scores": "Scores hold. The aerials show one open gravel beach beside the lot, with houses across the river."
+        "scores": "Scores hold. The aerials show one open gravel beach beside the lot, with houses across the river.",
+        "waterLevel": "Ground: 30.8 feet NAVD88 (USGS 3DEP, 2019 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 24.0 feet in the same lidar."
       },
       "imagery": {
         "observation": "The parking spot is in the city lot. A short path leads to the gravel bar. The bar is smaller in March 2026 than in 2023, and the fishing spot is on dry gravel in both.",
@@ -2527,6 +4244,8 @@
         "availability",
         "currentStatus",
         "fishing",
+        "lat",
+        "lng",
         "parking",
         "privacyReview",
         "researchLog",
@@ -2554,6 +4273,16 @@
             "lat": 45.58348,
             "lng": -122.34457
           }
+        },
+        "fishing": {
+          "from": {
+            "lat": 45.58368,
+            "lng": -122.344575
+          },
+          "to": {
+            "lat": 45.583667,
+            "lng": -122.344324
+          }
         }
       },
       "checks": {
@@ -2563,7 +4292,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory. Statewide bass and northern pikeminnow advice applies.",
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 5 hold. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish. The short rating that ended November 9 stays as history.",
-        "scores": "Scores hold. The accessEase score of 8 already described the lower lot. The aerials show open lawn behind the bank and homes across the river."
+        "scores": "Scores hold. The accessEase score of 8 already described the lower lot. The aerials show open lawn behind the bank and homes across the river.",
+        "waterLevel": "Ground: 50.2 feet NAVD88 (USGS 3DEP, 2019 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 42.9 feet in the same lidar."
       },
       "imagery": {
         "observation": "The old parking point is on the street south of the park. A paved lot with cars sits about 25 m from the fishing spot. A path runs west from the ramp below a rock bank.",
@@ -2580,58 +4310,15 @@
       "state": "WA",
       "batch": "W03",
       "researchedAt": "2026-12-21",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "accessAudit",
         "accessNotes",
         "availability",
-        "currentStatus",
-        "privacyReview",
-        "researchLog",
-        "retentionNotes",
-        "scheduledClosures",
-        "scoreReasons",
-        "seasonNotes",
-        "seasonality",
-        "sources",
-        "visualVerification",
-        "walk",
-        "waterQuality",
-        "waterSpeedCheckedAt"
-      ],
-      "activeAtBaseline": true,
-      "effectiveActive": true,
-      "liveOverrideRevision": 2,
-      "checks": {
-        "access": "WDFW lists Three Mile as open year-round, with one lot, a restroom, and no closure. WDFW owns the parcel, and the fishing spot lies inside it. Trees still hide the lot. The gauge at Washougal read 7.5 feet on December 21, down from 8.4 feet the day before and about 2 feet above late November.",
-        "directions": "The live map was read today. Its directions buttons match the saved points and status.",
-        "rules": "WAC 220-312-030 and the eRegulations page (updated October 5) were read. The full limits, the December 31 salmon end date, and the March 16 closure are now in the notes. No emergency rule names this river.",
-        "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory.",
-        "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
-        "prospects": "December, January, and February drop from 7 to 6, matching the other lower-river banks on the same fish run. March drops from 5 to 3 because fishing closes on March 16. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish.",
-        "scores": "Scores hold. The aerials show a gravel shelf below a wooded slope, which fits privacy 6 and room 6."
-      },
-      "imagery": {
-        "observation": "The fishing spot is at the edge of a gravel shelf, dry in 2023. Trees cover the roadside where the lot should be, and no parking surface is visible.",
-        "limits": "Captured in October 2024 and in 2023. High water can cover the shelf."
-      },
-      "remaining": []
-    },
-    {
-      "id": "washougal-county-line-hand-launch",
-      "name": "Washougal River · County Line / Public Fishing Road",
-      "state": "WA",
-      "batch": "W03",
-      "researchedAt": "2026-12-21",
-      "disposition": "changed",
-      "changedFields": [
-        "accessAudit",
-        "accessNotes",
-        "availability",
+        "crowdNotes",
         "currentStatus",
         "fishing",
-        "lat",
-        "lng",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -2647,7 +4334,67 @@
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
+      "liveOverrideRevision": 2,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.61616,
+            "lng": -122.34125
+          },
+          "to": null
+        }
+      },
+      "checks": {
+        "access": "WDFW lists Three Mile as open year-round, with one lot, a restroom, and no closure. WDFW owns the parcel, including the gravel shelf. Trees still hide the lot. The gauge at Washougal read 7.5 feet on December 21, down from 8.4 feet the day before and about 2 feet above late November.",
+        "directions": "The live map offers fishing directions here. They turn off when this record is published.",
+        "rules": "WAC 220-312-030 and the eRegulations page (updated October 5) were read. The full limits, the December 31 salmon end date, and the March 16 closure are now in the notes. No emergency rule names this river.",
+        "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory.",
+        "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
+        "prospects": "December, January, and February drop from 7 to 6, matching the other lower-river banks on the same fish run. March drops from 5 to 3 because fishing closes on March 16. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish.",
+        "scores": "Scores hold. The aerials show a gravel shelf below a wooded slope, which fits privacy 6 and room 6.",
+        "waterLevel": "Ground: 95.1 feet NAVD88 (USGS 3DEP, 2017 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 94.5 feet in the same lidar. The East Fork gauge, used as a guide to nearby flow, was at 13 to 15.5 feet in April 2017 and at 14.8 to 15.6 feet on December 21."
+      },
+      "imagery": {
+        "observation": "The fishing spot is at the edge of a gravel shelf, dry in 2023. Trees cover the roadside where the lot should be, and no parking surface is visible.",
+        "limits": "Captured in October 2024 and in 2023. High water can cover the shelf."
+      },
+      "remaining": [
+        "The river level that uncovers the gravel shelf."
+      ]
+    },
+    {
+      "id": "washougal-county-line-hand-launch",
+      "name": "Washougal River · County Line / Public Fishing Road",
+      "state": "WA",
+      "batch": "W03",
+      "researchedAt": "2026-12-21",
+      "disposition": "unresolved",
+      "changedFields": [
+        "accessAudit",
+        "accessNotes",
+        "availability",
+        "currentStatus",
+        "fishing",
+        "lat",
+        "lng",
+        "pinGaps",
+        "privacyReview",
+        "researchLog",
+        "retentionNotes",
+        "scheduledClosures",
+        "scoreReasons",
+        "seasonNotes",
+        "seasonality",
+        "sources",
+        "unknowns",
+        "visualVerification",
+        "walk",
+        "waterQuality",
+        "waterSpeedCheckedAt"
+      ],
+      "activeAtBaseline": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 2,
       "pinMoves": {
         "fishing": {
@@ -2655,28 +4402,25 @@
             "lat": 45.61799,
             "lng": -122.25581
           },
-          "to": {
-            "lat": 45.61788,
-            "lng": -122.25582
-          }
+          "to": null
         }
       },
       "checks": {
-        "access": "WDFW lists County Line as open year-round, with one lot, one hand launch, and no closure. The old fishing spot sat at the end of a river structure, so it moved about 12 m south to visible dry rock beside the WDFW parcel.",
-        "directions": "The live map was read today. Its directions buttons match the saved points and status. The fishing button will need the new point.",
+        "access": "WDFW lists County Line as open year-round, with one lot, one hand launch, and no closure. The rocks beside the launch are bare only at low water.",
+        "directions": "The live map offers directions here. They turn off when this record is published.",
         "rules": "WAC 220-312-030 and the eRegulations page (updated October 5) were read. The full limits, the December 31 salmon end date, and the March 16 closure are now in the notes. No emergency rule names this river. The boat ramp divides two sets of rules, and both are now listed.",
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory.",
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December, January, and February drop from 7 to 6, matching the other lower-river banks on the same fish run. March drops from 5 to 3 because fishing closes on March 16. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish.",
-        "scores": "Scores hold. The aerials show a narrow rocky margin with trees behind it and one house downstream."
+        "scores": "Scores hold. The aerials show a narrow rocky margin with trees behind it and one house downstream.",
+        "waterLevel": "Ground: 292.2 feet NAVD88 (USGS 3DEP, 2017 lidar), which is the river surface in that survey. Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The rocks are bare only at lower water."
       },
       "imagery": {
         "observation": "The parking spot is under trees beside a small clearing. In October 2024 a structure that resembles a fish weir stood at the old fishing point. The new point is on dry rock on the east bank.",
         "limits": "Captured in October 2024 and in 2023. Trees hide the lot, and shade covers part of the bank in 2023."
       },
       "remaining": [
-        "Trees hide the individual parking spaces.",
-        "How much of the rocky bank stays dry at winter river levels."
+        "Whether any bank beside the launch is dry at winter river levels."
       ]
     },
     {
@@ -2690,6 +4434,7 @@
         "accessAudit",
         "accessNotes",
         "availability",
+        "crowdNotes",
         "currentStatus",
         "fishingBackground",
         "pinGaps",
@@ -2739,6 +4484,9 @@
         "accessNotes",
         "availability",
         "currentStatus",
+        "fishing",
+        "lat",
+        "lng",
         "parking",
         "privacyReview",
         "researchLog",
@@ -2766,6 +4514,16 @@
             "lat": 45.62191,
             "lng": -122.26947
           }
+        },
+        "fishing": {
+          "from": {
+            "lat": 45.62124,
+            "lng": -122.2688
+          },
+          "to": {
+            "lat": 45.62131,
+            "lng": -122.26876
+          }
         }
       },
       "checks": {
@@ -2775,7 +4533,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Clark County and Department of Health pages were read, and neither names a Washougal River advisory.",
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December, January, and February drop from 7 to 6, matching the other lower-river banks on the same fish run. March drops from 5 to 3 because fishing closes on March 16. WDFW surveyed six Washougal bank anglers from November 16 to December 13, and none caught a fish.",
-        "scores": "Scores hold. The aerials show a broad, open pebble beach below a wooded slope."
+        "scores": "Scores hold. The aerials show a broad, open pebble beach below a wooded slope.",
+        "waterLevel": "Ground: 261.1 feet NAVD88 (USGS 3DEP, 2017 lidar). Washougal at Washougal (NWS WASW1): stage 7.4 to 8.3 feet on December 21. Its page gives no datum. The river surface is 258.2 feet in the same lidar."
       },
       "imagery": {
         "observation": "The fishing spot is on a broad, dry beach in both aerials. The old parking point was in tree cover below the road. Vehicles are parked on the river side of the road about 75 m farther west.",
@@ -2860,7 +4619,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Department of Health sturgeon, lamprey, and bass advice is unchanged. The county page lists possible algae mats at other Columbia beaches and does not name this dock.",
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 3 hold. Smallmouth are slow in cold water, coho close after December 31, and mainstem surveys do not resume until February.",
-        "scores": "Scores hold. The aerials show a long, open floating dock with no screening."
+        "scores": "Scores hold. The aerials show a long, open floating dock with no screening.",
+        "waterLevel": "The fishing point is on a floating dock, which rises with the river. Columbia at Vancouver (USGS 14144700): gage height 4.62 to 7.56 feet on December 21, zero at 1.82 feet NGVD29."
       },
       "imagery": {
         "observation": "The parking spot is in the city lot. A walkway and gangway lead to the long floating dock, and the fishing spot is on its deck.",
@@ -2884,6 +4644,8 @@
         "crowdNotes",
         "currentStatus",
         "fishing",
+        "lat",
+        "lng",
         "parking",
         "privacyReview",
         "researchLog",
@@ -2896,11 +4658,24 @@
         "visualVerification",
         "walk",
         "waterQuality",
-        "waterSpeedCheckedAt"
+        "waterSpeedCheckedAt",
+        "waterSpeedNote"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 3,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.56676,
+            "lng": -122.34106
+          },
+          "to": {
+            "lat": 45.5668,
+            "lng": -122.34088
+          }
+        }
+      },
       "checks": {
         "access": "Clark County lists fishing, a beach, and parking lots, with no closure. The Port lists the park as popular for fishing. The river read about 6.5 feet at Vancouver on December 21 with a rise to about 8 feet forecast, so little or no sand may be dry this week.",
         "directions": "The live map was read today. Its directions buttons match the saved points and status.",
@@ -2908,7 +4683,8 @@
         "waterAdvisories": "The state algae list shows no lake above guidelines. The Department of Health sturgeon, lamprey, and bass advice is unchanged. The county still lists possible algae mats at Cottonwood Beach, with signs posted.",
         "stocking": "No stocking section applies to this bank. WDFW plant data was read for the region.",
         "prospects": "December and January ratings of 3 hold. Smallmouth are slow in cold water, coho close after December 31, and mainstem surveys do not resume until February.",
-        "scores": "Room drops from 9 to 7, and the space score from 9 to 7, because the March 2026 aerial shows the whole beach under water at an ordinary spring level. Other scores hold."
+        "scores": "Room drops from 9 to 7, and the space score from 9 to 7, because the March 2026 aerial shows the whole beach under water at an ordinary spring level. Other scores hold.",
+        "waterLevel": "Ground: 20.9 feet NAVD88 (USGS 3DEP, 2010 lidar). Columbia at Vancouver (USGS 14144700): gage height 4.62 to 7.56 feet on December 21, about 10 to 13 feet NAVD88 (zero at 1.82 feet NGVD29, plus about 3.5 feet). This site is upstream, where the river is slightly higher. The point is at the foot of the log steps. The sand below it is at about 14.6 feet and can flood."
       },
       "imagery": {
         "observation": "In 2023 the fishing spot is on dry upper sand of a wide beach. In March 2026 water covers the beach to the brush. The path from the parking lane is clear in both.",
@@ -2933,6 +4709,7 @@
         "currentStatus",
         "fishing",
         "parking",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -2941,13 +4718,14 @@
         "seasonalOverride",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
       "pinMoves": {
         "parking": {
@@ -2959,22 +4737,32 @@
             "lat": 45.28645,
             "lng": -122.966736
           }
+        },
+        "fishing": {
+          "from": {
+            "lat": 45.286095,
+            "lng": -122.965956
+          },
+          "to": null
         }
       },
       "checks": {
-        "access": "The county page and the Marine Board report were read today; both list the landing as open. The parking point moved to the car lot beside the path.",
-        "directions": "The live buttons match the saved points. The parking point was a trailer row 100 meters farther away, so it is corrected here.",
+        "access": "The county page and the Marine Board report were read on December 21, and both list the landing as open. The river covers the beach.",
+        "directions": "The live map offers directions here. They turn off when this record is published.",
         "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
-        "scores": "Room to fish drops from 7 to 5 because the beach is small. The rest hold."
+        "scores": "Room to fish drops from 7 to 5 because the beach is small. The rest hold.",
+        "waterLevel": "Ground: 67.7 feet NAVD88 (Oregon lidar); USGS gives 67.5. Willamette at Newberg (USGS 14197900): 66.07 to 68.95 feet on December 21. The site file gives a zero of 0.0 feet NGVD29, which makes that about 69.6 to 72.5 feet NAVD88. The beach is under water on either reading of the datum."
       },
       "imagery": {
-        "observation": "The east end of the paved road has a small car lot and restroom. A paved path leads about 60 meters to a small gravel beach. The saved fishing point is at the top of that beach.",
+        "observation": "The east end of the paved road has a small car lot and restroom. A paved path leads about 60 meters to a small gravel beach.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
-      "remaining": []
+      "remaining": [
+        "When the river will drop enough to uncover the beach."
+      ]
     },
     {
       "id": "or-san-salvador-bank",
@@ -2990,7 +4778,6 @@
         "crowdNotes",
         "currentStatus",
         "description",
-        "fishing",
         "lat",
         "lng",
         "parking",
@@ -3010,32 +4797,24 @@
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
-      "pinMoves": {
-        "fishing": {
-          "from": null,
-          "to": {
-            "lat": 45.224061,
-            "lng": -123.026515
-          }
-        }
-      },
       "checks": {
-        "access": "The state boating list shows ODFW ownership and parking, and the water trail page still describes the public ramp. The August image shows a clear track to the water, so the fishing spot is now mapped.",
-        "directions": "The live map offers parking only. A fishing point is added here.",
+        "access": "The state boating list shows ODFW ownership and parking, and the water trail page describes the public ramp. The September 2025 image shows a track to the water at low water.",
+        "directions": "The live map offers parking only. No fishing point is added, because the river covers the opening.",
         "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
-        "scores": "Room to fish drops from 8 to 4 and casting from 7 to 6 because trees leave one opening."
+        "scores": "Room to fish drops from 8 to 4 and casting from 7 to 6 because trees leave one opening.",
+        "waterLevel": "Ground: 68.2 feet NAVD88 (Oregon lidar), rising to 79.8 feet 10 meters north. Willamette at Newberg (USGS 14197900): 66.07 to 68.95 feet on December 21. The site file gives a zero of 0.0 feet NGVD29, which makes that about 69.6 to 72.5 feet NAVD88. The gauge is downstream, so the river here is higher. The opening is under water."
       },
       "imagery": {
         "observation": "A gravel road passes a farm yard and ends in a dirt parking area above the river. A short worn track runs about 30 meters to a gap in the trees at the water. Dense trees cover the rest of the bank.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
-        "Whether high water covers the opening at the river."
+        "The river level that uncovers the opening."
       ]
     },
     {
@@ -3094,16 +4873,17 @@
         }
       },
       "checks": {
-        "access": "The state park notice dated December 20 says this ramp stays open while other parts of the park are flooded. The saved parking spot was in the ferry road and the fishing spot was on the ferry landing.",
-        "directions": "The live buttons lead to the ferry road and landing. Both points are corrected here.",
+        "access": "The state park notice dated December 20 says this ramp stays open while other parts of the park are flooded. The river covers the gravel shore, so no fishing point is mapped.",
+        "directions": "The live buttons lead to the ferry road and landing. Parking now marks the boat ramp lot, and the fishing point is removed.",
         "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
-        "scores": "Privacy rises from 4 to 5 away from the ferry. The rest hold."
+        "scores": "Privacy rises from 4 to 5 away from the ferry. The rest hold.",
+        "waterLevel": "No fishing point. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). The gravel is under water in the February 3, 2024 aerial at the same stage."
       },
       "imagery": {
-        "observation": "The Willamette Mission State Park boat ramp is about 300 meters north of the ferry landing. It has a paved trailer lot, a ramp in a narrow cut and a gravel shore along the river. The saved points were on the ferry road and at the ferry landing.",
+        "observation": "The Willamette Mission State Park boat ramp is about 300 meters north of the ferry landing. It has a paved trailer lot, a ramp in a narrow cut, and a gravel shore along the river.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -3165,12 +4945,13 @@
       },
       "checks": {
         "access": "The county page lists beach access, fishing and a ramp, and the state list shows parking. The summer image shows cars parked on the upper gravel, so parking is now mapped.",
-        "directions": "The live map offers the fishing point only. A parking point is added, and the fishing point moved to the water’s edge.",
+        "directions": "The live map offers the fishing point only. A parking point is added, and the fishing point is at the edge of the upper gravel.",
         "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
-        "scores": "All scores hold for normal river levels."
+        "scores": "All scores hold for normal river levels.",
+        "waterLevel": "Ground: 102.4 feet NAVD88 (Oregon lidar); parking 102.9. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). The waterline in the February 3, 2024 aerial, at 16.1 to 16.9 feet, is at 101.1 to 101.5 feet. The margin is about one foot, so the status names the gauge."
       },
       "imagery": {
         "observation": "A wide gravel bar lies north of the ferry landing. In summer, cars park on it well away from the ferry lane. In the winter image, high water covers much of the bar.",
@@ -3242,7 +5023,7 @@
         "scores": "Room to fish drops from 7 to 4 because the dock and ramp are the only clear places."
       },
       "imagery": {
-        "observation": "The park’s south road leads to a small paved lot, a ramp and a dock on Mission Lake. In the winter image, high water surrounds the dock and covers the ramp.",
+        "observation": "The park’s south road leads to a small paved lot, a ramp, and a dock on Mission Lake. In the winter image, high water surrounds the dock and covers the ramp.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -3262,7 +5043,6 @@
         "availability",
         "crowdNotes",
         "currentStatus",
-        "fishing",
         "lat",
         "lng",
         "parking",
@@ -3282,7 +5062,7 @@
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
       "pinMoves": {
         "parking": {
@@ -3291,31 +5071,24 @@
             "lat": 45.017253,
             "lng": -123.071957
           }
-        },
-        "fishing": {
-          "from": null,
-          "to": {
-            "lat": 45.017355,
-            "lng": -123.07362
-          }
         }
       },
       "checks": {
-        "access": "The Marion County page returned HTTP 401. Its text in the search index says the park is open year-round for day use, with a $5 pass. The images show marked stalls and a path to the river, so both spots are now mapped.",
-        "directions": "The live map offers no directions here. Both points are added.",
+        "access": "The Marion County page returned HTTP 401. Its text in the search index says the park is open year-round for day use, with a $5 pass. The images show marked stalls and a path to the river. No dry shore shows in the February 2024 image, taken with the Salem gauge near its December 21 level.",
+        "directions": "The live map offers no directions here. A parking point is added.",
         "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
-        "scores": "Room to fish drops from 8 to 6 because the gravel strip is covered in winter."
+        "scores": "Room to fish drops from 8 to 6 because the gravel strip is covered in winter.",
+        "waterLevel": "Ground: 106.0 feet NAVD88 (Oregon lidar), rising to 119.3 feet 10 meters east under trees. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). Interpolated between the Salem gauge and the waterline at Ediger Landing, the river here is about 112 to 114 feet. The opening is under water."
       },
       "imagery": {
         "observation": "A paved loop with marked stalls sits beside the park lawn. A worn path leads west through a gap in the trees to a small sandy opening. A longer gravel strip appears along the shore at low water and is covered in the winter image.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": [
-        "Whether today’s river level leaves the sandy opening dry.",
-        "Winter gate hours."
+        "The river level that uncovers the sandy opening."
       ]
     },
     {
@@ -3364,16 +5137,17 @@
         }
       },
       "checks": {
-        "access": "The city page and the Marine Board report were read today, and both list the park as open. The fishing spot moved from the wooded bank to the gravel beside the ramp.",
-        "directions": "The live buttons match the saved points.",
+        "access": "The city page and the Marine Board report were read on December 21, and both list the park as open. The river covers the gravel beside the ramp, and brush covers the bank above it, so no fishing point is mapped.",
+        "directions": "The live map offers directions here. They turn off when this record is published.",
         "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
-        "scores": "Room to fish drops from 8 to 4 and casting from 8 to 7 because only a small gravel patch is clear."
+        "scores": "Room to fish drops from 8 to 4 and casting from 8 to 7 because only a small gravel patch is clear.",
+        "waterLevel": "No fishing point. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). The gravel is under water in the February 3, 2024 aerial at the same stage."
       },
       "imagery": {
-        "observation": "The paved lot leads to a boat ramp with a long dock. A small gravel patch lies just east of the ramp. The saved fishing point was under trees on top of the bank, and dense brush lines the shore there.",
+        "observation": "The paved lot leads to a boat ramp with a long dock. A small gravel patch lies just east of the ramp. Trees and dense brush line the rest of the shore.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -3426,16 +5200,17 @@
         }
       },
       "checks": {
-        "access": "The Marine Board report read today lists the park open with docks in place. The fishing spot moved from brush to the gravel edge beside the ramp.",
+        "access": "The Marine Board report read on December 21 lists the park open with docks in place. The fishing point is on the grass beside the top of the ramp.",
         "directions": "The live buttons match the saved points.",
         "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
-        "scores": "Room to fish drops from 7 to 5 because high water covers the short gravel shore."
+        "scores": "Room to fish drops from 7 to 5 because high water covers the short gravel shore.",
+        "waterLevel": "Ground: 136.5 feet NAVD88 (Oregon lidar). Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). The margin is about 10 feet."
       },
       "imagery": {
-        "observation": "A gravel lot under the highway bridges leads to a two-lane ramp and an L-shaped dock. A gravel shore lies just south of the ramp in summer and is under water in the winter image. The saved fishing point was in brush above it.",
+        "observation": "A gravel lot under the highway bridges leads to a two-lane ramp and an L-shaped dock. A gravel shore lies just south of the ramp in summer and is under water in the winter image.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": []
@@ -3453,6 +5228,8 @@
         "availability",
         "crowdNotes",
         "currentStatus",
+        "fishing",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "retentionNotes",
@@ -3468,23 +5245,33 @@
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 45.064179,
+            "lng": -123.0681
+          },
+          "to": null
+        }
+      },
       "checks": {
-        "access": "The state park page read today lists no closure and describes a summer gravel beach. The state list says the site is open for day use all year.",
-        "directions": "The live buttons match the saved points.",
+        "access": "The state park page read on December 21 lists no closure and describes a summer gravel beach. The state list says the site is open for day use all year. No dry shore shows at the current river level.",
+        "directions": "The live map offers directions here. They turn off when this record is published.",
         "rules": "The 2027 booklet keeps this reach open all year for coho, hatchery Chinook and hatchery steelhead, with bait. The December 18 state updates do not change it.",
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
-        "scores": "Room to fish drops from 9 to 7 because the park describes the gravel beach as a summer feature."
+        "scores": "Room to fish drops from 9 to 7 because the park describes the gravel beach as a summer feature.",
+        "waterLevel": "Ground: 116.0 feet NAVD88 (Oregon lidar) at the trail entry and about 106 feet at the edge of the trees. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet). The waterline at Ediger Landing, about 3 kilometers downstream, is near 101 feet at this stage. No dry opening shows in the February 3, 2024 aerial at 16.1 to 16.9 feet."
       },
       "imagery": {
         "observation": "The park road ends in a small paved turnaround with parking. Trees cover the bank between it and the river, about 40 meters away. A mowed trail runs south beside the trees.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": [
-        "Which shore openings are dry at today’s river level."
+        "The river level that uncovers a shore opening."
       ]
     },
     {
@@ -3522,10 +5309,11 @@
         "waterAdvisories": "The OHA algae list names no advisory for this reach. The mercury limits for resident fish from the mouth to Eugene are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December normally rates 4. A 3 applies through December 28 because the river is high and cold.",
-        "scores": "All scores hold."
+        "scores": "All scores hold.",
+        "waterLevel": "The fishing point is on a floating dock, which rises with the river. Willamette at Salem (USGS 14191000): gage height 15.47 to 16.44 feet on December 21, about 125 to 126 feet NAVD88 (zero at 106.14 feet NGVD29, plus about 3.5 feet)."
       },
       "imagery": {
-        "observation": "A gangway leads from the park path to a long floating dock, with a tour boat moored at its north end. The saved points match the parking lot and the south end of the dock.",
+        "observation": "A gangway leads from the park path to a long floating dock, with a tour boat moored at its north end. The parking lot and the south end of the dock are both visible.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -3619,19 +5407,21 @@
         "lat",
         "lng",
         "parking",
+        "pinGaps",
         "privacyReview",
         "researchLog",
         "scoreReasons",
         "scores",
         "seasonality",
         "sources",
+        "unknowns",
         "visualVerification",
         "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
       "activeAtBaseline": true,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
       "pinMoves": {
         "parking": {
@@ -3649,27 +5439,25 @@
             "lat": 45.222732,
             "lng": -123.072301
           },
-          "to": {
-            "lat": 45.22172,
-            "lng": -123.070487
-          }
+          "to": null
         }
       },
       "checks": {
-        "access": "The county page and the Marine Board report were read today, and both list the landing as open with a damaged ramp. Both points moved to the ramp end of the lot, where the state list places it.",
-        "directions": "The live buttons match the saved points. The fishing point was by the footbridge, so both are corrected here.",
+        "access": "The county page and the Marine Board report were read on December 21, and both list the landing as open with a damaged ramp. High water is taken to cover the landing.",
+        "directions": "The live map offers directions to a point by the footbridge. They turn off when this record is published.",
         "rules": "The 2027 booklet closes coho November 1 to July 31 and requires trout release until May 22. Bass and panfish stay open. The state updates do not change this.",
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December and January stay at 2.",
-        "scores": "Room to fish drops from 4 to 3. The rest hold."
+        "scores": "Room to fish drops from 4 to 3. The rest hold.",
+        "waterLevel": "Ground: 78.3 feet NAVD88 (Oregon lidar). South Yamhill at McMinnville (USGS 14194150): gage height 32.28 to 37.46 feet on December 21, or 94.0 to 99.2 feet NAVD88 (zero at 61.70 feet NAVD88). Willamette at Newberg (USGS 14197900): 66.07 to 68.95 feet on December 21. The site file gives a zero of 0.0 feet NGVD29, which makes that about 69.6 to 72.5 feet NAVD88. The landing lies between the two gauges, and an even slope puts the river near 80 feet there. It read 9.1 feet at McMinnville on the date of the aerial."
       },
       "imagery": {
-        "observation": "A gravel lot stretches southeast from the footbridge. Its far end has parked cars, and a short lane leads from there to the boat ramp. The saved fishing point was beside the footbridge, above steep brush.",
+        "observation": "A gravel lot stretches southeast from the footbridge. Its far end has parked cars, and a short lane leads from there to the boat ramp.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
-        "Exact shoreline footing depends on water level."
+        "The river level that uncovers the landing."
       ]
     },
     {
@@ -3722,7 +5510,7 @@
         "scores": "All scores hold."
       },
       "imagery": {
-        "observation": "The park lot is a gravel clearing at the end of Locks Road, about 70 meters from the river and the old locks. The saved parking point was in the yard of a house near the park entrance. Trees hide the paths and the shore.",
+        "observation": "The park lot is a gravel clearing at the end of Locks Road, about 70 meters from the river and the old locks. Trees hide the paths and the shore.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -3777,7 +5565,7 @@
         "scores": "All stored scores hold."
       },
       "imagery": {
-        "observation": "A gravel lot sits at the north entrance beside the ball fields. The river loops around the north, west and south sides of the park behind trees and brush. No clear opening at the water is visible.",
+        "observation": "A gravel lot sits at the north entrance beside the ball fields. The river loops around the north, west, and south sides of the park behind trees and brush. No clear opening at the water is visible.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -3807,6 +5595,7 @@
         "sources",
         "unknowns",
         "visualVerification",
+        "walk",
         "waterQuality",
         "waterSpeedCheckedAt"
       ],
@@ -3823,7 +5612,7 @@
         "scores": "Casting stays unrated without a place to stand. The rest hold."
       },
       "imagery": {
-        "observation": "The paved lot and its marked stalls match the saved parking point. Forest separates the sports fields from the river, and no path down the bank is visible.",
+        "observation": "The park has a paved lot with marked stalls. Forest separates the sports fields from the river, and no path down the bank is visible.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -3942,7 +5731,7 @@
         "scores": "All scores hold. The shore is open, long and in plain view of path users."
       },
       "imagery": {
-        "observation": "A path follows the west shore between open lawn and the water, with several gaps in the low brush at the edge. The saved fishing point was on grass about 15 meters from the water.",
+        "observation": "A path follows the west shore between open lawn and the water, with several gaps in the low brush at the edge.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": []
@@ -3963,6 +5752,7 @@
         "privacyReview",
         "researchLog",
         "retentionNotes",
+        "scoreReasons",
         "seasonality",
         "sources",
         "stocking",
@@ -4056,7 +5846,7 @@
         "scores": "All scores hold. Access is easier than described: parking is about 30 meters away."
       },
       "imagery": {
-        "observation": "The park has a paved lot on the north shore, two boat docks beside the ramp and a small platform over the water just west of it. The saved parking point was among private homes about 170 meters to the northwest, and the saved fishing point was in the parking lot.",
+        "observation": "The park has a paved lot on the north shore, two boat docks beside the ramp, and a small platform over the water just west of it.",
         "limits": "Esri image captured July 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -4118,7 +5908,7 @@
         "scores": "All scores hold."
       },
       "imagery": {
-        "observation": "A paved lot runs along the southwest corner of the lake. A worn opening in the shoreline brush lies just east of the lot. The saved fishing point was in a drainage swale about 25 meters from the water.",
+        "observation": "A paved lot runs along the southwest corner of the lake. A worn opening in the shoreline brush lies just east of the lot.",
         "limits": "Esri image captured February 2024. Tree cover and current ground conditions limit it."
       },
       "remaining": []
@@ -4158,7 +5948,7 @@
         "scores": "All scores hold."
       },
       "imagery": {
-        "observation": "The parking lot and the paved fishing platform on the central pond both match the saved points. Paved paths link them, and neighboring ponds have open edges and brush.",
+        "observation": "The parking lot and the paved fishing platform on the central pond are both visible. Paved paths link them, and neighboring ponds have open edges and brush.",
         "limits": "Esri image captured September 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -4199,7 +5989,7 @@
         "scores": "All scores hold."
       },
       "imagery": {
-        "observation": "The north lot faces the lake across a narrow strip of grass and gravel. The saved parking and fishing points match the lot and the open edge.",
+        "observation": "The north lot faces the lake across a narrow strip of grass and gravel.",
         "limits": "Esri image captured March 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -4259,7 +6049,7 @@
         "scores": "Room to fish drops from 7 to 5 because trees line most of the shore and the dock is the main opening. The rest hold."
       },
       "imagery": {
-        "observation": "The park lot is at the northeast end. Paved paths lead around the north side to a small building and a dock over open water. Trees screen most of the bank, and the saved fishing point was on the path behind them. Lily pads cover much of the lake in summer.",
+        "observation": "The park lot is at the northeast end. Paved paths lead around the north side to a small building and a dock over open water. Trees screen most of the bank. Lily pads cover much of the lake in summer.",
         "limits": "Esri image captured March 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -4301,7 +6091,7 @@
         "scores": "All scores hold."
       },
       "imagery": {
-        "observation": "The gravel lot sits beside the eastern pond, with a gravel edge at the water and trees along the rest of the shore. The saved points match both.",
+        "observation": "The gravel lot sits beside the eastern pond, with a gravel edge at the water and trees along the rest of the shore.",
         "limits": "Esri image captured August 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -4356,8 +6146,8 @@
             "lng": -122.818464
           },
           "to": {
-            "lat": 44.491168,
-            "lng": -122.817831
+            "lat": 44.4911,
+            "lng": -122.8179
           }
         }
       },
@@ -4368,10 +6158,11 @@
         "waterAdvisories": "The OHA algae list retrieved today names no advisory for this water. The statewide bass meal limits are unchanged.",
         "stocking": "This river spot has no stocking record.",
         "prospects": "December and January stay at 4: hatchery steelhead are open, and trout may not be kept until May 22.",
-        "scores": "Ease of access is now 8. Privacy drops from 6 to 4 and room to fish from 6 to 4 because the usable spot is a small beach beside the ramp."
+        "scores": "Ease of access is now 8. Privacy drops from 6 to 4 and room to fish from 6 to 4 because the usable spot is a small beach beside the ramp.",
+        "waterLevel": "Ground: 395.7 feet NAVD88 (Oregon lidar). South Santiam at Waterloo (USGS 14187500): gage height 6.00 to 6.29 feet on December 21, zero at 370.39 feet NGVD29. The gauge is below Waterloo Falls, so it gives the change in level only. The river surface beside the beach is 390.3 feet in the lidar, and the gauge was 2.7 feet lower on the date of the aerial."
       },
       "imagery": {
-        "observation": "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank at the old fishing point. The park is about 900 meters upstream of Waterloo Falls.",
+        "observation": "A paved day-use lot with marked stalls and parked cars lies in the picnic area, separate from the campground. The park road continues to a boat ramp with a small beach beside it, about 100 meters away. Dense trees cover the bank to the west. The park is about 900 meters upstream of Waterloo Falls.",
         "limits": "Esri image captured May 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -4428,10 +6219,11 @@
         "waterAdvisories": "OHA still lists Foster Lake below the recreation guideline with no toxin detected, from August 6.",
         "stocking": "The ODFW schedule retrieved today matches the saved weeks.",
         "prospects": "November, December and January drop by one because the reservoir is at 11 percent of storage and the next stocking is March 22.",
-        "scores": "All stored suitability scores hold."
+        "scores": "All stored suitability scores hold.",
+        "waterLevel": "Ground: 648.1 feet NAVD88 (Oregon lidar). Foster Lake (USGS 14186600): 621.2 feet NGVD29 on December 21, about 624.7 feet NAVD88. The margin is about 23 feet."
       },
       "imagery": {
-        "observation": "The park lot leads to a boat ramp in a narrow cove. A gravel strip runs west from the lot to the shore beyond the ramp docks. The saved fishing point was beside the launch lane.",
+        "observation": "The park lot leads to a boat ramp in a narrow cove. A gravel strip runs west from the lot to the shore beyond the ramp docks.",
         "limits": "Esri image captured July 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -4503,7 +6295,7 @@
         "scores": "All stored suitability scores hold."
       },
       "imagery": {
-        "observation": "The paved lot is at the west edge of a large lawn. Paths cross the lawn to a footbridge over the creek, and a bare patch of shore lies just east of it. A roped swimming area covers the beach west of the bridge. The saved parking point was on the lawn and the saved fishing point was under trees.",
+        "observation": "The paved lot is at the west edge of a large lawn. Paths cross the lawn to a footbridge over the creek, and a bare patch of shore lies just east of it. A roped swimming area covers the beach west of the bridge.",
         "limits": "Esri image captured July 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -4552,7 +6344,7 @@
         "scores": "All scores hold."
       },
       "imagery": {
-        "observation": "A paved lot, a loop path and small docks surround the pond. The saved parking and fishing points match the lot and the open south bank. A prison and sewage ponds are nearby.",
+        "observation": "A paved lot, a loop path, and small docks surround the pond. The south bank is open. A prison and sewage ponds are nearby.",
         "limits": "Esri image captured June 2025. Tree cover and current ground conditions limit it."
       },
       "remaining": [
@@ -4586,7 +6378,7 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The river, the road bridge and fenced horse pasture on both sides are visible. A dirt track runs along the east side of the road. No club sign or marked lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
+        "access": "The river, the road bridge, and fenced horse pasture on both sides are visible. A dirt track runs along the east side of the road. No club sign or marked lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "The 2027 booklet opens hatchery and wild steelhead January 1 to March 31 on open sections, with one wild fish a day. Chinook season runs August 1 to December 31. ODFW lists the Salmon River open for Chinook through December 31, 2026.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
@@ -4595,7 +6387,7 @@
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
-        "observation": "The river, the road bridge and fenced horse pasture on both sides are visible. A dirt track runs along the east side of the road. No club sign or marked lot appears.",
+        "observation": "The river, the road bridge, and fenced horse pasture on both sides are visible. A dirt track runs along the east side of the road. No club sign or marked lot appears.",
         "limits": "Esri image captured March 2024; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
       "remaining": [
@@ -4969,7 +6761,7 @@
         "scores": "The seven scores still match the dock and lot in the images."
       },
       "imagery": {
-        "observation": "The lower lot has marked stalls. A floating dock surrounds the swimming area, starting beside the boat ramp. The earlier parking point was on the ramp approach, so it moved to the marked stalls, and the fishing point moved onto the dock deck.",
+        "observation": "The lower lot has marked stalls. A floating dock surrounds the swimming area, starting beside the boat ramp.",
         "limits": "Esri image from July 2025 and NAIP from 2023. Current dock condition and lake level are not visible."
       },
       "remaining": [
@@ -5031,7 +6823,7 @@
         }
       },
       "checks": {
-        "access": "Lists fishing docks, a boat ramp, a restroom, and a large paved lot above the lake. Wooden stairs lead from the lot to a small patch of grass and a wooden dock. The city’s description matches the lot, restroom, ramp, stairs and docks visible at the state’s Holmes Road Park location.",
+        "access": "Lists fishing docks, a boat ramp, a restroom, and a large paved lot above the lake. Wooden stairs lead from the lot to a small patch of grass and a wooden dock. The city’s description matches the lot, restroom, ramp, stairs, and docks visible at the state’s Holmes Road Park location.",
         "directions": "The live map shows directions off. New parking and fishing points replace the missing ones.",
         "rules": "The 2027 booklet lets anglers keep only hatchery trout from Devils Lake and bars keeping grass carp. The December 18 state updates do not name the lake.",
         "waterAdvisories": "OHA still lists Precaution, issued August 6, with 0.36 ug/L microcystin and above the pet value. The lake district repeats the notice.",
@@ -5040,7 +6832,7 @@
         "scores": "Scores were set or lowered to match the public dock visible in the images."
       },
       "imagery": {
-        "observation": "The paved lot, restroom building, ramp and two docks match the city’s description of the park. The wooden dock is below the trees about 55 meters north of the parking stalls. Lily pads surround it in the July image.",
+        "observation": "The paved lot, restroom building, ramp, and two docks match the city’s description of the park. The wooden dock is below the trees about 55 meters north of the parking stalls. Lily pads surround it in the July image.",
         "limits": "Esri image from July 2025 and NAIP from 2023. Current dock condition and lake level are not visible."
       },
       "remaining": [
@@ -5115,7 +6907,7 @@
         "scores": "Scores were set or lowered to match the public dock visible in the images."
       },
       "imagery": {
-        "observation": "The state park lot leads to a boat ramp with one dock and a second dock reached by a path across the picnic lawn. The earlier fishing point was on a private lawn about 170 meters east, beyond dense trees.",
+        "observation": "The state park lot leads to a boat ramp with one dock and a second dock reached by a path across the picnic lawn. Private lawns lie to the east, beyond dense trees.",
         "limits": "Esri image from July 2025 and NAIP from 2023. Current dock condition and lake level are not visible."
       },
       "remaining": [
@@ -5150,7 +6942,7 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The bridge, the east bank and several home driveways are visible. No marked club lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
+        "access": "The bridge, the east bank, and several home driveways are visible. No marked club lot appears. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "The 2027 booklet keeps hatchery steelhead open all year and hatchery Chinook open January 1 to August 31 on open South Santiam sections. Hatchery trout opens May 22.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
@@ -5159,7 +6951,7 @@
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
-        "observation": "The bridge, the east bank and several home driveways are visible. No marked club lot appears.",
+        "observation": "The bridge, the east bank, and several home driveways are visible. No marked club lot appears.",
         "limits": "Esri image captured July 2025; NAIP year not listed. Neither identifies the club’s entrance or permission."
       },
       "remaining": [
@@ -5193,7 +6985,7 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The river, homes, a school-style field and a paved lot are visible. Nothing marks a club entrance or bank trail. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
+        "access": "The river, homes, a school-style field, and a paved lot are visible. Nothing marks a club entrance or bank trail. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "The 2027 booklet keeps hatchery steelhead open all year and hatchery Chinook open January 1 to August 31 on open North Santiam sections. The river is closed from ODFW markers in Mill City up to the falls and from Packsaddle Park to Minto Dam.",
         "waterAdvisories": "OHA record 131 still lists the North Santiam from Bennett Dam to Big Cliff Reservoir as Precaution, with 0.3 ug/L microcystin and above the pet value. Bass and lamprey meal limits are unchanged.",
@@ -5202,7 +6994,7 @@
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
-        "observation": "The river, homes, a school-style field and a paved lot are visible. Nothing marks a club entrance or bank trail.",
+        "observation": "The river, homes, a school-style field, and a paved lot are visible. Nothing marks a club entrance or bank trail.",
         "limits": "Esri image captured July 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
       "remaining": [
@@ -5365,7 +7157,7 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "Woods, homes and farm fields surround the map point. No pond is visible within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
+        "access": "Woods, homes, and farm fields surround the map point. No pond is visible within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
@@ -5374,7 +7166,7 @@
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
-        "observation": "Woods, homes and farm fields surround the map point. No pond is visible within 200 meters.",
+        "observation": "Woods, homes, and farm fields surround the map point. No pond is visible within 200 meters.",
         "limits": "Esri image captured June 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
       "remaining": [
@@ -5408,7 +7200,7 @@
       "effectiveActive": false,
       "liveOverrideRevision": 0,
       "checks": {
-        "access": "The map point is on a road between farm fields. No lake, island bridge or parking area is visible within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
+        "access": "The map point is on a road between farm fields. No lake, island bridge, or parking area is visible within 200 meters. BLM ownership data shows private land at the map point. No public entrance or parking was found. The club’s own page for this property was read and still offers it to members.",
         "directions": "The live map shows parking and fishing directions off and a general-area map button, which matches the saved record.",
         "rules": "State fishing seasons do not set a harvest rule for this private pond in the sources read. The club’s posted rules could not be read, so the saved rule text stands with its earlier source.",
         "waterAdvisories": "The OHA algae list retrieved December 21 names no advisory for this water. Statewide bass and Columbia-tributary lamprey meal limits are unchanged.",
@@ -5417,7 +7209,7 @@
         "scores": "All seven scores stay unrated because the permitted fishing position is unknown."
       },
       "imagery": {
-        "observation": "The map point is on a road between farm fields. No lake, island bridge or parking area is visible within 200 meters.",
+        "observation": "The map point is on a road between farm fields. No lake, island bridge, or parking area is visible within 200 meters.",
         "limits": "Esri image captured May 2025; NAIP 2023. Neither identifies the club’s entrance or permission."
       },
       "remaining": [
