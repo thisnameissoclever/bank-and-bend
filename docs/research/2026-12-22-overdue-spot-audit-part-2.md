@@ -69,7 +69,7 @@ High rivers on December 21 covered the only open bank, or came close enough that
 Five checks covered all 221 spots that were available in either state, including those outside this list. The ledger's `catalogChecks` section holds the results. After them, 205 spots are available.
 
 - **Closed seasons, 221 spots:** one failed. The Culvert hand launch lists only trout, which is closed there until May 22. Anderson Park and Hawkins Park also list only trout, and hatchery steelhead, a sea-run rainbow trout, may be kept there until March 31.
-- **Missing closure dates, 221 spots:** 19 spots had a future period when none of their listed fish may be kept and no scheduled closure for it. Each now has one.
+- **Missing closure dates, 221 spots:** 22 spots had a future period when none of their listed fish may be kept and no scheduled closure for it. Each now has one. Five more spots that are off now also gained one, so they stay off on those dates if they reopen first.
 - **River-connected water, 82 lakes, ponds, coves, and sloughs:** 12 gained a water check. Clackamette Cove is under water and became unavailable.
 - **River and tidal height, 139 spots:** 86 were compared using the lowest ground in any lidar survey and the highest recent or forecast water. Haydu Park and seven spots outside this list have no confirmed dry place to fish and became unavailable: Cedar Island, Social Security Hole, Mills Bridge, Klootchy Creek, Coweeman River Park, Two Rivers on Nestucca Bay, and Big Eddy on the Washougal. Seven fishing points moved to higher ground. Tanner Creek and Gnat Creek have no mapped fishing point, so neither has a height.
 - **Snow, 221 spots:** six are under deep snow and are unavailable until spring: Coldwater Lake, Mirror Lake, Lower Twin Lake, Kingsley Reservoir, and two shores of Timothy Lake. The snow analysis shows up to 15 inches at some lowland spots, but observers near them measured 7 inches or less, so those stay available.
@@ -116,10 +116,11 @@ For 219 of the 307 spots, the ledger's `checks.waterLevel` compares the ground w
 - **Goose Lake in Skamania County:** the Forest Service lists it as closed for the winter, with no reopening date.
 - **Upper Clackamas:** no fish may be kept. Trout must be released, and their season is closed until May 22.
 - **Upper Nehalem:** nothing may be kept from April 1 through May 21, and fishing is closed from September 1 through November 30.
-- **Lower Columbia salmon and steelhead:** closed from April 1 through May 15 at 12 listed banks that depend on them, and at Tanner Creek through June 15. Three of the Washington banks also close in September.
+- **Lower Columbia salmon and steelhead:** closed from April 1 through May 15 at 14 listed banks that depend on them. At Tanner Creek, Chinook Landing, and Broughton Beach, the closure lasts through June 15. Three of the Washington banks also close in September.
 - **Drano Lake:** closed on Wednesdays from April 14 through June 30.
-- **Skookumchuck Wildlife Area:** nothing may be kept from February 16 through March 31, and the river is closed from April 1 through May 28.
-- **North Fork Lewis at Merwin Hatchery:** closed in May and from November 1 through December 15.
+- **Skookumchuck Wildlife Area and Rotary Riverside Park:** nothing may be kept from February 16 through March 31, and the river is closed from April 1 through May 28.
+- **North Fork Lewis:** closed in May at the Cedar Creek launch, the Lewis Hatchery walk-in bank, and Merwin Hatchery. The Merwin Hatchery bank is also closed from November 1 through December 15.
+- **Coweeman River Park:** closed from March 16 through May 28 and from September 1 through October 31.
 - **Necanicum, two banks:** nothing listed may be kept from April 1 through May 21.
 - **Grays, Toutle, Salmon Creek, and East Pond at Klineline:** closed from March 16 through May 28. The South Fork Toutle and the Elochoman are closed from March 16 through April 15.
 
@@ -127,7 +128,7 @@ For 219 of the 307 spots, the ledger's `checks.waterLevel` compares the ground w
 
 Limits, methods, and seasons follow the [Oregon regulations for 2027](https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf), the current Washington rules, and each state's emergency notices.
 
-Short-term prospects fell from 4 to 3 at three lower Cowlitz banks and held at 4 upstream and on the Kalama. Bank counts from November 30 to December 13 were poor on both rivers: 64 anglers on the Cowlitz above Interstate 5 kept one coho, and the 21 surveyed on the Kalama kept nothing. Several Willamette and Molalla banks have a score of 3 through December 28 because of high, cold water. Monthly prospects changed at 38 spots, most of them on the Cowlitz, the Toutle, the Sandy, and the upper Nehalem.
+Short-term prospects fell from 4 to 3 at three lower Cowlitz banks and held at 4 upstream and on the Kalama. Bank counts from November 30 to December 13 were poor on both rivers: 64 anglers on the Cowlitz above Interstate 5 kept one coho, and the 21 surveyed on the Kalama kept nothing. Several Willamette and Molalla banks have a score of 3 through December 28 because of high, cold water. Monthly prospects changed at 50 spots, most of them on the Columbia, the Cowlitz, the Toutle, the Sandy, and the upper Nehalem.
 
 The [state's 2026 stocking plan](https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf) supplied 51 stocking windows on 31 accesses, including the part 1 lakes. Spearfish Lake gained two confirmed plants from December 16. The plan also names two waters with no listed spot, which are left for the next stocking run:
 
@@ -135,8 +136,6 @@ The [state's 2026 stocking plan](https://wdfw.wa.gov/sites/default/files/publica
 - **Swift Reservoir:** 36,000 trout in May.
 
 Bank space changed at 43 spots, bank quality at 36, ease of access at 32, privacy and evidence at 13 each, water manageability at nine, and scenery at five. The images or the measured ground explain each change in the record.
-
-Visitor text at the reviewed spots no longer describes how the listing was edited. Where a parking or fishing point is missing, the source notes no longer describe one. At 44 part 1 spots, only the wording "selected" changed. Their dates did not.
 
 ## Unresolved spots
 
@@ -170,7 +169,7 @@ The ledger lists each of the 92 failed requests, its result, and the alternative
 
 ## Shared availability proposal
 
-The [availability proposal](../../data/availability-proposals-2026-12-23.json) holds 111 records with the revisions read on December 22, when the global revision was 460. It covers the 104 reviewed spots that have a saved shared record, including those with only new dates. The other seven come from the checks of every available spot: six turn a spot off, and one brings a review forward. The proposal takes the next free date because a file dated December 22 was already applied and the command accepts one file per date. Each record's own `checkedAt` gives the research date.
+The [availability proposal](../../data/availability-proposals-2026-12-23.json) holds 113 records with the revisions read on December 22, when the global revision was 460. It covers the 104 reviewed spots that have a saved shared record, including those with only new dates. The other nine are outside the list: six turn a spot off, one brings a review forward, and two only correct the wording of a reason, at Rood Bridge Park and Mayfield Lake Park. The proposal takes the next free date because a file dated December 22 was already applied and the command accepts one file per date. Each record's own `checkedAt` gives the research date.
 
 One shared record was written during this review. The Hood River lower footbridge was paused at 1:51 a.m. Pacific on December 22, and its revision went from 2 to 3. The proposal holds the same record at revision 3.
 

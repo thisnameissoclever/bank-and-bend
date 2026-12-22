@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-12-22",
   "baseGlobalRevision": 460,
-  "scope": "Overdue-spot audit, part 2: the 307 listed accesses that part 1 did not cover. Seven more records come from the checks of every available spot: six turn off a spot outside that list for deep snow or high water, and one brings a review forward to December 30. Each record gives the availability found on December 22, 2026 with its next review date.",
+  "scope": "Overdue-spot audit, part 2: the 307 listed accesses that part 1 did not cover. Nine more records come from the checks of every available spot: six turn off a spot outside that list for deep snow or high water, one brings a review forward to December 30, and two only correct the wording of a reason. Each record gives the availability found on December 22, 2026 with its next review date.",
   "records": [
     {
       "spotId": "abernathy-creek-walk-in-bank",
@@ -227,8 +227,7 @@
           "https://waterdata.usgs.gov/monitoring-location/USGS-14222500/",
           "https://www.co.cowlitz.wa.us/2275/Coweeman-River-Park",
           "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
-        ],
-        "inactiveFrom": "2027-03-16"
+        ]
       }
     },
     {
@@ -385,7 +384,7 @@
         "active": false,
         "reason": "Deep snow covers the walk and the shore. A snow station a few miles away measured 34 inches on December 21, up from 2 inches on December 18, and more snow is forecast. The Sno-Park is open with a permit. Check again after the snow melts in spring.",
         "checkedAt": "2026-12-22",
-        "nextReviewAt": "2027-03-15",
+        "nextReviewAt": "2027-04-15",
         "sourceUrls": [
           "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=401:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-12&endDate=2026-12-22",
           "https://myodfw.com/recreation-report/fishing-report/central-zone",
@@ -889,6 +888,22 @@
           "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
           "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060"
         ]
+      }
+    },
+    {
+      "spotId": "mayfield-lake-park-bank",
+      "expectedRevision": 1,
+      "availability": {
+        "active": true,
+        "reason": "Tacoma Power closes Mayfield Lake Park day use from December 20 through January 1. This bank uses the day-use lot and path.",
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2027-01-02",
+        "sourceUrls": [
+          "https://www.mytpu.org/community-environment-parks/parks-recreation/mayfield-lake-park/",
+          "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/",
+          "https://www.mytpu.org/community-environment-parks/parks-recreation/reservations-fees/"
+        ],
+        "inactiveFrom": "2026-12-20"
       }
     },
     {
@@ -1550,6 +1565,23 @@
           "https://myodfw.com/sauvie-island-wildlife-area-visitors-guide",
           "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13671399.39,5733665.40,-13671299.14,5733765.64&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image"
+        ]
+      }
+    },
+    {
+      "spotId": "tualatin-rood-bridge",
+      "expectedRevision": 3,
+      "availability": {
+        "active": false,
+        "reason": "Rood Bridge Park remains open. The Oregon State Marine Board lists the seasonal launch as closed. A separate winter bank route still needs verification.",
+        "checkedAt": "2026-12-12",
+        "nextReviewAt": "2027-04-23",
+        "sourceUrls": [
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+          "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park",
+          "https://www.accesstrails.org/overview/rood-bridge/maintenance",
+          "https://www.hillsboro-oregon.gov/Home/Components/News/News/15564/4300",
+          "https://www.hillsboro-oregon.gov/home/showpublisheddocument/2071/638563131870170000"
         ]
       }
     },
