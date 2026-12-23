@@ -224746,13 +224746,13 @@
       "minutes": null,
       "description": "The walking route to the fishing position still needs confirmation."
     },
-    "accessNotes": "Oregon Parks and Recreation Department closes Devils Lake State Recreation Area campground for winter from December 1, 2026 through May 1, 2027 (weather depending).",
+    "accessNotes": "Oregon State Parks lists the west campground closed for winter beginning December 1, 2026. The park plans to reopen part of the campground on May 1, 2027, weather permitting. Day-use parking for people who are not camping remains unconfirmed.",
     "retentionNotes": "Devils Lake ODFW exception: only hatchery trout may be harvested (5/day, 8-inch minimum); no harvest of grass carp. Yellow perch and black crappie are open all year with no size or bag limit.",
     "seasonNotes": "Reopens in May right after heavy March and April ODFW trout plants, transitioning into strong yellow perch and crappie action through early autumn.",
     "crowdNotes": "Shared with campground guests and moorage boaters during the May through November camping season.",
     "currentStatus": {
       "label": "Closed for winter",
-      "summary": "Oregon Parks and Recreation Department closes Devils Lake State Recreation Area campground December 1, 2026 through May 1, 2027, and non-camper day-use parking permission is unconfirmed.",
+      "summary": "Oregon State Parks lists the west campground closed for winter beginning December 1, 2026. The park plans to reopen part of the campground on May 1, 2027, weather permitting. Day-use parking for people who are not camping remains unconfirmed.",
       "checkedAt": "2026-12-21"
     },
     "history": {
@@ -224793,7 +224793,7 @@
         "from": "2026-12-01",
         "through": "2027-05-01",
         "checkedAt": "2026-12-21",
-        "reason": "Oregon State Parks closes Devils Lake State Recreation Area west campground for winter from December 1, 2026 through May 1, 2027.",
+        "reason": "Oregon State Parks lists the west campground closed for winter beginning December 1, 2026. The park plans to reopen part of the campground on May 1, 2027, weather permitting. Day-use parking for people who are not camping remains unconfirmed.",
         "sourceIds": [
           "oprd-devils-lake-20261221"
         ]
@@ -224801,7 +224801,7 @@
     ],
     "availability": {
       "active": false,
-      "reason": "Oregon State Parks closes Devils Lake State Recreation Area west campground for winter December 1, 2026 through May 1, 2027 (weather depending), and non-camper day-use vehicle parking permission is unconfirmed.",
+      "reason": "Oregon State Parks lists the west campground closed for winter beginning December 1, 2026. The park plans to reopen part of the campground on May 1, 2027, weather permitting. Day-use parking for people who are not camping remains unconfirmed.",
       "checkedAt": "2026-12-21",
       "nextReviewAt": "2027-05-02",
       "sourceUrls": [
@@ -226131,7 +226131,7 @@
         "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "checkedAt": "2026-12-21",
         "kind": "agency",
-        "supports": "Reports Detroit Lake at 7 percent water capacity during the late-2026 U.S. Army Corps of Engineers deep drawdown with upper ramps closed."
+        "supports": "The earlier report reviewed December 21 recorded Detroit Reservoir at 7 percent during the late-2026 drawdown and listed the upper ramps closed."
       },
       {
         "id": "odfw-stocking-20261221",
@@ -226214,6 +226214,14 @@
         "checkedAt": "2026-12-23",
         "kind": "aerial imagery",
         "supports": "Water covers the former coordinate in the 2022 aerial; the bank and ramp are well to the west. Image size 400 by 400 pixels. Returned Web Mercator extent in meters (-13602475.368, 5576319.586, -13602320.579, 5576474.375)."
+      },
+      {
+        "id": "osmb-detroit-closure-20261223",
+        "title": "Oregon State Marine Board: December 22, 2026 Opportunities and Access Report",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "checkedAt": "2026-12-23",
+        "kind": "agency",
+        "supports": "Lists Mongold Day Use closed during drawdown with water below the end of the ramp."
       }
     ],
     "parking": {
@@ -226241,13 +226249,13 @@
       "minutes": null,
       "description": "The walking route to the fishing position still needs confirmation."
     },
-    "accessNotes": "Use designated day-use parking when open. Keep out of boat lanes and the enclosed swimming area.",
+    "accessNotes": "Mongold Day Use is closed for low water in the December 22 Marine Board report. When it reopens, use designated day-use parking and keep out of boat lanes and the swimming area.",
     "retentionNotes": "Willamette Zone lake rules apply: 5 trout per day (8-inch minimum), 10 kokanee per day, open all year. Check OHA Detroit Reservoir cyanobacteria precaution notices.",
     "seasonNotes": "Peak bank trout season runs May through July when full pool reaches the day-use shore and ODFW stocks 66,400 legal and trophy rainbow trout.",
     "crowdNotes": "Heavily visited on summer weekends; early weekday mornings offer calmer water and lighter boat wakes.",
     "currentStatus": {
-      "label": "Unavailable",
-      "summary": "Detroit Reservoir drawdown has exposed lakebed at Mongold. The December 2026 storage report showed 7 percent. A usable bank at normal pool still needs confirmation.",
+      "label": "Closed for drawdown",
+      "summary": "The Oregon State Marine Board’s December 22 report lists Mongold Day Use closed, with water below the end of the boat ramp. A usable bank at normal pool still needs confirmation.",
       "checkedAt": "2026-12-23"
     },
     "history": {
@@ -226261,7 +226269,8 @@
     "researchLog": [
       "2026-12-21: Added during Oregon ten-mile expansion; marked inactive during the late-2026 USACE deep drawdown (7 percent capacity) with OHA precaution recorded.",
       "2026-12-23: The 2027 Oregon fishing regulations identify brown bullhead catfish and crayfish in the Detroit Reservoir mercury advisory. Added that guidance alongside the cyanobacteria precaution.",
-      "2026-12-23: Withheld fishing coordinate 44.712650, -122.192420. The former point is on exposed lakebed during drawdown and lies in water at a higher pool. A normal-pool casting position clear of swimming and launches needs confirmation."
+      "2026-12-23: Withheld fishing coordinate 44.712650, -122.192420. The former point is on exposed lakebed during drawdown and lies in water at a higher pool. A normal-pool casting position clear of swimming and launches needs confirmation.",
+      "2026-12-23: Rechecked the December 22 Oregon State Marine Board report. Lists Mongold Day Use closed during drawdown with water below the end of the ramp."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -226284,7 +226293,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Detroit Reservoir drawdown has exposed lakebed at Mongold. The December 2026 storage report showed 7 percent. A usable bank at normal pool still needs confirmation.",
+      "reason": "The Oregon State Marine Board’s December 22 report lists Mongold Day Use closed, with water below the end of the boat ramp. A usable bank at normal pool still needs confirmation.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-04-15",
       "sourceUrls": [
@@ -226578,7 +226587,7 @@
       "waterManageability": "Sheltered cove water stays manageable for bobbers and bottom rigs.",
       "scenery": "Forested Cascade slopes and Mount Jefferson vistas across Detroit Lake.",
       "seasonalProspects": "Driven by the monthly profile matching Detroit Lake May through July ODFW rainbow trout plants.",
-      "evidence": "Oregon Parks and Recreation Department park profile FAQ confirming campers-only access and drawdown alert, Oregon State Marine Board live 7 percent capacity alert, ODFW stocking, OHA precaution, and centered aerial imagery agree."
+      "evidence": "Oregon Parks and Recreation Department park profile FAQ confirming campers-only access and drawdown alert, Oregon State Marine Board’s December 22 low-water report, ODFW stocking, OHA precaution, and centered aerial imagery agree."
     },
     "sources": [
       {
@@ -226595,7 +226604,7 @@
         "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "checkedAt": "2026-12-21",
         "kind": "agency",
-        "supports": "Confirms Detroit Lake at 7 percent capacity with water below the bottom of State Park ramps."
+        "supports": "The earlier report reviewed December 21 recorded Detroit Reservoir at 7 percent and listed water below the ends of the state park ramps."
       },
       {
         "id": "odfw-stocking-20261221",
@@ -226678,6 +226687,14 @@
         "checkedAt": "2026-12-23",
         "kind": "aerial imagery",
         "supports": "The corrected coordinate is on the outer deck of the distinct T-shaped fishing dock, east of the F-loop boat moorages. Image size 400 by 400 pixels. Returned Web Mercator extent in meters (-13600296.365, 5578885.455, -13600161.238, 5579020.582)."
+      },
+      {
+        "id": "osmb-detroit-closure-20261223",
+        "title": "Oregon State Marine Board: December 22, 2026 Opportunities and Access Report",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "checkedAt": "2026-12-23",
+        "kind": "agency",
+        "supports": "Reports water below the state park G-loop ramp during the winter drawdown."
       }
     ],
     "parking": {
@@ -226725,8 +226742,8 @@
     "crowdNotes": "Very busy summer destination campground; quiet outside peak summer months.",
     "currentStatus": {
       "label": "Low-water drawdown pause",
-      "summary": "Campers-only Oregon Parks and Recreation Department dock is currently paused with Detroit Lake at 7 percent capacity and water below the state park ramps.",
-      "checkedAt": "2026-12-21"
+      "summary": "The campground fishing dock remains inactive until the reservoir refills enough to use the dock and gangway. The Oregon State Marine Board’s December 22 report puts water below the end of the state park’s G-loop boat ramp.",
+      "checkedAt": "2026-12-23"
     },
     "history": {
       "visited": false,
@@ -226739,7 +226756,8 @@
       "2026-12-21: Added as a paid-stay listing per OPRD campers-only FAQ rule; currently inactive during late-2026 USACE deep drawdown.",
       "2026-12-23: The 2027 Oregon fishing regulations identify brown bullhead catfish and crayfish in the Detroit Reservoir mercury advisory. Added that guidance alongside the cyanobacteria precaution.",
       "2026-12-23: Fishing coordinate moved from 44.728342, -122.173338 to 44.728965, -122.172934. Outer deck of the dedicated F-loop fishing dock, east of the boat moorages.",
-      "2026-12-23: The drawdown closure remains in effect. Verify water reaches the dock and the gangway is usable before reopening."
+      "2026-12-23: The drawdown closure remains in effect. Verify water reaches the dock and the gangway is usable before reopening.",
+      "2026-12-23: Rechecked the December 22 Oregon State Marine Board report. Reports water below the state park G-loop ramp during the winter drawdown."
     ],
     "checkedAt": "2026-12-23",
     "paidFishing": {
@@ -226771,8 +226789,8 @@
     },
     "availability": {
       "active": false,
-      "reason": "Detroit Reservoir is at 7 percent water capacity during the late-2026 U.S. Army Corps of Engineers deep drawdown, leaving water below the state park ramps and dock.",
-      "checkedAt": "2026-12-21",
+      "reason": "The campground fishing dock remains inactive until the reservoir refills enough to use the dock and gangway. The Oregon State Marine Board’s December 22 report puts water below the end of the state park’s G-loop boat ramp.",
+      "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-04-15",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=65",
@@ -227074,7 +227092,7 @@
         "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "checkedAt": "2026-12-21",
         "kind": "agency",
-        "supports": "Confirms Detroit Lake at 7 percent water capacity during the late-2026 deep drawdown."
+        "supports": "The earlier report reviewed December 21 recorded Detroit Reservoir at 7 percent during the late-2026 drawdown."
       },
       {
         "id": "odfw-stocking-20261221",
@@ -227133,6 +227151,14 @@
         "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "Identifies brown bullhead catfish and crayfish as affected by the Detroit Reservoir mercury advisory."
+      },
+      {
+        "id": "osmb-detroit-closure-20261223",
+        "title": "Oregon State Marine Board: December 22, 2026 Opportunities and Access Report",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "checkedAt": "2026-12-23",
+        "kind": "agency",
+        "supports": "Documents winter drawdown and low water at Detroit Reservoir."
       }
     ],
     "parking": null,
@@ -227153,14 +227179,14 @@
       "minutes": null,
       "description": "Walking distance across the flats varies sharply with reservoir elevation and exact U.S. Forest Service parking placement."
     },
-    "accessNotes": "U.S. Forest Service day-use site when Detroit Lake is near full pool (May through July). Verify current fee requirements upon spring refill. Completely dry during autumn and winter drawdowns (7 percent capacity in December 2026).",
+    "accessNotes": "U.S. Forest Service day-use site when the reservoir is near full pool. Verify current parking and fee requirements after spring refill.",
     "retentionNotes": "Willamette Zone lake rules apply: 5 trout per day (8-inch minimum), 10 kokanee per day. Follow OHA Detroit Reservoir cyanobacteria precaution notices.",
     "seasonNotes": "Usable only during high spring and early-summer pool levels (May through July) when stocked rainbow trout cruise the shallow flats.",
     "crowdNotes": "Popular alternative along the upper reservoir flats during May and June full pool.",
     "currentStatus": {
       "label": "Low-water drawdown pause",
-      "summary": "Detroit Flats sits dry at 7 percent winter reservoir storage and exact U.S. Forest Service parking stalls need field verification.",
-      "checkedAt": "2026-12-21"
+      "summary": "Winter drawdown exposed the flats. A usable shore position and the location of legal U.S. Forest Service parking still need confirmation.",
+      "checkedAt": "2026-12-23"
     },
     "history": {
       "visited": false,
@@ -227172,30 +227198,32 @@
     "researchLog": [
       "2026-12-21: Discovered in Pass 2 USFS search and added as an inactive listing with sibling Detroit Lake stocking and OHA precaution records.",
       "2026-12-22: Removed region-wide https://www.fs.usda.gov/r6 homepage from sources, accessAudit.sourceIds, and availability.sourceUrls because it lacks site-specific Detroit Flats rules (direct fs.usda.gov/r06 pages return HTTP 403). Attached HTTP 200 https://myodfw.com/articles/easy-angling-willamette-zone naming USFS Detroit Flats and removed unsupported \"Free\" and \"winter notes\" phrasing.",
-      "2026-12-23: The 2027 Oregon fishing regulations identify brown bullhead catfish and crayfish in the Detroit Reservoir mercury advisory. Added that guidance alongside the cyanobacteria precaution."
+      "2026-12-23: The 2027 Oregon fishing regulations identify brown bullhead catfish and crayfish in the Detroit Reservoir mercury advisory. Added that guidance alongside the cyanobacteria precaution.",
+      "2026-12-23: Rechecked the December 22 Oregon State Marine Board report. Documents winter drawdown and low water at Detroit Reservoir."
     ],
     "checkedAt": "2026-12-21",
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-22",
-      "summary": "ODFW Easy Angling lists U.S. Forest Service Detroit Flats with restrooms, picnic area, and boat launch, while trees hide designated parking stalls and the flats are dry at 7 percent winter storage.",
+      "summary": "ODFW Easy Angling lists U.S. Forest Service Detroit Flats with restrooms, picnic area, and boat launch. Trees hide designated parking stalls, and winter drawdown leaves a usable bank unconfirmed.",
       "parkingVerified": false,
       "fishingVerified": false,
       "routeVerified": false,
       "sourceIds": [
         "odfw-easy-will-detroit-flats-20261222",
         "osmb-oa-20261221",
-        "aerial-or-detroit-flats-20261221"
+        "aerial-or-detroit-flats-20261221",
+        "osmb-detroit-closure-20261223"
       ],
       "findings": [
         "Aerial imagery shows dry meadow flats and tree cover obscuring parking stalls along the Detroit town edge.",
-        "Detroit Lake sits at 7 percent storage in December 2026."
+        "The December 22 Marine Board report documented continued low water at Detroit Reservoir."
       ]
     },
     "availability": {
       "active": false,
-      "reason": "Detroit Flats sits dry during the late-2026 U.S. Army Corps of Engineers deep drawdown (7 percent storage) and exact U.S. Forest Service parking stalls need verification.",
-      "checkedAt": "2026-12-22",
+      "reason": "Winter drawdown exposed the flats. A usable shore position and the location of legal U.S. Forest Service parking still need confirmation.",
+      "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-05-01",
       "sourceUrls": [
         "https://myodfw.com/articles/easy-angling-willamette-zone",
@@ -227580,6 +227608,14 @@
         "checkedAt": "2026-12-23",
         "kind": "aerial imagery",
         "supports": "The former point is by the ramp approach under tree cover. The location of legal day-use stalls still needs confirmation. Image size 320 by 320 pixels. Returned Web Mercator extent in meters (-13594813.027, 5576649.642, -13594658.232, 5576804.437)."
+      },
+      {
+        "id": "osmb-detroit-closure-20261223",
+        "title": "Oregon State Marine Board: December 22, 2026 Opportunities and Access Report",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "checkedAt": "2026-12-23",
+        "kind": "agency",
+        "supports": "Lists the Hoover boat ramp closed during winter drawdown."
       }
     ],
     "parking": null,
@@ -227603,7 +227639,7 @@
     "crowdNotes": "Moderate summer camper and day-use pressure; closed to vehicles from late October through April.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "Hoover Campground and boat ramp are closed for winter. Confirm the fishing pier, parking, and lake access after reopening.",
+      "summary": "Hoover Campground is closed for winter. The Oregon State Marine Board’s December 22 report also lists the Hoover boat ramp closed. Confirm the fishing pier, parking, and lake access after reopening.",
       "checkedAt": "2026-12-23"
     },
     "history": {
@@ -227620,7 +227656,8 @@
       "2026-12-22: Set availability.active to false (retaining scheduledClosures 2026-10-19 through 2027-04-30) so May 1 reopening requires confirming reservoir refill and snowmelt.",
       "2026-12-23: The 2027 Oregon fishing regulations identify brown bullhead catfish and crayfish in the Detroit Reservoir mercury advisory. Added that guidance alongside the cyanobacteria precaution.",
       "2026-12-23: Withheld parking coordinate 44.714757, -122.123588. The former point is by the ramp approach under tree cover. The location of legal day-use stalls still needs confirmation.",
-      "2026-12-23: Withheld fishing coordinate 44.714976, -122.123330. The old point is beside the launch. The separate fishing pier cannot yet be identified from the visible structures."
+      "2026-12-23: Withheld fishing coordinate 44.714976, -122.123330. The old point is beside the launch. The separate fishing pier cannot yet be identified from the visible structures.",
+      "2026-12-23: Rechecked the December 22 Oregon State Marine Board report. Lists the Hoover boat ramp closed during winter drawdown."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -227656,7 +227693,7 @@
     ],
     "availability": {
       "active": false,
-      "reason": "Hoover Campground and boat ramp are closed for winter. Confirm the fishing pier, parking, and lake access after reopening.",
+      "reason": "Hoover Campground is closed for winter. The Oregon State Marine Board’s December 22 report also lists the Hoover boat ramp closed. Confirm the fishing pier, parking, and lake access after reopening.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-05-01",
       "sourceUrls": [
