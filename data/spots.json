@@ -22995,7 +22995,7 @@
         "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27DEEP+LK+%28THUR%29%27&%24order=release_start_date+DESC&%24limit=50000",
         "checkedAt": "2026-12-21",
         "kind": "agency",
-        "supports": "Latest recorded delivery: 2026-04-22, 2,500 rainbow (2.15 fish per pound, approximately 0.465 lb each; legals). Recorded deliveries establish what was released. Current numbers remaining and catches at this bank are unknown."
+        "supports": "Records 2,500 rainbow trout on April 22, 2026, at 2.15 fish per pound and 550 on November 10 at 0.73 fish per pound. Both deliveries were legal-size trout."
       },
       {
         "id": "wa-plan-scope-20261101",
@@ -54056,6 +54056,14 @@
         "supports": "Current river reach seasons, salmon minimum size and 2026 endorsement requirement."
       },
       {
+        "id": "algae",
+        "title": "Washington Toxic Algae current results",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-10-27",
+        "kind": "agency",
+        "supports": "Reviewed current above-guideline list on October 27. These Lewis watershed waters were absent. The list supplies reported toxin results; absence does not establish testing at a particular bank."
+      },
+      {
         "id": "audit-aerial-20261028",
         "title": "Esri aerial imagery of the access",
         "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.5616175%2C45.95167%2C-122.5590175%2C45.953489999999995&bboxSR=4326&imageSR=4326&size=900%2C650&format=jpg&f=image",
@@ -54301,7 +54309,7 @@
       "2026-12-16: Reopened per WAC 220-312-030(45)(d) (December 16 through April 30 season) and PacifiCorp open status; cleared obsolete inactiveFrom 2026-11-01. Plain user-agent retrieval of WDFW emergency rules (HTTP 200) confirmed no emergency closure modifying the permanent season.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
       "2026-12-22: The state rules give dates when none of the listed fish may be kept here. They are recorded as scheduled closures.",
-      "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: PacifiCorp Lewis River parks and river access, read 2026-10-27 (access, kept as pc); Washington Toxic Algae current results, read 2026-10-27 (algae, kept as wa-nwtoxicalgae-20261216).",
+      "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed record: PacifiCorp Lewis River parks and river access, read 2026-10-27 (access, kept as pc).",
       "2026-12-23: Read the PacifiCorp page, the river rules, the WDFW emergency list, the December 22 fishing report, and the river gauge. The launch is listed for fishing, the season is open, and the high-water check passes. Nine bank anglers across the whole river are too few to change the December score. Added the January salmon limit and named the May closure in the notes. The October 28 access review still stands."
     ],
     "overallReason": "A public ramp-side bank below Merwin Dam with hatchery salmon and steelhead potential. Dam releases can speed up the current. Fishing is closed in May and from November 1 through December 15.",
@@ -54350,6 +54358,7 @@
       "nextReviewAt": "2027-01-06",
       "nextReviewAction": "Recheck county advisories, Ecology results, DOH fish guidance, and manager notices for this water.",
       "sourceIds": [
+          "algae",
         "wa-nwtoxicalgae-20261216",
         "health",
         "fishhealth",
