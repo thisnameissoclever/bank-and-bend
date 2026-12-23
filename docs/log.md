@@ -127,6 +127,14 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): from 761 px up the map sits beside the panel, Inspect hides the panel up to 1120 px, a day filter shows only deliveries within it, and a confirmed range counts from its first day.
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): the list steps aside for the panel from 761 to 1000 px, cut counts are hidden, the key names the symbols in view, and stocking cards read “Next planned” and name the previous fish.
 
+## 2026-12-22: ten-mile outward coverage expansion
+
+- [[COVERAGE]](COVERAGE.md): updated geographic scope and maintenance links for the December 22, 2026 ten-mile outward expansion from the 487-location catalog to 533 locations, referencing `docs/research/2026-12-22-coverage-expansion.md` and `data/coverage-expansion-2026-12-22.json`.
+
+## 2026-12-22: interior coverage-gaps review
+
+- [[COVERAGE]](COVERAGE.md): recorded the December 22, 2026 interior coverage-gaps review across the 533-location envelope with zero outward buffer, adding 51 accesses (14 in Washington and 37 in Oregon) to reach 584 locations, referencing `docs/research/2026-12-22-coverage-omissions.md` and `data/coverage-omissions-2026-12-22.json`.
+
 ## 2026-12-23: counts and tags after a move
 
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): a marker’s count and tag hide together at the map’s edge, fits keep clear of the imagery note, and the list steps aside for the panel up to 1100 px.
@@ -138,3 +146,13 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: overlapping Oregon stocking lists
 
 - [[STOCKING]](STOCKING.md) explains how to preserve each office’s counts and show young fish separately when lists may overlap.
+
+## 2026-12-23: coverage expansion corrections
+
+- The [coverage expansion report](research/2026-12-22-coverage-expansion.md) records the corrected fishing and parking points, high-water decisions, and counts of disabled directions.
+- [[lessons-learned]](lessons-learned.md) records how to check the pin against the actual standing position and confirm which water level applies there.
+
+## 2026-12-23: interior coverage research corrections
+
+- [[lessons-learned]](lessons-learned.md): recorded how to verify fishing rules and advisories at water boundaries, distinguish pin support from directions availability, and check suggested fishing alternatives against the catalog. The interior coverage report, ledgers, and spot records reflect those corrections.
+- [[lessons-learned]](lessons-learned.md) records how to verify posted release-site boundaries and align regional labels after a location moves. The interior report and ledgers also document the corrected Lake Harriet trout limits and the withheld Gust Backstrom fishing pin.
