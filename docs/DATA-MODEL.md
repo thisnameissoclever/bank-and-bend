@@ -61,7 +61,7 @@ Every published record has these fields.
 | `waterSpeed` | An array with zero or one of `still`, `slow`, `fast` (tested). It describes the water at the casting position. An active spot needs exactly one value. An empty array passes only while the spot is inactive (tested). |
 | `lat`, `lng` | The area marker. See [Coordinates and pins](#coordinates-and-pins). |
 | `driveMinutes` | Always `null`. The browser estimates road time from the visitor's location. |
-| `species` | Any of `trout`, `smallmouth bass`, `salmon`, `crappie`, `perch` (tested). These are the accepted species that the bank offers. |
+| `species` | Any of `trout`, `smallmouth bass`, `salmon`, `crappie`, `perch` (tested). These are the accepted species that the bank offers. The app has no steelhead value. A steelhead bank carries the tag of the other fish it offers, usually `salmon`, or `trout` where salmon is closed, and its text names steelhead. |
 | `description`, `accessNotes`, `retentionNotes`, `seasonNotes`, `crowdNotes` | Text shown in the detail panel. Use an empty string when there is nothing to say. |
 | `scores`, `scoreReasons` | All eight score keys in each. See [Scores stored on a spot](#scores-stored-on-a-spot). |
 | `sources` | At least two (tested). See [Sources, dates, and freshness](#sources-dates-and-freshness). |
@@ -110,7 +110,7 @@ Each spot carries its own `sources` array. Fields cite sources by `id`, and ever
 - `url` starts with `https://` or `http://` (tested). A source used by several spots is copied into each one.
 - `checkedAt` is the day you retrieved the source. `publishedAt` is the source's own date, when it has one.
 - `supports` states what this source establishes for this spot.
-- Keep one record of a page for each finding. When a new reading gives the same finding, keep the newest record, point every `sourceIds` reference to it, and add the earlier title, date, and ID to `researchLog`. Two records of one page may stay when they support different facts. A test rejects two records of one page with the same `supports` text.
+- Keep one record of a page for each finding. A changed advisory, limit, species, date, or place is a different finding and keeps its own record. When two records give the same finding, keep the one with the latest reading. Before removing a duplicate, carry over any limit the kept text lacks, confirm the kept text supports every field that cites it, and point every `sourceIds` reference to the kept record. Log the removed ID, its reading and publication dates, and the kept ID in `researchLog`. A removed ID is retired and never reused. A test rejects two records of one page with the same `supports` text.
 - `kind` is a short free-text class such as `agency`, `manager`, `regulations`, `advisory`, `aerial imagery`, or `angler report`. One value has behavior: `user` marks an anonymous firsthand observation, may have an empty `url`, and is published as "Angler field observation".
 
 All dates are `YYYY-MM-DD` Pacific calendar days. Each date answers one question:

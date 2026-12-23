@@ -328,7 +328,13 @@ test('visitor text carries no research labels',()=>{
 });
 
 test('a spot lists a page once for each finding',()=>{
- const page=(url:string)=>{const u=new URL(url);return (u.host.replace(/^www\./,'')+u.pathname.replace(/\/$/,'')+u.search).toLowerCase();};
+ const page=(url:string)=>{
+  const u=new URL(url);
+  const path=decodeURIComponent(u.pathname).replace(/\/(default|index)\.\w+$/i,'').replace(/\/+$/,'');
+  const query=[...u.searchParams].map(([key,value])=>key+'='+value).join('&');
+  return (u.host.replace(/^www\./,'')+path+'?'+query).toLowerCase();
+ };
+ assert.equal(page('https://www.example.gov/a%20b/Default.aspx?x=%2A'),page('https://example.gov/a b/?x=*'));
  for(const s of data){
   const seen=new Map<string,string>();
   for(const source of s.sources){
