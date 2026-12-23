@@ -10,7 +10,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const lib=resolve(root,'lib');
 const manifest=JSON.parse(readFileSync(resolve(lib,'package.json'),'utf8')) as {exports:Record<string,string>};
 const names=['model','seasonality','stocking','stocking-view','travel','route-loader','share-links','availability','score-definitions','scoring-schema','favorites','comments','preferences','corpus-date','catalog'];
-const allowed=new Set(names.map(name=>resolve(lib,`${name}.ts`)));
+const allowed=new Set([...names.map(name=>resolve(lib,`${name}.ts`)),resolve(lib,'catalog-validation.ts')]);
 
 function importsFrom(source:string,filename:string):string[]{
  const tree=ts.createSourceFile(filename,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TS);
