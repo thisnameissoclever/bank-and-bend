@@ -23516,15 +23516,16 @@
     "currentStatus": {
       "label": "Park closed",
       "summary": "Millersylvania State Park is completely closed because of a power outage and road closures. State Parks has not given a reopening date.",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     "availability": {
       "active": false,
       "reason": "State Parks posted on December 21, 2026 that Millersylvania State Park is completely closed for a power outage and road closures. No reopening date is given.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2026-12-28",
       "sourceUrls": [
-        "https://parks.wa.gov/find-parks/state-parks/millersylvania-state-park"
+        "https://parks.wa.gov/find-parks/state-parks/millersylvania-state-park",
+        "https://parks.wa.gov/about/news-announcements/alerts"
       ]
     },
     "retentionNotes": "The lake limit is five trout a day with no minimum size. Trout caught on bait count toward the limit even if you release them. Perch have no daily or size limit.",
@@ -23553,7 +23554,8 @@
       "2026-12-03 stocking review: Rechecked the cited stocking sources for Deep Lake (Thurston County), including current agency delivery records, schedules, regional reports and applicable manager pages. Historical events and unconfirmed plans were preserved. Access, advisory and availability dates are unchanged. See docs/research/2026-12-03-stocking.md.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
       "2026-12-21: Washington State Parks posted that Millersylvania State Park is completely closed for a power outage and road closures, with no reopening date. The spot is unavailable until the park reopens. The October 28 access review of the parking and the fishing dock still stands.",
-      "2026-12-21: State Parks lists Millersylvania as completely closed on December 21, 2026, with no reopening date. The alert was still listed at 10:15 p.m. The fishing point was set at the dock center, 46.908756, -122.915762."
+      "2026-12-21: State Parks lists Millersylvania as completely closed on December 21, 2026, with no reopening date. The alert was still listed at 10:15 p.m. The fishing point was set at the dock center, 46.908756, -122.915762.",
+      "2026-12-23: The park page and the State Parks alerts page both still list Millersylvania as completely closed, with the same December 21 notice. State fish plant records show nothing after the November 10 delivery. No algae advisory or emergency rule names Deep Lake in Thurston County. The October and December access reviews still stand."
     ],
     "overallReason": "Stocked trout, calm water, a fishing dock, and several bank openings make this a strong fit. Vegetation limits how much of the shore can be used.",
     "sources": [
@@ -23569,7 +23571,7 @@
         "id": "deep-park",
         "title": "Millersylvania State Park",
         "url": "https://parks.wa.gov/find-parks/state-parks/millersylvania-state-park",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "Public day-use access, fishing facilities, and winter hours of 8 a.m. to dusk. A notice posted December 21, 2026 says the park is completely closed for a power outage and road closures."
       },
@@ -23629,9 +23631,9 @@
         "id": "wa-emergency",
         "title": "WDFW emergency rules",
         "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "kind": "regulation",
-        "supports": "Targeted current-rule searches found no amendment naming these three waters. The complete live register was not independently retrieved."
+        "supports": "No current emergency rule on the list names Deep Lake in Thurston County."
       },
       {
         "id": "wa-algae",
@@ -23702,7 +23704,7 @@
         "title": "Statewide fish-consumption guidance",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "kind": "agency",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "supports": "Washington statewide mercury guidance limits bass to two meals per month for children and people who are or may become pregnant or nursing. Do not eat northern pikeminnow."
       },
       {
@@ -23770,7 +23772,7 @@
         "publishedAt": "2026-12-21",
         "kind": "manager",
         "supports": "Lists Millersylvania among five state parks completely closed because of a power outage and road closures.",
-        "checkedAt": "2026-12-21"
+        "checkedAt": "2026-12-23"
       },
       {
         "id": "wac-rules-20261221",
@@ -23818,7 +23820,32 @@
         "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27DEEP+LK+%28THUR%29%27&%24order=release_start_date+DESC&%24limit=50000",
         "kind": "stocking records",
         "supports": "Four 2026 rainbow trout deliveries, the latest on November 10 with 550 fish averaging about 1.37 pounds. No newer delivery is listed.",
-        "checkedAt": "2026-12-21"
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "park-closure-20261223",
+        "title": "Washington State Parks: Millersylvania alerts",
+        "url": "https://parks.wa.gov/find-parks/state-parks/millersylvania-state-park",
+        "publishedAt": "2026-12-21",
+        "kind": "manager",
+        "supports": "The December 21 notice still lists Millersylvania as completely closed because of a power outage and road closures. It gives no reopening date.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "algae-20261223",
+        "title": "Washington State Toxic Algae: lakes above guidelines",
+        "url": "https://www.nwtoxicalgae.org/",
+        "kind": "agency",
+        "supports": "The statewide list shows no lake above guidelines.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "county-water-20261223",
+        "title": "Thurston County water recreation advisories",
+        "url": "https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/water/water-recreation",
+        "kind": "public health",
+        "supports": "The page gives algae results for Offutt and Pattison lakes and posts no algae advisory for Deep Lake.",
+        "checkedAt": "2026-12-23"
       }
     ],
     "seasonality": {
@@ -23947,13 +23974,15 @@
       "status": "caution",
       "summary": "The state and Thurston County list no algae warning for Deep Lake. Washington advises eating no more than two meals of largemouth or smallmouth bass a month.",
       "limitation": "No recent water test for Deep Lake was found, so the lack of a warning does not show that the water was tested.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-04",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2027-01-06",
       "nextReviewAction": "Check the state and county algae pages and any posted signs before you go.",
       "sourceIds": [
         "state-fish-guidance-20261105",
         "algae-20261221",
-        "county-water-20261221"
+        "county-water-20261221",
+        "algae-20261223",
+        "county-water-20261223"
       ]
     },
     "seasonalOverride": {
@@ -48352,7 +48381,7 @@
         "id": "access",
         "title": "WDFW Two Forks Wildlife Area Unit",
         "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/two-forks-wildlife-area-unit",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "Official 40-acre unit with walk-in bank fishing and NW Toenjes Road access."
       },
@@ -48377,7 +48406,7 @@
         "id": "wa-west-rules",
         "title": "Washington western freshwater rules",
         "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "Current Lake River, Vancouver Lake, Salmon Creek and Lewis River reach rules, including East Fork seasonal closures and selective gear."
       },
@@ -48385,7 +48414,7 @@
         "id": "wa-emergency",
         "title": "WDFW emergency fishing rules",
         "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-        "checkedAt": "2026-10-27",
+        "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "Live index reviewed. Recheck the named water before fishing because emergency rules can supersede permanent seasons."
       },
@@ -48526,6 +48555,23 @@
         "kind": "road map",
         "supports": "NW Toenjes Road joins other roads only at NW Pacific Highway, between NW Bolen Street and NW Bratton Road.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "nw-pacific-highway-slide-20261223",
+        "title": "Clark County: mudslide closes NW Pacific Highway, December 22 update",
+        "url": "https://clark.wa.gov/public-works/mudslide-closes-nw-pacific-highway-northwest-la-center",
+        "publishedAt": "2026-12-22",
+        "kind": "agency",
+        "supports": "The county expects the highway to stay closed through this week and into early next week. Engineers found signs of an unstable slope and do not recommend reopening it. The county says the closure does not block access to any property.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "wa-nwtoxicalgae-20261223",
+        "title": "Washington State Toxic Algae: lakes above guidelines",
+        "url": "https://www.nwtoxicalgae.org/",
+        "kind": "agency",
+        "supports": "The statewide list shows no lake above guidelines. It covers reported blooms and does not test this river bank.",
+        "checkedAt": "2026-12-23"
       }
     ],
     "parking": null,
@@ -48552,8 +48598,8 @@
     "accessNotes": "WDFW describes a small parking area below Interstate 5 off NW Toenjes Road, with a walk-in route on the west peninsula. Stay on the west bank.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch. No dry place to fish on the wooded shore is confirmed.",
-      "checkedAt": "2026-12-21"
+      "summary": "No dry place to fish on the wooded shore is confirmed. A mudslide on December 21 also closed NW Pacific Highway from NW Bolen Street to NW Bratton Road, and Clark County expects the closure to last into the week of December 28. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
+      "checkedAt": "2026-12-23"
     },
     "retentionNotes": "East Fork Lewis rules apply. Game-fish season runs from the Saturday before Memorial Day through July 15, then September 16 through March 15. Selective gear rules prohibit bait, although barbed hooks are allowed here. Use unscented artificial lures with single-point hooks; ordinary treble-hook spinners need a single-hook conversion. Release cutthroat and wild rainbow trout. Hatchery Chinook/coho retention has a September 16-December 31 season and adult-limit restrictions. Verify current emergency changes.",
     "seasonNotes": "Hatchery coho and Chinook are the main fish to keep, from September 16 through December 31. WDFW ended regular hatchery steelhead planting here in 2014 to protect the wild run, so a hatchery steelhead is usually a stray from another river. Release wild steelhead, wild rainbow trout, and all cutthroat trout. Fishing closes March 16, opens from the Saturday before Memorial Day through July 15, and opens again September 16.",
@@ -48563,7 +48609,7 @@
       "notes": ""
     },
     "unknowns": [
-      "When NW Pacific Highway will reopen.",
+      "When NW Pacific Highway will reopen, and whether visitors can reach NW Toenjes Road before then.",
       "Where a dry place to stand is on the wooded shore."
     ],
     "researchLog": [
@@ -48578,7 +48624,8 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-11-05: Access/status review: The current access source still documents public use at this location. The previously audited parking-to-shore route is retained; this review found no notice closing that specific route.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read the WDFW unit page and plan, access alerts, river rules, and the county road notice, and opened the aerials. The unit is public. A mudslide closed the highway on December 21. Census road data shows that NW Toenjes Road meets only that closed stretch, so the spot is unavailable until the highway reopens. Dry footing on the wooded shore must also be confirmed. The county notice, reread late on December 21, still lists the highway as closed."
+      "2026-12-21: Read the WDFW unit page and plan, access alerts, river rules, and the county road notice, and opened the aerials. The unit is public. A mudslide closed the highway on December 21. Census road data shows that NW Toenjes Road meets only that closed stretch, so the spot is unavailable until the highway reopens. Dry footing on the wooded shore must also be confirmed. The county notice, reread late on December 21, still lists the highway as closed.",
+      "2026-12-23: Read the county’s December 22 update. It keeps the highway closed into early next week and says the closure does not block access to any property. It does not say whether visitors can drive to the wildlife area. The WDFW unit page and river rules are unchanged, and no emergency rule names the East Fork. The spot stays unavailable because no dry place to stand is confirmed. The parking, the route, and the bank were not checked again."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -48608,19 +48655,20 @@
     "waterQuality": {
       "status": "none-found",
       "summary": "No water-quality closure for this site was found on the manager’s pages.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-04",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2027-01-06",
       "nextReviewAction": "Review manager notices and current local water advisories before a trip.",
       "sourceIds": [
         "access",
-        "wa-nwtoxicalgae-20261221"
+        "wa-nwtoxicalgae-20261221",
+        "wa-nwtoxicalgae-20261223"
       ]
     },
     "availability": {
       "active": false,
-      "reason": "Clark County closed NW Pacific Highway from NW Bolen Street to NW Bratton Road on December 21 after a mudslide. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch. No dry place to fish on the wooded shore is confirmed.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2026-12-23",
+      "reason": "No dry place to fish on the wooded shore is confirmed. A mudslide on December 21 also closed NW Pacific Highway from NW Bolen Street to NW Bratton Road, and Clark County expects the closure to last into the week of December 28. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2026-12-30",
       "sourceUrls": [
         "https://wdfw.wa.gov/places-to-go/wildlife-areas/two-forks-wildlife-area-unit",
         "https://wdfw.wa.gov/sites/default/files/publications/02059/draft-wdfw02059.pdf",
@@ -48634,7 +48682,7 @@
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-21",
-      "summary": "A mudslide closed the only road to the WDFW parking area on December 21, and no dry place to fish on the wooded shore is confirmed.",
+      "summary": "No dry place to fish on the wooded shore is confirmed. The road to the WDFW parking area turns off inside a stretch of highway closed by a mudslide.",
       "parkingVerified": false,
       "fishingVerified": false,
       "routeVerified": false,
@@ -55665,7 +55713,7 @@
       "trout",
       "salmon"
     ],
-    "description": "A public ramp-side bank below Merwin Dam with hatchery salmon and steelhead potential. Current and a November closure require attention.",
+    "description": "A public ramp-side bank below Merwin Dam with hatchery salmon and steelhead potential. Dam releases can speed up the current. Fishing is closed in May and from November 1 through December 15.",
     "scores": {
       "seclusion": 5,
       "bankQuantity": 6,
@@ -55684,7 +55732,7 @@
       "waterManageability": "Nearshore slack edges are fishable, but dam releases and the adjacent tailrace current require more line control than the lower river coves.",
       "scenery": "Forested canyon and powerful river scenery, with dam infrastructure visible.",
       "evidence": "Official fishing/launch listing, aerial road connection and explicit reach rules support the candidate.",
-      "seasonalProspects": "Fall salmon and winter hatchery steelhead provide the main meal-size opportunities. Spring Chinook and summer steelhead create additional windows. This is a river-wide seasonal judgment; the closest bank may vary with flow and angler pressure. November is closed; December opportunity starts on the 16th."
+      "seasonalProspects": "Fall salmon and winter hatchery steelhead provide the main meal-size opportunities. Spring Chinook and summer steelhead create additional windows. This is a river-wide seasonal judgment; the closest bank may vary with flow and angler pressure. This part of the river is closed in May and from November 1 through December 15."
     },
     "sources": [
       {
@@ -55880,6 +55928,71 @@
         "checkedAt": "2026-12-16",
         "kind": "agency",
         "supports": "Confirmed no active WDFW emergency closure modifying the December 16 through April 30 permanent season at Merwin Hatchery Boat Launch."
+      },
+      {
+        "id": "pacificorp-wa-20261223",
+        "title": "PacifiCorp Lewis River recreation",
+        "url": "https://www.pacificorp.com/community/recreation/washington.html",
+        "kind": "manager",
+        "supports": "Lists the Merwin Hatchery Boat Launch with fishing, a boat ramp, an accessible restroom, and picnic tables. The closure notices name reservoir ramps, Speelyai Bay Park, and Swift Dam. None names this launch.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "wac-lewis-20261223",
+        "title": "Washington southwest freshwater rules, WAC 220-312-030",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "kind": "regulations",
+        "supports": "The river from Colvin Creek to the overhead powerlines at Merwin Dam is open December 16 through April 30. From January 1 through April 30 the salmon limit is six hatchery Chinook, of which one may be an adult.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "wdfw-emergency-20261223",
+        "title": "WDFW emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "kind": "agency",
+        "supports": "No current emergency rule on the list names the Lewis River.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "swwa-report-20261222",
+        "title": "Southwest Washington fishing report, December 22",
+        "url": "https://nwsportsmanmag.com/sw-wa-fishing-report-12-22-26/",
+        "publishedAt": "2026-12-22",
+        "kind": "fishing report",
+        "supports": "Nine Lewis River bank anglers had no catch. Eleven anglers in four boats kept one coho and one steelhead. The counts cover the whole river.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "river-level-20261223",
+        "title": "USGS river level: Lewis River at Ariel",
+        "url": "https://waterdata.usgs.gov/monitoring-location/USGS-14220500/",
+        "kind": "river gauge",
+        "supports": "The highest reading of the past week was 3.39 feet. The bank stands about 6 feet above the level the river reaches during long high releases from Merwin Dam.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "algae-20261223",
+        "title": "Washington State Toxic Algae: lakes above guidelines",
+        "url": "https://www.nwtoxicalgae.org/",
+        "kind": "agency",
+        "supports": "The statewide list shows no lake above guidelines. It does not test this river bank.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "cowlitz-algae-20261223",
+        "title": "Cowlitz County blue-green algae page",
+        "url": "https://www.co.cowlitz.wa.us/1556/Blue-Green-Algae",
+        "kind": "agency",
+        "supports": "The page posts no algae advisory for a named water.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "doh-fish-20261223",
+        "title": "Washington State Department of Health fish advisory publications by water",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
+        "kind": "health authority",
+        "supports": "The list of waters with their own fish advisory does not include the Lewis River. Statewide advice still applies.",
+        "checkedAt": "2026-12-23"
       }
     ],
     "parking": {
@@ -55927,16 +56040,16 @@
         1,
         4
       ],
-      "description": "Follow the signed Merwin Hatchery public launch road to the gravel lot. Walk downhill on the established bank approach to the dry shore downstream of the ramp. Remain below the powerline boundary and outside hatchery operational areas. This reach closes November 1 through December 15."
+      "description": "Follow the signed Merwin Hatchery public launch road to the gravel lot. Walk downhill on the established bank approach to the dry shore downstream of the ramp. Remain below the powerline boundary and outside hatchery operational areas. This reach is closed in May and from November 1 through December 15."
     },
-    "accessNotes": "Parking is in the public gravel lot beside the launch. The bank is dry shore downstream of the ramp, below the closed water that starts at the overhead powerlines. Follow the signed Merwin Hatchery public launch road to the gravel lot. Walk downhill on the established bank approach to the dry shore downstream of the ramp. Remain below the powerline boundary and outside hatchery operational areas. This reach closes November 1 through December 15.",
+    "accessNotes": "Parking is in the public gravel lot beside the launch. The bank is dry shore downstream of the ramp, below the closed water that starts at the overhead powerlines. Follow the signed Merwin Hatchery public launch road to the gravel lot. Walk downhill on the established bank approach to the dry shore downstream of the ramp. Remain below the powerline boundary and outside hatchery operational areas. This reach is closed in May and from November 1 through December 15.",
     "currentStatus": {
-      "label": "Open (reopened Dec 16)",
-      "summary": "North Fork Lewis River from Colvin Creek to the overhead powerlines at Merwin Dam reopened December 16 through April 30 under WAC 220-312-030.",
-      "checkedAt": "2026-12-16"
+      "label": "Open",
+      "summary": "The state season for this part of the North Fork Lewis runs from December 16 through April 30, and no emergency rule closes it. PacifiCorp lists the Merwin Hatchery Boat Launch for fishing and posts no closure there.",
+      "checkedAt": "2026-12-23"
     },
-    "retentionNotes": "October through December in the open lower North Fork: salmon 6/day, up to 3 adults with at most 1 adult Chinook; retain Chinook and hatchery coho only. Trout 2/day, minimum 14 inches; hatchery steelhead 3/day, minimum 20 inches. Release protected wild fish and follow catch-record requirements. This Colvin Creek-to-powerline reach is open June 1-October 31 and December 16-April 30. Anti-snagging and night-closure rules apply April and June-October. Water above the powerlines is closed. Salmon minimum size is 12 inches. The 2026 guide requires the Columbia River Salmon and Steelhead Endorsement when targeting those fish.",
-    "seasonNotes": "Fall salmon and winter hatchery steelhead provide the main meal-size opportunities. Spring Chinook and summer steelhead create additional windows. This is a river-wide seasonal judgment; the closest bank may vary with flow and angler pressure. November is closed; December opportunity starts on the 16th.",
+    "retentionNotes": "October through December in the open lower North Fork: salmon 6/day, up to 3 adults with at most 1 adult Chinook; retain Chinook and hatchery coho only. Trout 2/day, minimum 14 inches; hatchery steelhead 3/day, minimum 20 inches. Release protected wild fish and follow catch-record requirements. This Colvin Creek-to-powerline reach is open June 1-October 31 and December 16-April 30. Anti-snagging and night-closure rules apply April and June-October. Water above the powerlines is closed. Salmon minimum size is 12 inches. The 2026 guide requires the Columbia River Salmon and Steelhead Endorsement when targeting those fish. From January 1 through April 30, hatchery Chinook are the only salmon you may keep, six a day with up to one adult. The trout and hatchery steelhead limits stay the same.",
+    "seasonNotes": "Fall salmon and winter hatchery steelhead provide the main meal-size opportunities. Spring Chinook and summer steelhead create additional windows. This is a river-wide seasonal judgment; the closest bank may vary with flow and angler pressure. This part of the river is closed in May and from November 1 through December 15.",
     "crowdNotes": "Run-time anglers and boat launches share a limited lower bank. Space improves outside peak weekend hours.",
     "history": {
       "visited": false,
@@ -55958,9 +56071,10 @@
       "2026-11-05: The selected North Fork Lewis reach is closed November 1-December 15 under the southwest freshwater rules. Preserve the December 16 reopening review and the supported public lot-to-bank route.",
       "2026-12-16: Reopened per WAC 220-312-030(45)(d) (December 16 through April 30 season) and PacifiCorp open status; cleared obsolete inactiveFrom 2026-11-01. Plain user-agent retrieval of WDFW emergency rules (HTTP 200) confirmed no emergency closure modifying the permanent season.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-22: The state rules give dates when none of the listed fish may be kept here. They are recorded as scheduled closures."
+      "2026-12-22: The state rules give dates when none of the listed fish may be kept here. They are recorded as scheduled closures.",
+      "2026-12-23: Read the PacifiCorp page, the river rules, the WDFW emergency list, the December 22 fishing report, and the river gauge. The launch is listed for fishing, the season is open, and the high-water check passes. Nine bank anglers across the whole river are too few to change the December score. Added the January salmon limit and named the May closure in the notes. The October 28 access review still stands."
     ],
-    "overallReason": "A public ramp-side bank below Merwin Dam with hatchery salmon and steelhead potential. Current and a November closure require attention.",
+    "overallReason": "A public ramp-side bank below Merwin Dam with hatchery salmon and steelhead potential. Dam releases can speed up the current. Fishing is closed in May and from November 1 through December 15.",
     "checkedAt": "2026-10-28",
     "seasonalCheckedAt": "2026-11-05",
     "seasonality": {
@@ -55978,7 +56092,7 @@
         1,
         6
       ],
-      "rationale": "Fall salmon and winter hatchery steelhead provide the main meal-size opportunities. Spring Chinook and summer steelhead create additional windows. This is a river-wide seasonal judgment; the closest bank may vary with flow and angler pressure. November is closed; December opportunity starts on the 16th.",
+      "rationale": "Fall salmon and winter hatchery steelhead provide the main meal-size opportunities. Spring Chinook and summer steelhead create additional windows. This is a river-wide seasonal judgment; the closest bank may vary with flow and angler pressure. This part of the river is closed in May and from November 1 through December 15.",
       "sourceIds": [
         "access",
         "fishery",
@@ -55988,13 +56102,12 @@
     },
     "availability": {
       "active": true,
-      "reason": "WAC 220-312-030 reopens the North Fork Lewis River from Colvin Creek to the overhead powerlines at Merwin Dam on December 16 through April 30. PacifiCorp lists Merwin Hatchery Boat Launch open, live December 16 checks of WDFW emergency rules showed no emergency closure modifying the permanent season, and the verified public lot-to-bank route below the powerline boundary applies.",
-      "checkedAt": "2026-12-16",
-      "nextReviewAt": "2026-12-23",
+      "reason": "The state season for this part of the North Fork Lewis runs from December 16 through April 30, and no emergency rule closes it. PacifiCorp lists the Merwin Hatchery Boat Launch for fishing and posts no closure there.",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2026-12-30",
       "sourceUrls": [
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
         "https://www.pacificorp.com/community/recreation/washington.html",
-        "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n",
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
       ]
     },
@@ -56003,15 +56116,18 @@
       "status": "none-found",
       "summary": "No current site-specific algae or fish-consumption advisory was located in the reviewed agency material and named-water searches.",
       "limitation": "No recent water or fish test from this bank was found.",
-      "checkedAt": "2026-12-16",
-      "nextReviewAt": "2027-01-13",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2027-01-06",
       "nextReviewAction": "Recheck county advisories, Ecology results, DOH fish guidance, and manager notices for this water.",
       "sourceIds": [
         "algae",
         "health",
         "fishhealth",
         "wa-nwtoxicalgae-20261216",
-        "cowlitz-algae-20261216"
+        "cowlitz-algae-20261216",
+        "algae-20261223",
+        "cowlitz-algae-20261223",
+        "doh-fish-20261223"
       ]
     },
     "accessAudit": {
@@ -56030,7 +56146,7 @@
       ],
       "findings": [
         "Parking is in the public gravel lot beside the launch. The bank is dry shore downstream of the ramp, below the closed water that starts at the overhead powerlines.",
-        "Follow the signed Merwin Hatchery public launch road to the gravel lot. Walk downhill on the established bank approach to the dry shore downstream of the ramp. Remain below the powerline boundary and outside hatchery operational areas. This reach closes November 1 through December 15."
+        "Follow the signed Merwin Hatchery public launch road to the gravel lot. Walk downhill on the established bank approach to the dry shore downstream of the ramp. Remain below the powerline boundary and outside hatchery operational areas. This reach is closed in May and from November 1 through December 15."
       ],
       "coordinateMethod": "Returned ArcGIS export extent in EPSG:4326, visual pixel selection, rounded to five decimal places; retained supported original points and explicit manager coordinates where noted."
     },
@@ -72618,7 +72734,7 @@
     "waterSpeedCheckedAt": "2026-12-21",
     "region": "Salkum · Lewis County",
     "lat": 46.515991,
-    "lng": -122.637799,
+    "lng": -122.637773,
     "driveMinutes": null,
     "species": [
       "trout",
@@ -72650,7 +72766,7 @@
         "id": "cowlitz-barrier-dam-bank-access",
         "title": "Cowlitz River · Barrier Dam public bank access",
         "url": "https://wdfw.wa.gov/places-to-go/water-access-sites/barrier-dam-250",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "Official public water access, access facilities and mapped location. From Salkum, south on Fuller Rd for 1 mi, left on Spencer Rd for 0.2 mi, veer right on Barrier Dam Ln and continue to site at end of road. Managed by Tacoma Power."
       },
@@ -72716,7 +72832,7 @@
         "id": "cowlitz-barrier-dam-bank-audit-manager",
         "title": "Cowlitz River · Barrier Dam public bank access access recheck",
         "url": "https://wdfw.wa.gov/places-to-go/water-access-sites/barrier-dam-250",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "WDFW identifies the public access and its boundary contains the parking and approach."
       },
@@ -72798,7 +72914,7 @@
         "id": "wa-southwest-wac-20261212",
         "title": "WAC 220-312-030, southwest freshwater exceptions",
         "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "WAC 220-312-030(18)(c) closes waters from 400 feet or posted markers below Barrier Dam to the marked intake about 1,700 feet upstream. The subsection gives the hatchery coho and steelhead limits for the adjoining open reach."
       },
@@ -72932,6 +73048,46 @@
         "kind": "utility",
         "supports": "Tacoma Power planned a release of at least 6,500 cubic feet per second by Monday, December 21, and possibly 7,700. It lists no closure at Blue Creek or the Barrier Dam, and warns that flows can change quickly.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "bank-height-20261223",
+        "title": "USGS ground height survey at the fishing point",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "The 2017 survey puts the upper gravel at the current fishing point at 233.2 feet elevation. The 226-foot reading from December 21 was at a lower point on the gravel.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "river-level-20261223",
+        "title": "USGS river level: Cowlitz River below Mayfield Dam",
+        "url": "https://waterdata.usgs.gov/monitoring-location/USGS-14238000/",
+        "kind": "river gauge",
+        "supports": "The highest reading of the past week was 12.59 feet. The matching high at this bank is about 229.8 feet elevation.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "wdfw-emergency-20261223",
+        "title": "WDFW emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "kind": "agency",
+        "supports": "No current emergency rule on the list closes this part of the Cowlitz.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "aerial-20261223",
+        "title": "Esri aerial tiles, image captured July 22, 2025",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/185434/83539",
+        "kind": "aerial imagery",
+        "supports": "The fishing point is open gravel beside the lot, south of the launch lane. A switchback ramp stands beside the lot about 110 feet southeast of it.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "tpu-barrier-dam-20261223",
+        "title": "Tacoma Power: Barrier Dam Boat Launch",
+        "url": "https://www.mytpu.org/community-environment-parks/hydropower-natural-resources/cowlitz-river-project/cowlitz-fisheries-programs/cowlitz-salmon-hatchery/",
+        "kind": "manager",
+        "supports": "Lists free river access, parking, restrooms, and an accessible fishing ramp at the launch. Area hours are 4 a.m. to 10 p.m. from May 1 to November 4, and 6 a.m. to 6 p.m. from November 7 to April 20. It posts no closure.",
+        "checkedAt": "2026-12-23"
       }
     ],
     "parking": {
@@ -72952,7 +73108,7 @@
     },
     "fishing": {
       "lat": 46.515991,
-      "lng": -122.637799,
+      "lng": -122.637773,
       "label": "Upper gravel bank beside the lot",
       "confidence": "Matched to aerial imagery and the manager’s description",
       "notes": "Stand on the upper gravel beside the lot, outside the launch lane. High water covers the lower gravel.",
@@ -72963,7 +73119,9 @@
         "wa-southwest-wac-20261212",
         "barrier-frame-dec12",
         "aerial-20261221",
-        "usgs-elevation-20261221"
+        "bank-height-20261223",
+        "aerial-20261223",
+        "river-level-20261223"
       ]
     },
     "visualVerification": {
@@ -72977,7 +73135,8 @@
         "wa-southwest-wac-20261212",
         "barrier-frame-dec12",
         "aerial-20261221",
-        "usgs-elevation-20261221"
+        "usgs-elevation-20261221",
+        "aerial-20261223"
       ]
     },
     "walk": {
@@ -72987,11 +73146,11 @@
       ],
       "description": "Walk west across the lot to the upper gravel bank south of the launch lane, about 50 m. Leave the lane clear. High water covers the lower gravel, so stay on the upper bank. Fishing is closed from the dam to 400 feet or the posted markers below it."
     },
-    "accessNotes": "Park in the public lot. Tacoma Power says its launches need no Discover Pass. Walk west to the gravel bank south of the launch lane. Fishing is closed from the dam to 400 feet or the posted markers below it. It is also closed within 100 feet of the wheelchair ramp, except for anglers with disabilities who carry the companion card.",
+    "accessNotes": "Park in the public lot. Tacoma Power lists area hours of 6 a.m. to 6 p.m. from November 7 to April 20, and 4 a.m. to 10 p.m. from May 1 to November 4. Tacoma Power says its launches need no Discover Pass. Walk west to the gravel bank south of the launch lane. Fishing is closed from the dam to 400 feet or the posted markers below it. It is also closed within 100 feet of the wheelchair ramp, except for anglers with disabilities who carry the companion card.",
     "currentStatus": {
       "label": "available",
       "summary": "WDFW lists the site open all year, with no closure notice. The river rose on December 21, and high water covers the lower gravel.",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     "retentionNotes": "January 1 through July 31, keep only hatchery Chinook and hatchery coho, six salmon a day with up to two adults. August 1 through December 31, keep only hatchery coho, six a day with up to three adults. Salmon must be at least 12 inches. Hatchery steelhead are open all year, three a day and at least 20 inches. Trout are five a day and at least 8 inches from the Saturday before Memorial Day through March 31. Statewide trout limits apply from April 1 to the Friday before Memorial Day. Release wild steelhead, wild rainbow trout, and wild cutthroat trout. Salmon and steelhead anglers need a catch record card, and those 15 and older need the Columbia River Salmon and Steelhead Endorsement. From Mill Creek to the closed water below the dam, fishing from a floating device is not allowed. From April 1 through November 30, the anti-snagging rule and a night closure apply. From May 1 through June 15, fishing from the south side is not allowed. Fishing is closed from 400 feet or posted markers below the dam to about 1,700 feet above it. It is also closed within 100 feet of the wheelchair ramp, except for anglers with disabilities who carry the designated harvester companion card.",
     "seasonNotes": "Hatchery winter steelhead are strongest from February through April. Summer steelhead, spring Chinook, and autumn coho add keepers when the rules allow them.",
@@ -73001,7 +73160,8 @@
       "notes": ""
     },
     "unknowns": [
-      "Where the posted closure markers stand along the bank."
+      "Where the posted closure markers stand along the bank.",
+      "Whether the ramp beside the lot, about 110 feet southeast of the fishing point, is the wheelchair ramp in the state rules. Tacoma Power lists an accessible fishing ramp here. Stay more than 100 feet from it."
     ],
     "researchLog": [
       "2026-10-27: Added through the county, municipal, WDFW and boat-launch coverage audit. Checked public access against the manager and inspected aerial imagery.",
@@ -73023,7 +73183,8 @@
       "2026-12-16 prospects review: WDFW December 7 to 13 creel recorded 19 bank anglers above I-5 with 0 catch (2 boats, 3 rods, 0 catch; two-week rate 1 kept coho per 64 bank anglers). Tacoma Power reported 567 adult coho, 120 jacks, 22 summer steelhead, and 28 cutthroat at the separator on December 14. Set short override (score 4, December 16 through December 20).",
       "2026-12-16: Verified Tacoma Power's December 20 through January 1 holiday closure applies to its four parks; Barrier Dam Boat Launch lists no holiday closure.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
-      "2026-12-21: Read WDFW and Tacoma Power pages, rules, creel reports, and river gauges. Moved the fishing spot out of the launch lane onto upper gravel. No pass is required, and this reach carries several closures. The fishing point is on ground that stays above the December 21 river level."
+      "2026-12-21: Read WDFW and Tacoma Power pages, rules, creel reports, and river gauges. Moved the fishing spot out of the launch lane onto upper gravel. No pass is required, and this reach carries several closures. The fishing point is on ground that stays above the December 21 river level.",
+      "2026-12-23: The river gauge rose slightly, which left the fishing point 0.07 feet short of the required 3 feet. Moved the point 2 meters east on the same upper gravel, where the ground is 233.2 feet. In the July 2025 aerial the new point is open gravel beside the lot, south of the launch lane. A switchback ramp stands beside the lot about 110 feet southeast of the point. It may be the wheelchair ramp in the state rules, so the point stays more than 100 feet from it. WDFW and Tacoma Power list the site with no closure. Added Tacoma Power’s area hours to the access notes."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -73052,13 +73213,14 @@
     "seasonalCheckedAt": "2026-12-16",
     "availability": {
       "active": true,
-      "reason": "Still listed as public. No closure notice was found for the path from the parking area to the water.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2026-12-29",
+      "reason": "WDFW lists the site open all year, and no closure notice was found.",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2026-12-30",
       "sourceUrls": [
         "https://wdfw.wa.gov/places-to-go/water-access-sites/barrier-dam-250",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://www.mytpu.org/community-environment-parks/hydropower-natural-resources/cowlitz-river-project/cowlitz-fisheries-programs/cowlitz-salmon-hatchery/"
       ]
     },
     "waterQuality": {
@@ -176326,7 +176488,7 @@
     },
     "scoreReasons": {
       "bankQuantity": "Several stretches of sand are visible; logs and river stage limit how far anglers can spread out.",
-      "bankQuality": "Openings between driftwood allow casting from dry sand. High water reduces those openings.",
+      "bankQuality": "Openings between driftwood leave room to cast when the river is lower. High water reduces those openings.",
       "accessEase": "Marked parking is close. The walk crosses lawn and ends on uneven sand.",
       "seclusion": "The tree line breaks some sightlines, but people on the memorial lawn, waterfront path and passing boats can see the beach.",
       "waterManageability": "This beach faces the main Columbia. The shallow margin may be easier to work than the channel, but wind, current, and boat wakes can move a float quickly.",
@@ -176341,7 +176503,7 @@
         "url": "https://www.cityofvancouver.us/parks_trails/marine-park/",
         "supports": "Beach, ramp, paved paths, hours and year-round designated parking at $10 per vehicle.",
         "kind": "agency",
-        "checkedAt": "2026-12-21"
+        "checkedAt": "2026-12-23"
       },
       {
         "id": "rio-policy",
@@ -176349,7 +176511,7 @@
         "url": "https://www.cityofvancouver.us/community/parks-trails/",
         "supports": "City explicitly permits fishing at Marine Park.",
         "kind": "agency",
-        "checkedAt": "2026-12-21"
+        "checkedAt": "2026-12-23"
       },
       {
         "id": "rio-parcels",
@@ -176397,7 +176559,7 @@
         "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
         "supports": "Reach and species retention rules. Current emergency changes take precedence.",
         "kind": "agency",
-        "checkedAt": "2026-12-21"
+        "checkedAt": "2026-12-23"
       },
       {
         "id": "rio-creel",
@@ -176487,6 +176649,38 @@
         "kind": "elevation",
         "supports": "Ground surveys put the bank at 18.7 feet elevation.",
         "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "high-water-20261223",
+        "title": "River gauge: Columbia below Bonneville Dam",
+        "url": "https://water.noaa.gov/gauges/bono3",
+        "kind": "river gauge",
+        "supports": "The highest reading of the past week was 12.84 feet, late on December 22. This gauge has no forecast. Adding the rise forecast at Vancouver gives an estimated high of about 13.8 feet, or 17.1 feet elevation. The top of the beach is at 18.7 feet.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "vancouver-forecast-20261223",
+        "title": "National Weather Service forecast: Columbia River at Vancouver",
+        "url": "https://water.noaa.gov/gauges/vapw1",
+        "kind": "river forecast",
+        "supports": "The forecast issued on the morning of December 23 peaks at 8.61 feet on the evening of December 24, then falls.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "wa-emergency-20261223",
+        "title": "WDFW emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "kind": "agency",
+        "supports": "No current emergency rule on the list names this part of the Columbia. The November steelhead rule covers the river above The Dalles Dam.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "aerial-20261223",
+        "title": "Esri aerial tiles, image captured March 22, 2026",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/187330/83552",
+        "kind": "aerial imagery",
+        "supports": "Brush separates the lawn from the sand. The only higher ground on the beach side is a short, steep path between brush, with willow branches over it.",
+        "checkedAt": "2026-12-23"
       }
     ],
     "parking": {
@@ -176506,7 +176700,7 @@
       "lat": 45.612873,
       "lng": -122.629156,
       "label": "Top of the beach below the memorial lawn",
-      "notes": "Dry sand at the top of the beach, below the brush. The waterline moves.",
+      "notes": "The top of the beach, below the brush. High water can come close to it.",
       "confidence": "Supported by the manager’s description and aerial imagery",
       "sourceIds": [
         "rio-city",
@@ -176514,7 +176708,8 @@
         "rio-parcels",
         "rio-aerial",
         "water-check-20261222",
-        "bank-height-20261222"
+        "bank-height-20261222",
+        "aerial-20261223"
       ]
     },
     "visualVerification": {
@@ -176525,7 +176720,8 @@
         "rio-city",
         "rio-policy",
         "rio-parcels",
-        "rio-aerial"
+        "rio-aerial",
+        "aerial-20261223"
       ]
     },
     "walk": {
@@ -176537,9 +176733,9 @@
     },
     "accessNotes": "Use SE Marine Park Way off SE Columbia Way. Park in a designated vehicle space in the city lot on the river side of the road. Walk southwest across the memorial lawn to the sandy opening. Driftwood and higher water can narrow the last few yards. Stay clear of the ramp, trailer lanes and industrial driveways. City hours: 5 a.m. to 10 p.m. Parking: $10 per vehicle.",
     "currentStatus": {
-      "label": "",
-      "summary": "The city allows fishing in Marine Park. Designated parking and the lawn lead to the beach west of the boat basin. High water and driftwood can narrow the last few yards.",
-      "checkedAt": "2026-12-21"
+      "label": "Unavailable",
+      "summary": "The Columbia was high on December 23 and may come within 2 feet of the top of the beach during the week ending December 30. No place to stand is confirmed above high water. The park is open.",
+      "checkedAt": "2026-12-23"
     },
     "retentionNotes": "Through December 31, keep up to 2 adult fish a day, hatchery coho and hatchery steelhead only, and release all Chinook. From January 1 through March 31, keep up to 2 hatchery steelhead and release all salmon. Salmon and steelhead fishing closes April 1. Use barbless hooks for salmon and steelhead, and do not fish for them at night. Anglers 15 and older need the Columbia River endorsement. Release all trout. Smallmouth bass can be kept. Washington health advice limits bass to two meals a month for children and people who are or may become pregnant or are nursing.",
     "seasonNotes": "Spring warming brings smallmouth within reach of the bank. Autumn feeding is possible; by late November this shallow beach is a weaker bet as bass move toward deeper winter water. Migrating hatchery coho are a secondary possibility.",
@@ -176549,23 +176745,27 @@
       "notes": ""
     },
     "unknowns": [
-      "No recent catch count specific to this beach was found. Water depth and current within casting range were not measured."
+      "No recent catch count specific to this beach was found. Water depth and current within casting range were not measured.",
+      "Whether any open, public place to stand here stays dry at high water."
     ],
     "researchLog": [
       "2026-11-20: Resolved the Rio place pin, compared both sides of the launch and traced the western beach separately. The existing Marine Park entry covers the east beach about 375 m away.",
       "2026-11-20: Checked city fishing permission and parking, Ecology parcels, Estuary Partnership directions, Esri imagery, county mats guidance, state reach rules and WDFW fishery reporting. Seasonal ratings reflect expected opportunity from this particular shore.",
       "2026-12-12 Clark County continues to name this Columbia River location for possible bottom-attached algae mats and has posted educational signs. Avoid contact with visible mats.",
       "2026-12-21: Read both city park pages, the Columbia rules through March, and the advisories, and opened the March 2026 aerial. Parking, the lawn route, and the dry beach hold. Salmon and steelhead rules change on January 1.",
-      "2026-12-22: Moved the fishing point about 11 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 18.7 feet NAVD88, 2.3 feet above the highest water expected through December 29."
+      "2026-12-22: Moved the fishing point about 11 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 18.7 feet NAVD88, 2.3 feet above the highest water expected through December 29.",
+      "2026-12-23: The highest reading at the Bonneville gauge rose from 12.36 to 12.84 feet, so the fishing point is 1.6 feet above the highest water expected through December 30. The check requires 2 feet. The expected high adds the rise forecast at Vancouver to the Bonneville reading, because the Bonneville gauge has no forecast. The only higher ground on the beach side is a short, steep path between brush, about 15 meters east. Willow branches hang over it in the aerial image, so it is not confirmed as a place to cast. The spot is unavailable until the river drops. The point stays because it is right at normal levels. The city pages, the Columbia rules, and the emergency rule list were read again and show no other change."
     ],
     "overallReason": "Easy public approach and a real beach. Open sightlines and exposure to the main river limit its fit for secluded float fishing.",
     "checkedAt": "2026-11-20",
     "availability": {
-      "active": true,
-      "reason": "The city allows fishing in Marine Park. Designated parking and the lawn lead to the beach west of the boat basin. High water and driftwood can narrow the last few yards.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2026-12-29",
+      "active": false,
+      "reason": "The Columbia was high on December 23 and may come within 2 feet of the top of the beach during the week ending December 30. No place to stand is confirmed above high water. The park is open.",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2026-12-30",
       "sourceUrls": [
+        "https://water.noaa.gov/gauges/bono3",
+        "https://water.noaa.gov/gauges/vapw1",
         "https://www.cityofvancouver.us/parks_trails/marine-park/",
         "https://www.cityofvancouver.us/community/parks-trails/",
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
@@ -196443,17 +196643,18 @@
     "currentStatus": {
       "label": "Park and fishing closed",
       "summary": "The state park is completely closed because of a power outage and road closures. WDFW also keeps this reach closed to all fishing until further notice.",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     "availability": {
       "active": false,
       "reason": "Washington State Parks has closed Rainbow Falls State Park completely because of a power outage and road closures, with no reopening date. WDFW also keeps this reach of the Chehalis closed to all fishing until further notice.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2027-01-04",
       "sourceUrls": [
         "https://parks.wa.gov/find-parks/state-parks/rainbow-falls-state-park",
-        "https://parks.wa.gov/find-parks/state-parks/millersylvania-state-park",
-        "https://wdfw.wa.gov/sites/default/files/about/regulations/filings/2026/wsr-26-24-072.pdf#page=3"
+        "https://parks.wa.gov/about/news-announcements/alerts",
+        "https://wdfw.wa.gov/sites/default/files/about/regulations/filings/2026/wsr-26-24-072.pdf#page=3",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
       ]
     },
     "retentionNotes": "No fish may be kept while WDFW’s closure of this reach is in effect.",
@@ -196474,7 +196675,8 @@
       "2026-12-13: The state grouped query did not identify a matching Chehalis RIV release alias. Special fishery rules and closure govern this bank.",
       "2026-12-13: State Parks documents freshwater bank fishing. Ecology places Rainbow Falls at the downstream end of the reach to Crim Creek. The current emergency order closes fishing in that reach.",
       "2026-12-16 prospects review: Verified WSR 26-24-072 (WDFW Order 26-269) remains in effect until further notice, closing the Chehalis River from the Skookumchuck mouth to Crim Creek. Refreshed closure override (score 1, December 16 through December 23).",
-      "2026-12-21: State Parks listed the park completely closed, read at 10:14 p.m. Pacific. No fishing point is set. Ground at the general map point is 262.5 feet and at the parking point 267.9 feet (both NAVD88). The nearest gauge, Chehalis near Doty, read 309.38 feet (NAVD88) and is upstream of the park."
+      "2026-12-21: State Parks listed the park completely closed, read at 10:14 p.m. Pacific. No fishing point is set. Ground at the general map point is 262.5 feet and at the parking point 267.9 feet (both NAVD88). The nearest gauge, Chehalis near Doty, read 309.38 feet (NAVD88) and is upstream of the park.",
+      "2026-12-23: State Parks still lists the park as completely closed, with the same December 21 notice. The WDFW emergency list still carries the order that closes this reach. Either closure alone keeps the spot unavailable, so the next review is January 4. The parking, the route, and the bank were not checked again."
     ],
     "checkedAt": "2026-12-13",
     "seasonalCheckedAt": "2026-12-16",
@@ -196504,7 +196706,7 @@
         "title": "Washington State Parks Rainbow Falls State Park",
         "url": "https://parks.wa.gov/find-parks/state-parks/rainbow-falls-state-park",
         "kind": "land manager",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "supports": "Lists fishing, fees and day use and explains the lost pedestrian bridge."
       },
       {
@@ -196544,7 +196746,7 @@
         "title": "WDFW Emergency Order 26-269 (WSR 26-24-072)",
         "url": "https://wdfw.wa.gov/sites/default/files/about/regulations/filings/2026/wsr-26-24-072.pdf#page=3",
         "kind": "regulation",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "supports": "Effective November 29, 2026, until further notice. Closes the Chehalis from the Skookumchuck to Crim Creek, the Black River, and the Newaukum and named forks. Specifies selective gear and the November 29 through December 31 salmon limits for the lower Chehalis and the open Skookumchuck reach."
       },
       {
@@ -196608,7 +196810,7 @@
         "title": "Washington State Department of Health fish consumption advisories",
         "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
         "kind": "health authority",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-23",
         "supports": "Lists statewide and named-water fish consumption advice. The statewide advice applies even where this check found no bank-specific sample."
       },
       {
@@ -196643,6 +196845,32 @@
         "kind": "river gauge",
         "supports": "The river read 309.38 feet on the evening of December 21, 2026.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "park-closure-20261223",
+        "title": "Washington State Parks: Rainbow Falls alerts",
+        "url": "https://parks.wa.gov/find-parks/state-parks/rainbow-falls-state-park",
+        "publishedAt": "2026-12-21",
+        "kind": "manager",
+        "supports": "The December 21 notice still lists Rainbow Falls as completely closed because of a power outage and road closures. It gives no reopening date.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "wdfw-emergency-20261223",
+        "title": "WDFW emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "kind": "agency",
+        "supports": "The list of current rules still includes the November 29 order. Its notice keeps the Chehalis from the Skookumchuck River to Crim Creek closed until further notice. No later rule on the list names this reach.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "state-parks-alerts-20261223",
+        "title": "Washington State Parks alerts",
+        "url": "https://parks.wa.gov/about/news-announcements/alerts",
+        "publishedAt": "2026-12-21",
+        "kind": "manager",
+        "supports": "Lists Rainbow Falls among five state parks completely closed because of a power outage and road closures.",
+        "checkedAt": "2026-12-23"
       }
     ],
     "fishingBackground": "State release records name no delivery at this park. Fishing here depends on WDFW reopening the reach.",
@@ -196722,8 +196950,8 @@
       "status": "caution",
       "summary": "Statewide Washington fish consumption advice applies on the Chehalis. The emergency fishing closure governs this reach.",
       "limitation": "It is not known whether this bank was tested recently.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2027-01-04",
+      "checkedAt": "2026-12-23",
+      "nextReviewAt": "2027-01-06",
       "nextReviewAction": "Check current state fish guidance and local water notices.",
       "sourceIds": [
         "wa-doh-fish-advice-dec13"
