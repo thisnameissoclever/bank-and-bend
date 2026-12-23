@@ -304,26 +304,46 @@ export function stockingWaterContext(spots:Spot[],spot:Spot):StockingDisplayCont
 const BOOKKEEPING=/cross-check|regional query|\bchecked\b[^,;]*\d/i;
 export type StockingSourceLink={url:string;title:string;bookkeepingOnly:boolean};
 /**
- * One link per page or dataset (same host and path, any query or title). Of the sources cited for one page, the first that names this water wins,
+ * One link per page or dataset. Pagination and zone filters distinguish pages; other query parameters group a dataset.
+ * Of the sources cited for one page, the first that names this water wins,
  * then the first that is not bookkeeping; bookkeepingOnly marks a page with no other title.
  * Links whose titles match, ignoring a "(printable)" suffix, show once: the first cited.
  * Links that name this water list first.
  */
 export function stockingSourceLinks(review:StockingReview,sources:Source[]):StockingSourceLink[]{
+ const cited=review.sourceIds.map(id=>sources.find(item=>item.id===id)).filter((source):source is Source=>!!source);
+ const preserveDatasetZones=cited.some(a=>cited.some(b=>distinctDatasetZones(a.url,b.url)));
  const pages=new Map<string,Source[]>();
- for(const id of review.sourceIds){
-  const source=sources.find(item=>item.id===id);
-  if(source)pages.set(pageKey(source.url),[...(pages.get(pageKey(source.url))??[]),source]);
+ for(const source of cited){
+  const key=pageKey(source.url,preserveDatasetZones);
+  pages.set(key,[...(pages.get(key)??[]),source]);
  }
  return [...pages.values()].map(cited=>{
   const clean=cited.filter(source=>!BOOKKEEPING.test(source.title));
   const pick=clean.find(source=>namesWater(source.title,review.waterbody))??clean[0]??cited[0];
   return {url:pick.url,title:pick.title,bookkeepingOnly:!clean.length};
- }).filter((link,index,links)=>links.findIndex(other=>sameTitle(other.title,link.title))===index)
+ }).filter((link,index,links)=>{
+  const hasPages=(item:StockingSourceLink)=>links.some(other=>distinctPages(item.url,other.url,preserveDatasetZones));
+  return !links.some((other,otherIndex)=>{
+   if(otherIndex===index||!sameTitle(other.title,link.title)||distinctPages(other.url,link.url,preserveDatasetZones))return false;
+   if(hasPages(link))return false;
+   return hasPages(other)||otherIndex<index;
+  });
+ })
   // Links that name this water come first, then general ones such as plans and statewide records, each in cited order.
   .sort((a,b)=>Number(namesWater(b.title,review.waterbody))-Number(namesWater(a.title,review.waterbody)));
 }
-const pageKey=(url:string)=>{try{const parsed=new URL(url);return parsed.host+parsed.pathname;}catch{return url;}};
+const pageParts=(url:string,preserveDatasetZones=false)=>{
+ try{
+  const parsed=new URL(url);
+  const dataset=parsed.searchParams.has('field_waterbody_name_value_1');
+  const filters=[...parsed.searchParams.entries()].filter(([key,value])=>/^(page|zone|field_zone_value)$/i.test(key)&&(!/zone/i.test(key)||((!dataset||preserveDatasetZones)&&!/^all$/i.test(value)))).sort(([a,av],[b,bv])=>a.localeCompare(b)||av.localeCompare(bv));
+  return {path:parsed.host+parsed.pathname,filters:JSON.stringify(filters)};
+ }catch{return {path:url,filters:'[]'};}
+};
+const pageKey=(url:string,preserveDatasetZones=false)=>{const page=pageParts(url,preserveDatasetZones);return page.path+'|'+page.filters;};
+const distinctPages=(a:string,b:string,preserveDatasetZones=false)=>{const first=pageParts(a,preserveDatasetZones),second=pageParts(b,preserveDatasetZones);return first.path===second.path&&first.filters!==second.filters;};
+const distinctDatasetZones=(a:string,b:string)=>{try{const x=new URL(a),y=new URL(b),zone=(u:URL)=>u.searchParams.get('field_zone_value')??u.searchParams.get('zone');const first=zone(x),second=zone(y);return x.host+x.pathname===y.host+y.pathname&&!!first&&!!second&&!/^all$/i.test(first)&&!/^all$/i.test(second)&&first!==second;}catch{return false;}};
 /** A title that names this water, by the waterbody name before any parenthesis. */
 const namesWater=(title:string,waterbody:string)=>{const name=waterbody.split('(')[0].trim().toLowerCase();return !!name&&title.toLowerCase().includes(name);};
 const sameTitle=(a:string,b:string)=>{const plain=(text:string)=>text.replace(/\s*\(printable\)$/i,'').trim().toLowerCase();return plain(a)===plain(b);};

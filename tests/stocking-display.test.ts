@@ -331,6 +331,27 @@ test('one access citing the schedule and its printable copy shows only the first
  assert.deepEqual(links.map(link=>link.title),['ODFW trout stocking schedule','ODFW recreation reports']);
 });
 
+test('schedule pagination and zone filters retain distinct pages even when their titles match',()=>{
+ const source=(id:string,url:string):Source=>({id,kind:'agency',title:'Agency stocking schedule',url,checkedAt:'2026-12-01',supports:''});
+ const r={...review([]),sourceIds:['print','a','b','c','d']};
+ const links=stockingSourceLinks(r,[
+  source('print','https://x/printable'),
+  source('a','https://x/schedule?zone=central&page=0'),
+  source('b','https://x/schedule?page=0&zone=central&view=printable'),
+  source('c','https://x/schedule?zone=central&page=2'),
+  source('d','https://x/schedule?zone=north&page=0'),
+ ]);
+ assert.deepEqual(links.map(link=>link.url),['https://x/schedule?zone=central&page=0','https://x/schedule?zone=central&page=2','https://x/schedule?zone=north&page=0']);
+ const filtered=stockingSourceLinks({...r,sourceIds:['a','b']},[
+  source('a','https://x/schedule?field_waterbody_name_value_1=LAKE&field_zone_value=1'),
+  source('b','https://x/schedule?field_waterbody_name_value_1=LAKE&field_zone_value=2'),
+ ]);
+ assert.equal(filtered.length,2);
+ const bikini=spots.find(spot=>spot.id==='bikini-pond-mayer-state-park-bank')!;
+ const urls=stockingSourceLinks(bikini.stocking!,bikini.sources).map(link=>link.url);
+ for(const page of [0,2])assert.ok(urls.includes(`https://myodfw.com/fishing/species/trout/stocking-schedule?field_zone_value=1&page=${page}`));
+});
+
 test('a general link to the same page or dataset as a water-specific link does not show',()=>{
  const source=(id:string,title:string,url:string):Source=>({id,kind:'agency',title,url,checkedAt:'2026-12-01',supports:''});
  const r={...review([]),waterbody:'Mill Pond (east)',sourceIds:['a','b','c']};
@@ -348,18 +369,20 @@ test('a general link to the same page or dataset as a water-specific link does n
 
 test('source links checked against the raw cited titles and URLs',()=>{
  const plain=(title:string)=>title.replace(/\s*\(printable\)$/i,'').trim().toLowerCase();
- const page=(url:string)=>{const u=new URL(url);return u.host+u.pathname;};
+ const page=(url:string)=>{const u=new URL(url),dataset=u.searchParams.has('field_waterbody_name_value_1');const filters=[...u.searchParams.entries()].filter(([key,value])=>/^(page|zone|field_zone_value)$/i.test(key)&&(!/zone/i.test(key)||(!dataset&&!/^all$/i.test(value)))).sort(([a,av],[b,bv])=>a.localeCompare(b)||av.localeCompare(bv));return u.host+u.pathname+'|'+JSON.stringify(filters);};
+ const path=(url:string)=>{const u=new URL(url);return u.host+u.pathname;};
+ const distinct=(a:string,b:string)=>path(a)===path(b)&&page(a)!==page(b);
  for(const spot of spots){
   const cited=spot.stocking!.sourceIds.map(id=>spot.sources.find(source=>source.id===id)).filter((source):source is Source=>!!source);
   const water=spot.stocking!.waterbody.split('(')[0].trim().toLowerCase();
   const names=(title:string)=>title.toLowerCase().includes(water);
   const links=stockingSourceLinks(spot.stocking!,spot.sources);
   const shown=links.map(link=>plain(link.title));
-  assert.equal(new Set(shown).size,shown.length,spot.id+': a title shows twice: '+shown.join(' | '));
+  for(let i=0;i<links.length;i++)for(let j=0;j<i;j++)assert.ok(shown[i]!==shown[j]||distinct(links[i].url,links[j].url)||(links.some(other=>distinct(links[i].url,other.url))&&links.some(other=>distinct(links[j].url,other.url))),spot.id+': a title shows twice: '+shown[i]);
   assert.equal(new Set(links.map(link=>page(link.url))).size,links.length,spot.id+': one page links twice');
   for(const link of links)assert.ok(cited.some(source=>source.url===link.url&&source.title===link.title),spot.id+': a link that no cited source has: '+link.title);
   // Every cited page keeps a link, unless another link carries the same title.
-  for(const source of cited)assert.ok(links.some(link=>page(link.url)===page(source.url))||shown.includes(plain(source.title)),spot.id+': lost '+source.title);
+  for(const source of cited)assert.ok(links.some(link=>page(link.url)===page(source.url)||(plain(link.title)===plain(source.title)&&!distinct(link.url,source.url))),spot.id+': lost '+source.title);
   // A page cited under a title that names the water shows that kind of title.
   for(const source of cited.filter(source=>names(source.title))){
    const link=links.find(link=>page(link.url)===page(source.url));
