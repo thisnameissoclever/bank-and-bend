@@ -1,4 +1,5 @@
 import {SCORE_LABELS} from './model.ts';
+import {validSeasonDate} from './seasonality.ts';
 
 const object = (v:unknown):v is Record<string,unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 const strings = (v:unknown):boolean => Array.isArray(v) && v.every(x => typeof x === 'string');
@@ -44,7 +45,8 @@ export function validSummary(v:unknown):boolean {
  if (v.pinGaps !== undefined && (!object(v.pinGaps) || !optionalStrings(v.pinGaps,['parking','fishing']))) return false;
  if (v.availability !== undefined && !validAvailability(v.availability)) return false;
  if (v.scheduledClosures !== undefined && (!Array.isArray(v.scheduledClosures) || !v.scheduledClosures.every(c =>
-  object(c) && fields(c,['from','through','checkedAt','reason'],'string') && strings(c.sourceIds)))) return false;
+  object(c) && validSeasonDate(c.from) && validSeasonDate(c.through) && c.from <= c.through &&
+  fields(c,['checkedAt','reason'],'string') && strings(c.sourceIds)))) return false;
  if (v.paidFishing !== undefined && (!object(v.paidFishing) ||
   !fields(v.paidFishing,['kind','summary','checkedAt'],'string') || !strings(v.paidFishing.sourceIds) ||
   !(v.paidFishing.licenseRequired === undefined || typeof v.paidFishing.licenseRequired === 'boolean'))) return false;

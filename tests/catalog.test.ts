@@ -56,6 +56,17 @@ test('accepts absent optional detail fields',async()=>{
  const files=createCatalogFiles({...input,spots:[clean]});
  assert.deepEqual((await reconstructCatalog(parse(files.list.body),files.shards.map(s=>s.body),sha256)).spots,[clean]);
 });
+test('accepts validated legacy detail fields stored in summaries',async()=>{
+ const files=createCatalogFiles({...input,spots:[spots[0]]}), list=parse(files.list.body);
+ const index=catalogShard(spots[0].id), bodies=files.shards.map(s=>s.body), part=JSON.parse(bodies[index]);
+ for(const key of ['accessAudit','privacyReview','waterQuality']){
+  if(Object.hasOwn(part.entries[0],key)){(list.spots[0] as any)[key]=part.entries[0][key];delete part.entries[0][key];}
+ }
+ bodies[index]=JSON.stringify(part);list.detailTags[index]=sha256(bodies[index]);
+ assert.deepEqual((await reconstructCatalog(list,bodies,sha256)).spots,[spots[0]]);
+ (list.spots[0] as any).accessAudit={status:'supported'};
+ await assert.rejects(reconstructCatalog(list,bodies,sha256),/Invalid catalog detail fields/);
+});
 test('static detail tags change only for the affected shard',()=>{
  const original=createCatalogShards(spots), changed=[...spots];changed[0]={...spots[0],description:spots[0].description+' update'};
  const updated=createCatalogShards(changed);

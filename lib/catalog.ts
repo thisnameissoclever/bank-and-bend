@@ -21,7 +21,13 @@ export async function reconstructCatalog(list:CatalogList, bodies:string[], hash
  if(list.version!==CATALOG_VERSION || !Array.isArray(list.spots) || !Array.isArray(list.detailTags) || list.detailTags.length!==CATALOG_SHARDS || bodies.length!==CATALOG_SHARDS) throw new Error('Invalid catalog version or part count');
  if(!validCatalogMetadata(list)) throw new Error('Invalid catalog metadata');
  const base=new Map<string,CatalogSpot>();
- for(const spot of list.spots){if(!validSummary(spot) || base.has(spot.id)) throw new Error('Invalid or duplicate catalog spot'); base.set(spot.id,spot);}
+ // Early version 1 lists stored these three fields in summaries. Validate them
+ // after joining so existing offline snapshots remain usable.
+ const legacyKeys=['accessAudit','privacyReview','waterQuality'];
+ for(const spot of list.spots){
+  if(!validSummary(spot) || base.has(spot.id) || DETAIL_KEYS.some(key=>!legacyKeys.includes(key)&&Object.hasOwn(spot,key))) throw new Error('Invalid or duplicate catalog spot');
+  base.set(spot.id,spot);
+ }
  const details=new Map<string,CatalogDetail>();
  for(let index=0;index<CATALOG_SHARDS;index++){
   if(!/^[a-f0-9]{64}$/.test(list.detailTags[index]) || await hash(bodies[index])!==list.detailTags[index]) throw new Error('Catalog part tag mismatch');
@@ -31,6 +37,8 @@ export async function reconstructCatalog(list:CatalogList, bodies:string[], hash
    if(!entry || typeof entry.id!=='string' || !base.has(entry.id) || details.has(entry.id) || catalogShard(entry.id)!==index) throw new Error('Invalid or duplicate catalog detail');
    if(Object.keys(entry).some(key=>key!=='id' && !(DETAIL_KEYS as readonly string[]).includes(key))) throw new Error('Unexpected catalog detail field');
    if(!validDetail(entry)) throw new Error('Invalid catalog detail fields');
+   const summary=base.get(entry.id)!;
+   if(legacyKeys.some(key=>Object.hasOwn(summary,key)&&Object.hasOwn(entry,key)) || !validDetail({...summary,...entry})) throw new Error('Invalid catalog detail fields');
    details.set(entry.id,entry);
   }
  }

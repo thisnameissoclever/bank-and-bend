@@ -84,7 +84,7 @@ export async function createCatalogCache(options: Options) {
     if (timer) clearTimeout(timer);
     const changed = candidate !== current;
     if (changed || repair) {
-     try { await options.save(candidate.files); } catch (error) { status = 'storage-error'; lastError = error; return current; }
+     try { await options.save(candidate.files); } catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return current; }
      current = candidate; repair = false;
     }
     status = changed ? 'updated' : 'unchanged';

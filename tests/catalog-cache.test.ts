@@ -42,11 +42,31 @@ test('updates changed list and only changed shard, saving once', async () => {
  assert.equal(paths.length, 2); assert.equal(saves, 1);
 });
 
-test('rejects wrong tags and preserves data on save failure', async () => {
- for (const failSave of [false, true]) {
-  const cache = await createCatalogCache({seed, hash: sha256, save: async () => { throw new Error('disk'); }, fetch: async () => reply(changed.list.body, failSave ? changed.list.tag : seed.list.tag)});
-  await cache.refresh(); assert.equal(cache.snapshot.list.checkedAt, input.checkedAt);
- }
+test('rejects wrong tags without saving', async () => {
+ let saves = 0;
+ const cache = await createCatalogCache({seed, hash: sha256, save: async () => { saves++; }, fetch: async () => reply(changed.list.body, seed.list.tag)});
+ await cache.refresh(); assert.equal(cache.snapshot.list.checkedAt, input.checkedAt); assert.equal(saves, 0);
+});
+
+test('uses a validated closure after a save failure and repairs storage on 304', async () => {
+ const closure = {active:false, reason:'Closed', checkedAt:'2026-01-02', sourceUrls:[], revision:1};
+ const remote = createCatalogFiles({...input, availabilityRecords:{[spot.id]:closure}, availabilityRevision:1});
+ let saves = 0, requests = 0, durable = seed;
+ const cache = await createCatalogCache({seed, saved:seed, hash:sha256, save:async files => {
+  if (++saves === 1) throw new Error('disk'); durable = files;
+ }, fetch:async () => ++requests === 1 ? reply(remote.list.body,remote.list.tag) : new Response(null,{status:304})});
+ await cache.refresh();
+ assert.equal(cache.status,'storage-error'); assert.ok(cache.lastError);
+ assert.equal(cache.snapshot.effectiveSpots[0].availability?.active,false);
+ assert.equal(durable.list.tag,seed.list.tag);
+ await cache.refresh();
+ assert.equal(cache.status,'unchanged'); assert.equal(durable.list.tag,remote.list.tag); assert.equal(saves,2);
+});
+
+test('uses verified data when opening storage failed', async () => {
+ const cache = await createCatalogCache({seed, hash:sha256, initialStorageError:new Error('open'), repair:true,
+  save:async () => {throw new Error('disk');}, fetch:async () => reply(changed.list.body,changed.list.tag)});
+ await cache.refresh(); assert.equal(cache.status,'storage-error'); assert.equal(cache.snapshot.list.checkedAt,'2026-01-02');
 });
 
 test('times out stalled response bodies and shares concurrent refreshes', async () => {
@@ -66,6 +86,10 @@ test('rejects correctly tagged malformed list data', async () => {
   (list: any) => {list.spots[0].visualVerification.sourceIds = [null];},
   (list: any) => {list.spots[0].parking = {lat: 1};},
   (list: any) => {list.spots[0].scheduledClosures = [null];},
+  (list: any) => {list.spots[0].scheduledClosures = [{from:'2026-02-30',through:'2026-03-01',checkedAt:'2026-01-01',reason:'closed',sourceIds:[] }];},
+  (list: any) => {list.spots[0].scheduledClosures = [{from:'2026-03-02',through:'2026-03-01',checkedAt:'2026-01-01',reason:'closed',sourceIds:[] }];},
+  (list: any) => {list.spots[0].description = 'Injected';},
+  (list: any) => {list.spots[0].accessAudit = {status:'supported'};},
   (list: any) => {list.spots[0].stocking = {events: [null]};},
   (list: any) => {list.availabilityRecords[spot.id] = {active: false};},
  ]) {
