@@ -324,6 +324,13 @@ test('visitor text carries no research labels',()=>{
   else if(value&&typeof value==='object')for(const [key,child] of Object.entries(value))if(key!=='researchLog')walk(child,path+'.'+key);
  };
  for(const spot of data)walk(spot,spot.id);
+ const rating=/\b(un)?scor(e|es|ed|ing)\b|\b(un)?rated\b|\bratings?\b|\bcurve\b|\bbaseline\b|\bprofile\b|\boverrides?\b|\bevidence\b|\b(monthly|seasonal|month-by-month)( keeper)? (values|estimates?|judg\w*|assessments?)|\b\d+\/10\b/i;
+ for(const bad of ['The curve assumes ordinary legal park access.','The March score applies from March 16.','Leave prospects unrated pending access.','Closed months score 1.','These are seasonal estimates, not live catch reports.','A modest 4/10 remains reasonable.'])assert.match(bad,rating);
+ assert.doesNotMatch('WDFW still rates the bank fishery poorly, and current catch rates are unknown.',rating);
+ for(const spot of data){
+  const season={'seasonality.rationale':spot.seasonality?.rationale,'seasonalOverride.reason':spot.seasonalOverride?.reason,'scoreReasons.seasonalProspects':spot.scoreReasons?.seasonalProspects,seasonNotes:spot.seasonNotes};
+  for(const [field,text] of Object.entries(season))if(text&&rating.test(text))found.push(spot.id+'.'+field+': '+text.slice(0,60));
+ }
  assert.deepEqual(found,[]);
 });
 
