@@ -156,3 +156,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[lessons-learned]](lessons-learned.md): recorded how to verify fishing rules and advisories at water boundaries, distinguish pin support from directions availability, and check suggested fishing alternatives against the catalog. The interior coverage report, ledgers, and spot records reflect those corrections.
 - [[lessons-learned]](lessons-learned.md) records how to verify posted release-site boundaries and align regional labels after a location moves. The interior report and ledgers also document the corrected Lake Harriet trout limits and the withheld Gust Backstrom fishing pin.
+
+## 2026-12-23: stocking schedule links
+
+- [[STOCKING]](STOCKING.md) explains how the panel keeps separate schedule pages for the same water.

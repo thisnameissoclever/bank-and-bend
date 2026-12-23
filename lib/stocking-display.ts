@@ -307,7 +307,7 @@ export type StockingSourceLink={url:string;title:string;bookkeepingOnly:boolean}
  * One link per page or dataset. Pagination and zone filters distinguish pages; other query parameters group a dataset.
  * Of the sources cited for one page, the first that names this water wins,
  * then the first that is not bookkeeping; bookkeepingOnly marks a page with no other title.
- * Links whose titles match, ignoring a "(printable)" suffix, show once: the first cited.
+ * Matching titles collapse unless needed to keep distinct schedule pages.
  * Links that name this water list first.
  */
 export function stockingSourceLinks(review:StockingReview,sources:Source[]):StockingSourceLink[]{
