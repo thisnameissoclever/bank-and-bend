@@ -224635,7 +224635,7 @@
         "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=155",
         "checkedAt": "2026-12-21",
         "kind": "manager",
-        "supports": "Confirms west campground fishing dock via wide trail, adjacent boat moorage slips, and winter campground closure December 1, 2026 through May 1, 2027."
+        "supports": "Confirms the wide trail to the west campground fishing dock, nearby moorage slips, and the December 1 winter closure. The park plans to reopen part of the campground on May 1, 2027, weather permitting."
       },
       {
         "id": "osmb-devils-west-20261221",
@@ -224748,7 +224748,7 @@
     },
     "accessNotes": "Oregon State Parks lists the west campground closed for winter beginning December 1, 2026. The park plans to reopen part of the campground on May 1, 2027, weather permitting. Day-use parking for people who are not camping remains unconfirmed.",
     "retentionNotes": "Devils Lake ODFW exception: only hatchery trout may be harvested (5/day, 8-inch minimum); no harvest of grass carp. Yellow perch and black crappie are open all year with no size or bag limit.",
-    "seasonNotes": "Reopens in May right after heavy March and April ODFW trout plants, transitioning into strong yellow perch and crappie action through early autumn.",
+    "seasonNotes": "Trout stocking is scheduled for March and April. Yellow perch and crappie are good targets from summer through early fall.",
     "crowdNotes": "Shared with campground guests and moorage boaters during the May through November camping season.",
     "currentStatus": {
       "label": "Closed for winter",
@@ -227509,7 +227509,7 @@
         "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "checkedAt": "2026-12-21",
         "kind": "agency",
-        "supports": "Confirms U.S. Forest Service Detroit Ranger District management, parking, restrooms, boat launch, and seasonal closure October 19, 2026 through April 30, 2027."
+        "supports": "Identifies U.S. Forest Service management, parking, restrooms, and a boat launch. The October 19, 2026 and April 30, 2027 dates control map visibility."
       },
       {
         "id": "osmb-oa-20261221",
@@ -227616,6 +227616,14 @@
         "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "Lists the Hoover boat ramp closed during winter drawdown."
+      },
+      {
+        "id": "osmb-hoover-feature-20261223",
+        "title": "Oregon State Marine Board: Hoover Campground map record 1268",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1268?f=pjson",
+        "checkedAt": "2026-12-23",
+        "kind": "agency",
+        "supports": "Lists October 19, 2026 and April 30, 2027 as map display dates. Operating dates, closure date, and anticipated reopening date are empty."
       }
     ],
     "parking": null,
@@ -227633,13 +227641,13 @@
       "minutes": null,
       "description": "The walking route to the fishing position still needs confirmation."
     },
-    "accessNotes": "The public day-use area is reached via Blowout Road. Follow the posted winter closure and keep launch lanes clear.",
+    "accessNotes": "The public day-use area is reached via Blowout Road. The boat ramp is closed. Legal day-use parking and the route to the fishing pier still need confirmation.",
     "retentionNotes": "Willamette Zone lake rules apply on Detroit Reservoir: 5 trout per day (8-inch minimum), 10 kokanee per day. Check OHA cyanobacteria precaution notices.",
     "seasonNotes": "Strongest bank fishing runs May through August; cooler North Santiam River inflow keeps trout active here longer into mid-summer than in the main basin.",
     "crowdNotes": "Moderate summer camper and day-use pressure; closed to vehicles from late October through April.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "Hoover Campground is closed for winter. The Oregon State Marine Board’s December 22 report also lists the Hoover boat ramp closed. Confirm the fishing pier, parking, and lake access after reopening.",
+      "summary": "The Oregon State Marine Board’s December 22 report lists the Hoover boat ramp closed. Legal day-use parking, the fishing pier, and the route to it still need confirmation.",
       "checkedAt": "2026-12-23"
     },
     "history": {
@@ -227652,12 +227660,13 @@
       "The old point is beside the launch. The separate fishing pier cannot yet be identified from the visible structures."
     ],
     "researchLog": [
-      "2026-12-21: Added during Oregon ten-mile expansion with OSMB seasonal winter closure, verified pins, and sibling Detroit Lake stocking and OHA precaution records.",
-      "2026-12-22: Set availability.active to false (retaining scheduledClosures 2026-10-19 through 2027-04-30) so May 1 reopening requires confirming reservoir refill and snowmelt.",
+      "2026-12-21: Added during Oregon ten-mile expansion with sibling Detroit Lake stocking and cyanobacteria evidence. The earlier review read the Marine Board’s October 19, 2026 and April 30, 2027 map dates as a closure schedule.",
+      "2026-12-22: Set the listing inactive, pending confirmation of spring reservoir and access conditions. The December 23 source review removed the schedule based on map visibility dates.",
       "2026-12-23: The 2027 Oregon fishing regulations identify brown bullhead catfish and crayfish in the Detroit Reservoir mercury advisory. Added that guidance alongside the cyanobacteria precaution.",
       "2026-12-23: Withheld parking coordinate 44.714757, -122.123588. The former point is by the ramp approach under tree cover. The location of legal day-use stalls still needs confirmation.",
       "2026-12-23: Withheld fishing coordinate 44.714976, -122.123330. The old point is beside the launch. The separate fishing pier cannot yet be identified from the visible structures.",
-      "2026-12-23: Rechecked the December 22 Oregon State Marine Board report. Lists the Hoover boat ramp closed during winter drawdown."
+      "2026-12-23: Rechecked the December 22 Oregon State Marine Board report. Lists the Hoover boat ramp closed during winter drawdown.",
+      "2026-12-23: Checked Marine Board map record 1268 and confirmed that the operating, closure, and anticipated opening fields are empty. The December 22 Marine Board report confirms the ramp closure. The fishing pier and route still need verification before enabling directions."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -227679,21 +227688,9 @@
         "During drawdown, the former point is by the boat ramp lane. Earlier imagery shows multiple docks, including boat-handling structures."
       ]
     },
-    "scheduledClosures": [
-      {
-        "from": "2026-10-19",
-        "through": "2027-04-30",
-        "checkedAt": "2026-12-21",
-        "reason": "Oregon State Marine Board reports Hoover Campground and boat ramp closed for winter from October 19, 2026 through April 30, 2027.",
-        "sourceIds": [
-          "osmb-hoover-20261221",
-          "osmb-oa-20261221"
-        ]
-      }
-    ],
     "availability": {
       "active": false,
-      "reason": "Hoover Campground is closed for winter. The Oregon State Marine Board’s December 22 report also lists the Hoover boat ramp closed. Confirm the fishing pier, parking, and lake access after reopening.",
+      "reason": "The Oregon State Marine Board’s December 22 report lists the Hoover boat ramp closed. Legal day-use parking, the fishing pier, and the route to it still need confirmation.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-05-01",
       "sourceUrls": [
@@ -227702,7 +227699,8 @@
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://www.recreation.gov/camping/campgrounds/233693",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13594784.307%2C5576683.949%2C-13594629.512%2C5576838.744&bboxSR=3857&imageSR=3857&size=320%2C320&format=jpg&f=image",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13594813.027%2C5576649.642%2C-13594658.233%2C5576804.437&bboxSR=3857&imageSR=3857&size=320%2C320&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13594813.027%2C5576649.642%2C-13594658.233%2C5576804.437&bboxSR=3857&imageSR=3857&size=320%2C320&format=jpg&f=image",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1268?f=pjson"
       ]
     },
     "privacyReview": {
@@ -230350,7 +230348,7 @@
         "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "checkedAt": "2026-12-21",
         "kind": "agency",
-        "supports": "Confirms U.S. Forest Service Barlow Ranger District management, parking, restrooms, boat ramp, and Grasshopper Fire closure notice through December 31, 2026."
+        "supports": "Identifies U.S. Forest Service Barlow Ranger District management, parking, restrooms, and a boat ramp. December 31, 2026 is the map end date."
       },
       {
         "id": "osmb-oa-20261221",
@@ -230447,6 +230445,14 @@
         "checkedAt": "2026-12-23",
         "kind": "aerial imagery",
         "supports": "The center falls in the broad public gravel lot adjoining the access lane to the east. Image size 400 by 400 pixels. Returned Web Mercator extent in meters (-13512195.753, 5656275.019, -13512053.783, 5656416.989)."
+      },
+      {
+        "id": "osmb-rockcreek-feature-20261223",
+        "title": "Oregon State Marine Board: Rock Creek Reservoir map record 346",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/346?f=pjson",
+        "checkedAt": "2026-12-23",
+        "kind": "agency",
+        "supports": "Lists December 31, 2026 as the map end date. The operating, closure, and anticipated opening fields are empty."
       }
     ],
     "parking": {
@@ -230496,7 +230502,8 @@
     "researchLog": [
       "2026-12-21: Added during Oregon ten-mile expansion (previously outside the 120-minute range); marked inactive for winter snow and active OSMB Grasshopper Fire closure notice.",
       "2026-12-23: Withheld fishing coordinate 45.220639, -121.383131. The former point is inland of the reservoir edge. A reachable fishing position that works at normal lake levels needs confirmation.",
-      "2026-12-23: Parking coordinate moved from 45.220852, -121.382421 to 45.220780, -121.381482. Gravel parking area east of the surfaced access lane."
+      "2026-12-23: Parking coordinate moved from 45.220852, -121.382421 to 45.220780, -121.381482. Gravel parking area east of the surfaced access lane.",
+      "2026-12-23: Checked Marine Board map record 346. December 31 is the map display end date. The December 22 report still lists the post-fire closure, with no reopening date."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {

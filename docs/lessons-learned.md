@@ -31,3 +31,7 @@ The December 22 expansion accepted coordinates near the intended fishing spots w
 ## Trace water control to the fishing position
 
 The December 22 expansion missed lake-level controls and used the reservoir level at one dam to judge banks where releases from another dam change the water level. Before marking an access active, trace the inflow, outlet, and controls, then verify that the gauge, forecast, or operator's maximum describes water at the fishing position. Check that water and ground heights use the same elevation reference. Record the inputs in `data/water-checks.json` and run the water-level check. Leave directions disabled when the available evidence cannot establish the required clearance.
+
+## Verify what a map date means
+
+The December 22 expansion treated a boating inventory’s map display dates as Hoover’s closure dates. Read the geographic data service’s field definitions before assigning a date to a closure. Verify the facility affected and the dates in the manager’s notice. If the notice gives no reopening date, record the current status and schedule a review.
