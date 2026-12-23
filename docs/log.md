@@ -134,3 +134,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: canceled and diverted stockings
 
 - [[STOCKING-VIEW]](STOCKING-VIEW.md) explains where to record a cancellation or diversion and how it affects upcoming plans and spot eligibility.
+
+## 2026-12-23: overlapping Oregon stocking lists
+
+- [[STOCKING]](STOCKING.md) explains how to preserve each office’s counts and show young fish separately when lists may overlap.
