@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {FishingMapProps} from './FishingMap';
 import {REGION_CENTER,overall,color,scoreInk,recordFor,availabilityFor,supportedPin,formatScore} from '../lib/model';
-import {MAP_STATE_KEY,readMapState,mergeMapState,shouldCenterSelection,type MapState} from '../lib/map-state';
+import {MAP_STATE_KEY,readMapState,mergeMapState,shouldCenterSelection,recordInspectionFit,type MapState} from '../lib/map-state';
 import {stockingMarker} from '../lib/stocking-view';
 import {loadGoogleMaps} from '../lib/google-maps-loader';
 import {createGrouper,countLabel,countOffset,countWidth,ringReach,fitAccess,fitMarkers,footprint,NARROW_MAP,oncePerFrame,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
@@ -71,6 +71,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
  useEffect(()=>{let cancelled=false;void document.fonts.ready.then(()=>{if(!cancelled){flags.current.clear();setFontsLoaded(true)}});return()=>{cancelled=true}},[]);
  callback.current=onSelect;latest.current=props;
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
+ useEffect(()=>{const fit=props.inspectionFit;if(fit?.center&&fit.zoom!==undefined&&fit.id===selected?.id&&ready)inspected.current={id:fit.id,center:new google.maps.LatLng(...fit.center),zoom:fit.zoom}},[props.inspectionFit,selected?.id,ready]);
  useEffect(()=>{
   let cancelled=false;let observer:ResizeObserver|undefined;const listeners:google.maps.MapsEventListener[]=[];
   try{saved.current=props.initialView??readMapState(localStorage.getItem(MAP_STATE_KEY))}catch{}
@@ -207,7 +208,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    const points=[supportedPin(selected,'parking'),supportedPin(selected,'fishing')].filter(p=>!!p).map(pixel),spot=pixel(selected);
    const next=fitAccess(itemsRef.current(),{id:selected.id,x:spot.x,y:spot.y},points,{zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(spots,selected,weights)),snap:1,minZoom:6,maxZoom:18});
    const center=projection.fromDivPixelToLatLng(new google.maps.Point(next.x,next.y))!;
-   if(action.type==='access')inspected.current={id:selected.id,center,zoom:next.zoom};
+   if(action.type==='access'){inspected.current={id:selected.id,center,zoom:next.zoom};recordInspectionFit(selected.id,[center.lat(),center.lng()],next.zoom)}
    m.setZoom(next.zoom);m.setCenter(center);
   };
   if(action.type==='access')inspect();

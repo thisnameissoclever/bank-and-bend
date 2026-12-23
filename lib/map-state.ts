@@ -14,6 +14,26 @@ export function readMapState(raw:string|null):MapState{
 export function mergeMapState(raw:string|null,patch:MapState):MapState{return readMapState(JSON.stringify({...readMapState(raw),...patch}));}
 /** The spot whose pins Inspect parking & bank asked for, and the filters it was asked under. */
 export type Inspection={id:string;filters:string}|null;
+export type InspectionCheckpoint={id:string;filters:string;url:string;center?:[number,number];zoom?:number};
+const CHECKPOINT='bankBendInspection';
+export function checkpointFrom(state:unknown,url:string):InspectionCheckpoint|null{
+ if(!state||typeof state!=='object')return null;
+ const value=(state as Record<string,unknown>)[CHECKPOINT] as InspectionCheckpoint|undefined;
+ if(!value||typeof value.id!=='string'||!/^[a-z0-9-]{1,150}$/.test(value.id)||typeof value.filters!=='string'||value.url!==url)return null;
+ if(value.center!==undefined&&(!Array.isArray(value.center)||value.center.length!==2||!value.center.every(Number.isFinite)||Math.abs(value.center[0])>85||Math.abs(value.center[1])>180||typeof value.zoom!=='number'||!Number.isFinite(value.zoom)||value.zoom<6||value.zoom>30))return null;
+ if(value.center===undefined&&value.zoom!==undefined)return null;
+ return value;
+}
+export function checkpointState(state:unknown,checkpoint:InspectionCheckpoint|null):Record<string,unknown>{
+ const next=state&&typeof state==='object'&&!Array.isArray(state)?{...state as Record<string,unknown>}:{ };
+ if(checkpoint)next[CHECKPOINT]=checkpoint;else delete next[CHECKPOINT];return next;
+}
+export function reloadCheckpoint(state:unknown,url:string,navigation:string|undefined,saved:MapState,linkedSpot?:string):InspectionCheckpoint|null{
+ const checkpoint=checkpointFrom(state,url);
+ return navigation==='reload'&&saved.detailHidden&&checkpoint?.center&&checkpoint.id===saved.spotId&&(!linkedSpot||linkedSpot===checkpoint.id)?checkpoint:null;
+}
+export function writeCheckpoint(checkpoint:InspectionCheckpoint|null){try{history.replaceState(checkpointState(history.state,checkpoint),'',location.href)}catch{}}
+export function recordInspectionFit(id:string,center:[number,number],zoom:number){const saved=checkpointFrom(history.state,location.href);if(saved?.id===id&&!saved.center)writeCheckpoint({...saved,center,zoom})}
 /** An inspection lasts until another spot is selected or the filters change. */
 export function keepInspection(inspection:Inspection,selectedId:string|null,filters:string):Inspection{
  return inspection&&inspection.id===selectedId&&inspection.filters===filters?inspection:null;
