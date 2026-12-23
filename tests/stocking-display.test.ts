@@ -369,11 +369,24 @@ test('a general link to the same page or dataset as a water-specific link does n
 
 test('source links checked against the raw cited titles and URLs',()=>{
  const plain=(title:string)=>title.replace(/\s*\(printable\)$/i,'').trim().toLowerCase();
- const page=(url:string)=>{const u=new URL(url),dataset=u.searchParams.has('field_waterbody_name_value_1');const filters=[...u.searchParams.entries()].filter(([key,value])=>/^(page|zone|field_zone_value)$/i.test(key)&&(!/zone/i.test(key)||(!dataset&&!/^all$/i.test(value)))).sort(([a,av],[b,bv])=>a.localeCompare(b)||av.localeCompare(bv));return u.host+u.pathname+'|'+JSON.stringify(filters);};
  const path=(url:string)=>{const u=new URL(url);return u.host+u.pathname;};
- const distinct=(a:string,b:string)=>path(a)===path(b)&&page(a)!==page(b);
- for(const spot of spots){
+ const syntheticSources:Source[]=[
+  {id:'a',kind:'agency',title:'Two zones',url:'https://example.org/zones?field_waterbody_name_value_1=lake&zone=1',checkedAt:'2026-12-01',supports:''},
+  {id:'b',kind:'agency',title:'Two zones',url:'https://example.org/zones?field_waterbody_name_value_1=lake&zone=2',checkedAt:'2026-12-01',supports:''},
+  {id:'c',kind:'agency',title:'Other dataset',url:'https://example.org/other?field_waterbody_name_value_1=lake&zone=All',checkedAt:'2026-12-01',supports:''},
+  {id:'d',kind:'agency',title:'Other dataset',url:'https://example.org/other?field_waterbody_name_value_1=lake&zone=1',checkedAt:'2026-12-01',supports:''},
+ ];
+ const synthetic={...spots[0],id:'synthetic-zones',sources:syntheticSources,stocking:{...review([]),sourceIds:syntheticSources.map(source=>source.id)}};
+ assert.deepEqual(stockingSourceLinks(synthetic.stocking,syntheticSources).map(link=>link.url),syntheticSources.slice(0,3).map(source=>source.url));
+ for(const spot of [...spots,synthetic]){
   const cited=spot.stocking!.sourceIds.map(id=>spot.sources.find(source=>source.id===id)).filter((source):source is Source=>!!source);
+  const zones=new Map<string,Set<string>>();
+  for(const source of cited){
+   const url=new URL(source.url),zone=url.searchParams.get('field_zone_value')??url.searchParams.get('zone');
+   if(zone&&!/^all$/i.test(zone)){const key=path(source.url),values=zones.get(key)??new Set<string>();values.add(zone);zones.set(key,values);}
+  }
+  const page=(url:string)=>{const u=new URL(url),dataset=u.searchParams.has('field_waterbody_name_value_1'),multipleZones=(zones.get(path(url))?.size??0)>1;const filters=[...u.searchParams.entries()].filter(([key,value])=>/^(page|zone|field_zone_value)$/i.test(key)&&(!/zone/i.test(key)||((!dataset||multipleZones)&&!/^all$/i.test(value)))).sort(([a,av],[b,bv])=>a.localeCompare(b)||av.localeCompare(bv));return u.host+u.pathname+'|'+JSON.stringify(filters);};
+  const distinct=(a:string,b:string)=>path(a)===path(b)&&page(a)!==page(b);
   const water=spot.stocking!.waterbody.split('(')[0].trim().toLowerCase();
   const names=(title:string)=>title.toLowerCase().includes(water);
   const links=stockingSourceLinks(spot.stocking!,spot.sources);

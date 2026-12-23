@@ -312,7 +312,7 @@ export type StockingSourceLink={url:string;title:string;bookkeepingOnly:boolean}
  */
 export function stockingSourceLinks(review:StockingReview,sources:Source[]):StockingSourceLink[]{
  const cited=review.sourceIds.map(id=>sources.find(item=>item.id===id)).filter((source):source is Source=>!!source);
- const preserveDatasetZones=cited.some(a=>cited.some(b=>distinctDatasetZones(a.url,b.url)));
+ const preserveDatasetZones=new Set(cited.filter(a=>cited.some(b=>distinctDatasetZones(a.url,b.url))).map(source=>pageParts(source.url).path));
  const pages=new Map<string,Source[]>();
  for(const source of cited){
   const key=pageKey(source.url,preserveDatasetZones);
@@ -333,16 +333,16 @@ export function stockingSourceLinks(review:StockingReview,sources:Source[]):Stoc
   // Links that name this water come first, then general ones such as plans and statewide records, each in cited order.
   .sort((a,b)=>Number(namesWater(b.title,review.waterbody))-Number(namesWater(a.title,review.waterbody)));
 }
-const pageParts=(url:string,preserveDatasetZones=false)=>{
+const pageParts=(url:string,preserveDatasetZones=new Set<string>())=>{
  try{
   const parsed=new URL(url);
   const dataset=parsed.searchParams.has('field_waterbody_name_value_1');
-  const filters=[...parsed.searchParams.entries()].filter(([key,value])=>/^(page|zone|field_zone_value)$/i.test(key)&&(!/zone/i.test(key)||((!dataset||preserveDatasetZones)&&!/^all$/i.test(value)))).sort(([a,av],[b,bv])=>a.localeCompare(b)||av.localeCompare(bv));
+  const filters=[...parsed.searchParams.entries()].filter(([key,value])=>/^(page|zone|field_zone_value)$/i.test(key)&&(!/zone/i.test(key)||((!dataset||preserveDatasetZones.has(parsed.host+parsed.pathname))&&!/^all$/i.test(value)))).sort(([a,av],[b,bv])=>a.localeCompare(b)||av.localeCompare(bv));
   return {path:parsed.host+parsed.pathname,filters:JSON.stringify(filters)};
  }catch{return {path:url,filters:'[]'};}
 };
-const pageKey=(url:string,preserveDatasetZones=false)=>{const page=pageParts(url,preserveDatasetZones);return page.path+'|'+page.filters;};
-const distinctPages=(a:string,b:string,preserveDatasetZones=false)=>{const first=pageParts(a,preserveDatasetZones),second=pageParts(b,preserveDatasetZones);return first.path===second.path&&first.filters!==second.filters;};
+const pageKey=(url:string,preserveDatasetZones:Set<string>)=>{const page=pageParts(url,preserveDatasetZones);return page.path+'|'+page.filters;};
+const distinctPages=(a:string,b:string,preserveDatasetZones:Set<string>)=>{const first=pageParts(a,preserveDatasetZones),second=pageParts(b,preserveDatasetZones);return first.path===second.path&&first.filters!==second.filters;};
 const distinctDatasetZones=(a:string,b:string)=>{try{const x=new URL(a),y=new URL(b),zone=(u:URL)=>u.searchParams.get('field_zone_value')??u.searchParams.get('zone');const first=zone(x),second=zone(y);return x.host+x.pathname===y.host+y.pathname&&!!first&&!!second&&!/^all$/i.test(first)&&!/^all$/i.test(second)&&first!==second;}catch{return false;}};
 /** A title that names this water, by the waterbody name before any parenthesis. */
 const namesWater=(title:string,waterbody:string)=>{const name=waterbody.split('(')[0].trim().toLowerCase();return !!name&&title.toLowerCase().includes(name);};
