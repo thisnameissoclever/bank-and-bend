@@ -3,11 +3,11 @@ import {getUserId} from '../../../lib/auth/server';
 import {canEditScoring,createScoringStore,ScoringPermissionError} from '../../../lib/scoring-settings';
 const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(req:Request){
- try{return response({...await createScoringStore(env.DB,env.AVAILABILITY_EDITOR_ID).get(),canEdit:canEditScoring(await getUserId(),env.AVAILABILITY_EDITOR_ID)});}
+ try{return response({...await createScoringStore(env.DB,env.AVAILABILITY_EDITOR_ID).get(),canEdit:canEditScoring(await getUserId(req),env.AVAILABILITY_EDITOR_ID)});}
  catch{return response({error:'Saved scoring settings could not load.'},503);}
 }
 export async function POST(req:Request){
- const user=await getUserId();
+ const user=await getUserId(req);
  if(!user)return response({error:'Sign in to change scoring settings.'},401);
  if(!canEditScoring(user,env.AVAILABILITY_EDITOR_ID))return response({error:'Only the site owner can change scoring settings.'},403);
  const origin=req.headers.get('origin');

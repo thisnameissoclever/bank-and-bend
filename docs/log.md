@@ -160,3 +160,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: stocking schedule links
 
 - [[STOCKING]](STOCKING.md) explains how the panel keeps separate schedule pages for the same water.
+
+## 2026-12-23: mobile account verification
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) explains how the server verifies app access tokens and when it uses a website session.
