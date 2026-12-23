@@ -1,6 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {externalSourceUrl, waterQualityLabel} from '../mobile/src/spot-presentation.ts';
+import type {Spot} from '@bank-and-bend/core/model';
+import {
+  accessPresentation,
+  externalSourceUrl,
+  fishingLicenseText,
+  seasonPresentation,
+  waterQualityLabel,
+} from '../mobile/src/spot-presentation.ts';
 
 test('only external HTTP and HTTPS source addresses are offered as links', () => {
   assert.equal(externalSourceUrl('https://example.org/report'), 'https://example.org/report');
@@ -24,4 +31,66 @@ test('water review labels distinguish consumption limits and algae', () => {
     'Algae caution',
   );
   assert.equal(waterQualityLabel({...base, status: 'unavailable'}), 'Advisory status unavailable');
+});
+
+test('supported approximate pins retain distinct notes without repeating directions', () => {
+  const spot = {
+    walk: {description: 'Walk the path'},
+    accessNotes: 'Walk the path',
+    accessAudit: {status: 'supported', routeVerified: true, parkingVerified: true, fishingVerified: true},
+    parking: {lat: 1, lng: 2, label: 'Lot entrance', confidence: 'approximate', notes: 'Walk the path'},
+    fishing: {lat: 1, lng: 2, label: 'Bank opening', confidence: 'exact', notes: 'Uneven footing'},
+  } as unknown as Spot;
+  const data = accessPresentation(spot);
+  assert.deepEqual(data.directions, ['Walk the path']);
+  assert.deepEqual(data.pins, [
+    {letter: 'P', label: 'Lot entrance', notes: '', approximate: true},
+    {letter: 'F', label: 'Bank opening', notes: 'Uneven footing', approximate: false},
+  ]);
+});
+test('license language follows private paid and Oregon website rules', () => {
+  const base = {
+    state: 'OR',
+    species: ['trout'],
+    seasonNotes: '',
+    retentionNotes: '',
+    fishingBackground: '',
+  } as unknown as Spot;
+  assert.match(
+    fishingLicenseText({...base, paidFishing: {licenseRequired: false} as Spot['paidFishing']})!,
+    /^No state fishing license/,
+  );
+  assert.match(
+    fishingLicenseText({...base, paidFishing: {} as Spot['paidFishing']})!,
+    /^Confirm fishing-license/,
+  );
+  assert.match(fishingLicenseText(base)!, /^Oregon fishing license/);
+  assert.equal(fishingLicenseText({...base, seasonNotes: 'A fishing license is required.'}), null);
+});
+test('seasonal display distinguishes active and expired override from monthly profile', () => {
+  const spot = {
+    seasonality: {
+      monthlyScores: Array(12).fill(5),
+      rationale: 'Typical season.',
+      sourceIds: ['profile'],
+      reviewedAt: '2026-01-01',
+    },
+    seasonalOverride: {
+      score: 8,
+      from: '2026-06-01',
+      through: '2026-06-10',
+      reason: 'Recent delivery.',
+      sourceIds: ['event'],
+      checkedAt: '2026-06-01',
+    },
+  };
+  const active = seasonPresentation(spot, '2026-06-05');
+  assert.equal(active.assessment.basis, 'recent');
+  assert.equal(active.assessment.through, '2026-06-10');
+  assert.equal(active.profile?.rationale, 'Typical season.');
+  assert.equal(active.currentMonth, 5);
+  const expired = seasonPresentation(spot, '2026-06-11');
+  assert.equal(expired.assessment.basis, 'calendar');
+  assert.equal(expired.assessment.reason, 'Typical season.');
+  assert.equal(expired.months[5], 5);
 });

@@ -77,3 +77,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[ARCHITECTURE]](ARCHITECTURE.md) describes the shared package, versioned downloads, and offline snapshots.
 - [[0013-open-explore-on-the-map]](adr/0013-open-explore-on-the-map.md) records the map as the default on every app launch.
 - [[lessons-learned]](lessons-learned.md) adds a comparison of the same spot on the website and in the mobile design so an overall score cannot hide a weak factor.
+- [[0014-mobile-spot-details-and-filters]](adr/0014-mobile-spot-details-and-filters.md) records the phone and tablet layouts for Overview, Scores, and Filters.

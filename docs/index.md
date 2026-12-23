@@ -42,6 +42,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0011-store-requirements-and-listing]](adr/0011-store-requirements-and-listing.md): store rules and listing claims
 - [[0012-mobile-app-identity]](adr/0012-mobile-app-identity.md) records the store name and both app identifiers.
 - [[0013-open-explore-on-the-map]](adr/0013-open-explore-on-the-map.md) specifies which view opens on launch.
+- [[0014-mobile-spot-details-and-filters]](adr/0014-mobile-spot-details-and-filters.md) records the approved score breakdown and filters.
 
 ## History
 

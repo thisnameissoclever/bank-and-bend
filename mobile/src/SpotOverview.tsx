@@ -3,7 +3,6 @@ import {Alert, Linking, Pressable, Text, View, useWindowDimensions} from 'react-
 import {
   SCORE_LABELS,
   availabilityFor,
-  directionParagraphs,
   effectiveWeightShare,
   isStale,
   scoresFor,
@@ -12,10 +11,16 @@ import {
   type Source,
   type Spot,
 } from '@bank-and-bend/core/model';
-import {seasonAssessment} from '@bank-and-bend/core/seasonality';
+import {MONTH_LABELS, MONTH_SHORT_LABELS} from '@bank-and-bend/core/seasonality';
 import {stockingEventLabel, stockingEventText, stockingDateLabel} from '@bank-and-bend/core/stocking';
 import {d, scoreColor} from './detail-styles';
-import {externalSourceUrl, waterQualityLabel} from './spot-presentation';
+import {
+  accessPresentation,
+  externalSourceUrl,
+  fishingLicenseText,
+  seasonPresentation,
+  waterQualityLabel,
+} from './spot-presentation';
 
 function SourceLink({source}: {source: Source}) {
   const url = externalSourceUrl(source.url, source.kind);
@@ -73,8 +78,16 @@ export function SpotOverview({
   const keys = Object.keys(SCORE_LABELS) as ScoreKey[],
     groups = wide ? [keys.slice(0, 4), keys.slice(4)] : [keys];
   const availability = availabilityFor(spot),
-    season = seasonAssessment(spot),
+    season = seasonPresentation(spot),
     water = spot.waterQuality;
+  const accessData = accessPresentation(spot),
+    license = fishingLicenseText(spot);
+  const labels = {
+    advisory: 'Catch-and-release advice',
+    recent: 'Recent assessment',
+    calendar: 'Monthly baseline',
+    unknown: 'Assessment needed',
+  } as const;
   const [bodyY, setBodyY] = useState(0),
     [stockingY, setStockingY] = useState<number | null>(null),
     [sourcesY, setSourcesY] = useState<number | null>(null);
@@ -87,13 +100,20 @@ export function SpotOverview({
       <Text style={d.paragraph}>{spot.description}</Text>
       <Text style={d.muted}>{spot.waterType}</Text>
       <Text style={d.heading}>Bank access</Text>
-      {directionParagraphs(spot.walk.description, spot.accessNotes)
-        .filter(Boolean)
-        .map((x, i) => (
-          <Text key={i} style={d.paragraph}>
-            {x}
+      {accessData.directions.map((x, i) => (
+        <Text key={i} style={d.paragraph}>
+          {x}
+        </Text>
+      ))}
+      {accessData.pins.map((pin) => (
+        <View key={pin.letter} style={{marginBottom: 8}}>
+          <Text style={d.text}>
+            {pin.letter}: {pin.label}
           </Text>
-        ))}
+          {!!pin.notes && <Text style={d.paragraph}>{pin.notes}</Text>}
+          {pin.approximate && <Text style={d.muted}>Approximate</Text>}
+        </View>
+      ))}
       {spot.paidFishing && (
         <Text style={d.paragraph}>
           {spot.paidFishing.summary} · Checked {spot.paidFishing.checkedAt}
@@ -171,7 +191,6 @@ export function SpotOverview({
         spot.seasonNotes,
         spot.retentionNotes,
         spot.waterSpeedNote,
-        season.reason,
       ]
         .filter(Boolean)
         .map((x, i) => (
@@ -179,16 +198,61 @@ export function SpotOverview({
             {x}
           </Text>
         ))}
-      {spot.seasonality && (
+      {!!license && <Text style={d.paragraph}>{license}</Text>}
+      <Text style={d.heading}>Current-season prospects: {season.assessment.score ?? '?'}/10</Text>
+      <Text style={d.muted}>
+        {labels[season.assessment.basis]}
+        {season.assessment.asOf ? ` · For ${season.assessment.asOf}` : ''}
+      </Text>
+      <Text style={d.paragraph}>{season.assessment.reason}</Text>
+      {season.assessment.basis === 'recent' && (
         <Text style={d.muted}>
-          Monthly prospects:{' '}
-          {spot.seasonality.monthlyScores
-            .map(
-              (v, i) =>
-                `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i]} ${v ?? '?'}`,
-            )
-            .join(' · ')}
+          Applies {season.assessment.from} through {season.assessment.through}
         </Text>
+      )}
+      {(season.assessment.basis === 'recent' || season.assessment.basis === 'advisory') &&
+        season.assessment.reviewedAt && (
+          <Text style={d.muted}>
+            Checked {season.assessment.reviewedAt}
+            {season.assessment.basis === 'recent'
+              ? '. After this period, the monthly baseline applies when available.'
+              : ''}
+          </Text>
+        )}
+      {season.assessment.basis === 'unknown' && season.assessment.reviewedAt && (
+        <Text style={d.muted}>Previous assessment: {season.assessment.reviewedAt}</Text>
+      )}
+      {spot.sources
+        .filter((source) => season.assessment.sourceIds.includes(source.id))
+        .map((source) => (
+          <SourceLink key={source.id} source={source} />
+        ))}
+      <Text style={d.heading}>Typical pattern by month</Text>
+      <Text style={d.muted}>These ratings estimate a typical year.</Text>
+      {season.months.map((value, index) => (
+        <Text
+          key={MONTH_LABELS[index]}
+          style={d.paragraph}
+          accessibilityLabel={`${MONTH_LABELS[index]}: ${value === null ? 'unknown' : value + ' out of 10'}${index === season.currentMonth ? ', current month' : ''}`}
+        >
+          {MONTH_SHORT_LABELS[index]}: {value ?? '?'}
+          {index === season.currentMonth ? ' · Current month' : ''}
+        </Text>
+      ))}
+      {season.profile ? (
+        <>
+          {season.assessment.basis !== 'calendar' && (
+            <Text style={d.paragraph}>{season.profile.rationale}</Text>
+          )}
+          <Text style={d.muted}>Monthly profile reviewed {season.profile.reviewedAt}</Text>
+          {spot.sources
+            .filter((source) => season.profile!.sourceIds.includes(source.id))
+            .map((source) => (
+              <SourceLink key={source.id} source={source} />
+            ))}
+        </>
+      ) : (
+        <Text style={d.muted}>A monthly profile has not been established for this location.</Text>
       )}
     </View>
   );
