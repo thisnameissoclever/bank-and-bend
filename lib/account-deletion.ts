@@ -41,12 +41,33 @@ export async function deleteAccount(db:Database,authUserId:string):Promise<boole
 
 const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
 
+/** Accept only a completed empty body, with bounded reads and elapsed time. */
+async function hasEmptyBody(request:Request):Promise<boolean>{
+ if(request.body===null)return true;
+ let reader:ReadableStreamDefaultReader<Uint8Array>;
+ try{reader=request.body.getReader();}catch{return false;}
+ let timer:ReturnType<typeof setTimeout>|undefined;
+ try{
+  const deadline=new Promise<null>(resolve=>{timer=setTimeout(()=>resolve(null),5000);});
+  for(let count=0;count<32;count++){
+   const chunk=await Promise.race([reader.read(),deadline]);
+   if(chunk===null)return false;
+   if(chunk.done)return true;
+   if(chunk.value.byteLength>0)return false;
+  }
+  return false;
+ }catch{return false;}
+ finally{
+  if(timer!==undefined)clearTimeout(timer);
+  void reader.cancel().catch(()=>{});
+ }
+}
 /** Authenticate and delete only the account represented by this request. */
 export function accountDeletionHandler(verify:(req:Request)=>Promise<string|null>,remove:(id:string)=>Promise<boolean>){
  return async(req:Request)=>{
   const origin=req.headers.get('origin');
   if(origin?origin!==new URL(req.url).origin:!/^Bearer\s+\S+$/i.test(req.headers.get('authorization')??''))return response({error:'Origin not allowed.'},403);
-  if(req.body!==null)return response({error:'Invalid request.'},400);
+  if(!await hasEmptyBody(req))return response({error:'Invalid request.'},400);
   try{
    const user=await verify(req);
    if(!user)return response({error:'Sign in to delete your account.'},401);

@@ -119,3 +119,25 @@ test('a legacy identity that is another Auth account blocks deletion',async()=>{
   assert.equal(await personalCount(pg,other),3);
  }finally{await pg.close();}
 });
+
+test('deletion accepts a completed empty body stream',async()=>{
+ let removals=0;
+ const handler=accountDeletionHandler(async()=>owner,async()=>{removals++;return true;});
+ const body=new ReadableStream<Uint8Array>({start(controller){controller.enqueue(new Uint8Array(0));controller.close();}});
+ const request=new Request('https://example.test/api/account',{method:'DELETE',headers:{authorization:'Bearer valid'},body,duplex:'half'} as RequestInit & {duplex:'half'});
+ assert.notEqual(request.body,null);
+ assert.equal((await handler(request)).status,200);
+ assert.equal(removals,1);
+});
+
+test('deletion rejects nonempty and failed body streams before authentication',async()=>{
+ let verified=0;let cancelled=false;
+ const handler=accountDeletionHandler(async()=>{verified++;return owner;},async()=>true);
+ const nonempty=new ReadableStream<Uint8Array>({start(controller){controller.enqueue(new Uint8Array([1]));},cancel(){cancelled=true;}});
+ const failed=new ReadableStream<Uint8Array>({start(controller){controller.error(new Error('read failed'));}});
+ for(const body of [nonempty,failed]){
+  const request=new Request('https://example.test/api/account',{method:'DELETE',headers:{authorization:'Bearer valid'},body,duplex:'half'} as RequestInit & {duplex:'half'});
+  assert.equal((await handler(request)).status,400);
+ }
+ assert.equal(cancelled,true);assert.equal(verified,0);
+});
