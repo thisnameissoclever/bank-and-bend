@@ -9,7 +9,14 @@ import {
   markerFits,
   markerBottom,
   regionForResults,
+  shouldSaveMapRegion,
 } from '../mobile/src/map-layout.ts';
+
+test('map region saves only when requested outside a private location region', () => {
+  assert.equal(shouldSaveMapRegion(true, false), true);
+  assert.equal(shouldSaveMapRegion(false, false), false);
+  assert.equal(shouldSaveMapRegion(true, true), false);
+});
 test('projection places the region center in the center of the viewport', () => {
   assert.deepEqual(project({id: 'a', lat: 45.86, lng: -122.65}, INITIAL_REGION, 400, 600), {
     x: 200,

@@ -68,6 +68,10 @@ export function zoomRegion(region: Region, factor: number): Region {
   };
 }
 
+export function shouldSaveMapRegion(saveRequested: boolean, privateRegion: boolean): boolean {
+  return saveRequested && !privateRegion;
+}
+
 // The marker remains anchored to its geographic position. Edge markers appear when panned into the safe area.
 export function markerFits(
   p: {x: number; y: number},

@@ -12,6 +12,7 @@ import {
   INITIAL_REGION,
   project,
   zoomRegion,
+  shouldSaveMapRegion,
   type Region,
 } from './map-layout';
 import {MapPin} from './MapPin';
@@ -66,7 +67,7 @@ export function ExploreMap({
   const update = (r: Region, save = false) => {
     current.current = r;
     setRegion(r);
-    if (save && !privateRegion.current)
+    if (shouldSaveMapRegion(save, privateRegion.current))
       void Storage.setItem(KEY, JSON.stringify(r)).catch(() =>
         console.warn('Could not save map position'),
       );
@@ -157,8 +158,9 @@ export function ExploreMap({
       onGroup?.(group);
       return;
     }
+    const groupRegion = {...next, latitude: group[0].lat, longitude: group[0].lng};
     privateRegion.current = false;
-    move({...next, latitude: group[0].lat, longitude: group[0].lng});
+    move(groupRegion, true);
   }
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
@@ -234,7 +236,7 @@ export function ExploreMap({
         </Pressable>
         <Pressable
           style={m.button}
-          onPress={() => move(zoomRegion(current.current, 0.5))}
+          onPress={() => move(zoomRegion(current.current, 0.5), true)}
           accessibilityRole="button"
           accessibilityLabel="Zoom in"
         >
@@ -242,7 +244,7 @@ export function ExploreMap({
         </Pressable>
         <Pressable
           style={m.button}
-          onPress={() => move(zoomRegion(current.current, 2))}
+          onPress={() => move(zoomRegion(current.current, 2), true)}
           accessibilityRole="button"
           accessibilityLabel="Zoom out"
         >
