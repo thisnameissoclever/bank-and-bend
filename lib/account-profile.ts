@@ -27,7 +27,7 @@ function requireUser(userId:string):void {
  if(typeof userId!=='string'||!userId.trim())throw new Error('Sign in required.');
 }
 
-function usernameConflict(error:unknown):boolean {
+export function usernameConflict(error:unknown):boolean {
  if(typeof error!=='object'||error===null)return false;
  const detail=error as {code?:unknown;constraint?:unknown;constraint_name?:unknown};
  return detail.code==='23505'&&(detail.constraint==='account_profiles_username_unique'||detail.constraint_name==='account_profiles_username_unique');

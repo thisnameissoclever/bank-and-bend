@@ -1,6 +1,6 @@
 import {getAccountIdentity} from '../../../../lib/auth/server';
 import {getDatabase} from '../../../../lib/database';
-import {createAccountProfileStore,normalizeUsername} from '../../../../lib/account-profile';
+import {createAccountProfileStore,normalizeUsername,usernameConflict} from '../../../../lib/account-profile';
 
 const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
 function matchesConfirmation(req:Request,authId:string):boolean{
@@ -36,5 +36,8 @@ export async function POST(req:Request){
   const result=await getDatabase().withAccountWrite(identity,db=>createAccountProfileStore(db).update(identity.storageId,username));
   if('conflict' in result)return response({error:'That username is taken. Try a different one.'},409);
   return response(result);
- }catch{return response({error:'Could not save your username. Please try again.'},503);}
+ }catch(error){
+  if(usernameConflict(error))return response({error:'That username is taken. Try a different one.'},409);
+  return response({error:'Could not save your username. Please try again.'},503);
+ }
 }

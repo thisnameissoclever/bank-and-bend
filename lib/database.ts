@@ -1,6 +1,6 @@
 import postgres from 'postgres';
-import {SUPABASE_DATABASE_CA} from './database-ca';
-import {databaseConnectionUrl} from './database-configuration';
+import {SUPABASE_DATABASE_CA} from './database-ca.ts';
+import {databaseConnectionUrl} from './database-configuration.ts';
 
 export type DatabaseResult={results:Record<string,unknown>[];meta:{changes:number};success:boolean};
 export interface Statement {
@@ -33,7 +33,8 @@ export function createDatabase(url:string):AccountDatabase {
  function bindConnection(connection:typeof client,transactional:boolean):Database {
   class Query implements Statement {
    values:unknown[]=[];
-   constructor(public sql:string){}
+   sql:string;
+   constructor(sql:string){this.sql=sql;}
    bind(...values:unknown[]){this.values=values;return this;}
    async first<T>(){return (await this.all<T>()).results[0]??null;}
    async all<T>(){return {results:(await this.run()).results as T[]};}
