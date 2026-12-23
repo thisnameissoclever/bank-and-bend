@@ -7,7 +7,7 @@ import {MAP_STATE_KEY,readMapState,mergeMapState,shouldCenterSelection,type MapS
 import {stockingMarker} from '../lib/stocking-view';
 import {loadGoogleMaps} from '../lib/google-maps-loader';
 import {createGrouper,countLabel,countOffset,countWidth,ringReach,fitAccess,fitMarkers,footprint,NARROW_MAP,oncePerFrame,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
-import {createFlagMeasure,keySymbols,mapObstacles,settleMarkers} from './FishingMap';
+import {createFlagMeasure,keySymbols,mapObstacles,selectedCovered,settleMarkers} from './FishingMap';
 
 type Pin={element:HTMLButtonElement;setPosition:(point:google.maps.LatLngLiteral)=>void;setMap:(map:google.maps.Map|null)=>void;getMap:()=>unknown};
 // OverlayView keeps score badges as accessible buttons without a separate map ID.
@@ -200,13 +200,16 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    const center=projection.fromDivPixelToLatLng(new google.maps.Point(next.x,next.y))!;
    m.setZoom(next.zoom);m.setCenter(center);
   }
-  if(action.type==='access'&&selected&&projection&&container&&zoom!==undefined){
+  const inspect=()=>{if(!selected||!projection||!container||zoom===undefined)return;
    const pixel=(p:{lat:number;lng:number})=>projection.fromLatLngToDivPixel(new google.maps.LatLng(p.lat,p.lng))!;
    const points=[supportedPin(selected,'parking'),supportedPin(selected,'fishing')].filter(p=>!!p).map(pixel),spot=pixel(selected);
    const next=fitAccess(itemsRef.current(),{id:selected.id,x:spot.x,y:spot.y},points,{zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(spots,selected,weights)),snap:1,minZoom:6,maxZoom:18});
    const center=projection.fromDivPixelToLatLng(new google.maps.Point(next.x,next.y))!;
    m.setZoom(next.zoom);m.setCenter(center);
-  }
+  };
+  if(action.type==='access')inspect();
+  // Google moves its overlays on its own frames after a resize, so the check waits for them.
+  if(action.type==='reveal'&&container)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(selectedCovered(container)){inspect();settleSoon()}}));
   settleSoon();
   });
  },[ready,action.nonce]);

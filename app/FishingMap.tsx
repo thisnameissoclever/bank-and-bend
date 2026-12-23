@@ -60,6 +60,14 @@ export function mapObstacles(container:HTMLElement,expected?:KeySymbols){
  return [...container.closest('.map-area')?.querySelectorAll(OBSTACLES)??[]].map(element=>element.getBoundingClientRect()).filter(box=>box.width&&box.height)
   .map(box=>({left:box.left-area.left,top:box.top-area.top,right:box.right-area.left,bottom:box.bottom-area.top}));
 }
+/** Whether the selected spot's score or one of its pins is past the map's edge or under something drawn on the map. */
+export function selectedCovered(container:HTMLElement){
+ const area=container.getBoundingClientRect(),over=mapObstacles(container),map={left:0,top:0,right:area.width,bottom:area.height};
+ return [...container.querySelectorAll('.fit-marker.is-selected>span, .access-pin')].some(element=>{
+  const {left,top,right,bottom}=element.getBoundingClientRect(),box={left:left-area.left,top:top-area.top,right:right-area.left,bottom:bottom-area.top};
+  return isCut(box,map)||over.some(other=>box.left<other.right&&other.left<box.right&&box.top<other.bottom&&other.top<box.bottom);
+ });
+}
 export default function FishingMap(props:FishingMapProps){
  const initialView=useRef<MapState>({});
  const [config,setConfig]=useState<{browserKey:string|null}|null>(null);
