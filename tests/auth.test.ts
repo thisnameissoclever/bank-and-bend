@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {verifiedIdentity} from '../lib/auth/verified-identity.ts';
 import {safeReturnPath} from '../lib/auth/return-path.ts';
+import {requestVerification} from '../lib/auth/request-identity.ts';
 
 test('unverified and expired accounts never trigger a private ownership lookup',async()=>{
  let queries=0;
@@ -23,4 +24,32 @@ test('only the verified account is used to resolve a migrated journal',async()=>
 test('OAuth return destinations stay within the map and cannot loop through auth',()=>{
  for(const value of ['//outside.example','https://outside.example','/\\outside.example','/auth/callback','/auth/complete','/auth/sign-in','\n//outside.example'])assert.equal(safeReturnPath(value),'/');
  assert.equal(safeReturnPath('/?filters=lake#spot=example'),'/?filters=lake#spot=example');
+});
+
+test('bearer credentials select the verified account and its migrated identity',async()=>{
+ const cookie=async()=>{assert.fail('Bearer requests must not use cookies');};
+ const token=async(value:string)=>({data:{user:{id:value==='native.token'?'native-account':'other-account'}},error:null});
+ const lookup=async(id:string)=>id==='native-account'?'legacy-native':null;
+ const identity=(value:string)=>verifiedIdentity(()=>requestVerification(new Request('https://example.test',{headers:{authorization:`Bearer ${value}`}}),cookie,token),lookup);
+ assert.equal(await identity('native.token'),'legacy-native');
+ assert.equal(await identity('other.token'),'other-account');
+});
+
+test('invalid and mixed authorization never falls back to cookies or resolves ownership',async()=>{
+ const cookie=async()=>{assert.fail('Explicit authorization must not use cookies');};
+ const verify=async()=>({data:{user:{id:'untrusted'}},error:{name:'AuthApiError',status:401}});
+ const lookup=async()=>{assert.fail('Unverified identity must not reach ownership lookup');};
+ for(const authorization of ['', 'Bearer', 'Bearer ', 'Basic abc', 'Bearer abc, Bearer def', 'Bearer abc def', 'Bearer abc,def']){
+  const request=new Request('https://example.test',{headers:{authorization}});
+  assert.equal(await verifiedIdentity(()=>requestVerification(request,cookie,verify),lookup),null,authorization);
+ }
+ assert.equal(await verifiedIdentity(()=>requestVerification(new Request('https://example.test',{headers:{authorization:'Bearer rejected'}}),cookie,verify),lookup),null);
+});
+
+test('missing authorization uses only the cookie session',async()=>{
+ const verifyCookie=async()=>({data:{user:{id:'cookie-account'}},error:null});
+ const verifyToken=async()=>{assert.fail('A missing token must not be verified');};
+ for(const request of [undefined,new Request('https://example.test')]){
+  assert.equal(await verifiedIdentity(()=>requestVerification(request,verifyCookie,verifyToken),async()=>null),'cookie-account');
+ }
 });
