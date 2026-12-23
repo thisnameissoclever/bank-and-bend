@@ -65,15 +65,15 @@ export default function FishingFinder({spots:seedSpots}:{spots:Spot[]}){
  const favoriteWrites=useRef(new Set<string>()),deviceFavorites=useRef<FavoriteOverrides>({}),journalEpoch=useRef(0),refreshing=useRef(false);
  const selected=spots.find(s=>s.id===selectedId)??null;
  useDialogFocus(detailsRef,!!selected&&!detailHidden&&detailMode!=='panel'&&!displaySettingsOpen&&!shareUrl&&!settingsOpen&&!researchOpen,()=>closeDetails());
- // From 761 to 1000 px the list is hidden while the side panel is open, so focus inside it moves to the panel and back.
+ // From 761 to 1100 px the list is hidden while the side panel is open, so focus inside it moves to the panel and back.
  const panelOpen=!!selected&&!detailHidden&&detailMode==='panel',listOpener=useRef<HTMLElement|null>(null);
  useLayoutEffect(()=>{
-  if(!window.matchMedia('(min-width:761px) and (max-width:1000px)').matches){listOpener.current=null;return}
+  if(!window.matchMedia('(min-width:761px) and (max-width:1100px)').matches){listOpener.current=null;return}
   const active=document.activeElement as HTMLElement|null,lost=!active||active===document.body;
   if(panelOpen){
    const inList=active?.closest<HTMLElement>('.sidebar');if(inList)listOpener.current=active;
    if(inList||lost&&listOpener.current)detailsRef.current?.querySelector<HTMLElement>('[aria-label="Close location details"]')?.focus({preventScroll:true});
-  }else{if(lost)listOpener.current?.focus({preventScroll:true});if(!selectedId)listOpener.current=null}
+  }else{if(lost)((selected&&detailHidden?document.querySelector<HTMLElement>('.back-details'):null)??listOpener.current)?.focus({preventScroll:true});if(!selectedId)listOpener.current=null}
  },[panelOpen,selectedId]);
  useDialogFocus(displayRef,displaySettingsOpen,()=>setDisplaySettingsOpen(false));
  useDialogFocus(shareRef,!!shareUrl,()=>setShareUrl(''));

@@ -13,9 +13,9 @@ export type FishingMapProps=ComponentProps<typeof LeafletMap>;
 export function createFlagMeasure(){
  const widths=new Map<string,number>();
  return {
-  width(container:HTMLElement,{flag,assumed}:{flag:string;assumed:boolean}):number{
-   const key=`${flag}|${assumed}`;const known=widths.get(key);if(known)return known;
-   const probe=document.createElement('div');probe.className='fit-marker has-stocking';probe.style.cssText='position:absolute;left:0;top:0;visibility:hidden';
+  width(container:HTMLElement,{flag,assumed}:{flag:string;assumed:boolean},selected=false):number{
+   const key=`${flag}|${assumed}|${selected}`;const known=widths.get(key);if(known)return known;
+   const probe=document.createElement('div');probe.className='fit-marker has-stocking'+(selected?' is-selected':'');probe.style.cssText='position:absolute;left:0;top:0;visibility:hidden';
    const element=document.createElement('b');element.className='stocking-flag'+(assumed?' assumed':'');element.textContent=flag;
    probe.appendChild(element);container.appendChild(probe);const width=element.offsetWidth;probe.remove();
    if(width)widths.set(key,width);
@@ -25,7 +25,7 @@ export function createFlagMeasure(){
  };
 }
 /** What a fit keeps markers clear of, measured in map pixels: everything drawn over the map. */
-const OBSTACLES='.map-top > *, .map-legend, .map-tools, .leaflet-control-zoom, .google-map-zoom, .leaflet-control-scale, .leaflet-control-attribution, .gm-style-cc';
+const OBSTACLES='.map-top > *, .map-legend, .map-tools, .leaflet-control-zoom, .google-map-zoom, .leaflet-control-scale, .leaflet-control-attribution, .gm-style-cc, .imagery-note';
 /** Which of the key's conditional symbols are on the map. */
 export type KeySymbols={pins?:boolean;unavailable?:boolean;noScore?:boolean};
 function showKeyRows(view:Element|null,{pins,unavailable,noScore}:KeySymbols){
@@ -36,14 +36,16 @@ export function keySymbols(spots:Spot[],selected:Spot|null,weights:ScoreWeights)
  return {pins:!!selected&&!!(supportedPin(selected,'parking')||supportedPin(selected,'fishing')),unavailable:spots.some(s=>!availabilityFor(s).active),noScore:spots.some(s=>overall(s,weights)===null)};
 }
 /**
- * Hides any count or stocking tag the map's edge cuts, so that none reads as a smaller number, and shows the key rows
- * for the symbols in view. It runs after each move and redraw.
+ * Hides a marker's count and stocking tag when the map's edge cuts either, so that neither reads as a smaller number or
+ * stands alone, and shows the key rows for the symbols in view. It runs after each move and redraw.
  */
 export function settleMarkers(container:HTMLElement){
  const area=container.getBoundingClientRect(),boxes=(selector:string)=>[...container.querySelectorAll<HTMLElement>(selector)].map(element=>({element,box:element.getBoundingClientRect()}));
- // A cut count hides its whole button, so it takes no tap or Tab. A hidden element still measures, so it returns.
- for(const {element,box} of boxes('.group-count>span'))element.parentElement!.style.visibility=isCut(box,area)?'hidden':'';
- for(const {element,box} of boxes('.stocking-flag'))element.style.visibility=isCut(box,area)?'hidden':'';
+ // A count hides its whole button, so it takes no tap or Tab. A hidden element still measures, so it returns.
+ const cut=new Set<string>(),parts:{id:string;element:HTMLElement}[]=[];
+ for(const {element,box} of boxes('[data-spot]>.stocking-flag')){const id=element.parentElement!.dataset.spot!;parts.push({id,element});if(isCut(box,area))cut.add(id)}
+ for(const {element,box} of boxes('[data-count-for]>span')){const button=element.parentElement!,id=button.dataset.countFor!;parts.push({id,element:button});if(isCut(box,area))cut.add(id)}
+ for(const {id,element} of parts)element.style.visibility=cut.has(id)?'hidden':'';
  const inView=(selector:string)=>boxes(selector).some(({box})=>isInView(box,area));
  showKeyRows(container.closest('.map-view'),{pins:inView('.access-pin'),unavailable:inView('.inactive-marker'),noScore:inView('.no-score')});
 }

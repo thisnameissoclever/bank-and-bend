@@ -6,7 +6,7 @@ import {REGION_CENTER,overall,color,scoreInk,recordFor,availabilityFor,supported
 import {MAP_STATE_KEY,readMapState,mergeMapState,shouldCenterSelection,type MapState} from '../lib/map-state';
 import {stockingMarker} from '../lib/stocking-view';
 import {loadGoogleMaps} from '../lib/google-maps-loader';
-import {createGrouper,countLabel,countOffset,countWidth,fitAccess,fitMarkers,footprint,NARROW_MAP,oncePerFrame,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
+import {createGrouper,countLabel,countOffset,countWidth,ringReach,fitAccess,fitMarkers,footprint,NARROW_MAP,oncePerFrame,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
 import {createFlagMeasure,keySymbols,mapObstacles,settleMarkers} from './FishingMap';
 
 type Pin={element:HTMLButtonElement;setPosition:(point:google.maps.LatLngLiteral)=>void;setMap:(map:google.maps.Map|null)=>void;getMap:()=>unknown};
@@ -111,10 +111,10 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   const m=map.current,projection=projector.current?.getProjection(),container=el.current;if(!ready||!m||!projection||!container)return;
   const zoom=m.getZoom();if(zoom===undefined)return;drawnZoom.current=zoom;
   const entries=new Map(spots.map(s=>[s.id,{s,score:overall(s,weights),visited:recordFor(s,journal).visited,stock:stocking&&stockingDay?stockingMarker(s.stocking,stocking,stockingDay):null}] as const));
-  itemsRef.current=ids=>{const current=projector.current!.getProjection()!;return (ids?ids.map(id=>entries.get(id)!):[...entries.values()]).map(({s,stock})=>{const p=current.fromLatLngToDivPixel(new google.maps.LatLng(s.lat,s.lng))!;return {id:s.id,x:p.x,y:p.y,flag:stock?.flag,flagWidth:stock?flags.current.width(container,stock):0,paid:!!s.paidFishing}})};
+  itemsRef.current=ids=>{const current=projector.current!.getProjection()!;return (ids?ids.map(id=>entries.get(id)!):[...entries.values()]).map(({s,stock})=>{const p=current.fromLatLngToDivPixel(new google.maps.LatLng(s.lat,s.lng))!;return {id:s.id,x:p.x,y:p.y,flag:stock?.flag,flagWidth:stock?flags.current.width(container,stock,s.id===selected?.id):0,paid:!!s.paidFishing,ring:ringReach(s.id===selected?.id,!availabilityFor(s).active)}})};
   const items=itemsRef.current();
   groups.current=grouper.current(items,{zoom,selectedId:selected?.id??null,sort:sortChoice,weights:JSON.stringify(weights),filters:filterChoice});
-  const flagWidths=new Map(items.map(i=>[i.id,i.flagWidth]));
+  const itemById=new Map(items.map(i=>[i.id,i]));
   const leaders=new Set(groups.current.map(g=>g.id)),withCount=new Set(groups.current.filter(g=>g.memberIds.length).map(g=>g.id));
   for(const [id,p]of markers.current){if(!entries.has(id)){p.setMap(null);markers.current.delete(id)}else if(!leaders.has(id)&&p.getMap())p.setMap(null)}
   for(const [id,c]of counts.current)if(!withCount.has(id)){c.pin.setMap(null);counts.current.delete(id)}
@@ -124,7 +124,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    let pin=markers.current.get(s.id);
    if(!pin){pin=createPin(m,{lat:s.lat,lng:s.lng},'fit-marker',name,()=>{if(!counting.current)callback.current(s.id)},undefined,settleSoon);markers.current.set(s.id,pin)}
    else{if(!pin.getMap())pin.setMap(m);pin.setPosition({lat:s.lat,lng:s.lng})}
-   const button=pin.element;button.title=name;button.setAttribute('aria-label',name);button.setAttribute('aria-pressed',String(s.id===selected?.id));
+   const button=pin.element;button.dataset.spot=s.id;button.title=name;button.setAttribute('aria-label',name);button.setAttribute('aria-pressed',String(s.id===selected?.id));
    button.className='google-pin fit-marker'+(stocking?' has-stocking':'')+(s.id===selected?.id?' is-selected':'')+(!availabilityFor(s).active?' inactive-marker':'')+(score===null?' no-score':'');
    button.style.zIndex=s.id===selected?.id?'1000':'1';
    const badge=document.createElement('span');badge.style.setProperty('--score',color(score));badge.style.color=scoreInk(score);badge.textContent=formatScore(score);
@@ -135,7 +135,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    const activate=(event:MouseEvent)=>{
     event.stopPropagation();if(zooming.current)return;
     const current=projector.current?.getProjection();if(!current)return;
-    const next=groupView(itemsRef.current([id,...memberIds]),{zoom:m.getZoom()??zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(spots,null,weights)),snap:1,minZoom:6});
+    const next=groupView(itemsRef.current([id,...memberIds]),{zoom:m.getZoom()??zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(latest.current.spots,latest.current.selected,latest.current.weights)),snap:1,minZoom:6});
     const center=current.fromDivPixelToLatLng(new google.maps.Point(next.x,next.y))!;
     // detail is 0 when a keyboard or a screen reader activated the button.
     focusAfterZoom.current=event.detail===0?id:null;zooming.current=true;positioned.current=true;
@@ -154,8 +154,8 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
     created.pin.element.addEventListener('dblclick',event=>{event.stopPropagation();event.preventDefault()});
     counts.current.set(id,entry=created);
    }else{entry.activate=activate;entry.pin.setPosition({lat:s.lat,lng:s.lng})}
-   const plus=entry.pin.element;plus.removeAttribute('title');plus.setAttribute('aria-label',countLabel(count,s.name));
-   plus.style.width=`${countWidth(count)}px`;plus.style.transform=`translate(${countOffset(flagWidths.get(id)!)}px,-50%)`;plus.style.zIndex=s.id===selected?.id?'999':'0';
+   const plus=entry.pin.element;plus.dataset.countFor=id;plus.removeAttribute('title');plus.setAttribute('aria-label',countLabel(count,s.name));
+   plus.style.width=`${countWidth(count)}px`;plus.style.transform=`translate(${countOffset(itemById.get(id)!.flagWidth,itemById.get(id)!.ring)}px,-50%)`;plus.style.zIndex=s.id===selected?.id?'999':'0';
    const tab=document.createElement('span');tab.textContent='+'+count;plus.replaceChildren(tab);
    if(button.isConnected&&plus.isConnected&&button.nextElementSibling!==plus)button.after(plus);
   }

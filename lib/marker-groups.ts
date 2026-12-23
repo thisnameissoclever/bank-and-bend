@@ -1,6 +1,6 @@
 // Screen-space grouping for map markers, shared by the Leaflet and Google maps. No DOM here.
 // Items arrive in list order, so the spot the list ranks first is the one a group shows.
-export type MarkerItem={id:string;x:number;y:number;flagWidth:number;paid:boolean;flag?:string};
+export type MarkerItem={id:string;x:number;y:number;flagWidth:number;paid:boolean;flag?:string;ring?:number};
 export type MarkerGroup={id:string;memberIds:string[]};
 export type Point={x:number;y:number};
 export type Padding={top:number;right:number;bottom:number;left:number};
@@ -91,16 +91,18 @@ export function placePins(marker:Point|null,footprintBoxes:Box[],points:Point[],
 
 export const countWidth=(count:number)=>30+7.5*String(count).length;
 /** Where the +N tab starts, right of the marker's center. It is tucked 12 px under the flag, or under the circle. */
-export const countOffset=(flagWidth:number)=>flagWidth?flagWidth+2:9;
+export const countOffset=(flagWidth:number,ring=0)=>flagWidth?flagWidth+2:9+ring;
+/** How much farther than a plain circle a marker reaches: a selected circle is larger, and an unavailable one has a ring. */
+export const ringReach=(selected:boolean,unavailable:boolean)=>(selected?5:0)+(unavailable?5:0);
 export const countLabel=(count:number,name:string)=>`Zoom in to ${count} more ${count===1?'spot':'spots'} near ${name}`;
 
 /** The boxes a leader draws: its circle, its flag, its badge, and its +N when it has members. */
 export function footprint(item:MarkerItem,members:number):Box[]{
- const {x,y,flagWidth,paid}=item;
+ const {x,y,flagWidth,paid,ring}=item;
  const boxes:Box[]=[{left:x-21,top:y-21,right:x+21,bottom:y+21}];
  if(flagWidth)boxes.push({left:x+14,top:y-12,right:x+14+flagWidth,bottom:y+12});
  // The +N selection area is 44 px tall, so it never takes a neighbor's tap.
- if(members){const left=x+countOffset(flagWidth);boxes.push({left,top:y-22,right:left+countWidth(members),bottom:y+22});}
+ if(members){const left=x+countOffset(flagWidth,ring);boxes.push({left,top:y-22,right:left+countWidth(members),bottom:y+22});}
  if(paid)boxes.push({left:x-26,top:y-26,right:x-7,bottom:y-7});
  return boxes;
 }
@@ -136,7 +138,7 @@ export type GroupContext={zoom:number;selectedId:string|null;sort:string;weights
 export function createGrouper(){
  let last='',groups:MarkerGroup[]=[];
  return (items:MarkerItem[],context:GroupContext):MarkerGroup[]=>{
-  const next=JSON.stringify([context.zoom,context.selectedId,context.sort,context.weights,context.filters,items.map(i=>`${i.id}:${i.flag??''}:${i.flagWidth}:${Number(i.paid)}`).sort()]);
+  const next=JSON.stringify([context.zoom,context.selectedId,context.sort,context.weights,context.filters,items.map(i=>`${i.id}:${i.flag??''}:${i.flagWidth}:${Number(i.paid)}:${i.ring??0}`).sort()]);
   if(next!==last){last=next;groups=groupMarkers(items,{selectedId:context.selectedId,zoom:context.zoom});}
   return groups;
  };

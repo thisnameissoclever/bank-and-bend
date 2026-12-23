@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {supportedPin,type Spot} from '../lib/model.ts';
-import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,fitAccess,groupView,placePins,pinsShown,PIN_ZOOM,SPLIT_ZOOM,NARROW_MAP,isCut,isInView,oncePerFrame,type Box,type MarkerItem} from '../lib/marker-groups.ts';
+import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,fitAccess,groupView,placePins,pinsShown,PIN_ZOOM,SPLIT_ZOOM,NARROW_MAP,isCut,isInView,oncePerFrame,countOffset,ringReach,type Box,type MarkerItem} from '../lib/marker-groups.ts';
 
 const item=(id:string,x:number,y=0,extra:Partial<MarkerItem>={}):MarkerItem=>({id,x,y,flagWidth:0,paid:false,...extra});
 const leaders=(groups:{id:string}[])=>groups.map(g=>g.id);
@@ -348,4 +348,18 @@ test('checks asked for many times before a frame run once, and can run again on 
  ask();ask();ask();assert.equal(frames.length,1);assert.equal(runs,0);
  frames.shift()!();assert.equal(runs,1);
  ask();assert.equal(frames.length,1);frames.shift()!();assert.equal(runs,2);
+});
+
+test('a count starts clear of a selected circle and an unavailable ring',()=>{
+ assert.equal(countOffset(0),9);
+ assert.equal(countOffset(0,ringReach(false,true)),14);
+ assert.equal(countOffset(0,ringReach(true,true)),19);
+ // A tag already carries the count past the ring.
+ assert.equal(countOffset(40,ringReach(true,true)),42);
+ const plain=footprint(item('a',0,0),2),ringed=footprint(item('a',0,0,{ring:5}),2);
+ assert.equal(ringed[1].left-plain[1].left,5);
+});
+test('reduced motion leaves map markers without transitions, so a move can be measured at once',()=>{
+ const css=readFileSync(new URL('../app/globals.css',import.meta.url),'utf8');
+ assert.match(css,/prefers-reduced-motion:reduce\)\{[^{}]*\.map-view \*:not\(\.leaflet-proxy\)\{transition:none!important\}/);
 });

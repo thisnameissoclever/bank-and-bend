@@ -2,7 +2,7 @@
 title: Stocking view
 type: reference
 created: 2026-11-03
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - code: lib/stocking-view.ts
   - code: app/StockingView.tsx
@@ -26,7 +26,7 @@ A passed plan counts as a delivery on its window's last day, under the condition
 
 Both tabs group map markers that would overlap at the current zoom. The spot the list ranks first leads its group and keeps its own score and flag; a selected spot always leads. A `+N` button after the flag counts the other spots. They leave the map and the tab order, and the list still shows each one. `lib/marker-groups.ts` holds the rules for both map providers.
 
-“Fit all visible spots” and `+N` choose the closest zoom step at which every spot is on the map and every drawn marker, with its flag, badge, and `+N`, is inside it and clear of the top controls, the active-filter bar, the map key, the map tools, the zoom buttons, the scale bar, and the attribution. From 761 px up, the side detail panel takes its width from the map, so the whole map and its controls, scale bar, attribution, and imagery note stay beside it. From 761 to 1000 px, the list also steps aside while the panel is open, and returns where it was when the panel closes. A `+N` count or stocking tag that the map’s edge would cut is hidden, so none reads as a smaller number. A map under 260 px wide hides the key and the scale bar, and the Map and Satellite buttons stack under 160 px. The phone's detail sheet does not count. Each zoom is tried centered first, then shifted just enough to clear those controls. When no view qualifies, the map uses a plain bounds fit, and a map under 260 px wide then shows the selected marker, or else the one that stands for the most spots, centering the score of a marker too wide to fit. The Google map uses whole zooms.
+“Fit all visible spots” and `+N` choose the closest zoom step at which every spot is on the map and every drawn marker, with its flag, badge, and `+N`, is inside it and clear of the top controls, the active-filter bar, the map key, the map tools, the zoom buttons, the scale bar, and the attribution, and the imagery note. From 761 px up, the side detail panel takes its width from the map, so the whole map and its controls, scale bar, attribution, and imagery note stay beside it. From 761 to 1100 px, the list also steps aside while the panel is open, and returns where it was when the panel closes. When the map’s edge would cut a marker’s `+N` count or stocking tag, both are hidden, so neither reads as a smaller number or stands alone. A selected or unavailable marker starts its count farther out, clear of its larger circle or dashed ring. A map under 260 px wide hides the key and the scale bar, and the Map and Satellite buttons stack under 160 px. The phone's detail sheet does not count. Each zoom is tried centered first, then shifted just enough to clear those controls. When no view qualifies, the map uses a plain bounds fit, and a map under 260 px wide then shows the selected marker, or else the one that stands for the most spots, centering the score of a marker too wide to fit. The Google map uses whole zooms.
 
 `+N` fits its group up to zoom 15. When that would not zoom in, the map zooms in two levels around the leader, up to 18. From zoom 18, overlapping spots are drawn ungrouped.
 

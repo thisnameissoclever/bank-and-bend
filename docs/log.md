@@ -126,3 +126,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): from 761 px up the map sits beside the panel, Inspect hides the panel up to 1120 px, a day filter shows only deliveries within it, and a confirmed range counts from its first day.
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): the list steps aside for the panel from 761 to 1000 px, cut counts are hidden, the key names the symbols in view, and stocking cards read “Next planned” and name the previous fish.
+
+## 2026-12-23: counts and tags after a move
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): a marker’s count and tag hide together at the map’s edge, fits keep clear of the imagery note, and the list steps aside for the panel up to 1100 px.

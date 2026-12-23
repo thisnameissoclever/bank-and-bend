@@ -7,11 +7,13 @@ import {Spot,Journal,REGION_CENTER,overall,color,scoreInk,recordFor,availability
 import type {LocationFix} from '../lib/location-watch';
 import {satelliteLayer} from '../lib/satellite-layer';
 import {MAP_STATE_KEY,readMapState,mergeMapState,shouldCenterSelection,type MapState} from '../lib/map-state';
-import {createGrouper,countLabel,countOffset,countWidth,fitAccess,fitMarkers,footprint,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
+import {createGrouper,countLabel,countOffset,countWidth,ringReach,fitAccess,fitMarkers,footprint,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
 import {createFlagMeasure,keySymbols,mapObstacles,settleMarkers} from './FishingMap';
 export default function FishingMap({origin,spots,selected,onSelect,layer,action,journal,weights,initialView,stocking,stockingDay,sortChoice,filterChoice}:{origin:LocationFix|null;spots:Spot[];selected:Spot|null;onSelect:(id:string)=>void;layer:'map'|'satellite';action:{type:string;nonce:number};journal:Journal;weights:ScoreWeights;initialView?:MapState;stocking?:StockingOptions;stockingDay?:string;sortChoice:string;filterChoice:string}){
  const el=useRef<HTMLDivElement>(null),map=useRef<Leaflet.Map|null>(null),lib=useRef<typeof Leaflet|null>(null),markers=useRef<Leaflet.LayerGroup|null>(null),pins=useRef<Leaflet.LayerGroup|null>(null),tiles=useRef<Leaflet.GridLayer|null>(null),callback=useRef(onSelect),originMarker=useRef<Leaflet.Marker|null>(null),accuracyCircle=useRef<Leaflet.Circle|null>(null),initialLocationCentered=useRef(false);
  const savedView=useRef<MapState>({}),lastSelection=useRef<string|null|undefined>(undefined),selectedRef=useRef(selected);selectedRef.current=selected;
+ const latest=useRef({spots,selected,weights});
+ useEffect(()=>{latest.current={spots,selected,weights}});
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[fallback,setFallback]=useState(false),[loading,setLoading]=useState(false);callback.current=onSelect;
  const grouper=useRef(createGrouper()),flags=useRef(createFlagMeasure()),drawn=useRef(''),zooming=useRef(false),counting=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{});
  // World pixels at a zoom, unrounded, so the grouping a fit predicts is the grouping drawn.
@@ -76,11 +78,11 @@ L.DomEvent.on(m.getContainer(),'touchend touchcancel',interrupted);L.control.zoo
  draw.current=()=>{
   const m=map.current,L=lib.current,group=markers.current;if(!ready||!m||!L||!group)return;
   const entries=new Map(spots.map(s=>[s.id,{s,v:overall(s,weights),visited:recordFor(s,journal).visited,stock:stocking&&stockingDay?stockingMarker(s.stocking,stocking,stockingDay):null}] as const));
-  itemsRef.current=ids=>(ids?ids.map(id=>entries.get(id)!):[...entries.values()]).map(({s,stock})=>{const p=m.project([s.lat,s.lng],m.getZoom());return {id:s.id,x:p.x,y:p.y,flag:stock?.flag,flagWidth:stock?flags.current.width(m.getContainer(),stock):0,paid:!!s.paidFishing}});
+  itemsRef.current=ids=>(ids?ids.map(id=>entries.get(id)!):[...entries.values()]).map(({s,stock})=>{const p=m.project([s.lat,s.lng],m.getZoom());return {id:s.id,x:p.x,y:p.y,flag:stock?.flag,flagWidth:stock?flags.current.width(m.getContainer(),stock,s.id===selected?.id):0,paid:!!s.paidFishing,ring:ringReach(s.id===selected?.id,!availabilityFor(s).active)}});
   const items=itemsRef.current();
   groups.current=grouper.current(items,{zoom:m.getZoom(),selectedId:selected?.id??null,sort:sortChoice,weights:JSON.stringify(weights),filters:filterChoice});
-  const flagWidths=new Map(items.map(i=>[i.id,i.flagWidth]));
-  const views=groups.current.map(({id,memberIds})=>{const {s,v,visited,stock}=entries.get(id)!;return {id,memberIds,name:s.name,point:[s.lat,s.lng] as [number,number],flagWidth:flagWidths.get(id)!,selected:s.id===selected?.id,
+  const itemById=new Map(items.map(i=>[i.id,i]));
+  const views=groups.current.map(({id,memberIds})=>{const {s,v,visited,stock}=entries.get(id)!;return {id,memberIds,name:s.name,point:[s.lat,s.lng] as [number,number],flagWidth:itemById.get(id)!.flagWidth,ring:itemById.get(id)!.ring,selected:s.id===selected?.id,
    className:'fit-marker '+(stocking?'has-stocking ':'')+(s.id===selected?.id?'is-selected':'')+(!availabilityFor(s).active?' inactive-marker':'')+(v===null?' no-score':''),
    html:`<span style="--score:${color(v)};color:${scoreInk(v)}">${formatScore(v)}${visited?'<i>✓</i>':''}</span>${s.paidFishing?'<b class="paid-marker" aria-hidden="true">$</b>':''}${stock?'<b class="stocking-flag'+(stock.assumed?' assumed':'')+'">'+stock.flag+'</b>':''}`,
    title:s.name+(s.paidFishing?", paid fishing":"")+(!availabilityFor(s).active?' (unavailable)':'')+', fit '+(v??'unknown')+' out of 10'+(stock?', '+stock.label:'')}});
@@ -94,12 +96,12 @@ L.DomEvent.on(m.getContainer(),'touchend touchcancel',interrupted);L.control.zoo
    marker.getElement()!.dataset.spot=view.id;
    const count=view.memberIds.length;if(!count)continue;
    // A separate marker, because a button cannot sit inside the leader's button.
-   const button=document.createElement('button');button.type='button';button.className='group-count';button.setAttribute('aria-label',countLabel(count,view.name));
+   const button=document.createElement('button');button.type='button';button.className='group-count';button.dataset.countFor=view.id;button.setAttribute('aria-label',countLabel(count,view.name));
    const tab=document.createElement('span');tab.textContent='+'+count;button.appendChild(tab);
    button.addEventListener('click',event=>{
     event.stopPropagation();if(zooming.current)return;
     const size=m.getSize();
-    const next=groupView(itemsRef.current([view.id,...view.memberIds]),{zoom:m.getZoom(),width:size.x,height:size.y,obstacles:mapObstacles(m.getContainer(),keySymbols(spots,null,weights)),snap:.5,minZoom:m.getMinZoom()});
+    const next=groupView(itemsRef.current([view.id,...view.memberIds]),{zoom:m.getZoom(),width:size.x,height:size.y,obstacles:mapObstacles(m.getContainer(),keySymbols(latest.current.spots,latest.current.selected,latest.current.weights)),snap:.5,minZoom:m.getMinZoom()});
     // detail is 0 when a keyboard or a screen reader activated the button.
     focusAfterZoom.current=event.detail===0?view.id:null;zooming.current=true;
     // The second tap of a double tap lands on a marker sliding past, so markers wait for the zoom to end.
@@ -107,7 +109,7 @@ L.DomEvent.on(m.getContainer(),'touchend touchcancel',interrupted);L.control.zoo
     m.setView(m.unproject([next.x,next.y],m.getZoom()),next.zoom);
    });
    button.addEventListener('dblclick',event=>{event.stopPropagation();event.preventDefault()});
-   L.marker(view.point,{icon:L.divIcon({className:'group-count-marker',html:button,iconSize:[countWidth(count),44],iconAnchor:[-countOffset(view.flagWidth),22]}),keyboard:false,zIndexOffset:zIndexOffset-1}).addTo(group);
+   L.marker(view.point,{icon:L.divIcon({className:'group-count-marker',html:button,iconSize:[countWidth(count),44],iconAnchor:[-countOffset(view.flagWidth,view.ring),22]}),keyboard:false,zIndexOffset:zIndexOffset-1}).addTo(group);
   }
  };
  useEffect(()=>{draw.current();showPins();if(map.current)settleMarkers(map.current.getContainer())},[spots,selected?.id,ready,journal,weights,stocking,stockingDay,sortChoice,filterChoice,fontsLoaded]);
