@@ -6,12 +6,12 @@ import {REGION_CENTER,overall,color,scoreInk,recordFor,availabilityFor,supported
 import {MAP_STATE_KEY,readMapState,mergeMapState,shouldCenterSelection,type MapState} from '../lib/map-state';
 import {stockingMarker} from '../lib/stocking-view';
 import {loadGoogleMaps} from '../lib/google-maps-loader';
-import {createGrouper,countLabel,countOffset,countWidth,fitAccess,fitMarkers,footprint,NARROW_MAP,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
+import {createGrouper,countLabel,countOffset,countWidth,fitAccess,fitMarkers,footprint,NARROW_MAP,oncePerFrame,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
 import {createFlagMeasure,keySymbols,mapObstacles,settleMarkers} from './FishingMap';
 
 type Pin={element:HTMLButtonElement;setPosition:(point:google.maps.LatLngLiteral)=>void;setMap:(map:google.maps.Map|null)=>void;getMap:()=>unknown};
 // OverlayView keeps score badges as accessible buttons without a separate map ID.
-function createPin(map:google.maps.Map,point:google.maps.LatLngLiteral,className:string,title:string,onClick?:(event:MouseEvent)=>void,after?:HTMLElement):Pin{
+function createPin(map:google.maps.Map,point:google.maps.LatLngLiteral,className:string,title:string,onClick?:(event:MouseEvent)=>void,after?:HTMLElement,drawn?:()=>void):Pin{
  class MapPin extends google.maps.OverlayView{
   element=document.createElement('button');
   constructor(private point:google.maps.LatLngLiteral){
@@ -24,8 +24,8 @@ function createPin(map:google.maps.Map,point:google.maps.LatLngLiteral,className
   onAdd(){this.getPanes()?.overlayMouseTarget.appendChild(this.element);this.follow()}
   // A +N button sits right after its leader, so it is next in the tab order.
   follow(){if(after?.isConnected&&this.element.isConnected&&after.nextElementSibling!==this.element)after.after(this.element)}
-  draw(){this.follow();const p=this.getProjection()?.fromLatLngToDivPixel(new google.maps.LatLng(this.point));if(p){this.element.style.left=`${p.x}px`;this.element.style.top=`${p.y}px`;}}
-  onRemove(){this.element.remove()}
+  draw(){this.follow();const p=this.getProjection()?.fromLatLngToDivPixel(new google.maps.LatLng(this.point));if(p){this.element.style.left=`${p.x}px`;this.element.style.top=`${p.y}px`;}drawn?.()}
+  onRemove(){this.element.remove();drawn?.()}
   setPosition(point:google.maps.LatLngLiteral){this.point=point;this.draw()}
  }
  return new MapPin(point);
@@ -43,7 +43,8 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
  // resize observer, which runs before the next paint, so the map moves once.
  const size=useRef(''),waiting=useRef<(()=>void)[]>([]),sizeOf=(element:HTMLElement)=>element.clientWidth+'x'+element.clientHeight;
  const onceSized=(move:()=>void)=>{if(el.current&&sizeOf(el.current)!==size.current)waiting.current.push(move);else move()};
- const settleSoon=()=>{requestAnimationFrame(()=>{if(el.current)settleMarkers(el.current)})};
+ // Google draws new overlays later than the change that made them, so each draw asks for the check too.
+ const [settleSoon]=useState(()=>oncePerFrame(()=>{if(el.current)settleMarkers(el.current)},frame=>requestAnimationFrame(frame)));
  // Shows the selected spot's pins from zoom 12, and moves any that would cover its marker or each other.
  const showPins=()=>{
   const m=map.current,spot=latest.current.selected;if(!m)return;const show=pinsShown(m.getZoom()??0);
@@ -121,7 +122,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    const {s,score,visited,stock}=entries.get(id)!;
    const name=`${s.name}${s.paidFishing?', paid fishing':''}${availabilityFor(s).active?'':' (unavailable)'}, fit ${formatScore(score)} out of 10${stock?', '+stock.label:''}`;
    let pin=markers.current.get(s.id);
-   if(!pin){pin=createPin(m,{lat:s.lat,lng:s.lng},'fit-marker',name,()=>{if(!counting.current)callback.current(s.id)});markers.current.set(s.id,pin)}
+   if(!pin){pin=createPin(m,{lat:s.lat,lng:s.lng},'fit-marker',name,()=>{if(!counting.current)callback.current(s.id)},undefined,settleSoon);markers.current.set(s.id,pin)}
    else{if(!pin.getMap())pin.setMap(m);pin.setPosition({lat:s.lat,lng:s.lng})}
    const button=pin.element;button.title=name;button.setAttribute('aria-label',name);button.setAttribute('aria-pressed',String(s.id===selected?.id));
    button.className='google-pin fit-marker'+(stocking?' has-stocking':'')+(s.id===selected?.id?' is-selected':'')+(!availabilityFor(s).active?' inactive-marker':'')+(score===null?' no-score':'');
@@ -149,7 +150,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    let entry=counts.current.get(id);
    if(!entry){
     const created={activate} as {pin:Pin;activate:(event:MouseEvent)=>void};
-    created.pin=createPin(m,{lat:s.lat,lng:s.lng},'group-count','',event=>created.activate(event),button);
+    created.pin=createPin(m,{lat:s.lat,lng:s.lng},'group-count','',event=>created.activate(event),button,settleSoon);
     created.pin.element.addEventListener('dblclick',event=>{event.stopPropagation();event.preventDefault()});
     counts.current.set(id,entry=created);
    }else{entry.activate=activate;entry.pin.setPosition({lat:s.lat,lng:s.lng})}
@@ -166,7 +167,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   if(!selected){lastSelection.current=null;return;}
   for(const [kind,point]of [['P',supportedPin(selected,'parking')],['F',supportedPin(selected,'fishing')]] as const){
    if(!point)continue;const title=(kind==='P'?'Parking: ':'Fishing access: ')+point.label;
-   const pin=createPin(m,point,'access-pin '+(kind==='P'?'parking':'fishing'),title);pin.element.style.zIndex='1200';
+   const pin=createPin(m,point,'access-pin '+(kind==='P'?'parking':'fishing'),title,undefined,undefined,settleSoon);pin.element.style.zIndex='1200';
    const badge=document.createElement('b');badge.textContent=kind;pin.element.appendChild(badge);pins.current.push({pin,point:{lat:point.lat,lng:point.lng}});
   }
   showPins();

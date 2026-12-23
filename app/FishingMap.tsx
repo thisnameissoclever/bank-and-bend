@@ -4,6 +4,7 @@ import type {ComponentProps} from 'react';
 import type LeafletMap from './LeafletFishingMap';
 import {MAP_STATE_KEY,readMapState,type MapState} from '../lib/map-state';
 import {GOOGLE_AUTH_FAILURE} from '../lib/google-maps-loader';
+import {isCut,isInView} from '../lib/marker-groups';
 import {availabilityFor,overall,supportedPin,type Spot,type ScoreWeights} from '../lib/model';
 const LeafletFishingMap=lazy(()=>import('./LeafletFishingMap'));
 const GoogleFishingMap=lazy(()=>import('./GoogleFishingMap'));
@@ -40,8 +41,10 @@ export function keySymbols(spots:Spot[],selected:Spot|null,weights:ScoreWeights)
  */
 export function settleMarkers(container:HTMLElement){
  const area=container.getBoundingClientRect(),boxes=(selector:string)=>[...container.querySelectorAll<HTMLElement>(selector)].map(element=>({element,box:element.getBoundingClientRect()}));
- for(const {element,box} of boxes('.group-count>span, .stocking-flag'))element.style.visibility=box.left<area.left-.5||box.right>area.right+.5||box.top<area.top-.5||box.bottom>area.bottom+.5?'hidden':'';
- const inView=(selector:string)=>boxes(selector).some(({box})=>box.right>area.left&&box.left<area.right&&box.bottom>area.top&&box.top<area.bottom);
+ // A cut count hides its whole button, so it takes no tap or Tab. A hidden element still measures, so it returns.
+ for(const {element,box} of boxes('.group-count>span'))element.parentElement!.style.visibility=isCut(box,area)?'hidden':'';
+ for(const {element,box} of boxes('.stocking-flag'))element.style.visibility=isCut(box,area)?'hidden':'';
+ const inView=(selector:string)=>boxes(selector).some(({box})=>isInView(box,area));
  showKeyRows(container.closest('.map-view'),{pins:inView('.access-pin'),unavailable:inView('.inactive-marker'),noScore:inView('.no-score')});
 }
 /** The boxes drawn over the map. `expected` opens the key rows the next view will need, so the fit clears the whole key. */

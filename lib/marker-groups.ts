@@ -7,6 +7,15 @@ export type Padding={top:number;right:number;bottom:number;left:number};
 export type Box={left:number;top:number;right:number;bottom:number};
 export type FitView={zoom:number;x:number;y:number};
 
+/** Whether the map's edge cuts any of a drawn box, so a count or tag in it could read as something else. */
+export const isCut=(box:Box,area:Box)=>box.left<area.left-.5||box.right>area.right+.5||box.top<area.top-.5||box.bottom>area.bottom+.5;
+/** Whether any of a drawn box is inside the map. */
+export const isInView=(box:Box,area:Box)=>box.right>area.left&&box.left<area.right&&box.bottom>area.top&&box.top<area.bottom;
+/** Calls run once on the next frame, however many times it is asked for before then. */
+export function oncePerFrame(run:()=>void,schedule:(frame:()=>void)=>void):()=>void{
+ let waiting=false;
+ return ()=>{if(waiting)return;waiting=true;schedule(()=>{waiting=false;run()})};
+}
 /** From this zoom on, spots that still overlap are drawn ungrouped, so a +N always leads somewhere. */
 export const SPLIT_ZOOM=18;
 /** The closest zoom a fit of a group's spots chooses. */

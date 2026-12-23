@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {supportedPin,type Spot} from '../lib/model.ts';
-import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,fitAccess,groupView,placePins,pinsShown,PIN_ZOOM,SPLIT_ZOOM,NARROW_MAP,type Box,type MarkerItem} from '../lib/marker-groups.ts';
+import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,fitAccess,groupView,placePins,pinsShown,PIN_ZOOM,SPLIT_ZOOM,NARROW_MAP,isCut,isInView,oncePerFrame,type Box,type MarkerItem} from '../lib/marker-groups.ts';
 
 const item=(id:string,x:number,y=0,extra:Partial<MarkerItem>={}):MarkerItem=>({id,x,y,flagWidth:0,paid:false,...extra});
 const leaders=(groups:{id:string}[])=>groups.map(g=>g.id);
@@ -334,4 +334,18 @@ test('a new flag text of the same width, or new filters or stocking options, reg
 test('the style sheet hides the key and scale bar under the same width the fit treats as narrow',()=>{
  const css=readFileSync(new URL('../app/globals.css',import.meta.url),'utf8');
  assert.ok(css.includes(`@container (max-width:${NARROW_MAP-1}px){.map-legend,.leaflet-control-scale{display:none}`));
+});
+test('a count the map edge cuts by any side is cut, and one wholly inside is not',()=>{
+ const area=box(100,100,400,300);
+ assert.equal(isCut(box(100,100,400,300),area),false);
+ assert.equal(isCut(box(99.7,150,130,170),area),false,'a fraction of a pixel is rounding');
+ for(const cut of [box(98,150,130,170),box(380,150,402,170),box(150,98,170,120),box(150,290,170,302),box(500,150,540,170)])assert.equal(isCut(cut,area),true,JSON.stringify(cut));
+ assert.equal(isInView(box(98,150,130,170),area),true);assert.equal(isInView(box(400,150,440,170),area),false);
+});
+test('checks asked for many times before a frame run once, and can run again on a later frame',()=>{
+ const frames:(()=>void)[]=[];let runs=0;
+ const ask=oncePerFrame(()=>{runs++},frame=>frames.push(frame));
+ ask();ask();ask();assert.equal(frames.length,1);assert.equal(runs,0);
+ frames.shift()!();assert.equal(runs,1);
+ ask();assert.equal(frames.length,1);frames.shift()!();assert.equal(runs,2);
 });
