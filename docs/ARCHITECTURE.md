@@ -18,6 +18,7 @@ sources:
   - code: app/api/scoring
   - code: app/api/me
   - code: lib/preferences.ts
+  - code: app/FishingFinder.tsx
   - code: scripts/availability-maintenance.ts
 verified_at: 8c7b4f2
 ---

@@ -294,7 +294,7 @@ export function stockingPublishesPlans(review:StockingReview,sources:Source[]=[]
  return review.sourceIds.some(id=>{const source=sources.find(item=>item.id===id);return !!source&&stockingIsPlanSource(source);});
 }
 const waterKey=(spot:Spot)=>spot.state+'|'+(spot.stocking?.waterbody??'').trim().toLowerCase();
-/** The display context for one access. Accesses on the same water share their sources and plans, so they agree on Next planned. */
+/** Check all accesses on the same water for evidence of a plan feed. Each access shows its own upcoming plans. */
 export function stockingWaterContext(spots:Spot[],spot:Spot):StockingDisplayContext{
  const key=waterKey(spot);
  const planSource=spots.some(other=>other.stocking&&waterKey(other)===key&&stockingPublishesPlans(other.stocking,other.sources));

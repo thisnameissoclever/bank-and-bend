@@ -10,6 +10,10 @@ sources:
   - code: lib/stocking.ts
   - code: lib/stocking-view.ts
   - code: lib/stocking-display.ts
+  - code: lib/corpus.ts
+  - code: lib/public-research.ts
+  - code: app/api/corpus/route.ts
+  - code: app/FishingFinder.tsx
 verified_at: 7bc210a
 ---
 
@@ -253,7 +257,7 @@ Each event:
 
 Catchable fish is the default filter, so an event no rule places is hidden until the visitor selects Unknown size. Keep the agency's size label in `size` or `lifeStage`. When a report confirms a scheduled week without giving a size, `size` may repeat the schedule's label followed by `as scheduled`, and the note says the report gives no size.
 
-Give every access on one water the same events. Quantities describe the waterbody delivery, so never add them across accesses. The detail panel decides Next planned for the whole water from the plans and sources of all its accesses.
+Give every access on one water the same events. Quantities describe the waterbody delivery, so never add them across accesses. `stockingDisplay` uses the selected access's own plan events for Next planned. `stockingWaterContext` checks for a stored plan or cited plan source across accesses on the same water to choose the message when the selected access has no upcoming or running plan. [`stockingDisplay` and `stockingWaterContext`](../lib/stocking-display.ts)
 
 ## Water quality
 

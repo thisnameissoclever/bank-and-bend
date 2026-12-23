@@ -6,6 +6,7 @@ updated: 2026-12-22
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
+  - code: lib/stocking-display.ts
   - code: scripts/research-sources.py
   - code: lib/water-check.ts
   - code: scripts/check-water-levels.ts

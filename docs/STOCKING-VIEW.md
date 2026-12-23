@@ -6,9 +6,14 @@ updated: 2026-12-23
 sources:
   - code: lib/stocking-view.ts
   - code: app/StockingView.tsx
+  - code: lib/stocking-display.ts
   - code: lib/marker-groups.ts
+  - code: lib/map-overlay.ts
+  - code: app/FishingFinder.tsx
+  - code: app/FishingMap.tsx
   - code: app/LeafletFishingMap.tsx
   - code: app/GoogleFishingMap.tsx
+  - code: app/globals.css
 verified_at: 698e6cb
 ---
 

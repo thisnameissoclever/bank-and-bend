@@ -152,7 +152,7 @@
       },
       {
         "accessId": "offut-lake-resort",
-        "sourceId": "offutt-lake-plants",
+        "sourceId": "paid-lake-stocking",
         "previousCheckedAt": "2026-12-03",
         "checkedAt": "2026-12-21"
       },
@@ -350,7 +350,7 @@
       },
       {
         "accessId": "offutt-lake-wdfw-public-ramp-bank",
-        "sourceId": "offutt-lake-plants",
+        "sourceId": "paid-lake-stocking",
         "previousCheckedAt": "2026-12-03",
         "checkedAt": "2026-12-21"
       },
@@ -446,7 +446,7 @@
       "Ward Lake": 2
     },
     "confirmedSizesSetFromSchedule": 6,
-    "reviewDatesUpdated": 24,
+    "reviewDatesUpdated": 18,
     "availabilityProposals": [
       {
         "file": "data/availability-proposals-2026-12-21.json",
@@ -492,14 +492,13 @@
         "agency to stocking schedule": 12,
         "agency to stocking plan": 1
       },
-      "idRenamed": {
-        "from": "paid-lake-stocking",
-        "to": "offutt-lake-plants",
+      "offuttSourceRetained": {
+        "id": "paid-lake-stocking",
         "accessIds": [
           "offut-lake-resort",
           "offutt-lake-wdfw-public-ramp-bank"
         ],
-        "reason": "Black Lake used the same ID, paid-lake-stocking, for a statewide query of waters named Black. That record stays on the five Black Lake accesses, retitled \"WDFW fish plant records: waters named Black (statewide)\", because data/research-refresh-2026-12-12.json cites it. The Black Lake review and events cite black-launch-plants, the Thurston County query."
+        "reason": "Source IDs are local to each access. The two Offutt Lake accesses keep the ID for the Offutt Lake query, and the five Black Lake accesses keep it for the statewide query. The Black Lake stocking reviews and events cite black-launch-plants, the Thurston County query."
       },
       "duplicatePlanRecordsMerged": [
         {
@@ -527,7 +526,7 @@
       "dashTitlesReplaced": 88,
       "kindsConfirmed": "The 12 ODFW Willamette Zone fishing report records point to a page whose weekly table lists planned stocking by week (the week of December 21, 2026 on December 21) and which says trout stocking is scheduled from December through March. The Deep Lake record points to the annual plan. All 13 kinds stay. The reread confirmed only the kind. Each record's description summarizes the dated snapshot behind its checkedAt, so the dates stay.",
       "sourceDatesUpdated": 35,
-      "sourceDateRule": "checkedAt moved to 2026-12-21 only on records whose URL was retrieved that day: the annual plan, nine water-specific fish plant queries, and the archived April 23 and June 11 ODFW reports. The count covers records that also exist on main; offutt-lake-plants and the new plan records carry the same date.",
+      "sourceDateRule": "checkedAt moved to 2026-12-21 only on records whose URL was retrieved that day: the annual plan, nine water-specific fish plant queries, and the archived April 23 and June 11 ODFW reports. The count excludes the two Offutt Lake paid-lake-stocking records and the new plan records, which also carry the December 21 reading date.",
       "existingPlanRecordsUpdated": [
         {
           "id": "black-launch-plan",
@@ -553,7 +552,7 @@
       "existingPlanRecordsRule": "Each of these accesses had one plan record on main. It now carries the current title, kind stocking plan, checkedAt 2026-12-21, and this water's allocations, and the new plan rows cite it."
     },
     "publication": "Not published. The changes are on a branch with the Stocking display change.",
-    "reviewDateRule": "The 18 Thurston accesses swept against the annual plan and the fish plant data, and the 6 Oregon accesses whose confirmed April 13 week changed from the reread April 23 report, have stocking checkedAt 2026-12-21 and nextReviewAt 2026-12-28.",
+    "reviewDateRule": "The 18 Thurston accesses swept against the annual plan and the fish plant data have stocking checkedAt 2026-12-21 and nextReviewAt 2026-12-28. The archived April 23 report was reread on December 21 to correct six Oregon event sizes. A full stocking source review was outside that correction's scope, so those six accesses keep stocking checkedAt 2026-12-16 and nextReviewAt 2026-12-24. They were not due on December 21.",
     "reviewBacklog": {
       "command": "node --experimental-strip-types scripts/check-review-backlog.ts --kinds stocking",
       "ranAt": "2026-12-21",
@@ -612,7 +611,12 @@
         "rowland-lake-south-highway-bank",
         "timber-linn-lake-north-bank"
       ],
-      "note": "The remaining records were outside this update's scope. The overdue-spot audit of December 21 and 22 reviewed them. The full check without --kinds also exited 1, listing 362 due and 16 undated availability records, 240 old status summaries, 97 due water-quality records, and 145 unapplied proposal records."
+      "note": "The overdue-spot audit of December 21 and 22 reviewed the other 36 records. The full check without --kinds also exited 1, listing 362 due and 16 undated availability records, 240 old status summaries, 97 due water-quality records, and 145 unapplied proposal records.",
+      "completionCheck": {
+        "command": "node --experimental-strip-types scripts/check-review-backlog.ts --kinds stocking,proposals",
+        "requiredExitCode": 0,
+        "when": "After publishing the corpus and applying the four pending availability records in data/availability-proposals-2026-12-25.json."
+      }
     },
     "visitorWording": {
       "fieldsRewritten": 158,
@@ -1350,8 +1354,8 @@
       ],
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
-      "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-28",
+      "updatedCheckedAt": "2026-12-16",
+      "updatedNextReviewAt": "2026-12-24",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\"."
@@ -1365,8 +1369,8 @@
       ],
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
-      "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-28",
+      "updatedCheckedAt": "2026-12-16",
+      "updatedNextReviewAt": "2026-12-24",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\"."
@@ -1379,8 +1383,8 @@
       ],
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
-      "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-28",
+      "updatedCheckedAt": "2026-12-16",
+      "updatedNextReviewAt": "2026-12-24",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\"."
@@ -1394,8 +1398,8 @@
       ],
       "status": "confirmed-record",
       "previousCheckedAt": "2026-12-16",
-      "updatedCheckedAt": "2026-12-21",
-      "updatedNextReviewAt": "2026-12-28",
+      "updatedCheckedAt": "2026-12-16",
+      "updatedNextReviewAt": "2026-12-24",
       "proposedUpdate": false,
       "hasScheduledPlans": true,
       "outcome": "The April 23 ODFW Northwest report says the water received a second stocking the week of April 13 and gives no size. The stored note already gave the schedule's legal-size label, so the confirmed week now has size \"legal-size, as scheduled\"."

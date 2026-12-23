@@ -8,6 +8,9 @@ sources:
   - code: lib/seasonality.ts
   - code: lib/score-definitions.ts
   - code: lib/travel.ts
+  - code: lib/corpus.ts
+  - code: app/FishingFinder.tsx
+  - code: app/ScoringSettingsPanel.tsx
 verified_at: c5b0006
 ---
 
@@ -193,7 +196,7 @@ Travel has no score. `lib/travel.ts` produces the numbers used for the drive fil
 
 ## Maintenance
 
-`lib/score-definitions.ts` supplies the full descriptions and anchors in scoring settings and the structured corpus, and the one-line `summary` of each score on the Scores tab. Keep this document consistent with it. Do not reuse a rating or its explanation as independent evidence. Record changed reasoning, source checks and unresolved questions in each location’s research log.
+`lib/score-definitions.ts` supplies the full descriptions in scoring settings, the descriptions and score anchors in Research, and the short `summary` for each score on the Scores tab. The structured corpus includes all three fields. Keep this document consistent with those definitions. Do not reuse a rating or its explanation as independent evidence. Record changed reasoning, source checks, and unresolved questions in each location’s research log.
 
 ## October 31 score removal
 
