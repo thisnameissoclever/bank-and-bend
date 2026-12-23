@@ -26,7 +26,7 @@ test('a marker’s tag and count hide together when the map’s edge cuts either
 
 test('a sidebar covering the score hides its tag and count until the sidebar closes',()=>{
  const original=globalThis.getComputedStyle;
- globalThis.getComputedStyle=(()=>({visibility:'visible',display:'block'})) as typeof getComputedStyle;
+ globalThis.getComputedStyle=()=>({visibility:'visible',display:'block'} as CSSStyleDeclaration);
  try{
   const item=marker('a',[95,50,130,70],[132,45,170,75]);
   const score=node([70,45,104,79],{parentElement:{dataset:{spot:'a'}}});
