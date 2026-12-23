@@ -1,19 +1,139 @@
 import React from 'react';
-import { FlatList, Pressable, Text, TextInput, useWindowDimensions, View } from 'react-native';
-import type { Spot, ScoreWeights } from '@bank-and-bend/core/model';
-import { ExploreCard } from './ExploreCard';
-import { Icon, Logo } from './ExploreIcons';
-import { s } from './explore-styles';
+import {FlatList, Pressable, Text, TextInput, useWindowDimensions, View} from 'react-native';
+import type {Spot, ScoreWeights} from '@bank-and-bend/core/model';
+import {ExploreCard} from './ExploreCard';
+import {Icon, Logo} from './ExploreIcons';
+import {s} from './explore-styles';
 
-type HeaderProps = {offline:boolean; count:number; query:string; onQueryChange:(value:string)=>void; sortLabel:string; onSort:()=>void; onFilters?:()=>void; view:'list'|'map'; onViewChange:(v:'list'|'map')=>void};
-export function ExploreHeader({offline,count,query,onQueryChange,sortLabel,onSort,onFilters,view,onViewChange}:HeaderProps) {
- const wide=useWindowDimensions().width>=700;
- return <View style={s.header}><View style={s.brandRow}><View style={s.brand}><Logo/><Text style={s.brandText}>Bank & Bend</Text></View>{offline && <View style={s.offline}><Icon name="offline"/><Text style={s.muted}>Offline</Text></View>}</View>
- <View style={s.titleRow}><Text style={s.title}>Explore</Text><Text style={s.muted}>{count} spots</Text></View>
- <View style={[s.controls,wide && s.controlsWide]}><View style={[s.search,wide && {flex:1}]}><Icon name="search"/><TextInput style={s.input} placeholder="Search spots or fish" placeholderTextColor="#b9cbc0" value={query} onChangeText={onQueryChange} accessibilityLabel="Search spots or fish" /></View><View style={s.actions}><Pressable style={[s.button,!wide && {flex:1}]} onPress={onSort} accessibilityRole="button" accessibilityLabel={`Sort: ${sortLabel}`}><Text style={s.buttonText}>{sortLabel}</Text><Icon name="down" size={14}/></Pressable><Pressable style={[s.button,!wide && {flex:1},!onFilters && {opacity:0.5}]} onPress={onFilters} disabled={!onFilters} accessibilityState={{disabled:!onFilters}} accessibilityRole="button"><Icon name="filter"/><Text style={s.buttonText}>Filters</Text></Pressable><View style={s.toggle}>{(['list','map'] as const).map(v=><Pressable key={v} onPress={()=>onViewChange(v)} accessibilityRole="button" accessibilityState={{selected:view===v}} accessibilityLabel={`${v === 'list' ? 'List' : 'Map'} view`} style={[s.toggleItem,view===v && s.selected]}><Icon name={v} color={view===v ? '#142c20' : '#c3d6c8'}/><Text style={[s.buttonText,view===v && s.selectedText]}>{v==='list'?'List':'Map'}</Text></Pressable>)}</View></View></View></View>;
+type HeaderProps = {
+  offline: boolean;
+  count: number;
+  query: string;
+  onQueryChange: (value: string) => void;
+  sortLabel: string;
+  onSort: () => void;
+  onFilters?: () => void;
+  view: 'list' | 'map';
+  onViewChange: (v: 'list' | 'map') => void;
+};
+export function ExploreHeader({
+  offline,
+  count,
+  query,
+  onQueryChange,
+  sortLabel,
+  onSort,
+  onFilters,
+  view,
+  onViewChange,
+}: HeaderProps) {
+  const wide = useWindowDimensions().width >= 700;
+  return (
+    <View style={s.header}>
+      <View style={s.brandRow}>
+        <View style={s.brand}>
+          <Logo />
+          <Text style={s.brandText}>Bank & Bend</Text>
+        </View>
+        {offline && (
+          <View style={s.offline}>
+            <Icon name="offline" />
+            <Text style={s.muted}>Offline</Text>
+          </View>
+        )}
+      </View>
+      <View style={s.titleRow}>
+        <Text style={s.title}>Explore</Text>
+        <Text style={s.muted}>{count} spots</Text>
+      </View>
+      <View style={[s.controls, wide && s.controlsWide]}>
+        <View style={[s.search, wide && {flex: 1}]}>
+          <Icon name="search" />
+          <TextInput
+            style={s.input}
+            placeholder="Search spots or fish"
+            placeholderTextColor="#b9cbc0"
+            value={query}
+            onChangeText={onQueryChange}
+            accessibilityLabel="Search spots or fish"
+          />
+        </View>
+        <View style={s.actions}>
+          <Pressable
+            style={[s.button, !wide && {flex: 1}]}
+            onPress={onSort}
+            accessibilityRole="button"
+            accessibilityLabel={`Sort: ${sortLabel}`}
+          >
+            <Text style={s.buttonText}>{sortLabel}</Text>
+            <Icon name="down" size={14} />
+          </Pressable>
+          <Pressable
+            style={[s.button, !wide && {flex: 1}, !onFilters && {opacity: 0.5}]}
+            onPress={onFilters}
+            disabled={!onFilters}
+            accessibilityState={{disabled: !onFilters}}
+            accessibilityRole="button"
+          >
+            <Icon name="filter" />
+            <Text style={s.buttonText}>Filters</Text>
+          </Pressable>
+          <View style={s.toggle}>
+            {(['list', 'map'] as const).map((v) => (
+              <Pressable
+                key={v}
+                onPress={() => onViewChange(v)}
+                accessibilityRole="button"
+                accessibilityState={{selected: view === v}}
+                accessibilityLabel={`${v === 'list' ? 'List' : 'Map'} view`}
+                style={[s.toggleItem, view === v && s.selected]}
+              >
+                <Icon name={v} color={view === v ? '#142c20' : '#c3d6c8'} />
+                <Text style={[s.buttonText, view === v && s.selectedText]}>
+                  {v === 'list' ? 'List' : 'Map'}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      </View>
+    </View>
+  );
 }
-export function ExploreList({spots,weights,onSpot}:{spots:Spot[];weights:ScoreWeights;onSpot:(spot:Spot)=>void}) {
- const wide=useWindowDimensions().width>=700;
- const rows:Spot[][]=[]; for(let i=0;i<spots.length;i+=wide?2:1) rows.push(spots.slice(i,i+(wide?2:1)));
- return <FlatList data={rows} keyExtractor={row=>row.map(x=>x.id).join(':')} contentContainerStyle={s.list} renderItem={({item})=><View style={s.row}>{item.map(spot=><ExploreCard key={spot.id} spot={spot} weights={weights} onSpot={onSpot}/>)}{wide && item.length===1 && <View style={{flex:1}}/>}</View>} ListEmptyComponent={<Text style={s.empty}>No spots found.</Text>}/>;
+export function ExploreList({
+  spots,
+  weights,
+  onSpot,
+  travelLabel,
+}: {
+  spots: Spot[];
+  weights: ScoreWeights;
+  onSpot: (spot: Spot) => void;
+  travelLabel?: (spot: Spot) => string;
+}) {
+  const wide = useWindowDimensions().width >= 700;
+  const rows: Spot[][] = [];
+  for (let i = 0; i < spots.length; i += wide ? 2 : 1) rows.push(spots.slice(i, i + (wide ? 2 : 1)));
+  return (
+    <FlatList
+      data={rows}
+      keyExtractor={(row) => row.map((x) => x.id).join(':')}
+      contentContainerStyle={s.list}
+      renderItem={({item}) => (
+        <View style={s.row}>
+          {item.map((spot) => (
+            <ExploreCard
+              key={spot.id}
+              spot={spot}
+              weights={weights}
+              onSpot={onSpot}
+              travelLabel={travelLabel?.(spot)}
+            />
+          ))}
+          {wide && item.length === 1 && <View style={{flex: 1}} />}
+        </View>
+      )}
+      ListEmptyComponent={<Text style={s.empty}>No spots found.</Text>}
+    />
+  );
 }
