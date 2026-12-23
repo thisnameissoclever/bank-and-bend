@@ -91,3 +91,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: mobile account verification
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) explains how the server verifies app access tokens and when it uses a website session.
+
+## 2026-12-23: website accounts
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) describes sign-in, password recovery, public usernames, and removal of an account and its private records.

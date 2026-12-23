@@ -17,6 +17,9 @@ sources:
   - code: scripts/migrate.mjs
   - code: app/api/scoring
   - code: app/api/me
+  - code: app/api/account
+  - code: lib/account-profile.ts
+  - code: lib/account-deletion.ts
   - code: lib/preferences.ts
   - code: scripts/availability-maintenance.ts
 verified_at: 8c7b4f2
@@ -24,7 +27,7 @@ verified_at: 8c7b4f2
 
 # Application architecture
 
-Next.js serves the public map and authenticated APIs on Vercel. Supabase PostgreSQL stores private journals and preferences, shared scoring settings, availability overrides, and the availability audit trail. Supabase Auth verifies Google sign-in. The same-origin OAuth callback exchanges a single-use code using PKCE; protected APIs call getUser before resolving account ownership. The me, availability, and scoring APIs also accept a bearer access token verified by Supabase Auth. An explicit Authorization header takes precedence over cookies and must contain a valid bearer token. No request header may supply a trusted user identity.
+Next.js serves the public map and authenticated APIs on Vercel. Supabase PostgreSQL stores private journals and preferences, shared scoring settings, availability overrides, and the availability audit trail. Supabase Auth verifies sign-ins. The same-origin OAuth callback exchanges a single-use code using PKCE; protected APIs call getUser before resolving account ownership. The me, availability, and scoring APIs also accept a bearer access token verified by Supabase Auth. An explicit Authorization header takes precedence over cookies and must contain a valid bearer token. No request header may supply a trusted user identity.
 
 ## Data boundaries
 
@@ -34,6 +37,16 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 - Web and MCP writes to scoring and availability require the configured owner identity. Authorized deployment operators can apply a checked-in [availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) through the trusted PostgreSQL connection. Availability changes and audit records commit in one transaction after revision checks. Operator writes use `operator:availability-maintenance` as the audit actor.
 - Row-level security is enabled with no public policies. The trusted server connection owns the tables. Never expose its URL or grant browser roles direct table access.
 - Device-local map view, panel dimensions and detail presentation stay local. Cloud preferences contain filters, sorting, map layer and compatible historical preference fields. GPS positions remain in memory.
+
+## Website accounts
+
+The map is open to guests. The site offers Google, Apple, and email with a password. Supabase must have each provider enabled before it can accept that method. The callback exchanges the code for a session and checks the recovery type returned by Supabase. A password reset requires a valid session. Test the confirmation and recovery links in the browser that started each request.
+
+The first request for a profile assigns a three-word username. The server uses the verified account to read or change it at `/api/account/profile`. PostgreSQL enforces uniqueness without regard to case. The response contains the public username only. See [[0005-comments]](adr/0005-comments.md) for its use on comments.
+
+The deletion page at `/account/delete` requires confirmation. The server accepts an empty `DELETE /api/account` request from a verified account. It derives the Auth ID from the session, checks the migration link, and removes the Auth user, the link, and the personal records, preferences, and profile in one database statement. A conflicting identity blocks deletion. Shared availability, scoring defaults, and the audit trail remain.
+
+Before deploying, apply the profile schema, confirm the server database role has the required access, and test deletion with synthetic accounts in an isolated database. When comment or photo storage is added, include it in the deletion process and verify cleanup before publishing those features.
 
 ## Environment
 
