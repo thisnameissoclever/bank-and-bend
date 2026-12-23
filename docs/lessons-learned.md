@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Check mobile designs against the same spot on the website
+
+The first mobile detail design showed overall fit and seasonal prospects alone. At Kress Lake, a fit of 7.3 concealed a privacy score of 4. The review checked spacing and controls without comparing the information an angler could use on the website. Check the same record on both surfaces. Find every score, its reason and contribution, the access and water conditions, and the route to each detail section. Compare the filter choices too. Show how someone reaches any information below the first screen.
+
 ## Keep Windows native build paths short
 
 Gradle could not start an Expo script that existed at a 260-character path. A shorter drive alias still resolved to the long path. The hoisted mobile install in [[ARCHITECTURE]](ARCHITECTURE.md) shortens the actual path. Verify the Android build completes the native configuration step and produces the expected APK.
