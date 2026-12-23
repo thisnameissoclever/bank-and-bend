@@ -108,6 +108,27 @@
       ],
       "reason": "Show a single weekly plan. Keep the two overlapping weeks without a combined count."
     },
+    "subsequentOfficeRowCorrection": {
+      "date": "2026-12-23",
+      "basis": "Reused scheduleComparison.agencyRows and their sourceRequests from this audit. Each office and size count now has its own scheduled event in spots.json. The original notes and source IDs accompany the counts, including rows where ODFW leaves the office blank. The combined count remains unknown for each window.",
+      "accessRecords": 10,
+      "windowsByWaterbody": {
+        "OR | Henry Hagg Lake": [
+          "2027-04-26"
+        ],
+        "OR | Trojan Pond": [
+          "2027-04-19"
+        ],
+        "OR | Sheridan Pond": [
+          "2027-05-03",
+          "2027-05-31"
+        ],
+        "OR | Timothy Lake": [
+          "2027-05-17",
+          "2027-05-31"
+        ]
+      }
+    },
     "plansMatchedToConfirmedDeliveries": {
       "vernonia-lake": {
         "date": "2026-03-30",
