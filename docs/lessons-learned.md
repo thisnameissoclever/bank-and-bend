@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Check the offline catalog inside the Android package
+
+After the catalog grew to 584 spots, Gradle reused an older package. React Native watched source files inside the app folder and missed both the generated JSON and the shared code outside that folder. Declare both as inputs to the Android bundle task. After a catalog change, build again without cleaning and verify that the packaged bundle contains the new list tag and all 32 detail tags.
+
 ## Launch the optimized Android package before trusting the build
 
 The first optimized Android package installed and then closed during startup. Room loads the WorkManager database by reflection. The optimizer retained the class name and removed its no-argument constructor. The Expo configuration now preserves that constructor. Check the final APK with Android's APK Analyzer and launch it in airplane mode. The saved map should open without a development server.
