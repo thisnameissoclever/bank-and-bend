@@ -23633,7 +23633,7 @@
         "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
         "checkedAt": "2026-12-23",
         "kind": "regulation",
-        "supports": "Targeted current-rule searches found no amendment naming these three waters. The complete live register was not independently retrieved."
+        "supports": "No current emergency rule on the list names Deep Lake in Thurston County."
       },
       {
         "id": "wa-algae",
@@ -23909,8 +23909,8 @@
       "status": "confirmed-record",
       "summary": "WDFW records 550 rainbow trout delivered November 10 at 0.73 fish per pound, about 1.37 pounds each.",
       "limitation": "Confirmed delivery does not establish current fish remaining or catches at the dock.",
-      "checkedAt": "2026-12-23",
-      "nextReviewAt": "2026-12-30",
+      "checkedAt": "2026-12-21",
+      "nextReviewAt": "2026-12-28",
       "sourceIds": [
         "wa-stocking-20261101-deep-lake-millersylvania-bank",
         "wa-plan-scope-20261101",
@@ -48598,7 +48598,7 @@
     "accessNotes": "WDFW describes a small parking area below Interstate 5 off NW Toenjes Road, with a walk-in route on the west peninsula. Stay on the west bank.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "No dry place to fish on the wooded shore is confirmed. NW Pacific Highway is also closed from NW Bolen Street to NW Bratton Road after a mudslide, and Clark County expects that to last into the week of December 28. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
+      "summary": "No dry place to fish on the wooded shore is confirmed. A mudslide on December 21 also closed NW Pacific Highway from NW Bolen Street to NW Bratton Road, and Clark County expects the closure to last into the week of December 28. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
       "checkedAt": "2026-12-23"
     },
     "retentionNotes": "East Fork Lewis rules apply. Game-fish season runs from the Saturday before Memorial Day through July 15, then September 16 through March 15. Selective gear rules prohibit bait, although barbed hooks are allowed here. Use unscented artificial lures with single-point hooks; ordinary treble-hook spinners need a single-hook conversion. Release cutthroat and wild rainbow trout. Hatchery Chinook/coho retention has a September 16-December 31 season and adult-limit restrictions. Verify current emergency changes.",
@@ -48666,7 +48666,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "No dry place to fish on the wooded shore is confirmed. NW Pacific Highway is also closed from NW Bolen Street to NW Bratton Road after a mudslide, and Clark County expects that to last into the week of December 28. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
+      "reason": "No dry place to fish on the wooded shore is confirmed. A mudslide on December 21 also closed NW Pacific Highway from NW Bolen Street to NW Bratton Road, and Clark County expects the closure to last into the week of December 28. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2026-12-30",
       "sourceUrls": [
@@ -55988,10 +55988,10 @@
       },
       {
         "id": "doh-fish-20261223",
-        "title": "Washington State Department of Health fish consumption advisories",
-        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "title": "Washington State Department of Health fish advisory publications by water",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
         "kind": "health authority",
-        "supports": "The page names no advisory for the Lewis River.",
+        "supports": "The list of waters with their own fish advisory does not include the Lewis River. Statewide advice still applies.",
         "checkedAt": "2026-12-23"
       }
     ],
@@ -56048,7 +56048,7 @@
       "summary": "The state season for this part of the North Fork Lewis runs from December 16 through April 30, and no emergency rule closes it. PacifiCorp lists the Merwin Hatchery Boat Launch for fishing and posts no closure there.",
       "checkedAt": "2026-12-23"
     },
-    "retentionNotes": "October through December in the open lower North Fork: salmon 6/day, up to 3 adults with at most 1 adult Chinook; retain Chinook and hatchery coho only. Trout 2/day, minimum 14 inches; hatchery steelhead 3/day, minimum 20 inches. Release protected wild fish and follow catch-record requirements. This Colvin Creek-to-powerline reach is open June 1-October 31 and December 16-April 30. Anti-snagging and night-closure rules apply April and June-October. Water above the powerlines is closed. Salmon minimum size is 12 inches. The 2026 guide requires the Columbia River Salmon and Steelhead Endorsement when targeting those fish. From January 1 through April 30, keep only hatchery Chinook, six salmon a day with up to one adult.",
+    "retentionNotes": "October through December in the open lower North Fork: salmon 6/day, up to 3 adults with at most 1 adult Chinook; retain Chinook and hatchery coho only. Trout 2/day, minimum 14 inches; hatchery steelhead 3/day, minimum 20 inches. Release protected wild fish and follow catch-record requirements. This Colvin Creek-to-powerline reach is open June 1-October 31 and December 16-April 30. Anti-snagging and night-closure rules apply April and June-October. Water above the powerlines is closed. Salmon minimum size is 12 inches. The 2026 guide requires the Columbia River Salmon and Steelhead Endorsement when targeting those fish. From January 1 through April 30, hatchery Chinook are the only salmon you may keep, six a day with up to one adult. The trout and hatchery steelhead limits stay the same.",
     "seasonNotes": "Fall salmon and winter hatchery steelhead provide the main meal-size opportunities. Spring Chinook and summer steelhead create additional windows. This is a river-wide seasonal judgment; the closest bank may vary with flow and angler pressure. November is closed; December opportunity starts on the 16th.",
     "crowdNotes": "Run-time anglers and boat launches share a limited lower bank. Space improves outside peak weekend hours.",
     "history": {
@@ -73048,6 +73048,38 @@
         "kind": "utility",
         "supports": "Tacoma Power planned a release of at least 6,500 cubic feet per second by Monday, December 21, and possibly 7,700. It lists no closure at Blue Creek or the Barrier Dam, and warns that flows can change quickly.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "bank-height-20261223",
+        "title": "USGS ground height survey at the fishing point",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "kind": "elevation",
+        "supports": "The 2017 survey puts the upper gravel at the current fishing point at 233.2 feet elevation. The 226-foot reading from December 21 was at a lower point on the gravel.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "river-level-20261223",
+        "title": "USGS river level: Cowlitz River below Mayfield Dam",
+        "url": "https://waterdata.usgs.gov/monitoring-location/USGS-14238000/",
+        "kind": "river gauge",
+        "supports": "The highest reading of the past week was 12.59 feet. The matching high at this bank is about 229.8 feet elevation.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "wdfw-emergency-20261223",
+        "title": "WDFW emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "kind": "agency",
+        "supports": "No current emergency rule on the list closes this part of the Cowlitz.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "aerial-20261223",
+        "title": "Esri aerial tiles, image captured July 22, 2025",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/185434/83539",
+        "kind": "aerial imagery",
+        "supports": "The fishing point is open gravel beside the lot, south of the launch lane. A switchback ramp stands beside the lot about 110 feet southeast of it.",
+        "checkedAt": "2026-12-23"
       }
     ],
     "parking": {
@@ -73079,7 +73111,8 @@
         "wa-southwest-wac-20261212",
         "barrier-frame-dec12",
         "aerial-20261221",
-        "usgs-elevation-20261221"
+        "bank-height-20261223",
+        "aerial-20261223"
       ]
     },
     "visualVerification": {
@@ -73117,7 +73150,8 @@
       "notes": ""
     },
     "unknowns": [
-      "Where the posted closure markers stand along the bank."
+      "Where the posted closure markers stand along the bank.",
+      "Whether the ramp beside the lot, about 110 feet southeast of the fishing point, is the wheelchair ramp in the state rules. Stay more than 100 feet from it."
     ],
     "researchLog": [
       "2026-10-27: Added through the county, municipal, WDFW and boat-launch coverage audit. Checked public access against the manager and inspected aerial imagery.",
@@ -176514,7 +176548,7 @@
         "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
         "supports": "Reach and species retention rules. Current emergency changes take precedence.",
         "kind": "agency",
-        "checkedAt": "2026-12-21"
+        "checkedAt": "2026-12-23"
       },
       {
         "id": "rio-creel",
@@ -176607,10 +176641,34 @@
       },
       {
         "id": "high-water-20261223",
-        "title": "National Weather Service forecast: Columbia River below Bonneville Dam",
+        "title": "River gauge: Columbia below Bonneville Dam",
         "url": "https://water.noaa.gov/gauges/bono3",
+        "kind": "river gauge",
+        "supports": "The highest reading of the past week was 12.84 feet, late on December 22. This gauge has no forecast. Adding the rise forecast at Vancouver gives an estimated high of about 13.8 feet, or 17.1 feet elevation. The top of the beach is at 18.7 feet.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "vancouver-forecast-20261223",
+        "title": "National Weather Service forecast: Columbia River at Vancouver",
+        "url": "https://water.noaa.gov/gauges/vapw1",
         "kind": "river forecast",
-        "supports": "The forecast peaks near 13.8 feet by December 30. That puts the water at about 17.1 feet elevation, and the top of the beach is at 18.7 feet.",
+        "supports": "The forecast issued on the morning of December 23 peaks at 8.61 feet on the evening of December 24, then falls.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "wa-emergency-20261223",
+        "title": "WDFW emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "kind": "agency",
+        "supports": "No current emergency rule on the list names this part of the Columbia. The November steelhead rule covers the river above The Dalles Dam.",
+        "checkedAt": "2026-12-23"
+      },
+      {
+        "id": "aerial-20261223",
+        "title": "Esri aerial tiles, image captured March 22, 2026",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/187330/83552",
+        "kind": "aerial imagery",
+        "supports": "Brush separates the lawn from the sand. The only higher ground on the beach side is a short, steep path between brush, with willow branches over it.",
         "checkedAt": "2026-12-23"
       }
     ],
@@ -176663,7 +176721,7 @@
     "accessNotes": "Use SE Marine Park Way off SE Columbia Way. Park in a designated vehicle space in the city lot on the river side of the road. Walk southwest across the memorial lawn to the sandy opening. Driftwood and higher water can narrow the last few yards. Stay clear of the ramp, trailer lanes and industrial driveways. City hours: 5 a.m. to 10 p.m. Parking: $10 per vehicle.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "High water on the Columbia can come within 2 feet of the top of the beach. No place to stand is confirmed above high water. The park is open.",
+      "summary": "The Columbia was high on December 23 and may come within 2 feet of the top of the beach during the week ending December 30. No place to stand is confirmed above high water. The park is open.",
       "checkedAt": "2026-12-23"
     },
     "retentionNotes": "Through December 31, keep up to 2 adult fish a day, hatchery coho and hatchery steelhead only, and release all Chinook. From January 1 through March 31, keep up to 2 hatchery steelhead and release all salmon. Salmon and steelhead fishing closes April 1. Use barbless hooks for salmon and steelhead, and do not fish for them at night. Anglers 15 and older need the Columbia River endorsement. Release all trout. Smallmouth bass can be kept. Washington health advice limits bass to two meals a month for children and people who are or may become pregnant or are nursing.",
@@ -176683,17 +176741,18 @@
       "2026-12-12 Clark County continues to name this Columbia River location for possible bottom-attached algae mats and has posted educational signs. Avoid contact with visible mats.",
       "2026-12-21: Read both city park pages, the Columbia rules through March, and the advisories, and opened the March 2026 aerial. Parking, the lawn route, and the dry beach hold. Salmon and steelhead rules change on January 1.",
       "2026-12-22: Moved the fishing point about 11 meters to higher ground on the same bank. An aerial image shows the new point open and dry. The ground is 18.7 feet NAVD88, 2.3 feet above the highest water expected through December 29.",
-      "2026-12-23: The river forecast rose, so the fishing point is 1.6 feet above the highest water expected through December 30. The check requires 2 feet. The only higher ground on the beach side is a short, steep path between brush, about 15 meters east. Willow branches hang over it in the aerial image, so it is not confirmed as a place to cast. The spot is unavailable until the river drops. The point stays because it is right at normal levels."
+      "2026-12-23: The highest reading at the Bonneville gauge rose from 12.36 to 12.84 feet, so the fishing point is 1.6 feet above the highest water expected through December 30. The check requires 2 feet. The expected high adds the rise forecast at Vancouver to the Bonneville reading, because the Bonneville gauge has no forecast. The only higher ground on the beach side is a short, steep path between brush, about 15 meters east. Willow branches hang over it in the aerial image, so it is not confirmed as a place to cast. The spot is unavailable until the river drops. The point stays because it is right at normal levels. The city pages, the Columbia rules, and the emergency rule list were read again and show no other change."
     ],
     "overallReason": "Easy public approach and a real beach. Open sightlines and exposure to the main river limit its fit for secluded float fishing.",
     "checkedAt": "2026-11-20",
     "availability": {
       "active": false,
-      "reason": "High water on the Columbia can come within 2 feet of the top of the beach. No place to stand is confirmed above high water. The park is open.",
+      "reason": "The Columbia was high on December 23 and may come within 2 feet of the top of the beach during the week ending December 30. No place to stand is confirmed above high water. The park is open.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2026-12-30",
       "sourceUrls": [
         "https://water.noaa.gov/gauges/bono3",
+        "https://water.noaa.gov/gauges/vapw1",
         "https://www.cityofvancouver.us/parks_trails/marine-park/",
         "https://www.cityofvancouver.us/community/parks-trails/",
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules",

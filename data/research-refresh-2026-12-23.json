@@ -6,7 +6,7 @@
     "https://bankandbend.com/api/corpus",
     "https://bankandbend.com/api/availability"
   ],
-  "scope": "The four accesses whose availability review was due December 23, and two available accesses that failed the high-water check on the new river forecast. The parking and routes at the four due accesses were not verified again, because nothing gave reason to doubt them.",
+  "scope": "The four accesses whose availability review was due December 23, and two available accesses that failed the high-water check after gauge readings rose. The parking and routes at the four due accesses were not verified again, because nothing gave reason to doubt them.",
   "evidenceReport": "docs/research/2026-12-23-due-spot-review.md",
   "availabilityProposal": "data/availability-proposals-2026-12-26.json",
   "listedAccesses": 4,
@@ -16,7 +16,7 @@
       "id": "rio-park-marine-park-west-bank",
       "from": "active",
       "to": "inactive",
-      "reason": "High water on the Columbia can come within 2 feet of the top of the beach. No place to stand is confirmed above high water. The park is open."
+      "reason": "The Columbia was high on December 23 and may come within 2 feet of the top of the beach during the week ending December 30. No place to stand is confirmed above high water. The park is open."
     }
   ],
   "failedRequests": [
@@ -83,7 +83,6 @@
         "currentStatus",
         "researchLog",
         "sources",
-        "stocking",
         "waterQuality"
       ],
       "activeAtBaseline": false,
@@ -94,7 +93,7 @@
         "access": "State Parks still lists the park as completely closed, on the park page and on the alerts page.",
         "rules": "No emergency rule names Deep Lake in Thurston County.",
         "waterAdvisories": "The state algae list and the county page post no advisory for this lake.",
-        "stocking": "State records show nothing after the November 10 delivery."
+        "stocking": "State records show nothing after the November 10 delivery. The stocking plan was not read, so the stocking dates did not move."
       },
       "remaining": [
         "When State Parks will reopen the park."
@@ -152,7 +151,7 @@
       "checks": {
         "access": "PacifiCorp lists the launch for fishing and posts no closure there.",
         "rules": "The season runs December 16 through April 30. No emergency rule names the Lewis. The January salmon limit was added.",
-        "waterAdvisories": "The state algae list, the county page, and the state fish consumption page name no advisory for this river.",
+        "waterAdvisories": "The state algae list, the county page, and the state index of fish advisories by water name no advisory for this river.",
         "prospects": "Nine bank anglers on the whole river had no catch in the December 22 report. That is too few to change the December score of 6.",
         "waterLevel": "Ground 61.7 feet in the 2023 USGS 3DEP survey. The water can reach 55.2 feet, from Lewis at Ariel.",
         "waterMargin": {
@@ -179,7 +178,8 @@
         "fishing",
         "lng",
         "researchLog",
-        "sources"
+        "sources",
+        "unknowns"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
@@ -187,6 +187,7 @@
       "nextReviewAt": "2026-12-30",
       "checks": {
         "access": "WDFW lists the site open, and no closure notice was found.",
+        "rules": "The river rules are unchanged, and no emergency rule closes this part of the Cowlitz.",
         "imagery": "The new point is open upper gravel in the July 2025 aerial, south of the launch lane and about 110 feet from a switchback ramp.",
         "waterLevel": "Ground 233.2 feet in the 2017 USGS 3DEP survey. The water can reach 229.79 feet, from lidar water surface 224.9 plus the 4.9-foot rise at Cowlitz below Mayfield Dam.",
         "waterMargin": {
@@ -209,7 +210,8 @@
         }
       },
       "remaining": [
-        "Where the posted closure markers stand along the bank."
+        "Where the posted closure markers stand along the bank.",
+        "Whether the ramp beside the lot is the wheelchair ramp in the state rules."
       ]
     },
     {
@@ -234,6 +236,7 @@
       "nextReviewAt": "2026-12-30",
       "checks": {
         "access": "The city still allows fishing at Marine Park, and its page posts no closure.",
+        "rules": "The Columbia rules match the listing, and no emergency rule names this part of the river.",
         "imagery": "In the March 2026 aerial the only higher ground on the beach side is a short, steep path between brush, with willow branches over it.",
         "waterLevel": "Ground 18.7 feet in the 2010 USGS 3DEP survey. The water can reach 17.1 feet, from Columbia below Bonneville Dam.",
         "waterMargin": {

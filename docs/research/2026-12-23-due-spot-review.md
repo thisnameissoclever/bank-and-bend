@@ -23,10 +23,10 @@ Nothing gave reason to doubt the parking or the routes at these four spots, so t
 
 ## High-water check
 
-The new river forecast left two other available spots with too little margin.
+Higher readings at two river gauges left two other available spots with too little margin.
 
 - **Barrier Dam, Cowlitz River:** the fishing point was 0.07 feet short of the required 3 feet. It moved 2 meters east on the same upper gravel and now has 3.4 feet. Higher ground closer to the river access path was rejected, because a switchback ramp stands within 100 feet of it. State rules close the water within 100 feet of the hatchery's wheelchair ramp, and this may be that ramp.
-- **Rio Park, Columbia River:** the top of the beach is 1.6 feet above the highest water expected through December 30, and the check requires 2 feet. The only higher ground on the beach side is a short, steep path between brush, with willow branches over it. The spot is unavailable until the river drops. Its next review is December 30.
+- **Rio Park, Columbia River:** the top of the beach is 1.6 feet above the highest water expected through December 30, and the check requires 2 feet. The expected high adds the rise [forecast at Vancouver](https://water.noaa.gov/gauges/vapw1) to the latest high reading at the [gauge below Bonneville Dam](https://water.noaa.gov/gauges/bono3), which has no forecast of its own. The only higher ground on the beach side is a short, steep path between brush, with willow branches over it. The spot is unavailable until the river drops. Its next review is December 30.
 
 Every spot that is still available passes the check.
 
