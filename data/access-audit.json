@@ -58,7 +58,7 @@
     "allMissingPinsExplained": true,
     "report": "docs/research/2026-11-01-access-and-score-update.md"
   },
-  "currentCorpusCount": 487,
+  "currentCorpusCount": 533,
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
@@ -1808,13 +1808,19 @@
     "note": "One shared record was written during the review: hood-river-lower-footbridge-bank was paused at revision 3 on December 22, 2026."
   },
   "latestExpansion": {
-    "checkedAt": "2026-11-15",
-    "report": "docs/research/2026-11-15-expansion.md",
-    "reviewed": 21,
-    "supported": 14,
-    "unresolved": 7,
-    "active": 9,
-    "note": "Supported access is separate from current fishing availability. Seasonal, algae and gate restrictions remain visible."
+    "checkedAt": "2026-12-22",
+    "baselineCommit": "9b1f9ae",
+    "initialHarvestBaselineCommit": "1f04514",
+    "report": "docs/research/2026-12-22-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-22.json",
+    "reviewed": 46,
+    "supported": 15,
+    "unresolved": 31,
+    "blocked": 0,
+    "active": 2,
+    "inactive": 44,
+    "note": "The December 23 correction reviewed fishing and parking coordinates at affected sites and water levels at connected sites. The access audit classifies the evidence for the location and its route. Effective availability also applies closures and current conditions.",
+    "correctedAt": "2026-12-23"
   },
   "latestCorridorReview": {
     "checkedAt": "2026-11-23",
@@ -2978,38 +2984,45 @@
     ]
   },
   "currentCorpusSummary": {
-    "assessedAt": "2026-12-22",
-    "count": 487,
+    "assessedAt": "2026-12-23",
+    "count": 533,
     "statusCounts": {
-      "supported": 246,
-      "unresolved": 218,
+      "supported": 263,
+      "unresolved": 247,
       "blocked": 23
     },
     "sourceAvailabilityByState": {
       "WA": {
         "active": 88,
-        "inactive": 121
+        "inactive": 137
       },
       "OR": {
         "active": 88,
-        "inactive": 190
+        "inactive": 220
       }
     },
     "effectiveAvailabilityByState": {
       "WA": {
         "active": 83,
-        "inactive": 126
+        "inactive": 142
       },
       "OR": {
         "active": 86,
-        "inactive": 192
+        "inactive": 222
       }
     },
-    "effectiveAvailabilityBasis": "Applies scheduledClosures, inactiveFrom, and accessAudit to the checked-in catalog on 2026-12-22. Saved shared records are in data/availability-proposals-2026-12-23.json until applied.",
-    "recordedVisualReviewCount": 487,
-    "missingParking": 132,
-    "missingFishing": 230,
-    "allMissingPinsExplained": true
+    "effectiveAvailabilityBasis": "availabilityFor() evaluates the checked-in spot records as of December 23, 2026, including the access audit, scheduled closures, and inactiveFrom. These counts use catalog availability before any shared record overrides.",
+    "recordedVisualReviewCount": 533,
+    "missingParking": 145,
+    "missingFishing": 258,
+    "allMissingPinsExplained": true,
+    "additions": {
+      "count": 46,
+      "active": 2,
+      "inactive": 44
+    },
+    "additionsSinceCount": 487,
+    "pinCountingNote": "Null coordinates: 145 parking, 258 fishing. supportedPin() rejects 278 parking pins and 276 fishing pins when coordinates or access evidence are insufficient. navigationFor() also disables both directions for each inactive listing, for totals of 369 disabled parking buttons and 367 disabled fishing buttons in the checked-in catalog."
   },
   "previousCorpusSummary": {
     "assessedAt": "2026-12-13",
@@ -3385,5 +3398,49 @@
     "missingParking": 150,
     "missingFishing": 205,
     "allMissingPinsExplained": true
+  },
+  "previousPreExpansionCorpusSummary20261222": {
+    "assessedAt": "2026-12-22",
+    "count": 487,
+    "statusCounts": {
+      "supported": 246,
+      "unresolved": 218,
+      "blocked": 23
+    },
+    "sourceAvailabilityByState": {
+      "WA": {
+        "active": 88,
+        "inactive": 121
+      },
+      "OR": {
+        "active": 88,
+        "inactive": 190
+      }
+    },
+    "effectiveAvailabilityByState": {
+      "WA": {
+        "active": 83,
+        "inactive": 126
+      },
+      "OR": {
+        "active": 86,
+        "inactive": 192
+      }
+    },
+    "effectiveAvailabilityBasis": "Applies scheduledClosures, inactiveFrom, and accessAudit to the checked-in catalog on 2026-12-22. Saved shared records are in data/availability-proposals-2026-12-23.json until applied.",
+    "recordedVisualReviewCount": 487,
+    "missingParking": 132,
+    "missingFishing": 230,
+    "allMissingPinsExplained": true
+  },
+  "previousPreExpansionCorpusSummaryNote": "Preserved verbatim from commit 9b1f9ae; that baseline summary differed by 2 spots from 9b1f9ae data/spots.json (246/218/23 vs. 248/216/23). currentCorpusSummary is recomputed directly from all 533 checked-in records.",
+  "previousExpansion": {
+    "checkedAt": "2026-11-15",
+    "report": "docs/research/2026-11-15-expansion.md",
+    "reviewed": 21,
+    "supported": 14,
+    "unresolved": 7,
+    "active": 9,
+    "note": "Supported access is separate from current fishing availability. Seasonal, algae, and gate restrictions stay visible."
   }
 }

@@ -303,6 +303,12 @@ test('every stored result matches its stored inputs', () => {
   for (const item of checks.spots) assert.deepEqual(item.result, evaluateCheck(item, checks), item.id);
 });
 
+test('each stored gauge has a reporting station or an operating limit', () => {
+  for (const [key, gauge] of Object.entries(checks.gauges)) {
+    assert.ok(gauge.stations.usgs || gauge.stations.nwps || gauge.stations.tides || gauge.limit, key);
+  }
+});
+
 test('no connected spot is available without a passing result or past its valid date', () => {
   assert.deepEqual(catalogProblems(JSON.parse(readFileSync('data/spots.json', 'utf8')), checks), []);
 });
