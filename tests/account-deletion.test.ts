@@ -1,0 +1,121 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PGlite} from '@electric-sql/pglite';
+import type {Database,Statement,DatabaseResult} from '../lib/database.ts';
+import {accountDeletionHandler,deleteAccount} from '../lib/account-deletion.ts';
+
+const owner='11111111-1111-4111-8111-111111111111';
+const other='22222222-2222-4222-8222-222222222222';
+const absent='33333333-3333-4333-8333-333333333333';
+
+async function database(){
+ const pg=new PGlite();
+ await pg.exec('CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);');
+ await pg.exec(readFileSync(new URL('../db/001-initial.sql',import.meta.url),'utf8'));
+ class Query implements Statement {
+  values:unknown[]=[];
+  sql:string; constructor(sql:string){this.sql=sql;}
+  bind(...values:unknown[]){this.values=values;return this;}
+  async run():Promise<DatabaseResult>{const result=await pg.query<Record<string,unknown>>(this.sql,this.values);return {results:result.rows,meta:{changes:result.affectedRows??0},success:true};}
+  async all<T>(){return {results:(await this.run()).results as T[]};}
+  async first<T>(){return (await this.all<T>()).results[0]??null;}
+ }
+ const db:Database={prepare(sql){return new Query(sql);},async batch(){throw new Error('Unexpected batch');}};
+ return {db,pg};
+}
+async function addPersonal(pg:PGlite,id:string,name:string){
+ await pg.query("INSERT INTO personal_records VALUES($1,'spot','{}',1,'2026-01-01')",[id]);
+ await pg.query("INSERT INTO preferences VALUES($1,'{}','2026-01-01')",[id]);
+ await pg.query('INSERT INTO account_profiles VALUES($1,$2)',[id,name]);
+}
+async function personalCount(pg:PGlite,id:string){
+ const result=await pg.query<{count:number}>(`SELECT ((SELECT count(*) FROM personal_records WHERE user_id=$1)+(SELECT count(*) FROM preferences WHERE user_id=$1)+(SELECT count(*) FROM account_profiles WHERE user_id=$1))::int AS count`,[id]);
+ return result.rows[0].count;
+}
+
+test('deleting a migrated account removes its legacy and current personal data only',async()=>{
+ const {db,pg}=await database();try{
+  await pg.query('INSERT INTO auth.users VALUES($1),($2)',[owner,other]);
+  await pg.query("INSERT INTO account_links(auth_user_id,legacy_user_id) VALUES($1,'legacy-owner'),($2,'legacy-other')",[owner,other]);
+  await addPersonal(pg,owner,'Owner One');await addPersonal(pg,'legacy-owner','Owner Two');await addPersonal(pg,'legacy-other','Other One');
+  await pg.query("INSERT INTO scoring_settings VALUES('site','{}',1,'2026-01-01','owner')");
+  assert.equal(await deleteAccount(db,owner),true);
+  assert.equal(await personalCount(pg,owner),0);assert.equal(await personalCount(pg,'legacy-owner'),0);
+  assert.equal(await personalCount(pg,'legacy-other'),3);
+  assert.equal((await pg.query('SELECT * FROM auth.users')).rows.length,1);
+  assert.equal((await pg.query('SELECT * FROM account_links')).rows.length,1);
+  assert.equal((await pg.query('SELECT * FROM scoring_settings')).rows.length,1);
+ }finally{await pg.close();}
+});
+
+test('unlinked accounts delete their own data and absent identities change nothing',async()=>{
+ const {db,pg}=await database();try{
+  await pg.query('INSERT INTO auth.users VALUES($1),($2)',[owner,other]);
+  await addPersonal(pg,owner,'Owner One');await addPersonal(pg,other,'Other One');
+  assert.equal(await deleteAccount(db,absent),false);
+  assert.equal(await personalCount(pg,owner),3);
+  assert.equal(await deleteAccount(db,owner),true);
+  assert.equal(await personalCount(pg,owner),0);assert.equal(await personalCount(pg,other),3);
+ }finally{await pg.close();}
+});
+
+test('an identity linked to another account blocks deletion',async()=>{
+ const {db,pg}=await database();try{
+  await pg.query('INSERT INTO auth.users VALUES($1),($2)',[owner,other]);
+  await pg.query('INSERT INTO account_links(auth_user_id,legacy_user_id) VALUES($1,$2)',[other,owner]);
+  await addPersonal(pg,owner,'Other One');
+  assert.equal(await deleteAccount(db,owner),false);
+  assert.equal((await pg.query('SELECT * FROM auth.users WHERE id=$1',[owner])).rows.length,1);
+  assert.equal(await personalCount(pg,owner),3);
+  assert.equal((await pg.query('SELECT * FROM account_links WHERE auth_user_id=$1',[other])).rows.length,1);
+ }finally{await pg.close();}
+});
+
+test('a failed personal-data delete rolls back the Auth deletion and link',async()=>{
+ const {db,pg}=await database();try{
+  await pg.query('INSERT INTO auth.users VALUES($1)',[owner]);
+  await pg.query("INSERT INTO account_links(auth_user_id,legacy_user_id) VALUES($1,'legacy-owner')",[owner]);
+  await addPersonal(pg,'legacy-owner','Owner One');
+  await pg.exec("CREATE TABLE hold_profile(user_id text REFERENCES account_profiles(user_id)); INSERT INTO hold_profile VALUES('legacy-owner');");
+  await assert.rejects(deleteAccount(db,owner));
+  assert.equal((await pg.query('SELECT * FROM auth.users WHERE id=$1',[owner])).rows.length,1);
+  assert.equal((await pg.query('SELECT * FROM account_links WHERE auth_user_id=$1',[owner])).rows.length,1);
+  assert.equal(await personalCount(pg,'legacy-owner'),3);
+ }finally{await pg.close();}
+});
+
+
+
+test('deletion request requires a same-origin cookie or a verified bearer and no body',async()=>{
+ let verified=0;const removed:string[]=[];
+ const handler=accountDeletionHandler(async req=>{verified++;return req.headers.get('authorization')==='Bearer valid'||req.headers.get('cookie')==='session=valid'?owner:null;},async id=>{removed.push(id);return true;});
+ const request=(headers:Record<string,string>,body?:string)=>new Request('https://example.test/api/account',{method:'DELETE',headers,body});
+ for(const req of [request({cookie:'session=valid'}),request({cookie:'session=valid',origin:'https://evil.test'}),request({authorization:'Bearer valid',origin:'https://evil.test'})])assert.equal((await handler(req)).status,403);
+ assert.equal((await handler(request({origin:'https://example.test',cookie:'session=valid'},'{"id":"other"}'))).status,400);
+ assert.equal(verified,0);
+ assert.equal((await handler(request({origin:'https://example.test'}))).status,401);
+ assert.equal((await handler(request({authorization:'Bearer rejected'}))).status,401);
+ const cookie=await handler(request({origin:'https://example.test',cookie:'session=valid'}));
+ assert.deepEqual(await cookie.json(),{deleted:true});assert.match(cookie.headers.get('cache-control')??'',/no-store/);
+ const bearer=await handler(request({authorization:'Bearer valid'}));
+ assert.deepEqual(await bearer.json(),{deleted:true});assert.deepEqual(removed,[owner,owner]);
+});
+
+test('deletion failures return a generic response',async()=>{
+ const handler=accountDeletionHandler(async()=>owner,async()=>{throw new Error('private database detail');});
+ const result=await handler(new Request('https://example.test/api/account',{method:'DELETE',headers:{authorization:'Bearer valid'}}));
+ assert.equal(result.status,503);assert.doesNotMatch(await result.text(),/private database detail/);
+});
+
+
+test('a legacy identity that is another Auth account blocks deletion',async()=>{
+ const {db,pg}=await database();try{
+  await pg.query('INSERT INTO auth.users VALUES($1),($2)',[owner,other]);
+  await pg.query('INSERT INTO account_links(auth_user_id,legacy_user_id) VALUES($1,$2)',[owner,other]);
+  await addPersonal(pg,other,'Other One');
+  assert.equal(await deleteAccount(db,owner),false);
+  assert.equal((await pg.query('SELECT * FROM auth.users')).rows.length,2);
+  assert.equal(await personalCount(pg,other),3);
+ }finally{await pg.close();}
+});
