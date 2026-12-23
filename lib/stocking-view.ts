@@ -52,11 +52,10 @@ export function stockingSize(event:StockingEvent):StockingSize{
 function matchesEvent(event:StockingEvent,options:StockingOptions):boolean{
  return (!options.sizes.length||options.sizes.includes(stockingSize(event)))&&(!options.species.length||options.species.includes(stockingSpecies(event.species)));
 }
+/** Days since a confirmed window's last day. A window that has started and not ended counts as today, as in the panel. */
 function confirmedAge(event:StockingEvent,today:string):number|null{
- const startAge=stockingDaysAgo(event.date,today);
- if(startAge===null||!event.through||event.through===event.date)return startAge;
- if(event.through<event.date)return null;
- return stockingDaysAgo(event.through,today);
+ if(stockingDaysAgo(event.date,today)===null||eventEnd(event)<event.date)return null;
+ return stockingDaysAgo(eventEnd(event),today)??0;
 }
 
 
@@ -67,7 +66,7 @@ export function activelyStocked(review:StockingReview|undefined,today:string):bo
  return review.events.some(event=>{
   if(event.quantity===0)return false;
   if(event.status==='confirmed'){const days=confirmedAge(event,today);return days!==null&&days<=365;}
-  return (event.through??event.date)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
+  return eventEnd(event)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
  });
 }
 export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string,state?:string){
@@ -76,23 +75,26 @@ export function stockingSummary(review:StockingReview|undefined,options:Stocking
  const assumedPlans=new Set(review?stockingAssumedPlans(review,today):[]);
  // As in the panel, a passed plan ranks by its first day, so a recorded delivery on or after that day comes ahead of it.
  const rank=(event:StockingEvent)=>event.status==='scheduled'?event.date:eventEnd(event);
- const deliveries=events.filter(event=>event.status==='confirmed'||assumedPlans.has(event))
+ const ranked=events.filter(event=>event.status==='confirmed'||assumedPlans.has(event))
   .flatMap(event=>{
    const age=event.status==='confirmed'?confirmedAge(event,today):stockingDaysAgo(eventEnd(event),today);
    return age===null?[]:[{event,age}];
   })
   .sort((a,b)=>rank(b.event).localeCompare(rank(a.event))||Number(a.event.status==='scheduled')-Number(b.event.status==='scheduled')
    ||a.age-b.age||b.event.date.localeCompare(a.event.date));
+ // With a day filter, only a delivery inside it leads, so the card never shows one older than the filter.
+ const start=options.days?ranked.findIndex(({age})=>age<=options.days):0;
+ const deliveries=start<0?[]:ranked.slice(start);
  // A month-only delivery and an exact delivery on its first possible day are distinct records.
  const first=deliveries[0]?.event;
  const assumed=first?.status==='scheduled';
  const sameWindow=(e:StockingEvent)=>e.status===first?.status&&e.date===first.date&&e.datePrecision===first.datePrecision
-  &&(e.through??e.date)===(first.through??first.date);
- const latest=deliveries.filter(({event})=>sameWindow(event)).map(({event})=>event);
- const plans=events.filter(e=>e.status==='scheduled'&&(e.through??e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  &&eventEnd(e)===eventEnd(first);
+ const latest=deliveries.filter(({event,age})=>sameWindow(event)&&(!options.days||age<=options.days)).map(({event})=>event);
+ const plans=events.filter(e=>e.status==='scheduled'&&eventEnd(e)>=today).sort((a,b)=>a.date.localeCompare(b.date));
  // The latest delivery's dates, age and rows, built as the panel builds its headline.
  const delivery=latest.length?stockingDelivery(latest,today,assumed,state):null;
- const hasDelivery=deliveries.some(({age})=>age<=(options.days||365));
+ const hasDelivery=ranked.some(({age})=>age<=(options.days||365));
  const qualifies=activelyStocked(review,today)&&(hasDelivery||(options.days===0&&plans.length>0));
  return {delivery,latest,assumed,plans,previous:deliveries.find(({event})=>!sameWindow(event))?.event??null,qualifies};
 }
@@ -115,7 +117,7 @@ export function stockingFilterCount(options:StockingOptions):number{return Numbe
 export function recentStockingFirst<T extends {name:string;stocking?:StockingReview}>(spots:T[],options:StockingOptions,today:string):T[]{
  return spots.map(spot=>{
   const [delivery]=stockingSummary(spot.stocking,options,today).latest;
-  const lastPossibleDate=!delivery?'':delivery.status==='scheduled'?eventEnd(delivery):delivery.through||delivery.date;
+  const lastPossibleDate=delivery?eventEnd(delivery):'';
   return {spot,lastPossibleDate};
  }).sort((a,b)=>b.lastPossibleDate.localeCompare(a.lastPossibleDate)||a.spot.name.localeCompare(b.spot.name)).map(({spot})=>spot);
 }

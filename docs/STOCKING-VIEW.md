@@ -54,7 +54,7 @@ Catchable fish is the initial size filter. [Stocking fields](DATA-MODEL.md#stock
 
 Dates use Pacific calendar days. Same-day deliveries of different species or sizes remain separate. Multiple bank accesses at the same waterbody can display the same stocking record; quantities describe the waterbody delivery and must not be summed across access cards. Stocking history opens the detail panel's Stocking section, which [Stocking](STOCKING.md#detail-panel-summary) describes.
 
-Any delivery that matches the size and species filters, recorded or a passed plan, can satisfy a lookback. For a reported delivery range, the last day counts for inclusion and recent sorting, including the cutoff day. A confirmed range is eligible on or after its last day, and the card and map still show the reported range or month. A passed plan is eligible from the day after its window ends.
+Any delivery that matches the size and species filters, recorded or a passed plan, can satisfy a lookback. With a day filter, the card, map flag, and recent sorting use only deliveries whose last day is within those days, even when an older one would otherwise lead. For a reported delivery range, the last day counts for inclusion and recent sorting, including the cutoff day. A confirmed range is eligible from its first day and counts as today until its last day, as in the detail panel, and the card and map still show the reported range or month. A passed plan is eligible from the day after its window ends.
 
 
 ## Persistence

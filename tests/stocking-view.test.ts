@@ -17,7 +17,8 @@ test('confirmed windows keep their range in cards and maps, and yearlings count 
  assert.equal(summary.delivery?.dateText,'Apr 13 to 17, 2026');
  assert.equal(stockingRecency(summary),'6 months ago');
  assert.equal(stockingFlag(r,DEFAULT_STOCKING,today),'6mo');
- assert.equal(stockingSummary(r,DEFAULT_STOCKING,'2026-04-14').latest.length,0);
+ assert.equal(stockingSummary(r,DEFAULT_STOCKING,'2026-04-14').latest.length,1,'a range that has started is a delivery');
+ assert.equal(stockingSummary(r,DEFAULT_STOCKING,'2026-04-12').latest.length,0);
  assert.equal(stockingSize(event({lifeStage:'Yearling',size:'17 fish per pound'})),'young');
  assert.equal(stockingSize(event({lifeStage:'Yearling',size:'Legals'})),'catchable');
  for(const through of [undefined,'2026-04-01']){
@@ -27,10 +28,11 @@ test('confirmed windows keep their range in cards and maps, and yearlings count 
   assert.equal(stockingRecency(summary),'7 months ago');
  }
 });
-test('confirmed windows count on their end date and at the inclusive 30-day and 365-day cutoffs',()=>{
+test('confirmed windows count from their first day and at the inclusive 30-day and 365-day cutoffs',()=>{
  const r=review([event({date:'2026-11-09',through:'2026-11-13'})]);
  const recent={...DEFAULT_STOCKING,days:30};
- assert.equal(stockingSummary(r,recent,'2026-11-12').qualifies,false);
+ assert.equal(stockingSummary(r,recent,'2026-11-08').qualifies,false);
+ assert.equal(stockingSummary(r,recent,'2026-11-09').qualifies,true);
  assert.equal(stockingSummary(r,recent,'2026-11-13').qualifies,true);
  assert.equal(stockingSummary(r,recent,'2026-12-13').qualifies,true);
  assert.equal(stockingSummary(r,recent,'2026-12-14').qualifies,false);
@@ -89,6 +91,41 @@ test('matching deliveries use the latest end across overlapping ranges and exact
  const otherSpecies=review([event({...range,species:'Brown'}),point]);
  assert.equal(stockingSummary(otherSpecies,recent,today).qualifies,true);
  assert.equal(stockingSummary(otherSpecies,{...recent,species:['rainbow trout']},today).qualifies,false);
+});
+test('with a day filter, the card, map tag, and sort use only deliveries within those days',()=>{
+ // The confirmed delivery ranks first, 31 days back. The assumed window started earlier and ended 30 days back.
+ const confirmed=event({date:'2026-10-03',species:'Brown'});
+ const passed=event({status:'scheduled',date:'2026-10-02',through:'2026-10-04'});
+ const r=review([confirmed,passed]);
+ const month={...DEFAULT_STOCKING,days:30};
+ const filtered=stockingSummary(r,month,today);
+ assert.equal(filtered.qualifies,true);assert.equal(filtered.assumed,true);assert.deepEqual(filtered.latest,[passed]);
+ assert.equal(stockingRecency(filtered),'30 days ago');assert.equal(stockingFlag(r,month,today),'30d');
+ assert.equal(filtered.previous,null,'a delivery older than the filter that ranks ahead is not the previous one');
+ // Without a day filter the card matches the detail panel, which leads with the confirmed delivery.
+ for(const days of [0,60]){
+  const all=stockingSummary(r,{...DEFAULT_STOCKING,days},today);
+  assert.deepEqual(all.latest,[confirmed],`${days} days`);assert.equal(all.previous,passed);
+ }
+ const spots=[{name:'Assumed within',stocking:r},{name:'Confirmed between',stocking:review([event({date:'2026-10-03'})])}];
+ assert.deepEqual(recentStockingFirst(spots,DEFAULT_STOCKING,today).map(s=>s.name),['Assumed within','Confirmed between']);
+ assert.deepEqual(recentStockingFirst(spots,month,today).map(s=>s.name),['Assumed within','Confirmed between']);
+});
+test('a confirmed range that has started counts as today, and a month window without an end runs to its month end',()=>{
+ const running=event({date:'2026-11-01',through:'2026-11-07'});
+ const r=review([running]);
+ const s=stockingSummary(r,{...DEFAULT_STOCKING,days:7},today);
+ assert.equal(s.qualifies,true);assert.deepEqual(s.latest,[running]);
+ assert.equal(activelyStocked(r,today),true);
+ assert.deepEqual(stockingSummary(r,DEFAULT_STOCKING,'2026-10-31').latest,[],'a range not yet started is not a delivery');
+ const month=event({date:'2026-11-01',datePrecision:'month'});
+ const monthly=stockingSummary(review([month]),{...DEFAULT_STOCKING,days:7},today);
+ assert.equal(monthly.qualifies,true);assert.deepEqual(monthly.latest,[month]);
+ const planned=event({status:'scheduled',date:'2026-10-01',datePrecision:'month'});
+ assert.deepEqual(stockingSummary(review([planned],'schedule-only'),DEFAULT_STOCKING,'2026-10-15').plans,[planned]);
+ assert.equal(activelyStocked(review([planned],'schedule-only'),'2026-10-15'),true);
+ const spots=[{name:'Ended',stocking:review([event({date:'2026-11-02'})])},{name:'Running',stocking:r}];
+ assert.deepEqual(recentStockingFirst(spots,DEFAULT_STOCKING,today).map(s=>s.name),['Running','Ended']);
 });
 test('a plan does not count as a delivery while its window is still open',()=>{
  const r=review([event({status:'scheduled',date:'2026-11-01',through:'2026-11-30'})],'schedule-only');
