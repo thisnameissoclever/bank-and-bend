@@ -11,6 +11,37 @@
   "availabilityProposal": "data/availability-proposals-2026-12-26.json",
   "listedAccesses": 4,
   "coveredAccesses": 4,
+  "batches": [
+    "due",
+    "high-water"
+  ],
+  "countsByState": {
+    "WA": 6,
+    "OR": 0
+  },
+  "dispositionsByState": {
+    "WA": {
+      "verified unchanged": 2,
+      "changed": 3,
+      "unresolved": 1
+    },
+    "OR": {}
+  },
+  "effectiveAvailabilityByState": {
+    "WA": {
+      "active": 2,
+      "inactive": 4
+    },
+    "OR": {
+      "active": 0,
+      "inactive": 0
+    }
+  },
+  "earlierProposals": {
+    "open": 0,
+    "covered": 0,
+    "replacedByThisProposal": []
+  },
   "statusChanges": [
     {
       "id": "rio-park-marine-park-west-bank",
@@ -32,6 +63,18 @@
       ]
     }
   ],
+  "catalogChecks": {
+    "checkedAt": "2026-12-23",
+    "scope": "The high-water check covered every available spot on connected water in both states.",
+    "highWater": {
+      "movedPoint": [
+        "cowlitz-barrier-dam-bank"
+      ],
+      "turnedOff": [
+        "rio-park-marine-park-west-bank"
+      ]
+    }
+  },
   "unresolved": [
     {
       "id": "east-fork-two-forks-walk-in-bank",
@@ -137,11 +180,14 @@
       "researchedAt": "2026-12-23",
       "disposition": "changed",
       "changedFields": [
+        "accessNotes",
         "availability",
         "currentStatus",
         "researchLog",
         "retentionNotes",
+        "seasonNotes",
         "sources",
+        "walk",
         "waterQuality"
       ],
       "activeAtBaseline": true,
@@ -179,14 +225,15 @@
         "lng",
         "researchLog",
         "sources",
-        "unknowns"
+        "unknowns",
+        "visualVerification"
       ],
       "activeAtBaseline": true,
       "effectiveActive": true,
       "liveOverrideRevision": 0,
       "nextReviewAt": "2026-12-30",
       "checks": {
-        "access": "WDFW lists the site open, and no closure notice was found.",
+        "access": "WDFW lists the site open, and Tacoma Power, which manages the launch, posts no closure there.",
         "rules": "The river rules are unchanged, and no emergency rule closes this part of the Cowlitz.",
         "imagery": "The new point is open upper gravel in the July 2025 aerial, south of the launch lane and about 110 feet from a switchback ramp.",
         "waterLevel": "Ground 233.2 feet in the 2017 USGS 3DEP survey. The water can reach 229.79 feet, from lidar water surface 224.9 plus the 4.9-foot rise at Cowlitz below Mayfield Dam.",
@@ -228,7 +275,8 @@
         "researchLog",
         "scoreReasons",
         "sources",
-        "unknowns"
+        "unknowns",
+        "visualVerification"
       ],
       "activeAtBaseline": true,
       "effectiveActive": false,
