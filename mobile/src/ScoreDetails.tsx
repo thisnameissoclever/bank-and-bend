@@ -25,7 +25,7 @@ export function ScoreDetails({
   const scores = scoresFor(spot),
     fit = fitAssessment(spot, weights);
   return (
-    <View>
+    <View style={d.scoreReadingColumn}>
       {fit.raw !== null && fit.raw > fit.cap && (
         <View style={d.section}>
           <Text style={d.heading}>Fit capped at {fit.cap}/10</Text>
@@ -54,7 +54,7 @@ export function ScoreDetails({
             <Text style={d.link}>
               {weights[k] === 0 || value === null
                 ? 'Not counted'
-                : `${effectiveWeightShare(spot, weights, k).toFixed(1)}% of overall fit`}
+                : `Weight ${effectiveWeightShare(spot, weights, k).toFixed(1)}%`}
             </Text>
             <View style={[d.track, {backgroundColor: '#789187'}]}>
               <View

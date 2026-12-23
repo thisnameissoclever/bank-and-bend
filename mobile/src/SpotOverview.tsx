@@ -315,7 +315,7 @@ export function SpotOverview({
                   <Pressable
                     key={k}
                     accessibilityRole="button"
-                    accessibilityLabel={`${SCORE_LABELS[k]}, ${scores[k] ?? 'unknown'} out of 10, ${scores[k] === null || weights[k] === 0 ? 'not counted' : effectiveWeightShare(spot, weights, k).toFixed(1) + ' percent of overall fit'}`}
+                    accessibilityLabel={`${SCORE_LABELS[k]}, ${scores[k] ?? 'unknown'} out of 10, ${scores[k] === null || weights[k] === 0 ? 'not counted' : 'weight ' + effectiveWeightShare(spot, weights, k).toFixed(1) + ' percent'}`}
                     onPress={() => onScore(k)}
                     style={[d.scoreRow, row === group.length - 1 && {borderBottomWidth: 0}]}
                   >

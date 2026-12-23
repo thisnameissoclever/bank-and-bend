@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 export const d = StyleSheet.create({
+  scoreReadingColumn: {width: '100%', maxWidth: 640, alignSelf: 'center'},
   screen: {flex: 1, backgroundColor: '#0c1914'},
   content: {padding: 18, paddingBottom: 48},
   top: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18},
