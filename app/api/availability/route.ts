@@ -8,11 +8,11 @@ const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{'C
 export async function GET(req:Request){
  try{
   const data=await createAvailabilityStore(env.DB,env.AVAILABILITY_EDITOR_ID).get();
-  return response({...data,canEdit:canEditAvailability(await getUserId(),env.AVAILABILITY_EDITOR_ID)});
+  return response({...data,canEdit:canEditAvailability(await getUserId(req),env.AVAILABILITY_EDITOR_ID)});
  }catch{return response({error:'Location availability could not be loaded.'},503);}
 }
 export async function POST(req:Request){
- const user=await getUserId();
+ const user=await getUserId(req);
  if(!user)return response({error:'Sign in to change location availability.'},401);
  if(!canEditAvailability(user,env.AVAILABILITY_EDITOR_ID))return response({error:'Only the site owner can change location availability.'},403);
  const origin=req.headers.get('origin');
