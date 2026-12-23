@@ -22,7 +22,7 @@ import {StockingControls,StockingCard} from './StockingView';
 import {DEFAULT_STOCKING,normalizeStocking,stockingSummary,stockingSpecies,stockingFilterCount,recentStockingFirst,type StockingOptions} from '../lib/stocking-view';
 import {readSharedView,shareLink,detailView,DETAIL_VIEW_KEY,type DetailView,type SharedView} from '../lib/share-links';
 import useDialogFocus from './useDialogFocus';
-import {mapSelection,keepInspection,type Inspection,type InspectionCheckpoint,reloadCheckpoint,checkpointState,writeCheckpoint,MAP_STATE_KEY,readMapState,mergeMapState} from '../lib/map-state';
+import {mapSelection,keepInspection,type Inspection,type InspectionCheckpoint,reloadCheckpoint,checkpointState,inspectionHistory,writeCheckpoint,MAP_STATE_KEY,readMapState,mergeMapState} from '../lib/map-state';
 type Preferences={stocking:StockingOptions;filters:Filters;sort:string;mapLayer:'map'|'satellite';weights:ScoreWeights;weightsRevision:number};
 const MAP_KEY_KEY='bank-bend-map-key-v1';
 const DEFAULT_PREFS:Preferences={stocking:DEFAULT_STOCKING,filters:DEFAULT_FILTERS,sort:'overall',mapLayer:'map',weights:WEIGHTS,weightsRevision:WEIGHTS_REVISION};
@@ -178,7 +178,7 @@ export default function FishingFinder({spots:seedSpots}:{spots:Spot[]}){
  }
  function changePrefs(patch:Partial<Preferences>){
   if(patch.weights)patch={...patch,weightsRevision:WEIGHTS_REVISION};
-  if((sharedView.current.filters||sharedView.current.stocking)&&(patch.filters||patch.sort||patch.stocking)){patch={filters:prefsRef.current.filters,sort:prefsRef.current.sort,stocking:prefsRef.current.stocking,...patch};sharedView.current={spot:sharedView.current.spot};setSharedFilters(false);const url=new URL(window.location.href);const hash=new URLSearchParams(url.hash.slice(1));hash.delete('filters');hash.delete('sort');hash.delete('stocking');url.hash=hash.toString();window.history.replaceState(checkpointState(window.history.state,null),'',url)}
+  if((sharedView.current.filters||sharedView.current.stocking)&&(patch.filters||patch.sort||patch.stocking)){patch={filters:prefsRef.current.filters,sort:prefsRef.current.sort,stocking:prefsRef.current.stocking,...patch};sharedView.current={spot:sharedView.current.spot};setSharedFilters(false);const url=new URL(window.location.href);const hash=new URLSearchParams(url.hash.slice(1));hash.delete('filters');hash.delete('sort');hash.delete('stocking');url.hash=hash.toString();window.history.replaceState(inspectionHistory(window.history.state,location.href,url.href,inspected,selectedId),'',url)}
   prefEpoch.current++;const next={...prefsRef.current,...patch};prefsRef.current=next;setPrefs(next);
   try{localStorage.setItem('bank-bend-preferences-v1',JSON.stringify(next))}catch{}
   pendingPrefs.current={...pendingPrefs.current,...patch};persistPending();if(timer.current)clearTimeout(timer.current);timer.current=setTimeout(()=>void flush(),450);
@@ -193,7 +193,7 @@ export default function FishingFinder({spots:seedSpots}:{spots:Spot[]}){
  function clearFilters(){changePrefs({filters:clearedFilters(),...(stockingView?{stocking:{...prefsRef.current.stocking,days:0,sizes:[],species:[]}}:{})});}
  function changeStocking(patch:Partial<StockingOptions>){changePrefs({stocking:{...prefsRef.current.stocking,...patch}})}
  function switchView(next:'explore'|'stocking'){setView(next);setSidebar(true);setFilterOpen(false);closeDetails();try{localStorage.setItem('bank-bend-view-v1',next)}catch{}const url=new URL(window.location.href);const hash=new URLSearchParams(url.hash.slice(1));hash.set('view',next);url.hash=hash.toString();window.history.replaceState(checkpointState(window.history.state,null),'',url);}
- function select(id:string){const url=new URL(window.location.href);const hash=new URLSearchParams(url.hash.slice(1));hash.set('spot',id);url.hash=hash.toString();window.history.replaceState(checkpointState(window.history.state,null),'',url);if(window.innerWidth<=760)setSidebar(false);setDetailHidden(false);setSelectedId(id);setTab('overview');setFilterOpen(false)}
+ function select(id:string){const url=new URL(window.location.href);const hash=new URLSearchParams(url.hash.slice(1));hash.set('spot',id);url.hash=hash.toString();window.history.replaceState(inspectionHistory(window.history.state,location.href,url.href,inspected,id),'',url);if(window.innerWidth<=760)setSidebar(false);setDetailHidden(false);setSelectedId(id);setTab('overview');setFilterOpen(false)}
  function mapAction(type:string){setAction(a=>({type,nonce:a.nonce+1}))}
  useEffect(()=>{function key(e:KeyboardEvent){if(e.key==='Escape'&&!e.defaultPrevented){setResearchOpen(false);setFilterOpen(false);if(!settingsOpen&&!displaySettingsOpen&&!shareUrl)closeDetails()}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[settingsOpen,displaySettingsOpen,shareUrl]);
  async function saveLog(spotId:string,record:JournalRecord){const {revision,...entry}=record;const r=await fetch('/api/me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'record',spotId,record:entry,expectedRevision:revision})});const d=await r.json() as {error?:string;record:JournalRecord};if(!r.ok)throw new Error(d.error??'Save failed');journalEpoch.current++;setJournal(j=>({...j,[spotId]:d.record}));setSync('Synced');return d.record as JournalRecord}

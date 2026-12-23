@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readMapState,mergeMapState,shouldCenterSelection,mapSelection,keepInspection,checkpointFrom,checkpointState,reloadCheckpoint} from '../lib/map-state.ts';
+import {readMapState,mergeMapState,shouldCenterSelection,mapSelection,keepInspection,checkpointFrom,checkpointState,inspectionHistory,reloadCheckpoint} from '../lib/map-state.ts';
 test('map view and open detail survive refresh without storing location fixes',()=>{
  const saved=mergeMapState(null,{center:[45.618,-122.255],zoom:16.5,spotId:'washougal-county-line-hand-launch',tab:'sources',detailHidden:false});
  assert.deepEqual(readMapState(JSON.stringify(saved)),saved);
@@ -52,6 +52,12 @@ test('inspection checkpoints belong to one history entry and preserve other stat
  const checkpoint={id:'a',filters:'washington',url:'https://example.test/#spot=a',center:[45,-122] as [number,number],zoom:16};
  const state=checkpointState({next:{key:'value'}},checkpoint);
  assert.deepEqual(checkpointFrom(state,checkpoint.url),checkpoint);
+ const next=checkpoint.url+'&sort=distance';
+ const sorted=inspectionHistory(state,checkpoint.url,next,checkpoint,'a');
+ assert.deepEqual(checkpointFrom(sorted,next),{...checkpoint,url:next});
+ assert.deepEqual(inspectionHistory(state,checkpoint.url,checkpoint.url,checkpoint,'a'),state);
+ assert.equal(checkpointFrom(inspectionHistory(state,checkpoint.url,next,checkpoint,'b'),next),null);
+ assert.equal(checkpointFrom(inspectionHistory(state,checkpoint.url,next,null,'a'),next),null);
  const saved={spotId:'a',detailHidden:true,center:[46,-123] as [number,number],zoom:14};
  assert.deepEqual(reloadCheckpoint(state,checkpoint.url,'reload',saved,'a'),checkpoint);
  assert.equal(reloadCheckpoint(state,checkpoint.url,'navigate',saved,'a'),null);

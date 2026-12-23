@@ -28,6 +28,11 @@ export function checkpointState(state:unknown,checkpoint:InspectionCheckpoint|nu
  const next=state&&typeof state==='object'&&!Array.isArray(state)?{...state as Record<string,unknown>}:{ };
  if(checkpoint)next[CHECKPOINT]=checkpoint;else delete next[CHECKPOINT];return next;
 }
+/** Keep an active inspection with its history entry when the app rewrites the current URL. */
+export function inspectionHistory(state:unknown,currentUrl:string,nextUrl:string,inspection:Inspection,spotId:string|null){
+ const saved=checkpointFrom(state,currentUrl);
+ return checkpointState(state,saved&&inspection&&saved.id===spotId&&saved.id===inspection.id&&saved.filters===inspection.filters?{...saved,url:nextUrl}:null);
+}
 export function reloadCheckpoint(state:unknown,url:string,navigation:string|undefined,saved:MapState,linkedSpot?:string):InspectionCheckpoint|null{
  const checkpoint=checkpointFrom(state,url);
  return navigation==='reload'&&checkpoint?.center&&checkpoint.id===saved.spotId&&(!linkedSpot||linkedSpot===checkpoint.id)?checkpoint:null;
