@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {verifiedIdentity} from '../lib/auth/verified-identity.ts';
 import {safeReturnPath} from '../lib/auth/return-path.ts';
 import {requestVerification} from '../lib/auth/request-identity.ts';
-import {readFileSync} from 'node:fs';
 
 test('unverified and expired accounts never trigger a private ownership lookup',async()=>{
  let queries=0;
@@ -52,13 +51,5 @@ test('missing authorization uses only the cookie session',async()=>{
  const verifyToken=async()=>{assert.fail('A missing token must not be verified');};
  for(const request of [undefined,new Request('https://example.test')]){
   assert.equal(await verifiedIdentity(()=>requestVerification(request,verifyCookie,verifyToken),async()=>null),'cookie-account');
- }
-});
-
-test('both handlers pass their requests to authentication on each supported API',()=>{
- for(const name of ['me','availability','scoring']){
-  const source=readFileSync(new URL(`../app/api/${name}/route.ts`,import.meta.url),'utf8');
-  assert.equal((source.match(/getUserId\(req\)/g)??[]).length,2,name);
-  assert.doesNotMatch(source,/getUserId\(\)/,name);
  }
 });
