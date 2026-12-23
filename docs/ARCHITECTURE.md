@@ -45,9 +45,11 @@ The map is open to guests. The site offers Google, Apple, and email with a passw
 
 The first request for a profile assigns a three-word username. The server uses the verified account to read or change it at `/api/account/profile`. PostgreSQL enforces uniqueness without regard to case. The response contains the public username only. See [[0005-comments]](adr/0005-comments.md) for its use on comments.
 
-The deletion page at `/account/delete` requires confirmation. The browser sends an empty `DELETE /api/account` request with the account ID it verified when the page opened in `X-Confirmed-Account`. The server verifies the current session independently. If another tab switched accounts, the IDs differ and the server refuses deletion. A native client sending a bearer token can omit the header. When present, it must match the verified identity.
+The deletion page at `/account/delete` requires confirmation before it sends an empty `DELETE /api/account` request. For profile reads, profile changes, and deletion, the browser sends the account ID it verified when the page opened in `X-Confirmed-Account`. The server verifies the current session independently. If another tab switched accounts, the IDs differ and the server refuses the request. A native client sending a bearer token can omit the header. When present, it must match the verified identity.
 
-The server uses the verified Auth ID to check the migration link and remove the Auth user, the link, and the personal records, preferences, and profile in one database statement. A conflicting identity blocks deletion. Shared availability, scoring defaults, and the audit trail remain.
+When saving a journal entry, favorite, preference, or username, the server takes a shared lock on the Auth user and verifies the migration link inside the same transaction. Deletion takes an exclusive lock on that row first. This lets an earlier save finish before deletion reads the records, and prevents a later save from recreating them.
+
+The server uses the verified Auth ID to check the migration link and remove the Auth user, the link, and the personal records, preferences, and profile in one transaction. A conflicting identity blocks deletion. Shared availability, scoring defaults, and the audit trail remain.
 
 Before deploying, apply the profile schema, confirm the server database role has the required access, and test deletion with synthetic accounts in an isolated database. When comment or photo storage is added, include it in the deletion process and verify cleanup before publishing those features.
 
