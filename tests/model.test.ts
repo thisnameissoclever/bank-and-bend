@@ -326,3 +326,16 @@ test('visitor text carries no research labels',()=>{
  for(const spot of data)walk(spot,spot.id);
  assert.deepEqual(found,[]);
 });
+
+test('a spot lists a page once for each finding',()=>{
+ const page=(url:string)=>{const u=new URL(url);return (u.host.replace(/^www\./,'')+u.pathname.replace(/\/$/,'')+u.search).toLowerCase();};
+ for(const s of data){
+  const seen=new Map<string,string>();
+  for(const source of s.sources){
+   if(!source.url||source.kind==='user')continue;
+   const key=page(source.url)+'|'+source.supports;
+   assert.equal(seen.get(key),undefined,`${s.id}: ${source.id} repeats ${seen.get(key)}`);
+   seen.set(key,source.id);
+  }
+ }
+});
