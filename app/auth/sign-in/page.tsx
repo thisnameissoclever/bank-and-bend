@@ -1,29 +1,239 @@
 'use client';
-import {useEffect,useState} from 'react';
-import {getBrowserAuth} from '../../../lib/auth/client';
-import {safeReturnPath} from '../../../lib/auth/return-path';
+import { useEffect, useState, type FormEvent } from 'react';
+import { getBrowserAuth } from '../../../lib/auth/client';
+import { safeReturnPath } from '../../../lib/auth/return-path';
 import './signin.css';
-
-export default function SignIn(){
- const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[signedIn,setSignedIn]=useState(false);
- useEffect(()=>{
-  if(new URLSearchParams(window.location.search).has('error'))setMessage('Google sign-in did not finish. Please try again.');
-  try{void getBrowserAuth().auth.getUser().then(({data})=>setSignedIn(!!data.user)).catch(()=>{});}catch{setMessage('Sign-in is not configured yet. You can still browse the map.');}
- },[]);
- async function signIn(){
-  setBusy(true);setMessage('');
-  try{
-   const returnTo=safeReturnPath(new URLSearchParams(window.location.search).get('return_to'));
-   // Exact allowlisted callback; the return destination stays in this browser.
-   try{sessionStorage.setItem('bank-bend-auth-return',returnTo);}catch{}
-   const {error}=await getBrowserAuth().auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('/auth/callback',window.location.origin).href,scopes:'openid email profile'}});
-   if(error)throw error;
-  }catch{setMessage('Could not start Google sign-in. Please try again.');setBusy(false);}
- }
- async function signOut(){
-  setBusy(true);
-  try{const {error}=await getBrowserAuth().auth.signOut();if(error)throw error;window.location.assign('/');}
-  catch{setMessage('Could not sign out. Please try again.');setBusy(false);}
- }
- return <main className="auth-page"><section className="auth-card"><a href="/" className="auth-brand">Bank & Bend</a><h1>{signedIn?'Your account':'Sign in'}</h1><p>Save your favorites, visits, comments, and filters across devices.</p><div className="auth-actions">{signedIn?<><a href="/" className="auth-primary">Return to map</a><button className="auth-plain" disabled={busy} onClick={signOut}>Sign out</button></>:<button disabled={busy} onClick={signIn}>{busy?'Opening Google…':'Continue with Google'}</button>}<p role="status">{message}</p></div>{!signedIn&&<a href="/" className="auth-back">Browse map</a>}</section></main>;
+type View = 'loading' | 'login' | 'signup' | 'reset' | 'check' | 'recovery' | 'saved' | 'account' | 'delete' | 'deleted';
+export default function SignIn() {
+    const [view, setView] = useState<View>('loading'), [busy, setBusy] = useState(false), [message, setMessage] = useState(''), [email, setEmail] = useState(''), [password, setPassword] = useState(''), [show, setShow] = useState(false), [username, setUsername] = useState(''), [saved, setSaved] = useState(''), [notice, setNotice] = useState('');
+    const [guest, setGuest] = useState('/');
+    const [profileLoaded, setProfileLoaded] = useState(false);
+    const change = (next: View) => { setMessage(''); setNotice(''); setPassword(''); setShow(false); setView(next); };
+    const returnTo = () => window.location.pathname === '/account/delete' ? '/account/delete' : safeReturnPath(new URLSearchParams(window.location.search).get('return_to'));
+    const remember = () => { try {
+        sessionStorage.setItem('bank-bend-auth-return', returnTo());
+    }
+    catch { } };
+    async function loadProfile() {
+        const response = await fetch('/api/account/profile', { cache: 'no-store' });
+        if (!response.ok)
+            throw new Error('profile');
+        const data = await response.json();
+        setUsername(data.username);
+        setSaved(data.username);
+        setProfileLoaded(true);
+    }
+    useEffect(() => {
+        setGuest(window.location.pathname === '/account/delete' ? '/' : returnTo());
+        const params = new URLSearchParams(window.location.search), deletion = window.location.pathname === '/account/delete';
+        if (params.has('error'))
+            setMessage('This sign-in or reset link could not be used. Please try again.');
+        try {
+            void getBrowserAuth().auth.getUser().then(async ({ data, error }) => {
+                if (error || !data.user) {
+                    if (params.has('recovery'))
+                        setMessage('This reset link has expired. Request a new link.');
+                    setView(params.has('recovery') ? 'reset' : 'login');
+                    return;
+                }
+                if (params.has('recovery')) {
+                    setView('recovery');
+                    return;
+                }
+                if (deletion) {
+                    setView('delete');
+                    return;
+                }
+                try {
+                    await loadProfile();
+                    setView('account');
+                }
+                catch {
+                    setMessage('Could not load your account. Please try again.');
+                    setView('account');
+                }
+            }).catch(() => { setMessage('Could not load your account. Please try again.'); setView('login'); });
+        }
+        catch {
+            setMessage('Sign-in is not available. Please try again.');
+            setView('login');
+        }
+    }, []);
+    async function oauth(provider: 'google' | 'apple') {
+        setBusy(true);
+        setMessage('');
+        remember();
+        try {
+            const { error } = await getBrowserAuth().auth.signInWithOAuth({ provider, options: { redirectTo: new URL('/auth/callback', window.location.origin).href } });
+            if (error)
+                throw error;
+        }
+        catch {
+            setMessage('Could not start sign-in. Please try again.');
+            setBusy(false);
+        }
+    }
+    async function submit(event: FormEvent) {
+        event.preventDefault();
+        setBusy(true);
+        setMessage('');
+        setNotice('');
+        try {
+            const auth = getBrowserAuth().auth;
+            if (view === 'login') {
+                const { error } = await auth.signInWithPassword({ email, password });
+                if (error)
+                    throw error;
+                window.location.assign(returnTo());
+                return;
+            }
+            if (view === 'signup') {
+                remember();
+                const { data, error } = await auth.signUp({ email, password, options: { emailRedirectTo: new URL('/auth/callback', window.location.origin).href } });
+                if (error)
+                    throw error;
+                if (data.session) {
+                    window.location.assign(returnTo());
+                    return;
+                }
+                setNotice('If you can sign up with that email address, you’ll receive a confirmation link.');
+                setView('check');
+            }
+            else if (view === 'reset') {
+                const { error } = await auth.resetPasswordForEmail(email, { redirectTo: new URL('/auth/callback', window.location.origin).href });
+                if (error)
+                    throw error;
+                setNotice('If that email is linked to an account, we’ll send you a password reset link.');
+                setView('check');
+            }
+            else if (view === 'recovery') {
+                const { data, error: verifyError } = await auth.getUser();
+                if (verifyError || !data.user)
+                    throw new Error('expired');
+                const { error } = await auth.updateUser({ password });
+                if (error)
+                    throw error;
+                setPassword('');
+                setView('saved');
+            }
+            else if (view === 'account') {
+                const response = await fetch('/api/account/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username }) });
+                const data = await response.json();
+                if (!response.ok) {
+                    setMessage(data.error || 'Could not save your username. Please try again.');
+                    return;
+                }
+                setUsername(data.username);
+                setSaved(data.username);
+                setNotice('Username saved.');
+            }
+        }
+        catch {
+            setPassword('');
+            setMessage(view === 'login' ? 'Check your email and password and try again.' : view === 'signup' ? 'We couldn’t create your account. Try again.' : view === 'recovery' ? 'Could not save your password. Request a new link and try again.' : 'We couldn’t complete that request. Try again.');
+        }
+        finally {
+            setBusy(false);
+        }
+    }
+    async function signOut() {
+        setBusy(true);
+        setMessage('');
+        try {
+            const { error } = await getBrowserAuth().auth.signOut();
+            if (error)
+                throw error;
+            window.location.assign('/');
+        }
+        catch {
+            setMessage('Could not sign out. Please try again.');
+            setBusy(false);
+        }
+    }
+    async function deleteAccount() {
+        setBusy(true);
+        setMessage('');
+        try {
+            const response = await fetch('/api/account', { method: 'DELETE' });
+            const result = await response.json();
+            if (!response.ok || !result.deleted)
+                throw new Error('delete');
+        }
+        catch {
+            setMessage('We couldn’t complete the deletion. Try again.');
+            setBusy(false);
+            return;
+        }
+        try {
+            const { error } = await getBrowserAuth().auth.signOut({ scope: 'local' });
+            if (error)
+                throw error;
+        }
+        catch {
+            setMessage('Your account was deleted. Clear this session by signing out.');
+        }
+        setBusy(false);
+        setView('deleted');
+        window.history.replaceState(null, '', '/auth/sign-in');
+    }
+    const title: Record<View, string> = { loading: 'Loading account', login: 'Log in', signup: 'Sign up', reset: 'Reset password', check: 'Check your email', recovery: 'Set a new password', saved: 'Password saved', account: 'Your account', delete: 'Delete account?', deleted: 'Account deleted' };
+    return <main className="account-shell">
+<header className="account-top">
+<a className="account-brand" href="/">
+<img src="/favicon.svg" alt=""/>Bank <i>&amp;</i> Bend</a>{(view === 'account' || view === 'delete') && <a href="/">← Back to map</a>}</header>
+<div className="account-stage">
+<section className="account-view">
+<div className="account-card">
+  <div className="account-intro">
+<h1>{title[view]}</h1>{(view === 'login' || view === 'signup') && <p>Keep favorites and visits in sync across devices.</p>}{view === 'reset' && <p>Enter the email address you use to log in.</p>}{view === 'check' && <p>{notice}</p>}{view === 'delete' && <p>This permanently deletes your account and all its data, including favorites and visits.</p>}</div>
+  {(view === 'login' || view === 'signup') && <>
+<div className="account-providers">
+<button disabled={busy} onClick={() => oauth('google')}>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+<path fill="#4285f4" d="M22 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.62a4.8 4.8 0 0 1-2.08 3.14v2.55h3.37C20.88 17.93 22 15.32 22 12.23Z"/>
+<path fill="#34a853" d="M12 22c2.7 0 4.96-.9 6.61-2.45l-3.37-2.55c-.93.63-2.12 1-3.24 1-2.6 0-4.82-1.76-5.61-4.13H2.91v2.63A10 10 0 0 0 12 22Z"/>
+<path fill="#fbbc05" d="M6.39 13.87a6 6 0 0 1 0-3.74V7.5H2.91a10 10 0 0 0 0 9Z"/>
+<path fill="#ea4335" d="M12 5.96c1.47 0 2.79.5 3.83 1.5l2.87-2.86A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.95 5.49l3.34 2.6C7.18 7.72 9.39 5.96 12 5.96Z"/>
+</svg>Continue with Google</button>
+<button disabled={busy} onClick={() => oauth('apple')}>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+<path fill="currentColor" d="M17.1 12.45c-.03-2 1.65-2.97 1.72-3.02-.94-1.38-2.4-1.57-2.91-1.59-1.24-.13-2.41.73-3.04.73-.63 0-1.6-.71-2.63-.69-1.36.02-2.62.79-3.32 2-1.42 2.45-.36 6.08 1.02 8.07.68.97 1.48 2.07 2.53 2.03 1.02-.04 1.41-.66 2.64-.66 1.23 0 1.58.66 2.66.64 1.1-.02 1.79-.99 2.47-1.97a8.51 8.51 0 0 0 1.12-2.29c-.03-.01-2.14-.83-2.16-3.25ZM15.1 6.55c.56-.68.94-1.61.84-2.55-.81.03-1.78.54-2.35 1.22-.52.6-.98 1.55-.86 2.47.9.07 1.81-.46 2.37-1.14Z"/>
+</svg>Continue with Apple</button>
+</div>
+<div className="account-separator">or use email</div>
+</>}
+  {view === 'account' && !profileLoaded && <><p className="account-error" role="alert">{message}</p><button onClick={() => { setMessage(''); void loadProfile().catch(() => setMessage('Could not load your account. Please try again.')); }}>Try again</button></>}
+  {(['login', 'signup', 'reset', 'recovery', 'account'] as View[]).includes(view) && (view !== 'account' || profileLoaded) && <form onSubmit={submit}>
+   {(view === 'login' || view === 'signup' || view === 'reset') && <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}/>
+</label>}
+   {(view === 'login' || view === 'signup' || view === 'recovery') && <label>{view === 'recovery' ? 'New password' : 'Password'}<span className="account-password">
+<input type={show ? 'text' : 'password'} autoComplete={view === 'login' ? 'current-password' : 'new-password'} required value={password} onChange={e => setPassword(e.target.value)}/>
+<button type="button" className="account-text" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? 'Hide' : 'Show'}</button>
+</span>
+</label>}
+   {view === 'account' && <label>Public username<input required maxLength={32} value={username} onChange={e => { setUsername(e.target.value); setMessage(''); setNotice(''); }}/>
+</label>}
+   {view === 'login' && <button type="button" className="account-text account-forgot" onClick={() => change('reset')}>Forgot password?</button>}
+   {view === 'recovery' && message && <button type="button" className="account-text" onClick={() => change('reset')}>Request a new reset link</button>}
+   {message && <p className="account-error" role="alert">{message}</p>}
+   <button className="account-primary" disabled={busy || (view === 'account' && (!username.trim() || username === saved))}>{view === 'login' ? 'Log in' : view === 'signup' ? 'Create account' : view === 'reset' ? 'Send reset link' : view === 'recovery' ? 'Save password' : 'Save username'}</button>
+   {view === 'account' && notice && <p role="status">{notice}</p>}
+  </form>}
+  {!['login', 'signup', 'reset', 'recovery', 'account'].includes(view) && message && <p className="account-error" role="alert">{message}</p>}
+  {(view === 'login' || view === 'signup') && <p className="account-switch">{view === 'login' ? 'New to Bank & Bend?' : 'Already have an account?'} <button className="account-text" onClick={() => change(view === 'login' ? 'signup' : 'login')}>{view === 'login' ? 'Sign up' : 'Log in'}</button>
+</p>}
+  {(view === 'reset' || view === 'check' || view === 'saved') && <button className="account-text" onClick={() => change('login')}>Back to log in</button>}
+  {view === 'account' && <div className="account-actions">
+<button disabled={busy} onClick={signOut}>Sign out</button>
+<a className="account-text" href="/account/delete">Delete account</a>
+</div>}
+  {view === 'delete' && <div className="account-decision">
+<button disabled={busy} onClick={() => { window.history.replaceState(null, '', '/auth/sign-in'); void loadProfile().then(() => change('account')).catch(() => { setMessage('Could not load your account.'); setView('account'); }); }}>Cancel</button>
+<button disabled={busy} className="account-danger" onClick={deleteAccount}>Delete account</button>
+</div>}
+  {view === 'deleted' && <>{message && <button disabled={busy} onClick={signOut}>Sign out</button>}<a className="account-button" href="/">Back to map</a>
+</>}
+ </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest}>Continue as guest</a>}</section>
+</div>
+</main>;
 }

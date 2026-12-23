@@ -9,8 +9,9 @@ export async function GET(request:Request){
  if(code&&!url.searchParams.has('error')){
   try{
    const client=await getAuth();
-   const {error}=await client.auth.exchangeCodeForSession(code);
-   if(!error)return NextResponse.redirect(new URL('/auth/complete',url.origin),{headers:{'Cache-Control':'private, no-store'}});
+   const {data,error}=await client.auth.exchangeCodeForSession(code);
+   const redirectType=(data as typeof data & {redirectType?:string|null}).redirectType;
+   if(!error)return NextResponse.redirect(new URL(redirectType==='recovery'?'/auth/sign-in?recovery=1':'/auth/complete',url.origin),{headers:{'Cache-Control':'private, no-store'}});
   }catch{}
  }
  return NextResponse.redirect(new URL('/auth/sign-in?error=oauth',url.origin),{headers:{'Cache-Control':'private, no-store'}});
