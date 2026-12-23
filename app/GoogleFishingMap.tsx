@@ -80,7 +80,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    const m=new GoogleMap(el.current,{
     center:latLng(saved.current.center||REGION_CENTER),zoom:saved.current.zoom??9,minZoom:6,
     mapTypeId:latest.current.layer==='satellite'?'hybrid':'roadmap',colorScheme:ColorScheme.DARK,
-    mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:false,
+    mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:false,cameraControl:false,
     rotateControl:false,tilt:0,heading:0,gestureHandling:'greedy',clickableIcons:false,scaleControl:true,
    });
    map.current=m;

@@ -108,8 +108,8 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .access-pin.moved b::before{content:'';position:absolute;z-index:-1;left:4px;top:4px;width:20px;height:20px;box-sizing:border-box;border:2px solid var(--pine);border-radius:0 5px 5px 5px;background:#17251f;box-shadow:0 2px 4px #0003;transform:rotate(calc(var(--pin-angle) + 135deg))}
 .access-pin.fishing.moved b{background:none}.access-pin.fishing.moved b::before{background:var(--pine)}
 .google-pin.current-location-pin,.google-pin.home-pin{width:26px;height:26px;display:grid;place-items:center}
-.google-map-zoom{position:absolute;z-index:500;right:12px;bottom:48px;display:grid;border-radius:5px;overflow:hidden;box-shadow:0 2px 8px #0008}
-.google-map-zoom button{background:#162a22;color:#e6eee3;border:0;width:34px;height:34px;font-size:25px;line-height:1;cursor:pointer}
+.google-map-zoom{position:absolute;z-index:500;right:12px;bottom:48px;width:39px;border:1px solid #30443b;display:grid;border-radius:5px;overflow:hidden;box-shadow:0 2px 8px #0008}
+.google-map-zoom button{background:#162a22;color:#e6eee3;border:0;width:100%;height:34px;font-size:25px;line-height:1;cursor:pointer}
 .google-map-zoom button+button{border-top:1px solid #42554a}
 .google-map-zoom button:hover{background:#284234}
 .google-map-zoom button:focus-visible{outline:2px solid #dce8a3;outline-offset:-3px}
