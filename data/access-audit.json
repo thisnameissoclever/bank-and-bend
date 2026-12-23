@@ -1814,12 +1814,13 @@
     "report": "docs/research/2026-12-22-coverage-expansion.md",
     "ledger": "data/coverage-expansion-2026-12-22.json",
     "reviewed": 46,
-    "supported": 33,
-    "unresolved": 13,
+    "supported": 28,
+    "unresolved": 18,
     "blocked": 0,
-    "active": 11,
-    "inactive": 35,
-    "note": "Supported access is evaluated separately from current fishing availability. Seasonal closures, high-water checks, low water, paid entry rules, and advisories stay visible on each record."
+    "active": 2,
+    "inactive": 44,
+    "note": "The December 23 correction reviewed fishing and parking coordinates at affected sites and water levels at connected sites. The access audit classifies the evidence for the location and its route. Effective availability also applies closures and current conditions.",
+    "correctedAt": "2026-12-23"
   },
   "latestCorridorReview": {
     "checkedAt": "2026-11-23",
@@ -2983,45 +2984,45 @@
     ]
   },
   "currentCorpusSummary": {
-    "assessedAt": "2026-12-22",
+    "assessedAt": "2026-12-23",
     "count": 533,
     "statusCounts": {
-      "supported": 281,
-      "unresolved": 229,
+      "supported": 276,
+      "unresolved": 234,
       "blocked": 23
     },
     "sourceAvailabilityByState": {
       "WA": {
-        "active": 93,
-        "inactive": 132
+        "active": 89,
+        "inactive": 136
       },
       "OR": {
-        "active": 96,
-        "inactive": 212
+        "active": 88,
+        "inactive": 220
       }
     },
     "effectiveAvailabilityByState": {
       "WA": {
-        "active": 87,
-        "inactive": 138
+        "active": 83,
+        "inactive": 142
       },
       "OR": {
-        "active": 94,
-        "inactive": 214
+        "active": 86,
+        "inactive": 222
       }
     },
-    "effectiveAvailabilityBasis": "availabilityFor() evaluates availability, scheduledClosures, inactiveFrom, and accessAudit from data/spots.json. Those checked-in December 22, 2026 spot records already reflect the high-water checks in data/water-checks.json. Saved shared records from the overdue audit are in data/availability-proposals-2026-12-23.json through 2026-12-25.json until applied.",
+    "effectiveAvailabilityBasis": "availabilityFor() evaluates the checked-in spot records as of December 23, 2026, including the access audit, scheduled closures, and inactiveFrom. These counts use catalog availability before any shared record overrides.",
     "recordedVisualReviewCount": 533,
-    "missingParking": 142,
-    "missingFishing": 240,
+    "missingParking": 143,
+    "missingFishing": 245,
     "allMissingPinsExplained": true,
     "additions": {
       "count": 46,
-      "active": 11,
-      "inactive": 35
+      "active": 2,
+      "inactive": 44
     },
     "additionsSinceCount": 487,
-    "pinCountingNote": "missingParking (142) and missingFishing (240) count listings with null coordinates. UI navigation disables directions through supportedPin() on 260 parking and 258 fishing entries because inactive unresolved or blocked listings retain verified pins that stay hidden while inactive."
+    "pinCountingNote": "Null coordinates: 143 parking, 245 fishing. supportedPin() rejects 265 parking pins and 263 fishing pins when coordinates or access evidence are insufficient. navigationFor() also disables both directions for each inactive listing, for totals of 369 disabled parking buttons and 367 disabled fishing buttons in the checked-in catalog."
   },
   "previousCorpusSummary": {
     "assessedAt": "2026-12-13",

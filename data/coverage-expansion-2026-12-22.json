@@ -60,9 +60,9 @@
   ],
   "newLocations": 46,
   "totalLocations": 533,
-  "newActiveLocations": 11,
-  "newInactiveLocations": 35,
-  "newSupportedAccesses": 33,
+  "newActiveLocations": 2,
+  "newInactiveLocations": 44,
+  "newSupportedAccesses": 28,
   "newPaidLocations": 3,
   "newPaidIds": [
     "mineral-lake-lions-den-docks",
@@ -75,18 +75,18 @@
       "baseline": 209,
       "added": 16,
       "total": 225,
-      "addedActive": 4,
-      "addedInactive": 12,
-      "addedSupported": 12,
+      "addedActive": 0,
+      "addedInactive": 16,
+      "addedSupported": 10,
       "addedPaid": 2
     },
     "OR": {
       "baseline": 278,
       "added": 30,
       "total": 308,
-      "addedActive": 7,
-      "addedInactive": 23,
-      "addedSupported": 21,
+      "addedActive": 2,
+      "addedInactive": 28,
+      "addedSupported": 18,
       "addedPaid": 1
     }
   },
@@ -305,7 +305,7 @@
       "orBandInRange150": 298,
       "orBandOutside150OrUnrouted": 76
     },
-    "boundaryRetentionNote": "The OSMB Giles French Park facility locator (45.7017, -120.7288) lies 9.98 miles outside the 487-spot baseline hull (inside the 10.0-mile search band), while its verified casting bank east of the ramp (45.702456, -120.726898) lies 10.08 miles outside the baseline hull. It is retained under docs/COVERAGE.md, which uses the approximate ten-mile outward buffer to define research scope without clipping adjacent verified casting positions."
+    "boundaryRetentionNote": "The Oregon State Marine Board facility locator (45.7017, -120.7288) was 9.98 miles outside the baseline hull and inside the search band. The original fishing point (45.702456, -120.726898) was 10.08 miles outside the hull. The December 23 review withheld that fishing pin. The listing remains in scope based on the facility locator."
   },
   "routeMethod": "Non-live public OSRM driving table estimates from generic Vancouver city center (45.6387, -122.6615) using no fallback speed, matching lib/travel.ts. Used strictly for research screening; driveMinutes stays null on every spot record and no drive times are stored in data/coverage-audit.json.",
   "jurisdictionAuthorities": {
@@ -666,7 +666,7 @@
       ],
       "zeroNewLeads": false,
       "blockers": [],
-      "outcome": "Added 4 Mason and Grays Harbor spots (1 active, 3 inactive on December 22, 2026 after Chehalis high-water checks and Bowers Lake pin withholding) and classified Lost Lake outside range."
+      "outcome": "Added four Mason and Grays Harbor listings. On December 23, 0 were active and 4 inactive. The review also classified Lost Lake outside the road screen."
     },
     {
       "checkedAt": "2026-12-21",
@@ -862,7 +862,7 @@
       "blockers": [
         "https://www.ci.warrenton.or.us/marinas returned HTTP 403; used OSMB GIS, Oregon Shoreline Access, and ODFW rules."
       ],
-      "outcome": "Added 9 Clatsop spots (4 active, 5 inactive on December 22, 2026: 3 high water and 2 unresolved) and reconciled all coastal marina and ocean beach leads."
+      "outcome": "Added nine Clatsop listings and reconciled the marina and beach leads. On December 23, 2 were active and 7 inactive."
     },
     {
       "checkedAt": "2026-12-21",
@@ -923,7 +923,7 @@
       ],
       "zeroNewLeads": false,
       "blockers": [],
-      "outcome": "Resolved Sandpoint Park as an active Devils Lake shore spot with verified 2024 OSIP pins and sibling stocking/precaution records."
+      "outcome": "Added Sandpoint Park after finding the parking lot, paved route, and sandy beach in the 2024 Oregon Statewide Imagery Program imagery. The December 23 review left the listing inactive pending high-water clearance."
     },
     {
       "checkedAt": "2026-12-21",
@@ -1037,7 +1037,7 @@
       "blockers": [
         "https://www.nwp.usace.army.mil/Locations/Willamette-Valley/Foster/ and https://www.sweethomeor.gov/parks returned HTTP 403/404; verified access via OSMB live OA report and 2024 OSIP imagery."
       ],
-      "outcome": "Added 4 spots (Andrew Wiley and Pleasant Valley inactive for Waterloo high water; Calkins and Gedney Creek inactive due to confirmed OSMB 11 percent storage low-water closure)."
+      "outcome": "Added four listings. Andrew Wiley and Pleasant Valley fell short on the Waterloo high-water check. Calkins and Gedney Creek were closed for low water at 11 percent storage in the source checked December 21. The December 22 Oregon State Marine Board report retained both closures at 22 percent storage."
     },
     {
       "checkedAt": "2026-12-21",
@@ -1081,7 +1081,7 @@
       "blockers": [
         "https://www.nwp.usace.army.mil/Locations/Columbia-River/John-Day/ and fs.usda.gov returned HTTP 403; verified via OSMB live OA report, Sherman County, and ODFW Easy Angling Central Zone."
       ],
-      "outcome": "Added Giles French Park and Rufus Landing (active with Mid-Columbia OHA advisory) plus Rock Creek Reservoir and Keeps Mill Campground (inactive for winter/fire closures)."
+      "outcome": "Added Giles French Park and Rufus Landing with the Mid-Columbia fish advisory, plus Rock Creek Reservoir and Keeps Mill Campground. The December 23 review kept all four inactive pending high-water clearance or reopening."
     },
     {
       "checkedAt": "2026-12-21",
@@ -1254,12 +1254,16 @@
       "routeMinutes": 141.34,
       "decision": "added",
       "matchedSpotId": "isabella-lake-wdfw-bank",
-      "boatLaunchMarginCheck": "Compact sandy shore clearing beside the small-craft launch allows limited bank casting when yielding to launching boats.",
-      "reason": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins.",
+      "boatLaunchMarginCheck": "WDFW lists a gravel ramp and shore access. The imagery leaves legal parking off the drive and a separate dry casting position unconfirmed.",
+      "reason": "Inactive. WDFW lists bank fishing and one public lot at the launch. Legal parking off the approach and a dry casting position clear of the launch lane still need confirmation.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake"
-      ]
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake",
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/isabella-lake-411",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705383.047%2C5969324.339%2C-13705235.959%2C5969471.427&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705370.801%2C5969244.599%2C-13705223.714%2C5969391.687&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins."
     },
     {
       "state": "WA",
@@ -1323,10 +1327,13 @@
       "decision": "added",
       "matchedSpotId": "american-lake-wdfw-south-bank",
       "boatLaunchMarginCheck": "Over 400 feet of open beach northeast of the southwest concrete launch ramp keeps casters well clear of boat lanes.",
-      "reason": "Added as active WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking.",
+      "reason": "Added as WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking. Inactive. The height of high water at American Lake’s south launch beach is unconfirmed. The lake receives creek inflow and has a controlled outlet.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+        "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+        "https://www.amlakeimprovementclub.com/lake-level",
+        "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
       ]
     },
     {
@@ -1619,12 +1626,16 @@
       "routeMinutes": 141.34,
       "decision": "added",
       "matchedSpotId": "isabella-lake-wdfw-bank",
-      "boatLaunchMarginCheck": "Compact sandy shore clearing beside the small-craft launch allows limited bank casting when yielding to launching boats.",
-      "reason": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins.",
+      "boatLaunchMarginCheck": "WDFW lists a gravel ramp and shore access. The imagery leaves legal parking off the drive and a separate dry casting position unconfirmed.",
+      "reason": "Inactive. WDFW lists bank fishing and one public lot at the launch. Legal parking off the approach and a dry casting position clear of the launch lane still need confirmation.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake"
-      ]
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake",
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/isabella-lake-411",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705383.047%2C5969324.339%2C-13705235.959%2C5969471.427&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705370.801%2C5969244.599%2C-13705223.714%2C5969391.687&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins."
     },
     {
       "state": "WA",
@@ -1670,10 +1681,13 @@
       "decision": "added",
       "matchedSpotId": "american-lake-wdfw-south-bank",
       "boatLaunchMarginCheck": "Over 400 feet of open beach northeast of the southwest concrete launch ramp keeps casters well clear of boat lanes.",
-      "reason": "Added as active WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking.",
+      "reason": "Added as WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking. Inactive. The height of high water at American Lake’s south launch beach is unconfirmed. The lake receives creek inflow and has a controlled outlet.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/Major_Fishing_Area/MapServer/0",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+        "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+        "https://www.amlakeimprovementclub.com/lake-level",
+        "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
       ]
     },
     {
@@ -1849,12 +1863,16 @@
       "routeMinutes": 146.4,
       "decision": "added",
       "matchedSpotId": "isabella-lake-wdfw-bank",
-      "boatLaunchMarginCheck": "Compact sandy shore clearing beside the small-craft launch allows limited bank casting when yielding to launching boats.",
-      "reason": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins.",
+      "boatLaunchMarginCheck": "WDFW lists a gravel ramp and shore access. The imagery leaves legal parking off the drive and a separate dry casting position unconfirmed.",
+      "reason": "Inactive. WDFW lists bank fishing and one public lot at the launch. Legal parking off the approach and a dry casting position clear of the launch lane still need confirmation.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake"
-      ]
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake",
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/isabella-lake-411",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705383.047%2C5969324.339%2C-13705235.959%2C5969471.427&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705370.801%2C5969244.599%2C-13705223.714%2C5969391.687&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins."
     },
     {
       "state": "WA",
@@ -1916,10 +1934,13 @@
       "decision": "added",
       "matchedSpotId": "american-lake-wdfw-south-bank",
       "boatLaunchMarginCheck": "Over 400 feet of open beach northeast of the southwest concrete launch ramp keeps casters well clear of boat lanes.",
-      "reason": "Added as active WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking.",
+      "reason": "Added as WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking. Inactive. The height of high water at American Lake’s south launch beach is unconfirmed. The lake receives creek inflow and has a controlled outlet.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+        "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+        "https://www.amlakeimprovementclub.com/lake-level",
+        "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
       ]
     },
     {
@@ -2161,10 +2182,13 @@
       "decision": "added",
       "matchedSpotId": "american-lake-wdfw-south-bank",
       "boatLaunchMarginCheck": "Over 400 feet of open beach northeast of the southwest concrete launch ramp keeps casters well clear of boat lanes.",
-      "reason": "Added as active WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking.",
+      "reason": "Added as WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking. Inactive. The height of high water at American Lake’s south launch beach is unconfirmed. The lake receives creek inflow and has a controlled outlet.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+        "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+        "https://www.amlakeimprovementclub.com/lake-level",
+        "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
       ]
     },
     {
@@ -2177,13 +2201,19 @@
       "routeMinutes": 145.75,
       "decision": "added",
       "matchedSpotId": "american-lake-park-north-bank",
-      "boatLaunchMarginCheck": "East day-use lot leads to public shore clear of west launch lanes; summer swim buoys occupy east cove.",
-      "reason": "Added as active City of Lakewood north-shore access with verified parking and shoreline pins.",
+      "boatLaunchMarginCheck": "The old fishing point is inside the buoyed swim area. City rules prohibit fishing there and from the boat launch or docks. The east lot remains mapped.",
+      "reason": "Inactive. Lakewood bars fishing in the buoyed swim area and from the boat launch and docks. The former pin was in the swim area. A legal shore position with dry footing at high water still needs confirmation.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
         "https://cityoflakewood.us/american-lake-park/",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake"
-      ]
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+        "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+        "https://www.amlakeimprovementclub.com/lake-level",
+        "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "https://cityoflakewood.us/summer-safety/",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13643484.921%2C5965026.159%2C-13643337.905%2C5965173.175&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as active City of Lakewood north-shore access with verified parking and shoreline pins."
     },
     {
       "state": "WA",
@@ -2243,12 +2273,16 @@
       "routeMinutes": 141.41,
       "decision": "added",
       "matchedSpotId": "isabella-lake-wdfw-bank",
-      "boatLaunchMarginCheck": "Compact sandy shore clearing beside the small-craft launch allows limited bank casting when yielding to launching boats.",
-      "reason": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins.",
+      "boatLaunchMarginCheck": "WDFW lists a gravel ramp and shore access. The imagery leaves legal parking off the drive and a separate dry casting position unconfirmed.",
+      "reason": "Inactive. WDFW lists bank fishing and one public lot at the launch. Legal parking off the approach and a dry casting position clear of the launch lane still need confirmation.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake"
-      ]
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake",
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/isabella-lake-411",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705383.047%2C5969324.339%2C-13705235.959%2C5969471.427&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705370.801%2C5969244.599%2C-13705223.714%2C5969391.687&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins."
     },
     {
       "state": "WA",
@@ -2410,10 +2444,13 @@
       "decision": "added",
       "matchedSpotId": "american-lake-wdfw-south-bank",
       "boatLaunchMarginCheck": "Over 400 feet of open beach northeast of the southwest concrete launch ramp keeps casters well clear of boat lanes.",
-      "reason": "Added as active WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking.",
+      "reason": "Added as WDFW south-shore access with verified parking and beach pins and November 25, 2026 legal rainbow stocking. Inactive. The height of high water at American Lake’s south launch beach is unconfirmed. The lake receives creek inflow and has a controlled outlet.",
       "sourceUrls": [
         "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+        "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+        "https://www.amlakeimprovementclub.com/lake-level",
+        "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
       ]
     },
     {
@@ -2506,12 +2543,16 @@
       "routeMinutes": 141.46,
       "decision": "added",
       "matchedSpotId": "isabella-lake-wdfw-bank",
-      "boatLaunchMarginCheck": "Compact sandy shore clearing beside the small-craft launch allows limited bank casting when yielding to launching boats.",
-      "reason": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins.",
+      "boatLaunchMarginCheck": "WDFW lists a gravel ramp and shore access. The imagery leaves legal parking off the drive and a separate dry casting position unconfirmed.",
+      "reason": "Inactive. WDFW lists bank fishing and one public lot at the launch. Legal parking off the approach and a dry casting position clear of the launch lane still need confirmation.",
       "sourceUrls": [
         "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake"
-      ]
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake",
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/isabella-lake-411",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705383.047%2C5969324.339%2C-13705235.959%2C5969471.427&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705370.801%2C5969244.599%2C-13705223.714%2C5969391.687&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as active WDFW year-round access with verified parking and launch-side shoreline pins."
     },
     {
       "state": "WA",
@@ -2688,13 +2729,19 @@
       "routeMinutes": 145.75,
       "decision": "added",
       "matchedSpotId": "american-lake-park-north-bank",
-      "boatLaunchMarginCheck": "East day-use lot leads to public shore clear of west launch lanes; summer swim buoys occupy east cove.",
-      "reason": "Added as active City of Lakewood north-shore access with verified parking and shoreline pins.",
+      "boatLaunchMarginCheck": "The old fishing point is inside the buoyed swim area. City rules prohibit fishing there and from the boat launch or docks. The east lot remains mapped.",
+      "reason": "Inactive. Lakewood bars fishing in the buoyed swim area and from the boat launch and docks. The former pin was in the swim area. A legal shore position with dry footing at high water still needs confirmation.",
       "sourceUrls": [
         "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
         "https://cityoflakewood.us/american-lake-park/",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake"
-      ]
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+        "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+        "https://www.amlakeimprovementclub.com/lake-level",
+        "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "https://cityoflakewood.us/summer-safety/",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13643484.921%2C5965026.159%2C-13643337.905%2C5965173.175&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as active City of Lakewood north-shore access with verified parking and shoreline pins."
     },
     {
       "state": "WA",
@@ -2905,12 +2952,18 @@
       "routeMinutes": 141.05,
       "decision": "added",
       "matchedSpotId": "american-lake-harry-todd-pier",
-      "boatLaunchMarginCheck": "Dedicated L-shaped fishing pier sits north and clear of the swimming beach and rowing boat docks.",
-      "reason": "Added from Pass 2 City of Lakewood park search with verified parking and fishing-pier pins.",
+      "boatLaunchMarginCheck": "The corrected pin is on the outer arm of the dedicated L-shaped fishing pier, clear of the swimming beach and rowing docks.",
+      "reason": "Inactive pending a high-water check. The corrected fishing pin is on the outer arm of the dedicated pier.",
       "sourceUrls": [
         "https://cityoflakewood.us/harry-todd-park/",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake"
-      ]
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+        "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+        "https://www.amlakeimprovementclub.com/lake-level",
+        "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13643078.587%2C5962934.886%2C-13642931.607%2C5963081.866&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13643084.153%2C5962940.776%2C-13642937.173%2C5963087.757&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added from Pass 2 City of Lakewood park search with verified parking and fishing-pier pins."
     },
     {
       "state": "WA",
@@ -3538,13 +3591,22 @@
       "routeMinutes": 138.25,
       "decision": "added",
       "matchedSpotId": "columbia-rufus-landing-bank",
-      "boatLaunchMarginCheck": "Checked broad gravel USACE point west of ramp north of railroad; grade-separated access from Rufus and extensive open shoreline.",
-      "reason": "Added as Columbia River Rufus Landing bank with OHA Mid-Columbia resident-fish advisory.",
+      "boatLaunchMarginCheck": "The corrected fishing point is on open gravel at the northeast side of the point, past the inland brush and clear of the boat ramp.",
+      "reason": "Inactive pending a high-water check below John Day Dam. The corrected fishing pin is on open gravel beyond the inland brush. The Mid-Columbia resident-fish advisory applies.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
-        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
-      ]
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://public.crohms.org/dd/common/projects/www/jda.html",
+        "https://www.nwrfc.noaa.gov/station/flowplot/textPlot.cgi?id=JDAO3&pe=HF",
+        "https://public.crohms.org/tmt/documents/FPOM/2010/FFDRWG/JDA%20Lamprey%20Passage%20DDR.pdf#page=20",
+        "https://www.bpa.gov/-/media/Aep/efw/nepa/active/columbia-river-systems-operations-project-eis/crso-final-eis-chpt-1-2.pdf#page=60",
+        "https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs/334-338.pdf#page=2",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf#page=2",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13442446.007%2C5731420.415%2C-13442302.841%2C5731563.582&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13442400.144%2C5731436.830%2C-13442256.977%2C5731579.997&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as Columbia River Rufus Landing bank with OHA Mid-Columbia resident-fish advisory."
     },
     {
       "state": "OR",
@@ -3560,17 +3622,26 @@
       "routeMinutes": 135.51,
       "decision": "added",
       "matchedSpotId": "columbia-giles-french-park-bank",
-      "boatLaunchMarginCheck": "Checked paved USACE lot and long open eastern shoreline clear of the protected boat launch basin; grade-separated road from Rufus.",
-      "reason": "Added as Columbia River Giles French Park bank with OHA Mid-Columbia resident-fish advisory.",
+      "boatLaunchMarginCheck": "The paved park lot remains mapped. Brush obscures the old fishing point and the route from the lot.",
+      "reason": "Inactive. Brush hides the original fishing position and its approach. Releases from John Day Dam can raise this reach above the level at The Dalles Dam. The Mid-Columbia resident-fish advisory applies.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.shermancountyor.gov/279/Parks",
-        "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://public.crohms.org/dd/common/projects/www/jda.html",
+        "https://www.nwrfc.noaa.gov/station/flowplot/textPlot.cgi?id=JDAO3&pe=HF",
+        "https://public.crohms.org/tmt/documents/FPOM/2010/FFDRWG/JDA%20Lamprey%20Passage%20DDR.pdf#page=20",
+        "https://www.bpa.gov/-/media/Aep/efw/nepa/active/columbia-river-systems-operations-project-eis/crso-final-eis-chpt-1-2.pdf#page=60",
+        "https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs/334-338.pdf#page=2",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf#page=2",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13439328.404%2C5732723.528%2C-13439185.217%2C5732866.716&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13439408.108%2C5732620.879%2C-13439264.922%2C5732764.065&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
       ],
-      "verifiedBankLat": 45.702456,
-      "verifiedBankLng": -120.726898,
-      "verifiedBankOutsidePriorHullMiles": 10.08,
-      "boundaryNote": "The OSMB Giles French Park facility locator (45.7017, -120.7288) sits 9.98 miles outside the 487-spot baseline hull (inside the 10.0-mile search band), while its verified casting bank east of the ramp (45.702456, -120.726898) sits 10.08 miles outside the baseline hull. Retained under docs/COVERAGE.md, which uses the approximate ten-mile outward buffer to define research scope without clipping adjacent verified casting positions."
+      "boundaryNote": "The Oregon State Marine Board facility locator (45.7017, -120.7288) was 9.98 miles outside the baseline hull and inside the search band. The original fishing point (45.702456, -120.726898) was 10.08 miles outside the hull. The December 23 review withheld that fishing pin. The listing remains in scope based on the facility locator.",
+      "originalFinding": "Added as Columbia River Giles French Park bank with OHA Mid-Columbia resident-fish advisory.",
+      "originalFishingLat": 45.702456,
+      "originalFishingLng": -120.726898,
+      "originalFishingOutsidePriorHullMiles": 10.08
     },
     {
       "state": "OR",
@@ -3624,7 +3695,7 @@
       "decision": "added",
       "matchedSpotId": "foster-reservoir-gedney-creek-bank",
       "boatLaunchMarginCheck": "Checked cove margins beside two-lane ramp off North River Dr; paved lot and bank verified, currently closed for low water.",
-      "reason": "Added as Foster Reservoir Gedney Creek bank (inactive due to OSMB 11 percent storage low-water closure).",
+      "reason": "Added as Foster Reservoir Gedney Creek bank. Inactive. The Oregon State Marine Board’s December 22 report lists Gedney Creek closed due to low water. Foster Reservoir was at 22 percent storage in that report.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
@@ -3995,7 +4066,7 @@
       "decision": "excluded",
       "matchedSpotId": null,
       "boatLaunchMarginCheck": "Checked aerial imagery; industrial grain silos, active Union Pacific railroad tracks, and I-84 corridor sit directly against riprap with zero legal public parking or track crossing.",
-      "reason": "Excluded: active railroad tracks and industrial grain facility with no lawful public parking or bank crossing; use nearby Rufus Landing or Giles French Park.",
+      "reason": "Railroad tracks and a grain facility block lawful public access. The nearby Rufus Landing and Giles French Park listings are also inactive pending water-level checks.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ]
@@ -4149,12 +4220,17 @@
       "routeMinutes": 132.78,
       "decision": "added",
       "matchedSpotId": "cullaby-lake-carnahan-park-bank",
-      "boatLaunchMarginCheck": "Checked west launch margin beside gravel ramp and boarding float; clear grassy shore on motor-free north end.",
-      "reason": "Added as distinct north-end Cullaby Lake county park access.",
+      "boatLaunchMarginCheck": "Canopy hides the bank and route west of the boarding float. The review could not confirm a dry place to fish clear of the launch.",
+      "reason": "Inactive. Canopy hides the bank and route west of the boarding float. Dry footing at high water needs confirmation.",
       "sourceUrls": [
         "https://www.clatsopcounty.gov/561/Parks",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
-      ]
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.clatsopcounty.gov/media/11356#page=13",
+        "https://www.warrentonoregon.us/sites/default/files/fileattachments/public_works/page/5911/finalswmp_022008.pdf#page=17",
+        "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=26",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13793250.977%2C5795550.305%2C-13793106.773%2C5795694.509&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as distinct north-end Cullaby Lake county park access."
     },
     {
       "state": "OR",
@@ -4170,10 +4246,13 @@
       "decision": "added",
       "matchedSpotId": "cullaby-lake-county-park-bank",
       "boatLaunchMarginCheck": "Checked both launch margins; open mowed shoreline south of launch cove sits well clear of the two-lane boat ramp.",
-      "reason": "Added as Cullaby Lake County Park bank; OHA lifted autumn cyanobacteria notice Nov 24, 2026. Deactivated December 22, 2026 after 2009 USGS 3DEP check left 0.15 feet of clearance against required 3 feet.",
+      "reason": "Added as Cullaby Lake County Park bank; OHA lifted autumn cyanobacteria notice Nov 24, 2026. Inactive. The 2009 survey placed the Cullaby Lake County Park bank only about 0.2 feet above the nearby lake surface. Dry footing is unconfirmed at higher levels.",
       "sourceUrls": [
         "https://www.clatsopcounty.gov/561/Parks",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.clatsopcounty.gov/media/11356#page=13",
+        "https://www.warrentonoregon.us/sites/default/files/fileattachments/public_works/page/5911/finalswmp_022008.pdf#page=17",
+        "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=26"
       ]
     },
     {
@@ -4228,12 +4307,17 @@
       "routeMinutes": 133.06,
       "decision": "added",
       "matchedSpotId": "sunset-lake-clatsop-park-bank",
-      "boatLaunchMarginCheck": "Checked ramp margins north of Sunset Beach Lane bridge; cleared park shoreline sits beside the ramp before lily pads begin.",
-      "reason": "Added as Sunset Lake (Clatsop) Sunset Beach Park bank with ODFW stocking schedule.",
+      "boatLaunchMarginCheck": "The corrected parking point is separate from the ramp approach. The old fishing point was in the approach, and the review could not confirm a separate shore position.",
+      "reason": "Inactive. The corrected parking pin is clear of the launch lane. The original fishing pin was on the ramp approach, and a separate casting position still needs confirmation.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
-      ]
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://www.clatsopcounty.gov/media/30996#page=47",
+        "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=41",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13795823.578%2C5796452.186%2C-13795679.359%2C5796596.404&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13795867.438%2C5796447.048%2C-13795723.219%2C5796591.267&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as Sunset Lake (Clatsop) Sunset Beach Park bank with ODFW stocking schedule."
     },
     {
       "state": "OR",
@@ -4443,7 +4527,7 @@
       "decision": "added",
       "matchedSpotId": "foster-reservoir-calkins-park-bank",
       "boatLaunchMarginCheck": "Checked peninsula shoreline east of two-lane ramp; clear wooded bank separate from boat lanes, currently closed for low water.",
-      "reason": "Added as Foster Reservoir Calkins Park bank (inactive due to OSMB 11 percent storage low-water closure).",
+      "reason": "Added as Foster Reservoir Calkins Park bank. Inactive. The Oregon State Marine Board’s December 22 report lists Calkins Park closed due to low water. Foster Reservoir was at 22 percent storage in that report.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
@@ -4807,12 +4891,17 @@
       "routeMinutes": 140.84,
       "decision": "added",
       "matchedSpotId": "coffenbury-lake-north-ramp-bank",
-      "boatLaunchMarginCheck": "Checked both launch margins; paved north lot and ADA fishing dock/lawn south of ramp verified clear of boat lane.",
-      "reason": "Added as Coffenbury Lake Fort Stevens north ramp and dock with ODFW stocking and year-round OPRD access.",
+      "boatLaunchMarginCheck": "A paved path leads from the north lot to the outer edge of the separate fishing platform south of the launch.",
+      "reason": "Active. A paved path leads to the fishing platform south of the launch. The corrected pin is on the outer edge of the platform.",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=129",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
-      ]
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2Fft-stevens-map-bw-2023-web.035946.pdf#page=1",
+        "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=23",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799827.618%2C5808751.684%2C-13799683.198%2C5808896.104&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799815.372%2C5808745.254%2C-13799670.953%2C5808889.673&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as Coffenbury Lake Fort Stevens north ramp and dock with ODFW stocking and year-round OPRD access."
     },
     {
       "state": "OR",
@@ -5891,11 +5980,17 @@
       "routeMinutes": 143.41,
       "decision": "added",
       "matchedSpotId": "coffenbury-lake-south-picnic-bank",
-      "boatLaunchMarginCheck": "Non-ramp shoreline parcel or road-end evaluated against aerial imagery and ODFW/manager rules.",
-      "reason": "Added as distinct south Coffenbury Lake picnic shore access with separate Fort Stevens parking lot.",
+      "boatLaunchMarginCheck": "The marked picnic parking bay connects to the walkway. The corrected fishing point is on the grassy bank below the south shelter.",
+      "reason": "Active. The parking pin is in the marked picnic bay, and the fishing pin is on the grassy bank below the south shelter.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
-      ]
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2Fft-stevens-map-bw-2023-web.035946.pdf#page=1",
+        "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=23",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799296.950%2C5807875.395%2C-13799152.545%2C5808019.800&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799302.405%2C5807880.860%2C-13799158.000%2C5808025.265&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799170.937%2C5807891.309%2C-13799026.532%2C5808035.714&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+      ],
+      "originalFinding": "Added as distinct south Coffenbury Lake picnic shore access with separate Fort Stevens parking lot."
     },
     {
       "state": "OR",
@@ -6777,10 +6872,15 @@
       "decision": "added",
       "matchedSpotId": "devils-lake-sandpoint-park-bank",
       "boatLaunchMarginCheck": "Verified on centered aerial imagery.",
-      "reason": "Revisited previously deferred Lincoln City Parks lead; confirmed NE Loop Dr ADA parking, paved path, and sandy Devils Lake beach on 2024 OSIP imagery.",
+      "reason": "Revisited previously deferred Lincoln City Parks lead; confirmed NE Loop Dr ADA parking, paved path, and sandy Devils Lake beach on 2024 OSIP imagery. Inactive. Dry footing on the Sandpoint Park beach is unconfirmed at high water. Winter runoff and sand blocking the D River outlet can raise Devils Lake.",
       "sourceUrls": [
         "https://www.lincolncityparksandrec.org/parks-1/sandpoint-park",
-        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://www.lincolncity.org/home/showpublisheddocument/6820/638748648687700000#page=22",
+        "https://www.devilslakeor.us/aboutlake.html",
+        "https://www.dlwid.org/water-quality-sampling",
+        "https://www.dlakeoregon.com/monitor",
+        "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
       ]
     },
     {
@@ -7231,7 +7331,7 @@
         "foster-reservoir-gedney-creek-bank"
       ],
       "stockingConsistency": "Both new Foster Reservoir spots copy the exact 20 ODFW Willamette/Corvallis stocking events (10 in 2026, 10 in 2027) from foster-reservoir-sunnyside-bank. No stocking edits needed on existing siblings.",
-      "advisoryConsistency": "Both new spots match the existing OHA Foster Lake below-guideline non-detect status (none-reported) and carry waterQuality.sourceUpdatedAt 2026-08-06 directly from the live OHA ArcGIS OID 120 field read on December 21 while baseline sibling records stayed untouched. OSMB confirms Lewis Creek, Gedney Creek, and Calkins are closed at 11 percent storage while Sunnyside remains open.",
+      "advisoryConsistency": "Both new spots match the existing OHA Foster Lake below-guideline non-detect status (none-reported) and carry waterQuality.sourceUpdatedAt 2026-08-06 directly from the live OHA ArcGIS OID 120 field read on December 21 while baseline sibling records stayed untouched. The Oregon State Marine Board reported that Lewis Creek, Gedney Creek, and Calkins were closed at 11 percent storage in the review on December 21. Its December 22 report still listed Calkins and Gedney Creek closed at 22 percent storage.",
       "existingLewisCreekStatus": "Existing foster-reservoir-lewis-creek-bank is already active: false in data/spots.json and was left strictly untouched."
     },
     {
@@ -7318,9 +7418,881 @@
   ],
   "limitations": [
     "This expansion applies the documented November 15 method outward from the 487-location catalog across an approximate ten-mile planar buffer around the 11-vertex convex hull plus interior gaps inside Washington and Oregon and the tested 44 to 48 N, 125 to 120 W bounds, screened with the 150-minute public Vancouver city-center OSRM estimate without changing code or filter limits.",
-    "The OSMB Giles French Park facility locator (45.7017, -120.7288) sits 9.98 miles outside the 487-spot baseline hull while its verified casting bank east of the ramp (45.702456, -120.726898) sits 10.08 miles outside the baseline hull. It is retained under docs/COVERAGE.md because the approximate ten-mile outward buffer defines research scope without clipping adjacent verified casting banks.",
-    "Zero existing records among the 487 baseline locations in data/spots.json (commit 9b1f9ae) and zero data/availability-proposals-*.json files were modified. Existing proposal files (data/availability-proposals-2026-12-22.json through 2026-12-25.json) stayed untouched; all 46 newly added spots carry no shared database availability overrides (revision 0).",
+    "The Oregon State Marine Board facility locator (45.7017, -120.7288) was 9.98 miles outside the baseline hull and inside the search band. The original fishing point (45.702456, -120.726898) was 10.08 miles outside the hull. The December 23 review withheld that fishing pin. The listing remains in scope based on the facility locator.",
+    "The December 22 expansion retained all 487 baseline records. The December 23 correction lists the baseline records it revised under correction. Both changes retained all location IDs and the existing availability proposal files.",
     "Several municipal, county, USACE, USFS, and legacy WDFW URLs returned HTTP 403, 404, 406, SSL, or DNS errors during retrieval; every affected lead used documented official GIS, state park, OSMB, ODFW, or WDFW fallback records, and unverified leads stay off the map as unresolved.",
     "Esri World Imagery and OSIP 2024 aerial exports confirm physical parking and bank geometry at capture time; seasonal water levels, gates, and posted signs require ongoing routine checks."
-  ]
+  ],
+  "correction": {
+    "checkedAt": "2026-12-23",
+    "actualDirectionsBasis": "navigationFor() also disables both directions at inactive listings. Directions are counted from catalog data before shared availability overrides.",
+    "affectedExistingIds": [
+      "devils-lake-regatta-bank",
+      "devils-lake-holmes-road-bank",
+      "devils-lake-east-day-use-bank"
+    ],
+    "originalGaugeInputs": {
+      "lakeCelilo": {
+        "name": "Lake Celilo at The Dalles Dam",
+        "stations": {},
+        "toNavd88": 3.28,
+        "datumSource": "The gauge zero is 0 feet NGVD29. NOAA conversion tool: add 3.28 feet.",
+        "limit": {
+          "stage": 160,
+          "ceiling": true,
+          "note": "The Army Corps keeps the lake between 155 and 160 feet at the dam.",
+          "url": "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf"
+        },
+        "reading": {
+          "observedStage": null,
+          "observedAt": null,
+          "forecastStage": null,
+          "forecastThrough": null,
+          "highestStage": 160,
+          "height": 163.28,
+          "validThrough": "2027-01-19",
+          "fetchedAt": "2026-12-22T18:02:01.326Z"
+        }
+      },
+      "astoria": {
+        "name": "Columbia at Astoria",
+        "stations": {
+          "nwps": "ASTO3",
+          "tides": "9439040"
+        },
+        "toNavd88": 0.21,
+        "datumSource": "Both records read on mean lower low water, which NOAA puts 0.21 feet above NAVD88 at Tongue Point.",
+        "reading": {
+          "observedStage": 10.81,
+          "observedAt": "2026-12-21T17:54:00.000Z",
+          "forecastStage": 11.96,
+          "forecastThrough": "2026-12-29",
+          "highestStage": 11.96,
+          "height": 12.17,
+          "validThrough": "2026-12-29",
+          "fetchedAt": "2026-12-22T18:02:01.326Z"
+        }
+      }
+    },
+    "supersededChecks": [
+      {
+        "supersededBecause": "The Dalles Dam pool limit and historical imagery cannot bound local water below John Day Dam. John Day Dam releases can raise the local level.",
+        "previousCheck": {
+          "id": "columbia-giles-french-park-bank",
+          "surface": "ground",
+          "fishing": {
+            "lat": 45.702456,
+            "lng": -120.726898
+          },
+          "reach": "estimated",
+          "reachNote": "Upper Lake Celilo slopes above the flat The Dalles Dam ceiling (163.28 feet) under John Day Dam tailwater. No NWPS feed exists for John Day tailwater (JDAO3), so the highest lidar water surface beside the bank is included alongside lakeCelilo.",
+          "water": [
+            {
+              "gauge": "lakeCelilo"
+            },
+            {
+              "ownSurface": true
+            }
+          ],
+          "surveys": [
+            {
+              "source": "USGS 3DEP",
+              "name": "WA_FEMAHQ_2018_D18",
+              "year": 2019,
+              "height": 173.43,
+              "ringSpread": 6.04,
+              "lowestNearby": 164.7
+            },
+            {
+              "source": "USGS 3DEP",
+              "name": "ned19_n45x75_w120x75_or_wa_id_columbiariver_2010",
+              "year": 2010,
+              "height": 174.86,
+              "ringSpread": 6.43,
+              "lowestNearby": 162.27
+            },
+            {
+              "source": "USGS 3DEP",
+              "name": "OR_NRCSUSGS_2019_D19",
+              "year": 2020,
+              "height": 175.43,
+              "ringSpread": 7.3,
+              "lowestNearby": 163.2
+            },
+            {
+              "source": "Oregon lidar",
+              "name": "NORTH_CENTRAL_OREGON_2019_NRCS_USGS_LOT6D_N_OGIC_2011",
+              "year": 2019,
+              "height": 175.51,
+              "ringSpread": 8.68,
+              "lowestNearby": 163.2
+            },
+            {
+              "source": "Oregon lidar",
+              "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
+              "year": 2010,
+              "height": 176.84,
+              "ringSpread": 7.87,
+              "lowestNearby": 162.27
+            }
+          ],
+          "result": {
+            "status": "pass",
+            "ground": 173.43,
+            "water": 164.7,
+            "margin": 8.73,
+            "required": 3,
+            "waterFrom": "the highest lidar water surface beside the bank",
+            "detail": "Ground 173.4 feet in the 2019 USGS 3DEP survey.",
+            "computedAt": "2026-12-23T02:24:41.070Z",
+            "validThrough": "2027-01-19"
+          }
+        }
+      },
+      {
+        "supersededBecause": "The Dalles Dam pool limit and historical imagery cannot bound local water below John Day Dam. John Day Dam releases can raise the local level.",
+        "previousCheck": {
+          "id": "columbia-rufus-landing-bank",
+          "surface": "ground",
+          "fishing": {
+            "lat": 45.69428,
+            "lng": -120.754904
+          },
+          "reach": "estimated",
+          "reachNote": "Upper Lake Celilo slopes above the flat The Dalles Dam ceiling (163.28 feet) under John Day Dam tailwater. No NWPS feed exists for John Day tailwater (JDAO3), so the highest lidar water surface beside the bank is included alongside lakeCelilo.",
+          "water": [
+            {
+              "gauge": "lakeCelilo"
+            },
+            {
+              "ownSurface": true
+            }
+          ],
+          "surveys": [
+            {
+              "source": "USGS 3DEP",
+              "name": "WA_FEMAHQ_2018_D18",
+              "year": 2019,
+              "height": 168.1,
+              "ringSpread": 1.9,
+              "lowestNearby": 164.7
+            },
+            {
+              "source": "USGS 3DEP",
+              "name": "ned19_n45x75_w121x00_or_wa_id_columbiariver_2010",
+              "year": 2010,
+              "height": 168.16,
+              "ringSpread": 1.57,
+              "lowestNearby": 161.52
+            },
+            {
+              "source": "Oregon lidar",
+              "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
+              "year": 2010,
+              "height": 168.31,
+              "ringSpread": 2.1,
+              "lowestNearby": 161.53
+            }
+          ],
+          "result": {
+            "status": "pass",
+            "ground": 168.1,
+            "water": 164.7,
+            "margin": 3.4,
+            "required": 3,
+            "waterFrom": "the highest lidar water surface beside the bank",
+            "detail": "Ground 168.1 feet in the 2019 USGS 3DEP survey.",
+            "computedAt": "2026-12-23T02:24:41.070Z",
+            "validThrough": "2027-01-19"
+          }
+        }
+      },
+      {
+        "supersededBecause": "The Astoria tide and historical lake surface cannot bound levels on Cullaby Lake. Cullaby Creek supplies inflow and a separate structure controls the lake outlet.",
+        "previousCheck": {
+          "id": "cullaby-lake-carnahan-park-bank",
+          "surface": "ground",
+          "fishing": {
+            "lat": 46.095226,
+            "lng": -123.906234
+          },
+          "reach": "estimated",
+          "reachNote": "Cullaby Lake drains through the Skipanon tide-gate system to the Columbia estuary measured at Astoria.",
+          "water": [
+            {
+              "gauge": "astoria"
+            },
+            {
+              "ownSurface": true
+            }
+          ],
+          "surveys": [
+            {
+              "source": "USGS 3DEP",
+              "name": "ned19_n46x25_w124x00_or_lowercolumbiariver_2005",
+              "year": 2005,
+              "height": 17.31,
+              "ringSpread": 4.66,
+              "lowestNearby": 11.55
+            },
+            {
+              "source": "USGS 3DEP",
+              "name": "ned19_n46x25_w124x00_or_northcoast_2009",
+              "year": 2009,
+              "height": 17.4,
+              "ringSpread": 3.61,
+              "lowestNearby": 12.18
+            },
+            {
+              "source": "Oregon lidar",
+              "name": "LOWER_COLUMBIA_2005_PSLC_BARE_EARTH_OGIC_HARN",
+              "year": 2005,
+              "height": 19.1,
+              "ringSpread": 3.06,
+              "lowestNearby": 11.65
+            },
+            {
+              "source": "Oregon lidar",
+              "name": "OLC_NORTH_COAST_2009_BARE_EARTH_OGIC_HARN",
+              "year": 2009,
+              "height": 19.12,
+              "ringSpread": 3.47,
+              "lowestNearby": 12.17
+            }
+          ],
+          "result": {
+            "status": "pass",
+            "ground": 17.4,
+            "water": 12.18,
+            "margin": 5.22,
+            "required": 3,
+            "waterFrom": "the highest lidar water surface beside the bank",
+            "detail": "Ground 17.4 feet in the 2009 USGS 3DEP survey.",
+            "computedAt": "2026-12-23T02:24:41.070Z",
+            "validThrough": "2026-12-29"
+          }
+        }
+      }
+    ],
+    "records": [
+      {
+        "spotId": "devils-lake-regatta-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 44.973954,
+            "lng": -123.99904
+          },
+          "fishing": {
+            "lat": 44.973698,
+            "lng": -123.998667
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 44.973954,
+            "lng": -123.99904
+          },
+          "fishing": {
+            "lat": 44.973698,
+            "lng": -123.998667
+          }
+        },
+        "active": false,
+        "reason": "Dry access to Regatta Park’s fishing dock is unconfirmed at high water. Winter runoff and sand blocking the D River outlet can raise Devils Lake.",
+        "evidenceUrls": [
+          "https://www.lincolncity.org/home/showpublisheddocument/6820/638748648687700000#page=22",
+          "https://www.devilslakeor.us/aboutlake.html",
+          "https://www.dlwid.org/water-quality-sampling",
+          "https://www.dlakeoregon.com/monitor"
+        ]
+      },
+      {
+        "spotId": "devils-lake-holmes-road-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 44.989403,
+            "lng": -123.995137
+          },
+          "fishing": {
+            "lat": 44.989896,
+            "lng": -123.995055
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 44.989403,
+            "lng": -123.995137
+          },
+          "fishing": {
+            "lat": 44.989896,
+            "lng": -123.995055
+          }
+        },
+        "active": false,
+        "reason": "Dry access from the stairs to the Holmes Road Park fishing dock is unconfirmed at high water. Winter runoff and sand blocking the D River outlet can raise Devils Lake.",
+        "evidenceUrls": [
+          "https://www.lincolncity.org/home/showpublisheddocument/6820/638748648687700000#page=22",
+          "https://www.devilslakeor.us/aboutlake.html",
+          "https://www.dlwid.org/water-quality-sampling",
+          "https://www.dlakeoregon.com/monitor"
+        ]
+      },
+      {
+        "spotId": "devils-lake-east-day-use-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 44.967352,
+            "lng": -123.997286
+          },
+          "fishing": {
+            "lat": 44.967829,
+            "lng": -123.997475
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 44.967352,
+            "lng": -123.997286
+          },
+          "fishing": {
+            "lat": 44.967829,
+            "lng": -123.997475
+          }
+        },
+        "active": false,
+        "reason": "Dry access to the East Devils Lake day-use fishing dock is unconfirmed at high water. Winter runoff and sand blocking the D River outlet can raise Devils Lake.",
+        "evidenceUrls": [
+          "https://www.lincolncity.org/home/showpublisheddocument/6820/638748648687700000#page=22",
+          "https://www.devilslakeor.us/aboutlake.html",
+          "https://www.dlwid.org/water-quality-sampling",
+          "https://www.dlakeoregon.com/monitor"
+        ]
+      },
+      {
+        "spotId": "american-lake-wdfw-south-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 47.12185,
+            "lng": -122.56805
+          },
+          "fishing": {
+            "lat": 47.12254,
+            "lng": -122.56825
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 47.12185,
+            "lng": -122.56805
+          },
+          "fishing": {
+            "lat": 47.12254,
+            "lng": -122.56825
+          }
+        },
+        "active": false,
+        "reason": "The height of high water at American Lake’s south launch beach is unconfirmed. The lake receives creek inflow and has a controlled outlet.",
+        "evidenceUrls": [
+          "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+          "https://www.amlakeimprovementclub.com/lake-level",
+          "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+        ]
+      },
+      {
+        "spotId": "american-lake-park-north-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 47.14185,
+            "lng": -122.5604
+          },
+          "fishing": {
+            "lat": 47.14088,
+            "lng": -122.56085
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 47.14185,
+            "lng": -122.5604
+          },
+          "fishing": null
+        },
+        "originalArea": {
+          "lat": 47.14088,
+          "lng": -122.56085
+        },
+        "correctedArea": {
+          "lat": 47.14185,
+          "lng": -122.5604
+        },
+        "active": false,
+        "reason": "The City of Lakewood bars fishing in the swim area and from the boat launch and its docks. A separate legal shore position and dry footing at high water still need confirmation.",
+        "evidenceUrls": [
+          "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+          "https://www.amlakeimprovementclub.com/lake-level",
+          "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+          "https://cityoflakewood.us/summer-safety/",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13643484.921%2C5965026.159%2C-13643337.905%2C5965173.175&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+        ]
+      },
+      {
+        "spotId": "american-lake-harry-todd-pier",
+        "originalPins": {
+          "parking": {
+            "lat": 47.126689,
+            "lng": -122.554956
+          },
+          "fishing": {
+            "lat": 47.1281,
+            "lng": -122.5572
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 47.126689,
+            "lng": -122.554956
+          },
+          "fishing": {
+            "lat": 47.128136,
+            "lng": -122.55725
+          }
+        },
+        "originalArea": {
+          "lat": 47.1281,
+          "lng": -122.5572
+        },
+        "correctedArea": {
+          "lat": 47.128136,
+          "lng": -122.55725
+        },
+        "active": false,
+        "reason": "The height of the Harry Todd Park fishing pier and its approach above high water is unconfirmed. American Lake has a controlled outlet.",
+        "evidenceUrls": [
+          "https://cityoflakewood.us/wp-content/uploads/2019/01/AmericanLake_IAVMP_Final_83018-1.pdf#page=4",
+          "https://www.amlakeimprovementclub.com/lake-level",
+          "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13643078.587%2C5962934.886%2C-13642931.607%2C5963081.866&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13643084.153%2C5962940.776%2C-13642937.173%2C5963087.757&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+        ]
+      },
+      {
+        "spotId": "isabella-lake-wdfw-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 47.16665,
+            "lng": -123.11678
+          },
+          "fishing": {
+            "lat": 47.167137,
+            "lng": -123.11689
+          }
+        },
+        "correctedPins": {
+          "parking": null,
+          "fishing": null
+        },
+        "originalArea": {
+          "lat": 47.167137,
+          "lng": -123.11689
+        },
+        "correctedArea": {
+          "lat": 47.166907,
+          "lng": -123.116833
+        },
+        "active": false,
+        "reason": "WDFW lists shore fishing at the Isabella Lake launch. Legal parking and a dry place to cast clear of the launch lane still need confirmation.",
+        "evidenceUrls": [
+          "https://wdfw.wa.gov/places-to-go/water-access-sites/isabella-lake-411",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705383.047%2C5969324.339%2C-13705235.959%2C5969471.427&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13705370.801%2C5969244.599%2C-13705223.714%2C5969391.687&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+        ]
+      },
+      {
+        "spotId": "coffenbury-lake-north-ramp-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 46.17854,
+            "lng": -123.965907
+          },
+          "fishing": {
+            "lat": 46.177403,
+            "lng": -123.965312
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 46.17854,
+            "lng": -123.965907
+          },
+          "fishing": {
+            "lat": 46.177363,
+            "lng": -123.965202
+          }
+        },
+        "originalArea": {
+          "lat": 46.177403,
+          "lng": -123.965312
+        },
+        "correctedArea": {
+          "lat": 46.177363,
+          "lng": -123.965202
+        },
+        "active": true,
+        "reason": "Fort Stevens State Park and Coffenbury Lake north access are open year-round per Oregon Parks and Recreation Department and Oregon State Marine Board.",
+        "evidenceUrls": [
+          "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2Fft-stevens-map-bw-2023-web.035946.pdf#page=1",
+          "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=23",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799827.618%2C5808751.684%2C-13799683.198%2C5808896.104&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799815.372%2C5808745.254%2C-13799670.953%2C5808889.673&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+        ]
+      },
+      {
+        "spotId": "coffenbury-lake-south-picnic-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 46.172201,
+            "lng": -123.959332
+          },
+          "fishing": {
+            "lat": 46.171952,
+            "lng": -123.960545
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 46.172051,
+            "lng": -123.959413
+          },
+          "fishing": {
+            "lat": 46.171986,
+            "lng": -123.960594
+          }
+        },
+        "originalArea": {
+          "lat": 46.171952,
+          "lng": -123.960545
+        },
+        "correctedArea": {
+          "lat": 46.171986,
+          "lng": -123.960594
+        },
+        "active": true,
+        "reason": "Fort Stevens State Park south Coffenbury Lake day-use area is open year-round per Oregon Parks and Recreation Department.",
+        "evidenceUrls": [
+          "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2F%2Fft-stevens-map-bw-2023-web.035946.pdf#page=1",
+          "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=23",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799296.950%2C5807875.395%2C-13799152.545%2C5808019.800&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799302.405%2C5807880.860%2C-13799158.000%2C5808025.265&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799170.937%2C5807891.309%2C-13799026.532%2C5808035.714&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+        ]
+      },
+      {
+        "spotId": "cullaby-lake-county-park-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 46.085852,
+            "lng": -123.908429
+          },
+          "fishing": {
+            "lat": 46.084689,
+            "lng": -123.907279
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 46.085852,
+            "lng": -123.908429
+          },
+          "fishing": {
+            "lat": 46.084689,
+            "lng": -123.907279
+          }
+        },
+        "active": false,
+        "reason": "The 2009 survey placed the Cullaby Lake County Park bank only about 0.2 feet above the nearby lake surface. Dry footing is unconfirmed at higher levels.",
+        "evidenceUrls": [
+          "https://www.clatsopcounty.gov/media/11356#page=13",
+          "https://www.warrentonoregon.us/sites/default/files/fileattachments/public_works/page/5911/finalswmp_022008.pdf#page=17",
+          "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=26"
+        ]
+      },
+      {
+        "spotId": "cullaby-lake-carnahan-park-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 46.095388,
+            "lng": -123.906505
+          },
+          "fishing": {
+            "lat": 46.095226,
+            "lng": -123.906234
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 46.095388,
+            "lng": -123.906505
+          },
+          "fishing": null
+        },
+        "originalArea": {
+          "lat": 46.095226,
+          "lng": -123.906234
+        },
+        "correctedArea": {
+          "lat": 46.095388,
+          "lng": -123.906505
+        },
+        "active": false,
+        "reason": "Tree cover hides the fishing bank and approach at Carnahan County Park. Dry footing at high water also needs confirmation.",
+        "evidenceUrls": [
+          "https://www.clatsopcounty.gov/media/11356#page=13",
+          "https://www.warrentonoregon.us/sites/default/files/fileattachments/public_works/page/5911/finalswmp_022008.pdf#page=17",
+          "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=26",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13793250.977%2C5795550.305%2C-13793106.773%2C5795694.509&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+        ]
+      },
+      {
+        "spotId": "sunset-lake-clatsop-park-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 46.10076,
+            "lng": -123.92956
+          },
+          "fishing": {
+            "lat": 46.100844,
+            "lng": -123.929344
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 46.100812,
+            "lng": -123.929738
+          },
+          "fishing": null
+        },
+        "originalArea": {
+          "lat": 46.100844,
+          "lng": -123.929344
+        },
+        "correctedArea": {
+          "lat": 46.100812,
+          "lng": -123.929738
+        },
+        "active": false,
+        "reason": "The former fishing point was on the Sunset Lake ramp approach. A separate place to cast and its clearance at high water still need confirmation.",
+        "evidenceUrls": [
+          "https://www.clatsopcounty.gov/media/30996#page=47",
+          "https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=41",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13795823.578%2C5796452.186%2C-13795679.359%2C5796596.404&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13795867.438%2C5796447.048%2C-13795723.219%2C5796591.267&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+        ]
+      },
+      {
+        "spotId": "devils-lake-west-campground-dock",
+        "originalPins": {
+          "parking": null,
+          "fishing": {
+            "lat": 44.969924,
+            "lng": -124.008506
+          }
+        },
+        "correctedPins": {
+          "parking": null,
+          "fishing": {
+            "lat": 44.969924,
+            "lng": -124.008506
+          }
+        },
+        "active": false,
+        "reason": "Oregon State Parks closes Devils Lake State Recreation Area west campground for winter from December 1, 2026 through May 1, 2027.",
+        "evidenceUrls": []
+      },
+      {
+        "spotId": "devils-lake-sandpoint-park-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 44.987434,
+            "lng": -123.986386
+          },
+          "fishing": {
+            "lat": 44.98706,
+            "lng": -123.986318
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 44.987434,
+            "lng": -123.986386
+          },
+          "fishing": {
+            "lat": 44.98706,
+            "lng": -123.986318
+          }
+        },
+        "active": false,
+        "reason": "Dry footing on the Sandpoint Park beach is unconfirmed at high water. Winter runoff and sand blocking the D River outlet can raise Devils Lake.",
+        "evidenceUrls": [
+          "https://www.lincolncity.org/home/showpublisheddocument/6820/638748648687700000#page=22",
+          "https://www.devilslakeor.us/aboutlake.html",
+          "https://www.dlwid.org/water-quality-sampling",
+          "https://www.dlakeoregon.com/monitor",
+          "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+        ]
+      },
+      {
+        "spotId": "devils-lake-d-river-paddle-bank",
+        "originalPins": {
+          "parking": null,
+          "fishing": null
+        },
+        "correctedPins": {
+          "parking": null,
+          "fishing": null
+        },
+        "active": false,
+        "reason": "Official day-use parking permission and a dry legal casting position at D River Paddle Access need confirmation.",
+        "evidenceUrls": []
+      },
+      {
+        "spotId": "foster-reservoir-calkins-park-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 44.413498,
+            "lng": -122.624513
+          },
+          "fishing": {
+            "lat": 44.41379,
+            "lng": -122.62486
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 44.413498,
+            "lng": -122.624513
+          },
+          "fishing": {
+            "lat": 44.41379,
+            "lng": -122.62486
+          }
+        },
+        "active": false,
+        "reason": "The Oregon State Marine Board’s December 22 report lists Calkins Park closed due to low water. Foster Reservoir was at 22 percent storage in that report.",
+        "evidenceUrls": [
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+        ]
+      },
+      {
+        "spotId": "foster-reservoir-gedney-creek-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 44.420513,
+            "lng": -122.65295
+          },
+          "fishing": {
+            "lat": 44.420047,
+            "lng": -122.653393
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 44.420513,
+            "lng": -122.65295
+          },
+          "fishing": {
+            "lat": 44.420047,
+            "lng": -122.653393
+          }
+        },
+        "active": false,
+        "reason": "The Oregon State Marine Board’s December 22 report lists Gedney Creek closed due to low water. Foster Reservoir was at 22 percent storage in that report.",
+        "evidenceUrls": [
+          "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+        ]
+      },
+      {
+        "spotId": "columbia-giles-french-park-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 45.701812,
+            "lng": -120.727614
+          },
+          "fishing": {
+            "lat": 45.702456,
+            "lng": -120.726898
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 45.701812,
+            "lng": -120.727614
+          },
+          "fishing": null
+        },
+        "originalArea": {
+          "lat": 45.702456,
+          "lng": -120.726898
+        },
+        "correctedArea": {
+          "lat": 45.701812,
+          "lng": -120.727614
+        },
+        "active": false,
+        "reason": "Brush hides the footing and approach at Giles French Park. Releases from John Day Dam can also raise water above the level measured at The Dalles Dam.",
+        "evidenceUrls": [
+          "https://public.crohms.org/dd/common/projects/www/jda.html",
+          "https://www.nwrfc.noaa.gov/station/flowplot/textPlot.cgi?id=JDAO3&pe=HF",
+          "https://public.crohms.org/tmt/documents/FPOM/2010/FFDRWG/JDA%20Lamprey%20Passage%20DDR.pdf#page=20",
+          "https://www.bpa.gov/-/media/Aep/efw/nepa/active/columbia-river-systems-operations-project-eis/crso-final-eis-chpt-1-2.pdf#page=60",
+          "https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs/334-338.pdf#page=2",
+          "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf#page=2",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13439328.404%2C5732723.528%2C-13439185.217%2C5732866.716&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13439408.108%2C5732620.879%2C-13439264.922%2C5732764.065&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+        ]
+      },
+      {
+        "spotId": "columbia-rufus-landing-bank",
+        "originalPins": {
+          "parking": {
+            "lat": 45.693575,
+            "lng": -120.755429
+          },
+          "fishing": {
+            "lat": 45.69428,
+            "lng": -120.754904
+          }
+        },
+        "correctedPins": {
+          "parking": {
+            "lat": 45.693575,
+            "lng": -120.755429
+          },
+          "fishing": {
+            "lat": 45.694383,
+            "lng": -120.754492
+          }
+        },
+        "originalArea": {
+          "lat": 45.69428,
+          "lng": -120.754904
+        },
+        "correctedArea": {
+          "lat": 45.694383,
+          "lng": -120.754492
+        },
+        "active": false,
+        "reason": "Dry footing on the gravel point at Rufus Landing is unconfirmed at high water below John Day Dam. Releases from the dam can raise this part of the river above the level measured at The Dalles Dam.",
+        "evidenceUrls": [
+          "https://public.crohms.org/dd/common/projects/www/jda.html",
+          "https://www.nwrfc.noaa.gov/station/flowplot/textPlot.cgi?id=JDAO3&pe=HF",
+          "https://public.crohms.org/tmt/documents/FPOM/2010/FFDRWG/JDA%20Lamprey%20Passage%20DDR.pdf#page=20",
+          "https://www.bpa.gov/-/media/Aep/efw/nepa/active/columbia-river-systems-operations-project-eis/crso-final-eis-chpt-1-2.pdf#page=60",
+          "https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs/334-338.pdf#page=2",
+          "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/SiteAssets/Pages/Mid-Columbia/Mid-Columbia%20Fish%20Advisory%20Fact%20Sheet.pdf#page=2",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13442446.007%2C5731420.415%2C-13442302.841%2C5731563.582&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13442400.144%2C5731436.830%2C-13442256.977%2C5731579.997&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
+        ]
+      }
+    ]
+  }
 }

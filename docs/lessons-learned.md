@@ -2,7 +2,7 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-23
 verified_at: 959e291
 ---
 
@@ -23,3 +23,11 @@ A search for Devils Lake returned a different lake near Bend. The Lincoln City a
 ## Write an owner decision down in the session that hears it
 
 The owner had ruled out OpenStreetMap-based maps in an earlier session, and nothing recorded it: AGENTS.md, the docs, the commit messages, and agent memory were all silent. On 2026-12-22 a design interview offered such a map as an option, and the owner had to repeat the decision. AGENTS.md now requires a decision record in the session that hears the decision. Before offering options in a design question, read docs/adr and search the docs for the subject.
+
+## Verify where the fishing coordinate lands
+
+The December 22 expansion accepted coordinates near the intended fishing spots without verifying the exact place to stand. Center the image on the recorded coordinate using the imagery service's returned extent. At close zoom, identify the deck or dry bank and trace the walk to it. Check nearby swimming areas, boat ramps, and inland lawns before accepting a point. If the image and manager's rules still leave the standing position uncertain, withhold the fishing coordinate and record what needs confirmation.
+
+## Trace water control to the fishing position
+
+The December 22 expansion missed lake-level controls and used the reservoir level at one dam to judge banks where releases from another dam change the water level. Before marking an access active, trace the inflow, outlet, and controls, then verify that the gauge, forecast, or operator's maximum describes water at the fishing position. Check that water and ground heights use the same elevation reference. Record the inputs in `data/water-checks.json` and run the water-level check. Leave directions disabled when the available evidence cannot establish the required clearance.
