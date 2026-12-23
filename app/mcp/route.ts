@@ -1,8 +1,9 @@
 import {createScoringStore} from '../../lib/scoring-settings';
 import {env} from '../../lib/runtime';
-import {getUserId} from '../../lib/auth/server';
+import {getAccountIdentity} from '../../lib/auth/server';
+import {getDatabase} from '../../lib/database';
 import {corpus,spots} from '../../lib/corpus';
-import {getPersonal,saveRecord} from '../../lib/store';
+import {getPersonal,saveRecord,recordSchema} from '../../lib/store';
 import {availabilityFor,navigationFor,mapsArea,accessIsSupported} from '../../lib/model';
 import {canEditAvailability} from '../../lib/availability';
 import {createAvailabilityStore} from '../../lib/availability-store';
@@ -33,8 +34,9 @@ export async function POST(req:Request){
   if(b.method==='notifications/initialized')return new Response(null,{status:202});
   if(b.method==='tools/list')return ok({tools:toolList});
   if(b.method==='tools/call'){
-   const user=await getUserId();
-   if(!user)return ok({content:[{type:'text',text:'Authenticated user identity required.'}],isError:true});
+   const identity=await getAccountIdentity();
+   if(!identity)return ok({content:[{type:'text',text:'Authenticated user identity required.'}],isError:true});
+   const user=identity.storageId;
    const a=b.params.arguments??{};
    const availability=createAvailabilityStore(env.DB,env.AVAILABILITY_EDITOR_ID);
    const canEdit=canEditAvailability(user,env.AVAILABILITY_EDITOR_ID);
@@ -55,7 +57,8 @@ export async function POST(req:Request){
     if((result as {conflict?:boolean}).conflict)throw new Error('Availability changed. Read availability again before updating.');
    }else if(b.params.name==='update_fishing_visit'){
     if(!spots.some(s=>s.id===a.spot_id)||!Number.isInteger(a.expected_revision)||a.expected_revision<0)throw new Error('Invalid spot or revision');
-    result=await saveRecord(user,a.spot_id,{visited:a.visited,rating:a.rating,notes:a.notes,lastVisited:a.last_visited,favorite:a.favorite},a.expected_revision);
+    const record=recordSchema.parse({visited:a.visited,rating:a.rating,notes:a.notes,lastVisited:a.last_visited,favorite:a.favorite});
+    result=await getDatabase().withAccountWrite(identity,db=>saveRecord(user,a.spot_id,record,a.expected_revision,db));
     if((result as {conflict?:boolean}).conflict)throw new Error('Entry changed. Read the journal again before updating.');
    }else throw new Error('Unknown tool');
    return ok({content:[{type:'text',text:JSON.stringify(result)}]});

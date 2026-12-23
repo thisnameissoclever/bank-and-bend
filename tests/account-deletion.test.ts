@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PGlite} from '@electric-sql/pglite';
+import {guardAccountWrite} from '../lib/database.ts';
 import type {Database,Statement,DatabaseResult} from '../lib/database.ts';
 import {accountDeletionHandler,deleteAccount} from '../lib/account-deletion.ts';
 
@@ -21,7 +22,7 @@ async function database(){
   async all<T>(){return {results:(await this.run()).results as T[]};}
   async first<T>(){return (await this.all<T>()).results[0]??null;}
  }
- const db:Database={prepare(sql){return new Query(sql);},async batch(){throw new Error('Unexpected batch');}};
+ const db:Database={prepare(sql){return new Query(sql);},async batch(statements){return pg.transaction(async tx=>{const results:DatabaseResult[]=[];for(const statement of statements){const q=statement as Query;const result=await tx.query<Record<string,unknown>>(q.sql,q.values);results.push({results:result.rows,meta:{changes:result.affectedRows??0},success:true});}return results;});}};
  return {db,pg};
 }
 async function addPersonal(pg:PGlite,id:string,name:string){
@@ -47,6 +48,41 @@ test('deleting a migrated account removes its legacy and current personal data o
   assert.equal((await pg.query('SELECT * FROM account_links')).rows.length,1);
   assert.equal((await pg.query('SELECT * FROM scoring_settings')).rows.length,1);
  }finally{await pg.close();}
+});
+
+test('account guards refuse deleted or changed identities before writing',async()=>{
+ const {db,pg}=await database();try{
+  await pg.query('INSERT INTO auth.users VALUES($1)',[owner]);
+  await pg.query("INSERT INTO account_links(auth_user_id,legacy_user_id) VALUES($1,'legacy-owner')",[owner]);
+  let writes=0;
+  await guardAccountWrite(db,{authId:owner,storageId:'legacy-owner'},async()=>{writes++;});
+  await assert.rejects(guardAccountWrite(db,{authId:owner,storageId:owner},async()=>{writes++;}),/identity changed/);
+  await pg.query('DELETE FROM account_links WHERE auth_user_id=$1',[owner]);
+  await assert.rejects(guardAccountWrite(db,{authId:owner,storageId:'legacy-owner'},async()=>{writes++;}),/identity changed/);
+  await pg.query("INSERT INTO account_links(auth_user_id,legacy_user_id) VALUES($1,'legacy-owner')",[owner]);
+  assert.equal(await deleteAccount(db,owner),true);
+  for(const storageId of [owner,'legacy-owner'])await assert.rejects(guardAccountWrite(db,{authId:owner,storageId},async()=>{writes++;}),/no longer available/);
+  assert.equal(writes,1);
+ }finally{await pg.close();}
+});
+
+test('account guard locks Auth before checking the link and running the write',async()=>{
+ const calls:string[]=[];
+ const db={prepare(sql:string){calls.push(sql);return {bind(){return this;},async first(){return sql.includes('auth.users')?{id:owner}:{legacy_user_id:'legacy-owner'};}};}} as unknown as Database;
+ await guardAccountWrite(db,{authId:owner,storageId:'legacy-owner'},async()=>{calls.push('write');});
+ assert.match(calls[0],/FOR KEY SHARE/);
+ assert.match(calls[1],/account_links/);
+ assert.equal(calls[2],'write');
+});
+
+test('deletion locks the Auth row before the deletion statement in one batch',async()=>{
+ const statements:{sql:string;values:unknown[]}[]=[];
+ const db={
+  prepare(sql:string){const statement={sql,values:[] as unknown[],bind(...values:unknown[]){this.values=values;return this;}};statements.push(statement);return statement;},
+  async batch(items:unknown[]){assert.equal(items.length,2);assert.match(statements[0].sql,/FOR UPDATE/);assert.match(statements[1].sql,/DELETE FROM auth.users/);return [{results:[{id:owner}]},{results:[{deleted:true}]}];},
+ } as unknown as Database;
+ assert.equal(await deleteAccount(db,owner),true);
+ assert.deepEqual(statements.map(s=>s.values),[[owner],[owner]]);
 });
 
 test('unlinked accounts delete their own data and absent identities change nothing',async()=>{

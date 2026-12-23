@@ -2,7 +2,9 @@ import type {Database} from './database';
 
 /** Delete Auth and personal rows in one PostgreSQL statement. */
 export async function deleteAccount(db:Database,authUserId:string):Promise<boolean>{
- const result=await db.prepare(`
+ const statements=[
+ db.prepare('SELECT id FROM auth.users WHERE id=$1::uuid FOR UPDATE').bind(authUserId),
+ db.prepare(`
   WITH owned_ids AS MATERIALIZED (
    SELECT ($1::uuid)::text AS user_id
    UNION SELECT legacy_user_id FROM account_links WHERE auth_user_id=($1::uuid)::text
@@ -34,8 +36,9 @@ export async function deleteAccount(db:Database,authUserId:string):Promise<boole
    DELETE FROM account_profiles WHERE user_id IN (SELECT user_id FROM deleted_ids) RETURNING user_id
   )
   SELECT EXISTS(SELECT 1 FROM deleted_auth) AS deleted
- `).bind(authUserId).first<{deleted:boolean}>();
- return result?.deleted===true;
+ `).bind(authUserId)];
+ const result=await db.batch(statements);
+ return result[1]?.results[0]?.deleted===true;
 }
 
 

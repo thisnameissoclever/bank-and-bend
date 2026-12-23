@@ -15,11 +15,11 @@ const owner=(user:string|null,editor:string)=>!!user&&user===editor;
 const mocks:Record<string,unknown>={
  '@supabase/ssr':{createServerClient:()=>({auth:{getUser:async()=>({data:{user:cookieUser?{id:cookieUser}:null},error:null})}})},
  'next/headers':{cookies:async()=>({getAll:()=>[],set:()=>{}})},
- 'lib/database':{getDatabase:()=>({prepare:()=>({bind:(id:string)=>({first:async()=>id==='native-owner'?{legacy_user_id:'owner'}:null})})})},
+ 'lib/database':{getDatabase:()=>({prepare:()=>({bind:(id:string)=>({first:async()=>id==='native-owner'?{legacy_user_id:'owner'}:null})}),withAccountWrite:async(_identity:unknown,work:(db:unknown)=>Promise<unknown>)=>work({})})},
  'lib/runtime':{env:{DB:{},AVAILABILITY_EDITOR_ID:'owner'}},
  'lib/corpus':{spots:[{id:'spot'}]},
  'lib/model':{accessIsSupported:()=>true},
- 'lib/store':{getPersonal:async(user:string)=>({user,records:{}}),patchPreferences:async(user:string)=>{writes.push(user);return {user};},saveRecord:async()=>({})},
+ 'lib/store':{getPersonal:async(user:string)=>({user,records:{}}),patchPreferences:async(user:string)=>{writes.push(user);return {user};},saveRecord:async()=>({}),preferencePatch:{parse:(value:unknown)=>value},recordSchema:{parse:(value:unknown)=>value}},
  'lib/favorite-store':{saveFavorite:async()=>({})},
  'lib/availability':{canEditAvailability:owner,availabilityWriteSchema:{parse:(value:unknown)=>value},AvailabilityPermissionError:class extends Error{}},
  'lib/availability-store':{createAvailabilityStore:()=>({get:async()=>({records:{}}),save:async(user:string)=>{writes.push(user);return {saved:true};}})},

@@ -9,7 +9,7 @@ test('profile route enforces identity, origin, input limits, and conflicts',asyn
  let identity:{authId:string;storageId:string}|null={authId:'verified-user',storageId:'legacy-user'};let savedUser='';let writes=0;
  const mocks:Record<string,unknown>={
   '../../../../lib/auth/server':{getAccountIdentity:async()=>identity},
-  '../../../../lib/database':{getDatabase:()=>({})},
+  '../../../../lib/database':{getDatabase:()=>({withAccountWrite:async(_identity:unknown,work:(db:unknown)=>Promise<unknown>)=>work({})})},
   '../../../../lib/account-profile':{
    normalizeUsername:(value:unknown)=>{if(typeof value!=='string'||value.length<3)throw Error();return value;},
    createAccountProfileStore:()=>({getOrCreate:async(id:string)=>{writes++;savedUser=id;return {username:'Quiet Cedar'};},update:async(id:string,name:string)=>{writes++;savedUser=id;return name==='Taken'?{conflict:true}:{username:name};}}),

@@ -14,7 +14,7 @@ export async function GET(req:Request){
   const identity=await getAccountIdentity(req);
   if(!identity)return response({error:'Sign in to view your account.'},401);
   if(!matchesConfirmation(req,identity.authId))return response({error:'Account changed. Please confirm again.'},412);
-  return response(await createAccountProfileStore(getDatabase()).getOrCreate(identity.storageId));
+  return response(await getDatabase().withAccountWrite(identity,db=>createAccountProfileStore(db).getOrCreate(identity.storageId)));
  }catch{return response({error:'Could not load your account. Please try again.'},503);}
 }
 
@@ -33,7 +33,7 @@ export async function POST(req:Request){
   const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
   let username:string;
   try{const data=JSON.parse(new TextDecoder().decode(bytes));username=normalizeUsername(data?.username);}catch{return response({error:'Enter a valid username.'},400);}
-  const result=await createAccountProfileStore(getDatabase()).update(identity.storageId,username);
+  const result=await getDatabase().withAccountWrite(identity,db=>createAccountProfileStore(db).update(identity.storageId,username));
   if('conflict' in result)return response({error:'That username is taken. Try a different one.'},409);
   return response(result);
  }catch{return response({error:'Could not save your username. Please try again.'},503);}
