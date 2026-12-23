@@ -32,6 +32,8 @@ export type StockingDisplay={
  planned:StockingDisplayPlan|'none-announced'|'no-schedule'|null;
  /** Every delivery outside the headline box and the Young fish line. An entry can be newer than the headline: an unknown size, or a passed plan ranked by its first day. */
  otherDeliveries:StockingDisplayDelivery[];
+ /** “Past deliveries” when no delivery is shown above the list, so there is nothing for them to be other than. */
+ otherLabel:string;
  laterPlans:StockingDisplayPlan[];
 };
 /** planSource: whether any access on this water cites a plan source or stores a plan. Without it, only this review's stored plans count. */
@@ -44,6 +46,7 @@ export const LAST_CATCHABLE_LABEL='Last catchable fish stocked';
 export const ASSUMED_MARKER='scheduled';
 export const PRIVATE_HEADING='Privately stocked \u00b7 no public dates';
 export const OTHER_DELIVERIES_LABEL='Other deliveries';
+export const PAST_DELIVERIES_LABEL='Past deliveries';
 /** The Young fish line shows only when its newest delivery ended within this many years before today. */
 export const YOUNG_LINE_YEARS=3;
 
@@ -363,7 +366,7 @@ function youngText(entries:Entry[],today:string):string{
 export function stockingDisplay(review:StockingReview,today:string,context:StockingDisplayContext={}):StockingDisplay{
  if(review.status==='private-managed'||review.status==='unavailable'){
   return {heading:review.status==='private-managed'?PRIVATE_HEADING:'Stocking records unavailable',cards:false,
-   lastCatchable:'none-confirmed',youngLine:null,planned:null,otherDeliveries:[],laterPlans:[]};
+   lastCatchable:'none-confirmed',youngLine:null,planned:null,otherDeliveries:[],otherLabel:OTHER_DELIVERIES_LABEL,laterPlans:[]};
  }
  const year=review.checkedAt.slice(0,4);
  const heading=review.status==='no-record'?withAgency(`No ${year} stocking found`,context.state):review.status==='discontinued'?withAgency('Stocking ended',context.state):null;
@@ -404,7 +407,7 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
   planned={...window,dateText:stockingPlanDateText(sample,today),inProgress:window.start<=today};
  }
  return {
-  heading,cards:true,lastCatchable,youngLine,planned,otherDeliveries,
+  heading,cards:true,lastCatchable,youngLine,planned,otherDeliveries,otherLabel:typeof lastCatchable==='object'&&lastCatchable||youngLine?OTHER_DELIVERIES_LABEL:PAST_DELIVERIES_LABEL,
   laterPlans:review.status==='discontinued'?[]:upcoming.slice(1).map(group=>{
    // Two plans can overlap, so a later plan may also have started.
    const window=base(group,today,true,state), inProgress=window.start<=today;

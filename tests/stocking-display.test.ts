@@ -548,3 +548,11 @@ test('the panel headline and the Stocking list latest delivery agree for every s
   assert.ok(compared>50,today);
  }
 });
+
+test('the list reads “Past deliveries” when no delivery is shown above it',()=>{
+ const label=(events:StockingEvent[],status?:StockingReview['status'])=>stockingDisplay(review(events,status),'2026-12-21').otherLabel;
+ assert.equal(label([event(),event({date:'2026-05-02'})]),'Other deliveries');
+ const drano=spots.find(s=>s.id==='drano-lake-hatchery-road-bank')!,shown=stockingDisplay(drano.stocking!,'2026-12-23');
+ assert.ok(shown.otherDeliveries.length&&!shown.youngLine&&typeof shown.lastCatchable!=='object'||shown.lastCatchable===null);
+ assert.equal(shown.otherLabel,'Past deliveries');
+});

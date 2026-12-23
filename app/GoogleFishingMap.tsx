@@ -7,7 +7,8 @@ import {MAP_STATE_KEY,readMapState,mergeMapState,shouldCenterSelection,type MapS
 import {stockingMarker} from '../lib/stocking-view';
 import {loadGoogleMaps} from '../lib/google-maps-loader';
 import {createGrouper,countLabel,countOffset,countWidth,ringReach,fitAccess,fitMarkers,footprint,NARROW_MAP,oncePerFrame,groupView,placePins,pinsShown,type MarkerGroup,type MarkerItem} from '../lib/marker-groups';
-import {createFlagMeasure,keySymbols,mapObstacles,selectedCovered,settleMarkers} from './FishingMap';
+import {createFlagMeasure,keySymbols} from './FishingMap';
+import {mapObstacles,selectedCovered,settleMarkers} from '../lib/map-overlay';
 
 type Pin={element:HTMLButtonElement;setPosition:(point:google.maps.LatLngLiteral)=>void;setMap:(map:google.maps.Map|null)=>void;getMap:()=>unknown};
 // OverlayView keeps score badges as accessible buttons without a separate map ID.
@@ -39,6 +40,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
  const counts=useRef(new Map<string,{pin:Pin;activate:(event:MouseEvent)=>void}>()),projector=useRef<google.maps.OverlayView|null>(null),grouper=useRef(createGrouper()),flags=useRef(createFlagMeasure());
  const drawnZoom=useRef<number|undefined>(undefined),zooming=useRef(false),counting=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{});
  const itemsRef=useRef<(ids?:string[])=>MarkerItem[]>(()=>[]);
+ const inspected=useRef<{id:string;center:google.maps.LatLng;zoom:number}|null>(null);
  // The canvas can change size in the same commit as a move, before Google has its new size. Such a move waits for the
  // resize observer, which runs before the next paint, so the map moves once.
  const size=useRef(''),waiting=useRef<(()=>void)[]>([]),sizeOf=(element:HTMLElement)=>element.clientWidth+'x'+element.clientHeight;
@@ -205,11 +207,17 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
    const points=[supportedPin(selected,'parking'),supportedPin(selected,'fishing')].filter(p=>!!p).map(pixel),spot=pixel(selected);
    const next=fitAccess(itemsRef.current(),{id:selected.id,x:spot.x,y:spot.y},points,{zoom,width:container.clientWidth,height:container.clientHeight,obstacles:mapObstacles(container,keySymbols(spots,selected,weights)),snap:1,minZoom:6,maxZoom:18});
    const center=projection.fromDivPixelToLatLng(new google.maps.Point(next.x,next.y))!;
+   if(action.type==='access')inspected.current={id:selected.id,center,zoom:next.zoom};
    m.setZoom(next.zoom);m.setCenter(center);
   };
   if(action.type==='access')inspect();
   // Google moves its overlays on its own frames after a resize, so the check waits for them.
-  if(action.type==='reveal'&&container)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(selectedCovered(container)){inspect();settleSoon()}}));
+  if(action.type==='reveal'&&container)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const left=inspected.current,now=m.getCenter(),view=projector.current?.getProjection();
+   if(!left||left.id!==selected?.id||left.zoom!==m.getZoom()||!now||!view)return;
+   const from=view.fromLatLngToDivPixel(left.center)!,to=view.fromLatLngToDivPixel(now)!;
+   if(Math.hypot(from.x-to.x,from.y-to.y)<=3&&selectedCovered(container)){inspect();settleSoon()}
+  }));
   settleSoon();
   });
  },[ready,action.nonce]);

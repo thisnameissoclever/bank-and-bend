@@ -1,6 +1,6 @@
 import type {Spot} from '../lib/model';
 import {pacificDate,shortDate} from '../lib/seasonality';
-import {stockingDisplay,stockingWaterContext,stockingSourceLinks,stockingWrapText,ASSUMED_MARKER,LAST_CATCHABLE_LABEL,OTHER_DELIVERIES_LABEL,NONE_ANNOUNCED_TEXT,NONE_CONFIRMED_TEXT,NO_SCHEDULE_TEXT,type StockingDisplayDelivery,type StockingDisplayPlan,type StockingDisplayRow} from '../lib/stocking-display';
+import {stockingDisplay,stockingWaterContext,stockingSourceLinks,stockingWrapText,ASSUMED_MARKER,LAST_CATCHABLE_LABEL,NONE_ANNOUNCED_TEXT,NONE_CONFIRMED_TEXT,NO_SCHEDULE_TEXT,type StockingDisplayDelivery,type StockingDisplayPlan,type StockingDisplayRow} from '../lib/stocking-display';
 import styles from './StockingDetails.module.css';
 
 function Rows({rows}:{rows:StockingDisplayRow[]}){
@@ -42,7 +42,7 @@ export default function StockingDetails({spot,spots,hideHeading=false}:{spot:Spo
     {typeof planned==='string'?<div className={styles.empty}>{planned==='none-announced'?NONE_ANNOUNCED_TEXT:NO_SCHEDULE_TEXT}</div>:<><When window={planned}/><Rows rows={planned.rows}/></>}
    </div>}
    <Windows title="Later plans" windows={display.laterPlans}/>
-   <Windows title={OTHER_DELIVERIES_LABEL} windows={display.otherDeliveries}/>
+   <Windows title={display.otherLabel} windows={display.otherDeliveries}/>
   </>}
   <details><summary>Stocking sources</summary><ul className={styles.sources}>{sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>)}</ul></details>
  </section>;
