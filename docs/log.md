@@ -125,3 +125,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-22: the detail panel takes its width from the map
 
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): from 761 px up the map sits beside the panel, Inspect hides the panel up to 1120 px, a day filter shows only deliveries within it, and a confirmed range counts from its first day.
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): the list steps aside for the panel from 761 to 1000 px, cut counts are hidden, the key names the symbols in view, and stocking cards read “Next planned” and name the previous fish.

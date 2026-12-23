@@ -191,7 +191,7 @@ function clearMove(boxes:Box[],keep:Box,width:number,height:number,obstacles:Box
  * The closest view in which every spot is on the map and every drawn footprint is inside it and clear of each obstacle.
  * It tries each zoom step from close to far, centered first and then shifted just enough to clear the obstacles.
  * Items are pixels at the current zoom from either map, and the returned center is in those same pixels.
- * Obstacles are in map pixels. When no view qualifies, the plain bounds fit of the uncovered strip is returned.
+ * Obstacles are in map pixels. When no view qualifies, the plain bounds fit of the map is returned.
  */
 export function fitMarkers(items:MarkerItem[],{zoom,width,height,obstacles,snap,minZoom,maxZoom,selectedId=null}:ClearOptions):FitView{
  for(let next=Math.floor(maxZoom/snap)*snap;next>=minZoom;next-=snap){

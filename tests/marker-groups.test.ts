@@ -331,3 +331,7 @@ test('a new flag text of the same width, or new filters or stocking options, reg
  assert.deepEqual(after([{...items[1],flag:'8d'},items[0]]),['b'],'flag text');
  assert.deepEqual(after(reordered,{...view,filters:'{"state":["OR"]}'}),['b'],'filters or stocking options');
 });
+test('the style sheet hides the key and scale bar under the same width the fit treats as narrow',()=>{
+ const css=readFileSync(new URL('../app/globals.css',import.meta.url),'utf8');
+ assert.ok(css.includes(`@container (max-width:${NARROW_MAP-1}px){.map-legend,.leaflet-control-scale{display:none}`));
+});

@@ -2,21 +2,21 @@
 title: Stocking view
 type: reference
 created: 2026-11-03
-updated: 2026-12-21
+updated: 2026-12-22
 sources:
   - code: lib/stocking-view.ts
   - code: app/StockingView.tsx
   - code: lib/marker-groups.ts
   - code: app/LeafletFishingMap.tsx
   - code: app/GoogleFishingMap.tsx
-verified_at: 8550fd2
+verified_at: 698e6cb
 ---
 
 # Stocking view
 
 The Stocking tab uses the same filtered locations as its map. The score circle shows overall fit.
 
-A card leads with the age of the latest delivery, then its date, date range or month, using the same words as the detail panel. Its fish rows also match the panel.
+A card leads with the age of the latest delivery, then its date, date range or month, using the same words as the detail panel. Its fish rows also match the panel. An upcoming plan with no stated quantity reads “Next planned”, the panel’s name for it. “Previous” names the fish and is history, so it can be older than the day filter.
 
 The green map flag shows the same age in short form, such as “11d”, “8mo”, “2y”, “10-14d” or “this mo”. It shows “Planned” when the filters match only current or upcoming stocking plans.
 
@@ -26,7 +26,7 @@ A passed plan counts as a delivery on its window's last day, under the condition
 
 Both tabs group map markers that would overlap at the current zoom. The spot the list ranks first leads its group and keeps its own score and flag; a selected spot always leads. A `+N` button after the flag counts the other spots. They leave the map and the tab order, and the list still shows each one. `lib/marker-groups.ts` holds the rules for both map providers.
 
-“Fit all visible spots” and `+N` choose the closest zoom step at which every spot is on the map and every drawn marker, with its flag, badge, and `+N`, is inside it and clear of the top controls, the active-filter bar, the map key, the map tools, the zoom buttons, the scale bar, and the attribution. From 761 px up, the side detail panel takes its width from the map, so the whole map and its controls, scale bar, attribution, and imagery note stay beside it. A map under 260 px wide hides the key and the scale bar, and the Map and Satellite buttons stack under 160 px. The phone's detail sheet does not count. Each zoom is tried centered first, then shifted just enough to clear those controls. When no view qualifies, the map uses a plain bounds fit, and a map under 260 px wide then shows the selected marker, or else the one that stands for the most spots, centering the score of a marker too wide to fit. The Google map uses whole zooms.
+“Fit all visible spots” and `+N` choose the closest zoom step at which every spot is on the map and every drawn marker, with its flag, badge, and `+N`, is inside it and clear of the top controls, the active-filter bar, the map key, the map tools, the zoom buttons, the scale bar, and the attribution. From 761 px up, the side detail panel takes its width from the map, so the whole map and its controls, scale bar, attribution, and imagery note stay beside it. From 761 to 1000 px, the list also steps aside while the panel is open, and returns where it was when the panel closes. A `+N` count or stocking tag that the map’s edge would cut is hidden, so none reads as a smaller number. A map under 260 px wide hides the key and the scale bar, and the Map and Satellite buttons stack under 160 px. The phone's detail sheet does not count. Each zoom is tried centered first, then shifted just enough to clear those controls. When no view qualifies, the map uses a plain bounds fit, and a map under 260 px wide then shows the selected marker, or else the one that stands for the most spots, centering the score of a marker too wide to fit. The Google map uses whole zooms.
 
 `+N` fits its group up to zoom 15. When that would not zoom in, the map zooms in two levels around the leader, up to 18. From zoom 18, overlapping spots are drawn ungrouped.
 
@@ -43,6 +43,8 @@ A selected spot's parking and fishing pins show from zoom 12 on both maps. Selec
 A pin sits on its point, tip down, unless it would cover the selected marker or the two pins need room. A clear pin can then move a little too, because the search keeps the two moves small in total. A pin moves at most 96 px, preferring places that cover no other marker and keep the two pins' lines from crossing, and its sharp corner points back at its true point. `lib/marker-groups.ts` holds the search and works it out again at each zoom.
 
 ## Map key
+
+While they are in view, the key names the parking and fishing pins, the dashed ring of an unavailable spot, and the “?” of a spot with no score.
 
 The key's header folds it to its title. It starts open on desktop and folded on phones, in both tabs, and the device remembers the visitor's choice. The map never pans on its own to clear the key.
 
