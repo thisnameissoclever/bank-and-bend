@@ -222,6 +222,7 @@ function groups(events:StockingEvent[]):StockingEvent[][]{
  return [...map.values()];
 }
 const total=(group:StockingEvent[])=>group.reduce((sum,event)=>sum+(event.quantity??0),0);
+const separateOffices=(group:StockingEvent[])=>new Set(group.map(office)).size>1&&group.some(event=>MAY_OVERLAP.test(event.notes??''));
 /**
  * A window's rows. When separate office lists share the window and a stored note says the combined quantity is unknown or the entries may overlap,
  * each office's rows carry the office name and are never summed with another office's.
@@ -229,7 +230,7 @@ const total=(group:StockingEvent[])=>group.reduce((sum,event)=>sum+(event.quanti
 function base(group:StockingEvent[],today:string,withYear:boolean,state?:string):WindowBase{
  const offices=new Map<string,StockingEvent[]>();
  for(const event of group)offices.set(office(event),[...(offices.get(office(event))??[]),event]);
- const separate=offices.size>1&&group.some(event=>MAY_OVERLAP.test(event.notes??''));
+ const separate=separateOffices(group);
  return {dateText:stockingDateText(group[0],today,withYear),start:group[0].date,end:eventEnd(group[0]),
   rows:separate?[...offices.entries()].sort((a,b)=>total(b[1])-total(a[1])).flatMap(([name,events])=>rows(events,stockingOfficeLabel(name,state))):rows(group)};
 }
@@ -386,7 +387,8 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
  const candidates=head?entries.slice(0,headIndex+1).filter(hasYoung):entries.filter(hasYoung).slice(0,1);
  // Older young fish do not get the line: they stay in Other deliveries.
  const cutoff=String(Number(today.slice(0,4))-YOUNG_LINE_YEARS)+today.slice(4);
- const youngEntries=candidates.length&&eventEnd(candidates[0].group[0])>=cutoff?candidates:[];
+ const summarizable=candidates.filter(entry=>!separateOffices(entry.group));
+ const youngEntries=summarizable.length&&eventEnd(summarizable[0].group[0])>=cutoff?summarizable:[];
  const youngLine=youngEntries.length?`${YOUNG_FISH_LABEL}: ${youngText(youngEntries,today)}`:null;
  const otherDeliveries=entries.flatMap((entry,index)=>{
   if(index===headIndex){

@@ -255,6 +255,27 @@ test('office lists show each office on its own rows, never summed and never as a
  assert.ok(plannedOf(one).rows.every(row=>row.office===null),'one office needs no office label');
 });
 
+test('overlapping young-fish office lists stay in delivery rows instead of a summed summary',()=>{
+ const young=(quantity:number,notes:string)=>fry({date:'2026-11-09',through:'2026-11-13',status:'scheduled',quantity,notes});
+ const entries=[
+  young(2100,'Clackamas office row. Combined planned quantity for this week is unknown.'),
+  young(550,'Clackamas office row. Combined planned quantity for this week is unknown.'),
+  young(1400,'ODFW leaves the office blank. Combined planned quantity for this week is unknown.'),
+ ];
+ const d=stockingDisplay(review([event({date:'2026-10-01'}),...entries],'schedule-only'),'2026-12-21',{state:'OR'});
+ assert.equal(d.youngLine,null);
+ assert.equal(d.otherDeliveries.length,1);
+ assert.equal(d.otherDeliveries[0].assumed,true);
+ assert.deepEqual(d.otherDeliveries[0].rows.map(row=>[row.label,row.office]),[
+  ['2,100 kokanee','Listed by ODFW Clackamas'],
+  ['550 kokanee','Listed by ODFW Clackamas'],
+  ['1,400 kokanee','Listed by ODFW'],
+ ]);
+ const mixed=stockingDisplay(review([event({date:'2026-11-09',through:'2026-11-13',status:'scheduled'}),...entries],'schedule-only'),'2026-12-21',{state:'OR'});
+ assert.equal(mixed.youngLine,null);
+ assert.deepEqual(mixed.otherDeliveries[0].rows.map(row=>row.office),['Listed by ODFW Clackamas','Listed by ODFW Clackamas','Listed by ODFW']);
+});
+
 test('private-managed and unavailable spots show only the status line',()=>{
  for(const status of ['private-managed','unavailable'] as const){
   const d=stockingDisplay(review([event()],status),'2026-12-21',{state:'OR'});

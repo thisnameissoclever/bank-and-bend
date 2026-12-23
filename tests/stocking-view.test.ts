@@ -191,6 +191,22 @@ test('same-day species remain separate, size and species use OR within each grou
  const both=stockingSummary(r,{...DEFAULT_STOCKING,sizes:['catchable','young'],species:['rainbow trout','brown trout']},today);assert.equal(stockingRecency(both),'Today');
  assert.equal(stockingSummary(r,{...DEFAULT_STOCKING,species:['kokanee']},today).qualifies,false);
 });
+test('passed office plans keep individual fish rows on the card and the scheduled marker',()=>{
+ const plan=(quantity:number,size:string,notes:string)=>event({date:'2026-10-19',through:'2026-10-23',status:'scheduled',quantity,size,notes});
+ const r=review([
+  plan(2100,'legal-size','ODFW office: Clackamas. ODFW’s schedule has two entries for this week, and they may overlap.'),
+  plan(550,'trophy','ODFW office: Clackamas. ODFW’s schedule has two entries for this week, and they may overlap.'),
+  plan(1400,'trophy','ODFW gives no office for this row. ODFW’s schedule has two entries for this week, and they may overlap.'),
+ ],'schedule-only');
+ const s=stockingSummary(r,DEFAULT_STOCKING,today,'OR');
+ assert.equal(s.delivery?.assumed,true);
+ assert.deepEqual(s.delivery?.rows.map(row=>[row.label,row.office]),[
+  ['2,100 Rainbow','Listed by ODFW Clackamas'],
+  ['550 Rainbow','Listed by ODFW Clackamas'],
+  ['1,400 Rainbow','Listed by ODFW'],
+ ]);
+ assert.deepEqual(stockingMarker(r,DEFAULT_STOCKING,today),{flag:'11d',label:'11 days ago \u00b7 scheduled',assumed:true});
+});
 test('discontinued programs and old or zero deliveries do not qualify',()=>{
  assert.equal(activelyStocked(review([event()],'discontinued'),today),false);
  assert.equal(activelyStocked(review([event({date:'2024-01-01'})]),today),false);
