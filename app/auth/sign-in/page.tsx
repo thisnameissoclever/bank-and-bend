@@ -128,6 +128,7 @@ export default function SignIn() {
                     window.location.assign(returnTo());
                     return;
                 }
+                setPassword('');
                 setNotice('If you can sign up with that email address, you’ll receive a confirmation link.');
                 setView('check');
             }
@@ -146,7 +147,14 @@ export default function SignIn() {
                 if (error)
                     throw error;
                 setPassword('');
+                clearReturn();
+                setGuest('/');
+                const url = new URL(window.location.href);
+                url.searchParams.delete('recovery');
+                url.searchParams.delete('return_to');
+                window.history.replaceState(null, '', url.pathname + url.search + url.hash);
                 setView('saved');
+                await clearRecoverySession();
             }
             else if (view === 'account') {
                 if (!confirmedUserId) throw new Error('Account unavailable');
@@ -173,6 +181,37 @@ export default function SignIn() {
         finally {
             setBusy(false);
         }
+    }
+    async function clearRecoverySession() {
+        try {
+            const auth = getBrowserAuth().auth;
+            const { data: local, error: sessionError } = await auth.getSession();
+            if (sessionError) throw sessionError;
+            if (local.session) {
+                const { data, error: verifyError } = await auth.getUser();
+                if (verifyError || !data.user || !confirmedUserId || data.user.id !== confirmedUserId)
+                    throw new Error('Account changed');
+                try {
+                    const { error } = await auth.signOut({ scope: 'local' });
+                    if (error) throw error;
+                }
+                catch {
+                    const { data: remaining, error: remainingError } = await auth.getSession();
+                    if (remainingError || remaining.session) throw new Error('Session remains');
+                }
+            }
+            setConfirmedUserId(null);
+            setMessage('');
+        }
+        catch {
+            setMessage('Could not sign out. Please try again.');
+        }
+    }
+    async function retryRecoverySignOut() {
+        if (busy) return;
+        setBusy(true);
+        await clearRecoverySession();
+        setBusy(false);
     }
     async function signOut() {
         setBusy(true);
@@ -265,7 +304,8 @@ export default function SignIn() {
   {!['login', 'signup', 'reset', 'recovery', 'account'].includes(view) && message && <p className="account-error" role="alert">{message}</p>}
   {(view === 'login' || view === 'signup') && <p className="account-switch">{view === 'login' ? 'New to Bank & Bend?' : 'Already have an account?'} <button disabled={busy} className="account-text" onClick={() => change(view === 'login' ? 'signup' : 'login')}>{view === 'login' ? 'Sign up' : 'Log in'}</button>
 </p>}
-  {(view === 'reset' || view === 'check' || view === 'saved') && <button disabled={busy} className="account-text" onClick={() => change('login')}>Back to log in</button>}
+  {(view === 'reset' || view === 'check' || (view === 'saved' && !message)) && <button disabled={busy} className="account-text" onClick={() => change('login')}>Back to log in</button>}
+  {view === 'saved' && message && <button disabled={busy} onClick={retryRecoverySignOut}>Sign out</button>}
   {view === 'account' && <div className="account-actions">
 <button disabled={busy} onClick={signOut}>Sign out</button>
 <a className="account-text" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>
