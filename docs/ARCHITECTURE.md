@@ -50,6 +50,14 @@ The mobile cache reads a complete snapshot from SQLite or the bundled copy befor
 
 For local development, `node --experimental-strip-types scripts/build-mobile-seed.ts` generates the bundled copy from sanitized repository data and baseline weights. It omits live overrides. For a release, add `--live` to obtain the published catalog with current overrides and default weights. A failed download stops generation. Keep the generated file out of Git.
 
+When both local copies are valid, the app uses the one with the newer availability revision. The research date breaks ties, followed by the default weights revision. This lets a new app release bring a closure to a phone that has no signal. A download with an older availability revision cannot replace the current copy.
+
+## Mobile development
+
+The workspace uses separate lockfiles so the website and React Native can use their own compatible React versions. Install from the repository root with `pnpm install --frozen-lockfile --strict-peer-dependencies`. In deep Windows checkouts, follow that with `pnpm --filter @bank-and-bend/mobile install --frozen-lockfile --strict-peer-dependencies --config.node-linker=hoisted` before building Android. This shortens the paths that Gradle passes to Windows. The phone and tablet use the same Expo project in `mobile`.
+
+Set `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY` in the private mobile build environment. Each key must be restricted to its platform, SDK, and [[0012-mobile-app-identity]](adr/0012-mobile-app-identity.md). Android also needs the signing certificate fingerprint. Rebuild the native app after changing keys. A development build without a key uses the local pins without imagery. Check map imagery with a configured build before release.
+
 ## Environment
 
 `SUPABASE_DATABASE_URL` connects the server to PostgreSQL. `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are intentionally public client configuration. Never put a secret or service-role key in either variable. Use the transaction pooler with prepared statements disabled and verified TLS for server PostgreSQL connections. The public Supabase CA in lib/database-ca.ts is scoped to this client, with certificate-chain and hostname validation enabled. `AVAILABILITY_EDITOR_ID` selects the resolved owner identity. `GOOGLE_MAPS_BROWSER_KEY` is a domain-restricted browser API key served at runtime.

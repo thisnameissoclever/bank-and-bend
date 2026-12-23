@@ -21,12 +21,12 @@ test('starts offline and rejects corrupt or incomplete saved files', async () =>
  }
 });
 
-test('accepts stale saved data and handles 304 with a quoted conditional tag', async () => {
+test('chooses newer bundled data and handles 304 with a quoted conditional tag', async () => {
  let header = '';
- const cache = await createCatalogCache({seed: changed, saved: seed, hash: sha256, save: async () => { throw new Error('unexpected save'); }, fetch: async (_url, init) => { header = (init?.headers as Record<string,string>)['If-None-Match']; return new Response(null, {status: 304}); }});
- assert.equal(cache.snapshot.list.checkedAt, input.checkedAt);
+ const cache = await createCatalogCache({seed: changed, saved: seed, hash: sha256, save: async () => {}, fetch: async (_url, init) => { header = (init?.headers as Record<string,string>)['If-None-Match']; return new Response(null, {status: 304}); }});
+ assert.equal(cache.snapshot.list.checkedAt, '2026-01-02');
  await cache.refresh();
- assert.equal(header, `"${seed.list.tag}"`);
+ assert.equal(header, `"${changed.list.tag}"`);
 });
 
 test('updates changed list and only changed shard, saving once', async () => {
@@ -72,4 +72,39 @@ test('does not start additional shard requests after timeout', async () => {
   shardCalls++; return new Promise<Response>(() => {});
  }});
  await cache.refresh(); assert.equal(cache.status, 'refresh-error'); assert.equal(shardCalls, 1);
+});
+
+test('selects complete snapshot by availability, research date, then weights', async () => {
+ const cases = [
+  [{availabilityRevision: 2, checkedAt: '2026-01-01', weightsRevision: 0}, {availabilityRevision: 1, checkedAt: '2026-01-02', weightsRevision: 5}, true],
+  [{availabilityRevision: 1, checkedAt: '2026-01-01', weightsRevision: 9}, {availabilityRevision: 2, checkedAt: '2026-01-02', weightsRevision: 0}, false],
+  [{availabilityRevision: 1, checkedAt: '2026-01-02', weightsRevision: 0}, {availabilityRevision: 1, checkedAt: '2026-01-01', weightsRevision: 9}, true],
+  [{availabilityRevision: 1, checkedAt: '2026-01-01', weightsRevision: 2}, {availabilityRevision: 1, checkedAt: '2026-01-01', weightsRevision: 1}, true],
+ ] as const;
+ for (const [bundleFields, savedFields, bundleWins] of cases) {
+  const bundle = createCatalogFiles({...input, ...bundleFields});
+  const saved = createCatalogFiles({...input, ...savedFields});
+  let conditional = '';
+  const cache = await createCatalogCache({seed: bundle, saved, hash: sha256, save: async () => {}, fetch: async (_url, init) => {conditional = (init?.headers as Record<string,string>)['If-None-Match']; return new Response(null, {status: 304});}});
+  const expected = bundleWins ? bundle : saved;
+  assert.equal(cache.snapshot.files.list.tag, expected.list.tag);
+  await cache.refresh(); assert.equal(conditional, `"${expected.list.tag}"`);
+ }
+});
+
+test('valid saved catalog survives a corrupt newer seed', async () => {
+ const corrupt = {...changed, shards: []};
+ const cache = await createCatalogCache({seed: corrupt, saved: seed, hash: sha256, fetch: neverFetch, save: async () => {}});
+ assert.equal(cache.snapshot.files.list.tag, seed.list.tag);
+});
+
+test('refresh blocks availability regression while allowing a static rollback', async () => {
+ const current = createCatalogFiles({...input, availabilityRevision: 3, checkedAt: '2026-03-01'});
+ for (const [revision, accepted] of [[2, false], [3, true], [4, true]] as const) {
+  const remote = createCatalogFiles({...input, availabilityRevision: revision, checkedAt: '2026-01-01'});
+  const cache = await createCatalogCache({seed: current, hash: sha256, fetch: async () => reply(remote.list.body, remote.list.tag), save: async () => {}});
+  await cache.refresh();
+  assert.equal(cache.snapshot.files.list.tag, accepted ? remote.list.tag : current.list.tag);
+  assert.equal(cache.status, accepted ? 'updated' : 'refresh-error');
+ }
 });

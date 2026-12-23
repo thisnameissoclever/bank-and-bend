@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Keep Windows native build paths short
+
+Gradle could not start an Expo script that existed at a 260-character path. A shorter drive alias still resolved to the long path. The hoisted mobile install in [[ARCHITECTURE]](ARCHITECTURE.md) shortens the actual path. Verify the Android build completes the native configuration step and produces the expected APK.
+
 ## Check the deliverable before closing a build
 
 The mobile project was called complete when the design records and issue list were published. The check covered the planning work alone. Track each platform separately and compare the result with the original request before closing. For an app, verify the installable build, device checks, and any requested release against the tracking issue.

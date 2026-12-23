@@ -9,10 +9,17 @@ const tagPattern = /^[a-f0-9]{64}$/;
 const keys = ['seclusion','bankQuantity','bankQuality','accessEase','waterManageability','scenery','seasonalProspects','evidence'] as const;
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
 
+// Availability carries live closures; research and weights break ties in that order.
+function newer(a: CatalogList, b: CatalogList): boolean {
+ return a.availabilityRevision !== b.availabilityRevision ? a.availabilityRevision > b.availabilityRevision
+  : a.checkedAt !== b.checkedAt ? a.checkedAt > b.checkedAt
+  : a.weightsRevision > b.weightsRevision;
+}
+
 async function validate(files: CatalogFiles, hash: Hash): Promise<Snapshot> {
  if (!files?.list || !tagPattern.test(files.list.tag) || await hash(files.list.body) !== files.list.tag || !Array.isArray(files.shards) || files.shards.length !== CATALOG_SHARDS) throw new Error('Invalid catalog files');
  const list = JSON.parse(files.list.body) as CatalogList;
- if (!list || !list.availabilityRecords || typeof list.availabilityRecords !== 'object' || Array.isArray(list.availabilityRecords) || !list.weights || typeof list.weights !== 'object' || !Number.isSafeInteger(list.availabilityRevision) || !Number.isSafeInteger(list.weightsRevision) || typeof list.checkedAt !== 'string') throw new Error('Invalid catalog list');
+ if (!list || !list.availabilityRecords || typeof list.availabilityRecords !== 'object' || Array.isArray(list.availabilityRecords) || !list.weights || typeof list.weights !== 'object' || !Number.isSafeInteger(list.availabilityRevision) || !Number.isSafeInteger(list.weightsRevision) || typeof list.checkedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(list.checkedAt)) throw new Error('Invalid catalog list');
  if (!Array.isArray(list.spots) || !list.spots.length || keys.some(k => typeof list.weights[k] !== 'number' || !Number.isFinite(list.weights[k]) || list.weights[k] < 0 || list.weights[k] > 100)) throw new Error('Invalid catalog weights or spots');
  if (list.spots.some(s => !s || typeof s.name !== 'string' || !['WA','OR'].includes(s.state) || typeof s.region !== 'string' || typeof s.waterType !== 'string' || !strings(s.waterSpeed) || !strings(s.species) || !Number.isFinite(s.lat) || !Number.isFinite(s.lng) || !s.scores || keys.some(k => s.scores[k] !== null && (typeof s.scores[k] !== 'number' || !Number.isFinite(s.scores[k]))) || !s.walk || !s.currentStatus || !s.history || !s.visualVerification)) throw new Error('Invalid spot');
  if (files.shards.some((part, i) => !part || part.tag !== list.detailTags?.[i])) throw new Error('Invalid catalog parts');
@@ -25,8 +32,18 @@ export async function createCatalogCache(options: Options) {
  let repair = !!options.repair;
  let status: 'idle'|'refreshing'|'updated'|'unchanged'|'refresh-error'|'storage-error' = options.initialStorageError ? 'storage-error' : 'idle';
  let lastError: unknown = options.initialStorageError ?? null;
- if (options.saved) { try { current = await validate(options.saved, options.hash); } catch (error) { current = await validate(options.seed, options.hash); repair = true; status = 'storage-error'; lastError = error; } }
- else current = await validate(options.seed, options.hash);
+ if (options.saved) {
+  try { current = await validate(options.saved, options.hash); }
+  catch (error) { current = await validate(options.seed, options.hash); repair = true; status = 'storage-error'; lastError = error; }
+  // A header only decides whether the seed merits validation; it is never used as data.
+  try {
+   const header = JSON.parse(options.seed.list.body) as CatalogList;
+   if (newer(header, current.list)) {
+    const bundled = await validate(options.seed, options.hash);
+    if (newer(bundled.list, current.list)) { current = bundled; repair = true; }
+   }
+  } catch { /* The validated saved snapshot remains usable. */ }
+ } else current = await validate(options.seed, options.hash);
  let pending: Promise<Snapshot> | undefined;
  const refresh = (): Promise<Snapshot> => {
   if (pending) return pending;
@@ -63,6 +80,7 @@ export async function createCatalogCache(options: Options) {
     await Promise.all(Array.from({length: Math.max(1, Math.min(8, Math.floor(options.concurrency ?? 4) || 1))}, worker));
     const candidate = await validate({list: {body, tag}, shards}, options.hash);
     if (controller.signal.aborted) throw new Error('Catalog refresh timed out');
+    if (candidate.list.availabilityRevision < current.list.availabilityRevision) throw new Error('Catalog availability revision regressed');
     return candidate;
    };
    try {

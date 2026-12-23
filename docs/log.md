@@ -75,3 +75,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[0012-mobile-app-identity]](adr/0012-mobile-app-identity.md) records the approved Android package, iOS bundle, and app name.
 - [[lessons-learned]](lessons-learned.md) explains how to verify delivery separately from planning.
 - [[ARCHITECTURE]](ARCHITECTURE.md) describes the shared package, versioned downloads, and offline snapshots.
+- [[0013-open-explore-on-the-map]](adr/0013-open-explore-on-the-map.md) records the map as the default on every app launch.
