@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { captureConfirmedSession, clearCapturedSession, updateCapturedPassword } from '../../../lib/auth/captured-session';
 import { getBrowserAuth } from '../../../lib/auth/client';
 import { safeReturnPath } from '../../../lib/auth/return-path';
 import './signin.css';
@@ -17,6 +18,7 @@ export default function SignIn() {
     const [guest, setGuest] = useState('/');
     const [profileLoaded, setProfileLoaded] = useState(false);
     const [confirmedUserId, setConfirmedUserId] = useState<string | null>(null);
+    const cleanupSession = useRef<Awaited<ReturnType<typeof captureConfirmedSession>> | null>(null);
     const change = (next: View) => {
         setMessage('');
         setNotice('');
@@ -140,12 +142,10 @@ export default function SignIn() {
                 setView('check');
             }
             else if (view === 'recovery') {
-                const { data, error: verifyError } = await auth.getUser();
-                if (verifyError || !data.user || !confirmedUserId || data.user.id !== confirmedUserId)
-                    throw new Error('expired');
-                const { error } = await auth.updateUser({ password });
-                if (error)
-                    throw error;
+                if (!confirmedUserId) throw new Error('expired');
+                const session = await captureConfirmedSession(confirmedUserId);
+                await updateCapturedPassword(session, password);
+                cleanupSession.current = session;
                 setPassword('');
                 clearReturn();
                 setGuest('/');
@@ -184,22 +184,8 @@ export default function SignIn() {
     }
     async function clearRecoverySession() {
         try {
-            const auth = getBrowserAuth().auth;
-            const { data: local, error: sessionError } = await auth.getSession();
-            if (sessionError) throw sessionError;
-            if (local.session) {
-                const { data, error: verifyError } = await auth.getUser();
-                if (verifyError || !data.user || !confirmedUserId || data.user.id !== confirmedUserId)
-                    throw new Error('Account changed');
-                try {
-                    const { error } = await auth.signOut({ scope: 'local' });
-                    if (error) throw error;
-                }
-                catch {
-                    const { data: remaining, error: remainingError } = await auth.getSession();
-                    if (remainingError || remaining.session) throw new Error('Session remains');
-                }
-            }
+            if (cleanupSession.current) await clearCapturedSession(cleanupSession.current);
+            cleanupSession.current = null;
             setConfirmedUserId(null);
             setMessage('');
         }
@@ -232,6 +218,7 @@ export default function SignIn() {
         setBusy(true);
         setMessage('');
         try {
+            cleanupSession.current = await captureConfirmedSession(confirmedUserId);
             const response = await fetch('/api/account', { method: 'DELETE', headers: { 'X-Confirmed-Account': confirmedUserId } });
             if (response.status === 412) {
                 window.location.replace('/auth/sign-in');
@@ -247,9 +234,8 @@ export default function SignIn() {
             return;
         }
         try {
-            const { error } = await getBrowserAuth().auth.signOut({ scope: 'local' });
-            if (error)
-                throw error;
+            if (cleanupSession.current) await clearCapturedSession(cleanupSession.current);
+            cleanupSession.current = null;
         }
         catch {
             setMessage('Your account was deleted. Clear this session by signing out.');
@@ -257,6 +243,16 @@ export default function SignIn() {
         setBusy(false);
         setView('deleted');
         window.history.replaceState(null, '', '/auth/sign-in');
+    }
+    async function retryDeletedSignOut() {
+        if (busy) return;
+        setBusy(true);
+        try {
+            if (cleanupSession.current) await clearCapturedSession(cleanupSession.current);
+            cleanupSession.current = null;
+            setMessage('');
+        } catch { setMessage('Your account was deleted. Clear this session by signing out.'); }
+        setBusy(false);
     }
     const title: Record<View, string> = { loading: 'Loading account', login: 'Log in', signup: 'Sign up', reset: 'Reset password', check: 'Check your email', recovery: 'Set a new password', saved: 'Password saved', account: 'Your account', delete: 'Delete account?', deleted: 'Account deleted' };
     return <main className="account-shell">
@@ -314,7 +310,7 @@ export default function SignIn() {
 <button disabled={busy || !confirmedUserId} onClick={() => { window.history.replaceState(null, '', '/auth/sign-in'); if (confirmedUserId) void loadProfile(confirmedUserId).then(() => change('account')).catch(() => { setMessage('Could not load your account.'); setView('account'); }); }}>Cancel</button>
 <button disabled={busy} className="account-danger" onClick={deleteAccount}>Delete account</button>
 </div>}
-  {view === 'deleted' && <>{message && <button disabled={busy} onClick={signOut}>Sign out</button>}<a className="account-button" href="/">Back to map</a>
+  {view === 'deleted' && <>{message && <button disabled={busy} onClick={retryDeletedSignOut}>Sign out</button>}<a className="account-button" href="/">Back to map</a>
 </>}
  </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest} aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Continue as guest</a>}</section>
 </div>

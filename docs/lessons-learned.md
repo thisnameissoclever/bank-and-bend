@@ -12,6 +12,8 @@ verified_at: 959e291
 
 An early version of the deletion page sent the current session cookie without checking which account opened the confirmation. A sign-in in another tab could change the account in between. Bind confirmation to the identity shown when the page opened. Test opening the page as one user and submitting with another user's session. Neither account should change.
 
+The password form verified the account, then asked the shared browser client to change the password. The client read the session again, so a sign-in in another tab could redirect the change to a different account. Use the verified token throughout the operation. Test a switch during verification, the password change, deletion, and sign-out. Check which token each request used and which cookies remain.
+
 A save can pass authentication before the user deletes the account, then write after deletion. Lock the same Auth row in both transactions. Test both orders for newly created and migrated accounts. After deletion, a delayed save must leave the journal, preferences, and profile empty.
 
 ## New access records need the complete spot shape

@@ -43,6 +43,8 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 
 The map is open to guests. The site offers Google, Apple, and email with a password. Supabase must have each provider enabled before it can accept that method. The callback exchanges the code for a session and checks the recovery type returned by Supabase. A password reset requires a valid session. Test the confirmation and recovery links in the browser that started each request.
 
+When someone submits a new password, the browser verifies the session token with Supabase and compares the returned account ID with the one that opened the form. It uses that same token to change the password. After a reset or deletion, the browser signs out only the captured session. It checks the saved session cookies before removing them so a later sign-in in another tab can stay active.
+
 The first request for a profile assigns a three-word username. The server uses the verified account to read or change it at `/api/account/profile`. PostgreSQL enforces uniqueness without regard to case. The response contains the public username only. See [[0005-comments]](adr/0005-comments.md) for its use on comments.
 
 The deletion page at `/account/delete` requires confirmation before it sends an empty `DELETE /api/account` request. For profile reads, profile changes, and deletion, the browser sends the account ID it verified when the page opened in `X-Confirmed-Account`. The server verifies the current session independently. If another tab switched accounts, the IDs differ and the server refuses the request. A native client sending a bearer token can omit the header. When present, it must match the verified identity.

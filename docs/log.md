@@ -170,3 +170,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[ARCHITECTURE]](ARCHITECTURE.md) describes sign-in, password recovery, public usernames, and removal of an account and its private records.
 - [[lessons-learned]](lessons-learned.md) covers a switch of accounts while a deletion confirmation is open.
 - [[0006-accounts-sign-in-and-onboarding]](adr/0006-accounts-sign-in-and-onboarding.md) records the sender decision. [[ARCHITECTURE]](ARCHITECTURE.md) lists the delivery limits and the Apple renewal deadline.
+
+## 2026-12-23: account changes in another tab
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how password changes and sign-out stay tied to the verified session.
