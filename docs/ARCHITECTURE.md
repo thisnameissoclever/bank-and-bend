@@ -18,6 +18,7 @@ sources:
   - code: app/api/scoring
   - code: app/api/me
   - code: lib/preferences.ts
+  - code: app/FishingFinder.tsx
   - code: scripts/availability-maintenance.ts
   - code: lib/package.json
   - code: lib/catalog.ts
@@ -39,7 +40,7 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 - `account_links` maps a verified new account to its migrated identity. Only an operator may create a link after verifying account ownership. Never assign old records to the first signup or accept a client-supplied legacy identity.
 - Web and MCP writes to scoring and availability require the configured owner identity. Authorized deployment operators can apply a checked-in [availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) through the trusted PostgreSQL connection. Availability changes and audit records commit in one transaction after revision checks. Operator writes use `operator:availability-maintenance` as the audit actor.
 - Row-level security is enabled with no public policies. The trusted server connection owns the tables. Never expose its URL or grant browser roles direct table access.
-- Device-local map view, panel dimensions and detail presentation stay local. Cloud preferences contain filters, sorting, map layer and compatible historical preference fields. GPS positions remain in memory.
+- Device-local map view, panel dimensions, detail presentation and the map key's fold choice stay local. Cloud preferences contain filters, sorting, map layer and compatible historical preference fields. GPS positions remain in memory.
 
 ## Shared logic and offline research
 

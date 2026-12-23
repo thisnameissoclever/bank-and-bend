@@ -38,6 +38,22 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[DATA-MODEL]](DATA-MODEL.md): a run that needs a second availability proposal on one date names its file with the next free date.
 
+## 2026-12-21: stocking summary in the detail panel
+
+- [[STOCKING]](STOCKING.md): the passed-plan rule now reads as AGENTS.md words it, replacing the rule that a passed week stays scheduled until a source confirms it. A new section describes the detail panel summary from `lib/stocking-display.ts`: the last catchable delivery and its "scheduled" marker, ages in months for month windows, the young-fish line and its 3-year window, Next planned decided per water, office rows that are never summed, and source links.
+- [[DATA-MODEL]](DATA-MODEL.md): the size table adds put, grow and take as young fish, and 3 fish per pound or fewer, `one-pound`, and a stated weight of 1 to 20 lb as catchable fish. A confirmed week with no reported size may repeat the schedule's label followed by `as scheduled`. The same-water rule says quantities are never added across accesses and Next planned is decided for the whole water.
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): a passed plan counts as a delivery for inclusion, the flag, and recency. The size rules are linked from Stocking fields instead of repeated.
+- [[STOCKING]](STOCKING.md): the evidence section says which review fields the detail panel shows. The checked date, a status line, the delivery and plan sections, and source titles appear; the review summary, limitation, next review date, event notes, and source descriptions stay in the record and the corpus. The collapsed lists are Later plans and Other deliveries, and an assumed delivery's map flag is dashed and marked "scheduled".
+- [[DATA-MODEL]](DATA-MODEL.md): `lib/stocking-display.ts` is listed as a source, and a weight in text that says `total`, such as `15 lb total`, never makes fish catchable.
+- [[STOCKING]](STOCKING.md): only `confirmed-record` and `schedule-only` reviews count a passed plan as delivered.
+- [[DATA-MODEL]](DATA-MODEL.md): in text that says `total`, only a weight marked per fish, including `/fish` and `avg`, makes fish catchable. [[STOCKING]](STOCKING.md) lists the age wording for a window that reaches the current month.
+- [[STOCKING]](STOCKING.md): Stocking sources keep one link per host and path, titled by the first cited title that names the water, otherwise the first that isn't bookkeeping.
+- Source cards in `data/spots.json` shared by five or more cards now say what the source covers instead of how it was checked. No page rule changed.
+- Research record: [2026-12-21 stocking refresh](research/2026-12-21-stocking.md).
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): grouped map markers with the `+N` button, fits that keep markers clear of the map's controls, parking and fishing pins from zoom 13, and the foldable map key, which now shows on phones.
+- [[DATA-MODEL]](DATA-MODEL.md): the research log stays in the stored research, `/api/corpus`, and the download; spot pages no longer show it.
+- [[ARCHITECTURE]](ARCHITECTURE.md): the map key's fold choice is stored on the device.
+
 ## 2026-12-22: high-water check
 
 - [[METHODOLOGY]](METHODOLOGY.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md): `scripts/check-water-levels.ts` now compares every place to stand on connected water with the highest water expected. A spot stays available only with a passing result, and its review date cannot pass the end of the forecast. A lake or pond beside a river also uses its own highest surveyed level, and a reason for leaving a spot out can end on a date.
@@ -48,9 +64,39 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[SOURCES]](SOURCES.md): gives the request for the USGS Water Data API, which replaces `waterservices.usgs.gov`. `scripts/check-water-levels.ts` now reads it.
 - [[METHODOLOGY]](METHODOLOGY.md): a gauge whose newest reading is more than 36 hours old has no reading.
 
+## 2026-12-22: Map pins and grouping rules
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): parking and fishing pins show from zoom 12 and hang below the selected marker when they would sit under it. Filters and stocking options now regroup markers, and the side detail panel counts as a control a fit avoids.
+
+## 2026-12-22: overlapping plan windows
+
+- [[STOCKING]](STOCKING.md): Later plans can include a window that is already running, which reads "Now through" its last day.
+- Research record: the [2026-12-21 stocking refresh](research/2026-12-21-stocking.md) lists the source card and Drano Lake corrections made after the merge.
+
+## 2026-12-22: Pin placement and Inspect on a filtered-out spot
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): a pin hangs when its body would cover anything the selected marker draws, a list selection keeps a closer zoom or goes to 11, and Inspect parking & bank moves the map to a spot the filters hide.
+
+## 2026-12-22: C.D. Hale Road and upper Clackamas rules
+
+- Research record: the [2026-12-21 stocking refresh](research/2026-12-21-stocking.md) places C.D. Hale Road on the East Fork Lewis. The Estuary Partnership page says the road ends at the Lewis River, just downstream of the East Fork. The 2012 water trail plan describes the shoreline as the East Fork, and the USGS river lines put the East Fork about 40 meters away and the Lewis River about 290, so the spot follows East Fork rules.
+- The same record covers the bull trout warning at 12 Clackamas and North Fork Reservoir spots, the kokanee rule, and which river spots were checked by name only.
+
 ## 2026-12-22: permission on public land
 
 - [[METHODOLOGY]](METHODOLOGY.md): bank fishing on public land counts as allowed when a search of the manager’s rules, notices, and pages finds nothing against it. A general rule that limits fishing to designated places does not turn a spot off when the manager promotes that site, or the one beside it, for fishing and no notice bars it.
+
+## 2026-12-22: Pins never overlap
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): the two access pins never overlap, and an inspection of a spot the filters hide ends when the selection or the filters change.
+
+## 2026-12-22: One search places the access pins
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): a moved pin takes the nearest place clear of the selected marker and the other pin, and points back at its true point.
+
+## 2026-12-22: Inspect and the strip beside the detail panel
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): Inspect parking & bank keeps the pins and marker clear of the map controls, and the controls and fits use the strip the side detail panel leaves.
 
 ## 2026-12-22: plain text in the spot details
 
@@ -64,29 +110,56 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - `index.md` lists the records under Decisions, and `CLAUDE.md` adds `adr/` to the layout. `AGENTS.md` carries the map rule and points to the records. The root `CONTEXT.md` holds the glossary.
 - [[lessons-learned]](lessons-learned.md): added the lesson to write an owner decision down in the session that hears it.
 
+## 2026-12-22: detail panel after both changes merged
+
+- [[STOCKING]](STOCKING.md): the Stocking section lists deliveries, plans, and sources, and leaves out event notes and summaries, which replaces the earlier entry about them. The Stocking tab shows the section without its heading.
+- [[DATA-MODEL]](DATA-MODEL.md): spot pages do not show `researchLog`, and Getting to the water shows each sentence once.
+- [[SCORING]](SCORING.md): the Scores tab shows the one-line summary of each score, and scoring settings show the full description.
+
 ## 2026-12-22: the open items in the app decision records are settled
 
 - [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md): the list file and detail files are no longer a proposal.
 - [[0007-notifications]](adr/0007-notifications.md): moving to a new place sends no nearby notification.
 - [[0008-personal-scoring-weights]](adr/0008-personal-scoring-weights.md): the research file uses the default weights, and the administrator can change the defaults in the admin panel.
 
+## 2026-12-22: the detail panel takes its width from the map
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): from 761 px up the map sits beside the panel, Inspect hides the panel up to 1120 px, a day filter shows only deliveries within it, and a confirmed range counts from its first day.
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): the list steps aside for the panel from 761 to 1000 px, cut counts are hidden, the key names the symbols in view, and stocking cards read “Next planned” and name the previous fish.
+
 ## 2026-12-22: ten-mile outward coverage expansion
 
 - [[COVERAGE]](COVERAGE.md): updated geographic scope and maintenance links for the December 22, 2026 ten-mile outward expansion from the 487-location catalog to 533 locations, referencing `docs/research/2026-12-22-coverage-expansion.md` and `data/coverage-expansion-2026-12-22.json`.
+
+## 2026-12-22: interior coverage-gaps review
+
+- [[COVERAGE]](COVERAGE.md): recorded the December 22, 2026 interior coverage-gaps review across the 533-location envelope with zero outward buffer, adding 51 accesses (14 in Washington and 37 in Oregon) to reach 584 locations, referencing `docs/research/2026-12-22-coverage-omissions.md` and `data/coverage-omissions-2026-12-22.json`.
+
+## 2026-12-23: counts and tags after a move
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md): a marker’s count and tag hide together at the map’s edge, fits keep clear of the imagery note, and the list steps aside for the panel up to 1100 px.
+
+## 2026-12-23: canceled and diverted stockings
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md) explains where to record a cancellation or diversion and how it affects upcoming plans and spot eligibility.
+
+## 2026-12-23: overlapping Oregon stocking lists
+
+- [[STOCKING]](STOCKING.md) explains how to preserve each office’s counts and show young fish separately when lists may overlap.
 
 ## 2026-12-23: coverage expansion corrections
 
 - The [coverage expansion report](research/2026-12-22-coverage-expansion.md) records the corrected fishing and parking points, high-water decisions, and counts of disabled directions.
 - [[lessons-learned]](lessons-learned.md) records how to check the pin against the actual standing position and confirm which water level applies there.
 
-## 2026-12-22: interior coverage-gaps review
-
-- [[COVERAGE]](COVERAGE.md): recorded the December 22, 2026 interior coverage-gaps review across the 533-location envelope with zero outward buffer, adding 51 accesses (14 in Washington and 37 in Oregon) to reach 584 locations, referencing `docs/research/2026-12-22-coverage-omissions.md` and `data/coverage-omissions-2026-12-22.json`.
-
 ## 2026-12-23: interior coverage research corrections
 
 - [[lessons-learned]](lessons-learned.md): recorded how to verify fishing rules and advisories at water boundaries, distinguish pin support from directions availability, and check suggested fishing alternatives against the catalog. The interior coverage report, ledgers, and spot records reflect those corrections.
 - [[lessons-learned]](lessons-learned.md) records how to verify posted release-site boundaries and align regional labels after a location moves. The interior report and ledgers also document the corrected Lake Harriet trout limits and the withheld Gust Backstrom fishing pin.
+
+## 2026-12-23: stocking schedule links
+
+- [[STOCKING]](STOCKING.md) explains how the panel keeps separate schedule pages for the same water.
 
 ## 2026-12-23: mobile account verification
 

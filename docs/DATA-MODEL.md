@@ -2,13 +2,18 @@
 title: Spot records and research files
 type: reference
 created: 2026-12-19
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - code: lib/model.ts
   - code: lib/availability.ts
   - code: lib/seasonality.ts
   - code: lib/stocking.ts
   - code: lib/stocking-view.ts
+  - code: lib/stocking-display.ts
+  - code: lib/corpus.ts
+  - code: lib/public-research.ts
+  - code: app/api/corpus/route.ts
+  - code: app/FishingFinder.tsx
 verified_at: 7bc210a
 ---
 
@@ -60,7 +65,7 @@ Every published record has these fields.
 | `waterSpeed` | An array with zero or one of `still`, `slow`, `fast` (tested). It describes the water at the casting position. An active spot needs exactly one value. An empty array passes only while the spot is inactive (tested). |
 | `lat`, `lng` | The area marker. See [Coordinates and pins](#coordinates-and-pins). |
 | `driveMinutes` | Always `null`. The browser estimates road time from the visitor's location. |
-| `species` | Any of `trout`, `smallmouth bass`, `salmon`, `crappie`, `perch` (tested). These are the accepted species that the bank offers. |
+| `species` | Any of `trout`, `smallmouth bass`, `salmon`, `crappie`, `perch` (tested). These are the accepted species that the bank offers. The app has no steelhead value. A steelhead bank carries the tag of the other fish it offers, usually `salmon`, or `trout` where salmon is closed, and its text names steelhead. |
 | `description`, `accessNotes`, `retentionNotes`, `seasonNotes`, `crowdNotes` | Text shown in the detail panel. Use an empty string when there is nothing to say. |
 | `scores`, `scoreReasons` | All eight score keys in each. See [Scores stored on a spot](#scores-stored-on-a-spot). |
 | `sources` | At least two (tested). See [Sources, dates, and freshness](#sources-dates-and-freshness). |
@@ -71,7 +76,7 @@ Every published record has these fields.
 | `currentStatus` | `label`, `summary`, and `checkedAt`. Display text only; it has no effect on availability, and the detail panel shows it only while the spot is active. The app shows `open` as "Documented access", shows a caution style for `restricted` and `advisory unresolved`, and flags a `checkedAt` older than 14 days. The generic labels `Available candidate` and `Public bank candidate` are hidden. Any other label is shown in sentence case, with only its first letter capitalized. An empty `label` shows no heading, and the box is hidden when both `label` and `summary` are empty. |
 | `history` | `visited` must be `false` (tested). Write `{"visited": false, "notes": ""}` on new records. Some older records keep a research note in `notes`, and the public corpus blanks it. Visits belong in private journals. |
 | `unknowns` | Open questions, shown as "What we don’t know". |
-| `researchLog` | At least one line (tested). Append a dated line for each material check or change. |
+| `researchLog` | At least one line (tested). Append a dated line for each material check or change. It stays in the stored research, `/api/corpus`, and the download; spot pages do not show it. |
 | `checkedAt` | A date. Set it when you add the record. |
 | `accessAudit`, `availability`, `privacyReview`, `waterQuality`, `seasonality` | Required objects, described below. |
 
@@ -84,7 +89,7 @@ Optional fields: `scheduledClosures`, `seasonalOverride`, `stocking` (required f
 Coordinates are decimal degrees with north latitude positive and west longitude negative. Five or six decimal places are enough.
 
 - `lat` and `lng` place the map marker and the General area link. Use a sourced location for the area. When a supported fishing pin exists, the marker normally sits on it. The marker implies no permission to park or stand there. It must fall between 44 and 48 degrees north and 125 and 120 degrees west (tested).
-- `parking` and `fishing` are pins: `{"lat", "lng", "label", "confidence", "notes", "sourceIds"}`. Each needs at least one source ID that resolves, and must sit within 0.15 degrees of the marker (both tested).
+- `parking` and `fishing` are pins: `{"lat", "lng", "label", "confidence", "notes", "sourceIds"}`. Each needs at least one source ID that resolves, and must sit within 0.15 degrees of the marker (both tested). Getting to the water shows `walk.description`, `accessNotes`, and the pin notes with each sentence once. A pin gets a row there only when its notes add something or the point is approximate.
 - A parking pin sits inside the supported parking area. A fishing pin sits on usable land at the bank or on a permitted platform. Never use a waterbody center, a midriver point, or an offset from a launch.
 - A pin's button works only when `accessAudit.status` is `supported`, `routeVerified` is true, and the matching `parkingVerified` or `fishingVerified` is true.
 - The words in `confidence` change the label. If it contains `approx`, `area`, `entry`, or `entrance` in any letter case, the app shows the pin as "Approx. point" and marks its road time approximate. Use those words for an approximate point and avoid them for a precisely located one.
@@ -109,6 +114,7 @@ Each spot carries its own `sources` array. Fields cite sources by `id`, and ever
 - `url` starts with `https://` or `http://` (tested). A source used by several spots is copied into each one.
 - `checkedAt` is the day you retrieved the source. `publishedAt` is the source's own date, when it has one.
 - `supports` states what this source establishes for this spot.
+- Keep one record of a page for each finding. A changed advisory, limit, species, date, or place is a different finding and keeps its own record. When two records give the same finding, keep the one with the latest reading. Before removing a duplicate, carry over any limit the kept text lacks, confirm the kept text supports every field that cites it, and point every `sourceIds` reference to the kept record. Log the removed ID, its reading and publication dates, and the kept ID in `researchLog`. A removed ID is retired and never reused. A test rejects two records of one page with the same `supports` text.
 - `kind` is a short free-text class such as `agency`, `manager`, `regulations`, `advisory`, `aerial imagery`, or `angler report`. One value has behavior: `user` marks an anonymous firsthand observation, may have an empty `url`, and is published as "Angler field observation".
 
 All dates are `YYYY-MM-DD` Pacific calendar days. Each date answers one question:
@@ -238,18 +244,20 @@ Each event:
 | `fishPerPound`, `lifeStage`, `notes` | Optional detail from the source. |
 | `sourceIds` | At least one, all resolving (tested). |
 
-The Stocking view sorts each event into a size class by searching `lifeStage` and `size` together for these words, in this order:
+`stockingSize` in `lib/stocking-view.ts` sorts each event into a size class by searching `lifeStage` and `size` together, applying these rules in order:
 
-| Order | Words found | Class |
+| Order | Rule | Class |
 | --- | --- | --- |
-| 1 | `fry`, `fingerling`, `smolt`, `juvenile` | Young fish |
-| 2 | `legal`, `catchable`, `jumbo`, `brood`, `adult`, `trophy` | Catchable fish |
-| 3 | `yearling` | Young fish |
-| 4 | None of these | Unknown size |
+| 1 | `fry`, `fingerling`, `smolt`, `juvenile`, or `put, grow and take` (also without commas or with `&`) | Young fish |
+| 2 | `fishPerPound` of 3 or fewer, so each fish weighs at least a third of a pound | Catchable fish |
+| 3 | `legal`, `catchable`, `jumbo`, `brood`, `adult`, `trophy`, or the word `one-pound` | Catchable fish |
+| 4 | A stated weight of 1 to 20 lb per fish, such as `1 lbs`, `1.5 lb`, `2-pound`, or `at least 1 lb`. The figure must not follow a digit, comma, or period, so `0.1 lb` does not count, and a figure over 20 is read as a total. A total weight such as `15 lb total` is the weight of the whole load. When the text contains `total`, a stated weight counts only if it is marked per fish with `each`, `apiece`, `per fish`, `/fish`, `average`, or `avg`, as in `1.5 lb each, 15 lb total`. | Catchable fish |
+| 5 | `yearling` | Young fish |
+| 6 | None of these | Unknown size |
 
-Catchable fish is the default filter, so an event whose text has none of these words is hidden until the visitor selects Unknown size. Keep the agency's size label in `size` or `lifeStage`.
+Catchable fish is the default filter, so an event no rule places is hidden until the visitor selects Unknown size. Keep the agency's size label in `size` or `lifeStage`. When a report confirms a scheduled week without giving a size, `size` may repeat the schedule's label followed by `as scheduled`, and the note says the report gives no size.
 
-All accesses on one water carry the same events. Quantities describe the waterbody delivery.
+Give every access on one water the same events. Quantities describe the waterbody delivery, so never add them across accesses. `stockingDisplay` uses the selected access's own plan events for Next planned. `stockingWaterContext` checks for a stored plan or cited plan source across accesses on the same water to choose the message when the selected access has no upcoming or running plan. [`stockingDisplay` and `stockingWaterContext`](../lib/stocking-display.ts)
 
 ## Water quality
 

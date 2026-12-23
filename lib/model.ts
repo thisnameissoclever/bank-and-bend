@@ -124,6 +124,15 @@ export function pinRows(s:Spot,directions:string[]):{letter:'P'|'F';label:string
   return notes||approximate?[{letter:kind==='parking'?'P' as const:'F' as const,label:pin.label,notes,approximate}]:[];
  });
 }
+/** The directions and pin rows under Getting to the water, with each sentence shown once. */
+export function gettingToTheWater(s:Spot){
+ const paragraphs=directionParagraphs(s.walk.description,s.accessNotes),rows=pinRows(s,paragraphs);
+ const texts=withoutRepeatedSentences([...paragraphs,...rows.map(row=>row.notes)]);
+ return {
+  directions:texts.slice(0,paragraphs.length).filter(Boolean),
+  pins:rows.map((row,i)=>({...row,notes:texts[paragraphs.length+i]})).filter(row=>row.notes||row.approximate)
+ };
+}
 // True when the fishing text already states the license, plus the endorsement for salmon, steelhead and sturgeon.
 export function statesFishingLicense(s:Pick<Spot,'fishingBackground'|'seasonNotes'|'retentionNotes'|'species'>):boolean{
  const text=[s.fishingBackground,s.seasonNotes,s.retentionNotes].join(' ');
@@ -139,3 +148,24 @@ export function sortSpots(spots:Spot[],sort:string,j:Journal,weights:ScoreWeight
 export function mapsPin(p:Pin){return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.lat+','+p.lng)}`}
 export function mapsArea(s:Spot){return `https://www.google.com/maps/@?api=1&map_action=map&center=${s.lat},${s.lng}&zoom=16`}
 export function isStale(date:string,now=Date.now()){return (now-new Date(date+'T12:00:00Z').getTime())/86400000>14}
+// A period after these words does not end a sentence: "St. Clair", "Mt. Hood", "6 p.m. closure".
+const NOT_A_SENTENCE_END=/(?:^|[\s(])(?:St|Mt|Ft|Rd|Ave|Blvd|Hwy|Dr|No|Jr|Sr|Mr|Ms|Mrs|U\.S|a\.m|p\.m|approx|e\.g|i\.e|vs|[A-Z])\.$/;
+export function splitSentences(text:string):string[]{
+ const sentences:string[]=[];
+ for(const part of text.trim().split(/(?<=[.!?])\s+/)){
+  if(!part)continue;
+  if(sentences.length&&NOT_A_SENTENCE_END.test(sentences[sentences.length-1]))sentences[sentences.length-1]+=' '+part;
+  else sentences.push(part);
+ }
+ return sentences;
+}
+/** Each text without the sentences an earlier text already said, so one section never repeats a sentence. A text with nothing new becomes ''. */
+export function withoutRepeatedSentences(texts:(string|null|undefined)[]):string[]{
+ const seen=new Set<string>();
+ return texts.map(text=>splitSentences(text??'').filter(sentence=>{
+  const key=sentence.toLowerCase().replace(/\s+/g,' ');
+  if(seen.has(key))return false;
+  seen.add(key);
+  return true;
+ }).join(' '));
+}

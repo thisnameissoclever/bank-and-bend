@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color,MAX_DRIVE_MINUTES,directionParagraphs,pinRows,statesFishingLicense} from '../lib/model.ts';
+import {pinIsApproximate,supportedPin,DEFAULT_FILTERS,clearedFilters,activeFilterCount,estimatedDriveMinutes,filterSpots,sortSpots,overall,fitAssessment,coverage,FIT_KEYS,scoresFor,scorePass,mapsPin,mapsArea,SCORE_LABELS,WEIGHTS,recordFor,normalizeFilters,availabilityFor,normalizeWeights,normalizeSavedWeights,WEIGHTS_REVISION,effectiveWeightShare,weightShare,formatScore,color,MAX_DRIVE_MINUTES,splitSentences,withoutRepeatedSentences,directionParagraphs,pinRows,gettingToTheWater,statesFishingLicense} from '../lib/model.ts';
 import {stockingSpecies} from '../lib/stocking-view.ts';
 import type {StockingEvent} from '../lib/stocking.ts';
 import {pacificDate,seasonAssessment,validSeasonality,validSeasonalOverride} from '../lib/seasonality.ts';
@@ -265,6 +265,24 @@ test('stored stocking species use the spelling the species filter shows',()=>{
  for(const s of data)for(const e of s.stocking?.events??[])assert.equal(e.species,stockingSpecies(e.species),s.id);
 });
 
+test('Getting to the water text shows each sentence once',()=>{
+ const walk='From the lot, walk west to the rock edge. The final steps are uneven.';
+ const access='The parking pin is in the city lot. From the lot, walk west to the rock edge. The final steps are uneven.';
+ const parking='The parking pin is in the city lot.';
+ assert.deepEqual(withoutRepeatedSentences([walk,access,parking,null]),[walk,'The parking pin is in the city lot.','','']);
+ assert.deepEqual(splitSentences('Park at Mt. Hood Rd. near St. Clair. Closed 6 p.m. Tuesdays. Walk 5 min.'),['Park at Mt. Hood Rd. near St. Clair.','Closed 6 p.m. Tuesdays.','Walk 5 min.']);
+ for(const spot of data){
+  const {directions,pins}=gettingToTheWater(spot),texts=[...directions,...pins.map(pin=>pin.notes)];
+  const all=texts.flatMap(splitSentences).map(x=>x.toLowerCase());
+  assert.equal(new Set(all).size,all.length,spot.id);
+  assert.ok(texts.join(' ').length<=[spot.walk.description,spot.accessNotes,spot.parking?.notes??'',spot.fishing?.notes??''].join(' ').length,spot.id);
+  const sentences=(source:string[])=>source.flatMap(splitSentences).map(x=>x.toLowerCase().replace(/\s+/g,' '));
+  const shown=sentences(texts),supported=(['parking','fishing'] as const).flatMap(kind=>{const pin=supportedPin(spot,kind);return pin?[{letter:kind==='parking'?'P':'F',pin}]:[]});
+  for(const sentence of sentences([spot.walk.description,spot.accessNotes,...supported.map(x=>x.pin.notes)]))assert.ok(shown.some(x=>x.includes(sentence)),`${spot.id} drops: ${sentence}`);
+  for(const {letter,pin} of supported)if(pinIsApproximate(pin))assert.ok(pins.some(row=>row.letter===letter&&row.approximate),`${spot.id} drops its approximate ${letter} row`);
+ }
+});
+
 test('a directions paragraph that already holds the other is shown once',()=>{
  const short='Park at the curb and walk west.',long=short+' Fish from the platform.';
  assert.deepEqual(directionParagraphs(short,' '+long+' '),[long]);
@@ -306,5 +324,31 @@ test('visitor text carries no research labels',()=>{
   else if(value&&typeof value==='object')for(const [key,child] of Object.entries(value))if(key!=='researchLog')walk(child,path+'.'+key);
  };
  for(const spot of data)walk(spot,spot.id);
+ const rating=/\b(un)?scor(ed|ing)\b|\bscores?\b(?! of (?!\d))|\b(un)?rated\b|\bratings?\b|\bthe curve assumes\b|\bkeeper curve\b|\bbaseline\b|\bprofile\b|\boverrides?\b|\bevidence\b|\bjudge?ments?\b|\b(monthly|seasonal|month-by-month)( keeper)? (values|estimates?|assessments?)\b|\b(January|February|March|April|May|June|July|August|September|October|November|December) rates\b|\btemporary \d|\b\d+\/10\b(?![\s-]*(ounce|oz)\b)/i;
+ for(const bad of ['The curve assumes ordinary legal park access.','The March score applies from March 16.','Leave prospects unrated pending access.','Closed months score 1.','These are seasonal estimates, not live catch reports.','A modest 4/10 remains reasonable.','The annual keeper curve is moderate.','This is a seasonal judgment.','April rates only its open days.','This supports a temporary 4.','It keeps a score of 1.'])assert.match(bad,rating);
+ for(const good of ['WDFW still rates the bank fishery poorly, and current catch rates are unknown.','Scores of anglers line the bank.','Fish where the river makes a wide curve.','Cast a 3/10 ounce spoon or a 3/10-oz jig.'])assert.doesNotMatch(good,rating);
+ for(const spot of data){
+  const season={'seasonality.rationale':spot.seasonality?.rationale,'seasonalOverride.reason':spot.seasonalOverride?.reason,'scoreReasons.seasonalProspects':spot.scoreReasons?.seasonalProspects,seasonNotes:spot.seasonNotes};
+  for(const [field,text] of Object.entries(season))if(text&&rating.test(text))found.push(spot.id+'.'+field+': '+text.slice(0,60));
+ }
  assert.deepEqual(found,[]);
+});
+
+test('a spot lists a page once for each finding',()=>{
+ const page=(url:string)=>{
+  const u=new URL(url);
+  const path=decodeURIComponent(u.pathname).replace(/\/(default|index)\.\w+$/i,'').replace(/\/+$/,'');
+  const query=[...u.searchParams].map(([key,value])=>key+'='+value).join('&');
+  return (u.host.replace(/^www\./,'')+path+'?'+query).toLowerCase();
+ };
+ assert.equal(page('https://www.example.gov/a%20b/Default.aspx?x=%2A'),page('https://example.gov/a b/?x=*'));
+ for(const s of data){
+  const seen=new Map<string,string>();
+  for(const source of s.sources){
+   if(!source.url||source.kind==='user')continue;
+   const key=page(source.url)+'|'+source.supports;
+   assert.equal(seen.get(key),undefined,`${s.id}: ${source.id} repeats ${seen.get(key)}`);
+   seen.set(key,source.id);
+  }
+ }
 });
