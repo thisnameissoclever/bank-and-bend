@@ -175,6 +175,7 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .fit-marker.has-stocking{overflow:visible!important}
 .fit-marker.has-stocking>.stocking-flag{position:absolute;left:35px;top:9px;min-width:32px;height:24px;padding:3px 9px 3px 11px;box-sizing:border-box;border-radius:0 16px 16px 0;background:#d0e8b5;color:#152718;font-size:12px;font-weight:800;line-height:18px;white-space:nowrap;z-index:-1;box-shadow:0 1px 4px #0005}
 .fit-marker.has-stocking>span{position:relative;z-index:1}
+.fit-marker.has-stocking:not(.is-selected):hover>span{transform:none}
 .fit-marker.has-stocking>.stocking-flag.assumed{border:1.5px dashed #152718;padding:1.5px 7.5px 1.5px 9.5px;line-height:18px}.fit-marker.has-stocking.is-selected>.stocking-flag{padding-left:17px}.fit-marker.has-stocking.is-selected>.stocking-flag.assumed{padding-left:15.5px}
 .legend-assumed{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:10px;color:#b8cabf}
 .legend-assumed>span{flex:0 0 30px;width:30px;height:13px;border:1.5px dashed #152718;border-radius:0 8px 8px 0;background:#d0e8b5;box-sizing:border-box}

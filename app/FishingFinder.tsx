@@ -2,7 +2,7 @@
 import {useState,useEffect,useRef,useMemo,useLayoutEffect,useCallback} from 'react';
 import {Fish,Link as LinkIcon,Settings2,MapPin,SlidersHorizontal,Search,ChevronDown,ChevronUp,ChevronLeft,ChevronRight,X,Car,Footprints,Check,Heart,ArrowUpRight,ParkingCircle,Navigation,Layers,LocateFixed,Expand,BookOpen,Download,Cloud,CloudOff,RefreshCw,ShieldCheck,Info,Menu,Waves,Trees,NotebookPen,ArrowDownWideNarrow,CheckCircle2,ExternalLink,Map as MapIcon} from 'lucide-react';
 import FishingMap from './FishingMap';
-import {selectedCovered} from '../lib/map-overlay';
+import {selectedCovered,settleMarkers} from '../lib/map-overlay';
 import useTravel from './useTravel';
 import {DIRECT_MILES_PER_MINUTE} from '../lib/travel';
 import {usePanelLayout} from './PanelResize';
@@ -62,6 +62,7 @@ export default function FishingFinder({spots:seedSpots}:{spots:Spot[]}){
  const [prefs,setPrefs]=useState<Preferences>(DEFAULT_PREFS),[journal,setJournal]=useState<Journal>({}),[hydrated,setHydrated]=useState(false),[sync,setSync]=useState('Connecting'),[syncError,setSyncError]=useState(''),[selectedId,setSelectedId]=useState<string|null>(null),[sidebar,setSidebar]=useState(true),[filterOpen,setFilterOpen]=useState(false),[researchOpen,setResearchOpen]=useState(false),[action,setAction]=useState({type:'',nonce:0}),[tab,setTab]=useState('overview'),[detailHidden,setDetailHidden]=useState(false);
  const pendingPrefs=useRef<Partial<Preferences>>({}),saving=useRef(false),timer=useRef<ReturnType<typeof setTimeout>|null>(null),prefsRef=useRef(prefs),mounted=useRef(true),authenticated=useRef(false);
  const [inspection,setInspection]=useState<Inspection>(null);
+ useLayoutEffect(()=>{const update=()=>{const canvas=document.querySelector<HTMLElement>('.map-canvas');if(canvas)settleMarkers(canvas)};update();const list=document.querySelector<HTMLElement>('.sidebar');if(!list)return;const observer=new ResizeObserver(update);observer.observe(list);return()=>observer.disconnect()},[sidebar]);
  const [favoriteBusy,setFavoriteBusy]=useState<string[]>([]),[favoriteNotice,setFavoriteNotice]=useState(''),[favoriteError,setFavoriteError]=useState(false),[personalRefreshing,setPersonalRefreshing]=useState(true);
  const favoriteWrites=useRef(new Set<string>()),deviceFavorites=useRef<FavoriteOverrides>({}),journalEpoch=useRef(0),refreshing=useRef(false);
  const selected=spots.find(s=>s.id===selectedId)??null;
