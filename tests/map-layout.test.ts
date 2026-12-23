@@ -6,6 +6,8 @@ import {
   zoomRegion,
   INITIAL_REGION,
   offlineGroups,
+  nativeGroups,
+  nativeMarkerFits,
   markerFits,
   markerBottom,
   regionForResults,
@@ -99,6 +101,40 @@ test('offline markers have visible anchors clear of controls and retain grouped 
     ['center', 'neighbor'],
   );
   for (const group of groups) assert.ok(markerFits(project(group[0], region, 400, 600), 400, 600));
+});
+
+test('native markers reserve their anchored height and clear map controls', () => {
+  const point = {id: 'a', lat: 0, lng: 0, name: 'Kress Lake'};
+  assert.equal(nativeMarkerFits({x: 200, y: 300}, 400, 600, point), true);
+  assert.equal(nativeMarkerFits({x: 74, y: 300}, 400, 600, point), false);
+  assert.equal(nativeMarkerFits({x: 200, y: 30}, 400, 600, point), false);
+  assert.equal(nativeMarkerFits({x: 200, y: 550}, 400, 600, point), false);
+  assert.equal(nativeMarkerFits({x: 300, y: 100}, 400, 600, point), false);
+  assert.equal(nativeMarkerFits({x: 300, y: 100}, 400, 600, point, false), true);
+  assert.equal(nativeMarkerFits({x: 300, y: 450}, 400, 600, point), false);
+  assert.equal(nativeMarkerFits({x: 100, y: 500}, 400, 600, point), false);
+  assert.equal(nativeMarkerFits({x: 200, y: 70}, 400, 600, {
+    ...point, name: 'A very long fishing access name with several wrapped lines',
+  }), false);
+});
+
+test('native grouping favors a safe geographic anchor and excludes offscreen members', () => {
+  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
+  const points = [
+    {id: 'edge', lat: 0, lng: -3.5},
+    {id: 'safe', lat: 0, lng: -2.5},
+    {id: 'outside', lat: 0, lng: -5.1},
+  ];
+  const groups = nativeGroups(points, region, 400, 600);
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0][0].id, 'safe');
+  assert.deepEqual(groups[0].map((p) => p.id).sort(), ['edge', 'safe']);
+  assert.deepEqual(project(groups[0][0], region, 400, 600), {x: 100, y: 300});
+});
+
+test('a centered search result remains visible on the native map', () => {
+  const point = {id: 'result', lat: 47, lng: -121, name: 'Kress Lake'};
+  assert.deepEqual(nativeGroups([point], regionForResults([point]), 400, 600), [[point]]);
 });
 test('result framing centers a distant match and contains multiple matches', () => {
   const one = regionForResults([{id: 'a', lat: 47, lng: -121}]);

@@ -6,7 +6,7 @@ import Constants from 'expo-constants';
 import Storage from 'expo-sqlite/kv-store';
 import type {ScoreWeights, Spot} from '@bank-and-bend/core/model';
 import {
-  groupPoints,
+  nativeGroups,
   offlineGroups,
   regionForResults,
   INITIAL_REGION,
@@ -146,7 +146,7 @@ export function ExploreMap({
   const groups =
     size.width && size.height
       ? configured
-        ? groupPoints(spots, region, size.width, size.height)
+        ? nativeGroups(spots, region, size.width, size.height, !offline)
         : offlineGroups(spots, region, size.width, size.height)
       : [];
   function open(group: Spot[]) {
@@ -211,20 +211,20 @@ export function ExploreMap({
       {configured && !offline && (
         <View style={m.types}>
           <Pressable
-            style={m.typeButton}
+            style={[m.typeButton, !satellite && m.typeSelected]}
             onPress={() => setSatellite(false)}
             accessibilityRole="button"
             accessibilityState={{selected: !satellite}}
           >
-            <Text style={m.typeText}>Map</Text>
+            <Text style={[m.typeText, !satellite && m.typeSelectedText]}>Map</Text>
           </Pressable>
           <Pressable
-            style={m.typeButton}
+            style={[m.typeButton, satellite && m.typeSelected]}
             onPress={() => setSatellite(true)}
             accessibilityRole="button"
             accessibilityState={{selected: satellite}}
           >
-            <Text style={m.typeText}>Satellite</Text>
+            <Text style={[m.typeText, satellite && m.typeSelectedText]}>Satellite</Text>
           </Pressable>
         </View>
       )}

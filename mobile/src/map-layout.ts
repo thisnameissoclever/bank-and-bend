@@ -113,6 +113,37 @@ export function offlineGroups<T extends Point>(
     markerFits(project(g[0], region, width, height), width, height, g[0]),
   );
 }
+
+// Google centers the marker horizontally and places the coordinate 30% down its view.
+export function nativeMarkerFits(
+  p: {x: number; y: number},
+  width: number,
+  height: number,
+  point: Point,
+  showTypes = true,
+): boolean {
+  const markerHeight = 15 + markerBottom(point);
+  const left = p.x - 75, right = p.x + 75;
+  const top = p.y - markerHeight * 0.3, bottom = p.y + markerHeight * 0.7;
+  if (left < 0 || right > width || top < 0 || bottom > height) return false;
+  const overlaps = (a: number, b: number, c: number, d: number) =>
+    right > a && left < c && bottom > b && top < d;
+  return !(showTypes && overlaps(width - 165, 0, width, 70)) &&
+    !overlaps(width - 66, height - 186, width, height) &&
+    !overlaps(0, height - 64, 135, height);
+}
+
+export function nativeGroups<T extends Point>(
+  points: T[], region: Region, width: number, height: number, showTypes = true,
+): T[][] {
+  const visible = points.filter((point) => {
+    const p = project(point, region, width, height);
+    return p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height;
+  });
+  const fits = (point: T) => nativeMarkerFits(project(point, region, width, height), width, height, point, showTypes);
+  const ordered = [...visible].sort((a, b) => Number(fits(b)) - Number(fits(a)));
+  return groupPoints(ordered, region, width, height).filter((group) => fits(group[0]));
+}
 export function regionForResults(points: Point[]): Region {
   const lats = points.map((p) => p.lat),
     lngs = points.map((p) => p.lng);

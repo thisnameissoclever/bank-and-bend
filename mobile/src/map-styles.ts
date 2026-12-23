@@ -62,6 +62,8 @@ export const m = StyleSheet.create({
   types: {position: 'absolute', top: 12, right: 12, flexDirection: 'row', gap: 5},
   typeButton: {backgroundColor: '#192c24', padding: 9, borderRadius: 8},
   typeText: {color: '#f1f6f2'},
+  typeSelected: {backgroundColor: '#e7efb7'},
+  typeSelectedText: {color: '#142c20'},
   list: {
     position: 'absolute',
     left: 15,
