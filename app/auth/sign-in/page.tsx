@@ -35,8 +35,12 @@ export default function SignIn() {
     const clearReturn = () => {
         try { sessionStorage.removeItem('bank-bend-auth-return'); } catch {}
     };
-    async function loadProfile() {
-        const response = await fetch('/api/account/profile', { cache: 'no-store' });
+    async function loadProfile(authId: string) {
+        const response = await fetch('/api/account/profile', { cache: 'no-store', headers: { 'X-Confirmed-Account': authId } });
+        if (response.status === 412) {
+            window.location.replace('/auth/sign-in');
+            throw new Error('Account changed');
+        }
         if (!response.ok)
             throw new Error('profile');
         const data = await response.json();
@@ -69,7 +73,7 @@ export default function SignIn() {
                     return;
                 }
                 try {
-                    await loadProfile();
+                    await loadProfile(data.user.id);
                     setView('account');
                 }
                 catch {
@@ -145,7 +149,12 @@ export default function SignIn() {
                 setView('saved');
             }
             else if (view === 'account') {
-                const response = await fetch('/api/account/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username }) });
+                if (!confirmedUserId) throw new Error('Account unavailable');
+                const response = await fetch('/api/account/profile', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Confirmed-Account': confirmedUserId }, body: JSON.stringify({ username }) });
+                if (response.status === 412) {
+                    window.location.replace('/auth/sign-in');
+                    return;
+                }
                 const data = await response.json();
                 if (!response.ok) {
                     setMessage(data.error || 'Could not save your username. Please try again.');
@@ -236,7 +245,7 @@ export default function SignIn() {
 </div>
 <div className="account-separator">or use email</div>
 </>}
-  {view === 'account' && !profileLoaded && <><p className="account-error" role="alert">{message}</p><button onClick={() => { setMessage(''); void loadProfile().catch(() => setMessage('Could not load your account. Please try again.')); }}>Try again</button></>}
+  {view === 'account' && !profileLoaded && <><p className="account-error" role="alert">{message}</p><button disabled={!confirmedUserId} onClick={() => { setMessage(''); if (confirmedUserId) void loadProfile(confirmedUserId).catch(() => setMessage('Could not load your account. Please try again.')); }}>Try again</button></>}
   {(['login', 'signup', 'reset', 'recovery', 'account'] as View[]).includes(view) && (view !== 'account' || profileLoaded) && <form onSubmit={submit}>
    {(view === 'login' || view === 'signup' || view === 'reset') && <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}/>
 </label>}
@@ -262,7 +271,7 @@ export default function SignIn() {
 <a className="account-text" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>
 </div>}
   {view === 'delete' && <div className="account-decision">
-<button disabled={busy} onClick={() => { window.history.replaceState(null, '', '/auth/sign-in'); void loadProfile().then(() => change('account')).catch(() => { setMessage('Could not load your account.'); setView('account'); }); }}>Cancel</button>
+<button disabled={busy || !confirmedUserId} onClick={() => { window.history.replaceState(null, '', '/auth/sign-in'); if (confirmedUserId) void loadProfile(confirmedUserId).then(() => change('account')).catch(() => { setMessage('Could not load your account.'); setView('account'); }); }}>Cancel</button>
 <button disabled={busy} className="account-danger" onClick={deleteAccount}>Delete account</button>
 </div>}
   {view === 'deleted' && <>{message && <button disabled={busy} onClick={signOut}>Sign out</button>}<a className="account-button" href="/">Back to map</a>
