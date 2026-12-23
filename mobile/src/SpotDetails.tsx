@@ -48,7 +48,6 @@ export function SpotDetails({
   const generation = useRef(0);
   const scheduled = useRef(false);
   const dimensions = useWindowDimensions();
-  const directionWidth = Math.max(100, (Math.min(520, dimensions.width - 36) - 16) / 3);
   const layoutKey = useMemo(() => {
     generation.current += 1;
     bodyY.current = null;
@@ -153,15 +152,16 @@ export function SpotDetails({
             </Pressable>
           </View>
           <Text style={d.small}>Map & directions</Text>
-          <View style={[d.wrap, d.directions]}>
-            {(
-              [
-                {label: 'Parking', nav: parking, icon: 'parking'},
-                {label: 'Fishing bank', nav: fishing, icon: 'pin'},
-              ] as const
-            ).map(({label, nav, icon}) => (
-              <View key={label} style={{width: directionWidth}}>
+          <View style={d.directions}>
+            <View style={d.directionRow}>
+              {(
+                [
+                  {label: 'Parking', nav: parking, icon: 'parking'},
+                  {label: 'Fishing bank', nav: fishing, icon: 'pin'},
+                ] as const
+              ).map(({label, nav, icon}) => (
                 <Pressable
+                  key={label}
                   style={[d.button, d.directionButton]}
                   accessibilityRole="link"
                   accessibilityState={{disabled: !nav.href}}
@@ -174,12 +174,9 @@ export function SpotDetails({
                   }
                 >
                   <Icon name={icon} color={nav.href ? '#d9edc3' : '#b5c8bd'} />
-                  <Text style={nav.href ? d.link : d.muted}>{label}</Text>
+                  <Text style={[nav.href ? d.link : d.muted, d.directionLabel]}>{label}</Text>
                 </Pressable>
-                {!nav.href && <Text style={d.small}>{nav.reason}</Text>}
-              </View>
-            ))}
-            <View style={{width: directionWidth}}>
+              ))}
               <Pressable
                 style={[d.button, d.directionButton]}
                 accessibilityRole="link"
@@ -188,9 +185,20 @@ export function SpotDetails({
                 }
               >
                 <Icon name="map" color="#d9edc3" />
-                <Text style={d.link}>General area</Text>
+                <Text style={[d.link, d.directionLabel]}>General area</Text>
               </Pressable>
             </View>
+            {(!parking.href || !fishing.href) && (
+              <View style={d.directionRow}>
+                <View style={d.directionReason}>
+                  {!parking.href && <Text style={d.small}>{parking.reason}</Text>}
+                </View>
+                <View style={d.directionReason}>
+                  {!fishing.href && <Text style={d.small}>{fishing.reason}</Text>}
+                </View>
+                <View style={d.directionReason} />
+              </View>
+            )}
           </View>
         </View>
         <View
@@ -201,7 +209,7 @@ export function SpotDetails({
             flush();
           }}
         >
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={d.tabs}>
+          <View style={d.tabs}>
             {(['Overview', 'Stocking', 'Scores', 'Comments', 'Sources'] as const).map((tab) => (
               <Pressable
                 key={tab}
@@ -230,13 +238,13 @@ export function SpotDetails({
                 }}
               >
                 <Text
-                  style={[tab === 'Comments' ? d.muted : d.link, tab === activeTab && {color: '#e7efb7'}]}
+                  style={[tab === 'Comments' ? d.muted : d.link, d.tabLabel, tab === activeTab && {color: '#e7efb7'}]}
                 >
                   {tab}
                 </Text>
               </Pressable>
             ))}
-          </ScrollView>
+          </View>
         </View>
         <View
           key={layoutKey}
