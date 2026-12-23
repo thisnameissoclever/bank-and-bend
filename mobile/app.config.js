@@ -20,6 +20,12 @@ export default {
     ],
   },
   plugins: [
+    ['expo-build-properties', {
+      android: {
+        // Android Room creates this database implementation through reflection.
+        extraProguardRules: '-keep class androidx.work.impl.WorkDatabase_Impl { public <init>(); }',
+      },
+    }],
     ['react-native-maps', {
       androidGoogleMapsApiKey: process.env.GOOGLE_MAPS_ANDROID_KEY,
       iosGoogleMapsApiKey: process.env.GOOGLE_MAPS_IOS_KEY,

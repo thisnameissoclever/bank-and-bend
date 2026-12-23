@@ -215,6 +215,7 @@ function Explore() {
         <View style={{flex: 1, display: state.view === 'map' ? 'flex' : 'none'}}>
           <ExploreMap
             spots={results}
+            searchQuery={state.filters.query}
             weights={snapshot.list.weights}
             offline={offline}
             onSpot={onSpot}
@@ -240,7 +241,7 @@ function Explore() {
           weights={snapshot.list.weights}
           offline={offline}
           onClose={() => setSelectedId(null)}
-          travelLabel={travel.description(selected)}
+          travelLabel={travel.origin ? travel.description(selected) : undefined}
         />
       )}
       {filtersOpen && (

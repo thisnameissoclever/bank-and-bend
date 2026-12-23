@@ -1,23 +1,119 @@
-export type Region = { latitude:number; longitude:number; latitudeDelta:number; longitudeDelta:number };
-export type Point = { id:string; lat:number; lng:number };
-export const INITIAL_REGION:Region = {latitude:45.86,longitude:-122.65,latitudeDelta:1.2,longitudeDelta:1.2};
-export function project(point:Point, region:Region, width:number, height:number) {
- return {x:width*(0.5+(point.lng-region.longitude)/region.longitudeDelta),y:height*(0.5-(point.lat-region.latitude)/region.latitudeDelta)};
+export type Region = {latitude: number; longitude: number; latitudeDelta: number; longitudeDelta: number};
+export type Point = {id: string; lat: number; lng: number; name?: string};
+export const INITIAL_REGION: Region = {
+  latitude: 45.86,
+  longitude: -122.65,
+  latitudeDelta: 1.2,
+  longitudeDelta: 1.2,
+};
+export function project(point: Point, region: Region, width: number, height: number) {
+  return {
+    x: width * (0.5 + (point.lng - region.longitude) / region.longitudeDelta),
+    y: height * (0.5 - (point.lat - region.latitude) / region.latitudeDelta),
+  };
 }
-export function groupPoints<T extends Point>(points:T[], region:Region, width:number, height:number):T[][] {
- const groups:T[][]=[];
- // Choose on-screen anchors first so an off-screen point cannot hide a visible one.
- const ordered=points.map(point=>({point,p:project(point,region,width,height)})).sort((a,b)=>{
-  const visible=({x,y}:{x:number;y:number})=>x>=0 && x<=width && y>=0 && y<=height;
-  return Number(visible(b.p))-Number(visible(a.p));
- });
- for (const {point,p} of ordered) {
-  const group=groups.find(g=>{const q=project(g[0],region,width,height); return Math.abs(p.x-q.x)<150 && Math.abs(p.y-q.y)<84});
-  if(group) group.push(point); else groups.push([point]);
- }
- return groups;
+// Reserve space for wrapped labels at the supported 130% text scale.
+export function markerBottom(point: Point, grouped = true): number {
+  if (!point.name) return 105;
+  let lines = 1,
+    used = 0;
+  for (const word of point.name.split(/\s+/)) {
+    const length = word.length;
+    if (used && used + 1 + length > 11) {
+      lines++;
+      used = 0;
+    }
+    if (used) used++;
+    used += length;
+    while (used > 11) {
+      lines++;
+      used -= 11;
+    }
+  }
+  return Math.max(105, 53 + lines * 20 + (grouped ? 20 : 0));
 }
-export function zoomRegion(region:Region, factor:number):Region {
- const delta=Math.min(30,Math.max(0.0001,region.latitudeDelta*factor));
- return {...region,latitudeDelta:delta,longitudeDelta:Math.min(60,Math.max(0.0001,region.longitudeDelta*factor))};
+export function groupPoints<T extends Point>(
+  points: T[],
+  region: Region,
+  width: number,
+  height: number,
+): T[][] {
+  const groups: T[][] = [];
+  // Choose on-screen anchors first so an off-screen point cannot hide a visible one.
+  const ordered = points
+    .map((point) => ({point, p: project(point, region, width, height)}))
+    .sort((a, b) => {
+      const visible = ({x, y}: {x: number; y: number}) => x >= 0 && x <= width && y >= 0 && y <= height;
+      return Number(visible(b.p)) - Number(visible(a.p));
+    });
+  for (const {point, p} of ordered) {
+    const group = groups.find((g) => {
+      const q = project(g[0], region, width, height);
+      return (
+        Math.abs(p.x - q.x) < 150 &&
+        Math.abs(p.y - q.y) < Math.max(markerBottom(g[0]), markerBottom(point)) + 15
+      );
+    });
+    if (group) group.push(point);
+    else groups.push([point]);
+  }
+  return groups;
+}
+export function zoomRegion(region: Region, factor: number): Region {
+  const delta = Math.min(30, Math.max(0.0001, region.latitudeDelta * factor));
+  return {
+    ...region,
+    latitudeDelta: delta,
+    longitudeDelta: Math.min(60, Math.max(0.0001, region.longitudeDelta * factor)),
+  };
+}
+
+// The marker remains anchored to its geographic position. Edge markers appear when panned into the safe area.
+export function markerFits(
+  p: {x: number; y: number},
+  width: number,
+  height: number,
+  point?: Point,
+): boolean {
+  const left = p.x - 75,
+    right = p.x + 75,
+    top = p.y - 15,
+    bottom = p.y + (point ? markerBottom(point) : 105);
+  if (left < 0 || right > width || top < 0 || bottom > height) return false;
+  const overlaps = (a: number, b: number, c: number, d: number) =>
+    right > a && left < c && bottom > b && top < d;
+  return !overlaps(width - 66, height - 186, width, height) && !overlaps(0, height - 64, 135, height);
+}
+export function offlineGroups<T extends Point>(
+  points: T[],
+  region: Region,
+  width: number,
+  height: number,
+): T[][] {
+  const visible = points.filter((point) => {
+    const p = project(point, region, width, height);
+    return p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height;
+  });
+  const ordered = [...visible].sort(
+    (a, b) =>
+      Number(markerFits(project(b, region, width, height), width, height, b)) -
+      Number(markerFits(project(a, region, width, height), width, height, a)),
+  );
+  return groupPoints(ordered, region, width, height).filter((g) =>
+    markerFits(project(g[0], region, width, height), width, height, g[0]),
+  );
+}
+export function regionForResults(points: Point[]): Region {
+  const lats = points.map((p) => p.lat),
+    lngs = points.map((p) => p.lng);
+  const minLat = Math.min(...lats),
+    maxLat = Math.max(...lats),
+    minLng = Math.min(...lngs),
+    maxLng = Math.max(...lngs);
+  return {
+    latitude: (minLat + maxLat) / 2,
+    longitude: (minLng + maxLng) / 2,
+    latitudeDelta: Math.min(30, Math.max(0.06, (maxLat - minLat) * 3)),
+    longitudeDelta: Math.min(60, Math.max(0.06, (maxLng - minLng) * 3)),
+  };
 }

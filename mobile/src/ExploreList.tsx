@@ -44,7 +44,9 @@ export function ExploreHeader({
       </View>
       <View style={s.titleRow}>
         <Text style={s.title}>Explore</Text>
-        <Text style={s.muted}>{count} spots</Text>
+        <Text style={s.muted}>
+          {count} {count === 1 ? 'spot' : 'spots'}
+        </Text>
       </View>
       <View style={[s.controls, wide && s.controlsWide]}>
         <View style={[s.search, wide && {flex: 1}]}>

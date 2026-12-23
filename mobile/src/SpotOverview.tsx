@@ -98,7 +98,6 @@ export function SpotOverview({
   const access = (
     <View style={d.section}>
       <Text style={d.paragraph}>{spot.description}</Text>
-      <Text style={d.muted}>{spot.waterType}</Text>
       <Text style={d.heading}>Bank access</Text>
       {accessData.directions.map((x, i) => (
         <Text key={i} style={d.paragraph}>
@@ -312,13 +311,13 @@ export function SpotOverview({
             <View key={index} style={wide ? {flex: 1} : undefined}>
               <Text style={[d.small, {textAlign: 'right', marginRight: 20}]}>/10 Weight</Text>
               <View style={d.card}>
-                {group.map((k) => (
+                {group.map((k, row) => (
                   <Pressable
                     key={k}
                     accessibilityRole="button"
                     accessibilityLabel={`${SCORE_LABELS[k]}, ${scores[k] ?? 'unknown'} out of 10, ${scores[k] === null || weights[k] === 0 ? 'not counted' : effectiveWeightShare(spot, weights, k).toFixed(1) + ' percent of overall fit'}`}
                     onPress={() => onScore(k)}
-                    style={d.scoreRow}
+                    style={[d.scoreRow, row === group.length - 1 && {borderBottomWidth: 0}]}
                   >
                     <Text style={[d.text, {flex: 1}]}>{SCORE_LABELS[k]}</Text>
                     <Text style={[d.scoreValue, {color: scoreColor(scores[k])}]}>{scores[k] ?? '?'}</Text>

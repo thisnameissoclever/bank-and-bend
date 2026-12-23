@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Launch the optimized Android package before trusting the build
+
+The first optimized Android package installed and then closed during startup. Room loads the WorkManager database by reflection. The optimizer retained the class name and removed its no-argument constructor. The Expo configuration now preserves that constructor. Check the final APK with Android's APK Analyzer and launch it in airplane mode. The saved map should open without a development server.
+
 ## Check mobile designs against the same spot on the website
 
 The first mobile detail design showed overall fit and seasonal prospects alone. At Kress Lake, a fit of 7.3 concealed a privacy score of 4. The review checked spacing and controls without comparing the information an angler could use on the website. Check the same record on both surfaces. Find every score, its reason and contribution, the access and water conditions, and the route to each detail section. Compare the filter choices too. Show how someone reaches any information below the first screen.

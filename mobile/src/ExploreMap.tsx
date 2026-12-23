@@ -5,7 +5,15 @@ import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import Constants from 'expo-constants';
 import Storage from 'expo-sqlite/kv-store';
 import type {ScoreWeights, Spot} from '@bank-and-bend/core/model';
-import {groupPoints, INITIAL_REGION, project, zoomRegion, type Region} from './map-layout';
+import {
+  groupPoints,
+  offlineGroups,
+  regionForResults,
+  INITIAL_REGION,
+  project,
+  zoomRegion,
+  type Region,
+} from './map-layout';
 import {MapPin} from './MapPin';
 import {m} from './map-styles';
 
@@ -30,6 +38,7 @@ export function ExploreMap({
   offline,
   onGroup,
   onLocation,
+  searchQuery = '',
 }: {
   spots: Spot[];
   weights: ScoreWeights;
@@ -37,6 +46,7 @@ export function ExploreMap({
   offline: boolean;
   onGroup?: (spots: Spot[]) => void;
   onLocation: () => Promise<{lat: number; lng: number} | null>;
+  searchQuery?: string;
 }) {
   const configured = Boolean(
     Platform.OS === 'ios'
@@ -122,7 +132,18 @@ export function ExploreMap({
       move({...current.current, latitude: fix.lat, longitude: fix.lng});
     }
   }
-  const groups = size.width && size.height ? groupPoints(spots, region, size.width, size.height) : [];
+  const searchKey = `${searchQuery.trim()}|${spots.map((spot) => spot.id).join(',')}`;
+  useEffect(() => {
+    if (!searchQuery.trim() || spots.length === 0 || spots.length > 10) return;
+    privateRegion.current = false;
+    move(regionForResults(spots));
+  }, [searchKey]);
+  const groups =
+    size.width && size.height
+      ? configured
+        ? groupPoints(spots, region, size.width, size.height)
+        : offlineGroups(spots, region, size.width, size.height)
+      : [];
   function open(group: Spot[]) {
     if (group.length === 1) {
       onSpot(group[0]);

@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
-import {Modal, Pressable, SafeAreaView, ScrollView, Text, useWindowDimensions, View} from 'react-native';
+import {Modal, Pressable, ScrollView, Text, useWindowDimensions, View} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {
   AVAILABILITY_STATES,
   MAX_DRIVE_MINUTES,
@@ -144,7 +145,6 @@ export function Filters({
   );
   const driveControl = (
     <View style={s.group}>
-      <Text style={s.label}>Maximum drive</Text>
       {hasLocation ? (
         <Range
           label="Maximum drive minutes"
@@ -156,9 +156,12 @@ export function Filters({
           onChange={(drive) => change({drive})}
         />
       ) : (
-        <Pressable style={s.select} accessibilityRole="button" onPress={onLocation}>
-          <Text style={s.text}>⌖ Use my location</Text>
-        </Pressable>
+        <>
+          <Text style={s.label}>Maximum drive</Text>
+          <Pressable style={s.select} accessibilityRole="button" onPress={onLocation}>
+            <Text style={s.text}>⌖ Use my location</Text>
+          </Pressable>
+        </>
       )}
     </View>
   );
@@ -288,7 +291,9 @@ export function Filters({
             )}
           </ScrollView>
           <View style={s.footer}>
-            <Text style={[s.text, s.count]}>{count} matches</Text>
+            <Text style={[s.text, s.count]}>
+              {count} {count === 1 ? 'match' : 'matches'}
+            </Text>
             <Pressable
               style={s.button}
               accessibilityRole="button"

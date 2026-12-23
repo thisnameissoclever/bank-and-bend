@@ -22,6 +22,7 @@ import {shareLink} from '@bank-and-bend/core/share-links';
 import {SpotOverview} from './SpotOverview';
 import {ScoreDetails} from './ScoreDetails';
 import {d} from './detail-styles';
+import {Icon} from './ExploreIcons';
 
 export function SpotDetails({
   spot,
@@ -47,6 +48,7 @@ export function SpotDetails({
   const generation = useRef(0);
   const scheduled = useRef(false);
   const dimensions = useWindowDimensions();
+  const directionWidth = Math.max(100, (Math.min(520, dimensions.width - 36) - 16) / 3);
   const layoutKey = useMemo(() => {
     generation.current += 1;
     bodyY.current = null;
@@ -112,7 +114,8 @@ export function SpotDetails({
             <View style={{flex: 1}}>
               <Text style={d.title}>{spot.name}</Text>
               <Text style={d.muted}>
-                {spot.region}, {spot.state}
+                {spot.region}, {spot.state} ·{' '}
+                {spot.waterType.charAt(0).toUpperCase() + spot.waterType.slice(1)}
               </Text>
             </View>
             <View style={d.badge}>
@@ -133,7 +136,7 @@ export function SpotDetails({
           {!availability.active && <Text style={d.paragraph}>{availability.reason}</Text>}
           <View style={d.wrap}>
             <Pressable
-              style={d.button}
+              style={[d.button, d.actionRow]}
               accessibilityRole="button"
               onPress={() =>
                 void Share.share({message: shareLink('https://bankandbend.com/', {spot: spot.id})}).catch(
@@ -141,23 +144,25 @@ export function SpotDetails({
                 )
               }
             >
+              <Icon name="share" color="#d9edc3" />
               <Text style={d.link}>Share spot</Text>
             </Pressable>
-            <Pressable style={d.button} disabled accessibilityState={{disabled: true}}>
+            <Pressable style={[d.button, d.actionRow]} disabled accessibilityState={{disabled: true}}>
+              <Icon name="heart" color="#b5c8bd" />
               <Text style={d.muted}>Favorite</Text>
             </Pressable>
           </View>
           <Text style={d.small}>Map & directions</Text>
-          <View style={d.wrap}>
+          <View style={[d.wrap, d.directions]}>
             {(
               [
-                {label: 'Parking', nav: parking},
-                {label: 'Fishing bank', nav: fishing},
+                {label: 'Parking', nav: parking, icon: 'parking'},
+                {label: 'Fishing bank', nav: fishing, icon: 'pin'},
               ] as const
-            ).map(({label, nav}) => (
-              <View key={label} style={{flexGrow: 1}}>
+            ).map(({label, nav, icon}) => (
+              <View key={label} style={{width: directionWidth}}>
                 <Pressable
-                  style={d.button}
+                  style={[d.button, d.directionButton]}
                   accessibilityRole="link"
                   accessibilityState={{disabled: !nav.href}}
                   disabled={!nav.href}
@@ -168,66 +173,70 @@ export function SpotDetails({
                     )
                   }
                 >
+                  <Icon name={icon} color={nav.href ? '#d9edc3' : '#b5c8bd'} />
                   <Text style={nav.href ? d.link : d.muted}>{label}</Text>
                 </Pressable>
                 {!nav.href && <Text style={d.small}>{nav.reason}</Text>}
               </View>
             ))}
-            <Pressable
-              style={d.button}
-              accessibilityRole="link"
-              onPress={() =>
-                void Linking.openURL(mapsArea(spot)).catch(() => Alert.alert('Unable to open map'))
-              }
-            >
-              <Text style={d.link}>General area</Text>
-            </Pressable>
+            <View style={{width: directionWidth}}>
+              <Pressable
+                style={[d.button, d.directionButton]}
+                accessibilityRole="link"
+                onPress={() =>
+                  void Linking.openURL(mapsArea(spot)).catch(() => Alert.alert('Unable to open map'))
+                }
+              >
+                <Icon name="map" color="#d9edc3" />
+                <Text style={d.link}>General area</Text>
+              </Pressable>
+            </View>
           </View>
         </View>
         <View
           key={`tabs-${layoutKey}`}
-          style={[d.tabs, {backgroundColor: '#0c1914'}]}
+          style={{backgroundColor: '#0c1914'}}
           onLayout={(e) => {
             tabsHeight.current = e.nativeEvent.layout.height;
             flush();
           }}
         >
-          {(['Overview', 'Stocking', 'Scores', 'Comments', 'Sources'] as const).map((tab) => (
-            <Pressable
-              key={tab}
-              accessibilityRole="tab"
-              accessibilityState={{
-                selected: tab === activeTab,
-                disabled: tab === 'Comments',
-              }}
-              disabled={tab === 'Comments'}
-              onPress={() => {
-                if (tab === 'Overview' || tab === 'Scores') {
-                  setActiveTab(tab);
-                  const next = tab === 'Overview' ? 'overview' : 'scores';
-                  if (next === 'overview') {
-                    pending.current = null;
-                    setPage(next);
-                    scroll.current?.scrollTo({y: 0, animated: true});
-                  } else {
-                    pending.current = 'body';
-                    if (page === next) flush();
-                    else setPage(next);
-                  }
-                } else if (tab === 'Stocking' || tab === 'Sources')
-                  move(tab.toLowerCase() as 'stocking' | 'sources');
-              }}
-            >
-              <Text
-                style={[
-                  tab === 'Comments' ? d.muted : d.link,
-                  tab === activeTab && {textDecorationLine: 'underline'},
-                ]}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={d.tabs}>
+            {(['Overview', 'Stocking', 'Scores', 'Comments', 'Sources'] as const).map((tab) => (
+              <Pressable
+                key={tab}
+                style={[d.tab, tab === activeTab && d.activeTab]}
+                accessibilityRole="tab"
+                accessibilityState={{
+                  selected: tab === activeTab,
+                  disabled: tab === 'Comments',
+                }}
+                disabled={tab === 'Comments'}
+                onPress={() => {
+                  if (tab === 'Overview' || tab === 'Scores') {
+                    setActiveTab(tab);
+                    const next = tab === 'Overview' ? 'overview' : 'scores';
+                    if (next === 'overview') {
+                      pending.current = null;
+                      setPage(next);
+                      scroll.current?.scrollTo({y: 0, animated: true});
+                    } else {
+                      pending.current = 'body';
+                      if (page === next) flush();
+                      else setPage(next);
+                    }
+                  } else if (tab === 'Stocking' || tab === 'Sources')
+                    move(tab.toLowerCase() as 'stocking' | 'sources');
+                }}
               >
-                {tab}
-              </Text>
-            </Pressable>
-          ))}
+                <Text
+                  style={[tab === 'Comments' ? d.muted : d.link, tab === activeTab && {color: '#e7efb7'}]}
+                >
+                  {tab}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollView>
         </View>
         <View
           key={layoutKey}
