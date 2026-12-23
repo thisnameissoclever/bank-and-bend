@@ -387,7 +387,7 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
  const headIndex=entries.findIndex(entry=>entry.group.some(event=>stockingSize(event)==='catchable'));
  const head=entries[headIndex];
  const state=context.state;
- const lastCatchable=head?stockingDelivery(head.group.filter(event=>stockingSize(event)!=='young'),today,head.assumed,state):review.status==='no-record'?null:'none-confirmed';
+ const lastCatchable=head?stockingDelivery(head.group.filter(event=>stockingSize(event)!=='young'),today,head.assumed,state,head.group):review.status==='no-record'?null:'none-confirmed';
  const candidates=head?entries.slice(0,headIndex+1).filter(hasYoung):entries.filter(hasYoung).slice(0,1);
  // Older young fish do not get the line: they stay in Other deliveries.
  const cutoff=String(Number(today.slice(0,4))-YOUNG_LINE_YEARS)+today.slice(4);
@@ -398,7 +398,7 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
   if(index===headIndex){
    // The headline shows only catchable rows. Its young rows go to the line, or here when the line does not show.
    const young=entry.group.filter(event=>stockingSize(event)==='young');
-   return youngEntries.includes(entry)||!young.length?[]:[stockingDelivery(young,today,entry.assumed,state)];
+   return youngEntries.includes(entry)||!young.length?[]:[stockingDelivery(young,today,entry.assumed,state,entry.group)];
   }
   return youngEntries.includes(entry)&&onlyYoung(entry)?[]:[stockingDelivery(entry.group,today,entry.assumed,state)];
  });

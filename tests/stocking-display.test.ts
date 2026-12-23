@@ -276,6 +276,26 @@ test('overlapping young-fish office lists stay in delivery rows instead of a sum
  assert.deepEqual(mixed.otherDeliveries[0].rows.map(row=>row.office),['Listed by ODFW Clackamas','Listed by ODFW Clackamas','Listed by ODFW']);
 });
 
+test('mixed-size overlapping office lists retain labels in the headline and history',()=>{
+ const window={date:'2026-11-09',through:'2026-11-13',status:'scheduled' as const};
+ const d=stockingDisplay(review([
+  event({...window,quantity:2100,size:'legal-size',notes:'ODFW office: Clackamas. The entries may overlap.'}),
+  fry({...window,quantity:1400,notes:'ODFW office: Newport. The entries may overlap.'}),
+ ],'schedule-only'),'2026-12-21',{state:'OR'});
+ const headline=head(d);
+ assert.equal(headline.assumed,true);
+ assert.deepEqual(headline.rows.map(row=>[row.label,row.count,row.office]),[
+  ['2,100 rainbow trout',2100,'Listed by ODFW Clackamas'],
+ ]);
+ assert.equal(d.youngLine,null);
+ assert.equal(d.otherDeliveries.length,1);
+ assert.equal(d.otherDeliveries[0].assumed,true);
+ assert.deepEqual(d.otherDeliveries[0].rows.map(row=>[row.label,row.count,row.office]),[
+  ['1,400 kokanee',1400,'Listed by ODFW Newport'],
+ ]);
+ assert.doesNotMatch(JSON.stringify(d),/3,500/);
+});
+
 test('private-managed and unavailable spots show only the status line',()=>{
  for(const status of ['private-managed','unavailable'] as const){
   const d=stockingDisplay(review([event()],status),'2026-12-21',{state:'OR'});
