@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {supportedPin,type Spot} from '../lib/model.ts';
-import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,fitAccess,groupView,placePins,pinsShown,PIN_ZOOM,SPLIT_ZOOM,type Box,type MarkerItem} from '../lib/marker-groups.ts';
+import {groupMarkers,createGrouper,countLabel,countWidth,footprint,fitView,fitMarkers,fitAccess,groupView,placePins,pinsShown,PIN_ZOOM,SPLIT_ZOOM,NARROW_MAP,type Box,type MarkerItem} from '../lib/marker-groups.ts';
 
 const item=(id:string,x:number,y=0,extra:Partial<MarkerItem>={}):MarkerItem=>({id,x,y,flagWidth:0,paid:false,...extra});
 const leaders=(groups:{id:string}[])=>groups.map(g=>g.id);
@@ -144,22 +144,46 @@ test('+N from zoom 15 always raises the zoom, and never past 18',()=>{
   }
  }
  assert.deepEqual(groupView([item('a',0),item('m',30)],{...options,zoom:15}),{zoom:17,x:0,y:0});
- // Beside the side panel, the leader centers in the strip that is left.
- assert.deepEqual(groupView([item('a',0),item('m',30)],{...options,zoom:15,covered:904}),{zoom:17,x:113,y:0});
 });
 test('parking and fishing pins show from zoom 12, past where a list selection lands',()=>{
  assert.deepEqual([9,11,11.5,12,12.5,16].map(pinsShown),[false,false,false,true,true,true]);
 });
-test('a fit uses only the strip the side panel leaves, and centers there when nothing fits',()=>{
- const items=[item('a',0,0,{flagWidth:33}),item('b',300,100)],covered=400;
- const view=fitMarkers(items,{...fitOptions,covered,obstacles:[]});
- assertClear(items,view,9,size,[box(size.width-covered,0,size.width,size.height)]);
- // Spots too far apart for a 96 px strip even at the widest zoom: the largest group shows whole in it.
- const region=[item('lone',0,0),item('a',9000,3000),item('b',9001,3000),item('c',9002,3000)];
- const narrow=fitMarkers(region,{...fitOptions,covered:size.width-96,obstacles:[]}),scale=2**(narrow.zoom-9);
- assert.equal(narrow.zoom,6);
- const shown=footprint(item('a',(9000-narrow.x)*scale+size.width/2,(3000-narrow.y)*scale+size.height/2),2);
- assert.ok(shown.every(b=>b.left>=0&&b.right<=96&&b.top>=0&&b.bottom<=size.height),JSON.stringify(shown));
+test('at map widths from 92 to 360 px, Fit all shows every marker clear or one marker with its score on the map',()=>{
+ const region=[item('lone',0,0,{flagWidth:33}),item('a',9000,3000,{flagWidth:33,paid:true}),item('b',9001,3000,{flagWidth:33}),item('c',9002,3000)];
+ for(let width=92;width<=360;width+=4)for(const selectedId of [null,'lone','a'])for(const items of [region,[item('a',0,0,{flagWidth:33}),item('b',5,0),item('c',9,4)]]){
+  // The zoom buttons, the map buttons, and the top row of a narrow map.
+  const height=800,obstacles=[box(8,14,width-8,150),box(width-49,596,width-12,672),box(width-52,680,width-12,750)];
+  const view=fitMarkers(items,{zoom:9,width,height,obstacles,snap:.5,minZoom:6,maxZoom:12,selectedId}),scale=2**(view.zoom-9);
+  const drawn=items.map(i=>({...i,x:(i.x-view.x)*scale+width/2,y:(i.y-view.y)*scale+height/2}));
+  const groups=groupMarkers(drawn,{selectedId,zoom:view.zoom});
+  const circles=groups.map(g=>{const {x,y}=drawn.find(i=>i.id===g.id)!;return {left:x-21,top:y-21,right:x+21,bottom:y+21}});
+  const inside=(b:Box)=>b.left>=0&&b.right<=width&&b.top>=0&&b.bottom<=height;
+  const shown=circles.filter((c,n)=>inside(c)&&(selectedId===null||groups[n].id===selectedId||!groups.some(g=>g.id===selectedId)));
+  assert.ok(width>=NARROW_MAP||shown.some(c=>!obstacles.some(o=>meet(c,o))),`${width} px, ${selectedId}: ${JSON.stringify(circles)}`);
+ }
+});
+test('a marker too wide for a 92 px map has its score centered',()=>{
+ const items=[item('a',0,0,{flagWidth:60}),item('far',9000,3000)];
+ const view=fitMarkers(items,{zoom:9,width:92,height:800,obstacles:[],snap:.5,minZoom:6,maxZoom:12,selectedId:'a'});
+ assert.deepEqual([view.x,view.y],[0,0]);
+ const roomy=fitMarkers(items,{zoom:9,width:200,height:800,obstacles:[],snap:.5,minZoom:6,maxZoom:12,selectedId:'a'});
+ assert.ok(roomy.x>0,'a marker that fits is centered whole');
+});
+test('at map widths from 92 to 360 px, Inspect keeps the pins and marker clear or centers the pins',()=>{
+ const here={id:'s',x:1000,y:1000},points=[{x:990,y:1000},{x:1020,y:1010}];
+ const items=[item('s',1000,1000,{flagWidth:33}),item('near',1004,1002,{flagWidth:33}),item('next',1060,1000)];
+ for(let width=92;width<=360;width+=4){
+  const height=800,obstacles=[box(8,14,width-8,150),box(width-49,596,width-12,672)];
+  const view=fitAccess(items,here,points,{zoom:12,width,height,obstacles,snap:.5,minZoom:6,maxZoom:18}),scale=2**(view.zoom-12);
+  const screen=(p:At)=>({x:(p.x-view.x)*scale+width/2,y:(p.y-view.y)*scale+height/2});
+  const drawn=items.map(i=>({...i,...screen(i)})),groups=groupMarkers(drawn,{selectedId:'s',zoom:view.zoom});
+  const boxes=(id:string)=>footprint(drawn.find(i=>i.id===id)!,groups.find(g=>g.id===id)!.memberIds.length);
+  const own=boxes('s'),pins=placePins(drawn[0],own,points.map(screen),groups.flatMap(g=>g.id==='s'?[]:boxes(g.id))).map(filled);
+  const clear=[...own,...pins].every(b=>b.left>=0&&b.right<=width&&b.top>=0&&b.bottom<=height&&!obstacles.some(o=>meet(b,o)));
+  const at=points.map(screen),centered=Math.abs((at[0].x+at[1].x)/2-width/2)<1e-6;
+  assert.ok(clear||centered,`${width} px at ${view.zoom}: ${JSON.stringify([own,pins])}`);
+  assert.ok(width<236||clear,`${width} px holds the whole marker and both pins`);
+ }
 });
 test('Inspect parking & bank leaves both pins and the marker clear of the map controls, for every spot that has them',()=>{
  const data=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
@@ -168,7 +192,7 @@ test('Inspect parking & bank leaves both pins and the marker clear of the map co
  // The top row, the open key, the map buttons, and the zoom buttons, about where each map puts them.
  const maps=[
   {width:390,height:716,obstacles:[box(12,14,378,60),box(12,436,170,656),box(341,510,378,588),box(346,620,378,690)]},
-  {width:682,height:824,covered:0,obstacles:[box(22,22,660,60),box(22,540,194,758),box(621,620,660,696),box(630,710,672,780)]},
+  {width:682,height:824,obstacles:[box(22,22,660,60),box(22,540,194,758),box(621,620,660,696),box(630,710,672,780)]},
  ];
  let checked=0;
  for(const spot of data){

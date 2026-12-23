@@ -150,8 +150,9 @@ export function fitView(points:Point[],{zoom,width,height,padding,snap,maxZoom}:
 
 // Room kept between a footprint and the map's edge, and between a footprint and a control.
 const MARGIN=8,CLEARANCE=4;
-/** covered is the width the side detail panel hides at the map's right edge. A fit uses only the strip beside it. */
-export type ClearOptions={zoom:number;width:number;height:number;obstacles:Box[];covered?:number;snap:number;minZoom:number;maxZoom:number;selectedId?:string|null};
+/** Under this width the map hides its key and scale bar, and a fit that cannot hold every spot shows one marker. */
+export const NARROW_MAP=260;
+export type ClearOptions={zoom:number;width:number;height:number;obstacles:Box[];snap:number;minZoom:number;maxZoom:number;selectedId?:string|null};
 
 /** The point nearest (x,y) that lies inside the range and strictly inside none of the blocked boxes. */
 function freePoint(range:Box,blocked:Box[],x:number,y:number):Point|null{
@@ -192,8 +193,7 @@ function clearMove(boxes:Box[],keep:Box,width:number,height:number,obstacles:Box
  * Items are pixels at the current zoom from either map, and the returned center is in those same pixels.
  * Obstacles are in map pixels. When no view qualifies, the plain bounds fit of the uncovered strip is returned.
  */
-export function fitMarkers(items:MarkerItem[],{zoom,width:full,height,obstacles,covered=0,snap,minZoom,maxZoom,selectedId=null}:ClearOptions):FitView{
- const width=full-covered;
+export function fitMarkers(items:MarkerItem[],{zoom,width,height,obstacles,snap,minZoom,maxZoom,selectedId=null}:ClearOptions):FitView{
  for(let next=Math.floor(maxZoom/snap)*snap;next>=minZoom;next-=snap){
   const scale=2**(next-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
   const xs=scaled.map(p=>p.x),ys=scaled.map(p=>p.y);
@@ -203,19 +203,19 @@ export function fitMarkers(items:MarkerItem[],{zoom,width:full,height,obstacles,
   const boxes=groupMarkers(scaled,{selectedId,zoom:next}).flatMap(g=>footprint(byId.get(g.id)!,g.memberIds.length));
   // Every spot and every footprint stays inside the map.
   const move=clearMove(boxes,{left:-minX,right:width-maxX,top:-minY,bottom:height-maxY},width,height,obstacles,{x:(width-minX-maxX)/2,y:(height-minY-maxY)/2});
-  if(move)return {zoom:next,x:(full/2-move.x)/scale,y:(height/2-move.y)/scale};
+  if(move)return {zoom:next,x:(width/2-move.x)/scale,y:(height/2-move.y)/scale};
  }
  const plain=fitView(items,{zoom,width,height,padding:{top:65,right:55,bottom:65,left:55},snap,maxZoom});
  const fitted=Math.max(minZoom,plain.zoom);
- if(!covered)return {...plain,zoom:fitted};
- // A narrow strip cannot hold the whole region, so it shows one marker whole: the selected one, or else the marker
- // that stands for the most spots.
+ if(width>=NARROW_MAP)return {...plain,zoom:fitted};
+ // A narrow map cannot hold the whole region, so it shows one marker: the selected one, or else the marker that stands
+ // for the most spots. A marker too wide for the map has its score centered.
  const scale=2**(fitted-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
  const groups=groupMarkers(scaled,{selectedId,zoom:fitted});
  const shown=groups.find(g=>g.id===selectedId)??groups.reduce((a,b)=>b.memberIds.length>a.memberIds.length?b:a);
  const leader=scaled.find(i=>i.id===shown.id)!,boxes=footprint(leader,shown.memberIds.length);
- const middle=(Math.min(...boxes.map(b=>b.left))+Math.max(...boxes.map(b=>b.right)))/2;
- return {zoom:fitted,x:(middle+covered/2)/scale,y:leader.y/scale};
+ const left=Math.min(...boxes.map(b=>b.left)),right=Math.max(...boxes.map(b=>b.right));
+ return {zoom:fitted,x:(right-left<=width-2*MARGIN?(left+right)/2:leader.x)/scale,y:leader.y/scale};
 }
 
 /** The closest zoom for a spot with no pins to inspect. */
@@ -225,8 +225,8 @@ export const INSPECT_SPOT_ZOOM=16;
  * each obstacle. It starts from the plain fit of the pins and zooms out until the pins, placed as they will be drawn,
  * qualify. Items are the filtered spots. The spot has no marker when the filters hide it.
  */
-export function fitAccess(items:MarkerItem[],spot:{id:string}&Point,points:Point[],{zoom,width:full,height,obstacles,covered=0,snap,minZoom,maxZoom}:ClearOptions):FitView{
- const width=full-covered,targets:Point[]=points.length?points:[spot];
+export function fitAccess(items:MarkerItem[],spot:{id:string}&Point,points:Point[],{zoom,width,height,obstacles,snap,minZoom,maxZoom}:ClearOptions):FitView{
+ const targets:Point[]=points.length?points:[spot];
  const closest=points.length?Math.max(PIN_ZOOM,fitView(points,{zoom,width,height,padding:{top:95,right:95,bottom:95,left:95},snap,maxZoom}).zoom):INSPECT_SPOT_ZOOM;
  const lowest=points.length?Math.max(minZoom,PIN_ZOOM):minZoom;
  const middle=(values:number[])=>(Math.min(...values)+Math.max(...values))/2;
@@ -244,10 +244,10 @@ export function fitAccess(items:MarkerItem[],spot:{id:string}&Point,points:Point
    ...scaledPoints.map(p=>({left:p.x,right:p.x,top:p.y,bottom:p.y})),
   ];
   const move=clearMove(boxes,{left:-Infinity,right:Infinity,top:-Infinity,bottom:Infinity},width,height,obstacles,{x:width/2-center.x*scale,y:height/2-center.y*scale});
-  if(move)return {zoom:next,x:(full/2-move.x)/scale,y:(height/2-move.y)/scale};
+  if(move)return {zoom:next,x:(width/2-move.x)/scale,y:(height/2-move.y)/scale};
  }
- // No view qualifies, so the pins go in the middle of the uncovered strip.
- return {zoom:closest,x:center.x+covered/2/2**(closest-zoom),y:center.y};
+ // No view qualifies, so the pins go in the middle of the map.
+ return {zoom:closest,x:center.x,y:center.y};
 }
 
 /** Selecting +N fits the group, whose leader comes first. When that would not zoom in, it zooms in two levels around the leader. */
@@ -255,5 +255,5 @@ export function groupView(group:MarkerItem[],options:Omit<ClearOptions,'maxZoom'
  const leader=group[0],fit=fitMarkers(group,{...options,maxZoom:GROUP_FIT_ZOOM,selectedId:leader.id});
  if(fit.zoom>options.zoom)return fit;
  const zoom=Math.min(SPLIT_ZOOM,options.zoom+2);
- return {zoom,x:leader.x+(options.covered??0)/2/2**(zoom-options.zoom),y:leader.y};
+ return {zoom,x:leader.x,y:leader.y};
 }

@@ -22,17 +22,12 @@ export function createFlagMeasure(){
   clear(){widths.clear()},
  };
 }
-/**
- * What a fit keeps markers clear of, measured in map pixels: everything drawn over the map, and the width the side
- * detail panel covers at its right edge. The phone's bottom sheet is left out.
- */
+/** What a fit keeps markers clear of, measured in map pixels: everything drawn over the map. */
 const OBSTACLES='.map-top > *, .map-legend, .map-tools, .leaflet-control-zoom, .google-map-zoom, .leaflet-control-scale, .leaflet-control-attribution, .gm-style-cc';
-export function mapCover(container:HTMLElement){
+export function mapObstacles(container:HTMLElement){
  const area=container.getBoundingClientRect();
- const panel=matchMedia('(min-width:761px)').matches?container.closest('.workspace')?.querySelector('.detail-panel[role="region"]'):null;
- const obstacles=[...container.closest('.map-area')?.querySelectorAll(OBSTACLES)??[]].map(element=>element.getBoundingClientRect()).filter(box=>box.width&&box.height)
+ return [...container.closest('.map-area')?.querySelectorAll(OBSTACLES)??[]].map(element=>element.getBoundingClientRect()).filter(box=>box.width&&box.height)
   .map(box=>({left:box.left-area.left,top:box.top-area.top,right:box.right-area.left,bottom:box.bottom-area.top}));
- return {obstacles,covered:panel?Math.max(0,area.right-panel.getBoundingClientRect().left):0};
 }
 export default function FishingMap(props:FishingMapProps){
  const initialView=useRef<MapState>({});
