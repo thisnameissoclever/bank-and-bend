@@ -50,7 +50,9 @@ The key's header folds it to its title. It starts open on desktop and folded on 
 
 ## Inclusion and filters
 
-A stocked access has a nonzero confirmed delivery or a passed plan window that ended in the last 365 days, or a current or upcoming schedule within the next year. Explicitly discontinued programs are excluded. This is a discovery window, not evidence fish remain or the stocking program will continue. Inactive access points retain their status and can be excluded with Open access only.
+A spot qualifies with a delivery in the last 365 days or a current or upcoming stocking window that starts within the next year. The delivery can be confirmed or assumed under the [passed plan rules](STOCKING.md#evidence-and-fields). Zero quantities and discontinued programs are excluded. When an agency cancels or diverts a release, record that in the event notes. The app excludes that plan from upcoming stockings and assumed deliveries. Other qualifying events at the same spot still count.
+
+The date range alone cannot tell you whether fish remain or stocking will continue. Use Open access only to exclude inactive spots.
 
 Catchable fish is the initial size filter. [Stocking fields](DATA-MODEL.md#stocking) gives the rules that sort an event into catchable fish, young fish, or unknown size. An event no rule places has an unknown size and remains selectable. “Catchable” describes the stocking record and does not establish legal retention. Size and species selections match OR within each group. Recency requires a delivery, recorded or a passed plan, so records with only current or upcoming plans disappear when a recency limit is applied.
 

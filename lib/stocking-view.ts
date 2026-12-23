@@ -1,5 +1,5 @@
 import type {StockingEvent,StockingReview} from './stocking.ts';
-import {ASSUMED_MARKER,eventEnd,stockingAssumedPlans,stockingDelivery} from './stocking-display.ts';
+import {ASSUMED_MARKER,eventEnd,stockingAssumedPlans,stockingDelivery,stockingPlanCancelled} from './stocking-display.ts';
 
 export type StockingSize='catchable'|'young'|'unknown';
 export type StockingOptions={days:number;sizes:StockingSize[];species:string[];sort:string};
@@ -66,7 +66,7 @@ export function activelyStocked(review:StockingReview|undefined,today:string):bo
  return review.events.some(event=>{
   if(event.quantity===0)return false;
   if(event.status==='confirmed'){const days=confirmedAge(event,today);return days!==null&&days<=365;}
-  return eventEnd(event)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
+  return !stockingPlanCancelled(event.notes)&&eventEnd(event)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
  });
 }
 export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string,state?:string){
@@ -91,7 +91,7 @@ export function stockingSummary(review:StockingReview|undefined,options:Stocking
  const sameWindow=(e:StockingEvent)=>e.status===first?.status&&e.date===first.date&&e.datePrecision===first.datePrecision
   &&eventEnd(e)===eventEnd(first);
  const latest=deliveries.filter(({event,age})=>sameWindow(event)&&(!options.days||age<=options.days)).map(({event})=>event);
- const plans=events.filter(e=>e.status==='scheduled'&&eventEnd(e)>=today).sort((a,b)=>a.date.localeCompare(b.date));
+ const plans=events.filter(e=>e.status==='scheduled'&&!stockingPlanCancelled(e.notes)&&eventEnd(e)>=today).sort((a,b)=>a.date.localeCompare(b.date));
  // The latest delivery's dates, age and rows, built as the panel builds its headline.
  const delivery=latest.length?stockingDelivery(latest,today,assumed,state):null;
  const hasDelivery=ranked.some(({age})=>age<=(options.days||365));

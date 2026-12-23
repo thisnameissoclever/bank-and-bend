@@ -371,7 +371,7 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
  const year=review.checkedAt.slice(0,4);
  const heading=review.status==='no-record'?withAgency(`No ${year} stocking found`,context.state):review.status==='discontinued'?withAgency('Stocking ended',context.state):null;
  const confirmed=review.events.filter(event=>event.status==='confirmed'&&event.quantity!==0&&event.date<=today);
- const plans=review.events.filter(event=>event.status==='scheduled'&&event.quantity!==0);
+ const plans=review.events.filter(event=>event.status==='scheduled'&&event.quantity!==0&&!stockingPlanCancelled(event.notes));
  const assumed=stockingAssumedPlans(review,today);
  // Newest first. An assumed plan ranks by its first day, so a recorded delivery dated on or after that day comes ahead of it.
  const rank=(entry:Entry)=>entry.assumed?entry.group[0].date:eventEnd(entry.group[0]);

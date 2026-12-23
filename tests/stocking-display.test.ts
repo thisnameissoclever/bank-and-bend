@@ -114,6 +114,20 @@ test('a cancelled or diverted plan never counts as delivered, but a negated note
  }
 });
 
+test('cancelled and diverted current and future plans are excluded from the display',()=>{
+ const make=(date:string,notes:string)=>event({status:'scheduled',date,through:date==='2026-11-01'?'2026-11-30':date,notes});
+ const cancelled=make('2026-11-01','Stocking cancelled.');
+ const diverted=make('2026-11-10','Fish diverted to another lake.');
+ const negated=make('2026-11-12','Stocking was not cancelled.');
+ const other=make('2026-11-20','Stocking scheduled.');
+ const delivery=event({date:'2026-10-27'});
+ const d=stockingDisplay(review([cancelled,diverted,negated,other,delivery]),'2026-11-03');
+ assert.equal(plannedOf(d).start,negated.date);
+ assert.deepEqual(d.laterPlans.map(plan=>plan.start),[other.date]);
+ assert.equal(head(d).start,delivery.date);
+ assert.equal(stockingDisplay(review([cancelled,diverted]),'2026-11-03').planned,'none-announced');
+});
+
 
 test('a negation before cancelled or diverted, with hasn\'t, hadn\'t, didn\'t, or wasn\'t, does not cancel the plan',()=>{
  for(const notes of ["The stocking hasn't been cancelled.","Fish hadn't been diverted.","WDFW didn't cancel this week.","The plant wasn't diverted.","WDFW didn\u2019t cancel this week."])assert.equal(stockingPlanCancelled(notes),false,notes);

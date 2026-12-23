@@ -133,6 +133,25 @@ test('a plan does not count as a delivery while its window is still open',()=>{
  assert.equal(stockingSummary(r,{...DEFAULT_STOCKING,days:7},today).qualifies,false);
  assert.equal(activelyStocked(r,'2026-12-01'),true);
 });
+test('cancelled and diverted current and future plans cannot qualify or appear in plans',()=>{
+ const make=(date:string,notes:string)=>event({status:'scheduled',date,through:date==='2026-11-01'?'2026-11-30':date,notes});
+ const cancelled=make('2026-11-01','Stocking cancelled.');
+ const diverted=make('2026-11-10','Fish diverted to another lake.');
+ const negated=make('2026-11-12','Stocking was not cancelled.');
+ const other=make('2026-11-20','Stocking scheduled.');
+ for(const plan of [cancelled,diverted]){
+  const r=review([plan],'schedule-only');
+  assert.equal(activelyStocked(r,today),false);
+  assert.equal(stockingSummary(r,DEFAULT_STOCKING,today).qualifies,false);
+  assert.deepEqual(stockingSummary(r,DEFAULT_STOCKING,today).plans,[]);
+ }
+ const mixed=review([cancelled,diverted,negated,other]);
+ assert.equal(activelyStocked(mixed,today),true);
+ assert.equal(stockingSummary(mixed,DEFAULT_STOCKING,today).qualifies,true);
+ assert.deepEqual(stockingSummary(mixed,DEFAULT_STOCKING,today).plans,[negated,other]);
+ const confirmed=event();
+ assert.equal(stockingSummary(review([cancelled,confirmed]),DEFAULT_STOCKING,today).qualifies,true);
+});
 test('a passed plan counts as a delivery dated by the last day of its window',()=>{
  const plan=event({status:'scheduled',date:'2026-10-19',through:'2026-10-23'});
  const r=review([plan],'schedule-only');

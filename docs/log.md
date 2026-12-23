@@ -130,3 +130,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: counts and tags after a move
 
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): a marker’s count and tag hide together at the map’s edge, fits keep clear of the imagery note, and the list steps aside for the panel up to 1100 px.
+
+## 2026-12-23: canceled and diverted stockings
+
+- [[STOCKING-VIEW]](STOCKING-VIEW.md) explains where to record a cancellation or diversion and how it affects upcoming plans and spot eligibility.
