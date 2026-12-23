@@ -78,3 +78,12 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - The [coverage expansion report](research/2026-12-22-coverage-expansion.md) records the corrected fishing and parking points, high-water decisions, and counts of disabled directions.
 - [[lessons-learned]](lessons-learned.md) records how to check the pin against the actual standing position and confirm which water level applies there.
+
+## 2026-12-22: interior coverage-gaps review
+
+- [[COVERAGE]](COVERAGE.md): recorded the December 22, 2026 interior coverage-gaps review across the 533-location envelope with zero outward buffer, adding 51 accesses (14 in Washington and 37 in Oregon) to reach 584 locations, referencing `docs/research/2026-12-22-coverage-omissions.md` and `data/coverage-omissions-2026-12-22.json`.
+
+## 2026-12-23: interior coverage research corrections
+
+- [[lessons-learned]](lessons-learned.md): recorded how to verify fishing rules and advisories at water boundaries, distinguish pin support from directions availability, and check suggested fishing alternatives against the catalog. The interior coverage report, ledgers, and spot records reflect those corrections.
+- [[lessons-learned]](lessons-learned.md) records how to verify posted release-site boundaries and align regional labels after a location moves. The interior report and ledgers also document the corrected Lake Harriet trout limits and the withheld Gust Backstrom fishing pin.

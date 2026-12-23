@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-10-28",
-  "scope": "Washington and Oregon bank access, expanded approximately ten miles beyond the 487-location mapped research envelope on December 22, 2026 (following the November 15, 2026 ten-mile expansion and December 16 omissions review).",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24) and December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26).",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -14667,6 +14667,1411 @@
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
       ],
       "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Columbia River · Washougal Waterfront Park cove",
+      "region": "Washougal · Clark County",
+      "status": "added",
+      "matchedSpotId": "washougal-waterfront-park-beach",
+      "reason": "Inactive because the public cove serves as the nonmotorized launch runout and a separate public casting position is unconfirmed.",
+      "sourceUrls": [
+        "https://portcw.com/parks-trails/",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
+        "https://www.estuarypartnership.org/locations/launch-point/washougal-waterfront-park-non-motorized-boat-launch"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Coweeman River · Tam O'Shanter Park bank",
+      "region": "Kelso · Cowlitz County",
+      "status": "added",
+      "matchedSpotId": "coweeman-tam-oshanter-park-bank",
+      "reason": "Inactive because a public route from the levee trail to usable bank footing has yet to be established.",
+      "sourceUrls": [
+        "https://www.kelso.gov/Facilities/Facility/Details/Tam-OShanter-Park-2",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://www.kelso.gov/DocumentCenter/View/262/Final-Park-and-Rec-Plan-Part-1-2013-PDF#page=13",
+        "https://www.wta.org/go-hiking/hikes/coweeman-river-trail"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Lake Sacajawea · south basin bank",
+      "region": "Longview · Cowlitz County",
+      "status": "added",
+      "matchedSpotId": "lake-sacajawea-south-hemlock-bank",
+      "reason": "Added as a distinct south-basin shore access. The December 23 review confirmed the marked crossing and public trail from Nichols Boulevard curbside parking to the grass bank. Active during park hours.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://www.mylongview.com/Facilities/Facility/Details/Lake-Sacajawea-12",
+        "https://www.mylongview.com/DocumentCenter/View/420",
+        "https://www.mylongview.com/207/Park-Regulations",
+        "https://www.oregonhikers.org/field_guide/Nichols_Boulevard_Trailhead",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0/query?geometry=-122.951%2C46.126%2C-122.940%2C46.134&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&f=json",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13686058.475622522%2C5800694.56798056%2C-13685914.18773969%2C5800838.855863389&bboxSR=3857&imageSR=3857&size=700%2C700&format=jpg&f=image",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13685911.645692205%2C5800753.194192555%2C-13685767.35685329%2C5800897.483031472&bboxSR=3857&imageSR=3857&size=700%2C700&format=jpg&f=image",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13686146.325965509%2C5800609.226588986%2C-13685713.459433042%2C5801042.093121455&bboxSR=3857&imageSR=3857&size=700%2C700&format=jpg&f=image"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Tilton River · Gust Backstrom Park bank",
+      "region": "Morton · Lewis County",
+      "status": "added",
+      "matchedSpotId": "tilton-river-gust-backstrom-park-bank",
+      "reason": "Inactive while a legal casting position outside the posted adult fish release closure needs confirmation. The public parking pin is retained and the old gravel-bar fishing pin is withheld.",
+      "sourceUrls": [
+        "https://visitmorton.com/city-hall/parks-recreation/",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://www.mytpu.org/community-environment-parks/hydropower-natural-resources/cowlitz-river-project/cowlitz-fish-report/"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Columbia River · Columbia Hills State Park boat-launch bank",
+      "region": "Lyle · Klickitat County",
+      "status": "added",
+      "matchedSpotId": "columbia-hills-state-park-river-launch-bank",
+      "reason": "Added as a distinct Columbia River bank with supported pins at ordinary levels. The December 23 review set the listing inactive because expected high water and winter road entry remain unconfirmed.",
+      "sourceUrls": [
+        "https://parks.wa.gov/find-parks/state-parks/columbia-hills-historical-state-park",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13481538.81017275,5722502.565464141,-13480966.702287616,5723074.673349274&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://parks.wa.gov/find-activities/winter-schedule",
+        "https://response-jtti.s3.us-west-2.amazonaws.com/wp-content/uploads/sites/5/2024/12/17174247/ResponseStrategiesAndPriorities_010125.pdf#page=137",
+        "https://public.crohms.org/tmt/documents/fpp/2026/final/FPP26_Final_04-02-2026.pdf#page=4",
+        "https://water.sec.usace.army.mil/cda/documents/wc/2535/WaterControlManualforTheDallesLockandDam-LakeCelilo_Redacted.pdf#page=59",
+        "https://www.nwd-wc.usace.army.mil/dd/nwdp/project_hourly/webexec/rep?date=12%2F16%2F2026&r=jda",
+        "https://www.nwrfc.noaa.gov/station/flowplot/textPlot.cgi?id=TDAO3&pe=HF"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "McIntosh Lake · north launch access",
+      "region": "Tenino · Thurston County",
+      "status": "added",
+      "matchedSpotId": "mcintosh-lake-wdfw-north-bank",
+      "reason": "Added as a general-area listing for the public north launch. The December 23 review withheld both pins and set the listing inactive pending confirmation of a public casting position clear of the boat ramp.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/mcintosh-lake",
+        "https://data.wa.gov/resource/6fex-3r7d.json",
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/mcintosh-lake-475",
+        "https://s3.us-west-2.amazonaws.com/thurstoncountywa.gov.if-us-west-2/s3fs-public/2023-01/cped-hex-docs-2019106549.McIntosh-Lake-SSDP---ADA-upgrade.pdf#page=2",
+        "https://tconline.co.thurston.wa.us/server/rest/services/Common_Layers/Parcels/MapServer/4/query?where=PARCEL_NO%3D%2711614341500%27&outFields=PARCEL_NO%2COWNER_NAME%2CSITUS_STRE&outSR=3857&f=json",
+        "https://wdfw.wa.gov/about/wdfw-lands/public-conduct",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13666786.832401616%2C5920406.345165862%2C-13666640.5667175%2C5920552.610849978&bboxSR=3857&imageSR=3857&size=700%2C700&format=jpg&f=image",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13666850.821299711%2C5920203.703969351%2C-13666455.907491384%2C5920598.617777678&bboxSR=3857&imageSR=3857&size=700%2C700&format=jpg&f=image"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Deschutes River · Pioneer Park bank",
+      "region": "Tumwater · Thurston County",
+      "status": "added",
+      "matchedSpotId": "deschutes-pioneer-park-bank",
+      "reason": "Added during Thurston County review; kept inactive and downgraded to unresolved December 22, 2026 with both coordinates withheld pending direct City of Tumwater rules confirmation and a high-water check.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Columbia River · Sams Walker Day-Use shore",
+      "region": "Skamania · Skamania County",
+      "status": "added",
+      "matchedSpotId": "columbia-sams-walker-day-use-bank",
+      "reason": "Added as an inactive general-area listing because direct U.S. Forest Service access returned HTTP 403 and aerial imagery shows a floodplain slough between the upland meadow and mainstem beach.",
+      "sourceUrls": [
+        "https://skamania.org/experience-skamania/sams-walker-nature-trail/",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Cowlitz River · Ethel Bar Washington Department of Fish and Wildlife access",
+      "region": "Toledo · Lewis County",
+      "status": "added",
+      "matchedSpotId": "cowlitz-ethel-bar-wdfw-bank",
+      "reason": "Added as an inactive general-area listing reconciling deferred lead Ethel Bar while signed parking bounds and a dry crossing past the woody side channel need confirmation.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/places-to-go/wildlife-areas/cowlitz-wildlife-area"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Plummer Lake · Lewis Street north launch",
+      "region": "Centralia · Lewis County",
+      "status": "added",
+      "matchedSpotId": "plummer-lake-lewis-street-bank",
+      "reason": "Added as an inactive general-area listing reconciling open lead Plummer Lake Lewis Street side with sibling stocking and water-quality records.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/plummer-lake",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Skookumchuck River · Bridge Street Park",
+      "region": "Centralia · Lewis County",
+      "status": "added",
+      "matchedSpotId": "skookumchuck-bridge-street-park-bank",
+      "reason": "Added as an inactive general-area listing reconciling open lead Bridge Street Park while legal parking and a dry casting route clear of railroad tracks and Hayes Lake need confirmation.",
+      "sourceUrls": [
+        "https://www.cityofcentralia.com/Facilities",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "McIntosh Lake · Yelm-Tenino Trail south shore",
+      "region": "Tenino · Thurston County",
+      "status": "added",
+      "matchedSpotId": "mcintosh-lake-yelm-tenino-south-bank",
+      "reason": "Added as an inactive general-area listing reconciling the south-trail half of open lead McIntosh Lake while nearest legal trailhead parking and dry shoreline openings through brush need confirmation.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/mcintosh-lake"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Nisqually River · Nisqually Park (Yelm Powerhouse)",
+      "region": "Yelm · Thurston County",
+      "status": "added",
+      "matchedSpotId": "nisqually-yelm-powerhouse-park-bank",
+      "reason": "Added as an inactive general-area listing because the reach is seasonally closed Nov 16 through Oct 25 and zoomed aerial imagery shows operational hydro yard structures needing clear public visitor bounds.",
+      "sourceUrls": [
+        "https://www.cityofcentralia.com/183/City-Light",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Skookumchuck Reservoir · Vail road hike-in shore",
+      "region": "Tenino · Thurston County",
+      "status": "added",
+      "matchedSpotId": "skookumchuck-reservoir-vail-hike-bank",
+      "reason": "Added as an inactive general-area listing reconciling open lead Skookumchuck Reservoir while timber-company gate terms, legal trailhead parking, and dry shore points need confirmation.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/skookumchuck-reservoir"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Previously open WA leads already mapped in prior catalog updates (41 open audit rows across 43 baseline spots)",
+      "region": "Clark, Cowlitz, Lewis, Wahkiakum, Skamania, Klickitat, Thurston, and Grays Harbor counties",
+      "status": "existing",
+      "matchedSpotId": "black-lake-kenneydell-park-bank",
+      "reason": "Already represented on the 533-spot baseline map; no duplicate spots added.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Strong Park and Cathlamet waterfront trail",
+      "region": "Cathlamet · Wahkiakum County",
+      "status": "existing",
+      "matchedSpotId": "elochoman-marina-launch-bank",
+      "reason": "Reachable public Columbia/Elochoman Slough bank connects directly to and is already covered by elochoman-marina-launch-bank, while waterfront south of Birnie Creek is industrial barge moorage.",
+      "sourceUrls": [
+        "https://www.townofcathlamet.com/parks-recreation"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Washington Department of Fish and Wildlife Geographic Information System aliases and coordinate-typo duplicates of existing WA spots (118 in-range Geographic Information System records)",
+      "region": "All Washington corridors inside 533-spot hull",
+      "status": "existing",
+      "matchedSpotId": "rowland-lake-south-highway-bank",
+      "reason": "Exact matches, polygon centroids, or Geographic Information System coordinate-typo duplicates of existing mapped Washington spots.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Fort Cascades public Columbia frontage",
+      "region": "North Bonneville · Skamania County",
+      "status": "existing",
+      "matchedSpotId": "hamilton-island-launch-bank",
+      "reason": "Reconciled as covered by existing hamilton-island-launch-bank and bonneville-north-shore-bank; no separate public fishing bank exists at the historic trail loop.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Munn Lake (Thurston County Washington Department of Fish and Wildlife access)",
+      "region": "Tumwater · Thurston County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because zero legal retention is allowed for any species under Washington Administrative Code 220-312-040(179).",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/munn-lake"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Merrill Lake (Cowlitz County)",
+      "region": "Cougar · Cowlitz County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because mandatory fly-fishing-only catch-and-release prohibits keeping any fish.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Mouth of Toutle (Washington Department of Fish and Wildlife object ID 629)",
+      "region": "Castle Rock · Cowlitz County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded as boat-in only with no lawful overland walking route from public parking.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Heritage Park / Capitol Lake (Thurston County)",
+      "region": "Olympia · Thurston County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Capitol Lake is closed to all fishing under permanent state rule.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Tumwater Historical Park / Brewery Park at Tumwater Falls (Deschutes River)",
+      "region": "Tumwater · Thurston County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because park shoreline lies downstream of the Washington Administrative Code 220-312-040(81) Old Highway 99 Bridge boundary in closed waters (upstream Pioneer Park is added separately).",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Sunset Falls Campground (East Fork Lewis River)",
+      "region": "Yacolt · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Sunset Falls lies inside permanent closed waters under Washington Administrative Code 220-312-030(46)(c).",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Noel Cole Pond (Lewis County)",
+      "region": "Chehalis · Lewis County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because it is private property with no drop-in public or paid general-public fishing access.",
+      "sourceUrls": [
+        "https://data.wa.gov/resource/6fex-3r7d.json"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Long Lake Park (City of Lacey, Thurston County)",
+      "region": "Lacey · Thurston County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Left off the map pending direct City of Lacey bank-fishing rules confirmation; public fishing on Long Lake is served by existing long-lake-thurston-wdfw-bank.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/long-lake"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Seaquest State Park (Silver Lake, Cowlitz County)",
+      "region": "Castle Rock · Cowlitz County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Seaquest State Park does not designate bank fishing or a fishing dock on Silver Lake (and is under emergency closure Dec 21); Silver Lake fishing is covered by Kerr Road Washington Department of Fish and Wildlife and three resort dock entries.",
+      "sourceUrls": [
+        "https://parks.wa.gov/find-parks/state-parks/seaquest-state-park"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "McKenna Park (Centralia City Light, Nisqually River)",
+      "region": "McKenna · Pierce County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because this upper reach has no salmon season and mandates releasing cutthroat and wild rainbow trout during its single July month, providing no established keeper fishery for accepted Bank & Bend species.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Port of Kalama Marina Boat Launch (Ecology object ID 507)",
+      "region": "Kalama · Cowlitz County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded as an active commercial moorage marina and boat-launch basin flanked by log-yard industrial frontage and rail tracks; public Columbia beach fishing sits immediately south at kalama-marine-rasmussen-beach.",
+      "sourceUrls": [
+        "https://portofkalama.com/marina/"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Vancouver Waterfront Park / Grant Street Pier",
+      "region": "Vancouver · Clark County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Grant Street Pier is a high-traffic pedestrian landmark and armored urban promenade lacking a designated bank-fishing shore.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Skamania Landing (private homeowners association waterfront)",
+      "region": "Skamania · Skamania County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded as private homeowners association waterfront without public bank-fishing permission.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Chamberlain Lake (Klickitat County WA)",
+      "region": "Lyle · Klickitat County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because no lawful public parking or marked rail crossing reaches the shoreline.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Settled prior WA exclusions reconfirmed (Saltwater Marine Area 13 ramps, defunct/closed Washington Department of Fish and Wildlife parcels, industrial/private sites, and river-only hatchery smolt releases)",
+      "region": "All Washington corridors inside 533-spot hull",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Confirmed exclusions across saltwater, boat-only, defunct, closed, private, or non-facility Geographic Information System records.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/places-to-go/wildlife-areas/cowlitz-wildlife-area"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Clear Lake Thurston (Washington Department of Fish and Wildlife object ID 510 / Ecology object ID 220)",
+      "region": "Yelm · Thurston County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the fixed 150-minute public Vancouver city-center Open Source Routing Machine road screen at its actual road entrance.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Deschutes Falls Park (Thurston County)",
+      "region": "Yelm · Thurston County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the 150-minute Open Source Routing Machine screening threshold.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Inside-hull outer Geographic Information System waters exceeding 150 minutes and outside-hull 2025-2026 stocked WA lakes (39 Geographic Information System rows + 140+ outside-hull stocked waters)",
+      "region": "Pierce, Mason, Grays Harbor, Pacific, eastern Lewis, eastern Skamania, and upper Klickitat counties",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the fixed 533-spot convex hull (bufferMiles: 0) or beyond the 150-minute public Open Source Routing Machine driving screen.",
+      "sourceUrls": [
+        "https://data.wa.gov/resource/6fex-3r7d.json",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Black River Washington Department of Fish and Wildlife launches: Gate / School Land Road (object ID 511), Littlerock (object ID 514), and Old Highway 9 / Oakville (object ID 187)",
+      "region": "Rochester, Littlerock, and Oakville · Thurston and Grays Harbor counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved because centered Esri World Imagery at all three ramps shows narrow boat launches entering wetland marsh or dense riparian brush with no confirmed dry casting bank clear of the ramp lane, and the Black River stays closed to all fishing.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/grays-harbor-tributary-streams-closing-all-fishing-2026-10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Old Naselle Bridge / Resort Hotel Washington Department of Fish and Wildlife Access (object ID 366), Knappton Washington Department of Fish and Wildlife Access (object ID 650), and Bear River Washington Department of Fish and Wildlife Access (object ID 360)",
+      "region": "Naselle and Knappton · Pacific County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Reconfirmed unresolved from December 22 expansion audit: no dry-foot bank-fishing evidence clear of narrow ramp lanes (object ID 366, object ID 650) or legal parking/firm bank (object ID 360).",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Washington Department of Fish and Wildlife WebReady=0 internal river parcels: Fisher (object ID 626), Butler (object ID 623), Duck Lake (object ID 625), Polar / Dolly's Landing (object ID 627), Cowlitz Anglers (object ID 630), Greene (object ID 633), Jackson Highway / Pit 139 (object ID 637), Spencer (object ID 638), and Fossil Creek (object ID 528)",
+      "region": "Clark, Cowlitz, Lewis, and Wahkiakum counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved because none have published Washington Department of Fish and Wildlife public facility pages, verified lawful parking, or corroborated public bank-fishing routes.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Prior deferred non-agency leads still lacking public bank-fishing permission or route proof (12 open audit rows)",
+      "region": "Clark, Cowlitz, Lewis, Wahkiakum, and Klickitat counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved because primary sources still do not establish current public permission, legal parking, or a verified bank-fishing shore.",
+      "sourceUrls": [
+        "https://portofkalama.com/marina/",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "auditRegion": "wa-omissions-2026-12-22"
+    },
+    {
+      "name": "Lake Harriet · Portland General Electric Day-Use Area bank",
+      "region": "Estacada · Clackamas County",
+      "status": "added",
+      "matchedSpotId": "lake-harriet-day-use-bank",
+      "reason": "The southern fishing dock and its day-use parking are supported at ordinary levels. The listing is inactive pending confirmation of winter access on Forest Road 4630 and high-water clearance at the dock and along its approach.",
+      "sourceUrls": [
+        "https://portlandgeneral.com/about/parks-campgrounds/lake-harriet",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://assets.ctfassets.net/416ywc1laqmd/67XcbTCpCBuI4v35x7ijAW/81c85e58634d7a76ce3ab4f0d3d61bed/11284_2024_Parks_Maps_Updates_PRB_Web_Lake_Harriet.pdf",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Roaring River County Park Pond · Scio bank",
+      "region": "Scio · Linn County",
+      "status": "added",
+      "matchedSpotId": "roaring-river-county-park-pond-bank",
+      "reason": "Added as an inactive unresolved access during the Oregon interior coverage-gaps pass while winter gate hours and day-use parking rules await manager confirmation; parking and fishing coordinates are withheld.",
+      "sourceUrls": [
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Willamette River · Bowman Park bank",
+      "region": "Albany · Linn County",
+      "status": "added",
+      "matchedSpotId": "willamette-bowman-park-bank",
+      "reason": "Inactive because a route through the brambles from the paved path to usable bank footing east of the ramp is unconfirmed.",
+      "sourceUrls": [
+        "https://albanyoregon.gov/parks/facilities/map",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://news.albanyoregon.gov/parks/facilities/map",
+        "https://willamettewatertrail.org/map/bowman-park/"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Willamette River · Takena Landing Park bank",
+      "region": "Albany · Benton County",
+      "status": "added",
+      "matchedSpotId": "willamette-takena-landing-park-bank",
+      "reason": "Added for the west side of Takena Landing. The December 23 review moved the parking pin to a marked space, withheld the inland fishing pin, and set the listing inactive pending confirmation of the west-bank route and footing.",
+      "sourceUrls": [
+        "https://albanyoregon.gov/parks/facilities/map",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://albanyoregon.gov/parks/facilities/trails",
+        "https://www.oregonhikers.org/field_guide/Takena_Landing_Hike",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13704343.389753757%2C5565058.9666791465%2C-13704202.847030623%2C5565199.509402281&bboxSR=3857&imageSR=3857&size=500%2C500&format=jpg&f=image",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13704526.746922439%2C5564866.131467631%2C-13704147.284637371%2C5565245.593752699&bboxSR=3857&imageSR=3857&size=500%2C500&format=jpg&f=image",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13704353.867782667%2C5564867.539489922%2C-13703974.405438736%2C5565247.001833851&bboxSR=3857&imageSR=3857&size=500%2C500&format=jpg&f=image",
+        "https://myodfw.com/sites/default/files/2026-12/WWTGuide_PDFMap_Final_Compressed.pdf#page=31"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Willamette River · Monteith Riverpark bank",
+      "region": "Albany · Linn County",
+      "status": "added",
+      "matchedSpotId": "willamette-monteith-riverpark-bank",
+      "reason": "The accessible west pier replaces the inland fishing point. The listing is inactive pending a high-water clearance check for the deck and walkway.",
+      "sourceUrls": [
+        "https://albanyoregon.gov/parks/facilities/map",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://news.albanyoregon.gov/parks/facilities/map",
+        "https://albanyoregon.gov/cara/albany-waterfront-project",
+        "https://services.albanyoregon.gov/mnt/html/citycouncil/bcc/archive/2025/plc_20250203_agd.pdf#page=81"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Willamette River · Independence Sports Park bank",
+      "region": "Independence · Polk County",
+      "status": "added",
+      "matchedSpotId": "willamette-independence-sports-park-bank",
+      "reason": "Inactive because a usable casting position clear of the ramp and a route to it need confirmation. The December 18 notice leaves the reopening date for this site unclear.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.ci.independence.or.us/independence-sports-park/",
+        "https://www.ci.independence.or.us/wp-content/uploads/2023/01/parkreservationpacket.updated2021_2.pdf#page=4",
+        "https://www.ci.independence.or.us/city-parks-to-reopen/"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Willamette River · Crystal Lake Boat Landing bank",
+      "region": "Corvallis · Benton County",
+      "status": "added",
+      "matchedSpotId": "willamette-crystal-lake-boat-landing-bank",
+      "reason": "Inactive while an approach and a usable casting position separate from the launch need confirmation.",
+      "sourceUrls": [
+        "https://www.corvallisoregon.gov/parksrec/page/crystal-lake-sports-fields",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.visitcorvallis.com/wheelchair-friendly-trails-dining-in-corvallis",
+        "https://traveloregon.com/things-to-do/willamette-park/",
+        "https://willamettewatertrail.org/map/crystal-lake-boat-ramp/"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Santiam River · Santiam Rest Area west bank",
+      "region": "Jefferson · Marion County",
+      "status": "added",
+      "matchedSpotId": "santiam-rest-area-boat-ramp-bank",
+      "reason": "Inactive while a public approach and a casting position clear of the boat ramp need confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://oregontic.com/news-press/safe-summer-vacation-driving-tips/"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Santiam River · Stayton Bridge Boat Ramp bank",
+      "region": "Stayton · Linn County",
+      "status": "added",
+      "matchedSpotId": "north-santiam-stayton-bridge-ramp-bank",
+      "reason": "Inactive because the former fishing pin lies within about 35 feet of the bridge and a usable point outside the county setback is unconfirmed.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.linncountyor.gov/parksrec/park/stayton-bridge-boat-ramp",
+        "https://www.linncountyor.gov/parksrec/page/faq",
+        "https://www.linncountyor.gov/parksrec/page/park-rules"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Santiam River · Buell Miller Boat Ramp bank",
+      "region": "Stayton · Linn County",
+      "status": "added",
+      "matchedSpotId": "north-santiam-buell-miller-ramp-bank",
+      "reason": "Inactive while the approach and a usable bank position outside the county setback need confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.linncountyor.gov/parksrec/park/buell-miller-boat-ramp",
+        "https://www.linncountyor.gov/parksrec/page/faq",
+        "https://www.linncountyor.gov/parksrec/page/park-rules"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Santiam River · Lyons-Mehama Boat Ramp bank",
+      "region": "Lyons · Linn County",
+      "status": "added",
+      "matchedSpotId": "north-santiam-lyons-mehama-ramp-bank",
+      "reason": "Inactive while a usable bank position outside the bridge and ramp setback needs confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx",
+        "https://www.linncountyor.gov/parksrec/park/lyons-mehama-boat-ramp",
+        "https://www.linncountyor.gov/parksrec/page/faq",
+        "https://www.linncountyor.gov/parksrec/page/park-rules"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Santiam River · North Santiam County Park bank",
+      "region": "Lyons · Marion County",
+      "status": "added",
+      "matchedSpotId": "north-santiam-county-park-bank",
+      "reason": "Inactive because the previously sampled gravel and the alternative point are at the launch approach. Usable bank footing outside the launch needs confirmation.",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/5e01ed6bc827422f8562201e91bcf799",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2FNorth_Santiam_LOW_RES050927.pdf#page=2",
+        "https://waterqualitydata-rtp-vip.epa.gov/provider/STORET/OREGONDEQ/OREGONDEQ-41829-ORDEQ/"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Santiam River · Kimmel Park bank",
+      "region": "Mill City · Linn County",
+      "status": "added",
+      "matchedSpotId": "north-santiam-kimmel-park-bank",
+      "reason": "Inactive while a usable casting position separate from the launch needs confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx",
+        "https://www.ci.mill-city.or.us/media/3226#page=38"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "South Santiam River · Gill's Landing bank",
+      "region": "Lebanon · Linn County",
+      "status": "added",
+      "matchedSpotId": "south-santiam-gills-landing-bank",
+      "reason": "Added for public fishing at Gill's Landing. The December 23 review moved both pins and paused directions because the higher shoulder clears expected high water by 2.32 feet against the required 3 feet through December 29.",
+      "sourceUrls": [
+        "https://www.lebanonoregon.gov/372/Gills-Landing-RV-Park",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.ci.lebanon.or.us/DocumentCenter/View/814/Parks-Master-Plan---2006#page=35",
+        "https://buildlebanontrails.com/blt-trail-walks/old-mill-trail-eagle-scout-trail/",
+        "https://sinclairtrails.com/2022/08/02/gills-landing-rv-park/",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13680100.885795811%2C5548949.500318475%2C-13679960.592051523%2C5549089.794062765&bboxSR=3857&imageSR=3857&size=500%2C500&format=jpg&f=image",
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13680002.701990476%2C5548947.626241744%2C-13679862.4082751%2C5549087.919957122&bboxSR=3857&imageSR=3857&size=500%2C500&format=jpg&f=image",
+        "https://waterdata.usgs.gov/monitoring-location/USGS-14187500/",
+        "https://www.usgs.gov/3d-elevation-program"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Columbia River · The Dalles Riverfront Park bank",
+      "region": "The Dalles · Wasco County",
+      "status": "added",
+      "matchedSpotId": "columbia-the-dalles-riverfront-park-bank",
+      "reason": "Inactive while a dry casting position along the park shoreline needs confirmation.",
+      "sourceUrls": [
+        "https://www.nwprd.org/riverfront-trail",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Kilchis River · Kilchis River County Park bank",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "kilchis-river-county-park-bank",
+      "reason": "Inactive while the exact day-use parking location needs confirmation. The December 23 checks placed the exposed gravel 4.13 feet below expected water and the shoulder 3.73 feet below, against 3 feet of required clearance through December 29.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1496/Day-Use-Areas",
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://tillamookcounty.gov/1506/Kilchis-River-County-Campground",
+        "https://irp.cdn-website.com/38064942/files/uploaded/Kilchis-River-Campgroundmap-3-28-14.pdf#page=2",
+        "https://oregondiscovery.com/kilchis-river"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Kilchis River · Mapes Creek Boat Launch bank",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "kilchis-mapes-creek-ramp-bank",
+      "reason": "Inactive while the public approach and an exact usable bank position clear of the ramp need confirmation.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://www.tillamookcounty.gov/parks/page/boat-launches",
+        "https://clarkskamaniaflyfishers.wildapricot.org/Outings",
+        "https://www.bestfishinginamerica.com/or-kilchis-river-fishing-salmon-steelhead-and-trout.html"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Trask River · Trask River County Campground bank",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "trask-river-county-campground-bank",
+      "reason": "Inactive while exact public parking and a usable bank position need confirmation.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1496/Day-Use-Areas",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.tillamookcounty.gov/1505/Trask-River-County-Campground",
+        "https://www.tillamookcounty.gov/sites/default/files/fileattachments/parks_department/page/8508/2025-01_trask_map_for_website.pdf#page=1"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Trask River · Carnahan City Park bank",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "trask-carnahan-city-park-bank",
+      "reason": "Inactive because the former fishing point is on an inland picnic lawn and the route to a usable bank needs confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://www.tillamookor.gov/parks/page/carnahan-park",
+        "https://www.tillamookor.gov/media/666#page=1"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Wilson River · Keenig Creek Campground and Day Use bank",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "wilson-river-keenig-creek-day-use-bank",
+      "reason": "Inactive while a path to usable casting footing at this access needs confirmation.",
+      "sourceUrls": [
+        "https://www.oregon.gov/odf/recreation/Pages/fishhunt.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://www.oregon.gov/odf/recreation/guides/keenig-creek-campground-map.pdf",
+        "https://www.oregonhikers.org/field_guide/Keenig_Creek_Trailhead"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Nehalem River · Henry Rierson Spruce Run Campground bank",
+      "region": "Elsie · Clatsop County",
+      "status": "added",
+      "matchedSpotId": "nehalem-spruce-run-campground-bank",
+      "reason": "Inactive while the exact day-use turnout and usable bank footing need confirmation.",
+      "sourceUrls": [
+        "https://www.oregon.gov/odf/recreation/Pages/fishhunt.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://www.oregon.gov/odf/recreation/guides/henry-rierson-spruce-run-campground-map.pdf"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Nehalem River · Nehalem Falls Campground bank",
+      "region": "Nehalem · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "nehalem-falls-campground-bank",
+      "reason": "Inactive while an exact public parking point and usable bank footing need confirmation.",
+      "sourceUrls": [
+        "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://www.oregon.gov/odf/recreation/guides/nehalem-falls-campground-map.pdf",
+        "https://www.oregonhikers.org/field_guide/Nehalem_Falls_Trailhead"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Fork Nehalem River · Aldervale Boat Launch bank",
+      "region": "Nehalem · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "north-fork-nehalem-aldervale-ramp-bank",
+      "reason": "Inactive because public access and dry footing on a bank separate from the ramp need confirmation.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://www.tillamookcounty.gov/parks/page/boat-launches",
+        "https://tillamookcoast.com/wp-content/uploads/2024/07/water-guide-book-nehalem.pdf#page=6"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Columbia River · Knappa Docks bank",
+      "region": "Knappa · Clatsop County",
+      "status": "added",
+      "matchedSpotId": "columbia-knappa-docks-bank",
+      "reason": "Inactive while casting footing separate from launch use needs confirmation.",
+      "sourceUrls": [
+        "https://www.clatsopcounty.gov/561/Parks",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://www.clatsopcounty.gov/media/3116#page=172",
+        "https://www.estuarypartnership.org/locations/launch-point/knappa-docks",
+        "https://nclctrust.org/properties-accessible-by-canoe-and-kayak/"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Columbia River · Aldrich Point bank",
+      "region": "Brownsmead · Clatsop County",
+      "status": "added",
+      "matchedSpotId": "columbia-aldrich-point-ramp-bank",
+      "reason": "Inactive because the earlier point falls below ordinary high tides and usable casting footing apart from the launch needs confirmation.",
+      "sourceUrls": [
+        "https://www.clatsopcounty.gov/561/Parks",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://www.estuarypartnership.org/locations/launch-point/aldrich-point"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Nestucca River · First Bridge Oregon Department of Fish and Wildlife Ramp bank",
+      "region": "Beaver · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "nestucca-first-bridge-odfw-bank",
+      "reason": "Inactive while the exact public parking location and usable bank footing need confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.tbnep.org/wp-content/uploads/2023/05/water-guide-book-nestucca-and-sandlake.pdf#page=18",
+        "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=337254"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Nestucca River · Cloverdale Oregon Department of Fish and Wildlife Ramp bank",
+      "region": "Cloverdale · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "nestucca-cloverdale-odfw-bank",
+      "reason": "Inactive because usable tidal bank footing separate from launch and dock activity needs confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://nrimp.dfw.state.or.us/RE/pdf/2799.pdf#page=2",
+        "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=337254"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Lost Lake (Hood River) · U.S. Forest Service Boat Ramp shore",
+      "region": "Hood River · Hood River County",
+      "status": "added",
+      "matchedSpotId": "lost-lake-hood-river-usfs-shore",
+      "reason": "Inactive during the winter closure and pending a confirmed route and usable casting position at South Day Use.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://myodfw.com/articles/easy-angling-central-zone",
+        "https://lostlakeresort.org/day-use/",
+        "https://lostlakeresort.org/wp-content/uploads/2024/05/LOST-LAKE-MAPS-4-29-24-Updated.pdf#page=1",
+        "https://lostlakeresort.org/camping/",
+        "https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/stelprdb5421388.pdf#page=1"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Wahtum Lake · U.S. Forest Service Campground shore",
+      "region": "Hood River · Hood River County",
+      "status": "added",
+      "matchedSpotId": "wahtum-lake-usfs-campground-shore",
+      "reason": "Inactive because the Forest Service lists the trailhead as closed. A usable casting position near the foot of the stair descent still needs confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/central-zone",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/stelprdb5397049.pdf#page=1",
+        "https://www.oregonhikers.org/field_guide/Wahtum_Lake_Trailhead",
+        "https://www.fs.usda.gov/r06/mthood/recreation/wahtum-lake-trailhead-day-use"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Santiam River · John Neal Memorial Park bank",
+      "region": "Lyons · Linn County",
+      "status": "added",
+      "matchedSpotId": "north-santiam-john-neal-memorial-park-bank",
+      "reason": "Inactive because the prior fishing pin is within the paddle-launch setback. Exact public parking and a usable casting position outside the setback need confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx",
+        "https://www.linncountyor.gov/parksrec/park/john-neal-memorial-park",
+        "https://www.linncountyor.gov/parksrec/media/58236#page=35",
+        "https://www.linncountyor.gov/parksrec/page/faq",
+        "https://www.linncountyor.gov/parksrec/page/park-rules"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Salmonberry Reservoir · St. Helens Tree Farm bank",
+      "region": "St. Helens · Columbia County",
+      "status": "added",
+      "matchedSpotId": "salmonberry-reservoir-st-helens-bank",
+      "reason": "Added as an inactive general-area listing during Oregon interior coverage-gaps pass.",
+      "sourceUrls": [
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.columbiacountyor.gov/sthelensrecreationarea",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Middle Fork Settling Pond · Laurance Lake Road bank",
+      "region": "Parkdale · Hood River County",
+      "status": "added",
+      "matchedSpotId": "middle-fork-pond-hood-river-bank",
+      "reason": "Added as an inactive general-area listing during Oregon interior coverage-gaps pass.",
+      "sourceUrls": [
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.eregulations.com/oregon/fishing/central-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Wilson River · Smith Homestead Day Use Area bank",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "wilson-river-smith-homestead-day-use-bank",
+      "reason": "Added as an inactive general-area listing during Oregon interior coverage-gaps pass.",
+      "sourceUrls": [
+        "https://www.oregon.gov/odf/recreation/Pages/fishhunt.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Calapooia River · Bryant Park confluence bank",
+      "region": "Albany · Linn County",
+      "status": "added",
+      "matchedSpotId": "calapooia-bryant-park-bank",
+      "reason": "Added as an inactive general-area listing during Oregon interior coverage-gaps pass.",
+      "sourceUrls": [
+        "https://albanyoregon.gov/parks/facilities/map",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "South Santiam River · North Side Lebanon Dam Oregon Department of Fish and Wildlife bank",
+      "region": "Lebanon · Linn County",
+      "status": "added",
+      "matchedSpotId": "south-santiam-lebanon-dam-north-bank",
+      "reason": "Added as an inactive general-area listing during Oregon interior coverage-gaps pass.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Luckiamute River · Sarah Helmick State Recreation Site bank",
+      "region": "Monmouth · Polk County",
+      "status": "added",
+      "matchedSpotId": "luckiamute-sarah-helmick-park-bank",
+      "reason": "Added as an inactive general-area listing during Oregon interior coverage-gaps pass.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=98",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Molalla River · Turner Bridge Bureau of Land Management bank",
+      "region": "Molalla · Clackamas County",
+      "status": "added",
+      "matchedSpotId": "molalla-turner-bridge-blm-bank",
+      "reason": "Added as an inactive general-area listing during Oregon interior coverage-gaps pass.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Willamette Park (City of Portland)",
+      "region": "Portland · Multnomah County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Portland Parks and Recreation designates riverbank fishing at four other Willamette parks and restricts docks funded by Oregon State Marine Board grants.",
+      "sourceUrls": [
+        "https://www.portland.gov/parks/fishing-portland-parks",
+        "https://www.portland.gov/parks/willamette-park"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Whitaker Ponds Natural Area and Canoe Launch",
+      "region": "Portland · Multnomah County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Portland Parks explicitly prohibits fishing in Whitaker Ponds.",
+      "sourceUrls": [
+        "https://www.portland.gov/parks/whitaker-ponds-natural-area",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Scappoose Bay Marina Park",
+      "region": "St. Helens · Columbia County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because active marina rules prohibit fishing inside the marina basin.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Portland, Multnomah Channel, and Lower Columbia private marinas and moorages (22 Oregon State Marine Board rows)",
+      "region": "Multnomah and Columbia Counties",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because private marinas and commercial moorages do not establish public or paid shore-fishing permission clear of active boat slips and launch lanes.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Lower Columbia and Multnomah Channel boat-only islands (6 Oregon State Marine Board rows)",
+      "region": "Multnomah and Columbia Counties",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Bank & Bend lists land-accessible shore fisheries; these sites are boat-only island landings.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Portland and Lower Columbia Oregon State Marine Board launches matching existing baseline banks (6 Oregon State Marine Board rows + 2 prior deferred)",
+      "region": "Multnomah and Columbia Counties",
+      "status": "existing",
+      "matchedSpotId": "smith-bybee-bank",
+      "reason": "Already covered by matching baseline spot records without creating duplicate map pins.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Columbia County prior deferred leads: Webster Pond, Datis Park, Laurel Beach, Dalton Lake, Hudson-Parcher Park, Scappoose RV Park (6 prior open rows)",
+      "region": "Multnomah and Columbia Counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved because map inclusion still lacks evidence of an accepted keeper shore fishery or lawful road-end bank entry.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Clackamas and Sandy Oregon State Marine Board launches matching existing baseline parks (9 Oregon State Marine Board rows + 2 prior deferred)",
+      "region": "Clackamas and East Multnomah Counties",
+      "status": "existing",
+      "matchedSpotId": "lewis-clark-sandy-north-bank",
+      "reason": "Already covered by baseline park and reservoir records; Timothy Lake campground ramps are closed in winter and do not add distinct year-round day-use shore access beyond the three mapped Timothy Lake banks.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://portlandgeneral.com/about/parks-campgrounds/lake-harriet"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Clackamas and Sandy excluded tributaries, fire-closed launches, and private put-ins (24 Oregon State Marine Board rows)",
+      "region": "Clackamas and East Multnomah Counties",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded due to catch-and-release-only upper tributary trout rules, fire closures, private ownership, or absence of a legal keeper shore fishery.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Clackamas and Sandy prior deferred leads: Sharon Nesbit Heritage Park, Eagle Creek National Fish Hatchery bank, Bonnie Lure mainstem, McIver Dog Creek, River Mill/Faraday reach, Riverside Trail south pullout, Wahkeena Pond, Eagle Creek mouth (8 prior open rows)",
+      "region": "Clackamas and East Multnomah Counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved pending manager confirmation of a lawful continuous walking route and dry casting bank clear of railroads, private yards, or powerhouse closures.",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "West Metro and Yamhill Oregon State Marine Board launches matching baseline parks (5 Oregon State Marine Board rows + 1 prior deferred)",
+      "region": "Washington, Yamhill, and Western Clackamas Counties",
+      "status": "existing",
+      "matchedSpotId": "tualatin-cook",
+      "reason": "Already represented by matching baseline records.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "West Metro and Yamhill excluded accesses: Elsner Park, Barney Reservoir, Monroe Landing, Chehalem Paddle Launch, Foothills and Roehr Parks, Balm Grove former park, and private South Yamhill/Willamina/Mill Creek bridge put-ins (9 Oregon State Marine Board/prior rows)",
+      "region": "Washington, Yamhill, and Polk Counties",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because manager rules prohibit fishing, sites are closed municipal water-supply properties, or private-property constraints block public entry.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.cityofsheridanor.com/city-parks"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Cochran Pond",
+      "region": "Timber · Washington County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved because public road and shore permission through surrounding forest ownership is not established.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Mid-Willamette and Santiam prior deferred rows already mapped in baseline (11 prior open rows + 7 Oregon State Marine Board rows)",
+      "region": "Marion, Polk, Linn, and Benton Counties",
+      "status": "existing",
+      "matchedSpotId": "willamette-buena-vista-park-bank",
+      "reason": "Already represented by baseline catalog spots without adding duplicate map records.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Pettit Reservoir and Pettit Trail",
+      "region": "Silverton · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because no accepted keeper species is established at Pettit Reservoir (and an active Oregon Health Authority cyanobacteria advisory is currently posted); note that the public trail and parking opened December 11, 2026 if Oregon Department of Fish and Wildlife ever initiates stocking.",
+      "sourceUrls": [
+        "https://www.silvertonoregon.gov/",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Jefferson Boat Ramp (Santiam River)",
+      "region": "Jefferson · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The gated approach requires contacting City Hall to arrange entry. The Santiam Rest Area ramp 2.5 miles downstream is inactive while a public approach to a casting position clear of the ramp needs confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://jeffersonoregon.org/",
+        "https://oregontic.com/news-press/safe-summer-vacation-driving-tips/"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Mid-Willamette, Luckiamute, Molalla, and Santiam secondary launches and technical creek put-ins (28 Oregon State Marine Board rows)",
+      "region": "Marion, Polk, Linn, and Clackamas Counties",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because sites are private, locked/gated, boat-in only, duplicate immediate neighboring added parks, or sit on catch-and-release-only technical whitewater creeks.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=192",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=151"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Mid-Willamette prior open leads: Goose Lake (Willamette Mission), Corvallis North Riverfront Park, and unmapped Oregon Fishing Club properties (3 prior open rows)",
+      "region": "Marion, Polk, and Benton Counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved pending funding/trail completion or public route verification.",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Columbia Gorge and Hood River Oregon State Marine Board launches matching baseline spots (9 Oregon State Marine Board rows + 1 prior deferred)",
+      "region": "Hood River and Wasco Counties",
+      "status": "existing",
+      "matchedSpotId": "hood-nichols-basin-bank",
+      "reason": "Already covered by matching baseline or newly added access records.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Hood River and Wasco excluded tributary put-ins and unverified roadside launches (11 Oregon State Marine Board rows + 3 prior deferred)",
+      "region": "Hood River, Wasco, and Sherman Counties",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Central Zone tributary rules prohibit trout harvest, land is tribally closed, or unowned roadside put-ins lack legal public parking and shore access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/central-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Rowena / Chamberlain Lake paddle approach",
+      "region": "Mosier · Wasco County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved pending confirmation of a distinct permitted bank-fishing stance outside mapped Mayer State Park accesses.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=119"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Baker Pond (Wasco County) and Green Peter Reservoir (Linn County) Oregon Department of Fish and Wildlife stocked waters",
+      "region": "Wasco and Linn Counties",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Excluded as outside-range because this interior coverage-gaps pass strictly reuses the 533-spot convex hull without adding an outward buffer.",
+      "sourceUrls": [
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Coast prior deferred rows already mapped in baseline (15 prior open rows + 3 Oregon State Marine Board/Shore rows)",
+      "region": "Clatsop, Tillamook, and Lincoln Counties",
+      "status": "existing",
+      "matchedSpotId": "nestucca-mugg-county-park-fishing-deck",
+      "reason": "Already represented in the 533-spot baseline without duplicating map entries.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Hebo Lake and Tahoe Lake (Tillamook County Oregon Department of Fish and Wildlife stocked waters)",
+      "region": "Hebo · Tillamook County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Excluded as outside-range because actual Open Source Routing Machine road estimates exceed 150 minutes from the public Vancouver screening origin.",
+      "sourceUrls": [
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Sue H. Elmore Park (Hoquarten Slough, City of Tillamook)",
+      "region": "Tillamook · Tillamook County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Hoquarten Slough is not listed open in Oregon Department of Fish and Wildlife Northwest Zone regulations; Carnahan City Park 0.8 miles west provides verified open lower Trask River access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Coast bay/ocean/saltwater marinas, jetties, piers, and street ends (11 Oregon State Marine Board rows + 36 OR Shoreline Access rows)",
+      "region": "Clatsop and Tillamook Counties",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because saltwater surfperch/crabbing piers, commercial boat basins, closed tidewater creeks, and high-traffic bay ramps without freshwater/anadromous bank-fishing evidence fall outside Bank & Bend's inland/anadromous shore-fishing scope.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://tillamookcounty.gov/1500/Boat-Launches"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Coast narrow boat slides, gated/private ramps, and unowned forest creek put-ins (20 Oregon State Marine Board rows)",
+      "region": "Clatsop, Tillamook, and Lincoln Counties",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because narrow drift-boat slides lack dry upland bank room clear of launch chutes, ramps are gated or private, upland title is absent, or creek points sit on unowned or closed tributaries.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "West Metro and Yamhill seasonal-trout public parks and launches: Morgan Street Park (Sheridan), Stuart Grenfell Park (Mill Creek), Buell Park, Mill Creek Park, Willamina Access, Willamina West Valley Community Campus, and Wallace Bridge (7 Oregon State Marine Board rows)",
+      "region": "Yamhill and Polk Counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved because seasonal winter trout closures alone do not exclude a fishery, while bank-fishing permission, safe dry casting shoreline, and whether an established May 22 through October 31 keeper fishery exists at each site still need direct confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.yamhillcounty.gov/Facilities/Facility/Details/Stuart-Grenfell-Park-18",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "North Coast public launches, campgrounds, and legacy leads needing bank-margin confirmation: Pope-Meeker Drift Boat Access, Morrison Eddy Campground, Roy Creek Park, Burtons Bridge Boat Launch, Steiner Boat Launch, Parks Landing, Fourth Bridge, Bixby Road Access, Condor Bridge / Jackson's Drift, and Tillamook Smith Lake (8 Oregon State Marine Board rows + 2 prior open rows)",
+      "region": "Clatsop and Tillamook Counties",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Kept off the map as unresolved because public ownership or prior lead history is documented, while usable dry bank-casting shoreline clear of boat-ramp lanes, diked pasture edges, and dense canopy still needs individual confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
+    },
+    {
+      "name": "Cook Creek Put-in (Nehalem River tributary)",
+      "region": "Tillamook County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Excluded as outside-range because the 152-minute road estimate exceeds the fixed 150-minute screening threshold.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-omissions-2026-12-22"
     }
   ],
   "researchReports": [
@@ -14690,7 +16095,8 @@
     "docs/research/2026-12-14-research-refresh.md",
     "docs/research/2026-12-14-shore-fishing-coverage.md",
     "docs/research/2026-12-16-research-refresh.md",
-    "docs/research/2026-12-22-coverage-expansion.md"
+    "docs/research/2026-12-22-coverage-expansion.md",
+    "docs/research/2026-12-22-coverage-omissions.md"
   ],
   "latestUpdateAt": "2026-12-23",
   "latestAccessFollowup": {
@@ -15640,38 +17046,89 @@
     "searchOutcomes": "Zero matching rows describe a completed search in its named source and scope. Unresolved leads have a candidate location and a specific open evidence question."
   },
   "latestOmissionsReview": {
-    "checkedAt": "2026-12-16",
-    "researchBase": "ce81e32801bc5a951c94a241fb3eda182c0c7aa4",
-    "startingLocationCount": 482,
-    "totalLocations": 487,
+    "checkedAt": "2026-12-22",
+    "researchBase": "9e5aba901664ee0b9ae47f71516be0c1d210db57",
+    "startingLocationCount": 533,
+    "totalLocations": 584,
     "locationsByState": {
-      "WA": 209,
-      "OR": 278
+      "WA": 239,
+      "OR": 345
     },
-    "report": "docs/research/2026-12-16-research-refresh.md",
-    "ledger": "data/coverage-omissions-2026-12-16.json",
+    "report": "docs/research/2026-12-22-coverage-omissions.md",
+    "ledger": "data/coverage-omissions-2026-12-22.json",
     "addedIds": [
-      "naselle-river-hatchery-signed-bank",
-      "naselle-river-highway-4-bennos-easement",
-      "grays-river-kandoll-farm-bank",
-      "willamette-park-goodnight-avenue-bank",
-      "north-santiam-packsaddle-park-bank"
+      "washougal-waterfront-park-beach",
+      "coweeman-tam-oshanter-park-bank",
+      "lake-sacajawea-south-hemlock-bank",
+      "tilton-river-gust-backstrom-park-bank",
+      "columbia-hills-state-park-river-launch-bank",
+      "mcintosh-lake-wdfw-north-bank",
+      "deschutes-pioneer-park-bank",
+      "columbia-sams-walker-day-use-bank",
+      "cowlitz-ethel-bar-wdfw-bank",
+      "plummer-lake-lewis-street-bank",
+      "skookumchuck-bridge-street-park-bank",
+      "mcintosh-lake-yelm-tenino-south-bank",
+      "nisqually-yelm-powerhouse-park-bank",
+      "skookumchuck-reservoir-vail-hike-bank",
+      "lake-harriet-day-use-bank",
+      "roaring-river-county-park-pond-bank",
+      "willamette-bowman-park-bank",
+      "willamette-takena-landing-park-bank",
+      "willamette-monteith-riverpark-bank",
+      "willamette-independence-sports-park-bank",
+      "willamette-crystal-lake-boat-landing-bank",
+      "santiam-rest-area-boat-ramp-bank",
+      "north-santiam-stayton-bridge-ramp-bank",
+      "north-santiam-buell-miller-ramp-bank",
+      "north-santiam-lyons-mehama-ramp-bank",
+      "north-santiam-county-park-bank",
+      "north-santiam-kimmel-park-bank",
+      "south-santiam-gills-landing-bank",
+      "columbia-the-dalles-riverfront-park-bank",
+      "kilchis-river-county-park-bank",
+      "kilchis-mapes-creek-ramp-bank",
+      "trask-river-county-campground-bank",
+      "trask-carnahan-city-park-bank",
+      "wilson-river-keenig-creek-day-use-bank",
+      "nehalem-spruce-run-campground-bank",
+      "nehalem-falls-campground-bank",
+      "north-fork-nehalem-aldervale-ramp-bank",
+      "columbia-knappa-docks-bank",
+      "columbia-aldrich-point-ramp-bank",
+      "nestucca-first-bridge-odfw-bank",
+      "nestucca-cloverdale-odfw-bank",
+      "lost-lake-hood-river-usfs-shore",
+      "wahtum-lake-usfs-campground-shore",
+      "north-santiam-john-neal-memorial-park-bank",
+      "salmonberry-reservoir-st-helens-bank",
+      "middle-fork-pond-hood-river-bank",
+      "wilson-river-smith-homestead-day-use-bank",
+      "calapooia-bryant-park-bank",
+      "south-santiam-lebanon-dam-north-bank",
+      "luckiamute-sarah-helmick-park-bank",
+      "molalla-turner-bridge-blm-bank"
     ],
-    "searchPassCount": 28,
-    "revisitedLeadCountsByState": {
+    "searchPassCount": 24,
+    "revisitedAndDiscoveredCountsByState": {
       "WA": {
-        "unresolved": 12,
-        "added": 3,
-        "excluded": 5
+        "added": 14,
+        "existing": 4,
+        "excluded": 14,
+        "unresolved": 5,
+        "outside-range": 3
       },
       "OR": {
-        "unresolved": 9,
-        "added": 2,
-        "excluded": 1
+        "added": 37,
+        "excluded": 14,
+        "existing": 6,
+        "unresolved": 7,
+        "outside-range": 3
       }
     },
-    "unnamedQuestionsCount": 1,
-    "currentCandidateDecisionRows": 1024
+    "unnamedQuestionsCount": 6,
+    "currentCandidateDecisionRows": 1287,
+    "correctedAt": "2026-12-23"
   },
   "latestAlbanyReview": {
     "checkedAt": "2026-12-14",
@@ -15808,5 +17265,39 @@
     "bufferMiles": 10,
     "inventoryBandLeads": 106,
     "note": "Historical counts above describe the October audit. The new ledger separates mapped accesses from deferred facility leads and farther road estimates."
+  },
+  "previousOmissionsReview20261216": {
+    "checkedAt": "2026-12-16",
+    "researchBase": "ce81e32801bc5a951c94a241fb3eda182c0c7aa4",
+    "startingLocationCount": 482,
+    "totalLocations": 487,
+    "locationsByState": {
+      "WA": 209,
+      "OR": 278
+    },
+    "report": "docs/research/2026-12-16-research-refresh.md",
+    "ledger": "data/coverage-omissions-2026-12-16.json",
+    "addedIds": [
+      "naselle-river-hatchery-signed-bank",
+      "naselle-river-highway-4-bennos-easement",
+      "grays-river-kandoll-farm-bank",
+      "willamette-park-goodnight-avenue-bank",
+      "north-santiam-packsaddle-park-bank"
+    ],
+    "searchPassCount": 28,
+    "revisitedLeadCountsByState": {
+      "WA": {
+        "unresolved": 12,
+        "added": 3,
+        "excluded": 5
+      },
+      "OR": {
+        "unresolved": 9,
+        "added": 2,
+        "excluded": 1
+      }
+    },
+    "unnamedQuestionsCount": 1,
+    "currentCandidateDecisionRows": 1024
   }
 }
