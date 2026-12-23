@@ -72,6 +72,12 @@ export function shouldSaveMapRegion(saveRequested: boolean, privateRegion: boole
   return saveRequested && !privateRegion;
 }
 
+export function searchViewportKey(query: string, spotIds: string[]): string {
+  const normalizedQuery = query.trim();
+  if (!normalizedQuery || spotIds.length === 0 || spotIds.length > 10) return '';
+  return JSON.stringify([normalizedQuery, [...spotIds].sort()]);
+}
+
 // The marker remains anchored to its geographic position. Edge markers appear when panned into the safe area.
 export function markerFits(
   p: {x: number; y: number},

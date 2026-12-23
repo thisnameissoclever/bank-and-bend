@@ -13,6 +13,7 @@ import {
   project,
   zoomRegion,
   shouldSaveMapRegion,
+  searchViewportKey,
   type Region,
 } from './map-layout';
 import {MapPin} from './MapPin';
@@ -133,7 +134,10 @@ export function ExploreMap({
       move({...current.current, latitude: fix.lat, longitude: fix.lng});
     }
   }
-  const searchKey = `${searchQuery.trim()}|${spots.map((spot) => spot.id).join(',')}`;
+  const searchKey = searchViewportKey(
+    searchQuery,
+    spots.map((spot) => spot.id),
+  );
   useEffect(() => {
     if (!searchQuery.trim() || spots.length === 0 || spots.length > 10) return;
     privateRegion.current = false;

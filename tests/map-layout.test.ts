@@ -10,12 +10,28 @@ import {
   markerBottom,
   regionForResults,
   shouldSaveMapRegion,
+  searchViewportKey,
 } from '../mobile/src/map-layout.ts';
 
 test('map region saves only when requested outside a private location region', () => {
   assert.equal(shouldSaveMapRegion(true, false), true);
   assert.equal(shouldSaveMapRegion(false, false), false);
   assert.equal(shouldSaveMapRegion(true, true), false);
+});
+test('search viewport key ignores result ordering and distinguishes query and result changes', () => {
+  const ids = ['b', 'a'];
+  assert.equal(searchViewportKey(' lake ', ids), searchViewportKey('lake', ['a', 'b']));
+  assert.deepEqual(ids, ['b', 'a']);
+  assert.notEqual(searchViewportKey('lake', ['a', 'b']), searchViewportKey('pond', ['a', 'b']));
+  assert.notEqual(searchViewportKey('lake', ['a', 'b']), searchViewportKey('lake', ['a', 'c']));
+});
+test('inactive search states share a sentinel and returning results becomes active', () => {
+  const active = searchViewportKey('lake', ['a']);
+  assert.equal(searchViewportKey('', ['a']), '');
+  assert.equal(searchViewportKey('lake', []), '');
+  assert.equal(searchViewportKey('lake', Array.from({length: 11}, (_, i) => String(i))), '');
+  assert.notEqual(searchViewportKey('lake', ['a']), '');
+  assert.notEqual(searchViewportKey('lake', ['b']), active);
 });
 test('projection places the region center in the center of the viewport', () => {
   assert.deepEqual(project({id: 'a', lat: 45.86, lng: -122.65}, INITIAL_REGION, 400, 600), {
