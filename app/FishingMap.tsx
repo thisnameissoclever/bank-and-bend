@@ -4,9 +4,30 @@ import type {ComponentProps} from 'react';
 import type LeafletMap from './LeafletFishingMap';
 import {MAP_STATE_KEY,readMapState,type MapState} from '../lib/map-state';
 import {GOOGLE_AUTH_FAILURE} from '../lib/google-maps-loader';
+import type {KeySymbols} from '../lib/map-overlay';
+import {availabilityFor,overall,supportedPin,type Spot,type ScoreWeights} from '../lib/model';
 const LeafletFishingMap=lazy(()=>import('./LeafletFishingMap'));
 const GoogleFishingMap=lazy(()=>import('./GoogleFishingMap'));
 export type FishingMapProps=ComponentProps<typeof LeafletMap>;
+/** The rendered width of a stocking flag, which the marker grouping counts as part of the marker. */
+export function createFlagMeasure(){
+ const widths=new Map<string,number>();
+ return {
+  width(container:HTMLElement,{flag,assumed}:{flag:string;assumed:boolean},selected=false):number{
+   const key=`${flag}|${assumed}|${selected}`;const known=widths.get(key);if(known)return known;
+   const probe=document.createElement('div');probe.className='fit-marker has-stocking'+(selected?' is-selected':'');probe.style.cssText='position:absolute;left:0;top:0;visibility:hidden';
+   const element=document.createElement('b');element.className='stocking-flag'+(assumed?' assumed':'');element.textContent=flag;
+   probe.appendChild(element);container.appendChild(probe);const width=element.offsetWidth;probe.remove();
+   if(width)widths.set(key,width);
+   return width;
+  },
+  clear(){widths.clear()},
+ };
+}
+/** The symbols a view of these spots can show. Parking and fishing pins are the selected spot's. */
+export function keySymbols(spots:Spot[],selected:Spot|null,weights:ScoreWeights):KeySymbols{
+ return {pins:!!selected&&!!(supportedPin(selected,'parking')||supportedPin(selected,'fishing')),unavailable:spots.some(s=>!availabilityFor(s).active),noScore:spots.some(s=>overall(s,weights)===null)};
+}
 export default function FishingMap(props:FishingMapProps){
  const initialView=useRef<MapState>({});
  const [config,setConfig]=useState<{browserKey:string|null}|null>(null);

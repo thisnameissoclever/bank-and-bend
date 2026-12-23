@@ -1,4 +1,5 @@
-import {stockingWindowLabel,type StockingEvent,type StockingReview} from './stocking.ts';
+import type {StockingEvent,StockingReview} from './stocking.ts';
+import {ASSUMED_MARKER,eventEnd,stockingAssumedPlans,stockingDelivery,stockingOfficeRows,stockingPlanCancelled} from './stocking-display.ts';
 
 export type StockingSize='catchable'|'young'|'unknown';
 export type StockingOptions={days:number;sizes:StockingSize[];species:string[];sort:string};
@@ -20,68 +21,109 @@ export function stockingSpecies(species:string):string{
  const value=species.trim().toLowerCase();
  return ['rainbow','brown','cutthroat','brook','tiger'].includes(value)?value+' trout':value;
 }
+/** True when the words beside a weight say it is per fish: "1.5 lb each", "1.5 lb apiece", "1.5 lb per fish", "1.5 lb/fish", "1.5 lb average", "1.5 lb avg", or "average weight 1.5 lb". */
+function markedPerFish(before:string,after:string):boolean{
+ if(/^\s*total/.test(after))return false;
+ return /^\s*(?:each|apiece|per fish|\/\s*fish|(?:average|avg)(?!\.?\s+(?:weight\s+)?(?:of\s+)?\d))\b/.test(after)||/\b(?:average|averaging|avg\.?)(?: weight)?(?: of| about)?:?\s*$/.test(before);
+}
+/**
+ * A stated weight per fish of 1 lb or more, such as "1 lbs", "1.5 lb", "2-pound", or "at least 1 lb".
+ * A figure over 20 lb is read as a total, not a fish, and a decimal such as "0.1 lb" is never read as "1 lb".
+ */
+function statedWeight(text:string):boolean{
+ // Text that mentions a total may give the weight of a whole load, so only a figure marked per fish counts there.
+ const hasTotal=/\btotal/.test(text);
+ for(const match of text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)[ -](?:lbs?|pounds?)\b\.?/g)){
+  const pounds=Number(match[1]);
+  if(pounds>=1&&pounds<=20&&(!hasTotal||markedPerFish(text.slice(0,match.index),text.slice(match.index+match[0].length))))return true;
+ }
+ return false;
+}
 // The size class comes from words in lifeStage and size. An event with none of them is 'unknown', which the default Catchable filter hides. See docs/DATA-MODEL.md#stocking.
 export function stockingSize(event:StockingEvent):StockingSize{
  const text=`${event.lifeStage??''} ${event.size??''}`.toLowerCase();
- if(/fry|fingerling|smolt|juvenile/.test(text))return 'young';
- if(/legal|catchable|jumbo|brood|adult|trophy/.test(text))return 'catchable';
+ if(/fry|fingerling|smolt|juvenile|put,? grow,? (and|&) take/.test(text))return 'young';
+ // A fish at 3 per pound or fewer (a third of a pound or more) is catchable, even when the record calls it a yearling.
+ if(event.fishPerPound&&event.fishPerPound<=3)return 'catchable';
+ if(/legal|catchable|jumbo|brood|adult|trophy|\bone-pound\b/.test(text)||statedWeight(text))return 'catchable';
  if(/yearling/.test(text))return 'young';
  return 'unknown';
 }
 function matchesEvent(event:StockingEvent,options:StockingOptions):boolean{
  return (!options.sizes.length||options.sizes.includes(stockingSize(event)))&&(!options.species.length||options.species.includes(stockingSpecies(event.species)));
 }
+/** Days since a confirmed window's last day. A window that has started and not ended counts as today, as in the panel. */
 function confirmedAge(event:StockingEvent,today:string):number|null{
- const startAge=stockingDaysAgo(event.date,today);
- if(startAge===null||!event.through||event.through===event.date)return startAge;
- if(event.through<event.date)return null;
- return stockingDaysAgo(event.through,today);
+ if(stockingDaysAgo(event.date,today)===null||eventEnd(event)<event.date)return null;
+ return stockingDaysAgo(eventEnd(event),today)??0;
 }
+
 
 /** A historical delivery alone never qualifies a discontinued stocking program. */
 export function activelyStocked(review:StockingReview|undefined,today:string):boolean{
  if(!review||review.status==='discontinued')return false;
+ if(stockingAssumedPlans(review,today).some(plan=>{const days=stockingDaysAgo(eventEnd(plan),today);return days!==null&&days<=365;}))return true;
  return review.events.some(event=>{
   if(event.quantity===0)return false;
   if(event.status==='confirmed'){const days=confirmedAge(event,today);return days!==null&&days<=365;}
-  return (event.through??event.date)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
+  return !stockingPlanCancelled(event.notes)&&eventEnd(event)>=today&&event.date<=`${Number(today.slice(0,4))+1}${today.slice(4)}`;
  });
 }
-export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string){
+export function stockingSummary(review:StockingReview|undefined,options:StockingOptions,today:string,state?:string){
  const events=(review?.events??[]).filter(e=>e.quantity!==0&&matchesEvent(e,options));
- const confirmed=events.filter(event=>event.status==='confirmed')
+ // Passed plans are judged against every record, so a size or species filter never turns a covered plan into a delivery.
+ const assumedPlans=new Set(review?stockingAssumedPlans(review,today):[]);
+ // As in the panel, a passed plan ranks by its first day, so a recorded delivery on or after that day comes ahead of it.
+ const rank=(event:StockingEvent)=>event.status==='scheduled'?event.date:eventEnd(event);
+ const ranked=events.filter(event=>event.status==='confirmed'||assumedPlans.has(event))
   .flatMap(event=>{
-   const age=confirmedAge(event,today);
+   const age=event.status==='confirmed'?confirmedAge(event,today):stockingDaysAgo(eventEnd(event),today);
    return age===null?[]:[{event,age}];
   })
-  .sort((a,b)=>a.age-b.age||b.event.date.localeCompare(a.event.date));
+  .sort((a,b)=>rank(b.event).localeCompare(rank(a.event))||Number(a.event.status==='scheduled')-Number(b.event.status==='scheduled')
+   ||a.age-b.age||b.event.date.localeCompare(a.event.date));
+ // With a day filter, only a delivery inside it leads, so the card never shows one older than the filter.
+ const start=options.days?ranked.findIndex(({age})=>age<=options.days):0;
+ const deliveries=start<0?[]:ranked.slice(start);
  // A month-only delivery and an exact delivery on its first possible day are distinct records.
- const first=confirmed[0]?.event;
- const date=first?.date??null;
- const sameWindow=(e:StockingEvent)=>e.date===date&&e.datePrecision===first?.datePrecision
-  &&(e.through??e.date)===(first?.through??first?.date);
- const latest=confirmed.filter(({event})=>sameWindow(event)).map(({event})=>event);
- const plans=events.filter(e=>e.status==='scheduled'&&(e.through??e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
- const imprecise=first?.datePrecision==='month'||(first?.through&&first.through!==first.date);
- const days=imprecise?null:confirmed[0]?.age??null;
- const hasDelivery=confirmed.some(({age})=>age<=(options.days||365));
+ const first=deliveries[0]?.event;
+ const assumed=first?.status==='scheduled';
+ const inWindow=(e:StockingEvent,reference:StockingEvent)=>e.status===reference.status&&e.date===reference.date&&e.datePrecision===reference.datePrecision
+  &&eventEnd(e)===eventEnd(reference);
+ const sameWindow=(e:StockingEvent)=>!!first&&inWindow(e,first);
+ const latest=deliveries.filter(({event,age})=>sameWindow(event)&&(!options.days||age<=options.days)).map(({event})=>event);
+ const plans=events.filter(e=>e.status==='scheduled'&&!stockingPlanCancelled(e.notes)&&eventEnd(e)>=today).sort((a,b)=>a.date.localeCompare(b.date));
+ // The latest delivery's dates, age and rows, built as the panel builds its headline.
+ const windowEvents=(reference:StockingEvent)=> (review?.events??[]).filter(e=>e.quantity!==0&&inWindow(e,reference)&&
+  (e.status==='confirmed'||assumedPlans.has(e)||eventEnd(e)>=today&&!stockingPlanCancelled(e.notes)));
+ const delivery=first?stockingDelivery(latest,today,assumed,state,windowEvents(first)):null;
+ const previous=deliveries.find(({event})=>!sameWindow(event))?.event??null;
+ const previousRows=previous?stockingOfficeRows(deliveries.map(({event})=>event).filter(e=>inWindow(e,previous)),windowEvents(previous),state):null;
+ const nextRows=plans[0]?stockingOfficeRows(plans.filter(e=>inWindow(e,plans[0])),windowEvents(plans[0]),state):null;
+ const hasDelivery=ranked.some(({age})=>age<=(options.days||365));
  const qualifies=activelyStocked(review,today)&&(hasDelivery||(options.days===0&&plans.length>0));
- return {date,days,latest,plans,previous:confirmed.find(({event})=>!sameWindow(event))?.event??null,qualifies};
+ return {delivery,latest,assumed,plans,previous,previousRows,nextRows,qualifies};
 }
-export function stockingRecency({days,latest}:ReturnType<typeof stockingSummary>):string{
- const window=latest[0]&&stockingWindowLabel(latest[0]);
- return window||(days===null?'No confirmed date':days===0?'Today':days===1?'1 day ago':`${days} days ago`);
+export function stockingRecency({delivery}:ReturnType<typeof stockingSummary>):string{
+ return delivery?.ageText??'No confirmed date';
+}
+/** An age short enough for a map flag: "11d", "8mo", "2y", "10-14d". */
+const shortAge=(age:string)=>age.replace(/^this month$/,'this mo').replace(/^this month to (?:last month|(\d+) months ago)$/,(_,n)=>`0-${n??1}mo`)
+ .replace(/^this month to (\d+) years ago$/,'0mo-$1y')
+ .replace(/^last month\b/,'1mo').replace(/^Today to /,'0 to ').replace(/ ago$/,'').replace(/ days?\b/g,'d').replace(/ months?\b/g,'mo').replace(/ years?\b/g,'y').replace(/ to /g,'-');
+/** What a map marker shows: the flag, the words that end its title, and whether the delivery is an assumed one. */
+export function stockingMarker(review:StockingReview|undefined,options:StockingOptions,today:string){
+ const s=stockingSummary(review,options,today);
+ return {flag:s.delivery?shortAge(s.delivery.ageText):'Planned',label:stockingRecency(s)+(s.assumed?' \u00b7 '+ASSUMED_MARKER:''),assumed:s.assumed};
 }
 export function stockingFlag(review:StockingReview|undefined,options:StockingOptions,today:string):string{
- const s=stockingSummary(review,options,today);
- const window=s.latest[0]&&stockingWindowLabel(s.latest[0],true);
- return window||(s.days===null?'Planned':s.days===0?'Today':`${s.days}d`);
+ return stockingMarker(review,options,today).flag;
 }
 export function stockingFilterCount(options:StockingOptions):number{return Number(options.days>0)+Number(options.sizes.length>0)+Number(options.species.length>0);}
 export function recentStockingFirst<T extends {name:string;stocking?:StockingReview}>(spots:T[],options:StockingOptions,today:string):T[]{
  return spots.map(spot=>{
   const [delivery]=stockingSummary(spot.stocking,options,today).latest;
-  const lastPossibleDate=delivery?.through||delivery?.date||'';
+  const lastPossibleDate=delivery?eventEnd(delivery):'';
   return {spot,lastPossibleDate};
  }).sort((a,b)=>b.lastPossibleDate.localeCompare(a.lastPossibleDate)||a.spot.name.localeCompare(b.spot.name)).map(({spot})=>spot);
 }
