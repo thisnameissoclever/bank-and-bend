@@ -53,6 +53,12 @@ The server uses the verified Auth ID to check the migration link and remove the 
 
 Before deploying, apply the profile schema, confirm the server database role has the required access, and test deletion with synthetic accounts in an isolated database. When comment or photo storage is added, include it in the deletion process and verify cleanup before publishing those features.
 
+### Sign-in maintenance
+
+Renew the [Apple web client secret](https://supabase.com/docs/guides/auth/social-sign-in/auth-apple) before **June 16, 2027 at 23:08 UTC**. Generate a replacement with the protected Sign in with Apple key and the website Services ID. Update the Apple provider in Supabase, keeping the Services ID first and the iPhone bundle ID second. Confirm that the website returns from Apple to the correct account and record the new expiry here. A redirect to Apple alone tests only the start of sign-in.
+
+The sender is `noreply@auth.bankandbend.com`. Supabase limits authentication mail to 30 messages per hour. The current Resend plan shares 100 emails a day and 3,000 a month across all domains. If users stop getting links, check both limits and the [Resend delivery errors](https://resend.com/docs/api-reference/errors) before requesting more emails. Confirm delivery with a test account and follow the link in the browser that requested it. See [[0006-accounts-sign-in-and-onboarding]](adr/0006-accounts-sign-in-and-onboarding.md) for the approved scope.
+
 ## Environment
 
 `SUPABASE_DATABASE_URL` connects the server to PostgreSQL. `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are intentionally public client configuration. Never put a secret or service-role key in either variable. Use the transaction pooler with prepared statements disabled and verified TLS for server PostgreSQL connections. The public Supabase CA in lib/database-ca.ts is scoped to this client, with certificate-chain and hostname validation enabled. `AVAILABILITY_EDITOR_ID` selects the resolved owner identity. `GOOGLE_MAPS_BROWSER_KEY` is a domain-restricted browser API key served at runtime.
