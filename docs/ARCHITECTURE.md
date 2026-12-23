@@ -2,7 +2,7 @@
 title: Application architecture
 type: reference
 created: 2026-11-02
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - code: lib/auth
   - code: lib/database.ts
