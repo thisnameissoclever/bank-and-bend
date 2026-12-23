@@ -518,7 +518,10 @@ test('wrapping keeps a date, a weight, and "on" with the word after them',()=>{
  assert.equal(stockingWrapText('20 kokanee on May 18, 2026, 1 lb'),'20 kokanee on\u00a0May\u00a018,\u00a02026, 1\u00a0lb');
 });
 test('a planned size stored on a confirmed delivery reads as the scheduled size',()=>{
- assert.equal(stockingSizeWords('legal-size, as scheduled'),'legal-size');
+ assert.equal(stockingSizeWords('legal-size, as scheduled'),'legal-size, as scheduled');
+ const w=head(stockingDisplay(review([event({size:'legal-size, as scheduled'})]),'2026-12-21'));
+ assert.equal(w.rows[0].detail,'legal-size, as scheduled');
+ assert.equal(w.rows[0].sizeClass,'catchable');
 });
 
 test('a range of months that reaches the current month never reads "0 to"',()=>{

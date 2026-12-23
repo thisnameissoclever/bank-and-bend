@@ -142,12 +142,11 @@ export const SIZE_NOT_STATED='size not stated';
  * Size fields that hold a research note instead of a size.
  * "Size not stated in the weekly table" and "Hatchery trout; delivery count not specified in the report" become "size not stated".
  * "trophy, separate schedule row" keeps its size word: "trophy".
- * A delivery report with no size stores the planned one: "legal-size, as scheduled" reads "legal-size".
  */
 export function stockingSizeWords(raw:string):string{
  const text=raw.trim();
  if(/\bnot (stated|specified)\b/i.test(text))return SIZE_NOT_STATED;
- return text.replace(/,\s*(separate schedule row|as scheduled)$/i,'');
+ return text.replace(/,\s*separate schedule row$/i,'');
 }
 
 /**
