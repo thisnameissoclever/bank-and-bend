@@ -35,8 +35,6 @@ The [April 23 Oregon report](https://www.oregonfishreports.com/fish_reports/2372
 
 Comparing [Oregon’s trout schedules](https://myodfw.com/fishing/species/trout/stocking-schedule) with the saved weeks recovered 90 earlier schedule entries. Six of those entries and an existing plan at Loren’s Pond match confirmed deliveries. The history shows each delivery once and keeps the planned count in its notes. Four future weeks now show both schedule entries in the notes, with no combined count. At Timothy Lake, May 3, 10, and 24 have single-office totals. The May 17 and 31 plans have additional entries without a named office. The entries may cover overlapping batches, so the combined quantities remain unknown.
 
-On December 23, we stored the individual office and size counts for those six 2027 weeks at Henry Hagg Lake, Trojan Pond, Sheridan Pond, and Timothy Lake. All 10 accesses retain the original notes, source citations, and schedule dates. ODFW leaves the office blank on some rows, and each week's combined count remains unknown. [December 14 stocking audit](../../data/stocking-refresh-2026-12-14.json)
-
 The [Washington release records](https://data.wa.gov/resource/6fex-3r7d.json) show 49,921 kokanee at Lake Merwin on December 8. Four summaries now reflect the existing record. Two identical May 5 rows for Klineline Pond leave its total unresolved. Releases identified only by river cannot establish delivery at a particular bank. Some private operators’ pages refused access. The comparison found no additional December delivery at an existing access.
 
 ## Starting inventory
