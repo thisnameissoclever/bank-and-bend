@@ -10,6 +10,7 @@ import {preferenceWriteSql} from '../lib/preference-storage.ts';
 import {RETIRE_SPECIES_PREFERENCES} from '../lib/retired-score-storage.ts';
 import {WEIGHTS,clearedFilters} from '../lib/model.ts';
 import {safeReturnPath} from '../lib/auth/return-path.ts';
+import {createAccountProfileStore} from '../lib/account-profile.ts';
 
 async function database(){
  const pg=new PGlite();
@@ -86,7 +87,7 @@ test('PostgreSQL availability writes retain audit history and roll back together
 test('new tables deny direct public reads unless the server role is used',async()=>{
  const {pg}=await database();try{
  const grants=await pg.query<{tablename:string;anon_read:boolean;authenticated_read:boolean}>("SELECT tablename,has_table_privilege('anon','public.'||tablename,'SELECT') AS anon_read,has_table_privilege('authenticated','public.'||tablename,'SELECT') AS authenticated_read FROM pg_tables WHERE schemaname='public'");
- assert.equal(grants.rows.length,6);
+ assert.equal(grants.rows.length,7);
  assert.ok(grants.rows.every(row=>!row.anon_read&&!row.authenticated_read));
  await pg.exec('CREATE ROLE anonymous');
  await pg.exec('GRANT USAGE ON SCHEMA public TO anonymous; GRANT SELECT ON ALL TABLES IN SCHEMA public TO anonymous;');
@@ -94,6 +95,36 @@ test('new tables deny direct public reads unless the server role is used',async(
  await pg.exec('SET ROLE anonymous');
  assert.equal((await pg.query('SELECT * FROM preferences')).rows.length,0);
  await pg.exec('RESET ROLE');
+ }finally{await pg.close();}
+});
+test('PostgreSQL account profiles enforce unique public names and isolate users',async()=>{
+ const {db,pg}=await database();try{
+ await pg.exec(readFileSync(new URL('../db/001-initial.sql',import.meta.url),'utf8'));
+ const store=createAccountProfileStore(db,()=> 'amber river pine');
+ assert.deepEqual(await store.update('first','  River   Walker  '),{username:'River Walker'});
+ assert.deepEqual(await store.getOrCreate('first'),{username:'River Walker'});
+ assert.deepEqual(await store.update('second','river walker'),{conflict:true});
+ assert.deepEqual(await store.update('second','Lake Friend'),{username:'Lake Friend'});
+ assert.deepEqual(await store.update('second','RIVER WALKER'),{conflict:true});
+ assert.deepEqual(await store.getOrCreate('second'),{username:'Lake Friend'});
+ await assert.rejects(store.update('second','name@example.com'),/Invalid username/);
+ assert.deepEqual(await store.getOrCreate('second'),{username:'Lake Friend'});
+ await assert.rejects(pg.query('INSERT INTO account_profiles VALUES($1,$2)',['third','river walker']));
+ await assert.rejects(pg.query('INSERT INTO account_profiles VALUES($1,$2)',['third',' email@example.com']));
+ }finally{await pg.close();}
+});
+test('PostgreSQL account profiles handle concurrent creation and generated collisions',async()=>{
+ const {db,pg}=await database();try{
+ await createAccountProfileStore(db).update('reserved','amber river pine');
+ let index=0;
+ const generated=['amber river pine','blue lake oak','green creek fern','gold shore moss'];
+ const store=createAccountProfileStore(db,()=>generated[index++]??'willow brook dawn');
+ const [one,same,other]=await Promise.all([store.getOrCreate('one'),store.getOrCreate('one'),store.getOrCreate('other')]);
+ assert.deepEqual(one,same);
+ assert.notEqual(one.username.toLowerCase(),other.username.toLowerCase());
+ assert.deepEqual(Object.keys(one),['username']);
+ assert.deepEqual(Object.keys(other),['username']);
+ assert.equal((await pg.query('SELECT * FROM account_profiles WHERE user_id=$1',['one'])).rows.length,1);
  }finally{await pg.close();}
 });
 test('sign-in return paths reject external and recursive destinations',()=>{
