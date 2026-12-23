@@ -1,5 +1,5 @@
 {
-  "computedAt": "2026-12-22T18:02:01.326Z",
+  "computedAt": "2026-12-23T02:24:41.070Z",
   "excludedSurveys": [
     {
       "name": "CLARK_COUNTY_2009_PSLC_BARE_EARTH_WASHINGTON_STATEPLANE_FEET",
@@ -1162,6 +1162,30 @@
         "validThrough": "2026-12-29",
         "fetchedAt": "2026-12-22T18:02:01.326Z"
       }
+    },
+    "chehalisPorter": {
+      "name": "Chehalis at Porter",
+      "stations": {
+        "usgs": "12031000",
+        "nwps": "CRPW1"
+      },
+      "toNavd88": 0,
+      "datumSource": "USGS lists the gauge zero as 0 feet NAVD88.",
+      "low": {
+        "stage": 30.48,
+        "date": "2026-09-02",
+        "note": "Lowest daily mean stage since September 1, 2026"
+      },
+      "reading": {
+        "observedStage": 43.82,
+        "observedAt": "2026-12-22T03:30:00.000Z",
+        "forecastStage": 44.93,
+        "forecastThrough": "2026-12-29",
+        "highestStage": 44.93,
+        "height": 44.93,
+        "validThrough": "2026-12-29",
+        "fetchedAt": "2026-12-22T20:59:49.988Z"
+      }
     }
   },
   "spots": [
@@ -1197,7 +1221,7 @@
         "required": 2,
         "waterFrom": "Mayfield Lake",
         "detail": "Ground 431.1 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -1233,7 +1257,7 @@
         "required": 2,
         "waterFrom": "Mayfield Lake",
         "detail": "Ground 430.8 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -1269,7 +1293,7 @@
         "required": 2,
         "waterFrom": "Mayfield Lake",
         "detail": "Ground 429.5 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -1307,7 +1331,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 224.9 plus the 4.8-foot rise at Cowlitz below Mayfield Dam",
         "detail": "Ground 232.7 feet in the 2017 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1346,7 +1370,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 161.0 plus the 4.8-foot rise at Cowlitz below Mayfield Dam",
         "detail": "Ground 164.8 feet in the 2017 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1385,7 +1409,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 110.5 plus the 4.8-foot rise at Cowlitz below Mayfield Dam",
         "detail": "Ground 119.2 feet in the 2017 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1424,7 +1448,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 95.5 plus the 4.8-foot rise at Cowlitz below Mayfield Dam",
         "detail": "Ground 103.6 feet in the 2017 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1463,7 +1487,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 71.4 plus the 4.8-foot rise at Cowlitz below Mayfield Dam",
         "detail": "Ground 79.9 feet in the 2017 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1521,7 +1545,7 @@
         "required": 2,
         "waterFrom": "lidar water surface 34.7 plus the 4.7-foot rise at Cowlitz at Castle Rock",
         "detail": "Ground 41.5 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1573,7 +1597,7 @@
         "required": 2,
         "waterFrom": "Cowlitz at Dike Road",
         "detail": "Ground 35.2 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1644,7 +1668,7 @@
         "required": 2,
         "waterFrom": "Cowlitz at Kelso",
         "detail": "Ground 15.8 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1691,7 +1715,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 443.2 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 447.3 feet in the 2014 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1765,7 +1789,7 @@
         "required": 3,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 13.9 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1839,7 +1863,7 @@
         "required": 3,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 14.3 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1910,7 +1934,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 17.9 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 26.6 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -1965,7 +1989,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 34.9 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 41.5 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2020,7 +2044,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 40.4 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 47.7 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2094,7 +2118,7 @@
         "required": 2,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 16.4 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2157,7 +2181,7 @@
         "required": 2,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 15.3 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2220,7 +2244,7 @@
         "required": 2,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 15.3 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2283,7 +2307,7 @@
         "required": 2,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 16.4 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2346,7 +2370,7 @@
         "required": 2,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 16.8 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2433,7 +2457,7 @@
         "required": 2,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 16.6 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2504,7 +2528,7 @@
         "required": 2,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 18.5 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2591,7 +2615,7 @@
         "required": 2,
         "waterFrom": "Columbia at Kalama",
         "detail": "Ground 18.9 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2662,7 +2686,7 @@
         "required": 2,
         "waterFrom": "Columbia at Longview",
         "detail": "Ground 16.0 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2741,7 +2765,7 @@
         "required": 2,
         "waterFrom": "Columbia at Longview",
         "detail": "Ground 16.8 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2813,7 +2837,7 @@
         "required": 3,
         "waterFrom": "Columbia at Wauna",
         "detail": "Shore end 13.5 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2876,7 +2900,7 @@
         "required": 2,
         "waterFrom": "Columbia at Wauna",
         "detail": "Ground 17.0 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -2955,7 +2979,7 @@
         "required": 2,
         "waterFrom": "Columbia at Wauna",
         "detail": "Ground 15.2 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3034,7 +3058,7 @@
         "required": 2,
         "waterFrom": "Columbia at Wauna",
         "detail": "Ground 14.4 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3113,7 +3137,7 @@
         "required": 2,
         "waterFrom": "Columbia at Wauna",
         "detail": "Ground 13.7 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3192,7 +3216,7 @@
         "required": 2,
         "waterFrom": "Columbia at Wauna",
         "detail": "Ground 14.1 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3271,7 +3295,7 @@
         "required": 2,
         "waterFrom": "Columbia at Wauna",
         "detail": "Ground 19.1 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3341,7 +3365,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 50.1 plus the 4.0-foot rise at Elochoman above Cathlamet",
         "detail": "Ground 57.7 feet in the 2025 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3409,7 +3433,7 @@
         "required": 2,
         "waterFrom": "Grays at the covered bridge",
         "detail": "Ground 29.6 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3486,7 +3510,7 @@
         "required": 3,
         "waterFrom": "Columbia at Astoria with 0.5 feet for the reach",
         "detail": "Ground 11.7 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3533,7 +3557,7 @@
         "required": 3,
         "waterFrom": "Tillamook Bay at Garibaldi",
         "detail": "Ground 12.3 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3581,7 +3605,7 @@
         "required": 3,
         "waterFrom": "Columbia at Astoria",
         "detail": "Deck 15.7 feet in the 2009 Oregon lidar surface survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3653,7 +3677,7 @@
         "required": 3,
         "waterFrom": "Tillamook Bay at Garibaldi",
         "detail": "Shore end 16.0 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3700,7 +3724,7 @@
         "required": 3,
         "waterFrom": "Tillamook Bay at Garibaldi",
         "detail": "Nothing shows that people can reach the structure at high water.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3744,7 +3768,7 @@
         "required": 3,
         "waterFrom": "Tillamook Bay at Garibaldi",
         "detail": "Nothing shows that people can reach the structure at high water.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3815,7 +3839,7 @@
         "required": 2,
         "waterFrom": "Columbia at Vancouver",
         "detail": "Ground 22.7 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3886,7 +3910,7 @@
         "required": 2,
         "waterFrom": "Columbia at Vancouver",
         "detail": "Ground 14.9 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -3965,7 +3989,7 @@
         "required": 2,
         "waterFrom": "Columbia at Vancouver",
         "detail": "Ground 17.7 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4044,7 +4068,7 @@
         "required": 2,
         "waterFrom": "Columbia at Vancouver",
         "detail": "Ground 17.1 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4115,7 +4139,7 @@
         "required": 2,
         "waterFrom": "Columbia at Vancouver",
         "detail": "Ground 20.3 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4190,7 +4214,7 @@
         "required": 2,
         "waterFrom": "Willamette at Portland",
         "detail": "Shore end 13.3 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4256,7 +4280,7 @@
         "required": 2,
         "waterFrom": "Willamette at Portland",
         "detail": "Ground 16.9 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4363,7 +4387,7 @@
         "required": 2,
         "waterFrom": "Willamette at Portland",
         "detail": "Shore end 19.8 feet in the 2024 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4437,7 +4461,7 @@
         "required": 3,
         "waterFrom": "Columbia at Vancouver",
         "detail": "Ground 14.6 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4511,7 +4535,7 @@
         "required": 3,
         "waterFrom": "Columbia at Vancouver",
         "detail": "Ground 17.2 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4590,7 +4614,7 @@
         "required": 3,
         "waterFrom": "Columbia at Vancouver",
         "detail": "Ground 17.4 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4669,7 +4693,7 @@
         "required": 3,
         "waterFrom": "Columbia at Vancouver",
         "detail": "Ground 17.4 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4764,7 +4788,7 @@
         "required": 2,
         "waterFrom": "Willamette at Portland",
         "detail": "Ground 17.5 feet in the 2020 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4867,7 +4891,7 @@
         "required": 2,
         "waterFrom": "Willamette at Portland",
         "detail": "Ground 17.9 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -4962,7 +4986,7 @@
         "required": 2,
         "waterFrom": "Willamette at Portland",
         "detail": "Ground 17.2 feet in the 2014 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5023,7 +5047,7 @@
         "required": 2,
         "waterFrom": "Willamette at Portland",
         "detail": "Deck 23.6 feet in the 2014 Oregon lidar surface survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5121,7 +5145,7 @@
         "required": 2,
         "waterFrom": "Willamette at Portland",
         "detail": "Ground 17.0 feet in the 2019 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5200,7 +5224,7 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam",
         "detail": "Ground 18.7 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5303,7 +5327,7 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam",
         "detail": "Ground 19.4 feet in the 2024 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5399,7 +5423,7 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam",
         "detail": "Shore end 32.7 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5478,7 +5502,7 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam",
         "detail": "Ground 19.6 feet in the 2014 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5565,7 +5589,7 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam",
         "detail": "Ground 19.7 feet in the 2008 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5633,7 +5657,7 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam",
         "detail": "Ground 21.3 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5709,7 +5733,7 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam",
         "detail": "Ground 25.0 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5770,7 +5794,7 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam with 1 feet for the reach",
         "detail": "Ground 24.3 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5856,7 +5880,7 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam with 1 feet for the reach",
         "detail": "Ground 29.0 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -5951,7 +5975,7 @@
         "required": 3,
         "waterFrom": "the highest lidar water surface beside the bank",
         "detail": "Ground 33.1 feet in the 2022 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6011,7 +6035,7 @@
         "required": 3,
         "waterFrom": "the highest lidar water surface beside the bank",
         "detail": "Deck 33.8 feet in the 2018 Oregon lidar surface survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6106,7 +6130,7 @@
         "required": 2,
         "waterFrom": "Willamette below the falls at Oregon City",
         "detail": "Ground 19.8 feet in the 2020 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6189,7 +6213,7 @@
         "required": 2,
         "waterFrom": "Willamette below the falls at Oregon City",
         "detail": "Ground 22.3 feet in the 2019 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6268,7 +6292,7 @@
         "required": 2,
         "waterFrom": "Willamette below the falls at Oregon City",
         "detail": "Ground 20.9 feet in the 2020 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6347,7 +6371,7 @@
         "required": 2,
         "waterFrom": "Willamette below the falls at Oregon City",
         "detail": "Ground 22.3 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6426,7 +6450,7 @@
         "required": 2,
         "waterFrom": "Willamette below the falls at Oregon City",
         "detail": "Ground 22.2 feet in the 2014 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6505,7 +6529,7 @@
         "required": 2,
         "waterFrom": "Willamette below the falls at Oregon City",
         "detail": "Ground 21.0 feet in the 2019 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6600,7 +6624,7 @@
         "required": 2,
         "waterFrom": "Willamette below the falls at Oregon City",
         "detail": "Ground 24.4 feet in the 2024 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6695,7 +6719,7 @@
         "required": 2,
         "waterFrom": "Willamette below the falls at Oregon City",
         "detail": "Ground 22.2 feet in the 2014 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6786,7 +6810,7 @@
         "required": 3,
         "waterFrom": "Willamette below the falls at Oregon City",
         "detail": "Ground 15.8 feet in the 2014 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6882,7 +6906,7 @@
         "required": 3,
         "waterFrom": "Clackamas near Oregon City with -3.7 feet for the reach",
         "detail": "Ground 30.2 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -6959,7 +6983,7 @@
         "required": 2,
         "waterFrom": "Willamette at Canby Ferry",
         "detail": "Ground 72.8 feet in the 2017 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7045,7 +7069,7 @@
         "required": 2,
         "waterFrom": "Willamette at Canby Ferry with 0.5 feet for the reach",
         "detail": "Ground 74.1 feet in the 2007 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7133,7 +7157,7 @@
         "required": 2,
         "waterFrom": "Willamette at Newberg",
         "detail": "Ground 76.0 feet in the 2017 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7230,7 +7254,7 @@
         "required": 2,
         "waterFrom": "Willamette at Newberg",
         "detail": "Shore end 78.5 feet in the 2017 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7318,7 +7342,7 @@
         "required": 2,
         "waterFrom": "Willamette at Newberg",
         "detail": "Ground 76.6 feet in the 2014 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7383,7 +7407,7 @@
         "required": 2,
         "waterFrom": "Willamette at Newberg",
         "detail": "Shore end 75.2 feet in the 2007 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7450,7 +7474,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 93.7 plus the 11.6-foot rise at Willamette at Salem",
         "detail": "Ground 102.4 feet in the 2017 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7524,7 +7548,7 @@
         "required": 2,
         "waterFrom": "lidar water surface 114.5 plus the 11.6-foot rise at Willamette at Salem",
         "detail": "Ground 131.5 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7602,7 +7626,7 @@
         "required": 2,
         "waterFrom": "Willamette at Salem",
         "detail": "Shore end 135.4 feet in the 2023 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7683,7 +7707,7 @@
         "required": 3,
         "waterFrom": "Willamette at Salem",
         "detail": "Shore end 125.1 feet in the 2009 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7747,7 +7771,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 135.6 plus the 12.2-foot rise at Willamette at Albany",
         "detail": "Ground 150.8 feet in the 2017 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7811,7 +7835,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 156.5 plus the 12.2-foot rise at Willamette at Albany",
         "detail": "Ground 170.0 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7887,7 +7911,7 @@
         "required": 3,
         "waterFrom": "Tualatin at Farmington",
         "detail": "Ground 124.4 feet in the 2020 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -7980,7 +8004,7 @@
         "required": 2,
         "waterFrom": "Tualatin at Tualatin",
         "detail": "Shore end 115.5 feet in the 2007 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8065,7 +8089,7 @@
         "required": 2,
         "waterFrom": "Tualatin at Tualatin",
         "detail": "Shore end 119.3 feet in the 2014 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8135,7 +8159,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 102.7 plus the 5.6-foot rise at Tualatin at West Linn",
         "detail": "Ground 112.8 feet in the 2020 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8205,7 +8229,7 @@
         "required": 2,
         "waterFrom": "lidar water surface 92.1 plus the 5.6-foot rise at Tualatin at West Linn",
         "detail": "Ground 100.7 feet in the 2019 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8283,7 +8307,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 86.8 plus the 5.6-foot rise at Molalla near Canby",
         "detail": "Ground 95.5 feet in the 2024 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8361,7 +8385,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 74.7 plus the 5.6-foot rise at Molalla near Canby",
         "detail": "Ground 84.4 feet in the 2014 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8407,7 +8431,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 315.0 plus the 5.6-foot rise at Molalla near Canby",
         "detail": "Ground 325.2 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8526,7 +8550,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 31.9 plus the 6.0-foot rise at Sandy below the Bull Run River",
         "detail": "Ground 42.9 feet in the 2008 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8664,7 +8688,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 15.9 plus the 6.0-foot rise at Sandy below the Bull Run River",
         "detail": "Ground 29.3 feet in the 2008 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8805,7 +8829,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 16.0 plus the 6.0-foot rise at Sandy below the Bull Run River",
         "detail": "Ground 19.7 feet in the 2007 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8896,7 +8920,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 693.7 plus the 4.1-foot rise at Sandy near Marmot",
         "detail": "Ground 697.8 feet in the 2011 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -8967,7 +8991,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 982.0 plus the 4.1-foot rise at Sandy near Marmot",
         "detail": "Ground 989.5 feet in the 2008 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -9022,7 +9046,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 600.4 plus the 5.5-foot rise at Nehalem near Vernonia",
         "detail": "Ground 612.6 feet in the 2009 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -9076,7 +9100,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 606.6 plus the 5.1-foot rise at Rock Creek at Vernonia",
         "detail": "Ground 614.1 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -9130,7 +9154,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 440.6 plus the 4.1-foot rise at North Santiam at Mehama",
         "detail": "Ground 446.0 feet in the 2009 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -9176,7 +9200,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 390.2 plus the 4.0-foot rise at South Santiam at Waterloo",
         "detail": "Ground 397.9 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -9220,7 +9244,7 @@
         "required": 2,
         "waterFrom": "Foster Lake",
         "detail": "Ground 647.9 feet in the 2012 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -9264,7 +9288,7 @@
         "required": 2,
         "waterFrom": "Faraday Lake",
         "detail": "Ground 528.4 feet in the 2008 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -9308,7 +9332,7 @@
         "required": 2,
         "waterFrom": "Estacada Lake",
         "detail": "Ground 393.6 feet in the 2008 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -9384,7 +9408,7 @@
         "required": 2,
         "waterFrom": "Hagg Lake",
         "detail": "Ground 304.5 feet in the 2014 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-15"
       }
     },
@@ -9468,7 +9492,7 @@
         "required": 0,
         "waterFrom": "Hagg Lake",
         "detail": "An image from 2025-06 shows the structure usable with the water at 304.4 feet.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-15"
       }
     },
@@ -9516,7 +9540,7 @@
         "required": 2,
         "waterFrom": null,
         "detail": "No gauge, tide station, or comparable river gives the water level.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": null
       }
     },
@@ -9552,7 +9576,7 @@
         "required": 2,
         "waterFrom": "Lake Merwin",
         "detail": "Ground 246.0 feet in the 2023 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -9604,7 +9628,7 @@
         "required": 2,
         "waterFrom": "Yale Lake",
         "detail": "Ground 485.8 feet in the 2023 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -9677,7 +9701,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 33.0 plus the 5.5-foot rise at Lewis at Ariel",
         "detail": "Ground 49.2 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -9750,7 +9774,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 35.0 plus the 5.5-foot rise at Lewis at Ariel",
         "detail": "Ground 44.3 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -9823,7 +9847,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 35.0 plus the 5.5-foot rise at Lewis at Ariel",
         "detail": "Ground 39.0 feet in the 2023 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -9896,7 +9920,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 34.7 plus the 5.5-foot rise at Lewis at Ariel",
         "detail": "Ground 43.3 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -9969,7 +9993,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 20.7 plus the 5.5-foot rise at Lewis at Ariel",
         "detail": "Ground 23.6 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10018,7 +10042,7 @@
         "required": 2,
         "waterFrom": "Lewis at Ariel",
         "detail": "Ground 61.7 feet in the 2023 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10089,7 +10113,7 @@
         "required": 3,
         "waterFrom": "Lewis at Woodland",
         "detail": "Ground 19.3 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10168,7 +10192,7 @@
         "required": 3,
         "waterFrom": "Lewis at Woodland",
         "detail": "Ground 16.5 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10236,7 +10260,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 8.1 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 17.2 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10304,7 +10328,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 7.9 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 18.4 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10372,7 +10396,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 7.9 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 16.9 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10434,7 +10458,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 17.6 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 26.8 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10496,7 +10520,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 39.4 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 49.5 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10558,7 +10582,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 44.3 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 47.2 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10620,7 +10644,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 45.4 plus the 5.6-foot rise at East Fork Lewis near Heisson",
         "detail": "Ground 59.1 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10699,7 +10723,7 @@
         "required": 2,
         "waterFrom": "lidar water surface 42.0 plus the 6.0-foot rise at Sandy below the Bull Run River",
         "detail": "Ground 52.2 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10770,7 +10794,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 24.0 plus the 6.0-foot rise at Sandy below the Bull Run River",
         "detail": "Ground 33.4 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10844,7 +10868,7 @@
         "required": 3,
         "waterFrom": "lidar water surface 14.0 plus the 6.0-foot rise at Sandy below the Bull Run River",
         "detail": "Ground 20.0 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10926,7 +10950,7 @@
         "required": 3,
         "waterFrom": "the highest lidar water surface beside the bank",
         "detail": "Ground 19.1 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -10988,7 +11012,7 @@
         "required": 3,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 85.0 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11050,7 +11074,7 @@
         "required": 3,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 84.2 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11101,7 +11125,7 @@
         "required": 3,
         "waterFrom": "the highest lidar water surface beside the bank",
         "detail": "Ground 86.5 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11155,7 +11179,7 @@
         "required": 3,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 88.6 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11210,7 +11234,7 @@
         "required": 3,
         "waterFrom": "Lake Celilo at The Dalles Dam",
         "detail": "Ground 166.7 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -11258,7 +11282,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 83.2 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11306,7 +11330,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 85.0 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11358,7 +11382,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 83.0 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11406,7 +11430,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 83.0 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11454,7 +11478,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 84.1 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11510,7 +11534,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 83.5 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11590,7 +11614,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 83.6 feet in the 2008 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11662,7 +11686,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 83.5 feet in the 2022 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11729,7 +11753,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 85.1 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11796,7 +11820,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 85.7 feet in the 2007 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11871,7 +11895,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 83.8 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11930,7 +11954,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 92.2 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -11989,7 +12013,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 82.9 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -12048,7 +12072,7 @@
         "required": 2,
         "waterFrom": "Bonneville pool at the dam with 0.7 feet for the reach",
         "detail": "Ground 83.1 feet in the 2019 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     },
@@ -12100,7 +12124,7 @@
         "required": 2,
         "waterFrom": "Lake Celilo at The Dalles Dam",
         "detail": "Ground 165.8 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -12176,7 +12200,7 @@
         "required": 2,
         "waterFrom": "Lake Celilo at The Dalles Dam",
         "detail": "Ground 166.5 feet in the 2014 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
       }
     },
@@ -12220,7 +12244,7 @@
         "required": 2,
         "waterFrom": "Skookumchuck below Bloody Run Creek",
         "detail": "Ground 328.9 feet in the 2017 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-01"
       }
     },
@@ -12247,7 +12271,7 @@
         "required": 3,
         "waterFrom": null,
         "detail": "No lidar survey gives the water surface beside the point.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": null
       }
     },
@@ -12342,7 +12366,769 @@
         "required": 2,
         "waterFrom": "Columbia below Bonneville Dam",
         "detail": "Ground 20.0 feet in the 2024 USGS 3DEP survey.",
-        "computedAt": "2026-12-22T18:02:01.326Z",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "chehalis-river-porter-bridge-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 46.93823,
+        "lng": -123.31542
+      },
+      "reach": "same",
+      "reachNote": "The Porter gauge sits right at the Porter Creek Road bridge.",
+      "water": [
+        {
+          "gauge": "chehalisPorter"
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "WA_6County_A24",
+          "year": 2025,
+          "height": 33.5,
+          "ringSpread": 0,
+          "lowestNearby": 33.5
+        }
+      ],
+      "result": {
+        "status": "unknown",
+        "ground": null,
+        "water": 44.93,
+        "margin": null,
+        "required": 2,
+        "waterFrom": "Chehalis at Porter",
+        "detail": "Every lidar survey shows water at the point.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "columbia-maryhill-state-park-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 45.68072,
+        "lng": -120.83015
+      },
+      "reach": "estimated",
+      "reachNote": "Upper Lake Celilo slopes above the flat The Dalles Dam ceiling (163.28 feet) under John Day Dam tailwater. No NWPS feed exists for John Day tailwater (JDAO3), so the highest lidar water surface beside the bank is included alongside lakeCelilo.",
+      "water": [
+        {
+          "gauge": "lakeCelilo"
+        },
+        {
+          "ownSurface": true
+        }
+      ],
+      "surveys": [
+        {
+          "source": "Oregon lidar",
+          "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
+          "year": 2010,
+          "height": 165.35,
+          "ringSpread": 4.82,
+          "lowestNearby": 161.68
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "WA_FEMAHQ_2018_D18",
+          "year": 2019,
+          "height": 165.93,
+          "ringSpread": 4.74,
+          "lowestNearby": 163.39
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n45x75_w121x00_or_wa_id_columbiariver_2010",
+          "year": 2010,
+          "height": 168.77,
+          "ringSpread": 6.82,
+          "lowestNearby": 161.67
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 165.35,
+        "water": 163.39,
+        "margin": 1.96,
+        "required": 3,
+        "waterFrom": "the highest lidar water surface beside the bank",
+        "detail": "Ground 165.4 feet in the 2010 Oregon lidar survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2027-01-19"
+      }
+    },
+    {
+      "id": "columbia-giles-french-park-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 45.702456,
+        "lng": -120.726898
+      },
+      "reach": "estimated",
+      "reachNote": "Upper Lake Celilo slopes above the flat The Dalles Dam ceiling (163.28 feet) under John Day Dam tailwater. No NWPS feed exists for John Day tailwater (JDAO3), so the highest lidar water surface beside the bank is included alongside lakeCelilo.",
+      "water": [
+        {
+          "gauge": "lakeCelilo"
+        },
+        {
+          "ownSurface": true
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "WA_FEMAHQ_2018_D18",
+          "year": 2019,
+          "height": 173.43,
+          "ringSpread": 6.04,
+          "lowestNearby": 164.7
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n45x75_w120x75_or_wa_id_columbiariver_2010",
+          "year": 2010,
+          "height": 174.86,
+          "ringSpread": 6.43,
+          "lowestNearby": 162.27
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "OR_NRCSUSGS_2019_D19",
+          "year": 2020,
+          "height": 175.43,
+          "ringSpread": 7.3,
+          "lowestNearby": 163.2
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "NORTH_CENTRAL_OREGON_2019_NRCS_USGS_LOT6D_N_OGIC_2011",
+          "year": 2019,
+          "height": 175.51,
+          "ringSpread": 8.68,
+          "lowestNearby": 163.2
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
+          "year": 2010,
+          "height": 176.84,
+          "ringSpread": 7.87,
+          "lowestNearby": 162.27
+        }
+      ],
+      "result": {
+        "status": "pass",
+        "ground": 173.43,
+        "water": 164.7,
+        "margin": 8.73,
+        "required": 3,
+        "waterFrom": "the highest lidar water surface beside the bank",
+        "detail": "Ground 173.4 feet in the 2019 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2027-01-19"
+      }
+    },
+    {
+      "id": "columbia-rufus-landing-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 45.69428,
+        "lng": -120.754904
+      },
+      "reach": "estimated",
+      "reachNote": "Upper Lake Celilo slopes above the flat The Dalles Dam ceiling (163.28 feet) under John Day Dam tailwater. No NWPS feed exists for John Day tailwater (JDAO3), so the highest lidar water surface beside the bank is included alongside lakeCelilo.",
+      "water": [
+        {
+          "gauge": "lakeCelilo"
+        },
+        {
+          "ownSurface": true
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "WA_FEMAHQ_2018_D18",
+          "year": 2019,
+          "height": 168.1,
+          "ringSpread": 1.9,
+          "lowestNearby": 164.7
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n45x75_w121x00_or_wa_id_columbiariver_2010",
+          "year": 2010,
+          "height": 168.16,
+          "ringSpread": 1.57,
+          "lowestNearby": 161.52
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
+          "year": 2010,
+          "height": 168.31,
+          "ringSpread": 2.1,
+          "lowestNearby": 161.53
+        }
+      ],
+      "result": {
+        "status": "pass",
+        "ground": 168.1,
+        "water": 164.7,
+        "margin": 3.4,
+        "required": 3,
+        "waterFrom": "the highest lidar water surface beside the bank",
+        "detail": "Ground 168.1 feet in the 2019 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2027-01-19"
+      }
+    },
+    {
+      "id": "necanicum-cartwright-park-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 45.981745,
+        "lng": -123.927465
+      },
+      "reach": "estimated",
+      "reachNote": "The tidal lower Necanicum has no gauge. Garibaldi and Astoria are the nearest tide stations south and north.",
+      "water": [
+        {
+          "gauge": "garibaldi"
+        },
+        {
+          "gauge": "astoria"
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n46x00_w124x00_or_northcoast_2009",
+          "year": 2009,
+          "height": 12.3,
+          "ringSpread": 1.97,
+          "lowestNearby": 4.95
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "OLC_NORTH_COAST_2009_BARE_EARTH_OGIC_HARN",
+          "year": 2009,
+          "height": 12.81,
+          "ringSpread": 1.17,
+          "lowestNearby": 4.99
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 12.3,
+        "water": 12.17,
+        "margin": 0.13,
+        "required": 3,
+        "waterFrom": "Columbia at Astoria",
+        "detail": "Ground 12.3 feet in the 2009 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "skipanon-second-street-park-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 46.16285,
+        "lng": -123.922053
+      },
+      "reach": "estimated",
+      "reachNote": "The tidal Skipanon River has no gauge. Astoria measures the adjacent Columbia estuary tide.",
+      "water": [
+        {
+          "gauge": "astoria"
+        }
+      ],
+      "surveys": [
+        {
+          "source": "Oregon lidar",
+          "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
+          "year": 2010,
+          "height": 9.71,
+          "ringSpread": 4.82,
+          "lowestNearby": 1.77
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n46x25_w124x00_or_northcoast_2009",
+          "year": 2009,
+          "height": 9.95,
+          "ringSpread": 4,
+          "lowestNearby": 3.53
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n46x25_w124x00_or_lowercolumbiariver_2005",
+          "year": 2005,
+          "height": 10.05,
+          "ringSpread": 6.36,
+          "lowestNearby": 0.23
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "OLC_NORTH_COAST_2009_BARE_EARTH_OGIC_HARN",
+          "year": 2009,
+          "height": 10.93,
+          "ringSpread": 4.62,
+          "lowestNearby": 3.56
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n46x25_w124x00_or_wa_columbiariver_2010",
+          "year": 2010,
+          "height": 11.07,
+          "ringSpread": 3.41,
+          "lowestNearby": 1.76
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "LOWER_COLUMBIA_2005_PSLC_BARE_EARTH_OGIC_HARN",
+          "year": 2005,
+          "height": 11.45,
+          "ringSpread": 4.93,
+          "lowestNearby": 0.52
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 9.71,
+        "water": 12.17,
+        "margin": -2.46,
+        "required": 3,
+        "waterFrom": "Columbia at Astoria",
+        "detail": "Ground 9.7 feet in the 2010 Oregon lidar survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "south-santiam-andrew-wiley-park-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 44.41387,
+        "lng": -122.67603
+      },
+      "reach": "estimated",
+      "reachNote": "The bank sits below Foster Dam, upstream of the Waterloo gauge.",
+      "water": [
+        {
+          "riseAt": [
+            "waterloo"
+          ]
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n44x50_w122x75_or_wilamettevalley_2009",
+          "year": 2009,
+          "height": 535.17,
+          "ringSpread": 3.81,
+          "lowestNearby": 529.33
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "OLC_WILLAMETTE_VALLEY_2009_BARE_EARTH_OGIC_HARN",
+          "year": 2009,
+          "height": 535.57,
+          "ringSpread": 3.62,
+          "lowestNearby": 529.12
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 535.17,
+        "water": 533.08,
+        "margin": 2.09,
+        "required": 3,
+        "waterFrom": "lidar water surface 529.1 plus the 4.0-foot rise at South Santiam at Waterloo",
+        "detail": "Ground 535.2 feet in the 2009 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "south-santiam-pleasant-valley-ramp-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 44.40059,
+        "lng": -122.73744
+      },
+      "reach": "estimated",
+      "reachNote": "The bank sits below Foster Dam, upstream of the Waterloo gauge.",
+      "water": [
+        {
+          "riseAt": [
+            "waterloo"
+          ]
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n44x50_w122x75_or_wilamettevalley_2009",
+          "year": 2009,
+          "height": 485.6,
+          "ringSpread": 2.89,
+          "lowestNearby": 485.07
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "OLC_WILLAMETTE_VALLEY_2009_BARE_EARTH_OGIC_HARN",
+          "year": 2009,
+          "height": 489.8,
+          "ringSpread": 8.92,
+          "lowestNearby": 485.36
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 485.6,
+        "water": 489.03,
+        "margin": -3.43,
+        "required": 3,
+        "waterFrom": "lidar water surface 485.1 plus the 4.0-foot rise at South Santiam at Waterloo",
+        "detail": "Ground 485.6 feet in the 2009 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "maryhill-pond-state-park-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 45.68112,
+        "lng": -120.83088
+      },
+      "reach": "estimated",
+      "reachNote": "The pond sits directly behind the Lake Celilo berm, 0.04 miles from the Columbia bank.",
+      "water": [
+        {
+          "gauge": "lakeCelilo"
+        },
+        {
+          "ownSurface": true
+        }
+      ],
+      "surveys": [
+        {
+          "source": "Oregon lidar",
+          "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
+          "year": 2010,
+          "height": 163.58,
+          "ringSpread": 4.32,
+          "lowestNearby": 161.92
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "WA_FEMAHQ_2018_D18",
+          "year": 2019,
+          "height": 164.08,
+          "ringSpread": 2.49,
+          "lowestNearby": 163.82
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n45x75_w121x00_or_wa_id_columbiariver_2010",
+          "year": 2010,
+          "height": 166.77,
+          "ringSpread": 4.53,
+          "lowestNearby": 161.92
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 163.58,
+        "water": 163.82,
+        "margin": -0.24,
+        "required": 3,
+        "waterFrom": "the highest lidar water surface beside the bank",
+        "detail": "Ground 163.6 feet in the 2010 Oregon lidar survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2027-01-19"
+      }
+    },
+    {
+      "id": "taylor-lake-wasco-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 45.641586,
+        "lng": -121.205734
+      },
+      "reach": "estimated",
+      "reachNote": "The lake sits beside the Bonneville pool along the Columbia River corridor.",
+      "water": [
+        {
+          "gauge": "bonnevillePool",
+          "adjust": 0.7
+        },
+        {
+          "gauge": "stevenson"
+        },
+        {
+          "gauge": "belowTheDalles"
+        },
+        {
+          "ownSurface": true
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n45x75_w121x25_or_wa_id_columbiariver_2010",
+          "year": 2010,
+          "height": 84.79,
+          "ringSpread": 3.28,
+          "lowestNearby": 83.61
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
+          "year": 2010,
+          "height": 85.4,
+          "ringSpread": 3.63,
+          "lowestNearby": 83.61
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "WA_FEMAHQ_2018_D18",
+          "year": 2019,
+          "height": 85.62,
+          "ringSpread": 2.69,
+          "lowestNearby": 84.57
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 84.79,
+        "water": 84.57,
+        "margin": 0.22,
+        "required": 3,
+        "waterFrom": "the highest lidar water surface beside the bank",
+        "detail": "Ground 84.8 feet in the 2010 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "vance-creek-inez-lake-park-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 46.99685,
+        "lng": -123.41618
+      },
+      "reach": "estimated",
+      "reachNote": "The gravel-pit pond sits in the Chehalis River floodplain near Elma, about 6.5 miles downstream of the Porter gauge.",
+      "water": [
+        {
+          "riseAt": [
+            "chehalisPorter"
+          ]
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "WA_6County_A24",
+          "year": 2025,
+          "height": 31.77,
+          "ringSpread": 3.08,
+          "lowestNearby": 26.53
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 31.77,
+        "water": 40.98,
+        "margin": -9.21,
+        "required": 3,
+        "waterFrom": "lidar water surface 26.5 plus the 14.5-foot rise at Chehalis at Porter",
+        "detail": "Ground 31.8 feet in the 2025 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "cullaby-lake-county-park-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 46.084689,
+        "lng": -123.907279
+      },
+      "reach": "estimated",
+      "reachNote": "Cullaby Lake drains through the Skipanon tide-gate system to the Columbia estuary measured at Astoria.",
+      "water": [
+        {
+          "gauge": "astoria"
+        },
+        {
+          "ownSurface": true
+        }
+      ],
+      "surveys": [
+        {
+          "source": "Oregon lidar",
+          "name": "LOWER_COLUMBIA_2005_PSLC_BARE_EARTH_OGIC_HARN",
+          "year": 2005,
+          "height": 11.12,
+          "ringSpread": 0.96,
+          "lowestNearby": 11.02
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n46x25_w124x00_or_lowercolumbiariver_2005",
+          "year": 2005,
+          "height": 11.53,
+          "ringSpread": 0.46,
+          "lowestNearby": 11
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n46x25_w124x00_or_northcoast_2009",
+          "year": 2009,
+          "height": 12.38,
+          "ringSpread": 0.46,
+          "lowestNearby": 12.23
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "OLC_NORTH_COAST_2009_BARE_EARTH_OGIC_HARN",
+          "year": 2009,
+          "height": 12.66,
+          "ringSpread": 0.63,
+          "lowestNearby": 12.21
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 12.38,
+        "water": 12.23,
+        "margin": 0.15,
+        "required": 3,
+        "waterFrom": "the highest lidar water surface beside the bank",
+        "detail": "Ground 12.4 feet in the 2009 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "cullaby-lake-carnahan-park-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 46.095226,
+        "lng": -123.906234
+      },
+      "reach": "estimated",
+      "reachNote": "Cullaby Lake drains through the Skipanon tide-gate system to the Columbia estuary measured at Astoria.",
+      "water": [
+        {
+          "gauge": "astoria"
+        },
+        {
+          "ownSurface": true
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n46x25_w124x00_or_lowercolumbiariver_2005",
+          "year": 2005,
+          "height": 17.31,
+          "ringSpread": 4.66,
+          "lowestNearby": 11.55
+        },
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n46x25_w124x00_or_northcoast_2009",
+          "year": 2009,
+          "height": 17.4,
+          "ringSpread": 3.61,
+          "lowestNearby": 12.18
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "LOWER_COLUMBIA_2005_PSLC_BARE_EARTH_OGIC_HARN",
+          "year": 2005,
+          "height": 19.1,
+          "ringSpread": 3.06,
+          "lowestNearby": 11.65
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "OLC_NORTH_COAST_2009_BARE_EARTH_OGIC_HARN",
+          "year": 2009,
+          "height": 19.12,
+          "ringSpread": 3.47,
+          "lowestNearby": 12.17
+        }
+      ],
+      "result": {
+        "status": "pass",
+        "ground": 17.4,
+        "water": 12.18,
+        "margin": 5.22,
+        "required": 3,
+        "waterFrom": "the highest lidar water surface beside the bank",
+        "detail": "Ground 17.4 feet in the 2009 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
+        "validThrough": "2026-12-29"
+      }
+    },
+    {
+      "id": "huddleston-pond-willamina-bank",
+      "surface": "ground",
+      "fishing": {
+        "lat": 45.078865,
+        "lng": -123.476377
+      },
+      "reach": "estimated",
+      "reachNote": "Huddleston Pond sits beside Willamina Creek and the South Yamhill confluence. Because USGS 14192500 has no 2026 continuous or daily readings and NWPS WLAO3 starts November 22, 2026, Salem tracks regional basin rise alongside the pond lidar water surface.",
+      "water": [
+        {
+          "riseAt": [
+            "salem"
+          ]
+        },
+        {
+          "ownSurface": true
+        }
+      ],
+      "surveys": [
+        {
+          "source": "USGS 3DEP",
+          "name": "ned19_n45x25_w123x50_or_yamhillriver_2010",
+          "year": 2010,
+          "height": 229.07,
+          "ringSpread": 0.13,
+          "lowestNearby": 228.74
+        },
+        {
+          "source": "Oregon lidar",
+          "name": "OLC_YAMBO_2010_BARE_EARTH_OGIC_HARN",
+          "year": 2010,
+          "height": 229.1,
+          "ringSpread": 0.19,
+          "lowestNearby": 228.77
+        }
+      ],
+      "result": {
+        "status": "short",
+        "ground": 229.07,
+        "water": 240.34,
+        "margin": -11.27,
+        "required": 3,
+        "waterFrom": "lidar water surface 228.7 plus the 11.6-foot rise at Willamette at Salem",
+        "detail": "Ground 229.1 feet in the 2010 USGS 3DEP survey.",
+        "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
       }
     }
@@ -12560,6 +13346,42 @@
     {
       "id": "rainbow-trout-farm-sandy",
       "reason": "The pay ponds are on a farm near 860 feet, and no river sets their level."
+    },
+    {
+      "id": "devils-lake-sandpoint-park-bank",
+      "reason": "The lake surface, near 12.6 feet, is above the highest tide expected through December 29, near 11.6 feet.",
+      "through": "2026-12-29"
+    },
+    {
+      "id": "american-lake-wdfw-south-bank",
+      "reason": "The lake stands near 234.0 feet in a closed glacial kettle basin with no river or tidal connection."
+    },
+    {
+      "id": "american-lake-park-north-bank",
+      "reason": "The lake stands near 234.0 feet in a closed glacial kettle basin with no river or tidal connection."
+    },
+    {
+      "id": "american-lake-harry-todd-pier",
+      "reason": "The lake stands near 234.0 feet in a closed glacial kettle basin with no river or tidal connection."
+    },
+    {
+      "id": "isabella-lake-wdfw-bank",
+      "reason": "The lake stands near 115.6 feet, well above Puget Sound and tidal water, draining via Mill Creek with no gauged river or tidal connection."
+    },
+    {
+      "id": "coffenbury-lake-north-ramp-bank",
+      "reason": "The coastal dune lake stands near 23.3 to 24.7 feet, above the highest tide expected at Astoria through December 29 (12.2 feet).",
+      "through": "2026-12-29"
+    },
+    {
+      "id": "coffenbury-lake-south-picnic-bank",
+      "reason": "The coastal dune lake stands near 22.9 to 24.7 feet, above the highest tide expected at Astoria through December 29 (12.2 feet).",
+      "through": "2026-12-29"
+    },
+    {
+      "id": "sunset-lake-clatsop-park-bank",
+      "reason": "The coastal dune lake stands near 24.8 to 25.2 feet, above the highest tide expected at Astoria through December 29 (12.2 feet).",
+      "through": "2026-12-29"
     }
   ]
 }

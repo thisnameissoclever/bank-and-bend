@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-10-28",
-  "scope": "Washington and Oregon bank access, expanded approximately ten miles beyond the previous mapped research envelope on November 15, 2026.",
+  "scope": "Washington and Oregon bank access, expanded approximately ten miles beyond the 487-location mapped research envelope on December 22, 2026 (following the November 15, 2026 ten-mile expansion and December 16 omissions review).",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -12754,6 +12754,1795 @@
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/637?f=pjson"
       ],
       "auditRegion": "wa-north"
+    },
+    {
+      "name": "American Lake · WDFW south launch shore",
+      "region": "Lakewood · Pierce County",
+      "status": "added",
+      "matchedSpotId": "american-lake-wdfw-south-bank",
+      "reason": "WDFW documents year-round public parking and over 400 feet of shoreline fishing north and east of the ramp, verified on centered aerial imagery.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+        "https://wdfw.wa.gov/places-to-go/alerts",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "American Lake · American Lake Park north shore",
+      "region": "Lakewood · Pierce County",
+      "status": "added",
+      "matchedSpotId": "american-lake-park-north-bank",
+      "reason": "City of Lakewood operates the paved day-use lot and waterfront park, and WDFW Shore Fishing Sites record 10010 documents over 300 feet of public shore and dock fishing.",
+      "sourceUrls": [
+        "https://cityoflakewood.us/american-lake-park/",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "American Lake · Harry Todd Park fishing pier",
+      "region": "Lakewood · Pierce County",
+      "status": "added",
+      "matchedSpotId": "american-lake-harry-todd-pier",
+      "reason": "City of Lakewood documents the renovated fishing pier and public park at 8928 N Thorne Ln SW, verified with parking and pier pins on centered imagery.",
+      "sourceUrls": [
+        "https://cityoflakewood.us/harry-todd-park/",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Lake Louise · 104th Street public access",
+      "region": "Lakewood · Pierce County",
+      "status": "added",
+      "matchedSpotId": "lake-louise-104th-street-bank",
+      "reason": "WDFW confirms a stocked trout fishery with limited shoreline access, while legal visitor parking and exact public bank boundaries at the residential street end are unconfirmed.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-louise",
+        "https://cityoflakewood.us/lakefrontstreetends/"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Alder Lake · Rocky Point Recreation Area bank",
+      "region": "Eatonville · Pierce County",
+      "status": "added",
+      "matchedSpotId": "alder-lake-rocky-point-bank",
+      "reason": "Added as a supported reservoir access; kept inactive December 22, 2026 during the December 20 through January 1 holiday closure pending January 2, 2027 high-water and reopening checks.",
+      "sourceUrls": [
+        "https://www.mytpu.org/community-environment-parks/parks-recreation/alder-lake-park/",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/alder-lake"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Alder Lake · Sunny Beach Point day-use bank",
+      "region": "Eatonville · Pierce County",
+      "status": "added",
+      "matchedSpotId": "alder-lake-sunny-beach-point-bank",
+      "reason": "Tacoma Power documents the nine-acre day-use park and parking off Highway 7 (open May 15 through September 15), verified on centered aerial imagery.",
+      "sourceUrls": [
+        "https://www.mytpu.org/community-environment-parks/parks-recreation/alder-lake-park/"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Nisqually River · Handicap Hole (6th Avenue) pier",
+      "region": "Olympia · Thurston County",
+      "status": "added",
+      "matchedSpotId": "nisqually-river-handicap-hole-pier",
+      "reason": "WDFW LocatorsWM facility 30583 documents year-round public parking, restroom, and ADA fishing pier off 6th Avenue SE, confirmed on centered imagery.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Isabella Lake · WDFW launch bank",
+      "region": "Shelton · Mason County",
+      "status": "added",
+      "matchedSpotId": "isabella-lake-wdfw-bank",
+      "reason": "WDFW LocatorsWM 30316 and Shore Fishing Sites 10268 confirm year-round public parking and limited shore fishing at the boat launch, verified on zoomed imagery.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake",
+        "https://wdfw.wa.gov/places-to-go/alerts",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Vance Creek Pond 2 (Lake Inez) · Vance Creek Park bank",
+      "region": "Elma · Grays Harbor County",
+      "status": "added",
+      "matchedSpotId": "vance-creek-inez-lake-park-bank",
+      "reason": "WDFW Lake Inez and Shore Fishing Sites 10693 and 10694 confirm year-round general-public shore access inside Vance Creek County Park, verified on centered aerial imagery. Deactivated December 22, 2026 after Chehalis floodplain high-water check failed at Porter.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/vance-creek-pond-2-inez-lake",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Vance Creek Pond 1 (Bowers Lake) · Vance Creek Park bank",
+      "region": "Elma · Grays Harbor County",
+      "status": "added",
+      "matchedSpotId": "vance-creek-bowers-lake-park-bank",
+      "reason": "WDFW Bowers Lake profile and shore-fishing inventory confirm paved park access for eligible anglers; marked unresolved and deactivated December 22, 2026 with fishing pin withheld after 2025 lidar showed flat pond water at the sampled edge and Chehalis floodplain high water.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/vance-creek-pond-1-bowers-lake",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Chehalis River · Porter Bridge WDFW bank",
+      "region": "Porter · Grays Harbor County",
+      "status": "added",
+      "matchedSpotId": "chehalis-river-porter-bridge-bank",
+      "reason": "WDFW water-access inventory confirms year-round public access, parking, and restrooms at Porter Bridge; deactivated December 22, 2026 after high-water check failed at Porter.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "https://wdfw.wa.gov/places-to-go/alerts"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Mineral Lake · WDFW public dock and west shore",
+      "region": "Mineral · Lewis County",
+      "status": "added",
+      "matchedSpotId": "mineral-lake-wdfw-public-dock",
+      "reason": "WDFW LocatorsWM 30302 and Shore Fishing Sites 10502 confirm public parking, an ADA fishing dock, and 150 feet of shore south of the ramp, verified on centered imagery.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/mineral-lake"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Mineral Lake · Lions Den Campground fishing docks",
+      "region": "Mineral · Lewis County",
+      "status": "added",
+      "matchedSpotId": "mineral-lake-lions-den-docks",
+      "reason": "Added as a paid-access seasonal spot; downgraded to unresolved and inactive December 22, 2026 with parking and fishing pins withheld pending direct operator confirmation of 2027 day-use dock rules and fees before the April 24 opener.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://www.minerallake.com/lodging.html"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Mineral Lake · Mineral Lake Resort fishing docks",
+      "region": "Mineral · Lewis County",
+      "status": "added",
+      "matchedSpotId": "mineral-lake-resort-docks",
+      "reason": "Added as a paid-access seasonal spot; downgraded to unresolved and inactive December 22, 2026 with parking and fishing pins withheld pending direct operator confirmation of 2027 day-use dock rules and fees before the April 24 opener.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://www.minerallake.com/lodging.html"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Columbia River · Maryhill State Park bank",
+      "region": "Maryhill · Klickitat County",
+      "status": "added",
+      "matchedSpotId": "columbia-maryhill-state-park-bank",
+      "reason": "Washington State Parks documents year-round day-use parking and fishing along the rocky Columbia River shoreline, verified on centered aerial imagery. Deactivated December 22, 2026 after upper Lake Celilo pool-slope check fell short of 3-foot clearance.",
+      "sourceUrls": [
+        "https://parks.wa.gov/find-parks/state-parks/maryhill-state-park",
+        "https://parks.wa.gov/about/news-announcements/alerts",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Maryhill Pond · Maryhill State Park bank",
+      "region": "Maryhill · Klickitat County",
+      "status": "added",
+      "matchedSpotId": "maryhill-pond-state-park-bank",
+      "reason": "Maryhill Pond sits directly inside year-round Maryhill State Park with paved day-use parking; deactivated December 22, 2026 after high-water check fell short of 3-foot clearance above surveyed pond water.",
+      "sourceUrls": [
+        "https://parks.wa.gov/find-parks/state-parks/maryhill-state-park",
+        "https://parks.wa.gov/about/news-announcements/alerts"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Harts Lake WDFW Access",
+      "region": "McKenna · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "WDFW access and Templin Road parking entrance fall beyond the maintained travel range.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Alder Lake Park main entrance (Tacoma Power)",
+      "region": "Eatonville · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Main Tacoma Power Alder Lake Park entrance falls beyond the maintained travel range; Rocky Point and Sunny Beach Point are closer and added.",
+      "sourceUrls": [
+        "https://www.mytpu.org/community-environment-parks/parks-recreation/alder-lake-park/"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Clear Lake, Ohop Lake, Rapjohn Lake, Tanwax Lake, and Silver Lake (Pierce)",
+      "region": "Eatonville · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Pierce County foothill lakes fall beyond the maintained travel range.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Florence Lake (Anderson Island) and Longbranch Ramp (Key Peninsula)",
+      "region": "Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Island ferry and Key Peninsula routes fall well beyond the maintained travel range.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Waughop Lake, Lake Steilacoom, and Spanaway Lake",
+      "region": "Lakewood and Spanaway · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Fall beyond the ten-mile outward expansion buffer around the prior catalog.",
+      "sourceUrls": [
+        "https://cityoflakewood.us/fort-steilacoom-park/",
+        "https://cityoflakewood.us/lakefrontstreetends/",
+        "https://tpchd.org/environment/surface-water/advisories/"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Lost Lake (Mason County)",
+      "region": "Shelton · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Falls beyond the maintained travel range.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Ward Creek, South Fork Willapa, Cases Pond, and Radar Hill Ponds",
+      "region": "Raymond and Naselle · Pacific County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Fall beyond the maintained travel range.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Takhlakh Lake and Council Lake",
+      "region": "Gifford Pinchot · Skamania County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "High Cascade lakes fall well beyond the maintained travel range.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Leidl, Leidl N, Stinson Flat, and Spring Creek (Klickitat)",
+      "region": "Goldendale · Klickitat County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Upper Klickitat accesses fall beyond the maintained travel range (and Leidl N has no public fishing facility).",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "The Wall (USACE Lake Celilo)",
+      "region": "Maryhill · Klickitat County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Actual USACE windsurfing and fishing site east of Maryhill lies beyond the ten-mile outward expansion buffer.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Wahkiacus (WDFW LocatorsWM OID 267)",
+      "region": "Klickitat County",
+      "status": "duplicate",
+      "matchedSpotId": "klickitat-horseshoe-bend-walk-in",
+      "reason": "Located beside klickitat-horseshoe-bend-walk-in; WDFW notes the old site washed away in a flood and has no fishing or boating facility.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Luhr's Landing, Boston Harbor, East Bay Marina, Puget Marina, Steilacoom Boat Launch, Sunnyside Beach Park, and Tolmie State Park",
+      "region": "South Puget Sound · Thurston and Pierce counties",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Saltwater Marine Area 13 boat ramps, marinas, and beaches outside Bank & Bend's freshwater bank-fishing scope.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/places-to-go/water-access-sites/luhrs-landing-1646",
+        "https://parks.wa.gov/find-parks/state-parks/tolmie-state-park"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "JBLM Russell Landing and Bill Madsen shores (American Lake)",
+      "region": "Lakewood · Pierce County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Restricted military installation shoreline closed to the general public.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Port of Chinook, Chinook County Park, and Fort Columbia State Park",
+      "region": "Chinook · Pacific County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Saltwater Baker Bay harbor facilities and coastal defense park lacking an established freshwater bank fishery.",
+      "sourceUrls": [
+        "https://parks.wa.gov/find-parks/state-parks/fort-columbia-state-park"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Willapa National Wildlife Refuge",
+      "region": "Pacific County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "USFWS prohibits fishing in all refuge freshwater streams, sloughs, and impoundments; only saltwater Willapa Bay is open under refuge rules, and WDFW closed Marine Area 2-1 on October 24, 2026.",
+      "sourceUrls": [
+        "https://www.fws.gov/locations/willapa-national-wildlife-refuge/fishing",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/marine-area-2-1-willapa-bay-close-all-recreational-fishing-2026-10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Bear River WDFW Access (OID 360)",
+      "region": "Pacific County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "WDFW's December 11 emergency rule reopens Bear River from Highway 101 to Lime Quarry Road, while WDFW OID 360 is WebReady=0 with no published directions or confirmed public parking and aerial imagery shows tidal marsh.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Old Naselle Bridge / Resort Hotel WDFW Access (OID 366)",
+      "region": "Naselle · Pacific County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "WDFW confirms year-round launch and Pacific County parking and December 11 emergency rules reopen the Naselle River, while centered imagery still shows no confirmed dry casting bank clear of the narrow ramp.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Old Highway 9 / Black River-Oakville WDFW Access",
+      "region": "Oakville · Grays Harbor County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Interior WDFW launch off Highway 12 sits on the closed Black River reach with unconfirmed non-ramp bank footing.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Chapman WDFW parcel (Lewis County)",
+      "region": "Lewis County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "WDFW LocatorsWM marks WebReady=0, Launch=0, no O&M performed, and removed from the agency website in April 2020.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Billy Frank Jr. Nisqually National Wildlife Refuge",
+      "region": "Nisqually Delta · Thurston County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Refuge freshwater interior is managed for wildlife viewing with fishing restricted to marine waters outside the boardwalk; public river bank fishing uses nearby WDFW Handicap Hole during the open Nisqually River season under WAC 220-312-040.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Butler, Duck Lake, and Greene (WDFW WebReady=0)",
+      "region": "Washington · interior envelope parcels",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unpublished internal WDFW LocatorsWM parcels (WebReady=0, Launch=0) lacking published public directions, confirmed legal parking, and safe bank routes.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-2026-12-22"
+    },
+    {
+      "name": "Second Street Park",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "skipanon-second-street-park-bank",
+      "reason": "Added as Skipanon River Second Street Park bank inside ODFW all-year hatchery Chinook and coho reach. Deactivated December 22, 2026 after expected Astoria tide exceeded mapped levee ground.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake State Park - H Marina",
+      "region": "Marion · 10-mile expansion band",
+      "status": "duplicate",
+      "matchedSpotId": "detroit-lake-state-park-dock",
+      "reason": "Consolidated into detroit-lake-state-park-dock (same campers-only OPRD park).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=65"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Alder Island Access",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Olallie Lake Resort",
+      "region": "Jefferson County · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Warrenton Marina Ramp",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: active commercial and recreational marina launch basin; use nearby Second Street Park on the Skipanon River.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Siletz Moorage",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake State Park - G Ramp",
+      "region": "Marion · 10-mile expansion band",
+      "status": "duplicate",
+      "matchedSpotId": "detroit-lake-state-park-dock",
+      "reason": "Consolidated into detroit-lake-state-park-dock (same campers-only OPRD park).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=65"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Andrew Wiley Park",
+      "region": "Linn · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "south-santiam-andrew-wiley-park-bank",
+      "reason": "Added as South Santiam River Andrew Wiley Park bank with explicit ODFW 1/4-mile Foster Dam marker warning. Deactivated December 22, 2026 after Waterloo rise check fell short of 3-foot clearance.",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Devils Lake State Park Boat Dock",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "devils-lake-west-campground-dock",
+      "reason": "Added as Devils Lake west-campground dock; marked unresolved and inactive December 22, 2026 (closed December 1 through May 1) with parking pin withheld because East Devils Lake State Park is the designated day-use area and non-camper west-campground parking is unconfirmed.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=155",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Piety Island Boat In Site",
+      "region": "Marion · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Boat-in-only island on Detroit Lake with no lawful year-round land route.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Mongold Low-Water Ramp",
+      "region": "Marion · 10-mile expansion band",
+      "status": "duplicate",
+      "matchedSpotId": "detroit-lake-mongold-day-use-bank",
+      "reason": "Consolidated into detroit-lake-mongold-day-use-bank (same OPRD day-use facility).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=63",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake State Park - G Dock",
+      "region": "Marion · 10-mile expansion band",
+      "status": "duplicate",
+      "matchedSpotId": "detroit-lake-state-park-dock",
+      "reason": "Consolidated into detroit-lake-state-park-dock (same campers-only OPRD park).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=65"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Billings Park",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "McKercher Park",
+      "region": "Linn · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "calapooia-mckercher-park-bank",
+      "reason": "Added as inactive Calapooia River McKercher County Park bank (closed Nov 1 to May 21 per ODFW stream rules; canopy hides pins).",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Rufus Landing",
+      "region": "Sherman · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "columbia-rufus-landing-bank",
+      "reason": "Added as Columbia River Rufus Landing bank with OHA Mid-Columbia resident-fish advisory.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Giles French Park",
+      "region": "Sherman · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "columbia-giles-french-park-bank",
+      "reason": "Added as Columbia River Giles French Park bank with OHA Mid-Columbia resident-fish advisory; OSMB locator sits 9.98 miles outside the baseline hull and verified casting bank sits 10.08 miles outside the hull, retained under docs/COVERAGE.md.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.shermancountyor.gov/279/Parks",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Cove Creek Campground",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake State Park - F Dock",
+      "region": "Marion · 10-mile expansion band",
+      "status": "duplicate",
+      "matchedSpotId": "detroit-lake-state-park-dock",
+      "reason": "Consolidated into detroit-lake-state-park-dock (same campers-only OPRD park).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=65"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Gedney Creek",
+      "region": "Linn · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "foster-reservoir-gedney-creek-bank",
+      "reason": "Added as Foster Reservoir Gedney Creek bank (inactive due to OSMB 11 percent storage low-water closure).",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Sunnyside Park",
+      "region": "Linn · 10-mile expansion band",
+      "status": "existing",
+      "matchedSpotId": "foster-reservoir-sunnyside-bank",
+      "reason": "Already mapped as foster-reservoir-sunnyside-bank.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Thistle Creek Upper Ramp",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Whitcomb Creek County Park",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Dory Launch",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: Pacific Ocean surf launch outside freshwater and estuary bank scope.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Rock Creek Reservoir CG",
+      "region": "Wasco · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "rock-creek-reservoir-wasco-bank",
+      "reason": "Added as Rock Creek Reservoir Mt. Hood day-use shore (inactive for winter snow and OSMB closure notice).",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/articles/easy-angling-central-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Coyote Rock RV Park and Marina",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Moonshine Park Ramp",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Jack Morgan Park",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Strome Park",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Pleasant Valley Boat Ramp",
+      "region": "Linn · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "south-santiam-pleasant-valley-ramp-bank",
+      "reason": "Added as South Santiam River Pleasant Valley ramp bank. Deactivated December 22, 2026 after Waterloo rise check exceeded mapped ramp bank.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Peoria Park",
+      "region": "Linn · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "willamette-peoria-park-bank",
+      "reason": "Added as Willamette River Peoria County Park bank; marked unresolved and deactivated December 22, 2026 with fishing pin withheld because the upland terrace sits 32 feet above the channel and lower ramp edges fall near or below estimated high water.",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Keeps Mill Campground",
+      "region": "Wasco · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "white-river-keeps-mill-campground-bank",
+      "reason": "Added as inactive general-area listing for White River Keeps Mill Campground.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/central-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "White River Crossing Rd",
+      "region": "Wasco · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "South Santiam River Confluence Access",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Edgewater County Marina",
+      "region": "Linn · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: RV resort and camper-only boat marina without documented public day-use bank fishing.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Warrenton Marina Pumpout",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: boat pumpout facility.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Devils Lake State Park East Tie Up",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "existing",
+      "matchedSpotId": "devils-lake-east-day-use-bank",
+      "reason": "Already mapped as devils-lake-east-day-use-bank.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=155",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Sportsmans Landing",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Biggs Junction",
+      "region": "Sherman · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: active railroad tracks and industrial grain facility with no lawful public parking or bank crossing; use nearby Rufus Landing or Giles French Park.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Upper Whitcomb Creek Park",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Sunnyside Marina",
+      "region": "Linn · 10-mile expansion band",
+      "status": "existing",
+      "matchedSpotId": "foster-reservoir-sunnyside-bank",
+      "reason": "Already represented by foster-reservoir-sunnyside-bank.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Green Peter Reservoir (Rumbaugh) Floating Restroom",
+      "region": "Linn · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Offshore floating restroom or vessel dump station with no bank access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Smith Lake County Park",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "smith-lake-clatsop-access-bank",
+      "reason": "Added as inactive general-area listing for Smith Lake (Clatsop) pending parking and bank confirmation; blank-zone ODFW SMITH LK trout rows excluded (stocking status no-record).",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "River Bend County Park",
+      "region": "Linn · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: South Fork Santiam River above Foster Dam has no legal retention season for any accepted Bank & Bend species under ODFW Willamette Zone rules.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Thistle Creek Lower Ramp",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Crabapple Lake Access",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "crabapple-lake-fort-stevens-bank",
+      "reason": "Added as inactive general-area listing for Crabapple Lake pending dry bank and parking confirmation.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=129",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Carnahan County Park",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "cullaby-lake-carnahan-park-bank",
+      "reason": "Added as distinct north-end Cullaby Lake county park access.",
+      "sourceUrls": [
+        "https://www.clatsopcounty.gov/561/Parks",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Cullaby Lake Park",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "cullaby-lake-county-park-bank",
+      "reason": "Added as Cullaby Lake County Park bank; OHA lifted autumn cyanobacteria notice Nov 24, 2026. Deactivated December 22, 2026 after 2009 USGS 3DEP check left 0.15 feet of clearance against required 3 feet.",
+      "sourceUrls": [
+        "https://www.clatsopcounty.gov/561/Parks",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Cartwright Park",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "necanicum-cartwright-park-bank",
+      "reason": "Added as distinct south Seaside Necanicum River bank 0.84 miles upstream of Quatat Park. Deactivated December 22, 2026 after expected Astoria tide fell short of 3-foot clearance.",
+      "sourceUrls": [
+        "https://www.cityofseaside.us/182/City-Parks",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Quatat Marine Park",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "existing",
+      "matchedSpotId": "necanicum-quatat-fishing-dock",
+      "reason": "Already mapped as necanicum-quatat-fishing-dock.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Sunset Beach Park",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "sunset-lake-clatsop-park-bank",
+      "reason": "Added as Sunset Lake (Clatsop) Sunset Beach Park bank with ODFW stocking schedule.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "West Mooring Basin Dock",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: commercial and charter moorage basin; Port of Astoria docks serve boat traffic.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake State Park - D Ramp",
+      "region": "Marion · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "detroit-lake-state-park-dock",
+      "reason": "Added as paid-stay Detroit Lake State Recreation Area fishing dock (inactive during 7 percent drawdown).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=65",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Hoover Campground",
+      "region": "Linn · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "detroit-lake-hoover-campground-pier",
+      "reason": "Added as Detroit Lake Hoover Campground shoreline; kept inactive December 22, 2026 under October 19 through April 30 winter closure until spring reservoir refill and snowmelt reopening are confirmed.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://myodfw.com/articles/easy-angling-willamette-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Pine Hollow North Shore",
+      "region": "Wasco · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Pine Hollow South Shore",
+      "region": "Wasco · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Southshore Day Use Area",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "D River Paddle Access",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "devils-lake-d-river-paddle-bank",
+      "reason": "Added as inactive general-area listing for D River Paddle Access pending dedicated day-use parking confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=155"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Ojalla Bridge Slide",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Sunset Landing RV Park & Campground",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Twin Bridges Park Ramp",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Calkins Park",
+      "region": "Linn · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "foster-reservoir-calkins-park-bank",
+      "reason": "Added as Foster Reservoir Calkins Park bank (inactive due to OSMB 11 percent storage low-water closure).",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Mongold State Park Upper Ramp",
+      "region": "Marion · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "detroit-lake-mongold-day-use-bank",
+      "reason": "Added as Detroit Lake Mongold Day-Use shore (inactive during late-2026 USACE deep drawdown).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=63",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Ichwhit Park",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Chinook Bend RV and Marina",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "East Devils Lake State Park Ramp",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "existing",
+      "matchedSpotId": "devils-lake-east-day-use-bank",
+      "reason": "Already mapped as devils-lake-east-day-use-bank.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=155",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Below Green Peter Dam",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "McCoy Creek Rd Bridge",
+      "region": "Marion · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "upper-north-santiam-mccoy-creek-bridge-bank",
+      "reason": "Added as inactive general-area listing for upper North Santiam above Detroit (ODFW open all year 5 trout/day, stocked May to Aug).",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "NF 2231 Bridge",
+      "region": "Marion · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Boulder Creek Access",
+      "region": "Marion · 10-mile expansion band",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Unresolved: rounded coordinate sits on timbered hillside without verified road access or public bank position; upper North Santiam general area is represented at McCoy Creek Rd Bridge.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Quartzville Creek at NF 11 bridge",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Canal Creek Access",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Wiley Creek Access (RM 12)",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Upper Yaquina - put-in",
+      "region": "Benton · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Moose Creek Access (RM 4)",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Calapooia River (RM 55)",
+      "region": "Linn · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Calapooia River (RM 48)",
+      "region": "Linn · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: unowned rural bridge crossing bordered by private farmland with no documented public parking or bank permission.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Drift Creek Access (Siletz)",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Euchre Creek Access",
+      "region": "Lincoln · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Marys River at Harris Rd Bridge",
+      "region": "Benton · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Fort Stevens State Park Boat Ramp",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "coffenbury-lake-north-ramp-bank",
+      "reason": "Added as Coffenbury Lake Fort Stevens north ramp and dock with ODFW stocking and year-round OPRD access.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=129",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Hammond Marina",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: heavy-traffic Buoy 10 marina launch and moorage basin without permitted public bank casting inside the marina.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake Marina",
+      "region": "Marion · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: private boat moorage and rental marina with customer-only docks.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Kanes Marina",
+      "region": "Marion · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: private boat moorage and rental marina with customer-only docks.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake (Breitenbush Arm) Floating Restroom",
+      "region": "Marion · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: offshore floating restroom.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake (Blowout Arm) Floating Restroom",
+      "region": "Marion · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Offshore floating restroom or vessel dump station with no bank access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake  (Peity Island) Floating Restroom",
+      "region": "Marion · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: offshore floating restroom.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Green Peter Reservoir (Quartzville) Floating Restroom",
+      "region": "Linn · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Offshore floating restroom or vessel dump station with no bank access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Edgewater County Marina Pumpout",
+      "region": "Linn · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: boat pumpout facility.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Warrenton Marina Short Term Tie Up Dock",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: vessel tie-up dock inside active marina basin.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "West Mooring Basin Pumpout",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: boat pumpout facility.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Thistle Creek Dump Station",
+      "region": "Linn · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Offshore floating restroom or vessel dump station with no bank access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Whitcomb Creek County Park Dump Station",
+      "region": "Linn · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Offshore floating restroom or vessel dump station with no bank access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Lake Marina Pumpout",
+      "region": "Marion · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: boat pumpout station.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Kanes Marina Pumpout",
+      "region": "Marion · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: boat pumpout station.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Camp Ten",
+      "region": "Clackamas County · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Paul Dennis Campground",
+      "region": "Jefferson County · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Olallie Lake Day Use Area",
+      "region": "Oregon · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Willamette Park",
+      "region": "Oregon · 10-mile expansion band",
+      "status": "existing",
+      "matchedSpotId": "willamette-park-goodnight-avenue-bank",
+      "reason": "Already represented by willamette-park-goodnight-avenue-bank.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Foster Reservoir Floating Restroom",
+      "region": "Linn · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded: offshore floating restroom.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Coffenbury Lake South, Fort Stevens State Park",
+      "region": "Clatsop · 10-mile expansion band",
+      "status": "added",
+      "matchedSpotId": "coffenbury-lake-south-picnic-bank",
+      "reason": "Added as distinct south Coffenbury Lake picnic shore access with separate Fort Stevens parking lot.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=129"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Clatsop ocean beach accesses (Gearhart, Seaside, Cannon Beach, Fort Stevens)",
+      "region": "Oregon coast · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 158 Pacific Ocean surf beach accesses and coastal overlooks outside freshwater and estuary bank scope.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Tillamook ocean beach accesses (Manzanita to Cape Meares)",
+      "region": "Oregon coast · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 5 Pacific Ocean surf beach accesses and coastal overlooks outside freshwater and estuary bank scope.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Lincoln ocean beach accesses (Lincoln City / D River)",
+      "region": "Oregon coast · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 15 Pacific Ocean surf beach accesses and coastal overlooks outside freshwater and estuary bank scope.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Siletz Bay / Lincoln City south shoreline accesses",
+      "region": "Oregon coast · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "All 29 shoreline access points fall outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Fort Stevens outer ocean/Area C-D shoreline accesses",
+      "region": "Oregon coast · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "All 2 shoreline access points fall outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Central/North Coast outer shoreline access",
+      "region": "Oregon coast · 10-mile expansion band",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "The 1 shoreline access point falls outside the maintained travel screening range.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Detroit Flats Day Use Area",
+      "region": "Oregon · expansion and interior omission check",
+      "status": "added",
+      "matchedSpotId": "detroit-lake-flats-day-use-bank",
+      "reason": "Listed by ODFW Easy Angling as USFS Detroit Flats shoreline access on Detroit Lake; currently unresolved and dry at 7 percent winter drawdown with parking stalls hidden under trees.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-willamette-zone",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Sandpoint Park (Devils Lake)",
+      "region": "Oregon · expansion and interior omission check",
+      "status": "added",
+      "matchedSpotId": "devils-lake-sandpoint-park-bank",
+      "reason": "Revisited previously deferred Lincoln City Parks lead; confirmed NE Loop Dr ADA parking, paved path, and sandy Devils Lake beach on 2024 OSIP imagery.",
+      "sourceUrls": [
+        "https://www.lincolncityparksandrec.org/parks-1/sandpoint-park",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Huddleston Pond Ramp",
+      "region": "Oregon · expansion and interior omission check",
+      "status": "added",
+      "matchedSpotId": "huddleston-pond-willamina-bank",
+      "reason": "High-value interior omission caught via unmatched GIS and ODFW 20-plant stocking cross-check; verified City of Willamina lot and wrap-around levee bank. Deactivated December 22, 2026 after Salem basin rise and ownSurface check fell short of 3-foot clearance.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Taylor Lake Paddle Access",
+      "region": "Oregon · expansion and interior omission check",
+      "status": "added",
+      "matchedSpotId": "taylor-lake-wasco-bank",
+      "reason": "Added from unmatched GIS and ODFW 8-plant stocking cross-check; deactivated December 22, 2026 after high-water check fell short of 3-foot clearance above surveyed water.",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Kinnikinnick Day Use (Laurance Lake)",
+      "region": "Oregon · expansion and interior omission check",
+      "status": "added",
+      "matchedSpotId": "laurance-lake-kinnikinnick-bank",
+      "reason": "High-value interior omission caught via unmatched GIS and ODFW stocking cross-check; added inactive for ODFW Nov 1 to Apr 21 closure and OSMB winter closure.",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/central-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Smith Lake (Tillamook County, near Barview)",
+      "region": "Barview · Tillamook County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Interior check between Lake Lytle and Garibaldi found zero OSMB, Oregon Shoreline Access, or Tillamook County Parks listings; Camp Magruder controls adjacent shore as private retreat property, informal highway paths cross railroad tracks, and ODFW blank-zone SMITH LK stocking rows lack district confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://tillamookcounty.gov/1496/Day-Use-Areas",
+        "https://www.tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.campmagruder.org/",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Astoria, Youngs Bay, Skipanon, and Hammond port and waterfront street ends (16 Oregon Shoreline Access rows)",
+      "region": "Clatsop County · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 16 Oregon Shoreline Access Inventory rows (Basin St. [2 rows], Astoria Maritime Memorial Park, Youngs Bay West Marine Drive, West Marine Drive, Warrenton Commercial Fishing Boat Pier, Warrenton Marina, 8th Street Skipanon River trail, Warrenton Waterfront Trail, Eben H. Carruthers Park, Pacific Bio Products, Enterprise Street, Fleet Street, Iredale Street, Hammond Mooring Basin, and Hammond Columbia River Viewpoint): industrial port waterfronts, active commercial marina basins, viewpoints, or street ends without documented public bank fishing permission and safe angler parking.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Fort Stevens Columbia River mouth and Trestle Bay outer trails (2 Oregon Shoreline Access rows)",
+      "region": "Clatsop County · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 2 Oregon Shoreline Access Inventory rows (Columbia River mouth at Fort Stevens State Park and Trestle Bay Trail at Fort Stevens State Park): outer coastal jetty and estuary-mouth trails or wildlife overlooks exposed to ocean surf and South Jetty surge, outside safe inland bank scope.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Seaside Necanicum street ends and promenade walkway (10 Oregon Shoreline Access rows)",
+      "region": "Clatsop County · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 10 Oregon Shoreline Access Inventory rows (17th Avenue east of Franklin, 15th Avenue east end, 14th Avenue, 13th Avenue / Necanicum Street, Elvin C. Goodman Park at 12th Avenue, Necanicum Walkway, Avenue C, Avenue E on Necanicum River, Avenue G to E, and South Franklin / Avenue I): urban Seaside street ends and promenade walkways without dedicated angler parking or a distinct public fishing platform; use nearby Quatat Park or Cartwright Park.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Sunset Lake and Clatsop Plains residential lakefront road ends (11 Oregon Shoreline Access rows)",
+      "region": "Clatsop County · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 11 Oregon Shoreline Access Inventory rows (Sunset Terrace [2 rows], Idaho Park, Beach Way / California St., Nevada Street, Nevada St, Sea Ridge Ln, Sand Dollar Ln [2 rows], Hummingbird Dr, and Whiskey Rd): neighborhood road ends and residential lakefront strips with lily-pad-choked shore and no confirmed public angler parking lot; use Sunset Beach Park on Sunset Lake.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Ecola Creek and Oswald West coastal creek-mouth beach parks (6 Oregon Shoreline Access rows)",
+      "region": "Clatsop and Tillamook counties · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 6 Oregon Shoreline Access Inventory rows (Oswald West-North [3 rows], Les Shirley Park, Larch Street, and Ecola Creek Park): small coastal creek-mouth and ocean-beach parks closed to stream salmon and trout retention or ocean-surf-oriented without a documented inland keeper fishery.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Tillamook Bay North Jetty (3 Oregon Shoreline Access rows)",
+      "region": "Tillamook County · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 3 Oregon Shoreline Access Inventory rows for Tillamook Bay North Jetty: ocean-mouth rock jetty exposed to Pacific surf and marine saltwater fishing, outside freshwater bank scope.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
+    },
+    {
+      "name": "Salmon River estuary residential road ends: Salmon Drive and James Savage Rd (2 Oregon Shoreline Access rows)",
+      "region": "Lincoln County · 10-mile expansion band",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded 2 Oregon Shoreline Access Inventory rows (Salmon Drive and James Savage Rd): narrow residential road ends on the Salmon River estuary without public parking or bank fishing authorization; use nearby Knight Park (salmon-river-knight-park-bank).",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-2026-12-22"
     }
   ],
   "researchReports": [
@@ -12776,9 +14565,10 @@
     "docs/research/2026-12-13-washington-access.md",
     "docs/research/2026-12-14-research-refresh.md",
     "docs/research/2026-12-14-shore-fishing-coverage.md",
-    "docs/research/2026-12-16-research-refresh.md"
+    "docs/research/2026-12-16-research-refresh.md",
+    "docs/research/2026-12-22-coverage-expansion.md"
   ],
-  "latestUpdateAt": "2026-12-16",
+  "latestUpdateAt": "2026-12-22",
   "latestAccessFollowup": {
     "checkedAt": "2026-12-14",
     "report": "docs/research/2026-12-14-shore-fishing-coverage.md",
@@ -12823,16 +14613,19 @@
     "supplementalOregonAreas": 3
   },
   "latestExpansion": {
-    "checkedAt": "2026-11-15",
-    "report": "docs/research/2026-11-15-expansion.md",
-    "ledger": "data/coverage-expansion-2026-11-15.json",
-    "baselineLocations": 361,
-    "addedLocations": 21,
-    "totalLocations": 382,
-    "paidLocations": 42,
+    "checkedAt": "2026-12-22",
+    "baselineCommit": "9b1f9ae",
+    "initialHarvestBaselineCommit": "1f04514",
+    "report": "docs/research/2026-12-22-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-22.json",
+    "baselineLocations": 487,
+    "addedLocations": 46,
+    "totalLocations": 533,
+    "paidLocations": 52,
+    "newPaidLocations": 3,
     "bufferMiles": 10,
-    "inventoryBandLeads": 106,
-    "note": "Historical counts above describe the October audit. The new ledger separates mapped accesses from deferred facility leads and farther road estimates."
+    "inventoryBandLeads": 479,
+    "note": "Historical counts above describe the October audit. Initial GIS harvest ran at commit 1f04514, reconciled onto commit acd5487 (PR #20), and rebased onto commit 9b1f9ae (PRs #25, #30, #32, #33, #35, and #37), preserving all 487 baseline spot IDs. The December 22 ledger records all 46 additions (16 WA, 30 OR; 11 active and 35 inactive on December 22, 2026 after high-water checks and pin audits), boat-launch margin checks, unresolved leads, exclusions, and outside-range screening decisions while keeping all 487 baseline records unchanged."
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
@@ -13878,5 +15671,17 @@
         }
       }
     }
+  },
+  "previousExpansion": {
+    "checkedAt": "2026-11-15",
+    "report": "docs/research/2026-11-15-expansion.md",
+    "ledger": "data/coverage-expansion-2026-11-15.json",
+    "baselineLocations": 361,
+    "addedLocations": 21,
+    "totalLocations": 382,
+    "paidLocations": 42,
+    "bufferMiles": 10,
+    "inventoryBandLeads": 106,
+    "note": "Historical counts above describe the October audit. The new ledger separates mapped accesses from deferred facility leads and farther road estimates."
   }
 }
