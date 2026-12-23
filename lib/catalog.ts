@@ -3,7 +3,7 @@ import type {AvailabilityRecords} from './availability.ts';
 
 export const CATALOG_VERSION = 1 as const;
 export const CATALOG_SHARDS = 32;
-export const DETAIL_KEYS = ['sources','researchLog','scoreReasons','description','fishingBackground','accessNotes','retentionNotes','seasonNotes','crowdNotes','unknowns','overallReason','ratingBasis','updateProtocol'] as const;
+export const DETAIL_KEYS = ['sources','researchLog','scoreReasons','description','fishingBackground','accessNotes','retentionNotes','seasonNotes','crowdNotes','unknowns','overallReason','ratingBasis','updateProtocol','accessAudit','privacyReview','waterQuality'] as const;
 type DetailKey = typeof DETAIL_KEYS[number];
 export type CatalogSpot = Omit<Spot, DetailKey>;
 export type CatalogDetail = Pick<Spot, DetailKey> & {id:string};

@@ -39,3 +39,33 @@ A search for Devils Lake returned a different lake near Bend. The Lincoln City a
 ## Write an owner decision down in the session that hears it
 
 The owner had ruled out OpenStreetMap-based maps in an earlier session, and nothing recorded it: AGENTS.md, the docs, the commit messages, and agent memory were all silent. On 2026-12-22 a design interview offered such a map as an option, and the owner had to repeat the decision. AGENTS.md now requires a decision record in the session that hears the decision. Before offering options in a design question, read docs/adr and search the docs for the subject.
+
+## Verify where the fishing coordinate lands
+
+The December 22 expansion accepted coordinates near the intended fishing spots without verifying the exact place to stand. Center the image on the recorded coordinate using the imagery service's returned extent. At close zoom, identify the deck or dry bank and trace the walk to it. Check nearby swimming areas, boat ramps, and inland lawns before accepting a point. If the image and manager's rules still leave the standing position uncertain, withhold the fishing coordinate and record what needs confirmation.
+
+## Trace water control to the fishing position
+
+The December 22 expansion missed lake-level controls and used the reservoir level at one dam to judge banks where releases from another dam change the water level. Before marking an access active, trace the inflow, outlet, and controls, then verify that the gauge, forecast, or operator's maximum describes water at the fishing position. Check that water and ground heights use the same elevation reference. Record the inputs in `data/water-checks.json` and run the water-level check. Leave directions disabled when the available evidence cannot establish the required clearance.
+
+## Verify what a map date means
+
+The December 22 expansion treated a boating inventory’s map display dates as Hoover’s closure dates. Read the geographic data service’s field definitions before assigning a date to a closure. Verify the facility affected and the dates in the manager’s notice. If the notice gives no reopening date, record the current status and schedule a review.
+
+## Check fishing rules and advisories at water boundaries
+
+The December 18 bulletin listed Three Rivers, and the coverage review inferred that the main Nestucca stayed open for Chinook. The adopted rule also closed the lower Nestucca through First Bridge near Beaver. At two Albany sites, the review also applied a lake bass limit to the Willamette mainstem and extended a mainstem mercury advisory into a tributary. Before publishing, verify the species, dates, water type, and reach against the adopted rule and the health advisory. Check later notices for explicit changes and compare every affected listing with its applicable reach.
+
+## Count pin support and directions separately
+
+The interior coverage review used the pin support totals as counts of disabled directions. A pin can be supported at an inactive site, where directions are still unavailable. Check pin support against the access audit and check directions against both pin support and current availability.
+
+## Check a suggested alternative against its listing
+
+The Jefferson Boat Ramp exclusion cited the Santiam Rest Area ramp as open while the catalog showed it inactive pending confirmation of the bank fishing rules. Before naming an alternative in a report or ledger, compare its stated status with the listing and the available access evidence.
+
+## Verify posted closures and location labels at the pin
+
+The Gust Backstrom Park review verified dry gravel and estimated high water before checking its position against the posted fish release closure. When a rule closes waters within posted boundaries, use the release-site records and a source that locates the signs to confirm a legal place to cast. Withhold the pin while the boundary and casting position need confirmation. For a reservoir, compare the dock with the markers that separate lake rules from tributary exceptions.
+
+The Lyons-Mehama listing moved to the Linn County approach while both ledgers still named the old Marion County region. After moving a marker across a jurisdiction boundary, check that the spot, paired decisions, and additions summary all name the jurisdiction of the new point.
