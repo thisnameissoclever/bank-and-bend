@@ -120,6 +120,8 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .map-strip>.map-top{pointer-events:none}
 @media(min-width:761px){.map-area.has-detail .map-strip{right:var(--detail-width,418px)}.map-area.has-detail .google-map-zoom{right:calc(var(--detail-width,418px) + 12px)}}
 @media(min-width:761px) and (max-width:1120px){.map-area.has-detail .leaflet-bottom.leaflet-right{right:var(--detail-width,418px)}}
+/* The narrowest strip has room for the attribution or the scale bar, not both. */
+@media(min-width:761px) and (max-width:1000px){.map-area.has-detail .leaflet-control-scale{display:none}}
 @container (max-width:259px){.map-legend{display:none}.map-strip>.map-top{left:8px;right:8px;flex-wrap:wrap;gap:6px}.map-strip .map-tools{right:12px}}
 @container (max-width:159px){.map-strip .map-layer-control{flex-direction:column;align-items:stretch}.map-strip .map-layer-control button{justify-content:center}.map-strip .map-layer-control svg{display:none}}
 
