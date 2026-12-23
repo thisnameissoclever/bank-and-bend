@@ -6,6 +6,7 @@ updated: 2026-12-22
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
+  - code: lib/stocking-display.ts
   - code: scripts/research-sources.py
   - code: lib/water-check.ts
   - code: scripts/check-water-levels.ts
@@ -71,7 +72,7 @@ The data has no separate "temporarily restricted" state. A temporary closure is 
 | A closure or loss of access with a known start and no confirmed end | `availability.inactiveFrom` for a future start, or `availability.active: false` | A new availability record backed by dated evidence |
 | Legal parking, the route, or a usable bank is unsupported or blocked | `accessAudit.status` of `unresolved` or `blocked` | A corrected audit published in `data/spots.json`, then an active availability record |
 
-Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limits go in `retentionNotes` and the prospects scores, stocking changes go in `stocking`, and a missing exact pin goes in `pinGaps`, which disables only that pin's button.
+Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limits go in `retentionNotes` and the prospects scores, stocking changes go in `stocking`, and a missing exact pin goes in `pinGaps`, which disables only that pin's button. Limit an "only" or "nothing" claim to the group of fish the rule covers, such as "hatchery steelhead are the only salmon or steelhead you may keep".
 
 ### Edge cases
 
@@ -128,7 +129,7 @@ Goal: every saved stocking event matches what the agency or operator reports now
 2. Group accesses by the actual waterbody. Match on name, county, and agency district before sharing facts, because several waters share a name.
 3. For each water, read completed releases and current plans from the [stocking sources](SOURCES.md#stocking).
 4. Compare them with the saved `stocking.events`: `date`, `through`, `species`, `quantity`, `size`, and `status`. Correct mismatches and keep the historical events.
-5. Change `scheduled` to `confirmed` only when a source reports the delivery. A passed scheduled window keeps its stored `scheduled` status; unless a source shows it was canceled or diverted, or a confirmed delivery of the same species already covers it, display and scoring treat it as delivered on its last day and label it as a planned date.
+5. Change `scheduled` to `confirmed` only when a source reports the delivery. A passed scheduled window keeps its stored `scheduled` status; unless a source shows it was canceled or diverted, or a confirmed delivery of the same species already covers it, display and scoring treat it as delivered on its last day and mark it "scheduled".
 6. Update `status`, `summary`, `limitation`, `checkedAt`, and `nextReviewAt`. Apply the same events to every access on that water.
 7. When a confirmed delivery or a passed, uncanceled scheduled window changes likely bank prospects, pass it to the prospects review. A short `seasonalOverride` carries the change. See [Scoring](SCORING.md#current-season-prospects-calculation).
 

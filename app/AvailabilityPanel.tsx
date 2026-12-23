@@ -1,14 +1,17 @@
 'use client';
 import {useState} from 'react';
 import {availabilitySourceLabels,type Availability} from '../lib/model';
+import {pacificDate,shortDate} from '../lib/seasonality';
 
 export default function AvailabilityPanel({status,editableStatus,canEdit,accessLocked=false,onSave}:{status:Availability;editableStatus:Availability;canEdit:boolean;accessLocked?:boolean;onSave:(status:Availability)=>Promise<Availability>}){
  const [editing,setEditing]=useState(false),[draft,setDraft]=useState(editableStatus),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  async function save(){setBusy(true);setMessage('');try{const result=await onSave(draft);setDraft(result);setEditing(false);setMessage('Availability saved.')}catch(e){setMessage(e instanceof Error?e.message:'Could not save availability.')}finally{setBusy(false)}}
  const sourceLabels=availabilitySourceLabels(status.sourceUrls);
+ const today=pacificDate();
  return <section className={'availability-panel '+(status.active?'':'is-inactive')} aria-label="Location availability">
   <div className="availability-heading"><b>{status.active?'Available':'Unavailable'}</b>{canEdit&&<button className="text-link" onClick={()=>{setDraft({...editableStatus,checkedAt:new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})});setEditing(!editing);setMessage('')}}>{editing?'Cancel':'Edit availability'}</button>}</div>
-  <p>{status.reason}</p><small>Last checked {status.checkedAt}{status.inactiveFrom?' · Unavailable from '+status.inactiveFrom:''}</small>
+  {/* An unavailable spot shows its reason once, in "Why unavailable" above the tabs. */}
+  {status.active&&<p>{status.reason}</p>}<small>Last checked {shortDate(status.checkedAt,today)}{status.inactiveFrom?' · Unavailable from '+shortDate(status.inactiveFrom,today):''}</small>
   {status.sourceUrls.length>0&&<div className="availability-sources">{status.sourceUrls.map((url,i)=><a key={url} href={url} target="_blank" rel="noopener noreferrer">{sourceLabels[i]}</a>)}</div>}
   {editing&&<div className="journal-form availability-form">
    <label className="journal-toggle"><b>Available</b><input type="checkbox" disabled={accessLocked} checked={draft.active} onChange={e=>setDraft({...draft,active:e.target.checked})}/></label>

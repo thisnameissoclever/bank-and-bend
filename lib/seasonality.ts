@@ -33,6 +33,12 @@ export function validSeasonDate(value:unknown):value is string{
  const parsed=new Date(value+'T00:00:00Z');
  return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
 }
+/** A checked date as "Dec 12", with the year when it differs from the reference date's year: "Dec 12, 2025". Text that is not a date shows as written. */
+export function shortDate(value:SeasonDate|null|undefined,reference:SeasonDate):string{
+ if(!validSeasonDate(value))return String(value??'');
+ const sameYear=value.slice(0,4)===String(reference).slice(0,4);
+ return new Date(value+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',...(sameYear?{}:{year:'numeric' as const}),timeZone:'UTC'});
+}
 export function pacificDate(instant:Date=new Date()):string{
  if(!(instant instanceof Date)||!Number.isFinite(instant.getTime()))return '';
  const parts=pacificFormatter.formatToParts(instant);

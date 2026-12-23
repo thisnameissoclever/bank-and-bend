@@ -96,7 +96,7 @@
       "watersWithProposedEdits": 30
     },
     "availabilityProposals": [],
-    "publication": "The comparison covers the 439 existing accesses before publication. See the Timber Linn Lake record in spots.json for the additional Oregon bank. The four future windows with two schedule entries each retain both size breakdowns in weekly notes. The map has one record per affected week with a null quantity because the listed quantities may overlap. Three Timothy Lake records also group five May 2027 weeks by date after the initial comparison. Their single-office totals match the agency rows. May 17 and 31 remain without combined totals. Six restored schedule rows and one existing plan at Loren’s Pond match confirmed deliveries. Each appears once in the stocking history. The original plans are recorded below.",
+    "publication": "The December 14 comparison covered the 439 existing accesses before publication. See the Timber Linn Lake record in spots.json for the additional Oregon bank. At publication, the four future windows with two schedule entries each retained both size breakdowns in weekly notes. The map had one record per affected week with a null quantity because the listed quantities could overlap. Three Timothy Lake records also grouped five May 2027 weeks by date after the initial comparison. Their single-office totals matched the agency rows. May 17 and 31 had no combined totals. Six restored schedule rows and one existing plan at Loren’s Pond matched confirmed deliveries. Each appeared once in the stocking history. The original plans are recorded below.",
     "finalExistingAccessChanges": 45,
     "finalExistingWatersChanged": 31,
     "additionalWeeklyGrouping": {
@@ -107,6 +107,27 @@
         "timothy-lake-west-shore-day-use-bank"
       ],
       "reason": "Show a single weekly plan. Keep the two overlapping weeks without a combined count."
+    },
+    "subsequentOfficeRowCorrection": {
+      "date": "2026-12-23",
+      "basis": "Reused scheduleComparison.agencyRows and their sourceRequests from this audit. Each office and size count now has its own scheduled event in spots.json. The original notes and source IDs accompany the counts, including rows where ODFW leaves the office blank. The combined count remains unknown for each window.",
+      "accessRecords": 10,
+      "windowsByWaterbody": {
+        "OR | Henry Hagg Lake": [
+          "2027-04-26"
+        ],
+        "OR | Trojan Pond": [
+          "2027-04-19"
+        ],
+        "OR | Sheridan Pond": [
+          "2027-05-03",
+          "2027-05-31"
+        ],
+        "OR | Timothy Lake": [
+          "2027-05-17",
+          "2027-05-31"
+        ]
+      }
     },
     "plansMatchedToConfirmedDeliveries": {
       "vernonia-lake": {
