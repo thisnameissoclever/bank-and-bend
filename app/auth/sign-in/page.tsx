@@ -5,15 +5,32 @@ import { safeReturnPath } from '../../../lib/auth/return-path';
 import './signin.css';
 type View = 'loading' | 'login' | 'signup' | 'reset' | 'check' | 'recovery' | 'saved' | 'account' | 'delete' | 'deleted';
 export default function SignIn() {
-    const [view, setView] = useState<View>('loading'), [busy, setBusy] = useState(false), [message, setMessage] = useState(''), [email, setEmail] = useState(''), [password, setPassword] = useState(''), [show, setShow] = useState(false), [username, setUsername] = useState(''), [saved, setSaved] = useState(''), [notice, setNotice] = useState('');
+    const [view, setView] = useState<View>('loading');
+    const [busy, setBusy] = useState(false);
+    const [message, setMessage] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [show, setShow] = useState(false);
+    const [username, setUsername] = useState('');
+    const [saved, setSaved] = useState('');
+    const [notice, setNotice] = useState('');
     const [guest, setGuest] = useState('/');
     const [profileLoaded, setProfileLoaded] = useState(false);
-    const change = (next: View) => { setMessage(''); setNotice(''); setPassword(''); setShow(false); setView(next); };
-    const returnTo = () => window.location.pathname === '/account/delete' ? '/account/delete' : safeReturnPath(new URLSearchParams(window.location.search).get('return_to'));
-    const remember = () => { try {
-        sessionStorage.setItem('bank-bend-auth-return', returnTo());
-    }
-    catch { } };
+    const change = (next: View) => {
+        setMessage('');
+        setNotice('');
+        setPassword('');
+        setShow(false);
+        setView(next);
+    };
+    const returnTo = () => window.location.pathname === '/account/delete'
+        ? '/account/delete'
+        : safeReturnPath(new URLSearchParams(window.location.search).get('return_to'));
+    const remember = () => {
+        try {
+            sessionStorage.setItem('bank-bend-auth-return', returnTo());
+        } catch {}
+    };
     async function loadProfile() {
         const response = await fetch('/api/account/profile', { cache: 'no-store' });
         if (!response.ok)
