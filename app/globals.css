@@ -244,7 +244,7 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 /* The same full-width Clear filters as in Explore, so the drive time beside Filters has room. */
 @media(min-width:761px) and (max-width:999px){.stocking-view .filter-row{flex-wrap:wrap}.stocking-view .clear-filters-button{flex:1 0 100%;width:100%;min-height:40px;padding:0;font-size:12px;border:1px solid #486655;background:#20362b}.stocking-view .clear-filters-button svg{display:block}}
 /* At these widths the list and the side panel leave too little map, so the list steps aside while the panel is open. It keeps its place and scroll position. */
-.sidebar{transition:none!important}
+.sidebar{transition:none!important}@media(prefers-reduced-motion:reduce){.sidebar *{transition:none!important}}
 @media(min-width:761px) and (max-width:1000px){.workspace:has(.map-area.has-detail) .sidebar{position:absolute;left:0;top:0;bottom:0;visibility:hidden}.workspace:has(.map-area.has-detail) .map-list-toggle{display:none}}
 @media(max-width:760px){.map-area:has(.detail-panel) .map-filter-reset{display:none}.map-area:has(.detail-panel) .map-error{top:66px}}
 .stocking-view .stocking-controls{margin-top:12px}
