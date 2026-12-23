@@ -16,6 +16,7 @@ export default function SignIn() {
     const [notice, setNotice] = useState('');
     const [guest, setGuest] = useState('/');
     const [profileLoaded, setProfileLoaded] = useState(false);
+    const [confirmedUserId, setConfirmedUserId] = useState<string | null>(null);
     const change = (next: View) => {
         setMessage('');
         setNotice('');
@@ -31,6 +32,9 @@ export default function SignIn() {
             sessionStorage.setItem('bank-bend-auth-return', returnTo());
         } catch {}
     };
+    const clearReturn = () => {
+        try { sessionStorage.removeItem('bank-bend-auth-return'); } catch {}
+    };
     async function loadProfile() {
         const response = await fetch('/api/account/profile', { cache: 'no-store' });
         if (!response.ok)
@@ -43,8 +47,10 @@ export default function SignIn() {
     useEffect(() => {
         setGuest(window.location.pathname === '/account/delete' ? '/' : returnTo());
         const params = new URLSearchParams(window.location.search), deletion = window.location.pathname === '/account/delete';
-        if (params.has('error'))
+        if (params.has('error')) {
+            clearReturn();
             setMessage('This sign-in or reset link could not be used. Please try again.');
+        }
         try {
             void getBrowserAuth().auth.getUser().then(async ({ data, error }) => {
                 if (error || !data.user) {
@@ -53,6 +59,7 @@ export default function SignIn() {
                     setView(params.has('recovery') ? 'reset' : 'login');
                     return;
                 }
+                setConfirmedUserId(data.user.id);
                 if (params.has('recovery')) {
                     setView('recovery');
                     return;
@@ -86,12 +93,14 @@ export default function SignIn() {
                 throw error;
         }
         catch {
+            clearReturn();
             setMessage('Could not start sign-in. Please try again.');
             setBusy(false);
         }
     }
     async function submit(event: FormEvent) {
         event.preventDefault();
+        if (busy) return;
         setBusy(true);
         setMessage('');
         setNotice('');
@@ -101,6 +110,7 @@ export default function SignIn() {
                 const { error } = await auth.signInWithPassword({ email, password });
                 if (error)
                     throw error;
+                clearReturn();
                 window.location.assign(returnTo());
                 return;
             }
@@ -110,6 +120,7 @@ export default function SignIn() {
                 if (error)
                     throw error;
                 if (data.session) {
+                    clearReturn();
                     window.location.assign(returnTo());
                     return;
                 }
@@ -125,7 +136,7 @@ export default function SignIn() {
             }
             else if (view === 'recovery') {
                 const { data, error: verifyError } = await auth.getUser();
-                if (verifyError || !data.user)
+                if (verifyError || !data.user || !confirmedUserId || data.user.id !== confirmedUserId)
                     throw new Error('expired');
                 const { error } = await auth.updateUser({ password });
                 if (error)
@@ -146,6 +157,7 @@ export default function SignIn() {
             }
         }
         catch {
+            if (view === 'signup') clearReturn();
             setPassword('');
             setMessage(view === 'login' ? 'Check your email and password and try again.' : view === 'signup' ? 'We couldn’t create your account. Try again.' : view === 'recovery' ? 'Could not save your password. Request a new link and try again.' : 'We couldn’t complete that request. Try again.');
         }
@@ -168,10 +180,15 @@ export default function SignIn() {
         }
     }
     async function deleteAccount() {
+        if (busy || !confirmedUserId) return;
         setBusy(true);
         setMessage('');
         try {
-            const response = await fetch('/api/account', { method: 'DELETE' });
+            const response = await fetch('/api/account', { method: 'DELETE', headers: { 'X-Confirmed-Account': confirmedUserId } });
+            if (response.status === 412) {
+                window.location.replace('/auth/sign-in');
+                return;
+            }
             const result = await response.json();
             if (!response.ok || !result.deleted)
                 throw new Error('delete');
@@ -196,8 +213,8 @@ export default function SignIn() {
     const title: Record<View, string> = { loading: 'Loading account', login: 'Log in', signup: 'Sign up', reset: 'Reset password', check: 'Check your email', recovery: 'Set a new password', saved: 'Password saved', account: 'Your account', delete: 'Delete account?', deleted: 'Account deleted' };
     return <main className="account-shell">
 <header className="account-top">
-<a className="account-brand" href="/">
-<img src="/favicon.svg" alt=""/>Bank <i>&amp;</i> Bend</a>{(view === 'account' || view === 'delete') && <a href="/">← Back to map</a>}</header>
+<a className="account-brand" href="/" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>
+<img src="/favicon.svg" alt=""/>Bank <i>&amp;</i> Bend</a>{(view === 'account' || view === 'delete') && <a href="/" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>← Back to map</a>}</header>
 <div className="account-stage">
 <section className="account-view">
 <div className="account-card">
@@ -225,24 +242,24 @@ export default function SignIn() {
 </label>}
    {(view === 'login' || view === 'signup' || view === 'recovery') && <label>{view === 'recovery' ? 'New password' : 'Password'}<span className="account-password">
 <input type={show ? 'text' : 'password'} autoComplete={view === 'login' ? 'current-password' : 'new-password'} required value={password} onChange={e => setPassword(e.target.value)}/>
-<button type="button" className="account-text" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? 'Hide' : 'Show'}</button>
+<button type="button" disabled={busy} className="account-text" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? 'Hide' : 'Show'}</button>
 </span>
 </label>}
    {view === 'account' && <label>Public username<input required maxLength={32} value={username} onChange={e => { setUsername(e.target.value); setMessage(''); setNotice(''); }}/>
 </label>}
-   {view === 'login' && <button type="button" className="account-text account-forgot" onClick={() => change('reset')}>Forgot password?</button>}
-   {view === 'recovery' && message && <button type="button" className="account-text" onClick={() => change('reset')}>Request a new reset link</button>}
+   {view === 'login' && <button type="button" disabled={busy} className="account-text account-forgot" onClick={() => change('reset')}>Forgot password?</button>}
+   {view === 'recovery' && message && <button type="button" disabled={busy} className="account-text" onClick={() => change('reset')}>Request a new reset link</button>}
    {message && <p className="account-error" role="alert">{message}</p>}
    <button className="account-primary" disabled={busy || (view === 'account' && (!username.trim() || username === saved))}>{view === 'login' ? 'Log in' : view === 'signup' ? 'Create account' : view === 'reset' ? 'Send reset link' : view === 'recovery' ? 'Save password' : 'Save username'}</button>
    {view === 'account' && notice && <p role="status">{notice}</p>}
   </form>}
   {!['login', 'signup', 'reset', 'recovery', 'account'].includes(view) && message && <p className="account-error" role="alert">{message}</p>}
-  {(view === 'login' || view === 'signup') && <p className="account-switch">{view === 'login' ? 'New to Bank & Bend?' : 'Already have an account?'} <button className="account-text" onClick={() => change(view === 'login' ? 'signup' : 'login')}>{view === 'login' ? 'Sign up' : 'Log in'}</button>
+  {(view === 'login' || view === 'signup') && <p className="account-switch">{view === 'login' ? 'New to Bank & Bend?' : 'Already have an account?'} <button disabled={busy} className="account-text" onClick={() => change(view === 'login' ? 'signup' : 'login')}>{view === 'login' ? 'Sign up' : 'Log in'}</button>
 </p>}
-  {(view === 'reset' || view === 'check' || view === 'saved') && <button className="account-text" onClick={() => change('login')}>Back to log in</button>}
+  {(view === 'reset' || view === 'check' || view === 'saved') && <button disabled={busy} className="account-text" onClick={() => change('login')}>Back to log in</button>}
   {view === 'account' && <div className="account-actions">
 <button disabled={busy} onClick={signOut}>Sign out</button>
-<a className="account-text" href="/account/delete">Delete account</a>
+<a className="account-text" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>
 </div>}
   {view === 'delete' && <div className="account-decision">
 <button disabled={busy} onClick={() => { window.history.replaceState(null, '', '/auth/sign-in'); void loadProfile().then(() => change('account')).catch(() => { setMessage('Could not load your account.'); setView('account'); }); }}>Cancel</button>
@@ -250,7 +267,7 @@ export default function SignIn() {
 </div>}
   {view === 'deleted' && <>{message && <button disabled={busy} onClick={signOut}>Sign out</button>}<a className="account-button" href="/">Back to map</a>
 </>}
- </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest}>Continue as guest</a>}</section>
+ </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest} aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Continue as guest</a>}</section>
 </div>
 </main>;
 }

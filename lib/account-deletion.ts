@@ -71,6 +71,9 @@ export function accountDeletionHandler(verify:(req:Request)=>Promise<string|null
   try{
    const user=await verify(req);
    if(!user)return response({error:'Sign in to delete your account.'},401);
+   const confirmed=req.headers.get('x-confirmed-account');
+   const bearer=/^Bearer\s+\S+$/i.test(req.headers.get('authorization')??'');
+   if((!bearer&&confirmed!==user)||(confirmed!==null&&confirmed!==user))return response({error:'Account changed. Please confirm again.'},412);
    if(!await remove(user))return response({error:'Could not delete your account. Please contact support.'},409);
    return response({deleted:true});
   }catch{return response({error:'Could not delete your account. Please try again.'},503);}

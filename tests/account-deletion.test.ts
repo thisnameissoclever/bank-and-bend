@@ -96,10 +96,26 @@ test('deletion request requires a same-origin cookie or a verified bearer and no
  assert.equal(verified,0);
  assert.equal((await handler(request({origin:'https://example.test'}))).status,401);
  assert.equal((await handler(request({authorization:'Bearer rejected'}))).status,401);
- const cookie=await handler(request({origin:'https://example.test',cookie:'session=valid'}));
+ assert.equal((await handler(request({origin:'https://example.test',cookie:'session=valid'}))).status,412);
+ assert.equal((await handler(request({origin:'https://example.test',cookie:'session=valid','x-confirmed-account':other}))).status,412);
+ assert.equal((await handler(request({authorization:'Bearer valid','x-confirmed-account':other}))).status,412);
+ assert.deepEqual(removed,[]);
+ const cookie=await handler(request({origin:'https://example.test',cookie:'session=valid','x-confirmed-account':owner}));
  assert.deepEqual(await cookie.json(),{deleted:true});assert.match(cookie.headers.get('cache-control')??'',/no-store/);
  const bearer=await handler(request({authorization:'Bearer valid'}));
  assert.deepEqual(await bearer.json(),{deleted:true});assert.deepEqual(removed,[owner,owner]);
+});
+
+test('a stale confirmation cannot delete the account now in the cookie session',async()=>{
+ let current=owner;
+ const removed:string[]=[];
+ const handler=accountDeletionHandler(async()=>current,async id=>{removed.push(id);return true;});
+ const request=(confirmed:string)=>new Request('https://example.test/api/account',{method:'DELETE',headers:{origin:'https://example.test',cookie:'session=valid','x-confirmed-account':confirmed}});
+ current=other;
+ assert.equal((await handler(request(owner))).status,412);
+ assert.deepEqual(removed,[]);
+ assert.equal((await handler(request(other))).status,200);
+ assert.deepEqual(removed,[other]);
 });
 
 test('deletion failures return a generic response',async()=>{
