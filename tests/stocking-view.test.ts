@@ -207,6 +207,26 @@ test('passed office plans keep individual fish rows on the card and the schedule
  ]);
  assert.deepEqual(stockingMarker(r,DEFAULT_STOCKING,today),{flag:'11d',label:'11 days ago \u00b7 scheduled',assumed:true});
 });
+test('next and previous overlapping office lists retain their labels through filters',()=>{
+ const notes=(office:string)=>`${office?`ODFW office: ${office}.`:'ODFW gives no office for this row.'} ODFW’s schedule has two entries for this week, and they may overlap.`;
+ const officePlan=(date:string,through:string,office:string,quantity:number,species:string,size:string)=>
+  event({status:'scheduled',date,through,quantity,species,size,notes:notes(office)});
+ const previous=[officePlan('2026-10-12','2026-10-16','Clackamas',2100,'Rainbow','Legals'),officePlan('2026-10-12','2026-10-16','',1400,'Rainbow','trophy')];
+ const next=[officePlan('2026-11-09','2026-11-13','Clackamas',1200,'Rainbow','Legals'),officePlan('2026-11-09','2026-11-13','',800,'Brown','fry')];
+ const latest=event({date:'2026-10-27',species:'Brown'});
+ const r=review([...previous,latest,...next]);
+ const all=stockingSummary(r,{...DEFAULT_STOCKING,sizes:[]},today,'OR');
+ assert.equal(all.previous,previous[0]);
+ assert.deepEqual(all.previousRows?.map(row=>[row.label,row.office]),[['2,100 Rainbow','Listed by ODFW Clackamas'],['1,400 Rainbow','Listed by ODFW']]);
+ assert.deepEqual(all.nextRows?.map(row=>[row.label,row.office]),[['1,200 Rainbow','Listed by ODFW Clackamas'],['800 Brown','Listed by ODFW']]);
+ const catchable=stockingSummary(r,DEFAULT_STOCKING,today,'OR');
+ assert.deepEqual(catchable.nextRows?.map(row=>[row.label,row.office]),[['1,200 Rainbow','Listed by ODFW Clackamas']]);
+ const brown=stockingSummary(r,{...DEFAULT_STOCKING,sizes:[],species:['brown trout']},today,'OR');
+ assert.deepEqual(brown.nextRows?.map(row=>[row.label,row.office]),[['800 Brown','Listed by ODFW']]);
+ assert.equal(brown.previous,null);
+ const single=stockingSummary(review([latest,next[0],previous[0]]),DEFAULT_STOCKING,today,'OR');
+ assert.equal(single.nextRows,null);assert.equal(single.previousRows,null);
+});
 test('discontinued programs and old or zero deliveries do not qualify',()=>{
  assert.equal(activelyStocked(review([event()],'discontinued'),today),false);
  assert.equal(activelyStocked(review([event({date:'2024-01-01'})]),today),false);

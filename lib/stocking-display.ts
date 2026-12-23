@@ -223,20 +223,24 @@ function groups(events:StockingEvent[]):StockingEvent[][]{
 }
 const total=(group:StockingEvent[])=>group.reduce((sum,event)=>sum+(event.quantity??0),0);
 const separateOffices=(group:StockingEvent[])=>new Set(group.map(office)).size>1&&group.some(event=>MAY_OVERLAP.test(event.notes??''));
+/** Keep office labels when filters hide some of the overlapping lists. */
+export function stockingOfficeRows(group:StockingEvent[],window:StockingEvent[],state?:string):StockingDisplayRow[]|null{
+ if(!separateOffices(window))return null;
+ const offices=new Map<string,StockingEvent[]>();
+ for(const event of group)offices.set(office(event),[...(offices.get(office(event))??[]),event]);
+ return [...offices.entries()].sort((a,b)=>total(b[1])-total(a[1])).flatMap(([name,events])=>rows(events,stockingOfficeLabel(name,state)));
+}
 /**
  * A window's rows. When separate office lists share the window and a stored note says the combined quantity is unknown or the entries may overlap,
  * each office's rows carry the office name and are never summed with another office's.
  */
-function base(group:StockingEvent[],today:string,withYear:boolean,state?:string):WindowBase{
- const offices=new Map<string,StockingEvent[]>();
- for(const event of group)offices.set(office(event),[...(offices.get(office(event))??[]),event]);
- const separate=separateOffices(group);
+function base(group:StockingEvent[],today:string,withYear:boolean,state?:string,window:StockingEvent[]=group):WindowBase{
  return {dateText:stockingDateText(group[0],today,withYear),start:group[0].date,end:eventEnd(group[0]),
-  rows:separate?[...offices.entries()].sort((a,b)=>total(b[1])-total(a[1])).flatMap(([name,events])=>rows(events,stockingOfficeLabel(name,state))):rows(group)};
+  rows:stockingOfficeRows(group,window,state)??rows(group)};
 }
 /** One delivery window as the panel shows it. The Stocking list and map use it too, so their dates, ages and rows match. */
-export function stockingDelivery(group:StockingEvent[],today:string,assumed:boolean,state?:string):StockingDisplayDelivery{
- const window=base(group,today,true,state);
+export function stockingDelivery(group:StockingEvent[],today:string,assumed:boolean,state?:string,allEvents:StockingEvent[]=group):StockingDisplayDelivery{
+ const window=base(group,today,true,state,allEvents);
  // A window given only as months reads its age in months. An assumed delivery dates from the window's last month.
  const ageText=stockingMonthWindow(group[0])?stockingMonthAgeText(assumed?window.end:window.start,window.end,today)
   :assumed?stockingAgeText(window.end,today):stockingAgeRangeText(window.start,window.end,today);

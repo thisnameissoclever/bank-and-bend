@@ -1,5 +1,5 @@
 import type {StockingEvent,StockingReview} from './stocking.ts';
-import {ASSUMED_MARKER,eventEnd,stockingAssumedPlans,stockingDelivery,stockingPlanCancelled} from './stocking-display.ts';
+import {ASSUMED_MARKER,eventEnd,stockingAssumedPlans,stockingDelivery,stockingOfficeRows,stockingPlanCancelled} from './stocking-display.ts';
 
 export type StockingSize='catchable'|'young'|'unknown';
 export type StockingOptions={days:number;sizes:StockingSize[];species:string[];sort:string};
@@ -88,15 +88,21 @@ export function stockingSummary(review:StockingReview|undefined,options:Stocking
  // A month-only delivery and an exact delivery on its first possible day are distinct records.
  const first=deliveries[0]?.event;
  const assumed=first?.status==='scheduled';
- const sameWindow=(e:StockingEvent)=>e.status===first?.status&&e.date===first.date&&e.datePrecision===first.datePrecision
-  &&eventEnd(e)===eventEnd(first);
+ const inWindow=(e:StockingEvent,reference:StockingEvent)=>e.status===reference.status&&e.date===reference.date&&e.datePrecision===reference.datePrecision
+  &&eventEnd(e)===eventEnd(reference);
+ const sameWindow=(e:StockingEvent)=>!!first&&inWindow(e,first);
  const latest=deliveries.filter(({event,age})=>sameWindow(event)&&(!options.days||age<=options.days)).map(({event})=>event);
  const plans=events.filter(e=>e.status==='scheduled'&&!stockingPlanCancelled(e.notes)&&eventEnd(e)>=today).sort((a,b)=>a.date.localeCompare(b.date));
  // The latest delivery's dates, age and rows, built as the panel builds its headline.
- const delivery=latest.length?stockingDelivery(latest,today,assumed,state):null;
+ const windowEvents=(reference:StockingEvent)=> (review?.events??[]).filter(e=>e.quantity!==0&&inWindow(e,reference)&&
+  (e.status==='confirmed'||assumedPlans.has(e)||eventEnd(e)>=today&&!stockingPlanCancelled(e.notes)));
+ const delivery=first?stockingDelivery(latest,today,assumed,state,windowEvents(first)):null;
+ const previous=deliveries.find(({event})=>!sameWindow(event))?.event??null;
+ const previousRows=previous?stockingOfficeRows(deliveries.map(({event})=>event).filter(e=>inWindow(e,previous)),windowEvents(previous),state):null;
+ const nextRows=plans[0]?stockingOfficeRows(plans.filter(e=>inWindow(e,plans[0])),windowEvents(plans[0]),state):null;
  const hasDelivery=ranked.some(({age})=>age<=(options.days||365));
  const qualifies=activelyStocked(review,today)&&(hasDelivery||(options.days===0&&plans.length>0));
- return {delivery,latest,assumed,plans,previous:deliveries.find(({event})=>!sameWindow(event))?.event??null,qualifies};
+ return {delivery,latest,assumed,plans,previous,previousRows,nextRows,qualifies};
 }
 export function stockingRecency({delivery}:ReturnType<typeof stockingSummary>):string{
  return delivery?.ageText??'No confirmed date';
