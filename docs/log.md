@@ -168,3 +168,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: website accounts
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) describes sign-in, password recovery, public usernames, and removal of an account and its private records.
+- [[lessons-learned]](lessons-learned.md) covers a switch of accounts while a deletion confirmation is open.

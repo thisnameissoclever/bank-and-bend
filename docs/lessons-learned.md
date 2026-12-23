@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Check the account again when someone confirms deletion
+
+An early version of the deletion page sent the current session cookie without checking which account opened the confirmation. A sign-in in another tab could change the account in between. Bind confirmation to the identity shown when the page opened. Test opening the page as one user and submitting with another user's session. Neither account should change.
+
 ## New access records need the complete spot shape
 
 An inactive Big Eddy draft omitted the walk object and supplied two current categories. The map still reads walk data when filtering inactive spots, and the current filter expects one category for the casting position. Keep the walk object with a null duration when the route is uncertain. Use an empty current category list when evidence cannot establish the primary current at an inactive spot. Run the model, access navigation and public research tests before publishing a new record.
