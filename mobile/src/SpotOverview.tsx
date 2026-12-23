@@ -12,13 +12,13 @@ import {
   type Spot,
 } from '@bank-and-bend/core/model';
 import {MONTH_LABELS, MONTH_SHORT_LABELS} from '@bank-and-bend/core/seasonality';
-import {stockingEventLabel, stockingEventText, stockingDateLabel} from '@bank-and-bend/core/stocking';
 import {d, scoreColor} from './detail-styles';
 import {
   accessPresentation,
   externalSourceUrl,
   fishingLicenseText,
   seasonPresentation,
+  stockingEventPresentation,
   waterQualityLabel,
 } from './spot-presentation';
 
@@ -263,8 +263,7 @@ export function SpotOverview({
           <Text style={d.paragraph}>{spot.stocking.summary}</Text>
           {spot.stocking.events.map((event, i) => (
             <Text key={i} style={d.paragraph}>
-              {stockingDateLabel(event)} · {stockingEventText(event)} · {stockingEventLabel(event)}
-              {event.notes ? ` · ${event.notes}` : ''}
+              {stockingEventPresentation(event)}
             </Text>
           ))}
           {!!spot.stocking.limitation && <Text style={d.paragraph}>{spot.stocking.limitation}</Text>}

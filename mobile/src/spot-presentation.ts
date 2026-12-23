@@ -14,6 +14,22 @@ import {
   type SeasonalSpotLike,
 } from '@bank-and-bend/core/seasonality';
 
+import type {StockingEvent} from '@bank-and-bend/core/stocking';
+import {stockingDateText} from '@bank-and-bend/core/stocking-display';
+
+export function stockingEventPresentation(event: StockingEvent): string {
+  const fish = event.quantity === null
+    ? `${event.species.charAt(0).toUpperCase()}${event.species.slice(1)} · Quantity not reported`
+    : `${event.quantity.toLocaleString('en-US')} ${event.species}`;
+  return [
+    stockingDateText(event, event.date, true),
+    fish,
+    event.size,
+    event.status === 'confirmed' ? 'Confirmed delivery' : 'Scheduled',
+    event.notes,
+  ].filter(Boolean).join(' · ');
+}
+
 export function externalSourceUrl(value: string, kind = ''): string | null {
   if (/\b(?:internal|observed|observation)\b/i.test(kind)) return null;
   try {

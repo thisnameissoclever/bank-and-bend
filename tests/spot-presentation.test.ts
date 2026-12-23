@@ -6,6 +6,7 @@ import {
   externalSourceUrl,
   fishingLicenseText,
   seasonPresentation,
+  stockingEventPresentation,
   waterQualityLabel,
 } from '../mobile/src/spot-presentation.ts';
 
@@ -93,4 +94,25 @@ test('seasonal display distinguishes active and expired override from monthly pr
   assert.equal(expired.assessment.basis, 'calendar');
   assert.equal(expired.assessment.reason, 'Typical season.');
   assert.equal(expired.months[5], 5);
+});
+
+
+test('stocking events retain their date, fish, size, status, and notes independently', () => {
+  const event = {
+    date: '2026-03-10', status: 'confirmed' as const, species: 'rainbow trout',
+    quantity: 1200, size: 'legal size', sourceIds: [], notes: 'Agency report.',
+  };
+  assert.equal(stockingEventPresentation(event), 'Mar 10, 2026 · 1,200 rainbow trout · legal size · Confirmed delivery · Agency report.');
+  assert.equal(
+    stockingEventPresentation({...event, date: '2026-03-01', datePrecision: 'month', status: 'scheduled', quantity: null, size: null, notes: undefined}),
+    'March 2026 · Rainbow trout · Quantity not reported · Scheduled',
+  );
+  assert.equal(
+    stockingEventPresentation({...event, date: '2025-12-29', through: '2026-01-03', status: 'scheduled'}),
+    'Dec 29, 2025 to Jan 3, 2026 · 1,200 rainbow trout · legal size · Scheduled · Agency report.',
+  );
+  assert.equal(
+    stockingEventPresentation({...event, date: '2026-03-10', through: '2026-03-15', status: 'confirmed'}),
+    'Mar 10 to 15, 2026 · 1,200 rainbow trout · legal size · Confirmed delivery · Agency report.',
+  );
 });
