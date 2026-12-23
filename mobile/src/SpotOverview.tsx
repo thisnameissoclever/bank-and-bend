@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Alert, Linking, Pressable, Text, View, useWindowDimensions} from 'react-native';
 import {
   SCORE_LABELS,
@@ -12,13 +12,15 @@ import {
   type Spot,
 } from '@bank-and-bend/core/model';
 import {MONTH_LABELS, MONTH_SHORT_LABELS} from '@bank-and-bend/core/seasonality';
+import {ASSUMED_MARKER, LAST_CATCHABLE_LABEL, NONE_ANNOUNCED_TEXT, NONE_CONFIRMED_TEXT, NO_SCHEDULE_TEXT, stockingSourceLinks, stockingWrapText, type StockingDisplayDelivery, type StockingDisplayPlan} from '@bank-and-bend/core/stocking-display';
 import {d, scoreColor} from './detail-styles';
 import {
   accessPresentation,
   externalSourceUrl,
   fishingLicenseText,
   seasonPresentation,
-  stockingEventPresentation,
+  stockingPresentation,
+  stockingPlanningNotes,
   waterQualityLabel,
 } from './spot-presentation';
 
@@ -44,14 +46,14 @@ function SourceLink({source}: {source: Source}) {
     </View>
   );
 }
-function Disclosure({label, children}: {label: string; children: React.ReactNode}) {
+function Disclosure({label, children, onToggle}: {label: string; children: React.ReactNode; onToggle?: () => void}) {
   const [open, setOpen] = useState(false);
   return (
     <View>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{expanded: open}}
-        onPress={() => setOpen(!open)}
+        onPress={() => { onToggle?.(); setOpen(!open); }}
         style={{minHeight: 44, justifyContent: 'center'}}
       >
         <Text style={d.link}>
@@ -62,16 +64,43 @@ function Disclosure({label, children}: {label: string; children: React.ReactNode
     </View>
   );
 }
+function StockingWindow({window}: {window: StockingDisplayDelivery | StockingDisplayPlan}) {
+  const delivery = 'assumed' in window ? window : null;
+  return (
+    <View style={{marginBottom: 8}}>
+      <Text style={d.text}>
+        {window.dateText}{delivery?.ageText ? ` · ${delivery.ageText}` : ''}
+        {delivery?.assumed ? ` · ${ASSUMED_MARKER}` : ''}
+      </Text>
+      {window.rows.map((row, index) => (
+        <View key={index}>
+          {row.office && row.office !== window.rows[index - 1]?.office && <Text style={d.muted}>{row.office}</Text>}
+          <Text style={d.paragraph}>{row.label} · {stockingWrapText(row.detail)}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function StockingWindows({title, windows, onToggle}: {title: string; windows: (StockingDisplayDelivery | StockingDisplayPlan)[]; onToggle: () => void}) {
+  if (!windows.length) return null;
+  return <Disclosure label={title} onToggle={onToggle}>{windows.map((window, index) => <StockingWindow key={index} window={window} />)}</Disclosure>;
+}
+
 export function SpotOverview({
   spot,
+  allSpots,
+  day,
   weights,
   onScore,
   onSection,
 }: {
   spot: Spot;
+  allSpots: Spot[];
+  day: string;
   weights: ScoreWeights;
   onScore: (key: ScoreKey) => void;
-  onSection: (section: 'stocking' | 'sources', y: number) => void;
+  onSection: (section: 'stocking' | 'sources', y: number | null) => void;
 }) {
   const scores = scoresFor(spot),
     wide = useWindowDimensions().width >= 700;
@@ -82,6 +111,7 @@ export function SpotOverview({
     water = spot.waterQuality;
   const accessData = accessPresentation(spot),
     license = fishingLicenseText(spot);
+  const stockingDisplay = stockingPresentation(spot, allSpots, day);
   const labels = {
     advisory: 'Catch-and-release advice',
     recent: 'Recent assessment',
@@ -91,6 +121,20 @@ export function SpotOverview({
   const [bodyY, setBodyY] = useState(0),
     [stockingY, setStockingY] = useState<number | null>(null),
     [sourcesY, setSourcesY] = useState<number | null>(null);
+  const bodyRef = useRef<React.ComponentRef<typeof View>>(null);
+  const stockingRef = useRef<React.ComponentRef<typeof View>>(null);
+  const sourcesRef = useRef<React.ComponentRef<typeof View>>(null);
+  const remeasure = (sections: ('stocking' | 'sources')[]) => {
+    sections.forEach((section) => onSection(section, null));
+    requestAnimationFrame(() => {
+      const body = bodyRef.current;
+      if (!body) return;
+      sections.forEach((section) => {
+        const ref = section === 'stocking' ? stockingRef : sourcesRef;
+        ref.current?.measureLayout(body, (_x, y) => onSection(section, bodyY + y), () => {});
+      });
+    });
+  };
   useEffect(() => {
     if (stockingY !== null) onSection('stocking', bodyY + stockingY);
     if (sourcesY !== null) onSection('sources', bodyY + sourcesY);
@@ -128,7 +172,7 @@ export function SpotOverview({
           {c.from} to {c.through}: {c.reason} · Checked {c.checkedAt}
         </Text>
       ))}
-      <Disclosure label="Access evidence and route limits">
+      <Disclosure label="Access evidence and route limits" onToggle={() => remeasure(['stocking', 'sources'])}>
         {spot.accessAudit && (
           <>
             <Text style={d.paragraph}>{spot.accessAudit.summary}</Text>
@@ -256,18 +300,38 @@ export function SpotOverview({
     </View>
   );
   const stocking = (
-    <View style={d.section} onLayout={(e) => setStockingY(e.nativeEvent.layout.y)}>
+    <View ref={stockingRef} style={[d.section, wide && d.scoreReadingColumn]} onLayout={(e) => setStockingY(e.nativeEvent.layout.y)}>
       <Text style={d.heading}>Stocking</Text>
-      {spot.stocking ? (
+      {spot.stocking && stockingDisplay ? (
         <>
-          <Text style={d.paragraph}>{spot.stocking.summary}</Text>
-          {spot.stocking.events.map((event, i) => (
-            <Text key={i} style={d.paragraph}>
-              {stockingEventPresentation(event)}
-            </Text>
-          ))}
+          {stockingDisplay.heading && <Text style={d.paragraph}>{stockingDisplay.heading}</Text>}
+          {stockingDisplay.cards && <>
+            {stockingDisplay.lastCatchable !== null && <View>
+              <Text style={d.link}>{LAST_CATCHABLE_LABEL}</Text>
+              {stockingDisplay.lastCatchable === 'none-confirmed'
+                ? <Text style={d.paragraph}>{NONE_CONFIRMED_TEXT}</Text>
+                : <StockingWindow window={stockingDisplay.lastCatchable} />}
+            </View>}
+            {stockingDisplay.youngLine && <Text style={d.paragraph}>{stockingWrapText(stockingDisplay.youngLine)}</Text>}
+            {stockingDisplay.planned !== null && <View>
+              <Text style={d.link}>Next planned</Text>
+              {typeof stockingDisplay.planned === 'string'
+                ? <Text style={d.paragraph}>{stockingDisplay.planned === 'none-announced' ? NONE_ANNOUNCED_TEXT : NO_SCHEDULE_TEXT}</Text>
+                : <StockingWindow window={stockingDisplay.planned} />}
+            </View>}
+            <StockingWindows title="Later plans" windows={stockingDisplay.laterPlans} onToggle={() => remeasure(['sources'])} />
+            <StockingWindows title={stockingDisplay.otherLabel} windows={stockingDisplay.otherDeliveries} onToggle={() => remeasure(['sources'])} />
+            {stockingDisplay.planned && typeof stockingDisplay.planned === 'object' &&
+              stockingPlanningNotes(spot, day).map((note) => <Text key={note} style={d.paragraph}>{note}</Text>)}
+          </>}
           {!!spot.stocking.limitation && <Text style={d.paragraph}>{spot.stocking.limitation}</Text>}
           <Text style={d.muted}>Checked {spot.stocking.checkedAt}</Text>
+          <Disclosure label="Stocking sources" onToggle={() => remeasure(['sources'])}>
+            {stockingSourceLinks(spot.stocking, spot.sources).map((source) => {
+              const url = externalSourceUrl(source.url);
+              return url ? <Pressable key={source.url} accessibilityRole="link" onPress={() => void Linking.openURL(url).catch(() => Alert.alert('Unable to open source', url))}><Text style={d.link}>{source.title} ↗</Text></Pressable> : <Text key={source.url} style={d.text}>{source.title}</Text>;
+            })}
+          </Disclosure>
         </>
       ) : (
         <Text style={d.muted}>No stocking information recorded.</Text>
@@ -285,7 +349,7 @@ export function SpotOverview({
     </View>
   );
   const sources = (
-    <View style={d.section} onLayout={(e) => setSourcesY(e.nativeEvent.layout.y)}>
+    <View ref={sourcesRef} style={[d.section, wide && d.scoreReadingColumn]} onLayout={(e) => setSourcesY(e.nativeEvent.layout.y)}>
       <Text style={d.heading}>Sources</Text>
       {spot.sources.map((source) => (
         <SourceLink key={source.id} source={source} />
@@ -308,7 +372,12 @@ export function SpotOverview({
         <View style={{flexDirection: wide ? 'row' : 'column', gap: 14}}>
           {groups.map((group, index) => (
             <View key={index} style={wide ? {flex: 1} : undefined}>
-              <Text style={[d.small, {textAlign: 'right', marginRight: 20}]}>/10 Weight</Text>
+              <View style={[d.scoreHeader, {paddingHorizontal: 11}]}>
+                <View style={{flex: 1}} />
+                <Text style={[d.small, d.scoreCell]}>/10</Text>
+                <Text style={[d.small, d.weightCell]}>Weight</Text>
+                <Text style={[d.link, d.chevronCell]}> </Text>
+              </View>
               <View style={d.card}>
                 {group.map((k, row) => (
                   <Pressable
@@ -319,11 +388,11 @@ export function SpotOverview({
                     style={[d.scoreRow, row === group.length - 1 && {borderBottomWidth: 0}]}
                   >
                     <Text style={[d.text, {flex: 1}]}>{SCORE_LABELS[k]}</Text>
-                    <Text style={[d.scoreValue, {color: scoreColor(scores[k])}]}>{scores[k] ?? '?'}</Text>
-                    <Text style={[d.small, {width: 52, textAlign: 'right'}]}>
+                    <Text style={[d.scoreValue, d.scoreCell, {color: scoreColor(scores[k])}]}>{scores[k] ?? '?'}</Text>
+                    <Text style={[d.small, d.weightCell]}>
                       {scores[k] === null ? '—' : `${effectiveWeightShare(spot, weights, k).toFixed(1)}%`}
                     </Text>
-                    <Text style={d.link}>›</Text>
+                    <Text style={[d.link, d.chevronCell]}>›</Text>
                   </Pressable>
                 ))}
               </View>
@@ -331,12 +400,9 @@ export function SpotOverview({
           ))}
         </View>
       </View>
-      <View
-        onLayout={(e) => setBodyY(e.nativeEvent.layout.y)}
-        style={{flexDirection: wide ? 'row' : 'column', gap: wide ? 20 : 0}}
-      >
+      <View ref={bodyRef} onLayout={(e) => setBodyY(e.nativeEvent.layout.y)}>
         {wide ? (
-          <>
+          <View style={{flexDirection: 'row', gap: 20}}>
             <View style={{flex: 1}}>
               {access}
               {privacy}
@@ -345,21 +411,19 @@ export function SpotOverview({
             </View>
             <View style={{flex: 1}}>
               {fish}
-              {stocking}
-              {sources}
             </View>
-          </>
+          </View>
         ) : (
-          <View>
+          <>
             {access}
             {fish}
             {quality}
             {privacy}
-            {stocking}
-            {unknowns}
-            {sources}
-          </View>
+          </>
         )}
+        {stocking}
+        {!wide && unknowns}
+        {sources}
       </View>
     </View>
   );

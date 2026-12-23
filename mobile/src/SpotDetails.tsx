@@ -26,12 +26,16 @@ import {Icon} from './ExploreIcons';
 
 export function SpotDetails({
   spot,
+  allSpots,
+  day,
   weights,
   offline,
   onClose,
   travelLabel,
 }: {
   spot: Spot;
+  allSpots: Spot[];
+  day: string;
   weights: ScoreWeights;
   offline: boolean;
   onClose: () => void;
@@ -54,7 +58,7 @@ export function SpotDetails({
     tabsHeight.current = null;
     positions.current = {};
     return generation.current;
-  }, [spot, weights, page, dimensions.width, dimensions.height, dimensions.fontScale]);
+  }, [spot, allSpots, day, weights, page, dimensions.width, dimensions.height, dimensions.fontScale]);
   const availability = availabilityFor(spot),
     fit = fitAssessment(spot, weights);
   const flush = () => {
@@ -92,8 +96,12 @@ export function SpotDetails({
     if (next === page) flush();
     else setPage(next);
   };
-  const position = (key: ScoreKey | 'stocking' | 'sources', y: number) => {
+  const position = (key: ScoreKey | 'stocking' | 'sources', y: number | null) => {
     if (layoutKey !== generation.current) return;
+    if (y === null) {
+      delete positions.current[key];
+      return;
+    }
     positions.current[key] = y;
     flush();
   };
@@ -109,8 +117,8 @@ export function SpotDetails({
             </Pressable>
             {offline && <Text style={d.muted}>Offline</Text>}
           </View>
-          <View style={d.row}>
-            <View style={{flex: 1}}>
+          <View style={[d.row, dimensions.width >= 700 && {alignSelf: 'flex-start', maxWidth: 640}]}>
+            <View style={dimensions.width >= 700 ? {flexShrink: 1} : {flex: 1}}>
               <Text style={d.title}>{spot.name}</Text>
               <Text style={d.muted}>
                 {spot.region}, {spot.state} ·{' '}
@@ -255,7 +263,7 @@ export function SpotDetails({
           }}
         >
           {page === 'overview' ? (
-            <SpotOverview spot={spot} weights={weights} onScore={move} onSection={position} />
+            <SpotOverview spot={spot} allSpots={allSpots} day={day} weights={weights} onScore={move} onSection={position} />
           ) : (
             <ScoreDetails spot={spot} weights={weights} onPosition={position} />
           )}

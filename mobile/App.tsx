@@ -238,6 +238,8 @@ function Explore() {
       {selected && (
         <SpotDetails
           spot={selected}
+          allSpots={allSpots}
+          day={day}
           weights={snapshot.list.weights}
           offline={offline}
           onClose={() => setSelectedId(null)}

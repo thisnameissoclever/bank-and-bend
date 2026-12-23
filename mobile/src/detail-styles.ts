@@ -50,6 +50,10 @@ export const d = StyleSheet.create({
     borderColor: '#30483b',
     paddingHorizontal: 10,
   },
+  scoreHeader: {flexDirection: 'row', alignItems: 'center', gap: 8},
+  scoreCell: {width: 32, textAlign: 'right'},
+  weightCell: {width: 52, textAlign: 'right'},
+  chevronCell: {width: 9, textAlign: 'right'},
   scoreRow: {
     minHeight: 44,
     borderBottomWidth: 1,

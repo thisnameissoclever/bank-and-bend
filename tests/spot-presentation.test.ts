@@ -6,7 +6,8 @@ import {
   externalSourceUrl,
   fishingLicenseText,
   seasonPresentation,
-  stockingEventPresentation,
+  stockingPresentation,
+  stockingPlanningNotes,
   waterQualityLabel,
 } from '../mobile/src/spot-presentation.ts';
 
@@ -97,22 +98,48 @@ test('seasonal display distinguishes active and expired override from monthly pr
 });
 
 
-test('stocking events retain their date, fish, size, status, and notes independently', () => {
-  const event = {
-    date: '2026-03-10', status: 'confirmed' as const, species: 'rainbow trout',
-    quantity: 1200, size: 'legal size', sourceIds: [], notes: 'Agency report.',
-  };
-  assert.equal(stockingEventPresentation(event), 'Mar 10, 2026 · 1,200 rainbow trout · legal size · Confirmed delivery · Agency report.');
-  assert.equal(
-    stockingEventPresentation({...event, date: '2026-03-01', datePrecision: 'month', status: 'scheduled', quantity: null, size: null, notes: undefined}),
-    'March 2026 · Rainbow trout · Quantity not reported · Scheduled',
-  );
-  assert.equal(
-    stockingEventPresentation({...event, date: '2025-12-29', through: '2026-01-03', status: 'scheduled'}),
-    'Dec 29, 2025 to Jan 3, 2026 · 1,200 rainbow trout · legal size · Scheduled · Agency report.',
-  );
-  assert.equal(
-    stockingEventPresentation({...event, date: '2026-03-10', through: '2026-03-15', status: 'confirmed'}),
-    'Mar 10 to 15, 2026 · 1,200 rainbow trout · legal size · Confirmed delivery · Agency report.',
-  );
+test('stocking presentation uses monthly plans and same-water plan sources', () => {
+  const review = {waterbody: 'Test lake', status: 'confirmed-record', summary: '', checkedAt: '2026-12-12', nextReviewAt: '2026-12-19', sourceIds: [], events: [
+    {date: '2026-11-20', status: 'confirmed', species: 'rainbow trout', quantity: 1000, size: '0.8 fish per pound, approximately 1.25 lb each; legals', fishPerPound: 0.8, lifeStage: 'Legals', sourceIds: []},
+    {date: '2026-11-01', through: '2026-12-31', status: 'scheduled', species: 'rainbow trout', quantity: null, size: 'catchable rainbow', sourceIds: []},
+  ]};
+  const spot = {state: 'WA', stocking: review, sources: []} as unknown as Spot;
+  const display = stockingPresentation(spot, [spot], '2026-12-23')!;
+  assert.ok(display.lastCatchable && typeof display.lastCatchable === 'object');
+  assert.match(display.lastCatchable.rows[0].detail, /legal-size.*1.25 lb/);
+  assert.ok(display.planned && typeof display.planned === 'object');
+  assert.equal(display.planned.dateText, 'Now through Dec 31');
+  const noEvents = {...spot, stocking: {...spot.stocking!, events: []}};
+  assert.equal(stockingPresentation(noEvents, [noEvents, spot], '2026-12-23')!.planned, 'none-announced');
+});
+
+test('stocking presentation keeps overlapping agency office plans separate', () => {
+  const plan = {date: '2027-05-17', through: '2027-05-21', status: 'scheduled', species: 'rainbow trout', size: 'legal-size', sourceIds: []};
+  const spot = {state: 'OR', sources: [], stocking: {waterbody: 'Test lake', status: 'schedule-only', summary: '', checkedAt: '2026-12-12', nextReviewAt: '2026-12-19', sourceIds: [], events: [
+    {...plan, quantity: 2100, notes: 'ODFW office: Clackamas. Entries may overlap.'},
+    {...plan, quantity: 1400, notes: 'Entries may overlap.'},
+  ]}} as unknown as Spot;
+  const planned = stockingPresentation(spot, [spot], '2026-12-23')!.planned;
+  assert.ok(planned && typeof planned === 'object');
+  assert.deepEqual(planned.rows.map(row => row.office), ['Listed by ODFW Clackamas', 'Listed by ODFW']);
+});
+
+test('planning notes retain distinct allocation facts once for current and later plans', () => {
+  const plan = {date: '2027-05-01', through: '2027-05-31', status: 'scheduled', species: 'rainbow trout', quantity: null, size: 'catchable', sourceIds: []};
+  const note = 'Fish averaging 1.25 lb are allocated across two windows. The remaining share is unspecified. Delivery dates have not been announced.';
+  const spot = {stocking: {events: [
+    {...plan, notes: note}, {...plan, notes: note.toUpperCase().replace('ACROSS TWO', 'ACROSS   TWO')},
+    {...plan, date: '2026-01-01', through: '2026-01-31', notes: 'Past allocation.'},
+    {...plan, notes: 'Delivery dates have not been announced.'},
+    {...plan, notes: 'ODFW office: Clackamas. Clackamas lists 2,335 legal-size trout. The entries may overlap. The combined quantity is unknown.'},
+    {...plan, notes: 'ODFW office: N Willamette Watershed District. N Willamette lists 4,000 legal-size trout. The entries may overlap. The combined quantity is unknown.'},
+    {...plan, notes: 'The remaining quantity and any delivery date are unknown.'},
+  ]}} as unknown as Spot;
+  assert.deepEqual(stockingPlanningNotes(spot, '2026-12-23'), [
+    'Fish averaging 1.25 lb are allocated across two windows.',
+    'The remaining share is unspecified.',
+    'The entries may overlap.',
+    'The combined quantity is unknown.',
+    'The remaining quantity and any delivery date are unknown.',
+  ]);
 });

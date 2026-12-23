@@ -14,20 +14,25 @@ import {
   type SeasonalSpotLike,
 } from '@bank-and-bend/core/seasonality';
 
-import type {StockingEvent} from '@bank-and-bend/core/stocking';
-import {stockingDateText} from '@bank-and-bend/core/stocking-display';
+import {eventEnd, stockingDisplay, stockingPlanCancelled, stockingWaterContext} from '@bank-and-bend/core/stocking-display';
 
-export function stockingEventPresentation(event: StockingEvent): string {
-  const fish = event.quantity === null
-    ? `${event.species.charAt(0).toUpperCase()}${event.species.slice(1)} · Quantity not reported`
-    : `${event.quantity.toLocaleString('en-US')} ${event.species}`;
-  return [
-    stockingDateText(event, event.date, true),
-    fish,
-    event.size,
-    event.status === 'confirmed' ? 'Confirmed delivery' : 'Scheduled',
-    event.notes,
-  ].filter(Boolean).join(' · ');
+export function stockingPresentation(spot: Spot, spots: Spot[], day: string) {
+  return spot.stocking ? stockingDisplay(spot.stocking, day, stockingWaterContext(spots, spot)) : null;
+}
+
+export function stockingPlanningNotes(spot: Spot, day: string): string[] {
+  const events = spot.stocking?.events ?? [];
+  const notes = new Map<string, string>();
+  for (const event of events) {
+    if (event.status !== 'scheduled' || event.quantity === 0 || eventEnd(event) < day || stockingPlanCancelled(event.notes)) continue;
+    for (const sentence of (event.notes ?? '').split(/(?<=[.!?])\s+/)) {
+      const text = sentence.trim().replace(/\s+/g, ' ');
+      if (!/\ballocat|\b(?:share|split)\b.*\bunspecified\b|\b(?:may|might|could)\s+overlap\b|\bpossible overlap\b|\b(?:combined|remaining)\b.*\bquantity\b.*\bunknown\b/i.test(text)) continue;
+      const key = text.toLowerCase();
+      if (!notes.has(key)) notes.set(key, text);
+    }
+  }
+  return [...notes.values()];
 }
 
 export function externalSourceUrl(value: string, kind = ''): string | null {
