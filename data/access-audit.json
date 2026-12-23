@@ -1787,6 +1787,23 @@
     "freshVisualAccessCount": 416
   },
   "latestResearchRefresh": {
+    "checkedAt": "2026-12-23",
+    "report": "docs/research/2026-12-23-due-spot-review.md",
+    "ledger": "data/research-refresh-2026-12-23.json",
+    "availabilityProposal": "data/availability-proposals-2026-12-26.json",
+    "availabilityProposalsStaged": 2,
+    "availabilityWritesApplied": 0,
+    "totalLocations": 584,
+    "reviewedLocations": 6,
+    "dispositionsByState": {
+      "WA": {
+        "verified unchanged": 2,
+        "changed": 3,
+        "unresolved": 1
+      }
+    }
+  },
+  "previousResearchRefresh20261222": {
     "checkedAt": "2026-12-22",
     "report": "docs/research/2026-12-22-overdue-spot-audit-part-2.md",
     "ledger": "data/research-refresh-2026-12-22.json",
@@ -2993,8 +3010,8 @@
     },
     "sourceAvailabilityByState": {
       "WA": {
-        "active": 89,
-        "inactive": 150
+        "active": 88,
+        "inactive": 151
       },
       "OR": {
         "active": 88,
@@ -3003,8 +3020,8 @@
     },
     "effectiveAvailabilityByState": {
       "WA": {
-        "active": 84,
-        "inactive": 155
+        "active": 83,
+        "inactive": 156
       },
       "OR": {
         "active": 86,
@@ -3022,7 +3039,7 @@
       "inactive": 50
     },
     "additionsSinceCount": 533,
-    "pinCountingNote": "There are 168 listings without parking coordinates and 303 without fishing coordinates. The pin support check found 324 unsupported parking pins and 321 unsupported fishing pins. Directions are unavailable for 419 parking and 417 fishing entries because the directions check also considers inactive status."
+    "pinCountingNote": "There are 168 listings without parking coordinates and 303 without fishing coordinates. The pin support check found 324 unsupported parking pins and 321 unsupported fishing pins. Directions are unavailable for 420 parking and 418 fishing entries because the directions check also considers inactive status."
   },
   "previousCorpusSummary": {
     "assessedAt": "2026-12-13",
