@@ -324,6 +324,13 @@ test('visitor text carries no research labels',()=>{
   else if(value&&typeof value==='object')for(const [key,child] of Object.entries(value))if(key!=='researchLog')walk(child,path+'.'+key);
  };
  for(const spot of data)walk(spot,spot.id);
+ const rating=/\b(un)?scor(ed|ing)\b|\bscores?\b(?! of (?!\d))|\b(un)?rated\b|\bratings?\b|\bthe curve assumes\b|\bkeeper curve\b|\bbaseline\b|\bprofile\b|\boverrides?\b|\bevidence\b|\bjudge?ments?\b|\b(monthly|seasonal|month-by-month)( keeper)? (values|estimates?|assessments?)\b|\b(January|February|March|April|May|June|July|August|September|October|November|December) rates\b|\btemporary \d|\b\d+\/10\b(?![\s-]*(ounce|oz)\b)/i;
+ for(const bad of ['The curve assumes ordinary legal park access.','The March score applies from March 16.','Leave prospects unrated pending access.','Closed months score 1.','These are seasonal estimates, not live catch reports.','A modest 4/10 remains reasonable.','The annual keeper curve is moderate.','This is a seasonal judgment.','April rates only its open days.','This supports a temporary 4.','It keeps a score of 1.'])assert.match(bad,rating);
+ for(const good of ['WDFW still rates the bank fishery poorly, and current catch rates are unknown.','Scores of anglers line the bank.','Fish where the river makes a wide curve.','Cast a 3/10 ounce spoon or a 3/10-oz jig.'])assert.doesNotMatch(good,rating);
+ for(const spot of data){
+  const season={'seasonality.rationale':spot.seasonality?.rationale,'seasonalOverride.reason':spot.seasonalOverride?.reason,'scoreReasons.seasonalProspects':spot.scoreReasons?.seasonalProspects,seasonNotes:spot.seasonNotes};
+  for(const [field,text] of Object.entries(season))if(text&&rating.test(text))found.push(spot.id+'.'+field+': '+text.slice(0,60));
+ }
  assert.deepEqual(found,[]);
 });
 
