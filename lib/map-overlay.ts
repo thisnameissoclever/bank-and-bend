@@ -9,7 +9,7 @@ function showKeyRows(view:Element|null,{pins,unavailable,noScore}:KeySymbols){
  view?.toggleAttribute('data-pins',!!pins);view?.toggleAttribute('data-unavailable',!!unavailable);view?.toggleAttribute('data-no-score',!!noScore);
 }
 /**
- * Hides a marker's count and stocking tag when the map's edge cuts either, so that neither reads as a smaller number or
+ * Hides a marker's count and stocking tag when the map edge or list cuts the score, count, or tag, so neither reads as a smaller number or
  * stands alone, and shows the key rows for the symbols in view. It runs after each move and redraw.
  */
 export function settleMarkers(container:HTMLElement){
@@ -19,7 +19,7 @@ export function settleMarkers(container:HTMLElement){
  const covered=(box:DOMRect)=>!!sidebarBox&&sidebarBox.width>0&&sidebarBox.height>0&&box.left<sidebarBox.right&&sidebarBox.left<box.right&&box.top<sidebarBox.bottom&&sidebarBox.top<box.bottom;
  // A count hides its whole button, so it takes no tap or Tab. A hidden element still measures, so it returns.
  const cut=new Set<string>(),parts:{id:string;element:HTMLElement}[]=[];
- for(const {element,box} of boxes('[data-spot]>span')){const id=element.parentElement!.dataset.spot!;if(covered(box))cut.add(id)}
+ for(const {element,box} of boxes('[data-spot]>span')){const id=element.parentElement!.dataset.spot!;if(isCut(box,area)||covered(box))cut.add(id)}
  for(const {element,box} of boxes('[data-spot]>.stocking-flag')){const id=element.parentElement!.dataset.spot!;parts.push({id,element});if(isCut(box,area)||covered(box))cut.add(id)}
  for(const {element,box} of boxes('[data-count-for]>span')){const button=element.parentElement!,id=button.dataset.countFor!;parts.push({id,element:button});if(isCut(box,area)||covered(box))cut.add(id)}
  for(const {id,element} of parts)element.style.visibility=cut.has(id)?'hidden':'';

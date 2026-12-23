@@ -56,7 +56,9 @@ test('inspection checkpoints belong to one history entry and preserve other stat
  assert.deepEqual(reloadCheckpoint(state,checkpoint.url,'reload',saved,'a'),checkpoint);
  assert.equal(reloadCheckpoint(state,checkpoint.url,'navigate',saved,'a'),null);
  assert.equal(reloadCheckpoint(state,checkpoint.url,'reload',saved,'b'),null);
- assert.equal(reloadCheckpoint(state,checkpoint.url,'reload',{...saved,detailHidden:false},'a'),null);
+ const desktop=reloadCheckpoint(state,checkpoint.url,'reload',{...saved,detailHidden:false},'a');
+ assert.deepEqual(desktop,checkpoint);
+ assert.equal(mapSelection({id:'a'},[],desktop?.id??null)?.id,'a');
  assert.deepEqual(checkpointFrom(state,checkpoint.url)?.center,[45,-122]);
  assert.equal(checkpointFrom(state,'https://example.test/#spot=b'),null);
  assert.equal(keepInspection(checkpoint,'a','oregon'),null);

@@ -24,6 +24,17 @@ test('a marker’s tag and count hide together when the map’s edge cuts either
  assert.deepEqual(all.map(m=>[m.tag.style.visibility,m.button.style.visibility]),[['hidden','hidden'],['hidden','hidden'],['','']]);
 });
 
+test('a score crossing the left edge hides its tag and count until it returns',()=>{
+ const item=marker('a',[28,50,60,70],[62,45,100,75]);
+ const score=node([-6,45,28,79],{parentElement:{dataset:{spot:'a'}}});
+ const map=page({'[data-spot]>span':[score],'[data-spot]>.stocking-flag':[item.tag],'[data-count-for]>span':[item.count]});
+ settleMarkers(map);
+ assert.deepEqual([item.tag.style.visibility,item.button.style.visibility],['hidden','hidden']);
+ score.getBoundingClientRect=()=>rect([0,45,34,79]);
+ settleMarkers(map);
+ assert.deepEqual([item.tag.style.visibility,item.button.style.visibility],['','']);
+});
+
 test('a sidebar covering the score hides its tag and count until the sidebar closes',()=>{
  const original=globalThis.getComputedStyle;
  globalThis.getComputedStyle=()=>({visibility:'visible',display:'block'} as CSSStyleDeclaration);

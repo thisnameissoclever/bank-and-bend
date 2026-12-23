@@ -30,7 +30,7 @@ export function checkpointState(state:unknown,checkpoint:InspectionCheckpoint|nu
 }
 export function reloadCheckpoint(state:unknown,url:string,navigation:string|undefined,saved:MapState,linkedSpot?:string):InspectionCheckpoint|null{
  const checkpoint=checkpointFrom(state,url);
- return navigation==='reload'&&saved.detailHidden&&checkpoint?.center&&checkpoint.id===saved.spotId&&(!linkedSpot||linkedSpot===checkpoint.id)?checkpoint:null;
+ return navigation==='reload'&&checkpoint?.center&&checkpoint.id===saved.spotId&&(!linkedSpot||linkedSpot===checkpoint.id)?checkpoint:null;
 }
 export function writeCheckpoint(checkpoint:InspectionCheckpoint|null){try{history.replaceState(checkpointState(history.state,checkpoint),'',location.href)}catch{}}
 export function recordInspectionFit(id:string,center:[number,number],zoom:number){const saved=checkpointFrom(history.state,location.href);if(saved?.id===id&&!saved.center)writeCheckpoint({...saved,center,zoom})}
