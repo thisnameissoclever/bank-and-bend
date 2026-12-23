@@ -2,7 +2,7 @@
 title: Spot records and research files
 type: reference
 created: 2026-12-19
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - code: lib/model.ts
   - code: lib/availability.ts

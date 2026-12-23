@@ -2,7 +2,7 @@
 title: Scoring definitions and settings
 type: reference
 created: 2026-11-02
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
