@@ -12373,10 +12373,7 @@
     {
       "id": "chehalis-river-porter-bridge-bank",
       "surface": "ground",
-      "fishing": {
-        "lat": 46.93823,
-        "lng": -123.31542
-      },
+      "fishing": null,
       "reach": "same",
       "reachNote": "The Porter gauge sits right at the Porter Creek Road bridge.",
       "water": [
@@ -12404,15 +12401,16 @@
         "detail": "Every lidar survey shows water at the point.",
         "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
+      },
+      "measuredAt": {
+        "lat": 46.93823,
+        "lng": -123.31542
       }
     },
     {
       "id": "columbia-maryhill-state-park-bank",
       "surface": "ground",
-      "fishing": {
-        "lat": 45.68072,
-        "lng": -120.83015
-      },
+      "fishing": null,
       "reach": "estimated",
       "reachNote": "Upper Lake Celilo slopes above the flat The Dalles Dam ceiling (163.28 feet) under John Day Dam tailwater. No NWPS feed exists for John Day tailwater (JDAO3), so the highest lidar water surface beside the bank is included alongside lakeCelilo.",
       "water": [
@@ -12459,15 +12457,16 @@
         "detail": "Ground 165.4 feet in the 2010 Oregon lidar survey.",
         "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2027-01-19"
+      },
+      "measuredAt": {
+        "lat": 45.68072,
+        "lng": -120.83015
       }
     },
     {
       "id": "necanicum-cartwright-park-bank",
       "surface": "ground",
-      "fishing": {
-        "lat": 45.981745,
-        "lng": -123.927465
-      },
+      "fishing": null,
       "reach": "estimated",
       "reachNote": "The tidal lower Necanicum has no gauge. Garibaldi and Astoria are the nearest tide stations south and north.",
       "water": [
@@ -12506,91 +12505,16 @@
         "detail": "Ground 12.3 feet in the 2009 USGS 3DEP survey.",
         "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
-      }
-    },
-    {
-      "id": "skipanon-second-street-park-bank",
-      "surface": "ground",
-      "fishing": {
-        "lat": 46.16285,
-        "lng": -123.922053
       },
-      "reach": "estimated",
-      "reachNote": "The tidal Skipanon River has no gauge. Astoria measures the adjacent Columbia estuary tide.",
-      "water": [
-        {
-          "gauge": "astoria"
-        }
-      ],
-      "surveys": [
-        {
-          "source": "Oregon lidar",
-          "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
-          "year": 2010,
-          "height": 9.71,
-          "ringSpread": 4.82,
-          "lowestNearby": 1.77
-        },
-        {
-          "source": "USGS 3DEP",
-          "name": "ned19_n46x25_w124x00_or_northcoast_2009",
-          "year": 2009,
-          "height": 9.95,
-          "ringSpread": 4,
-          "lowestNearby": 3.53
-        },
-        {
-          "source": "USGS 3DEP",
-          "name": "ned19_n46x25_w124x00_or_lowercolumbiariver_2005",
-          "year": 2005,
-          "height": 10.05,
-          "ringSpread": 6.36,
-          "lowestNearby": 0.23
-        },
-        {
-          "source": "Oregon lidar",
-          "name": "OLC_NORTH_COAST_2009_BARE_EARTH_OGIC_HARN",
-          "year": 2009,
-          "height": 10.93,
-          "ringSpread": 4.62,
-          "lowestNearby": 3.56
-        },
-        {
-          "source": "USGS 3DEP",
-          "name": "ned19_n46x25_w124x00_or_wa_columbiariver_2010",
-          "year": 2010,
-          "height": 11.07,
-          "ringSpread": 3.41,
-          "lowestNearby": 1.76
-        },
-        {
-          "source": "Oregon lidar",
-          "name": "LOWER_COLUMBIA_2005_PSLC_BARE_EARTH_OGIC_HARN",
-          "year": 2005,
-          "height": 11.45,
-          "ringSpread": 4.93,
-          "lowestNearby": 0.52
-        }
-      ],
-      "result": {
-        "status": "short",
-        "ground": 9.71,
-        "water": 12.17,
-        "margin": -2.46,
-        "required": 3,
-        "waterFrom": "Columbia at Astoria",
-        "detail": "Ground 9.7 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-23T02:24:41.070Z",
-        "validThrough": "2026-12-29"
+      "measuredAt": {
+        "lat": 45.981745,
+        "lng": -123.927465
       }
     },
     {
       "id": "south-santiam-andrew-wiley-park-bank",
       "surface": "ground",
-      "fishing": {
-        "lat": 44.41387,
-        "lng": -122.67603
-      },
+      "fishing": null,
       "reach": "estimated",
       "reachNote": "The bank sits below Foster Dam, upstream of the Waterloo gauge.",
       "water": [
@@ -12628,107 +12552,10 @@
         "detail": "Ground 535.2 feet in the 2009 USGS 3DEP survey.",
         "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
-      }
-    },
-    {
-      "id": "south-santiam-pleasant-valley-ramp-bank",
-      "surface": "ground",
-      "fishing": {
-        "lat": 44.40059,
-        "lng": -122.73744
       },
-      "reach": "estimated",
-      "reachNote": "The bank sits below Foster Dam, upstream of the Waterloo gauge.",
-      "water": [
-        {
-          "riseAt": [
-            "waterloo"
-          ]
-        }
-      ],
-      "surveys": [
-        {
-          "source": "USGS 3DEP",
-          "name": "ned19_n44x50_w122x75_or_wilamettevalley_2009",
-          "year": 2009,
-          "height": 485.6,
-          "ringSpread": 2.89,
-          "lowestNearby": 485.07
-        },
-        {
-          "source": "Oregon lidar",
-          "name": "OLC_WILLAMETTE_VALLEY_2009_BARE_EARTH_OGIC_HARN",
-          "year": 2009,
-          "height": 489.8,
-          "ringSpread": 8.92,
-          "lowestNearby": 485.36
-        }
-      ],
-      "result": {
-        "status": "short",
-        "ground": 485.6,
-        "water": 489.03,
-        "margin": -3.43,
-        "required": 3,
-        "waterFrom": "lidar water surface 485.1 plus the 4.0-foot rise at South Santiam at Waterloo",
-        "detail": "Ground 485.6 feet in the 2009 USGS 3DEP survey.",
-        "computedAt": "2026-12-23T02:24:41.070Z",
-        "validThrough": "2026-12-29"
-      }
-    },
-    {
-      "id": "maryhill-pond-state-park-bank",
-      "surface": "ground",
-      "fishing": {
-        "lat": 45.68112,
-        "lng": -120.83088
-      },
-      "reach": "estimated",
-      "reachNote": "The pond sits directly behind the Lake Celilo berm, 0.04 miles from the Columbia bank.",
-      "water": [
-        {
-          "gauge": "lakeCelilo"
-        },
-        {
-          "ownSurface": true
-        }
-      ],
-      "surveys": [
-        {
-          "source": "Oregon lidar",
-          "name": "COLUMBIA_RIVER_2010_USACE_OREGON_BARE_EARTH_UTM10N_VERTICAL_FEET",
-          "year": 2010,
-          "height": 163.58,
-          "ringSpread": 4.32,
-          "lowestNearby": 161.92
-        },
-        {
-          "source": "USGS 3DEP",
-          "name": "WA_FEMAHQ_2018_D18",
-          "year": 2019,
-          "height": 164.08,
-          "ringSpread": 2.49,
-          "lowestNearby": 163.82
-        },
-        {
-          "source": "USGS 3DEP",
-          "name": "ned19_n45x75_w121x00_or_wa_id_columbiariver_2010",
-          "year": 2010,
-          "height": 166.77,
-          "ringSpread": 4.53,
-          "lowestNearby": 161.92
-        }
-      ],
-      "result": {
-        "status": "short",
-        "ground": 163.58,
-        "water": 163.82,
-        "margin": -0.24,
-        "required": 3,
-        "waterFrom": "the highest lidar water surface beside the bank",
-        "detail": "Ground 163.6 feet in the 2010 Oregon lidar survey.",
-        "computedAt": "2026-12-23T02:24:41.070Z",
-        "validThrough": "2027-01-19"
+      "measuredAt": {
+        "lat": 44.41387,
+        "lng": -122.67603
       }
     },
     {
@@ -12834,10 +12661,7 @@
     {
       "id": "cullaby-lake-county-park-bank",
       "surface": "ground",
-      "fishing": {
-        "lat": 46.084689,
-        "lng": -123.907279
-      },
+      "fishing": null,
       "reach": "estimated",
       "reachNote": "The stored short result compares the bank with the surveyed lake surface and downstream tide. The measured clearance was already too small. A separate structure controls the north outlet, and the available measurements do not bound high water at this bank.",
       "water": [
@@ -12892,55 +12716,10 @@
         "detail": "Ground 12.4 feet in the 2009 USGS 3DEP survey.",
         "computedAt": "2026-12-23T02:24:41.070Z",
         "validThrough": "2026-12-29"
-      }
-    },
-    {
-      "id": "huddleston-pond-willamina-bank",
-      "surface": "ground",
-      "fishing": {
-        "lat": 45.078865,
-        "lng": -123.476377
       },
-      "reach": "estimated",
-      "reachNote": "Huddleston Pond sits beside Willamina Creek and the South Yamhill confluence. Because USGS 14192500 has no 2026 continuous or daily readings and NWPS WLAO3 starts November 22, 2026, Salem tracks regional basin rise alongside the pond lidar water surface.",
-      "water": [
-        {
-          "riseAt": [
-            "salem"
-          ]
-        },
-        {
-          "ownSurface": true
-        }
-      ],
-      "surveys": [
-        {
-          "source": "USGS 3DEP",
-          "name": "ned19_n45x25_w123x50_or_yamhillriver_2010",
-          "year": 2010,
-          "height": 229.07,
-          "ringSpread": 0.13,
-          "lowestNearby": 228.74
-        },
-        {
-          "source": "Oregon lidar",
-          "name": "OLC_YAMBO_2010_BARE_EARTH_OGIC_HARN",
-          "year": 2010,
-          "height": 229.1,
-          "ringSpread": 0.19,
-          "lowestNearby": 228.77
-        }
-      ],
-      "result": {
-        "status": "short",
-        "ground": 229.07,
-        "water": 240.34,
-        "margin": -11.27,
-        "required": 3,
-        "waterFrom": "lidar water surface 228.7 plus the 11.6-foot rise at Willamette at Salem",
-        "detail": "Ground 229.1 feet in the 2010 USGS 3DEP survey.",
-        "computedAt": "2026-12-23T02:24:41.070Z",
-        "validThrough": "2026-12-29"
+      "measuredAt": {
+        "lat": 46.084689,
+        "lng": -123.907279
       }
     }
   ],
@@ -13142,10 +12921,6 @@
     {
       "id": "rainbow-trout-farm-sandy",
       "reason": "The pay ponds are on a farm near 860 feet, and no river sets their level."
-    },
-    {
-      "id": "isabella-lake-wdfw-bank",
-      "reason": "The lake stands near 115.6 feet, well above Puget Sound and tidal water, draining via Mill Creek with no gauged river or tidal connection."
     },
     {
       "id": "coffenbury-lake-north-ramp-bank",

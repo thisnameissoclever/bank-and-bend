@@ -1814,8 +1814,8 @@
     "report": "docs/research/2026-12-22-coverage-expansion.md",
     "ledger": "data/coverage-expansion-2026-12-22.json",
     "reviewed": 46,
-    "supported": 28,
-    "unresolved": 18,
+    "supported": 15,
+    "unresolved": 31,
     "blocked": 0,
     "active": 2,
     "inactive": 44,
@@ -2987,14 +2987,14 @@
     "assessedAt": "2026-12-23",
     "count": 533,
     "statusCounts": {
-      "supported": 276,
-      "unresolved": 234,
+      "supported": 263,
+      "unresolved": 247,
       "blocked": 23
     },
     "sourceAvailabilityByState": {
       "WA": {
-        "active": 89,
-        "inactive": 136
+        "active": 88,
+        "inactive": 137
       },
       "OR": {
         "active": 88,
@@ -3013,8 +3013,8 @@
     },
     "effectiveAvailabilityBasis": "availabilityFor() evaluates the checked-in spot records as of December 23, 2026, including the access audit, scheduled closures, and inactiveFrom. These counts use catalog availability before any shared record overrides.",
     "recordedVisualReviewCount": 533,
-    "missingParking": 143,
-    "missingFishing": 245,
+    "missingParking": 145,
+    "missingFishing": 258,
     "allMissingPinsExplained": true,
     "additions": {
       "count": 46,
@@ -3022,7 +3022,7 @@
       "inactive": 44
     },
     "additionsSinceCount": 487,
-    "pinCountingNote": "Null coordinates: 143 parking, 245 fishing. supportedPin() rejects 265 parking pins and 263 fishing pins when coordinates or access evidence are insufficient. navigationFor() also disables both directions for each inactive listing, for totals of 369 disabled parking buttons and 367 disabled fishing buttons in the checked-in catalog."
+    "pinCountingNote": "Null coordinates: 145 parking, 258 fishing. supportedPin() rejects 278 parking pins and 276 fishing pins when coordinates or access evidence are insufficient. navigationFor() also disables both directions for each inactive listing, for totals of 369 disabled parking buttons and 367 disabled fishing buttons in the checked-in catalog."
   },
   "previousCorpusSummary": {
     "assessedAt": "2026-12-13",
