@@ -47,9 +47,13 @@ export function settleMarkers(container:HTMLElement){
  const inView=(selector:string)=>boxes(selector).some(({box})=>isInView(box,area));
  showKeyRows(container.closest('.map-view'),{pins:inView('.access-pin'),unavailable:inView('.inactive-marker'),noScore:inView('.no-score')});
 }
-/** The boxes drawn over the map. `expected` opens the key rows the next view will need, so the fit clears the whole key. */
+/**
+ * The boxes drawn over the map. `expected` opens the key rows the next view may need before the key is measured, so the
+ * fit clears the whole key. It closes no row, and the check after the move sets them from what is in view.
+ */
 export function mapObstacles(container:HTMLElement,expected?:KeySymbols){
- if(expected)showKeyRows(container.closest('.map-view'),expected);
+ const view=container.closest('.map-view');
+ for(const [name,open] of [['data-pins',expected?.pins],['data-unavailable',expected?.unavailable],['data-no-score',expected?.noScore]] as const)if(open)view?.toggleAttribute(name,true);
  const area=container.getBoundingClientRect();
  return [...container.closest('.map-area')?.querySelectorAll(OBSTACLES)??[]].map(element=>element.getBoundingClientRect()).filter(box=>box.width&&box.height)
   .map(box=>({left:box.left-area.left,top:box.top-area.top,right:box.right-area.left,bottom:box.bottom-area.top}));
