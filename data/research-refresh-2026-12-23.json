@@ -1,0 +1,308 @@
+{
+  "baselineCommit": "ee4a60d",
+  "checkedAt": "2026-12-23",
+  "sharedAvailabilityRevision": 594,
+  "liveEndpoints": [
+    "https://bankandbend.com/api/corpus",
+    "https://bankandbend.com/api/availability"
+  ],
+  "scope": "The four accesses whose availability review was due December 23, and two available accesses that failed the high-water check after gauge readings rose. The parking and routes at the four due accesses were not verified again, because nothing gave reason to doubt them.",
+  "evidenceReport": "docs/research/2026-12-23-due-spot-review.md",
+  "availabilityProposal": "data/availability-proposals-2026-12-26.json",
+  "listedAccesses": 4,
+  "coveredAccesses": 4,
+  "batches": [
+    "due",
+    "high-water"
+  ],
+  "countsByState": {
+    "WA": 6,
+    "OR": 0
+  },
+  "dispositionsByState": {
+    "WA": {
+      "verified unchanged": 2,
+      "changed": 3,
+      "unresolved": 1
+    },
+    "OR": {}
+  },
+  "effectiveAvailabilityByState": {
+    "WA": {
+      "active": 2,
+      "inactive": 4
+    },
+    "OR": {
+      "active": 0,
+      "inactive": 0
+    }
+  },
+  "earlierProposals": {
+    "open": 0,
+    "covered": 0,
+    "replacedByThisProposal": []
+  },
+  "statusChanges": [
+    {
+      "id": "rio-park-marine-park-west-bank",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The Columbia was high on December 23 and may come within 2 feet of the top of the beach during the week ending December 30. No place to stand is confirmed above high water. The park is open."
+    }
+  ],
+  "failedRequests": [
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export",
+      "result": "HTTP 500",
+      "alternatives": [
+        "The tiles from the same Esri service loaded and were inspected."
+      ],
+      "affects": [
+        "cowlitz-barrier-dam-bank",
+        "rio-park-marine-park-west-bank"
+      ]
+    }
+  ],
+  "catalogChecks": {
+    "checkedAt": "2026-12-23",
+    "scope": "The high-water check covered every available spot on connected water in both states.",
+    "highWater": {
+      "movedPoint": [
+        "cowlitz-barrier-dam-bank"
+      ],
+      "turnedOff": [
+        "rio-park-marine-park-west-bank"
+      ]
+    }
+  },
+  "unresolved": [
+    {
+      "id": "east-fork-two-forks-walk-in-bank",
+      "open": [
+        "When the highway will reopen, and whether visitors can reach NW Toenjes Road before then.",
+        "Where a dry place to stand is on the wooded shore."
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "chehalis-rainbow-falls-state-park-bank",
+      "name": "Chehalis River · Rainbow Falls State Park bank",
+      "state": "WA",
+      "batch": "due",
+      "researchedAt": "2026-12-23",
+      "disposition": "verified unchanged",
+      "changedFields": [
+        "availability",
+        "currentStatus",
+        "researchLog",
+        "sources",
+        "waterQuality"
+      ],
+      "activeAtBaseline": false,
+      "effectiveActive": false,
+      "liveOverrideRevision": 0,
+      "nextReviewAt": "2027-01-04",
+      "checks": {
+        "access": "State Parks still lists the park as completely closed, with the December 21 notice.",
+        "rules": "WDFW still lists the November 29 order. It keeps this reach closed to all fishing until further notice.",
+        "waterAdvisories": "The state fish consumption page was read. Its statewide advice still applies."
+      },
+      "remaining": [
+        "When State Parks will reopen the park.",
+        "When WDFW will reopen this reach.",
+        "Where a dry place to stand is, clear of the falls."
+      ]
+    },
+    {
+      "id": "deep-lake-millersylvania-bank",
+      "name": "Deep Lake · Millersylvania bank",
+      "state": "WA",
+      "batch": "due",
+      "researchedAt": "2026-12-23",
+      "disposition": "verified unchanged",
+      "changedFields": [
+        "availability",
+        "currentStatus",
+        "researchLog",
+        "sources",
+        "waterQuality"
+      ],
+      "activeAtBaseline": false,
+      "effectiveActive": false,
+      "liveOverrideRevision": 0,
+      "nextReviewAt": "2026-12-28",
+      "checks": {
+        "access": "State Parks still lists the park as completely closed, on the park page and on the alerts page.",
+        "rules": "No emergency rule names Deep Lake in Thurston County.",
+        "waterAdvisories": "The state algae list and the county page post no advisory for this lake.",
+        "stocking": "State records show nothing after the November 10 delivery. The stocking plan was not read, so the stocking dates did not move."
+      },
+      "remaining": [
+        "When State Parks will reopen the park."
+      ]
+    },
+    {
+      "id": "east-fork-two-forks-walk-in-bank",
+      "name": "East Fork Lewis: Two Forks walk-in bank",
+      "state": "WA",
+      "batch": "due",
+      "researchedAt": "2026-12-23",
+      "disposition": "unresolved",
+      "changedFields": [
+        "accessAudit",
+        "availability",
+        "currentStatus",
+        "researchLog",
+        "sources",
+        "unknowns",
+        "waterQuality"
+      ],
+      "activeAtBaseline": false,
+      "effectiveActive": false,
+      "liveOverrideRevision": 5,
+      "nextReviewAt": "2026-12-30",
+      "checks": {
+        "access": "The county’s December 22 update keeps NW Pacific Highway closed into early next week. It says the closure does not block access to any property. The WDFW unit page is unchanged.",
+        "rules": "The river season runs through March 15. No emergency rule names the East Fork.",
+        "waterAdvisories": "The state algae list is clear."
+      },
+      "remaining": [
+        "When the highway will reopen, and whether visitors can reach NW Toenjes Road before then.",
+        "Where a dry place to stand is on the wooded shore."
+      ]
+    },
+    {
+      "id": "lewis-merwin-hatchery-launch-bank",
+      "name": "North Fork Lewis · Merwin Hatchery launch bank",
+      "state": "WA",
+      "batch": "due",
+      "researchedAt": "2026-12-23",
+      "disposition": "changed",
+      "changedFields": [
+        "accessAudit",
+        "accessNotes",
+        "availability",
+        "currentStatus",
+        "description",
+        "overallReason",
+        "researchLog",
+        "retentionNotes",
+        "scoreReasons",
+        "seasonNotes",
+        "seasonality",
+        "sources",
+        "walk",
+        "waterQuality"
+      ],
+      "activeAtBaseline": true,
+      "effectiveActive": true,
+      "liveOverrideRevision": 2,
+      "nextReviewAt": "2026-12-30",
+      "checks": {
+        "access": "PacifiCorp lists the launch for fishing and posts no closure there.",
+        "rules": "The season runs December 16 through April 30. No emergency rule names the Lewis. The January salmon limit was added.",
+        "waterAdvisories": "The state algae list, the county page, and the state index of fish advisories by water name no advisory for this river.",
+        "prospects": "Nine bank anglers on the whole river had no catch in the December 22 report. That is too few to change the December score of 6.",
+        "waterLevel": "Ground 61.7 feet in the 2023 USGS 3DEP survey. The water can reach 55.2 feet, from Lewis at Ariel.",
+        "waterMargin": {
+          "status": "pass",
+          "feet": 6.48,
+          "required": 2,
+          "validThrough": "2026-12-30"
+        }
+      },
+      "remaining": [
+        "No catch count for this bank was found."
+      ]
+    },
+    {
+      "id": "cowlitz-barrier-dam-bank",
+      "name": "Cowlitz River · Barrier Dam public bank",
+      "state": "WA",
+      "batch": "high-water",
+      "researchedAt": "2026-12-23",
+      "disposition": "changed",
+      "changedFields": [
+        "accessNotes",
+        "availability",
+        "currentStatus",
+        "fishing",
+        "lng",
+        "researchLog",
+        "sources",
+        "unknowns",
+        "visualVerification"
+      ],
+      "activeAtBaseline": true,
+      "effectiveActive": true,
+      "liveOverrideRevision": 0,
+      "nextReviewAt": "2026-12-30",
+      "checks": {
+        "access": "WDFW lists the site open, and Tacoma Power, which manages the launch, posts no closure there.",
+        "rules": "The river rules are unchanged, and no emergency rule closes this part of the Cowlitz.",
+        "imagery": "The new point is open upper gravel in the July 2025 aerial, south of the launch lane and about 110 feet from a switchback ramp.",
+        "waterLevel": "Ground 233.2 feet in the 2017 USGS 3DEP survey. The water can reach 229.79 feet, from lidar water surface 224.9 plus the 4.9-foot rise at Cowlitz below Mayfield Dam.",
+        "waterMargin": {
+          "status": "pass",
+          "feet": 3.38,
+          "required": 3,
+          "validThrough": "2026-12-30"
+        }
+      },
+      "pinMoves": {
+        "fishing": {
+          "from": {
+            "lat": 46.515991,
+            "lng": -122.637799
+          },
+          "to": {
+            "lat": 46.515991,
+            "lng": -122.637773
+          }
+        }
+      },
+      "remaining": [
+        "Where the posted closure markers stand along the bank.",
+        "Whether the ramp beside the lot is the wheelchair ramp in the state rules."
+      ]
+    },
+    {
+      "id": "rio-park-marine-park-west-bank",
+      "name": "Rio Park · Marine Park west bank",
+      "state": "WA",
+      "batch": "high-water",
+      "researchedAt": "2026-12-23",
+      "disposition": "changed",
+      "changedFields": [
+        "availability",
+        "currentStatus",
+        "fishing",
+        "researchLog",
+        "scoreReasons",
+        "sources",
+        "unknowns",
+        "visualVerification"
+      ],
+      "activeAtBaseline": true,
+      "effectiveActive": false,
+      "liveOverrideRevision": 0,
+      "nextReviewAt": "2026-12-30",
+      "checks": {
+        "access": "The city still allows fishing at Marine Park, and its page posts no closure.",
+        "rules": "The Columbia rules match the listing, and no emergency rule names this part of the river.",
+        "imagery": "In the March 2026 aerial the only higher ground on the beach side is a short, steep path between brush, with willow branches over it.",
+        "waterLevel": "Ground 18.7 feet in the 2010 USGS 3DEP survey. The water can reach 17.1 feet, from Columbia below Bonneville Dam.",
+        "waterMargin": {
+          "status": "short",
+          "feet": 1.61,
+          "required": 2,
+          "validThrough": "2026-12-30"
+        }
+      },
+      "remaining": [
+        "Whether any open, public place to stand here stays dry at high water."
+      ]
+    }
+  ]
+}

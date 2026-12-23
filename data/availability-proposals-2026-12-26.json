@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-23",
+  "baseGlobalRevision": 594,
+  "scope": "The two due accesses that have a saved shared record. Two Forks stays unavailable and Merwin Hatchery stays available. Both get new check dates and a current reason.",
+  "records": [
+    {
+      "spotId": "east-fork-two-forks-walk-in-bank",
+      "expectedRevision": 5,
+      "availability": {
+        "active": false,
+        "reason": "No dry place to fish on the wooded shore is confirmed. A mudslide on December 21 also closed NW Pacific Highway from NW Bolen Street to NW Bratton Road, and Clark County expects the closure to last into the week of December 28. NW Toenjes Road, which leads to the WDFW parking area, turns off inside the closed stretch.",
+        "checkedAt": "2026-12-23",
+        "nextReviewAt": "2026-12-30",
+        "sourceUrls": [
+          "https://wdfw.wa.gov/places-to-go/wildlife-areas/two-forks-wildlife-area-unit",
+          "https://wdfw.wa.gov/sites/default/files/publications/02059/draft-wdfw02059.pdf",
+          "https://clark.wa.gov/public-works/mudslide-closes-nw-pacific-highway-northwest-la-center",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8"
+        ]
+      }
+    },
+    {
+      "spotId": "lewis-merwin-hatchery-launch-bank",
+      "expectedRevision": 2,
+      "availability": {
+        "active": true,
+        "reason": "The state season for this part of the North Fork Lewis runs from December 16 through April 30, and no emergency rule closes it. PacifiCorp lists the Merwin Hatchery Boat Launch for fishing and posts no closure there.",
+        "checkedAt": "2026-12-23",
+        "nextReviewAt": "2026-12-30",
+        "sourceUrls": [
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+          "https://www.pacificorp.com/community/recreation/washington.html",
+          "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        ]
+      }
+    }
+  ]
+}
