@@ -124,7 +124,7 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .map-area .map-error{top:76px;bottom:auto;left:8px;right:8px;width:fit-content;max-width:min(340px,calc(100% - 16px));margin-inline:auto;transform:none}
 .map-area:has(.map-filter-reset) .map-error{top:136px}
 @media(max-width:760px){.map-area .map-error{top:66px}}
-@media(min-width:761px){@container (max-width:399px){.map-area .imagery-note{left:8px;right:60px;bottom:40px}.map-area .map-legend{bottom:92px}}@container (max-width:259px){.map-area .imagery-note{right:8px;bottom:215px}.map-area .map-error{top:180px}}}
+@media(min-width:761px){@container (max-width:399px){.map-area .imagery-note{left:8px;right:60px;bottom:44px}.map-area .map-legend{bottom:92px}}@container (max-width:259px){.map-area .imagery-note{right:8px;bottom:215px}.map-area .map-error{top:180px}}}
 /* These control groups clip what overflows them, so their focus ring is drawn inside. */
 .map-area .leaflet-right .leaflet-control-zoom{margin-right:12px}.map-tools button:focus-visible,.map-area .leaflet-control-zoom a:focus-visible{outline:2px solid #dce8a3;outline-offset:-3px}
 
