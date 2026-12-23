@@ -989,7 +989,7 @@
       ],
       "zeroNewLeads": false,
       "blockers": [
-        "USFS fs.usda.gov pages returned HTTP 403 to direct Python urllib; verified seasonal closures via OSMB live OA feed and web search."
+        "Direct requests to Forest Service pages returned HTTP 403. The Marine Board access report confirmed the boat ramp closures."
       ],
       "outcome": "Added four Detroit listings. The December 21 review recorded 7 percent reservoir storage. The December 22 Oregon State Marine Board report lists Mongold Day Use closed with water below the end of its ramp. The four listings remain inactive due to low water, the winter closure, or unconfirmed access."
     },
@@ -1095,12 +1095,12 @@
       "sourcesPlanned": "Sherman County Parks, USFS Grasshopper Fire closure status check, ODFW Easy Angling Central Zone, ODFW Dec 18 Columbia updates",
       "sourcesCheckedCount": 4,
       "leadsFound": [
-        "Confirmed USFS lifted Grasshopper Fire emergency order Dec 1, 2026 while OSMB still posts closure through Dec 31 and winter snow roads remain closed",
+        "The Marine Board attributed the Rock Creek Reservoir closure to the Grasshopper Fire. The December 23 review found the federal September 4 reopening report and identified December 31 as the end of map display.",
         "Confirmed ODFW Jan 1 to Mar 31, 2027 Columbia steelhead prohibition above The Dalles Dam"
       ],
       "zeroNewLeads": true,
       "blockers": [],
-      "outcome": "Verified current fire, winter road, and 2027 Columbia River steelhead regulation statuses."
+      "outcome": "Recorded the Marine Board closure report and the 2027 Columbia River steelhead rule."
     },
     {
       "checkedAt": "2026-12-21",
@@ -3871,9 +3871,10 @@
       "routeMinutes": 146.13,
       "decision": "added",
       "matchedSpotId": "rock-creek-reservoir-wasco-bank",
-      "boatLaunchMarginCheck": "The parking pin moved clear of the launch approach. The fishing pin is withheld pending a usable shore position. Winter and the Oregon State Marine Board’s post-fire closure still apply.",
-      "reason": "The parking pin moved clear of the launch approach. The fishing pin is withheld pending a usable shore position. Winter and the Oregon State Marine Board’s post-fire closure still apply.",
+      "boatLaunchMarginCheck": "The parking pin moved clear of the launch approach. The fishing pin is withheld pending a usable shore position.",
+      "reason": "The Forest Service lists Rock Creek Reservoir Day Use as closed. The fishing pin is withheld pending a usable shore position.",
       "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/rock-creek-reservoir-day-use",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://myodfw.com/articles/easy-angling-central-zone",
@@ -3881,7 +3882,7 @@
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13512307.380%2C5656279.299%2C-13512151.214%2C5656435.466&bboxSR=3857&imageSR=3857&size=320%2C320&format=jpg&f=image",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13512195.753%2C5656275.019%2C-13512053.783%2C5656416.988&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image"
       ],
-      "originalFinding": "Added as Rock Creek Reservoir Mt. Hood day-use shore (inactive for winter snow and OSMB closure notice)."
+      "originalFinding": "Added as an inactive day-use shore listing. The Marine Board report cited the Grasshopper Fire."
     },
     {
       "state": "OR",
@@ -4470,8 +4471,9 @@
       "decision": "added",
       "matchedSpotId": "detroit-lake-hoover-campground-pier",
       "boatLaunchMarginCheck": "The Forest Service lists a fishing pier separate from the ramp. The aerial inspection leaves the exact parking, fishing position, and approach unconfirmed.",
-      "reason": "The Oregon State Marine Board’s December 22 report lists the Hoover boat ramp closed. Legal day-use parking, the fishing pier, and the route to it still need confirmation. Both coordinate pins remain withheld.",
+      "reason": "The Forest Service lists Hoover Campground closed for the 2026 season and expects it to reopen in spring 2027. Legal day-use parking, the fishing pier, and the route to it still need confirmation. Both coordinate pins remain withheld.",
       "sourceUrls": [
+        "https://www.fs.usda.gov/r06/willamette/recreation/hoover-campground",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://myodfw.com/articles/easy-angling-willamette-zone",
@@ -7346,7 +7348,7 @@
         {
           "url": "https://www.fs.usda.gov/r06/mthood/recreation/rock-creek-reservoir-campground",
           "status": 403,
-          "alternative": "Verified Rock Creek Reservoir status via OSMB Opportunities and Access Report (HTTP 200), ODFW Easy Angling Central Zone (HTTP 200), and Grasshopper Fire lift reports."
+          "alternative": "The Marine Board access report (HTTP 200) attributes the closure to the Grasshopper Fire. A federal September 4 fire update records the reopening. On December 23, the Forest Service day-use page listed the site as closed and gave the 2026 operating season. A repeat direct request to the day-use page returned HTTP 403."
         },
         {
           "url": "https://www.fs.usda.gov/r06/mthood/recreation/keeps-mill-campground",
@@ -7356,7 +7358,7 @@
         {
           "url": "https://www.fs.usda.gov/r06/willamette/recreation/hoover-campground",
           "status": 403,
-          "alternative": "The Oregon State Marine Board report (HTTP 200) confirms the Hoover boat ramp closure. ODFW Easy Angling (HTTP 200) identifies Hoover Campground in the Detroit Lake area."
+          "alternative": "The Oregon State Marine Board report (HTTP 200) confirms the Hoover boat ramp closure. ODFW Easy Angling (HTTP 200) identifies Hoover Campground in the Detroit Lake area. On December 23, the Forest Service page listed the campground closed for the 2026 season with expected reopening in spring 2027. A repeat direct request returned HTTP 403."
         },
         {
           "url": "https://www.cityofseaside.us/parks-trails",
@@ -8916,8 +8918,9 @@
           "fishing": null
         },
         "active": false,
-        "reason": "The Oregon State Marine Board’s December 22 report lists the Hoover boat ramp closed. Legal day-use parking, the fishing pier, and the route to it still need confirmation.",
+        "reason": "The Forest Service lists Hoover Campground closed for the 2026 season and expects it to reopen in spring 2027. Legal day-use parking, the fishing pier, and the route to it still need confirmation.",
         "evidenceUrls": [
+          "https://www.fs.usda.gov/r06/willamette/recreation/hoover-campground",
           "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=24",
           "https://www.recreation.gov/camping/campgrounds/233693",
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13594784.307%2C5576683.949%2C-13594629.512%2C5576838.744&bboxSR=3857&imageSR=3857&size=320%2C320&format=jpg&f=image",
@@ -9181,8 +9184,11 @@
           "lng": -121.381482
         },
         "active": false,
-        "reason": "Rock Creek Reservoir's day-use access is closed for winter and remained listed closed after the Grasshopper Fire. The shore approach needs confirmation after reopening.",
+        "reason": "The Forest Service lists Rock Creek Reservoir Day Use as closed. A usable fishing position and the route from the gravel lot still need confirmation.",
         "evidenceUrls": [
+          "https://www.fs.usda.gov/r06/mthood/recreation/rock-creek-reservoir-day-use",
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+          "https://inciweb.wildfire.gov/node/331606",
           "https://myodfw.com/articles/easy-angling-central-zone",
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13512386.417%2C5656245.637%2C-13512230.251%2C5656401.803&bboxSR=3857&imageSR=3857&size=320%2C320&format=jpg&f=image",
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13512307.380%2C5656279.299%2C-13512151.214%2C5656435.466&bboxSR=3857&imageSR=3857&size=320%2C320&format=jpg&f=image",
@@ -9283,7 +9289,7 @@
           "from": "2026-10-19",
           "through": "2027-04-30"
         },
-        "reason": "The map start and end dates were used as a facility closure schedule. The operating dates, closure date, and anticipated opening date fields are empty. The December 22 report confirms the boat ramp closure."
+        "reason": "The map start and end dates were used as a facility closure schedule. The operating dates, closure date, and anticipated opening date fields are empty. The Marine Board's December 22 report confirms the boat ramp closure. The Forest Service lists the campground closed for the 2026 season and expects it to reopen in spring 2027."
       },
       {
         "spotId": "rock-creek-reservoir-wasco-bank",
@@ -9294,7 +9300,7 @@
           "from": "2026-07-31",
           "through": "2026-12-31"
         },
-        "reason": "The map end date was described as the end of the fire closure. The operating dates, closure date, and anticipated opening date fields are empty. The December 22 report identifies the post-fire closure without a reopening date."
+        "reason": "The map end date was described as the end of the fire closure. The operating dates, closure date, and anticipated opening date fields are empty. The Marine Board's December 22 report cites the Grasshopper Fire. The September 4 fire update recorded a reopening. The Forest Service currently lists the day-use area as closed and gives its 2026 operating season."
       }
     ]
   }

@@ -227517,7 +227517,7 @@
         "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "checkedAt": "2026-12-21",
         "kind": "agency",
-        "supports": "Confirms Cove Creek, Hoover, and Southshore ramps are closed for winter."
+        "supports": "Lists the Cove Creek, Hoover, and Southshore boat ramps as closed."
       },
       {
         "id": "odfw-easy-will-20261221",
@@ -227615,7 +227615,7 @@
         "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "checkedAt": "2026-12-23",
         "kind": "agency",
-        "supports": "Lists the Hoover boat ramp closed during winter drawdown."
+        "supports": "Lists the Hoover boat ramp as closed."
       },
       {
         "id": "osmb-hoover-feature-20261223",
@@ -227624,6 +227624,14 @@
         "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "Lists October 19, 2026 and April 30, 2027 as map display dates. Operating dates, closure date, and anticipated reopening date are empty."
+      },
+      {
+        "id": "forest-service-hoover-closure-20261223",
+        "title": "U.S. Forest Service: Hoover Campground",
+        "url": "https://www.fs.usda.gov/r06/willamette/recreation/hoover-campground",
+        "checkedAt": "2026-12-23",
+        "kind": "manager",
+        "supports": "Lists Hoover Campground closed for the 2026 season and expects it to reopen in spring 2027."
       }
     ],
     "parking": null,
@@ -227641,13 +227649,13 @@
       "minutes": null,
       "description": "The walking route to the fishing position still needs confirmation."
     },
-    "accessNotes": "The public day-use area is reached via Blowout Road. The boat ramp is closed. Legal day-use parking and the route to the fishing pier still need confirmation.",
+    "accessNotes": "Blowout Road leads to the day-use area. The Oregon State Marine Board lists the boat ramp closed. Legal day-use parking and the route to the fishing pier still need confirmation.",
     "retentionNotes": "Willamette Zone lake rules apply on Detroit Reservoir: 5 trout per day (8-inch minimum), 10 kokanee per day. Check OHA cyanobacteria precaution notices.",
     "seasonNotes": "Strongest bank fishing runs May through August; cooler North Santiam River inflow keeps trout active here longer into mid-summer than in the main basin.",
-    "crowdNotes": "Moderate summer camper and day-use pressure; closed to vehicles from late October through April.",
+    "crowdNotes": "Moderate summer use by campers and day visitors.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "The Oregon State Marine Board’s December 22 report lists the Hoover boat ramp closed. Legal day-use parking, the fishing pier, and the route to it still need confirmation.",
+      "summary": "The Forest Service lists Hoover Campground closed for the 2026 season and expects it to reopen in spring 2027. Legal day-use parking, the fishing pier, and the route to it still need confirmation.",
       "checkedAt": "2026-12-23"
     },
     "history": {
@@ -227655,18 +227663,19 @@
       "notes": ""
     },
     "unknowns": [
-      "Exact 2027 spring reopening date depending on reservoir refill and snowmelt.",
+      "Exact spring 2027 reopening date for Hoover Campground.",
       "The former point is by the ramp approach under tree cover. The location of legal day-use stalls still needs confirmation.",
       "The old point is beside the launch. The separate fishing pier cannot yet be identified from the visible structures."
     ],
     "researchLog": [
       "2026-12-21: Added during Oregon ten-mile expansion with sibling Detroit Lake stocking and cyanobacteria evidence. The earlier review read the Marine Board’s October 19, 2026 and April 30, 2027 map dates as a closure schedule.",
-      "2026-12-22: Set the listing inactive, pending confirmation of spring reservoir and access conditions. The December 23 source review removed the schedule based on map visibility dates.",
+      "2026-12-22: Set the listing inactive. The December 23 source review removed the schedule based on map visibility dates.",
       "2026-12-23: The 2027 Oregon fishing regulations identify brown bullhead catfish and crayfish in the Detroit Reservoir mercury advisory. Added that guidance alongside the cyanobacteria precaution.",
       "2026-12-23: Withheld parking coordinate 44.714757, -122.123588. The former point is by the ramp approach under tree cover. The location of legal day-use stalls still needs confirmation.",
       "2026-12-23: Withheld fishing coordinate 44.714976, -122.123330. The old point is beside the launch. The separate fishing pier cannot yet be identified from the visible structures.",
-      "2026-12-23: Rechecked the December 22 Oregon State Marine Board report. Lists the Hoover boat ramp closed during winter drawdown.",
-      "2026-12-23: Checked Marine Board map record 1268 and confirmed that the operating, closure, and anticipated opening fields are empty. The December 22 Marine Board report confirms the ramp closure. The fishing pier and route still need verification before enabling directions."
+      "2026-12-23: The December 22 Oregon State Marine Board report lists the Hoover boat ramp as closed.",
+      "2026-12-23: Checked Marine Board map record 1268 and confirmed that the operating, closure, and anticipated opening fields are empty. The December 22 Marine Board report confirms the ramp closure. The fishing pier and route still need verification before enabling directions.",
+      "2026-12-23: The Forest Service lists Hoover Campground closed for the 2026 season and expects it to reopen in spring 2027."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -227690,10 +227699,11 @@
     },
     "availability": {
       "active": false,
-      "reason": "The Oregon State Marine Board’s December 22 report lists the Hoover boat ramp closed. Legal day-use parking, the fishing pier, and the route to it still need confirmation.",
+      "reason": "The Forest Service lists Hoover Campground closed for the 2026 season and expects it to reopen in spring 2027. Legal day-use parking, the fishing pier, and the route to it still need confirmation.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-05-01",
       "sourceUrls": [
+        "https://www.fs.usda.gov/r06/willamette/recreation/hoover-campground",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
@@ -227938,11 +227948,10 @@
         1,
         1
       ],
-      "rationale": "Closed November through April; cooler river inflow extends strong rainbow trout prospects through July and August.",
+      "rationale": "Spring stocking and cooler river inflow extend strong rainbow trout prospects through July and August.",
       "sourceIds": [
         "odfw-stocking-20261221",
-        "odfw-easy-will-20261221",
-        "osmb-hoover-20261221"
+        "odfw-easy-will-20261221"
       ],
       "reviewedAt": "2026-12-21"
     },
@@ -230453,6 +230462,32 @@
         "checkedAt": "2026-12-23",
         "kind": "agency",
         "supports": "Lists December 31, 2026 as the map end date. The operating, closure, and anticipated opening fields are empty."
+      },
+      {
+        "id": "forest-service-rock-creek-day-use-20261223",
+        "title": "U.S. Forest Service: Rock Creek Reservoir Day Use",
+        "url": "https://www.fs.usda.gov/r06/mthood/recreation/rock-creek-reservoir-day-use",
+        "checkedAt": "2026-12-23",
+        "kind": "manager",
+        "supports": "Lists the day-use area as closed and gives April 18 through October 13 as its 2026 operating season."
+      },
+      {
+        "id": "osmb-rockcreek-closure-20261223",
+        "title": "Oregon State Marine Board: December 22, 2026 Opportunities and Access Report",
+        "url": "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "checkedAt": "2026-12-23",
+        "publishedAt": "2026-12-22",
+        "kind": "agency",
+        "supports": "Attributes the reported closure of Rock Creek Reservoir Campground and Day Use to the Grasshopper Fire."
+      },
+      {
+        "id": "inciweb-rock-creek-reopening-20261223",
+        "title": "InciWeb: September 4 Grasshopper Fire update",
+        "url": "https://inciweb.wildfire.gov/node/331606",
+        "checkedAt": "2026-12-23",
+        "publishedAt": "2026-09-04",
+        "kind": "agency",
+        "supports": "Reports that Rock Creek Campground and Day Use Area reopened when the Forest Service reduced the fire closure area."
       }
     ],
     "parking": {
@@ -230482,13 +230517,13 @@
       "minutes": null,
       "description": "The walking route to the fishing position still needs confirmation."
     },
-    "accessNotes": "Check Forest Service and Marine Board notices before using the access road.",
+    "accessNotes": "The Forest Service lists the day-use area as closed. It lists April 18 through October 13 for the 2026 operating season.",
     "retentionNotes": "Central Zone lake regulations apply: 5 trout per day (8-inch minimum), open all year. Irrigation drawdown lowers water sharply by late summer.",
     "seasonNotes": "Prime spring fishery runs mid-April through June right after ODFW stocks 12,800 legal and trophy rainbow trout; heavy irrigation drawdown shrinks the pool by August.",
-    "crowdNotes": "Popular east-side family campground in spring and early summer; closed during winter snow.",
+    "crowdNotes": "Popular with families in spring and early summer.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "Rock Creek Reservoir's day-use access is closed for winter and remained listed closed after the Grasshopper Fire. The shore approach needs confirmation after reopening.",
+      "summary": "The Forest Service lists Rock Creek Reservoir Day Use as closed. A usable fishing position and the route from the gravel lot still need confirmation.",
       "checkedAt": "2026-12-23"
     },
     "history": {
@@ -230496,14 +230531,15 @@
       "notes": ""
     },
     "unknowns": [
-      "Exact spring 2027 opening date for Rock Creek Reservoir Day Use and any residual Grasshopper Fire hazard-tree repairs.",
+      "2027 reopening date for Rock Creek Reservoir Day Use.",
       "The former point is inland of the reservoir edge. A reachable fishing position that works at normal lake levels needs confirmation."
     ],
     "researchLog": [
-      "2026-12-21: Added during Oregon ten-mile expansion (previously outside the 120-minute range); marked inactive for winter snow and active OSMB Grasshopper Fire closure notice.",
+      "2026-12-21: Added as inactive during the Oregon ten-mile expansion after falling outside the previous 120-minute range. The Oregon State Marine Board report cited the Grasshopper Fire.",
       "2026-12-23: Withheld fishing coordinate 45.220639, -121.383131. The former point is inland of the reservoir edge. A reachable fishing position that works at normal lake levels needs confirmation.",
       "2026-12-23: Parking coordinate moved from 45.220852, -121.382421 to 45.220780, -121.381482. Gravel parking area east of the surfaced access lane.",
-      "2026-12-23: Checked Marine Board map record 346. December 31 is the map display end date. The December 22 report still lists the post-fire closure, with no reopening date."
+      "2026-12-23: Checked Marine Board map record 346. December 31 is the map display end date. The December 22 Marine Board report attributes the closure to the Grasshopper Fire. A September 4 fire update reported that the Forest Service had reopened the site.",
+      "2026-12-23: The Forest Service day-use page lists the site as closed and gives April 18 through October 13 as its 2026 operating season."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -230528,10 +230564,11 @@
     },
     "availability": {
       "active": false,
-      "reason": "Rock Creek Reservoir's day-use access is closed for winter and remained listed closed after the Grasshopper Fire. The shore approach needs confirmation after reopening.",
+      "reason": "The Forest Service lists Rock Creek Reservoir Day Use as closed. A usable fishing position and the route from the gravel lot still need confirmation.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-04-15",
       "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/rock-creek-reservoir-day-use",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://myodfw.com/articles/easy-angling-central-zone",
@@ -230682,7 +230719,7 @@
         1,
         1
       ],
-      "rationale": "Heavily stocked in March and April with peak spring bank fishing once roads open in mid-April; late-summer irrigation drawdown and winter snow drop off-season prospects.",
+      "rationale": "Heavy March and April stocking drives peak spring bank prospects. The reservoir drops with late-summer irrigation drawdown.",
       "sourceIds": [
         "odfw-stocking-20261221",
         "odfw-easy-cent-20261221"
