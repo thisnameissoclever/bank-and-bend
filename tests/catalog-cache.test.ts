@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {WEIGHTS} from '../lib/model.ts';
 import assert from 'node:assert/strict';
 import {createCatalogFiles, sha256} from '../lib/catalog-files.ts';
+import {catalogShard} from '../lib/catalog.ts';
 import type {CatalogInput} from '../lib/catalog.ts';
 import {createCatalogCache} from '../mobile/src/catalog-cache.ts';
 
@@ -57,10 +58,35 @@ test('times out stalled response bodies and shares concurrent refreshes', async 
 });
 
 test('rejects correctly tagged malformed list data', async () => {
- for (const mutate of [(list: any) => {list.version = 2;}, (list: any) => {list.spots = [];}, (list: any) => {list.weights.seclusion = 'bad';}, (list: any) => {delete list.spots[0].name;}]) {
+ for (const mutate of [
+  (list: any) => {list.version = 2;}, (list: any) => {list.spots = [];},
+  (list: any) => {list.weights.seclusion = 'bad';}, (list: any) => {delete list.spots[0].name;},
+  (list: any) => {list.spots[0].walk.description = null;},
+  (list: any) => {list.spots[0].currentStatus.summary = 1;},
+  (list: any) => {list.spots[0].visualVerification.sourceIds = [null];},
+  (list: any) => {list.spots[0].parking = {lat: 1};},
+  (list: any) => {list.spots[0].scheduledClosures = [null];},
+  (list: any) => {list.spots[0].stocking = {events: [null]};},
+  (list: any) => {list.availabilityRecords[spot.id] = {active: false};},
+ ]) {
   const list = JSON.parse(seed.list.body); mutate(list); const body = JSON.stringify(list); const tag = sha256(body);
-  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {}, fetch: async () => reply(body, tag)});
-  await cache.refresh(); assert.equal(cache.status, 'refresh-error'); assert.equal(cache.snapshot.files.list.tag, seed.list.tag); assert.ok(cache.lastError);
+  let saves = 0;
+  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {saves++;}, fetch: async () => reply(body, tag)});
+  await cache.refresh(); assert.equal(cache.status, 'refresh-error'); assert.equal(cache.snapshot.files.list.tag, seed.list.tag); assert.equal(saves, 0); assert.ok(cache.lastError);
+ }
+});
+
+test('retains the saved snapshot when a correctly tagged detail is malformed', async () => {
+ for (const mutate of [(entry:any) => {for (const key of Object.keys(entry)) if (key !== 'id') delete entry[key];}, (entry:any) => {entry.sources = [null];}, (entry:any) => {entry.privacyReview = {limitations: 'bad'};}]) {
+  const index = catalogShard(spot.id), part = JSON.parse(seed.shards[index].body);
+  mutate(part.entries[0]);
+  const partBody = JSON.stringify(part), partTag = sha256(partBody);
+  const list = JSON.parse(seed.list.body); list.detailTags[index] = partTag; list.checkedAt = '2026-01-02';
+  const listBody = JSON.stringify(list), listTag = sha256(listBody);
+  let saves = 0;
+  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {saves++;}, fetch: async url => String(url).endsWith('/list') ? reply(listBody,listTag) : reply(partBody,partTag)});
+  await cache.refresh();
+  assert.equal(cache.status,'refresh-error'); assert.equal(cache.snapshot.files.list.tag,seed.list.tag); assert.equal(saves,0);
  }
 });
 

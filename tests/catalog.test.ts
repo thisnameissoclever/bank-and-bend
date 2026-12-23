@@ -34,6 +34,28 @@ test('parts are paired and missing, altered or duplicate data is rejected',async
  await assert.rejects(reconstructCatalog({...list,detailTags:tags},duplicate,sha256));
  await assert.rejects(reconstructCatalog({...list,version:2 as 1},bodies,sha256));
 });
+test('rejects incomplete or malformed detail even when its hash matches',async()=>{
+ const files=createCatalogFiles(input), index=catalogShard(spots[0].id);
+ const mutations:((entry:any)=>void)[]=[
+  entry=>{for(const key of Object.keys(entry))if(key!=='id')delete entry[key];},
+  entry=>{entry.accessNotes=3;}, entry=>{entry.sources=[{id:'source'}];},
+  entry=>{entry.unknowns=[null];}, entry=>{entry.researchLog={};},
+  entry=>{delete entry.scoreReasons.seclusion;}, entry=>{entry.accessAudit={findings:null};},
+  entry=>{entry.privacyReview={limitations:[]};}, entry=>{entry.waterQuality={sourceIds:[]};},
+ ];
+ for(const mutate of mutations){
+  const list=parse(files.list.body), bodies=files.shards.map(s=>s.body), part=JSON.parse(bodies[index]);
+  mutate(part.entries.find((entry:{id:string})=>entry.id===spots[0].id));
+  bodies[index]=JSON.stringify(part);list.detailTags[index]=sha256(bodies[index]);
+  await assert.rejects(reconstructCatalog(list,bodies,sha256),/Invalid catalog detail fields/);
+ }
+});
+test('accepts absent optional detail fields',async()=>{
+ const clean={...spots[0]};
+ for(const key of ['fishingBackground','overallReason','ratingBasis','updateProtocol','accessAudit','privacyReview','waterQuality'] as const)delete clean[key];
+ const files=createCatalogFiles({...input,spots:[clean]});
+ assert.deepEqual((await reconstructCatalog(parse(files.list.body),files.shards.map(s=>s.body),sha256)).spots,[clean]);
+});
 test('static detail tags change only for the affected shard',()=>{
  const original=createCatalogShards(spots), changed=[...spots];changed[0]={...spots[0],description:spots[0].description+' update'};
  const updated=createCatalogShards(changed);

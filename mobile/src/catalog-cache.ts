@@ -6,8 +6,6 @@ type Snapshot = {files: CatalogFiles; list: CatalogList; spots: Awaited<ReturnTy
 export type Options = {seed: CatalogFiles; saved?: CatalogFiles | null; hash: Hash; fetch: typeof fetch; save: (files: CatalogFiles) => Promise<void>; timeoutMs?: number; concurrency?: number; initialStorageError?: unknown; repair?: boolean};
 const base = 'https://bankandbend.com/api/catalog/v1';
 const tagPattern = /^[a-f0-9]{64}$/;
-const keys = ['seclusion','bankQuantity','bankQuality','accessEase','waterManageability','scenery','seasonalProspects','evidence'] as const;
-const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
 
 // Availability carries live closures; research and weights break ties in that order.
 function newer(a: CatalogList, b: CatalogList): boolean {
@@ -19,9 +17,7 @@ function newer(a: CatalogList, b: CatalogList): boolean {
 async function validate(files: CatalogFiles, hash: Hash): Promise<Snapshot> {
  if (!files?.list || !tagPattern.test(files.list.tag) || await hash(files.list.body) !== files.list.tag || !Array.isArray(files.shards) || files.shards.length !== CATALOG_SHARDS) throw new Error('Invalid catalog files');
  const list = JSON.parse(files.list.body) as CatalogList;
- if (!list || !list.availabilityRecords || typeof list.availabilityRecords !== 'object' || Array.isArray(list.availabilityRecords) || !list.weights || typeof list.weights !== 'object' || !Number.isSafeInteger(list.availabilityRevision) || !Number.isSafeInteger(list.weightsRevision) || typeof list.checkedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(list.checkedAt)) throw new Error('Invalid catalog list');
- if (!Array.isArray(list.spots) || !list.spots.length || keys.some(k => typeof list.weights[k] !== 'number' || !Number.isFinite(list.weights[k]) || list.weights[k] < 0 || list.weights[k] > 100)) throw new Error('Invalid catalog weights or spots');
- if (list.spots.some(s => !s || typeof s.name !== 'string' || !['WA','OR'].includes(s.state) || typeof s.region !== 'string' || typeof s.waterType !== 'string' || !strings(s.waterSpeed) || !strings(s.species) || !Number.isFinite(s.lat) || !Number.isFinite(s.lng) || !s.scores || keys.some(k => s.scores[k] !== null && (typeof s.scores[k] !== 'number' || !Number.isFinite(s.scores[k]))) || !s.walk || !s.currentStatus || !s.history || !s.visualVerification)) throw new Error('Invalid spot');
+ if (!list || typeof list !== 'object') throw new Error('Invalid catalog list');
  if (files.shards.some((part, i) => !part || part.tag !== list.detailTags?.[i])) throw new Error('Invalid catalog parts');
  const data = await reconstructCatalog(list, files.shards.map(part => part.body), hash);
  return {files, list, ...data};

@@ -1,5 +1,6 @@
 import type {Spot, ScoreWeights} from './model.ts';
 import type {AvailabilityRecords} from './availability.ts';
+import {validCatalogMetadata,validDetail,validSummary} from './catalog-validation.ts';
 
 export const CATALOG_VERSION = 1 as const;
 export const CATALOG_SHARDS = 32;
@@ -18,8 +19,9 @@ export function catalogShard(id:string):number { let hash=2166136261; for(let i=
 
 export async function reconstructCatalog(list:CatalogList, bodies:string[], hash:(body:string)=>string|Promise<string>):Promise<{spots:Spot[]; effectiveSpots:Spot[]}> {
  if(list.version!==CATALOG_VERSION || !Array.isArray(list.spots) || !Array.isArray(list.detailTags) || list.detailTags.length!==CATALOG_SHARDS || bodies.length!==CATALOG_SHARDS) throw new Error('Invalid catalog version or part count');
+ if(!validCatalogMetadata(list)) throw new Error('Invalid catalog metadata');
  const base=new Map<string,CatalogSpot>();
- for(const spot of list.spots){if(!spot || typeof spot.id!=='string' || base.has(spot.id)) throw new Error('Invalid or duplicate catalog spot'); base.set(spot.id,spot);}
+ for(const spot of list.spots){if(!validSummary(spot) || base.has(spot.id)) throw new Error('Invalid or duplicate catalog spot'); base.set(spot.id,spot);}
  const details=new Map<string,CatalogDetail>();
  for(let index=0;index<CATALOG_SHARDS;index++){
   if(!/^[a-f0-9]{64}$/.test(list.detailTags[index]) || await hash(bodies[index])!==list.detailTags[index]) throw new Error('Catalog part tag mismatch');
@@ -28,6 +30,7 @@ export async function reconstructCatalog(list:CatalogList, bodies:string[], hash
   for(const entry of part.entries){
    if(!entry || typeof entry.id!=='string' || !base.has(entry.id) || details.has(entry.id) || catalogShard(entry.id)!==index) throw new Error('Invalid or duplicate catalog detail');
    if(Object.keys(entry).some(key=>key!=='id' && !(DETAIL_KEYS as readonly string[]).includes(key))) throw new Error('Unexpected catalog detail field');
+   if(!validDetail(entry)) throw new Error('Invalid catalog detail fields');
    details.set(entry.id,entry);
   }
  }
