@@ -10,7 +10,7 @@ sources:
   - code: lib/stocking.ts
   - code: lib/stocking-view.ts
   - code: lib/stocking-display.ts
-verified_at: 8550fd2
+verified_at: 7bc210a
 ---
 
 # Spot records and research files
@@ -110,6 +110,7 @@ Each spot carries its own `sources` array. Fields cite sources by `id`, and ever
 - `url` starts with `https://` or `http://` (tested). A source used by several spots is copied into each one.
 - `checkedAt` is the day you retrieved the source. `publishedAt` is the source's own date, when it has one.
 - `supports` states what this source establishes for this spot.
+- Keep one record of a page for each finding. When a new reading gives the same finding, keep the newest record, point every `sourceIds` reference to it, and add the earlier title, date, and ID to `researchLog`. Two records of one page may stay when they support different facts. A test rejects two records of one page with the same `supports` text.
 - `kind` is a short free-text class such as `agency`, `manager`, `regulations`, `advisory`, `aerial imagery`, or `angler report`. One value has behavior: `user` marks an anonymous firsthand observation, may have an empty `url`, and is published as "Angler field observation".
 
 All dates are `YYYY-MM-DD` Pacific calendar days. Each date answers one question:
@@ -246,7 +247,7 @@ Each event:
 | 1 | `fry`, `fingerling`, `smolt`, `juvenile`, or `put, grow and take` (also without commas or with `&`) | Young fish |
 | 2 | `fishPerPound` of 3 or fewer, so each fish weighs at least a third of a pound | Catchable fish |
 | 3 | `legal`, `catchable`, `jumbo`, `brood`, `adult`, `trophy`, or the word `one-pound` | Catchable fish |
-| 4 | A stated weight of 1 to 20 lb per fish, such as `1 lbs`, `1.5 lb`, `2-pound`, or `at least 1 lb`. The figure must not follow a digit, comma, or period, so `0.1 lb` does not count, and a figure over 20 is read as a total. A total weight such as `15 lb total` is the weight of the whole load, not of each fish. When the text contains `total`, a stated weight counts only if it is marked per fish with `each`, `apiece`, `per fish`, `/fish`, `average`, or `avg`, as in `1.5 lb each, 15 lb total`. | Catchable fish |
+| 4 | A stated weight of 1 to 20 lb per fish, such as `1 lbs`, `1.5 lb`, `2-pound`, or `at least 1 lb`. The figure must not follow a digit, comma, or period, so `0.1 lb` does not count, and a figure over 20 is read as a total. A total weight such as `15 lb total` is the weight of the whole load. When the text contains `total`, a stated weight counts only if it is marked per fish with `each`, `apiece`, `per fish`, `/fish`, `average`, or `avg`, as in `1.5 lb each, 15 lb total`. | Catchable fish |
 | 5 | `yearling` | Young fish |
 | 6 | None of these | Unknown size |
 

@@ -212,12 +212,13 @@
       "rule": "The fields rewritten here no longer say this record, this entry, or this listing. The overdue-spot audit later replaced many of them, and eight fields it wrote say this listing. Research log lines are dated history and keep their wording. References to an agency record, such as OHA's Foster Lake record, stay.",
       "dranoRuleCheck": "WAC 220-312-030 opens Drano Lake salmon March 16 through December 31. The prospects rationale says salmon cannot be kept in January, February, or the first half of March. The retention notes now cover every period in the rule: hatchery steelhead from January 1 through March 15, the March 16 to June 30, July, August to October, and November to December limits, the steelhead closures in July through October, the Wednesday and October Tuesday-to-Wednesday closures, the night closure, and the anti-snagging rule. The 12-inch salmon minimum comes from the statewide freshwater rule, WAC 220-313-010, and the 2026-2027 WDFW pamphlet repeats it for each Drano salmon period. The notes also give the statewide adult lengths, the rule to stop fishing for salmon after keeping the adult part of the daily limit, and the 20-inch hatchery steelhead minimum from WAC 220-310-090. Both Drano listings carry these notes and the Columbia River Salmon and Steelhead Endorsement, which the pamphlet and WAC 220-220-211 require there for ages 15 and older.",
       "anglerTextRewritten": "Ten privacy, room, overall, and background texts at Silver Lake Resort, Cowlitz Mission Bar, Haapa Boat Launch, Kress Lake, and Washougal Hathaway now describe the angler without a gender, and 20 sentences that began with a lowercase \"an angler\" are capitalized. The lowercase came from the stored text.",
-      "sourceTitleDateSuffixes": "Removed the trailing retrieved-date parenthetical from 670 source titles. Each source's checkedAt already held that date, so no date changed.",
+      "sourceTitleDateSuffixes": "Removed the date a source was read from 833 source titles. checkedAt holds the same date for 784. The other 49 were read again later, so checkedAt holds the later date: 37 were first read December 16, 2026, three November 19, and nine November 13. Each spot's researchLog records both dates.",
+      "repeatedPages": "On December 22, 2026, removed 1,105 source records from 400 spots because a newer record of the same page in the same spot gave the same finding. Every sourceIds reference now points to the newer record, and each spot's researchLog lists the earlier title, date, and ID. 1,597 repeated pages remain, counted per spot.",
       "latestDeliveryDates": "Eleven source descriptions that gave the latest WDFW delivery as an ISO date now write it in words. The Icehouse Lake description states that it was true on December 12, because a December 15 delivery is also stored.",
       "localLimitsReasons": "The availability reason on ten Willamette and Multnomah Channel spots pointed visitors to access notes for local limits. Eight now state the limit from the access notes, and Sellwood Riverfront and Meldrum Bar, whose notes list none, keep only the first sentence. The overdue-spot audit has since replaced all ten reasons.",
       "otherRewrites": "Rewrote the Mayfield Lake Park and East Fork Lucia availability reasons, the Salmon Creek Klineline evidence reason, the Hartman Pond visual check note and first access finding, and the Lewis and Clark River and Necanicum water quality limitations so they describe the spot for an angler. The overdue-spot audit has since replaced the Mayfield, East Fork Lucia, and Hartman texts, and it found a dock at Hartman Pond.",
       "blackStatewideQuery": "The description on the Black Lake statewide WDFW plant record now matches its title: a statewide query on waters named Black, of which only the Black Lake (Thurston County) rows apply. All five Black Lake accesses cite it.",
-      "sharedSourceCards": "Rewrote source titles and descriptions so they say what the source covers instead of how it was checked. In the merged data of 2026-12-22, about 160 rewritten texts stand on about 3,600 cards. Almost all are shared by five or more cards. IDs, URLs, kinds, and dates of those cards are unchanged by the rewrite.",
+      "sharedSourceCards": "Rewrote source titles and descriptions so they say what the source covers. In the merged data of 2026-12-22, about 160 rewritten texts stand on about 3,600 cards. Almost all are shared by five or more cards. IDs, URLs, kinds, and dates of those cards are unchanged by the rewrite.",
       "driveTimeCards": "The 14 drive-time cards now say that they hold an older estimate no longer in use and that the app calculates drive times from the location a visitor shares. Four of them have a new neutral source ID.",
       "odfwNovemberCards": "The 24 cards for ODFW's November 19 Willamette report give its date and say that it reported recent stocking at Turner Lake and Walter Wirth Lake. Those are the only lakes then in this catalog that it named as stocked. The cards say that its table does not confirm a delivery elsewhere. Seven of them also state the November 5 listing for the week of November 2, which stored plans cite.",
       "roadEstimateStarts": "The spot records and the coverage audit no longer name or link the starting place of a road estimate. The estimated times are unchanged. Spot descriptions and overall reasons no longer call a spot close, nearby, or a short drive, or place it near the two-hour edge, without saying from where. The last of these, at Kingsley Reservoir, Riverside Park, Salmon Creek at Klineline, and Round Lake, were reworded after the merge, with three matching reasons in the coverage audit. Tualatin Scholls and Kalama Fishermans Loop no longer call themselves a local fallback or a local stop.",
@@ -501,8 +502,8 @@
     "COLUMBUS PRK PD (THUR), with 1,020 rainbow trout on May 8, 2026, is a separate pond. The columbus-park access is on Black Lake, so the rows were not applied to it.",
     "Ward Lake sits on page 16. Its kokanee row of 30,000 in June is in the Fry/Fingerlings (2025) column, a prior-year release, so it was not stored as a 2026 plan.",
     "The unnamed row at the top of page 16 (30,000 rainbow trout in April and May and 500 jumbos in April) continues the Thurston table from page 15 and most likely belongs to Summit Lake (Thurston). It is recorded as a lead and not stored.",
-    "The Lake St. Clair September put, grow and take plan of 15,000 cutthroat is covered by the stored September 16 release of 15,000 cutthroat fingerlings at 29.9 fish per pound.",
-    "The Offutt Lake October put, grow and take plan of 10,000 rainbow trout has no October 2026 release at OFFUTT LK (THUR). It stays scheduled and, with no cancellation in the sources, counts as delivered on October 31."
+    "The Lake St. Clair September put, grow, and take plan of 15,000 cutthroat is covered by the stored September 16 release of 15,000 cutthroat fingerlings at 29.9 fish per pound.",
+    "The Offutt Lake October put, grow, and take plan of 10,000 rainbow trout has no October 2026 release at OFFUTT LK (THUR). It stays scheduled and, with no cancellation in the sources, counts as delivered on October 31."
   ],
   "waterGroupsReviewed": [
     {
@@ -1082,9 +1083,9 @@
             "offut-lake-resort",
             "offutt-lake-wdfw-public-ramp-bank"
           ],
-          "assumed": "10,000 put, grow and take rainbow trout, October 2026",
+          "assumed": "10,000 put, grow, and take rainbow trout, October 2026",
           "decision": "unchanged",
-          "reason": "Put, grow and take fish are young fish that do not add keepers this winter. Both accesses are inactive and keep all-unknown monthly profiles."
+          "reason": "Put, grow, and take fish are young fish that do not add keepers this winter. Both accesses are inactive and keep all-unknown monthly profiles."
         },
         {
           "waterbody": "Lake St. Clair",
@@ -1279,7 +1280,7 @@
   },
   "failedSourceAttempts": [],
   "limitations": [
-    "Annual plan month windows are allocations, not announced delivery dates. Where WDFW splits a jumbo allocation across months without a split, each month stores a null quantity.",
+    "Annual plan month windows are allocations. The plan gives no delivery dates. Where WDFW splits a jumbo allocation across months without a split, each month stores a null quantity.",
     "Only the Thurston County fish plant data was reread for completed releases. The other Washington and Oregon stocking sources were not swept, so those records keep their earlier review dates.",
     "The sizes set from the schedule describe the planned batch. The delivery reports give no size."
   ]

@@ -6,7 +6,7 @@ updated: 2026-12-22
 sources:
   - code: lib/stocking.ts
   - code: lib/stocking-display.ts
-verified_at: 8550fd2
+verified_at: 698e6cb
 ---
 
 # Stocking maintenance
