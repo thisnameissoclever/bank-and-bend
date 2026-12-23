@@ -1,8 +1,10 @@
 import {createServerClient} from '@supabase/ssr';
+import {createClient} from '@supabase/supabase-js';
 import {cookies} from 'next/headers';
 import {getDatabase} from '../database';
 import {authConfiguration} from './configuration';
 import {verifiedIdentity} from './verified-identity';
+import {requestVerification} from './request-identity';
 
 /** Bind authentication to this request's cookies, never a shared server client. */
 export async function getAuth(){
@@ -20,9 +22,15 @@ export async function getAuth(){
 }
 
 /** Verify the account with Auth before resolving any migrated private records. */
-export async function getUserId():Promise<string|null>{
- const client=await getAuth();
- return verifiedIdentity(()=>client.auth.getUser(),async id=>{
+export async function getUserId(request?:Request):Promise<string|null>{
+ return verifiedIdentity(()=>requestVerification(request,async()=>{
+  const client=await getAuth();
+  return client.auth.getUser();
+ },async token=>{
+  const config=authConfiguration();
+  const client=createClient(config.url,config.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  return client.auth.getUser(token);
+ }),async id=>{
   const link=await getDatabase().prepare('SELECT legacy_user_id FROM account_links WHERE auth_user_id=$1').bind(id).first<{legacy_user_id:string}>();
   return link?.legacy_user_id??null;
  });

@@ -24,7 +24,7 @@ verified_at: 8c7b4f2
 
 # Application architecture
 
-Next.js serves the public map and authenticated APIs on Vercel. Supabase PostgreSQL stores private journals and preferences, shared scoring settings, availability overrides, and the availability audit trail. Supabase Auth verifies Google sign-in. The same-origin OAuth callback exchanges a single-use code using PKCE; protected APIs call getUser before resolving account ownership. No request header may supply a trusted user identity.
+Next.js serves the public map and authenticated APIs on Vercel. Supabase PostgreSQL stores private journals and preferences, shared scoring settings, availability overrides, and the availability audit trail. Supabase Auth verifies Google sign-in. The same-origin OAuth callback exchanges a single-use code using PKCE; protected APIs call getUser before resolving account ownership. The me, availability, and scoring APIs also accept a bearer access token verified by Supabase Auth. An explicit Authorization header takes precedence over cookies and must contain a valid bearer token. No request header may supply a trusted user identity.
 
 ## Data boundaries
 
