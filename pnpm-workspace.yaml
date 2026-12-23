@@ -1,3 +1,11 @@
+packages:
+  - lib
+  - mobile
+
 allowBuilds:
   esbuild: true
   unrs-resolver: true
+
+sharedWorkspaceLockfile: false
+resolvePeersFromWorkspaceRoot: false
+minimumReleaseAgeStrict: true

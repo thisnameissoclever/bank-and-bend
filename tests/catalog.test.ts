@@ -1,0 +1,38 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {publicSpot} from '../lib/public-research.ts';
+import {WEIGHTS,WEIGHTS_REVISION,scoresFor,overall,filterSpots,clearedFilters,availabilityFor} from '../lib/model.ts';
+import type {Spot} from '../lib/model.ts';
+import {createCatalogFiles,createCatalogShards,sha256} from '../lib/catalog-files.ts';
+import {reconstructCatalog,catalogShard} from '../lib/catalog.ts';
+import type {CatalogInput,CatalogList} from '../lib/catalog.ts';
+const spots=(JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[]).map(publicSpot);
+const input:CatalogInput={spots,availabilityRecords:{[spots[0].id]:{active:false,reason:'Temporary closure',checkedAt:'2026-12-22',sourceUrls:[],revision:2},orphan:{active:false,reason:'Removed',checkedAt:'2026-12-22',sourceUrls:[],revision:1}},availabilityRevision:2,weights:WEIGHTS,weightsRevision:WEIGHTS_REVISION,checkedAt:'2026-12-22'};
+const parse=(body:string)=>JSON.parse(body) as CatalogList;
+test('round trip preserves public data, scores, filters and live overrides',async()=>{
+ const files=createCatalogFiles(input), list=parse(files.list.body);
+ assert.ok(Buffer.byteLength(files.list.body)<3_000_000);
+ for(const shard of files.shards)assert.ok(Buffer.byteLength(shard.body)<4_000_000);
+ const result=await reconstructCatalog(list,files.shards.map(s=>s.body),sha256);
+ assert.deepEqual(result.spots,spots);
+ assert.equal(list.availabilityRecords.orphan,undefined);
+ assert.equal(result.effectiveSpots[0].availability?.reason,'Temporary closure');
+ assert.deepEqual(availabilityFor(result.effectiveSpots[0]),availabilityFor({...spots[0],availability:input.availabilityRecords[spots[0].id]}));
+ for(let i=0;i<spots.length;i++){assert.deepEqual(scoresFor(result.spots[i]),scoresFor(spots[i]));assert.equal(overall(result.spots[i]),overall(spots[i]));assert.equal(result.spots[i].history.visited,false);assert.equal(result.spots[i].history.notes,'');assert.equal(result.spots[i].driveMinutes,null);}
+ for(const query of ['', 'river', 'trout']) assert.deepEqual(filterSpots(result.spots,{...clearedFilters(),query},{}).map(s=>s.id),filterSpots(spots,{...clearedFilters(),query},{}).map(s=>s.id));
+});
+test('parts are paired and missing, altered or duplicate data is rejected',async()=>{
+ const files=createCatalogFiles(input), list=parse(files.list.body), bodies=files.shards.map(s=>s.body);
+ await assert.rejects(reconstructCatalog(list,bodies.slice(1),sha256));
+ const altered=[...bodies]; altered[0]+=' '; await assert.rejects(reconstructCatalog(list,altered,sha256));
+ const index=catalogShard(spots[0].id), part=JSON.parse(bodies[index]);part.entries.push(part.entries[0]);const duplicate=[...bodies];duplicate[index]=JSON.stringify(part);const tags=[...list.detailTags];tags[index]=sha256(duplicate[index]);
+ await assert.rejects(reconstructCatalog({...list,detailTags:tags},duplicate,sha256));
+ await assert.rejects(reconstructCatalog({...list,version:2 as 1},bodies,sha256));
+});
+test('static detail tags change only for the affected shard',()=>{
+ const original=createCatalogShards(spots), changed=[...spots];changed[0]={...spots[0],description:spots[0].description+' update'};
+ const updated=createCatalogShards(changed);
+ for(let i=0;i<original.length;i++)assert.equal(original[i].tag===updated[i].tag,i!==catalogShard(spots[0].id));
+ const live=createCatalogFiles({...input,availabilityRevision:3},original);assert.deepEqual(live.shards,original);assert.notEqual(live.list.tag,createCatalogFiles(input,original).list.tag);
+});

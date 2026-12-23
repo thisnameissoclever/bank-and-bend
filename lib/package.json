@@ -1,0 +1,24 @@
+{
+  "name": "@bank-and-bend/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./model": "./model.ts",
+    "./seasonality": "./seasonality.ts",
+    "./stocking": "./stocking.ts",
+    "./stocking-view": "./stocking-view.ts",
+    "./travel": "./travel.ts",
+    "./availability": "./availability.ts",
+    "./score-definitions": "./score-definitions.ts",
+    "./scoring-schema": "./scoring-schema.ts",
+    "./favorites": "./favorites.ts",
+    "./comments": "./comments.ts",
+    "./preferences": "./preferences.ts",
+    "./corpus-date": "./corpus-date.ts",
+    "./catalog": "./catalog.ts"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

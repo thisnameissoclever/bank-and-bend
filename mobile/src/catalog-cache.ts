@@ -1,0 +1,84 @@
+import {CATALOG_SHARDS, reconstructCatalog} from '@bank-and-bend/core/catalog';
+import type {CatalogFiles, CatalogList} from '@bank-and-bend/core/catalog';
+
+export type Hash = (body: string) => string | Promise<string>;
+type Snapshot = {files: CatalogFiles; list: CatalogList; spots: Awaited<ReturnType<typeof reconstructCatalog>>['spots']; effectiveSpots: Awaited<ReturnType<typeof reconstructCatalog>>['effectiveSpots']};
+export type Options = {seed: CatalogFiles; saved?: CatalogFiles | null; hash: Hash; fetch: typeof fetch; save: (files: CatalogFiles) => Promise<void>; timeoutMs?: number; concurrency?: number; initialStorageError?: unknown; repair?: boolean};
+const base = 'https://bankandbend.com/api/catalog/v1';
+const tagPattern = /^[a-f0-9]{64}$/;
+const keys = ['seclusion','bankQuantity','bankQuality','accessEase','waterManageability','scenery','seasonalProspects','evidence'] as const;
+const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
+
+async function validate(files: CatalogFiles, hash: Hash): Promise<Snapshot> {
+ if (!files?.list || !tagPattern.test(files.list.tag) || await hash(files.list.body) !== files.list.tag || !Array.isArray(files.shards) || files.shards.length !== CATALOG_SHARDS) throw new Error('Invalid catalog files');
+ const list = JSON.parse(files.list.body) as CatalogList;
+ if (!list || !list.availabilityRecords || typeof list.availabilityRecords !== 'object' || Array.isArray(list.availabilityRecords) || !list.weights || typeof list.weights !== 'object' || !Number.isSafeInteger(list.availabilityRevision) || !Number.isSafeInteger(list.weightsRevision) || typeof list.checkedAt !== 'string') throw new Error('Invalid catalog list');
+ if (!Array.isArray(list.spots) || !list.spots.length || keys.some(k => typeof list.weights[k] !== 'number' || !Number.isFinite(list.weights[k]) || list.weights[k] < 0 || list.weights[k] > 100)) throw new Error('Invalid catalog weights or spots');
+ if (list.spots.some(s => !s || typeof s.name !== 'string' || !['WA','OR'].includes(s.state) || typeof s.region !== 'string' || typeof s.waterType !== 'string' || !strings(s.waterSpeed) || !strings(s.species) || !Number.isFinite(s.lat) || !Number.isFinite(s.lng) || !s.scores || keys.some(k => s.scores[k] !== null && (typeof s.scores[k] !== 'number' || !Number.isFinite(s.scores[k]))) || !s.walk || !s.currentStatus || !s.history || !s.visualVerification)) throw new Error('Invalid spot');
+ if (files.shards.some((part, i) => !part || part.tag !== list.detailTags?.[i])) throw new Error('Invalid catalog parts');
+ const data = await reconstructCatalog(list, files.shards.map(part => part.body), hash);
+ return {files, list, ...data};
+}
+
+export async function createCatalogCache(options: Options) {
+ let current: Snapshot;
+ let repair = !!options.repair;
+ let status: 'idle'|'refreshing'|'updated'|'unchanged'|'refresh-error'|'storage-error' = options.initialStorageError ? 'storage-error' : 'idle';
+ let lastError: unknown = options.initialStorageError ?? null;
+ if (options.saved) { try { current = await validate(options.saved, options.hash); } catch (error) { current = await validate(options.seed, options.hash); repair = true; status = 'storage-error'; lastError = error; } }
+ else current = await validate(options.seed, options.hash);
+ let pending: Promise<Snapshot> | undefined;
+ const refresh = (): Promise<Snapshot> => {
+  if (pending) return pending;
+  status = 'refreshing'; lastError = null;
+  const run = async (): Promise<Snapshot> => {
+   const controller = new AbortController();
+   let timer: ReturnType<typeof setTimeout> | undefined;
+   const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('Catalog refresh timed out')); }, options.timeoutMs ?? 15000); });
+   const work = async () => {
+    const response = await options.fetch(`${base}/list`, {headers: {'If-None-Match': `"${current.files.list.tag}"`}, signal: controller.signal});
+    if (response.status === 304) return current;
+    if (response.status !== 200) throw new Error('Catalog list request failed');
+    const body = await response.text();
+    const etag = response.headers.get('etag');
+    if (!etag || !/^"[a-f0-9]{64}"$/.test(etag)) throw new Error('Invalid catalog ETag');
+    const tag = etag.slice(1, -1);
+    if (await options.hash(body) !== tag) throw new Error('Catalog list tag mismatch');
+    const list = JSON.parse(body) as CatalogList;
+    if (!Array.isArray(list?.detailTags) || list.detailTags.length !== CATALOG_SHARDS || list.detailTags.some(value => typeof value !== 'string' || !tagPattern.test(value))) throw new Error('Invalid detail tags');
+    const shards = current.files.shards.slice();
+    let next = 0;
+    const worker = async () => {
+     while (next < CATALOG_SHARDS) {
+      if (controller.signal.aborted) throw new Error('Catalog refresh aborted');
+      const index = next++;
+      if (shards[index].tag === list.detailTags[index]) continue;
+      const part = await options.fetch(`${base}/${index}`, {signal: controller.signal});
+      if (part.status !== 200 || part.headers.get('etag') !== `"${list.detailTags[index]}"`) throw new Error('Invalid part response');
+      const partBody = await part.text();
+      if (await options.hash(partBody) !== list.detailTags[index]) throw new Error('Catalog part tag mismatch');
+      shards[index] = {body: partBody, tag: list.detailTags[index]};
+     }
+    };
+    await Promise.all(Array.from({length: Math.max(1, Math.min(8, Math.floor(options.concurrency ?? 4) || 1))}, worker));
+    const candidate = await validate({list: {body, tag}, shards}, options.hash);
+    if (controller.signal.aborted) throw new Error('Catalog refresh timed out');
+    return candidate;
+   };
+   try {
+    const candidate = await Promise.race([work(), timeout]);
+    if (timer) clearTimeout(timer);
+    const changed = candidate !== current;
+    if (changed || repair) {
+     try { await options.save(candidate.files); } catch (error) { status = 'storage-error'; lastError = error; return current; }
+     current = candidate; repair = false;
+    }
+    status = changed ? 'updated' : 'unchanged';
+    return current;
+   } catch (error) { controller.abort(); status = 'refresh-error'; lastError = error; return current; } finally { if (timer) clearTimeout(timer); }
+  };
+  pending = run().finally(() => { pending = undefined; });
+  return pending;
+ };
+ return {get snapshot() { return current; }, get status() { return status; }, get lastError() { return lastError; }, refresh};
+}

@@ -69,3 +69,9 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md): the list file and detail files are no longer a proposal.
 - [[0007-notifications]](adr/0007-notifications.md): moving to a new place sends no nearby notification.
 - [[0008-personal-scoring-weights]](adr/0008-personal-scoring-weights.md): the research file uses the default weights, and the administrator can change the defaults in the admin panel.
+
+## 2026-12-23
+
+- [[0012-mobile-app-identity]](adr/0012-mobile-app-identity.md) records the approved Android package, iOS bundle, and app name.
+- [[lessons-learned]](lessons-learned.md) explains how to verify delivery separately from planning.
+- [[ARCHITECTURE]](ARCHITECTURE.md) describes the shared package, versioned downloads, and offline snapshots.

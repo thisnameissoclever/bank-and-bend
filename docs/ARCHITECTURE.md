@@ -2,7 +2,7 @@
 title: Application architecture
 type: reference
 created: 2026-11-02
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - code: lib/auth
   - code: lib/database.ts
@@ -19,6 +19,11 @@ sources:
   - code: app/api/me
   - code: lib/preferences.ts
   - code: scripts/availability-maintenance.ts
+  - code: lib/package.json
+  - code: lib/catalog.ts
+  - code: app/api/catalog
+  - code: mobile/src
+  - code: scripts/build-mobile-seed.ts
 verified_at: 8c7b4f2
 ---
 
@@ -34,6 +39,16 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 - Web and MCP writes to scoring and availability require the configured owner identity. Authorized deployment operators can apply a checked-in [availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) through the trusted PostgreSQL connection. Availability changes and audit records commit in one transaction after revision checks. Operator writes use `operator:availability-maintenance` as the audit actor.
 - Row-level security is enabled with no public policies. The trusted server connection owns the tables. Never expose its URL or grant browser roles direct table access.
 - Device-local map view, panel dimensions and detail presentation stay local. Cloud preferences contain filters, sorting, map layer and compatible historical preference fields. GPS positions remain in memory.
+
+## Shared logic and offline research
+
+The website and the Expo project import `@bank-and-bend/core` from the `lib` workspace. Its export list separates portable modules from server code in the same directory. Keep database access, environment variables, and browser APIs outside that list. The package test checks imports across the shared modules.
+
+`/api/catalog/v1/list` serves the public spot summaries, default weights, live availability records, revisions, and content tags for 32 detail files. A spot's stable ID determines which file holds its detail. The files run from `/api/catalog/v1/0` through `/api/catalog/v1/31`. Each response has an ETag. A matching `If-None-Match` returns 304 without a body. The Research download still uses `/api/corpus`.
+
+The mobile cache reads a complete snapshot from SQLite or the bundled copy before requesting updates. A refresh fetches the list and only the detail files whose tags changed. It checks the hashes and reassembles the spots before replacing the saved snapshot in a single write. The app can recalculate scores and scheduled closures from the stored evidence as the Pacific date changes.
+
+For local development, `node --experimental-strip-types scripts/build-mobile-seed.ts` generates the bundled copy from sanitized repository data and baseline weights. It omits live overrides. For a release, add `--live` to obtain the published catalog with current overrides and default weights. A failed download stops generation. Keep the generated file out of Git.
 
 ## Environment
 

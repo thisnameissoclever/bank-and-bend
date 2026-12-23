@@ -2,11 +2,15 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-23
 verified_at: 959e291
 ---
 
 # Lessons learned
+
+## Check the deliverable before closing a build
+
+The mobile project was called complete when the design records and issue list were published. The check covered the planning work alone. Track each platform separately and compare the result with the original request before closing. For an app, verify the installable build, device checks, and any requested release against the tracking issue.
 
 ## New access records need the complete spot shape
 
