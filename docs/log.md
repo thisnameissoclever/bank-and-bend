@@ -205,3 +205,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: shared emulator reservations
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
+
+## 2026-12-24: project credentials
+
+- [[0022-credential-storage]](adr/0022-credential-storage.md) records credential permissions, lifetimes, and encrypted synchronization. [[ARCHITECTURE]](ARCHITECTURE.md) links to the decision from the environment reference.
