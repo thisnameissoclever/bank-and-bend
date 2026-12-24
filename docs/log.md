@@ -200,3 +200,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: shared emulator reservations
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
+
+## 2026-12-24: private scoring preferences
+
+- [[SCORING]](SCORING.md) describes how personal weights inherit defaults. [[ARCHITECTURE]](ARCHITECTURE.md) covers account reads, saves, resets, and conflicting edits.

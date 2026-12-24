@@ -13,16 +13,20 @@ let cookieUser:string|null='cookie-user';
 const writes:string[]=[];
 const favoriteWrites:unknown[][]=[];
 const preferenceVersions:unknown[]=[];
+const scoringWrites:unknown[][]=[];
+const accountWrites:unknown[]=[];
+const transactionDb={transaction:'account-write'};
 const owner=(user:string|null,editor:string)=>!!user&&user===editor;
 const mocks:Record<string,unknown>={
  '@supabase/ssr':{createServerClient:()=>({auth:{getUser:async()=>({data:{user:cookieUser?{id:cookieUser}:null},error:null})}})},
  'next/headers':{cookies:async()=>({getAll:()=>[],set:()=>{}})},
- 'lib/database':{getDatabase:()=>({prepare:()=>({bind:(id:string)=>({first:async()=>id==='native-owner'?{legacy_user_id:'owner'}:null})}),withAccountWrite:async(_identity:unknown,work:(db:unknown)=>Promise<unknown>)=>work({})})},
+ 'lib/database':{getDatabase:()=>({prepare:()=>({bind:(id:string)=>({first:async()=>id==='native-owner'?{legacy_user_id:'owner'}:null})}),withAccountWrite:async(identity:unknown,work:(db:unknown)=>Promise<unknown>)=>{accountWrites.push(identity);return work(transactionDb);}})},
  'lib/runtime':{env:{DB:{},AVAILABILITY_EDITOR_ID:'owner'}},
  'lib/corpus':{spots:[{id:'spot'}]},
  'lib/model':{accessIsSupported:()=>true},
  'lib/store':{getPersonal:async(user:string)=>({user,records:{}}),patchPreferences:async(user:string,_patch:unknown,_db:unknown,version:unknown)=>{writes.push(user);preferenceVersions.push(version);return version==='stale'?{conflict:true}:{user};},saveRecord:async()=>({}),preferencePatch:{parse:(value:unknown)=>value},recordSchema:{parse:(value:unknown)=>value}},
  'lib/favorite-store':{saveFavorite:async(...args:unknown[])=>{favoriteWrites.push(args);if(args[5]===999){const error=new Error('conflict');error.name='FavoriteRevisionConflict';throw error;}return {record:{favorite:false,revision:5}};}},
+ 'lib/personal-scoring':{savePersonalScoring:async(...args:unknown[])=>{scoringWrites.push(args);return (args[2] as {expectedPreferenceVersion:unknown}).expectedPreferenceVersion==='stale'?{conflict:true}:{ok:true};}},
  'lib/availability':{canEditAvailability:owner,availabilityWriteSchema:{parse:(value:unknown)=>value},AvailabilityPermissionError:class extends Error{}},
  'lib/availability-store':{createAvailabilityStore:()=>({get:async()=>({records:{}}),save:async(user:string)=>{writes.push(user);return {saved:true};}})},
  'lib/scoring-settings':{canEditScoring:owner,ScoringPermissionError:class extends Error{},createScoringStore:()=>({get:async()=>({weights:{}}),save:async(user:string)=>{writes.push(user);return {settings:{saved:true}};}})},
@@ -100,6 +104,27 @@ test('API handlers verify bearer tokens and enforce account ownership',async()=>
   assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{kind:'preferences',patch:{},expectedPreferenceVersion:null}))).status,200);
   assert.equal(preferenceVersions.at(-1),null);
   assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{kind:'preferences',patch:{},expectedPreferenceVersion:'stale'}))).status,409);
+
+  const command={weights:null,expectedPreferenceVersion:null};
+  const scoringRequest=(token?:string,confirmed?:string,origin?:string,bodyCommand:unknown=command)=>new Request('https://site.test/api/me',{method:'POST',headers:{...(token?{authorization:token}:{}),...(confirmed!==undefined?{'x-confirmed-account':confirmed}:{}),...(origin?{origin}:{})},body:JSON.stringify({kind:'scoring',command:bodyCommand})});
+  const beforeScoring=scoringWrites.length,beforeTransactions=accountWrites.length;
+  assert.equal((await routes.me.POST(scoringRequest())).status,412);
+  assert.equal((await routes.me.POST(scoringRequest(undefined,'another-account'))).status,412);
+  assert.equal((await routes.me.POST(scoringRequest('Bearer owner-token','owner'))).status,412);
+  assert.equal((await routes.me.POST(scoringRequest('Bearer owner-token',undefined,'https://other.test'))).status,403);
+  assert.equal((await routes.me.POST(scoringRequest('Bearer invalid'))).status,401);
+  assert.equal(scoringWrites.length,beforeScoring);assert.equal(accountWrites.length,beforeTransactions);
+  const cookieScoring=await routes.me.POST(scoringRequest(undefined,'cookie-user'));
+  assert.equal(cookieScoring.status,200);assert.deepEqual(await cookieScoring.json(),{ok:true});
+  assert.deepEqual(scoringWrites.at(-1),[transactionDb,'cookie-user',command]);
+  const migratedScoring=await routes.me.POST(scoringRequest('Bearer owner-token'));
+  assert.equal(migratedScoring.status,200);assert.deepEqual(await migratedScoring.json(),{ok:true});
+  assert.deepEqual(scoringWrites.at(-1),[transactionDb,'owner',command]);
+  assert.deepEqual(accountWrites.at(-1),{authId:'native-owner',storageId:'owner'});
+  const staleCommand={weights:null,expectedPreferenceVersion:'stale'};
+  const scoringConflict=await routes.me.POST(scoringRequest('Bearer owner-token',undefined,undefined,staleCommand));
+  assert.equal(scoringConflict.status,409);assert.deepEqual(await scoringConflict.json(),{error:'Preference conflict'});
+  assert.deepEqual(scoringWrites.at(-1),[transactionDb,'owner',staleCommand]);
 
   const favorite={kind:'favorite',spotId:'spot',favorite:true};
   const automatic=await routes.me.POST(req('POST','Bearer owner-token',{...favorite,expectedRevision:4}));

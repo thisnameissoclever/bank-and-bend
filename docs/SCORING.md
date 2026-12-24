@@ -2,9 +2,11 @@
 title: Scoring definitions and settings
 type: reference
 created: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - code: lib/model.ts
+  - code: lib/personal-scoring.ts
+  - code: lib/scoring-settings.ts
   - code: lib/seasonality.ts
   - code: lib/score-definitions.ts
   - code: lib/travel.ts
@@ -33,7 +35,11 @@ Scores describe the specified bank or shore access under ordinary conditions. A 
 
 ## Independent importance settings
 
-The owner can set each factor from 0 to 100. These are independent importance values. Two factors at 80 have equal influence. For each location, multiply each available score by its importance, add the results, and divide by the sum of those available factors’ importances. A missing score contributes to neither sum. All-zero settings are rejected; if no weighted factor has a rating, overall fit is unknown. Changes immediately update the map, list, ranking, score filters and details. Shared server settings persist across browsers and apply to public corpus exports and research tools. Only the configured, signed-in owner can edit them. Saves use revision checks; a conflicting browser must load the current settings before editing again. Other open pages refresh on focus and every 30 seconds. Personal filters, journals and ratings remain separate.
+Each factor has an independent importance from 0 to 100. Two factors at 80 have equal influence. For each location, multiply each available score by its importance, add the results, and divide by the sum of those available factors’ importances. A missing score contributes to neither sum. At least one weight must be positive. If no weighted factor has a rating, overall fit is unknown.
+
+The public map, research tools, and `/api/corpus` use the shared defaults. Only the configured, signed-in owner can change those defaults. The existing map refreshes shared settings on focus and every 30 seconds. The account API supports separate private weights. Connecting the map and account controls to them is a separate step in [[0008-personal-scoring-weights]](adr/0008-personal-scoring-weights.md).
+
+The server keeps each account’s saved values, including explicit zeros. If an older record contains only some factors, the missing factors take their values from the shared defaults. Complete historical settings use the existing weight revision rules. Resetting a personal selection restores the link to the defaults, including later changes. [[ARCHITECTURE]](ARCHITECTURE.md) describes the account checks and conflict handling.
 
 ## Starting baseline
 
