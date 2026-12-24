@@ -50,6 +50,16 @@ const sourceWording = new Map<string, string>([
   ['Search fetch of this exact detail URL was inaccessible; browser rendering succeeded.', ''],
   ['Search-tool retrieval failed, but direct retrieval succeeded.', ''],
   ['Direct page retrieval returned HTTP403.', 'The full page was unavailable.'],
+  ['Direct retrieval was restricted; indexed agency text was available.', 'Based on a search excerpt.'],
+  ['Direct page retrieval was restricted.', 'The full page was unavailable.'],
+  ['Direct page retrieval succeeds.', ''],
+  ['The two publishers share an underlying source.', ''],
+  ['ODFW independently describes the upstream bank; manager page blocks direct automated retrieval.', 'ODFW describes the upstream bank. The manager’s page was unavailable.'],
+  ['The 2026 rate-sheet DOCX was unreadable through web extraction and direct retrieval returned403; a separate charge for bank-only visitors was not established.', 'The 2026 rate sheet was unavailable. A separate fee for bank fishing remains unconfirmed.'],
+  ['November 6 retrieval of the visible health-news index found no current South County/Wallace Pond advisory.', 'The health news page listed no South County/Wallace Pond advisory on November 6.'],
+  ['November 13 retrieval of the visible health-news index found no current South County/Wallace Pond advisory.', 'The health news page listed no South County/Wallace Pond advisory on November 13.'],
+  ['November 6 retrieval explicitly reports no current advisory for this lake.', 'The agency reported no advisory for this lake on November 6.'],
+  ['November 13 retrieval explicitly reports no current advisory for this lake.', 'The agency reported no advisory for this lake on November 13.'],
   ['Direct State Parks alert-index retrieval returned HTTP403, so that full live index could not be inspected.', 'The full list of current State Parks alerts was unavailable.'],
   ['Manager URL found but automated retrieval blocked; public fishing and bank directions independently supported by ODFW inventory.', 'The ODFW inventory confirms public fishing and bank directions. The manager’s page was unavailable.'],
   ['Indexed excerpt was available; direct old and new document URLs failed to retrieve.', 'Only a search excerpt was available.'],
@@ -82,6 +92,11 @@ const sourceWording = new Map<string, string>([
 
 export function sourceEvidence(value: string): string {
   return value.split(/(?<=[.!?])\s+/).map((sentence) => {
+    const sample = /^([A-Z][a-z]+ \d{1,2}) (?:direct retrieval still ends ([A-Z][a-z]+ \d{1,2}, \d{4})|retrieval still lists ([A-Z][a-z]+ \d{1,2}) as the latest sample): (anatoxin-a .+)$/.exec(sentence);
+    if (sample) {
+      const [, checked, historical, current, readings] = sample;
+      return `As of ${checked}, the latest sample was from ${historical ?? current}. ${readings.replace(/^anatoxin-a/, 'Anatoxin-a')}`;
+    }
     const wording = sourceWording.get(sentence);
     if (wording !== undefined) return wording;
     if (/^(?:Agency search (?:extracts were readable|excerpt retrieved)|Indexed (?:agency (?:text|content) was readable|official text checked|text was available)); direct (?:page retrieval|retrieval|page) returned (?:HTTP )?40[34]\.$/i.test(sentence)) return 'Based on a search excerpt.';

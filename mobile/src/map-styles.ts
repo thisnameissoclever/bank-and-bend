@@ -1,4 +1,5 @@
 import {StyleSheet} from 'react-native';
+import {EXPLORE_LEGEND_BOTTOM} from './map-layout';
 export const m = StyleSheet.create({
   surface: {flex: 1, backgroundColor: '#091713', overflow: 'hidden'},
   pin: {alignItems: 'center', width: 150},
@@ -52,7 +53,7 @@ export const m = StyleSheet.create({
   buttonText: {color: '#eff6f0', fontSize: 25},
   legend: {
     position: 'absolute',
-    bottom: 24,
+    bottom: EXPLORE_LEGEND_BOTTOM,
     left: 18,
     backgroundColor: '#192c24',
     borderColor: '#30463a',
