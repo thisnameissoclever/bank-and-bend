@@ -46,6 +46,52 @@ export function supersedeDevicePreferences<T extends object>(overlay: Partial<T>
  for (const key of Object.keys(patch) as Array<keyof T>) delete next[key];
  return next;
 }
+const TAB_LEGACY_KEY = 'bank-bend-recovered-pending-tab-v1';
+type TabStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+type TabLegacy = { owner: string | null; patch: PreferencePatch };
+export function tabStorage(): TabStorage | null {
+ try { return window.sessionStorage; } catch { return null; }
+}
+function readTabLegacy(storage: TabStorage | null): TabLegacy | null {
+ try {
+  const raw = storage?.getItem(TAB_LEGACY_KEY);
+  if (!raw) return null;
+  const value = JSON.parse(raw);
+  if (!value || typeof value !== 'object' || Array.isArray(value) || (value.owner !== null && typeof value.owner !== 'string') || !value.patch || typeof value.patch !== 'object' || Array.isArray(value.patch)) return null;
+  return value as TabLegacy;
+ } catch { return null; }
+}
+function writeTabLegacy(storage: TabStorage | null, value: TabLegacy) {
+ try {
+  if (Object.keys(value.patch).length) storage?.setItem(TAB_LEGACY_KEY, JSON.stringify(value));
+  else storage?.removeItem(TAB_LEGACY_KEY);
+ } catch { /* The live tab still retains the overlay. */ }
+}
+export function saveRecoveredTabPreferences(storage: TabStorage | null, patch: PreferencePatch) {
+ writeTabLegacy(storage, {owner:null, patch});
+}
+export function tabRecoveredPreferences(storage: TabStorage | null, owner: string | null | undefined): PreferencePatch | null {
+ const value = readTabLegacy(storage);
+ if (!value) return null;
+ if (owner === undefined) return value.owner === null ? value.patch : {};
+ if (value.owner !== null && value.owner !== owner) {
+  clearTabRecoveredPreferences(storage);
+  return {};
+ }
+ if (owner !== null && value.owner === null) writeTabLegacy(storage, {...value, owner});
+ return value.patch;
+}
+export function clearTabRecoveredPreferences(storage: TabStorage | null, owner?: string) {
+ try {
+  const value = readTabLegacy(storage);
+  if (!owner || !value || value.owner === null || value.owner === owner) storage?.removeItem(TAB_LEGACY_KEY);
+ } catch { /* Storage may be unavailable. */ }
+}
+export function supersedeTabRecoveredPreferences(storage: TabStorage | null, patch: PreferencePatch) {
+ const value = readTabLegacy(storage);
+ if (value) writeTabLegacy(storage, {...value, patch:supersedeDevicePreferences(value.patch, patch)});
+}
+
 export function pendingPreferencesKey(owner: string) {
  return 'bank-bend-pending-v2:' + encodeURIComponent(owner);
 }

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { captureConfirmedSession, clearCapturedSession, updateCapturedPassword } from '../../../lib/auth/captured-session';
 import { getBrowserAuth, observeFavoriteVerifier } from '../../../lib/auth/client';
-import { clearDeletedAccountPending, signalAccountDeleted, personalStorage } from '../../../lib/personal-session';
+import { clearDeletedAccountPending, signalAccountDeleted, personalStorage, tabStorage, clearTabRecoveredPreferences } from '../../../lib/personal-session';
 import { safeReturnPath } from '../../../lib/auth/return-path';
 import { clearFavoriteIntentForOwner, confirmFavoritePassword, discardFavoriteIntent, discardPendingFavoriteIntent, enterFavoriteSignIn, favoriteDestination, prepareFavoriteCallback } from '../../../lib/favorite-intent';
 import { clearFavoriteMigration } from '../../../lib/favorites';
@@ -240,11 +240,13 @@ export default function SignIn() {
         try {
             if (!signOutSession.current) signOutSession.current = await captureConfirmedSession(confirmedUserId);
             await clearCapturedSession(signOutSession.current, document, 'global');
+            clearTabRecoveredPreferences(tabStorage(), confirmedUserId);
             signOutSession.current = null;
             window.location.assign('/');
         }
         catch {
-            if (!signOutSession.current?.globalAcknowledged) signOutSession.current = null;
+            if (signOutSession.current?.globalAcknowledged) clearTabRecoveredPreferences(tabStorage(), confirmedUserId);
+            else signOutSession.current = null;
             setMessage('Could not sign out. Please try again.');
             setBusy(false);
         }
@@ -263,6 +265,7 @@ export default function SignIn() {
             const result = await response.json();
             if (!response.ok || !result.deleted)
                 throw new Error('delete');
+            clearTabRecoveredPreferences(tabStorage(), confirmedUserId);
             try { clearDeletedAccountPending(personalStorage(), confirmedUserId); } catch {}
             try { clearFavoriteIntentForOwner(confirmedUserId); } catch {}
             try { clearFavoriteMigration(personalStorage(), confirmedUserId); } catch {}

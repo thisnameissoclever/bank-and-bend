@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {PreferenceOutbox, clearDeletedAccountPending, receiveAccountDeletion, preferenceLocks, preferenceSyncError, pendingGenerationPrefix, pendingOutboxPrefix, pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
+import {PreferenceOutbox, saveRecoveredTabPreferences, tabRecoveredPreferences, clearTabRecoveredPreferences, supersedeTabRecoveredPreferences, clearDeletedAccountPending, receiveAccountDeletion, preferenceLocks, preferenceSyncError, pendingGenerationPrefix, pendingOutboxPrefix, pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
 
 test('personal writes bind every operation to the captured identity', async () => {
  const original = globalThis.fetch;
@@ -224,4 +224,38 @@ test('an existing current-tab edit takes priority over recovered legacy data', (
  let overlay:Record<string,unknown>={sort:'drive'};
  recoverLegacyPreferences(store,patch=>{overlay={...patch,...overlay}});
  assert.deepEqual(overlay,{sort:'drive',mapLayer:'satellite'});
+});
+
+
+test('recovered ownerless preferences survive same-tab remount and remain outside the account outbox', () => {
+ const tab=storage(), persistent=storage(), queue=new PreferenceOutbox(persistent,'A');
+ saveRecoveredTabPreferences(tab,{sort:'drive',mapLayer:'satellite'});
+ assert.deepEqual(tabRecoveredPreferences(tab,undefined),{sort:'drive',mapLayer:'satellite'});
+ assert.deepEqual(tabRecoveredPreferences(tab,'A'),{sort:'drive',mapLayer:'satellite'});
+ assert.deepEqual(queue.patch(),{});
+ assert.deepEqual(tabRecoveredPreferences(tab,undefined),{});
+ assert.deepEqual(tabRecoveredPreferences(tab,'A'),{sort:'drive',mapLayer:'satellite'});
+ supersedeTabRecoveredPreferences(tab,{sort:'overall'});
+ assert.deepEqual(tabRecoveredPreferences(tab,'A'),{mapLayer:'satellite'});
+ assert.deepEqual(tabRecoveredPreferences(tab,'B'),{});
+ assert.equal(tabRecoveredPreferences(tab,'A'),null);
+});
+
+test('sign-out, deletion, and another account are isolated in tab recovery', () => {
+ const tab=storage();
+ saveRecoveredTabPreferences(tab,{sort:'name'});tabRecoveredPreferences(tab,'A');
+ clearTabRecoveredPreferences(tab,'B');assert.deepEqual(tabRecoveredPreferences(tab,'A'),{sort:'name'});
+ clearTabRecoveredPreferences(tab,'A');assert.equal(tabRecoveredPreferences(tab,'A'),null);
+ saveRecoveredTabPreferences(tab,{sort:'drive'});tabRecoveredPreferences(tab,'A');
+ assert.deepEqual(tabRecoveredPreferences(tab,null),{});assert.equal(tabRecoveredPreferences(tab,'A'),null);
+});
+
+test('malformed or unavailable tab storage is harmless', () => {
+ const tab=storage({'bank-bend-recovered-pending-tab-v1':'{bad'});
+ assert.equal(tabRecoveredPreferences(tab,'A'),null);
+ const blocked={getItem(){throw Error('denied')},setItem(){throw Error('denied')},removeItem(){throw Error('denied')}};
+ assert.equal(tabRecoveredPreferences(blocked,'A'),null);
+ assert.doesNotThrow(()=>saveRecoveredTabPreferences(blocked,{sort:'name'}));
+ assert.doesNotThrow(()=>supersedeTabRecoveredPreferences(blocked,{sort:'drive'}));
+ assert.doesNotThrow(()=>clearTabRecoveredPreferences(blocked));
 });

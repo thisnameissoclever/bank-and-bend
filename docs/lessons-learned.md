@@ -14,6 +14,8 @@ Two tabs can start sign-in before the first request finishes. Reading a shared v
 
 ## Test unsent filters in two tabs
 
+The map recovered old unsent filters in memory, then lost them when sign-in navigated away. Keep those fields in the tab across the redirect. A change with no known owner stays out of the account upload queue. Test the round trip from the map through sign-in, reload the page, then switch accounts and check which filters appear.
+
 Two tabs for the same account shared one saved copy of their unsent changes. A successful save in one tab could erase a failed change from the other. Keep each change until the server accepts it. Test with two tabs offline, change a different setting in each, reload, and verify that both choices reach the account after reconnection. Confirm that deleting the account clears its unsent changes without affecting another account on the same browser.
 
 ## Check the account header with larger text
