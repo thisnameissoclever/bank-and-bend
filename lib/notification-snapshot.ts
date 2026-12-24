@@ -2,6 +2,12 @@ import { availabilityFor, fitAssessmentForDay, scoresForDay } from './model.ts';
 import type { ScoreWeights, Spot } from './model.ts';
 import { validSeasonDate } from './seasonality.ts';
 import type { NotificationSnapshot, NotificationSpot } from './notification-decisions.ts';
+import type { StockingEvent } from './stocking.ts';
+
+/** Save this value as deliveryId before correcting identifying legacy fields. */
+export function deliveryIdentity(event: StockingEvent): string {
+  return event.deliveryId || JSON.stringify([event.date, event.through ?? null, event.datePrecision ?? null, event.species.trim().toLowerCase().replace(/\s+/g, ' ')]);
+}
 
 /** Pass effective catalog spots and the same weights for both sides of a comparison. */
 export function notificationSnapshot(spots: readonly Spot[], day: string, weights: ScoreWeights, previous?: NotificationSnapshot): NotificationSnapshot {
@@ -14,12 +20,12 @@ export function notificationSnapshot(spots: readonly Spot[], day: string, weight
     const ids = new Set(old?.stocking.filter(event => event.status === 'confirmed').map(event => event.id) ?? []);
     for (const event of spot.stocking?.events ?? []) {
       if (event.status !== 'confirmed') continue;
-      ids.add(JSON.stringify([event.date, event.through ?? null, event.datePrecision ?? null, event.species.trim().toLowerCase().replace(/\s+/g, ' ')]));
+      ids.add(deliveryIdentity(event));
     }
     const water = spot.waterQuality;
     result[spot.id] = {
       stocking: [...ids].sort().map(id => ({ id, status: 'confirmed' as const })),
-      waterQualityAdvisoryId: water && (water.status === 'caution' || water.status === 'active') ? JSON.stringify([water.category ?? null, water.status, water.mealAdvice ?? null]) : null,
+      waterQualityAdvisoryId: water && (water.status === 'caution' || water.status === 'active') ? JSON.stringify([water.category ?? null, water.status, water.mealAdvice ?? null, water.advisoryId ?? null]) : null,
       active: availabilityFor(spot, day).active,
       seasonalScore: scoresForDay(spot, day).seasonalProspects,
       overallScore: fitAssessmentForDay(spot, weights, day).score,
@@ -36,9 +42,12 @@ export function notificationSnapshotPair(
   afterDay: string,
   weights: ScoreWeights,
   seen?: NotificationSnapshot,
-): { before: NotificationSnapshot; after: NotificationSnapshot } {
+): { before: NotificationSnapshot; after: NotificationSnapshot; seen: NotificationSnapshot } {
   const before = notificationSnapshot(beforeSpots, beforeDay, weights, seen);
   const accumulated = Object.assign(Object.create(null), seen, before) as NotificationSnapshot;
   const after = notificationSnapshot(afterSpots, afterDay, weights, accumulated);
-  return { before, after };
+  for (const id of Object.keys(after)) {
+    if (!Object.hasOwn(before, id) && seen && Object.hasOwn(seen, id)) after[id].previouslySeen = true;
+  }
+  return { before, after, seen: Object.assign(Object.create(null), accumulated, after) as NotificationSnapshot };
 }

@@ -1,5 +1,6 @@
 /** Inputs are already evaluated for the run. IDs must remain stable across runs. */
 export type NotificationSpot = {
+  previouslySeen?: boolean;
   stocking: readonly { id: string; status: 'confirmed' | 'scheduled' }[];
   /** Identity of the current water-quality advisory, or null. Exclude high water. */
   waterQualityAdvisoryId: string | null;
@@ -75,21 +76,21 @@ export function decideNearbyNotifications(
   previous: Run<NearbySettings> | null,
   current: Run<NearbySettings>,
   distanceMiles: (spotId: string) => number | null,
-  favoriteSettings: FavoriteSettings | null = null,
+  favoriteNotification: NotificationEnvelope<FavoriteType> | null = null,
   rebaselineGoodSpot = false,
 ): NotificationEnvelope<NearbyType> | null {
   const found: Record<NearbyType, string[]> = { stocked: [], newSpot: [], goodSpot: [] };
   if (!previous) return null;
   const old = previous.settings, now = current.settings;
   const stable = (rule: NearbyType, oldMiles: number, newMiles: number) => !!old[rule] && !!now[rule] && oldMiles === newMiles;
-  const favoriteIds = new Set(favoriteSettings?.favoriteIds ?? []);
+  const favoriteIds = new Set(favoriteNotification?.reasons.find(reason => reason.type === 'stocked')?.spotIds ?? []);
   for (const id of Object.keys(current.snapshot)) {
     const before = getSpot(previous.snapshot, id), after = current.snapshot[id];
     const stockingMiles = now.stockedMiles ?? 25, newSpotMiles = now.newSpotMiles ?? 25, goodMiles = now.goodSpotMiles ?? 20;
-    const favoriteStocked = favoriteSettings !== null && favoriteEnabled(favoriteSettings, 'stocked') && favoriteIds.has(id);
+    const favoriteStocked = favoriteIds.has(id);
     const threshold = now.goodSpotThreshold ?? 8;
     const stocked = !!before && stable('stocked', old.stockedMiles ?? 25, stockingMiles) && !favoriteStocked && hasNewStocking(before, after);
-    const newSpot = !before && stable('newSpot', old.newSpotMiles ?? 25, newSpotMiles);
+    const newSpot = !before && !after.previouslySeen && stable('newSpot', old.newSpotMiles ?? 25, newSpotMiles);
     const goodSpot = !!before && !rebaselineGoodSpot && stable('goodSpot', old.goodSpotMiles ?? 20, goodMiles) && threshold === (old.goodSpotThreshold ?? 8) && crossed(before.overallScore, after.overallScore, threshold);
     if (!stocked && !newSpot && !goodSpot) continue;
     const miles = distanceMiles(id);
