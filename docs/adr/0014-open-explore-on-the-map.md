@@ -4,7 +4,11 @@ type: reference
 status: accepted
 created: 2026-12-23
 updated: 2026-12-23
-verified_at: 9b1f9ae
+sources:
+  - code: mobile/App.tsx
+  - code: mobile/src/ExploreMap.tsx
+  - code: mobile/src/explore-model.ts
+verified_at: 5ae2e8b
 ---
 
 # Explore opens on the map

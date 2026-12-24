@@ -199,3 +199,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how the mobile catalog handles closure updates that commit out of order and how it chooses between two local copies.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to keep pins usable before the first map loads.
 - [[0017-tablets-and-foldables]](adr/0017-tablets-and-foldables.md) records support for tablet and unfolded phone screens.
+- Linked the map, shared package, offline catalog, and [Explore launch decision](adr/0014-open-explore-on-the-map.md) to the mobile files that implement them.

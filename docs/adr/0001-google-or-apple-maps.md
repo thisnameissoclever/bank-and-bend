@@ -3,8 +3,10 @@ title: The map uses Google's maps, and OpenStreetMap-based maps are ruled out
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
+  - code: mobile/src/ExploreMap.tsx
+  - code: mobile/app.config.js
   - code: app/GoogleFishingMap.tsx
   - code: app/FishingMap.tsx
   - code: app/LeafletFishingMap.tsx

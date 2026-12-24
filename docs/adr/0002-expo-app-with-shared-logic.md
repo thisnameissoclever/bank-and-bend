@@ -3,8 +3,11 @@ title: The apps are a native Expo interface that shares logic with the site
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
+  - code: lib/package.json
+  - code: mobile/package.json
+  - code: pnpm-workspace.yaml
   - code: app/api
   - code: lib/model.ts
   - code: lib/seasonality.ts
