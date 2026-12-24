@@ -205,3 +205,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: shared emulator reservations
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
+
+## 2026-12-24: stocking delivery and advisory IDs
+
+- [[DATA-MODEL]](DATA-MODEL.md) explains how to preserve a delivery's identity through corrections and distinguish replacement water advisories. [[METHODOLOGY]](METHODOLOGY.md) links to the delivery rules from the stocking checks.
