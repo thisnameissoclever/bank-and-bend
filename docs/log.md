@@ -209,3 +209,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: first launch
 
 - [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) records the approved account choices and the return to Explore Map on later launches.
+
+## 2026-12-23: first-launch recovery
+
+- Added the permission order and storage recovery behavior to [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) and the failed-read test case to [[lessons-learned]](lessons-learned.md).

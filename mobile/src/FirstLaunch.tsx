@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View} from 'react-native';
+import {AppState, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Logo} from './ExploreIcons';
 import {createFirstLaunchFlow, type FirstLaunchActions, type FirstLaunchChoice, type FirstLaunchState, type FirstLaunchStore} from './first-launch';
@@ -42,7 +42,7 @@ export function FirstLaunchGate({store, actions, children, onError}: {
   store: FirstLaunchStore;
   actions: FirstLaunchActions;
   children: React.ReactNode;
-  onError?(error: unknown): void;
+  onError(error: unknown): void;
 }) {
   const actionsRef = useRef(actions);
   actionsRef.current = actions;
@@ -56,12 +56,15 @@ export function FirstLaunchGate({store, actions, children, onError}: {
     const unsubscribe = flow.subscribe(setState);
     setState(flow.getState());
     void flow.initialize();
-    return unsubscribe;
+    const subscription = AppState.addEventListener('change', (next) => {
+      if (next === 'active') void flow.retryCompletion();
+    });
+    return () => { unsubscribe(); subscription.remove(); };
   }, [flow]);
   if (state === 'complete') return <>{children}</>;
   if (state === 'loading') return <View style={styles.screen} />;
   return <FirstLaunchChoiceScreen busy={state === 'working'} onChoose={(choice) => {
-    void flow.choose(choice).catch((error) => onError?.(error));
+    void flow.choose(choice).catch((error) => onError(error));
   }} />;
 }
 

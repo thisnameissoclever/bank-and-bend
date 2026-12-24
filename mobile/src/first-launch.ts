@@ -17,6 +17,27 @@ export const FIRST_LAUNCH_KEY = 'first-launch-complete';
 export function createFirstLaunchFlow(store: FirstLaunchStore, actions: FirstLaunchActions) {
   let state: FirstLaunchState = 'loading';
   let initialization: Promise<void> | undefined;
+  let pending = false;
+  let recovery: Promise<void> | undefined;
+  const reconcileCompletion = async () => {
+    try {
+      if (await store.getItem(FIRST_LAUNCH_KEY) === '1') { pending = false; return; }
+      await store.setItem(FIRST_LAUNCH_KEY, '1');
+      pending = false;
+    } catch { /* Retry on a later resume. */ }
+  };
+  const retryCompletion = () => {
+    if (!pending) return Promise.resolve();
+    if (!recovery) recovery = reconcileCompletion().finally(() => { recovery = undefined; });
+    return recovery;
+  };
+  const saveCompletion = () => {
+    pending = true;
+    recovery = (async () => {
+      try { await store.setItem(FIRST_LAUNCH_KEY, '1'); pending = false; }
+      catch { await reconcileCompletion(); }
+    })().finally(() => { recovery = undefined; });
+  };
   const listeners = new Set<(state: FirstLaunchState) => void>();
   const setState = (next: FirstLaunchState) => {
     state = next;
@@ -24,6 +45,7 @@ export function createFirstLaunchFlow(store: FirstLaunchStore, actions: FirstLau
   };
   return {
     getState: () => state,
+    retryCompletion,
     subscribe(listener: (state: FirstLaunchState) => void) {
       listeners.add(listener);
       return () => { listeners.delete(listener); };
@@ -33,7 +55,7 @@ export function createFirstLaunchFlow(store: FirstLaunchStore, actions: FirstLau
         try {
           setState(await store.getItem(FIRST_LAUNCH_KEY) === '1' ? 'complete' : 'choice');
         } catch {
-          setState('choice');
+          setState('complete');
         }
       })();
       return initialization;
@@ -50,8 +72,8 @@ export function createFirstLaunchFlow(store: FirstLaunchStore, actions: FirstLau
           }
         }
         try { await actions.requestPermissions(); } catch { /* Permissions are optional. */ }
-        try { await store.setItem(FIRST_LAUNCH_KEY, '1'); } catch { /* Continue for this session. */ }
         setState('complete');
+        saveCompletion();
       } catch (error) {
         setState('choice');
         throw error;

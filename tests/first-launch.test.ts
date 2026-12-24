@@ -76,17 +76,63 @@ test('duplicate taps do not start a second flow while authentication or permissi
   assert.equal(flow.getState(), 'complete');
 });
 
-test('storage failure and a rejected permission request do not trap a guest', async () => {
-  const {actions} = setup();
-  actions.requestPermissions = async () => { throw new Error('unavailable'); };
+test('unreadable completion opens the map without prompting or writing', async () => {
+  const {actions, permissions} = setup();
+  let writes = 0;
   const flow = createFirstLaunchFlow({
     async getItem() { throw new Error('storage unavailable'); },
-    async setItem() { throw new Error('storage unavailable'); },
+    async setItem() { writes++; },
   }, actions);
   await flow.initialize();
-  assert.equal(flow.getState(), 'choice');
+  await flow.choose('guest');
+  await flow.retryCompletion();
+  assert.equal(flow.getState(), 'complete');
+  assert.equal(permissions(), 0);
+  assert.equal(writes, 0);
+});
+
+test('rejected optional permission still completes a fresh install', async () => {
+  const {store, actions} = setup();
+  actions.requestPermissions = async () => { throw new Error('unavailable'); };
+  const flow = createFirstLaunchFlow(store, actions);
+  await flow.initialize();
   await flow.choose('guest');
   assert.equal(flow.getState(), 'complete');
+});
+
+test('failed completion writes reconcile and retry without repeating permissions', async () => {
+  for (const mode of ['transient', 'committed', 'persistent'] as const) {
+    const {actions, permissions} = setup();
+    let value: string | null = null;
+    let writes = 0;
+    let available = mode !== 'persistent';
+    const store: FirstLaunchStore = {
+      async getItem() { return value; },
+      async setItem(_key, next) {
+        writes++;
+        if (mode === 'committed' && writes === 1) { value = next; throw new Error('lost response'); }
+        if (!available || (mode === 'transient' && writes === 1)) throw new Error('unavailable');
+        value = next;
+      },
+    };
+    const flow = createFirstLaunchFlow(store, actions);
+    await flow.initialize();
+    await flow.choose('guest');
+    await flow.retryCompletion();
+    assert.equal(flow.getState(), 'complete');
+    if (mode === 'persistent') {
+      assert.equal(value, null);
+      available = true;
+      await Promise.all([flow.retryCompletion(), flow.retryCompletion()]);
+    }
+    assert.equal(value, '1');
+    assert.equal(permissions(), 1);
+    assert.equal(writes, mode === 'committed' ? 1 : mode === 'transient' ? 2 : 3);
+    const reopened = createFirstLaunchFlow(store, actions);
+    await reopened.initialize();
+    assert.equal(reopened.getState(), 'complete');
+    assert.equal(permissions(), 1);
+  }
 });
 
 test('a pending permission request holds the single-flight lock', async () => {
