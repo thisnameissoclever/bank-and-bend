@@ -42,6 +42,8 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0011-store-requirements-and-listing]](adr/0011-store-requirements-and-listing.md): store rules and listing claims
 - [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md): availability is never gated on automated lidar or river-gauge high-water clearance checks
 
+- [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) explains how Bank & Bend and STFUAI share the Android emulator.
+
 ## History
 
 - [[lessons-learned]](lessons-learned.md): mistakes from past updates and how to avoid them

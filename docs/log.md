@@ -179,3 +179,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - Added [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md) recording the owner's decision to remove the automated lidar and river-gauge high-water check and deleting `lib/water-check.ts`, `scripts/check-water-levels.ts`, `tests/water-check.test.ts`, and `data/water-checks.json`.
 - Updated [[METHODOLOGY]](METHODOLOGY.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md), [[DATA-MODEL]](DATA-MODEL.md), and [[lessons-learned]](lessons-learned.md) (plus `index.md`, `AGENTS.md`, and the research skills) to remove the high-water gate steps and keep river levels as spot-note context.
 - Reactivated the 13 open Harrisburg, Eugene, and Springfield spots from the December 23 expansion plus the 2 Washington spots (`grays-covered-bridge-north-bank` and `elochoman-beaver-creek-easement`) paused in that run.
+
+## 2026-12-23: shared emulator reservations
+
+- [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
