@@ -20,6 +20,8 @@ export const openSharedCatalog = createSharedCatalogOpener(createCatalog);
 
 export function openCatalog() {
  // Registration is foreground-only and never delays the local snapshot.
- void import('./background-refresh.ts').then(module => module.startBackgroundRefresh()).catch(() => {});
+ void import('./background-refresh.ts').then(module => module.startBackgroundRefresh()).then(result => {
+  if (result.status === 'error') console.warn('Background catalog scheduling failed');
+ }).catch(() => { console.warn('Background catalog scheduling could not start'); });
  return openSharedCatalog();
 }

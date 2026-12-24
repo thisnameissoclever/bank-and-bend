@@ -3,7 +3,8 @@ import type {CatalogFiles, CatalogList} from '@bank-and-bend/core/catalog';
 
 export type Hash = (body: string) => string | Promise<string>;
 type Snapshot = {files: CatalogFiles; list: CatalogList; spots: Awaited<ReturnType<typeof reconstructCatalog>>['spots']; effectiveSpots: Awaited<ReturnType<typeof reconstructCatalog>>['effectiveSpots']};
-export type Options = {seed: CatalogFiles; saved?: CatalogFiles | null; hash: Hash; fetch: typeof fetch; save: (files: CatalogFiles) => Promise<void>; timeoutMs?: number; concurrency?: number; initialStorageError?: unknown; repair?: boolean};
+type SaveConflict = {winner: string | null; accept: () => void};
+export type Options = {seed: CatalogFiles; saved?: CatalogFiles | null; hash: Hash; fetch: typeof fetch; save: (files: CatalogFiles) => Promise<void | SaveConflict>; syncOnUnchanged?: boolean; timeoutMs?: number; concurrency?: number; initialStorageError?: unknown; repair?: boolean};
 const base = 'https://bankandbend.com/api/catalog/v1';
 const tagPattern = /^[a-f0-9]{64}$/;
 
@@ -82,8 +83,19 @@ export async function createCatalogCache(options: Options) {
     const candidate = await Promise.race([work(), timeout]);
     if (timer) clearTimeout(timer);
     const changed = candidate !== current;
-    if (changed || repair) {
-     try { await options.save(candidate.files); } catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return current; }
+    if (changed || repair || options.syncOnUnchanged) {
+     let conflict: void | SaveConflict;
+     try { conflict = await options.save(candidate.files); }
+     catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return current; }
+     if (conflict) {
+      try {
+       if (conflict.winner === null) throw new Error('Catalog snapshot disappeared during save');
+       const winner = await validate(JSON.parse(conflict.winner) as CatalogFiles, options.hash);
+       if (winner.list.availabilityRevision < current.list.availabilityRevision) throw new Error('Stored catalog availability revision regressed');
+       const changedOnDisk = winner.files.list.tag !== current.files.list.tag;
+       conflict.accept(); current = winner; repair = false; status = changedOnDisk ? 'updated' : 'unchanged'; return current;
+      } catch (error) { repair = true; status = 'storage-error'; lastError = error; return current; }
+     }
      current = candidate; repair = false;
     }
     status = changed ? 'updated' : 'unchanged';
