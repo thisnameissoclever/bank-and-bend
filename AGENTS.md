@@ -26,7 +26,7 @@ When a visitor has shared their location, use straight-line distance to filter a
 
 Public research is stored in data/spots.json and related audit files. Private records live in PostgreSQL. Source files must already be anonymized before committing; runtime redaction is an extra precaution. Old explanations are judgments to reconsider, not independent evidence.
 
-Check the project’s T3 Code connector before requesting credentials. Verify access on each linked machine with this repository by running a scoped read from a fresh session. If sign-in is missing, use the connector’s login flow. Keep credentials on the machine that owns them.
+Check the project’s T3 Code connector before requesting credentials. Verify access on each linked machine with this repository by running a scoped read from a fresh session. If sign-in is missing, use the connector’s login flow. Keep connector sign-in credentials on the machine that owns them. Follow [credential storage](docs/adr/0022-credential-storage.md) when creating or synchronizing project credentials.
 
 Authorized operators apply checked-in availability proposals through the project connector or the trusted deployment shell as described in docs/UPDATE-PROTOCOL.md. Reconcile revision conflicts and verify each saved revision and the live directions. Use the proposal file to record research and intended changes. Verify what took effect in the database and on the live map.
 
