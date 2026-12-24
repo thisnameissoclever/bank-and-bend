@@ -37,7 +37,17 @@ test('PostgreSQL favorites preserve comments and visits and isolate accounts',as
  await saveFavorite(db,'other','lake',false);
  assert.equal((await db.prepare('SELECT COUNT(*)::int AS count FROM personal_records').first<{count:number}>())?.count,2);
  const stale=await db.prepare('UPDATE personal_records SET payload=$1 WHERE user_id=$2 AND spot_id=$3 AND revision=$4').bind('{}','owner','lake',3).run();assert.equal(stale.meta.changes,0);
- assert.equal((await saveFavorite(db,'owner','lake',false)).record.notes,initial.notes);
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true)).record,{...initial,favorite:true,revision:4});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',false)).record,{...initial,favorite:false,revision:5});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true,false,4)).record,{...initial,favorite:false,revision:5});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true,false,0)).record,{...initial,favorite:false,revision:5});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true,false,5)).record,{...initial,favorite:true,revision:6});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true,false,6)).record,{...initial,favorite:true,revision:6});
+ const added=await saveFavorite(db,'owner','new',true,true,0);
+ assert.deepEqual(added.record,{visited:true,rating:null,notes:'',lastVisited:'',favorite:true,revision:1});
+ assert.deepEqual((await saveFavorite(db,'owner','new',true,false,0)).record,added.record);
+ await assert.rejects(saveFavorite(db,'owner','missing',true,false,2),{name:'FavoriteRevisionConflict'});
+ assert.equal(await db.prepare('SELECT payload FROM personal_records WHERE user_id=$1 AND spot_id=$2').bind('owner','missing').first(),null);
  await assert.rejects(saveFavorite(db,'','lake',true),/Sign in/);
  }finally{await pg.close();}
 });

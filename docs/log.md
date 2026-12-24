@@ -178,3 +178,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[ARCHITECTURE]](ARCHITECTURE.md) explains how the browser recovers older preferences and confirms sign-out.
 - [[lessons-learned]](lessons-learned.md) describes how to check the account header with larger text.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how two tabs can preserve unsent settings and how deletion clears them.
+- [[0017-website-favorite-sign-in]](adr/0017-website-favorite-sign-in.md) records the guest favorite prompt and how the site resumes the save after sign-in.

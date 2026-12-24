@@ -17,9 +17,10 @@ export async function POST(req:Request){
   const raw=await req.text();if(raw.length>16000)return response({error:'Request too large'},413);
   const b=JSON.parse(raw);const user=identity.storageId;
   if(b.kind==='favorite'&&typeof b.favorite==='boolean'){
+   if(b.expectedRevision!==undefined&&(!Number.isSafeInteger(b.expectedRevision)||b.expectedRevision<0))return response({error:'Invalid request'},400);
    const spot=spots.find(s=>s.id===b.spotId);if(!spot)return response({error:'Unknown fishing location.'},400);
    const visited=(await getPersonal(user)).records[spot.id]?.visited??false;
-   return response(await getDatabase().withAccountWrite(identity,db=>saveFavorite(db,user,spot.id,b.favorite,visited)));
+   return response(await getDatabase().withAccountWrite(identity,db=>saveFavorite(db,user,spot.id,b.favorite,visited,b.expectedRevision)));
   }
   if(b.kind==='preferences'){
    const patch=preferencePatch.parse(b.patch);
@@ -31,5 +32,5 @@ export async function POST(req:Request){
    return result.conflict?response({error:'This entry changed on another device. Reload the saved entry before trying again.'},409):response(result);
   }
   return response({error:'Invalid request'},400);
- }catch(e){if(e instanceof SyntaxError||(e as {name?:string}).name==='ZodError')return response({error:'Check the form values and try again.'},400);return response({error:'Could not save. Your changes are still on this screen; please retry.'},503);}
+ }catch(e){if((e as {name?:string}).name==='FavoriteRevisionConflict')return response({error:'Favorite revision conflict'},409);if(e instanceof SyntaxError||(e as {name?:string}).name==='ZodError')return response({error:'Check the form values and try again.'},400);return response({error:'Could not save. Your changes are still on this screen; please retry.'},503);}
 }

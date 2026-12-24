@@ -8,11 +8,13 @@ import useTravel from './useTravel';
 import {DIRECT_MILES_PER_MINUTE} from '../lib/travel';
 import {usePanelLayout} from './PanelResize';
 import FavoriteButton from './FavoriteButton';
+import FavoritePrompt from './FavoritePrompt';
+import {startFavoriteSignIn,takeFavoriteIntent,finishFavoriteIntent} from '../lib/favorite-intent';
 import useScoringSettings from './useScoringSettings';
 import ScoringSettingsPanel from './ScoringSettingsPanel';
 import {SCORE_DEFINITIONS} from '../lib/score-definitions';
 import WaterQualityDetails,{WaterQualityBadge} from './WaterQualityDetails';
-import {DEVICE_FAVORITES_KEY,readDeviceFavorites,applyDeviceFavorites,refreshJournalDraft,type FavoriteOverrides} from '../lib/favorites';
+import {claimFavoriteMigration,finishFavoriteMigration,refreshJournalDraft} from '../lib/favorites';
 import AvailabilityPanel from './AvailabilityPanel';
 import {appendComment,NOTES_LIMIT} from '../lib/comments';
 import {MAX_DRIVE_MINUTES,Spot,Journal,JournalRecord,Filters,ScoreKey,DEFAULT_FILTERS,clearedFilters,activeFilterCount,SCORE_LABELS,SPECIES,WEIGHTS,SCORE_GUIDE,CORPUS_DATE,overall,fitAssessment,scoresFor,color,scoreInk,recordFor,statesFishingLicense,filterSpots,sortSpots,navigationFor,visuallyInspected,missingPinReason,accessIsSupported,mapsArea,isStale,normalizeFilters,WATER_TYPES,WATER_SPEEDS,VISIT_STATES,PIN_LEVELS,AVAILABILITY_STATES,Availability,availabilityFor,editableAvailabilityFor,ScoreWeights,normalizeSavedWeights,WEIGHTS_REVISION,weightShare,effectiveWeightShare,formatScore,normalizeSort} from '../lib/model';
@@ -69,9 +71,10 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  const restoredInspection=useRef<InspectionCheckpoint|null>(null);
  useLayoutEffect(()=>{const update=()=>{const canvas=document.querySelector<HTMLElement>('.map-canvas');if(canvas)settleMarkers(canvas)};update();const list=document.querySelector<HTMLElement>('.sidebar');if(!list)return;const observer=new ResizeObserver(update);observer.observe(list);return()=>observer.disconnect()},[sidebar]);
  const [favoriteBusy,setFavoriteBusy]=useState<string[]>([]),[favoriteNotice,setFavoriteNotice]=useState(''),[favoriteError,setFavoriteError]=useState(false),[personalRefreshing,setPersonalRefreshing]=useState(true);
- const favoriteWrites=useRef(new Set<string>()),deviceFavorites=useRef<FavoriteOverrides>({}),journalEpoch=useRef(0),refreshing=useRef(false);
+ const favoriteWrites=useRef(new Set<string>()),journalEpoch=useRef(0),refreshing=useRef(false);
+ const [favoritePrompt,setFavoritePrompt]=useState<Spot|null>(null),favoritePromptOpener=useRef<HTMLElement|null>(null);
  const selected=spots.find(s=>s.id===selectedId)??null;
- useDialogFocus(detailsRef,!!selected&&!detailHidden&&detailMode!=='panel'&&!displaySettingsOpen&&!shareUrl&&!settingsOpen&&!researchOpen,()=>closeDetails());
+ useDialogFocus(detailsRef,!!selected&&!detailHidden&&detailMode!=='panel'&&!displaySettingsOpen&&!shareUrl&&!settingsOpen&&!researchOpen&&!favoritePrompt,()=>closeDetails());
  // From 761 to 1100 px the list is hidden while the side panel is open, so focus inside it moves to the panel and back.
  const panelOpen=!!selected&&!detailHidden&&detailMode==='panel',listOpener=useRef<HTMLElement|null>(null),wasOpen=useRef(false),focusClose=useRef(false);
  useLayoutEffect(()=>{
@@ -100,9 +103,19 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  function invalidateSession(){if(invalidSession.current)return;invalidSession.current=true;authenticated.current=false;if(timer.current)clearTimeout(timer.current);setJournal({});setJournalOwner('invalid');setPrefs(DEFAULT_PREFS);prefsRef.current=DEFAULT_PREFS;window.location.reload()}
  function currentAccount(){if(invalidSession.current||!account.current)throw new Error('Please sign in again.');return account.current}
  function checkWrite(r:Response,owner:string){const state=personalWriteState(r.status,owner,account.current,invalidSession.current);if(state==='invalidate')invalidateSession();if(state!=='current')throw new Error('Account changed. Reloading.')}
- async function requestFavorite(spotId:string,favorite:boolean){
+ async function withFavoriteWrite<T>(owner:string,operation:(signal:AbortSignal)=>Promise<T>):Promise<T>{
+  const run=async()=>{
+   if(invalidSession.current||account.current!==owner)throw new Error('Account changed. Reloading.');
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+   try{return await operation(controller.signal)}finally{clearTimeout(timer)}
+  };
+  const locks=preferenceLocks(navigator);
+  return locks?locks.request('bank-bend-favorite-write:'+owner,run):run();
+ }
+ async function requestFavorite(spotId:string,favorite:boolean,signal:AbortSignal,expectedRevision?:number){
   const owner=currentAccount();
-  const r=await postPersonal(owner,{kind:'favorite',spotId,favorite},checkWrite);
+  const r=await fetch('/api/me',{method:'POST',headers:{'Content-Type':'application/json','X-Confirmed-Account':owner},body:JSON.stringify({kind:'favorite',spotId,favorite,...(expectedRevision===undefined?{}:{expectedRevision})}),signal});
+  checkWrite(r,owner);
   const d=await r.json() as {error?:string;record:JournalRecord};
   checkWrite(r,owner);
   if(!r.ok)throw new Error(d.error??'Could not save this favorite. Please try again.');
@@ -115,7 +128,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
   void refreshAvailability();
   try{
    const r=await fetch('/api/me',{cache:'no-store'});
-   if(r.status===401){if(account.current){invalidateSession();return}account.current=null;setJournalOwner('guest');authenticated.current=false;setJournal(applyDeviceFavorites({},spots,deviceFavorites.current));setSync('Device only');setSyncError('');return}
+   if(r.status===401){if(account.current){invalidateSession();return}account.current=null;setJournalOwner('guest');authenticated.current=false;setJournal({});setSync('Device only');setSyncError('');return}
    if(!r.ok)throw new Error('Could not connect to your saved preferences.');
    const owner=r.headers.get('X-Confirmed-Account');if(!owner)throw new Error('Could not verify your account.');
    if(account.current!==undefined&&account.current!==owner){invalidateSession();return}
@@ -129,48 +142,69 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
    if(!saving.current&&preferencesEpoch===prefEpoch.current){const saved=visiblePreferences(d.preferences,(outbox.current?.patch()??{}) as Partial<Preferences>,deviceOverlay.current);const p={...DEFAULT_PREFS,...saved,stocking:normalizeStocking(saved.stocking),sort:normalizeSort(saved.sort),filters:normalizeFilters(saved.filters),weights:normalizeSavedWeights(saved.weights,saved.weightsRevision),weightsRevision:WEIGHTS_REVISION};const view={...p,...(sharedView.current.filters?{filters:sharedView.current.filters,sort:sharedView.current.sort||p.sort}:{}),...(sharedView.current.stocking?{stocking:sharedView.current.stocking}:{})};setPrefs(view);prefsRef.current=view}
    const records={...d.records};
    let favoriteSyncFailed=false;
-   for(const [id,favorite] of Object.entries(deviceFavorites.current)){
-    if(favoriteWrites.current.has(id))continue;
-    try{
-     records[id]=await requestFavorite(id,favorite);
+   try{
+    await withFavoriteWrite(owner,async signal=>{
+     const locks=preferenceLocks(navigator);let database:IDBFactory|undefined;
+     try{if(!locks)database=window.indexedDB}catch{}
+     const legacy=await claimFavoriteMigration(localStorage,owner,spots,locks,database);
      if(invalidSession.current||account.current!==owner)return;
-     if(deviceFavorites.current[id]===favorite){delete deviceFavorites.current[id];localStorage.setItem(DEVICE_FAVORITES_KEY,JSON.stringify(deviceFavorites.current))}
-    }catch{favoriteSyncFailed=true;break}
-   }
+     const intent=await takeFavoriteIntent(owner);
+     if(invalidSession.current||account.current!==owner)return;
+     const validIntent=intent&&spots.some(spot=>spot.id===intent)?intent:null;
+     const pending=[...new Set([...legacy,...(validIntent?[validIntent]:[])])];
+     for(const id of pending){if(current.records[id])records[id]=current.records[id];else delete records[id]}
+     }
+     for(const id of pending){
+      if(signal.aborted)throw new Error('Favorite sync timed out.');
+      if(favoriteWrites.current.has(id))continue;
+      if(!records[id]?.favorite)records[id]=await requestFavorite(id,true,signal,records[id]?.revision??0);
+      if(invalidSession.current||account.current!==owner)return;
+      if(legacy.includes(id))await finishFavoriteMigration(localStorage,owner,id,locks,database);
+      if(invalidSession.current||account.current!==owner)return;
+      if(validIntent===id)finishFavoriteIntent(owner,id);
+     }
+    });
+   }catch{favoriteSyncFailed=true}
    if(invalidSession.current||account.current!==owner)return;
-   if(journalEpoch.current===epoch)setJournal(applyDeviceFavorites(records,spots,deviceFavorites.current));
+   if(journalEpoch.current===epoch)setJournal(records);
    setSync(favoriteSyncFailed?'Device only':'Synced');
-   setSyncError(favoriteSyncFailed?'Favorites are saved on this device. Cloud sync needs a retry.':'');
+   setSyncError(favoriteSyncFailed?'Favorites could not sync. Please retry.':'');
    if(Object.keys(outbox.current?.patch()??{}).length)void flush();
   }catch(e){if(!invalidSession.current){setSync('Offline');setSyncError(e instanceof Error?e.message:'Sync unavailable')}}
   finally{refreshing.current=false;setPersonalRefreshing(false);setHydrated(true)}
  }
  async function toggleFavorite(spot:Spot){
   if(invalidSession.current||!hydrated||refreshing.current||favoriteWrites.current.has(spot.id))return;
-  const favorite=!recordFor(spot,journal).favorite;
+  if(!authenticated.current){favoritePromptOpener.current=document.activeElement as HTMLElement|null;setFavoritePrompt(spot);return}
+  const favorite=!recordFor(spot,journal).favorite,owner=currentAccount();
   favoriteWrites.current.add(spot.id);setFavoriteBusy([...favoriteWrites.current]);setFavoriteNotice('');setFavoriteError(false);
   try{
-   if(authenticated.current){
-    const record=await requestFavorite(spot.id,favorite);
+   await withFavoriteWrite(owner,async signal=>{
+    if(!favorite){
+     const locks=preferenceLocks(navigator);let database:IDBFactory|undefined;
+     try{if(!locks)database=window.indexedDB}catch{}
+     await finishFavoriteMigration(localStorage,owner,spot.id,locks,database);
+     if(invalidSession.current||account.current!==owner)return;
+     finishFavoriteIntent(owner,spot.id);
+    }
+    if(signal.aborted)throw new Error('Favorite save timed out.');
+    const record=await requestFavorite(spot.id,favorite,signal);
+    if(invalidSession.current||account.current!==owner)return;
     journalEpoch.current++;
     setJournal(j=>({...j,[spot.id]:record}));
-    delete deviceFavorites.current[spot.id];
-    try{localStorage.setItem(DEVICE_FAVORITES_KEY,JSON.stringify(deviceFavorites.current))}catch{}
     setFavoriteNotice(spot.name+(favorite?' added to favorites.':' removed from favorites.'));
-   }else{
-    const next={...deviceFavorites.current,[spot.id]:favorite};
-    localStorage.setItem(DEVICE_FAVORITES_KEY,JSON.stringify(next));
-    deviceFavorites.current=next;journalEpoch.current++;
-    setJournal(j=>applyDeviceFavorites(j,spots,{[spot.id]:favorite}));
-    setFavoriteNotice((favorite?'Favorite saved':'Favorite removed')+' on this device. Sign in to sync.');
-   }
+   });
   }catch(e){if(!invalidSession.current){setFavoriteError(true);setFavoriteNotice(e instanceof Error?e.message:'Could not save this favorite. Please try again.')}}
   finally{favoriteWrites.current.delete(spot.id);setFavoriteBusy([...favoriteWrites.current])}
+ }
+ function closeFavoritePrompt(){setFavoritePrompt(null);const opener=favoritePromptOpener.current;requestAnimationFrame(()=>{if(opener?.isConnected)opener.focus({preventScroll:true})})}
+ function signInForFavorite(spot:Spot,mode:'login'|'signup'){
+  try{startFavoriteSignIn(spot.id,mode)}catch(e){closeFavoritePrompt();setFavoriteError(true);setFavoriteNotice(e instanceof Error?e.message:'Could not save this favorite. Please try again.')}
  }
 
  useEffect(()=>{
   mounted.current=true;
-  try{deviceFavorites.current=readDeviceFavorites(localStorage.getItem(DEVICE_FAVORITES_KEY),spots);setJournal(applyDeviceFavorites({},spots,deviceFavorites.current));setDetailMode(detailView(localStorage.getItem(DETAIL_VIEW_KEY)))}catch{}
+  try{setDetailMode(detailView(localStorage.getItem(DETAIL_VIEW_KEY)))}catch{}
   if(window.matchMedia('(max-width:760px)').matches)setSidebar(false);
   try{const p=recoverLegacyPreferences(localStorage) as Partial<Preferences>;if(Object.keys(p).length){const next={...DEFAULT_PREFS,...p,stocking:normalizeStocking(p.stocking),sort:normalizeSort(p.sort),filters:normalizeFilters(p.filters),weights:normalizeSavedWeights(p.weights,p.weightsRevision),weightsRevision:WEIGHTS_REVISION};setPrefs(next);prefsRef.current=next}
   }catch{}
@@ -242,6 +276,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  <div className="navigation-explanations">{!availabilityFor(selected).active?<p role="status"><b>Why unavailable:</b> {availabilityFor(selected).reason}</p>:(['parking','fishing'] as const).filter(kind=>!navigationFor(selected,kind).href).map(kind=><p key={kind}><b>{kind==='parking'?'Parking spot':'Fishing spot'} not mapped:</b> {navigationFor(selected,kind).reason}</p>)}{!availabilityFor(selected).active&&(['parking','fishing'] as const).filter(kind=>!(selected[kind]&&selected.accessAudit?.[kind==='parking'?'parkingVerified':'fishingVerified'])).map(kind=><p key={kind}><b>{kind==='parking'?'Parking spot':'Fishing spot'} not mapped:</b> {missingPinReason(selected,kind)}</p>)}</div>
  <div className="detail-tabs">{[['overview','Overview'],...(selected.stocking?[['stocking','Stocking']]:[]),['scores','Scores'],['journal','Comments'],['sources','Sources']].map(([key,label])=><button key={key} className={tab===key?'active':''} onClick={()=>setTab(key)}>{label}</button>)}</div><div className="detail-content">{tab==='overview'&&<button className="comment-shortcut" onClick={()=>setTab('journal')}><NotebookPen size={17}/>Add a comment</button>}{tab==='overview'&&<AvailabilityPanel key={selected.id} status={availabilityFor(selected)} editableStatus={editableAvailabilityFor(selected)} canEdit={canEditAvailability} accessLocked={!accessIsSupported(selected)} onSave={a=>saveAvailability(selected.id,a)}/ >}{tab==='overview'&&<Overview spot={selected} spots={spots} directions={directions[selected.id]} onInspect={()=>{restoredInspection.current=null;writeCheckpoint({id:selected.id,filters:inspectionFilters,url:location.href});setInspection({id:selected.id,filters:inspectionFilters});changePrefs({mapLayer:'satellite'});mapAction('access');if(window.innerWidth<=760||detailMode!=='panel'){setDetailHidden(true);setSidebar(false)}else if(window.innerWidth<=1120)setDetailHidden(true)}}/>}{tab==='stocking'&&<StockingDetails spot={selected} spots={spots} hideHeading/>}{tab==='scores'&&<Scores spot={selected} weights={scoring.weights} onAdjust={scoring.canEdit?()=>setSettingsOpen(true):undefined}/ >}{tab==='journal'&&<JournalForm key={journalOwner+':'+selected.id} spot={selected} initial={recordFor(selected,journal)} onSave={r=>saveLog(selected.id,r,journalOwner)} onReload={()=>refresh()}/ >}{tab==='sources'&&<Sources spot={selected}/>}</div><p className="detail-disclaimer">Always verify information, availability, access, and limitations with the land manager and local fish and wildlife authorities, ensure you have a valid &amp; current fishing license where necessary and appropriate, and comply with all local laws. Plz don&apos;t sue me.</p></div></section></>}
  </section></div>
+ {favoritePrompt&&<FavoritePrompt name={favoritePrompt.name} onClose={closeFavoritePrompt} onSignIn={mode=>signInForFavorite(favoritePrompt,mode)}/>}
  {favoriteNotice&&<div className={"favorite-notice "+(favoriteError?"is-error":"")} role="status"><Heart size={17}/><span>{favoriteNotice}</span><button className="icon-button" aria-label="Dismiss favorite message" onClick={()=>setFavoriteNotice('')}><X size={16}/></button></div>}
  {syncError&&<div className="sync-notice" role="status"><CloudOff size={16}/><span>{syncError}</span><button onClick={()=>void refresh()}>Retry</button><button aria-label="Dismiss sync message" onClick={()=>setSyncError('')}><X size={14}/></button></div>}
  {researchOpen&&<div className="modal-backdrop" onClick={()=>setResearchOpen(false)}><section className="research-modal" role="dialog" aria-modal="true" aria-label="Research and scoring" onClick={e=>e.stopPropagation()}><button className="modal-close icon-button" aria-label="Close research" onClick={()=>setResearchOpen(false)}><X size={20}/></button><div className="eyebrow">THE FIELD NOTES</div><h2>Useful evidence.<br/>Reasoned scores.</h2><p>Scores estimate how well each access fits your fishing preferences. Current-season prospects change with the seasonal calendar. Research confidence appears separately. Dated availability and fishing rules determine whether a spot is usable for your trip.</p><div className="research-numbers"><div><b>{spots.length}</b><span>researched access areas</span></div><div><b>{new Set(spots.flatMap(s=>s.sources.map(x=>x.url))).size}</b><span>source documents</span></div><div><b>Nov 1</b><span>2026 scoring definitions</span></div></div><h3>How the 1-to-10 score works</h3><p>Current-season prospects combines useful fish size, legal retention, bank reach and fishing evidence with present seasonal timing. Privacy & space primarily measures how likely other people are to see you while fishing. Screening, sightlines, and visitor use matter most; physical separation is secondary. Current-season prospects start at 20 importance. The current month supplies the usual seasonal estimate; recent evidence can override it through a stated expiry date. Research confidence starts at zero importance. Unknown factors show “?”. Their weights are excluded and the remaining weights rescale to 100%. Scores show one decimal place. Serious physical-separation or water-speed mismatches cap overall fit, with the owner’s saved importance settings.</p><p>{SCORE_GUIDE}</p>{scoring.canEdit&&<button className="secondary-button" onClick={()=>{setResearchOpen(false);setSettingsOpen(true)}}>Open scoring settings</button>}<h3>Score definitions</h3><ScoreDefinitions/><h3>Reasonable inference is part of the rating</h3><p>Fishery management, habitat, season, usable bank and angler experience support a practical judgment. A missing recent catch report lowers confidence only when it leaves a material question. Established access problems and poor fishing evidence affect the relevant quality score.</p><h3>Evidence stays attached to the claim</h3><p>Each spot includes source links, checked dates, access details, visual inspection notes, and the reasoning behind its scores. A documented shoreline and a satellite-visible opening support different claims. Neither alone proves current fishing rules.</p><h3>Parking and bank directions</h3><p>Each access review checks legal parking, the walking route and a usable place to fish. A coordinate button opens only when its point and the route are supported and the location is active. Where an exact point remains uncertain, the listing explains the public approach and keeps that coordinate button disabled. You can still see unavailable spots with the availability filter.</p><h3>Updates reconsider the old conclusions</h3><p>On every refresh, recheck changing conditions, look for useful sources that were not used before, and challenge the previous scoring rationale. Research is versioned separately from your visits, notes, and ratings.</p><div className="note-box">Travel uses your current location when available. FOSSGIS road estimates drive the list, filter and sorting, without live traffic. If location is unavailable, drive times stay unknown and spots remain visible. Until a road time is available, the drive filter and Shortest drive use straight-line distance. For example, a 30-minute limit uses a {30 * DIRECT_MILES_PER_MINUTE}-mile radius. Oregon locations require the appropriate Oregon license. Current restrictions and advisories are dated in each spot’s details.</div><button className="primary-button" onClick={()=>void exportAll()}><Download size={16}/>Export research + my journal</button><a className="text-link" href="/api/corpus" target="_blank">View the full structured research corpus <ArrowUpRight size={13}/></a></section></div>}

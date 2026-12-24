@@ -4,6 +4,9 @@ import { captureConfirmedSession, clearCapturedSession, updateCapturedPassword }
 import { getBrowserAuth } from '../../../lib/auth/client';
 import { clearDeletedAccountPending, signalAccountDeleted, personalStorage } from '../../../lib/personal-session';
 import { safeReturnPath } from '../../../lib/auth/return-path';
+import { authConfiguration } from '../../../lib/auth/configuration';
+import { clearFavoriteIntentForOwner, confirmFavoritePassword, discardFavoriteIntent, discardPendingFavoriteIntent, enterFavoriteSignIn, favoriteDestination, prepareFavoriteCallback } from '../../../lib/favorite-intent';
+import { clearFavoriteMigration } from '../../../lib/favorites';
 import './signin.css';
 type View = 'loading' | 'login' | 'signup' | 'reset' | 'check' | 'recovery' | 'saved' | 'account' | 'delete' | 'deleted';
 export default function SignIn() {
@@ -21,7 +24,10 @@ export default function SignIn() {
     const [confirmedUserId, setConfirmedUserId] = useState<string | null>(null);
     const cleanupSession = useRef<Awaited<ReturnType<typeof captureConfirmedSession>> | null>(null);
     const signOutSession = useRef<Awaited<ReturnType<typeof captureConfirmedSession>> | null>(null);
+    const favoriteEntry = useRef<string | null>(null);
+    const favoriteInitialized = useRef(false);
     const change = (next: View) => {
+        if (next === 'reset') { discardFavoriteIntent(favoriteEntry.current); favoriteEntry.current = null; }
         setMessage('');
         setNotice('');
         setPassword('');
@@ -55,6 +61,11 @@ export default function SignIn() {
     useEffect(() => {
         setGuest(window.location.pathname === '/account/delete' ? '/' : returnTo());
         const params = new URLSearchParams(window.location.search), deletion = window.location.pathname === '/account/delete';
+        if (!favoriteInitialized.current) {
+            favoriteEntry.current = !deletion && !params.has('recovery') && !params.has('error') ? enterFavoriteSignIn() : null;
+            favoriteInitialized.current = true;
+        }
+        if (params.has('recovery') || params.has('error')) discardPendingFavoriteIntent();
         if (params.has('error')) {
             clearReturn();
             setMessage('This sign-in or reset link could not be used. Please try again.');
@@ -64,10 +75,12 @@ export default function SignIn() {
                 if (error || !data.user) {
                     if (params.has('recovery'))
                         setMessage('We couldn’t verify this reset link. Request a new one.');
-                    setView(params.has('recovery') ? 'reset' : 'login');
+                    setView(params.has('recovery') ? 'reset' : favoriteEntry.current && params.get('mode') === 'signup' ? 'signup' : 'login');
                     return;
                 }
                 setConfirmedUserId(data.user.id);
+                discardFavoriteIntent(favoriteEntry.current);
+                favoriteEntry.current = null;
                 if (params.has('recovery')) {
                     setView('recovery');
                     return;
@@ -96,9 +109,14 @@ export default function SignIn() {
         setMessage('');
         remember();
         try {
-            const { error } = await getBrowserAuth().auth.signInWithOAuth({ provider, options: { redirectTo: new URL('/auth/callback', window.location.origin).href } });
+            const { data, error } = await getBrowserAuth().auth.signInWithOAuth({ provider, options: { redirectTo: new URL('/auth/callback', window.location.origin).href, skipBrowserRedirect: !!favoriteEntry.current } });
             if (error)
                 throw error;
+            if (favoriteEntry.current) {
+                await prepareFavoriteCallback(favoriteEntry.current, authConfiguration().url);
+                if (!data.url) throw new Error('Sign-in unavailable');
+                window.location.assign(data.url);
+            }
         }
         catch {
             clearReturn();
@@ -115,11 +133,16 @@ export default function SignIn() {
         try {
             const auth = getBrowserAuth().auth;
             if (view === 'login') {
-                const { error } = await auth.signInWithPassword({ email, password });
+                const { data, error } = await auth.signInWithPassword({ email, password });
                 if (error)
                     throw error;
+                if (favoriteEntry.current) {
+                    const verified = await auth.getUser();
+                    if (verified.error || !data.user?.id || verified.data.user?.id !== data.user.id) throw new Error('Account changed');
+                    confirmFavoritePassword(favoriteEntry.current, data.user.id);
+                }
                 clearReturn();
-                window.location.assign(returnTo());
+                window.location.assign(favoriteDestination(favoriteEntry.current) ?? returnTo());
                 return;
             }
             if (view === 'signup') {
@@ -128,10 +151,16 @@ export default function SignIn() {
                 if (error)
                     throw error;
                 if (data.session) {
+                    if (favoriteEntry.current) {
+                        const verified = await auth.getUser();
+                        if (verified.error || !data.user?.id || verified.data.user?.id !== data.user.id) throw new Error('Account changed');
+                        confirmFavoritePassword(favoriteEntry.current, data.user.id);
+                    }
                     clearReturn();
-                    window.location.assign(returnTo());
+                    window.location.assign(favoriteDestination(favoriteEntry.current) ?? returnTo());
                     return;
                 }
+                if (favoriteEntry.current) await prepareFavoriteCallback(favoriteEntry.current, authConfiguration().url);
                 setPassword('');
                 setNotice('If you can sign up with that email address, you’ll receive a confirmation link.');
                 setView('check');
@@ -232,6 +261,8 @@ export default function SignIn() {
             if (!response.ok || !result.deleted)
                 throw new Error('delete');
             try { clearDeletedAccountPending(personalStorage(), confirmedUserId); } catch {}
+            try { clearFavoriteIntentForOwner(confirmedUserId); } catch {}
+            try { clearFavoriteMigration(personalStorage(), confirmedUserId); } catch {}
             try { signalAccountDeleted(personalStorage(), confirmedUserId); } catch {}
         }
         catch {
@@ -318,7 +349,7 @@ export default function SignIn() {
 </div>}
   {view === 'deleted' && <>{message && <button disabled={busy} onClick={retryDeletedSignOut}>Sign out</button>}<a className="account-button" href="/">Back to map</a>
 </>}
- </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest} aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Continue as guest</a>}</section>
+ </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest} aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); else { discardFavoriteIntent(favoriteEntry.current); favoriteEntry.current = null; } }}>Continue as guest</a>}</section>
 </div>
 </main>;
 }

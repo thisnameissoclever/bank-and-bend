@@ -11,6 +11,7 @@ const ts=require('typescript');
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 let cookieUser:string|null='cookie-user';
 const writes:string[]=[];
+const favoriteWrites:unknown[][]=[];
 const owner=(user:string|null,editor:string)=>!!user&&user===editor;
 const mocks:Record<string,unknown>={
  '@supabase/ssr':{createServerClient:()=>({auth:{getUser:async()=>({data:{user:cookieUser?{id:cookieUser}:null},error:null})}})},
@@ -20,7 +21,7 @@ const mocks:Record<string,unknown>={
  'lib/corpus':{spots:[{id:'spot'}]},
  'lib/model':{accessIsSupported:()=>true},
  'lib/store':{getPersonal:async(user:string)=>({user,records:{}}),patchPreferences:async(user:string)=>{writes.push(user);return {user};},saveRecord:async()=>({}),preferencePatch:{parse:(value:unknown)=>value},recordSchema:{parse:(value:unknown)=>value}},
- 'lib/favorite-store':{saveFavorite:async()=>({})},
+ 'lib/favorite-store':{saveFavorite:async(...args:unknown[])=>{favoriteWrites.push(args);if(args[5]===999){const error=new Error('conflict');error.name='FavoriteRevisionConflict';throw error;}return {record:{favorite:false,revision:5}};}},
  'lib/availability':{canEditAvailability:owner,availabilityWriteSchema:{parse:(value:unknown)=>value},AvailabilityPermissionError:class extends Error{}},
  'lib/availability-store':{createAvailabilityStore:()=>({get:async()=>({records:{}}),save:async(user:string)=>{writes.push(user);return {saved:true};}})},
  'lib/scoring-settings':{canEditScoring:owner,ScoringPermissionError:class extends Error{},createScoringStore:()=>({get:async()=>({weights:{}}),save:async(user:string)=>{writes.push(user);return {settings:{saved:true}};}})},
@@ -93,6 +94,18 @@ test('API handlers verify bearer tokens and enforce account ownership',async()=>
   assert.equal(writes.at(-1),'native-other');
   assert.equal((await routes.me.POST(req('POST','Bearer invalid',{kind:'preferences',patch:{}}))).status,401);
   assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{kind:'preferences',patch:{}},'https://other.test'))).status,403);
+  const favorite={kind:'favorite',spotId:'spot',favorite:true};
+  const automatic=await routes.me.POST(req('POST','Bearer owner-token',{...favorite,expectedRevision:4}));
+  assert.equal(automatic.status,200);assert.deepEqual(await automatic.json(),{record:{favorite:false,revision:5}});
+  assert.deepEqual(favoriteWrites.at(-1)?.slice(1),['owner','spot',true,false,4]);
+  assert.equal((await routes.me.POST(req('POST','Bearer owner-token',favorite))).status,200);
+  assert.equal(favoriteWrites.at(-1)?.[5],undefined);
+  assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{...favorite,expectedRevision:0}))).status,200);
+  const beforeInvalid=favoriteWrites.length;
+  for(const expectedRevision of [-1,1.5,Number.MAX_SAFE_INTEGER+1,null,'1'])assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{...favorite,expectedRevision}))).status,400);
+  assert.equal(favoriteWrites.length,beforeInvalid);
+  const conflict=await routes.me.POST(req('POST','Bearer owner-token',{...favorite,expectedRevision:999}));
+  assert.equal(conflict.status,409);assert.deepEqual(await conflict.json(),{error:'Favorite revision conflict'});
   assert.ok(calls.includes('Bearer owner-token'));
  }finally{
   globalThis.fetch=oldFetch;

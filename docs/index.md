@@ -40,6 +40,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0009-administrator-and-admin-panel]](adr/0009-administrator-and-admin-panel.md): the administrator account and its panel
 - [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md): build routes, test devices, and hosted cost
 - [[0011-store-requirements-and-listing]](adr/0011-store-requirements-and-listing.md): store rules and listing claims
+- [[0017-website-favorite-sign-in]](adr/0017-website-favorite-sign-in.md) records what happens when a guest tries to save a favorite.
 
 ## History
 

@@ -1,0 +1,15 @@
+.favorite-prompt { width:min(27rem,calc(100% - 2rem)); max-width:none; max-height:calc(100dvh - 2rem); padding:1.4rem; border:1px solid #3b5447; border-radius:16px; background:#192b22; color:#e5eee7; box-shadow:0 18px 42px #06110b80; }
+.favorite-prompt::backdrop { background:#060e0ab5; backdrop-filter:blur(1px); }
+.favorite-prompt-heading { display:flex; align-items:start; gap:.7rem; margin-block-end:1.1rem; }
+.favorite-prompt-heading svg { width:1.2rem; height:1.2rem; flex:none; margin-top:.22rem; color:#dbe8af; }
+.favorite-prompt-heading h2 { margin:0; color:#dbe8af; font:750 1.5rem/1.35 Manrope,system-ui,sans-serif; letter-spacing:-.032em; overflow-wrap:anywhere; }
+.favorite-prompt-heading h2:focus { outline:none; }
+.favorite-prompt-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+.favorite-prompt-action { min-height:46px; display:inline-flex; align-items:center; justify-content:center; padding:.5rem .6rem; border:1px solid #678375; border-radius:8px; background:transparent; color:#e5eee7; font:650 .9375rem/1.3 "DM Sans",system-ui,sans-serif; text-align:center; cursor:pointer; }
+.favorite-prompt-action:hover { background:#263f33; }
+.favorite-prompt-action:focus-visible { outline:2px solid #dbe8af; outline-offset:3px; }
+.favorite-prompt-action.primary { border-color:#bfd48c; background:#bfd48c; color:#152118; }
+.favorite-prompt-action.primary:hover { background:#d2e3a5; }
+.favorite-prompt-cancel { display:flex; justify-content:center; margin-top:.3rem; }
+.favorite-prompt-action.cancel { min-width:5rem; min-height:44px; border-color:transparent; color:#b9cdbe; }
+@media(max-width:760px) { .favorite-prompt { width:min(27rem,calc(100% - 32px)); padding:1.15rem; } }
