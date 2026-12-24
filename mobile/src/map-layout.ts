@@ -1,5 +1,9 @@
 export type Region = {latitude: number; longitude: number; latitudeDelta: number; longitudeDelta: number};
 export type Point = {id: string; lat: number; lng: number; name?: string};
+// Reserve room for the enlarged legend above the map provider's logo.
+export const EXPLORE_LEGEND_BOTTOM = 34;
+const EXPLORE_LEGEND_HEIGHT = 40;
+const EXPLORE_LEGEND_RIGHT = 145;
 export const INITIAL_REGION: Region = {
   latitude: 45.86,
   longitude: -122.65,
@@ -94,7 +98,8 @@ export function markerFits(
   const overlaps = (a: number, b: number, c: number, d: number) =>
     right > a && left < c && bottom > b && top < d;
   return !(stocking && overlaps(width - 190, 12, width, 112)) &&
-    !overlaps(width - 66, height - 186, width, height) && !overlaps(0, height - 64, 135, height);
+    !overlaps(width - 66, height - 186, width, height) &&
+    !overlaps(0, height - (stocking ? 64 : EXPLORE_LEGEND_BOTTOM + EXPLORE_LEGEND_HEIGHT), stocking ? 135 : EXPLORE_LEGEND_RIGHT, height);
 }
 export function offlineGroups<T extends Point>(
   points: T[],
@@ -135,7 +140,7 @@ export function nativeMarkerFits(
   return !(stocking && overlaps(width - 190, showTypes ? 64 : 12, width, showTypes ? 164 : 112)) &&
     !(showTypes && overlaps(width - 165, 0, width, 70)) &&
     !overlaps(width - 66, height - 186, width, height) &&
-    !overlaps(0, height - 64, 135, height);
+    !overlaps(0, height - (stocking ? 64 : EXPLORE_LEGEND_BOTTOM + EXPLORE_LEGEND_HEIGHT), stocking ? 135 : EXPLORE_LEGEND_RIGHT, height);
 }
 
 export function nativeGroups<T extends Point>(
