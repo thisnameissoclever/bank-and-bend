@@ -46,6 +46,7 @@ export function ExploreMap({
   stocking,
   onLocation,
   searchQuery = '',
+  locationRoute,
 }: {
   spots: Spot[];
   weights: ScoreWeights;
@@ -54,6 +55,7 @@ export function ExploreMap({
   stocking?: {options: StockingOptions; day: string};
   onLocation: () => Promise<{lat: number; lng: number} | null>;
   searchQuery?: string;
+  locationRoute: string;
 }) {
   const configured = Boolean(
     Platform.OS === 'ios'
@@ -65,6 +67,10 @@ export function ExploreMap({
     [satellite, setSatellite] = useState(false),
     [nativeLoaded, setNativeLoaded] = useState(false),
     [nearbyIds, setNearbyIds] = useState<string[] | null>(null);
+  const locationEpoch = useRef(0);
+  const route = useRef(locationRoute);
+  if (route.current !== locationRoute) { route.current = locationRoute; locationEpoch.current++; }
+  useEffect(() => () => { locationEpoch.current++; }, []);
   const layers = mapLayers(configured, offline, nativeLoaded);
   const nativeActive = useRef(layers.native);
   nativeActive.current = layers.native;
@@ -127,6 +133,7 @@ export function ExploreMap({
     PanResponder.create({
       onMoveShouldSetPanResponder: (e, g) => e.nativeEvent.touches.length >= 2 || Math.abs(g.dx) + Math.abs(g.dy) > 5,
       onPanResponderGrant: (e) => {
+        locationEpoch.current++;
         touched.current = true;
         gesture.current = null;
         applyTouches(e.nativeEvent.touches);
@@ -148,6 +155,7 @@ export function ExploreMap({
   const sizeRef = useRef(size);
   sizeRef.current = size;
   function move(r: Region, save = false) {
+    locationEpoch.current++;
     stalledZoom.current = null;
     touched.current = true;
     update(r, save);
@@ -157,8 +165,9 @@ export function ExploreMap({
     }
   }
   async function locate() {
+    const epoch = ++locationEpoch.current;
     const fix = await onLocation();
-    if (fix) {
+    if (fix && epoch === locationEpoch.current) {
       privateRegion.current = true;
       move({...current.current, latitude: fix.lat, longitude: fix.lng});
     }
@@ -231,12 +240,14 @@ export function ExploreMap({
           provider={PROVIDER_GOOGLE}
           initialRegion={current.current}
           mapType={satellite ? 'satellite' : 'standard'}
+          onTouchStart={() => { locationEpoch.current++; }}
           onMapLoaded={() => {
             if (offlineRef.current || nativeActive.current) return;
             setNativeLoaded(true);
           }}
           onPanDrag={() => {
             if (!nativeActive.current) return;
+            locationEpoch.current++;
             handoff.current = null;
             touched.current = true;
             dragging.current = true;
