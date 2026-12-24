@@ -9,8 +9,9 @@ function fixture() {
   let listeners = 0, positions = 0, denied = 0, failures = 0, successes = 0;
   let fix: () => Promise<number> = async () => { positions++; return 42; };
   let open: () => Promise<void> = async () => {};
+  let read: () => Promise<typeof permission> = async () => permission;
   const request = createLocationRequest({
-    permission: async () => permission,
+    permission: () => read(),
     ask: async () => permission,
     chooseSettings: (cb) => { choose = cb; },
     subscribe: (cb) => { change = cb; listeners++; return () => { change = null; listeners--; }; },
@@ -20,6 +21,7 @@ function fixture() {
   return {request, choose: (value: boolean) => choose(value), state: (value: string) => change?.(value),
     grant: (value: boolean) => { permission = {granted: value, canAskAgain: false}; },
     setFix: (f: () => Promise<number>) => {fix = f;}, setOpen: (f: () => Promise<void>) => {open = f;},
+    setRead: (f: () => Promise<typeof permission>) => {read = f;},
     counts: () => ({listeners, positions, denied, failures, successes})};
 }
 const tick = () => new Promise<void>(resolve => setImmediate(resolve));
@@ -27,6 +29,25 @@ test('Settings round trip rechecks permission and delivers once', async () => {
   const f = fixture(); const pending = f.request.locate(); await tick(); f.choose(true); await tick();
   assert.equal(f.counts().listeners, 1); f.state('inactive'); f.grant(true); f.state('active');
   assert.equal(await pending, 42); assert.deepEqual(f.counts(), {listeners: 0, positions: 1, denied: 1, failures: 0, successes: 1});
+});
+test('a newer completed location action invalidates an older foreground denial or error', async () => {
+  for (const reject of [false, true]) {
+    const f = fixture(); let resolve!: (p: {granted: boolean; canAskAgain: boolean}) => void;
+    let fail!: (e: Error) => void;
+    f.setRead(() => new Promise((yes, no) => {resolve = yes; fail = no;}));
+    const automatic = f.request.readForeground();
+    f.setRead(async () => ({granted: true, canAskAgain: false}));
+    assert.equal(await f.request.locate(), 42);
+    if (reject) fail(Error('permission read failed')); else resolve({granted: false, canAskAgain: false});
+    assert.equal(await automatic, 'stale');
+    assert.equal(f.counts().successes, 1);
+  }
+});
+test('foreground revocation and errors remain denied without a newer action', async () => {
+  const f = fixture();
+  assert.equal(await f.request.readForeground(), 'denied');
+  f.setRead(async () => { throw Error('permission read failed'); });
+  assert.equal(await f.request.readForeground(), 'denied');
 });
 test('denial, cancel, dismissal, and failed Settings clean up', async () => {
   for (const mode of ['denied', 'cancel', 'failure', 'unmount']) {

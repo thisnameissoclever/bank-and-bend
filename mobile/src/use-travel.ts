@@ -38,9 +38,20 @@ export function useTravel(spots: Spot[], offline: boolean) {
       : Alert.alert('Location unavailable', 'Your current location could not be found.'),
     success: (point) => { setSaved({origin: JSON.stringify(point), routes: {}}); setOrigin(point); },
   });
-  const locate = useCallback(() => request.current!.locate(), []);
+  const mounted = useRef(false);
+  const locate = useCallback(async () => {
+    setActive(false);
+    const pending = request.current!.locate();
+    const generation = request.current!.generation();
+    try { return await pending; }
+    finally {
+      if (mounted.current && AppState.currentState === 'active' && request.current?.generation() === generation)
+        setActive(true);
+    }
+  }, []);
   useEffect(() => {
     let alive = true;
+    mounted.current = true;
     let foregroundEpoch = 0;
     const listener = AppState.addEventListener('change', (state) => {
       const epoch = ++foregroundEpoch;
@@ -53,30 +64,23 @@ export function useTravel(spots: Spot[], offline: boolean) {
         return;
       }
       if (request.current?.isPending()) {
-        setActive(true);
         return;
       }
-      void Location.getForegroundPermissionsAsync()
+      void request.current!.readForeground()
         .then((permission) => {
           if (!alive || epoch !== foregroundEpoch) return;
-          if (!permission.granted) {
+          if (permission === 'stale') return;
+          if (permission === 'denied') {
             request.current?.cancel();
             setOrigin(null);
             setSaved({origin: '', routes: {}});
           }
           setActive(true);
-        })
-        .catch(() => {
-          if (alive && epoch === foregroundEpoch) {
-            request.current?.cancel();
-            setOrigin(null);
-            setSaved({origin: '', routes: {}});
-            setActive(true);
-          }
         });
     });
     return () => {
       alive = false;
+      mounted.current = false;
       request.current?.cancel();
       listener.remove();
     };
