@@ -48,7 +48,7 @@ export function supersedeDevicePreferences<T extends object>(overlay: Partial<T>
 }
 const TAB_LEGACY_KEY = 'bank-bend-recovered-pending-tab-v1';
 type TabStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-type TabLegacy = { owner: string | null; patch: PreferencePatch };
+type TabLegacy = { owner: string | null; patch: PreferencePatch; unconfirmed?: PreferencePatch };
 export function tabStorage(): TabStorage | null {
  try { return window.sessionStorage; } catch { return null; }
 }
@@ -58,29 +58,35 @@ function readTabLegacy(storage: TabStorage | null): TabLegacy | null {
   if (!raw) return null;
   const value = JSON.parse(raw);
   if (!value || typeof value !== 'object' || Array.isArray(value) || (value.owner !== null && typeof value.owner !== 'string') || !value.patch || typeof value.patch !== 'object' || Array.isArray(value.patch)) return null;
+  if (value.unconfirmed !== undefined && (!value.unconfirmed || typeof value.unconfirmed !== 'object' || Array.isArray(value.unconfirmed))) return null;
   return value as TabLegacy;
  } catch { return null; }
 }
 function writeTabLegacy(storage: TabStorage | null, value: TabLegacy) {
  try {
-  if (Object.keys(value.patch).length) storage?.setItem(TAB_LEGACY_KEY, JSON.stringify(value));
+  if (Object.keys(value.patch).length || Object.keys(value.unconfirmed ?? {}).length) storage?.setItem(TAB_LEGACY_KEY, JSON.stringify(value));
   else storage?.removeItem(TAB_LEGACY_KEY);
  } catch { /* The live tab still retains the overlay. */ }
 }
 export function saveRecoveredTabPreferences(storage: TabStorage | null, patch: PreferencePatch) {
- writeTabLegacy(storage, {owner:null, patch});
+ const value = readTabLegacy(storage);
+ if (value?.owner) writeTabLegacy(storage, {...value, unconfirmed:{...patch,...value.unconfirmed}});
+ else writeTabLegacy(storage, {owner:null, patch:{...patch,...value?.patch}});
+}
+export function saveUnconfirmedTabPreferences(storage: TabStorage | null, patch: PreferencePatch) {
+ const value = readTabLegacy(storage);
+ if (value?.owner) writeTabLegacy(storage, {...value, unconfirmed:{...value.unconfirmed,...patch}});
+ else writeTabLegacy(storage, {owner:null, patch:{...value?.patch,...patch}});
 }
 export function tabRecoveredPreferences(storage: TabStorage | null, owner: string | null | undefined): PreferencePatch | null {
  const value = readTabLegacy(storage);
  if (!value) return null;
- if (owner === undefined) return value.owner === null ? value.patch : {};
- if (value.owner !== null && value.owner !== owner) {
-  clearTabRecoveredPreferences(storage);
-  return {};
- }
- if (owner !== null && value.owner === null) writeTabLegacy(storage, {...value, owner});
- return value.patch;
+ if (owner === undefined) return value.owner === null ? value.patch : value.unconfirmed ?? {};
+ const patch = value.owner === null || value.owner === owner ? {...value.patch,...value.unconfirmed} : {...value.unconfirmed};
+ writeTabLegacy(storage, {owner, patch});
+ return patch;
 }
+
 export function clearTabRecoveredPreferences(storage: TabStorage | null, owner?: string) {
  try {
   const value = readTabLegacy(storage);
@@ -89,7 +95,7 @@ export function clearTabRecoveredPreferences(storage: TabStorage | null, owner?:
 }
 export function supersedeTabRecoveredPreferences(storage: TabStorage | null, patch: PreferencePatch) {
  const value = readTabLegacy(storage);
- if (value) writeTabLegacy(storage, {...value, patch:supersedeDevicePreferences(value.patch, patch)});
+ if (value) writeTabLegacy(storage, {...value, patch:supersedeDevicePreferences(value.patch, patch), unconfirmed:supersedeDevicePreferences(value.unconfirmed ?? {}, patch)});
 }
 
 export function pendingPreferencesKey(owner: string) {

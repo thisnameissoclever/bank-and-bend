@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {PreferenceOutbox, saveRecoveredTabPreferences, tabRecoveredPreferences, clearTabRecoveredPreferences, supersedeTabRecoveredPreferences, clearDeletedAccountPending, receiveAccountDeletion, preferenceLocks, preferenceSyncError, pendingGenerationPrefix, pendingOutboxPrefix, pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
+import {PreferenceOutbox, saveRecoveredTabPreferences, saveUnconfirmedTabPreferences, tabRecoveredPreferences, clearTabRecoveredPreferences, supersedeTabRecoveredPreferences, clearDeletedAccountPending, receiveAccountDeletion, preferenceLocks, preferenceSyncError, pendingGenerationPrefix, pendingOutboxPrefix, pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
 
 test('personal writes bind every operation to the captured identity', async () => {
  const original = globalThis.fetch;
@@ -258,4 +258,29 @@ test('malformed or unavailable tab storage is harmless', () => {
  assert.doesNotThrow(()=>saveRecoveredTabPreferences(blocked,{sort:'name'}));
  assert.doesNotThrow(()=>supersedeTabRecoveredPreferences(blocked,{sort:'drive'}));
  assert.doesNotThrow(()=>clearTabRecoveredPreferences(blocked));
+});
+
+
+test('guest edits survive remount alongside recovered fields without uploading', () => {
+ const tab=storage(), persistent=storage();
+ saveRecoveredTabPreferences(tab,{sort:'name',filters:{query:'kress'}});
+ saveUnconfirmedTabPreferences(tab,{filters:{query:'blue'}});
+ assert.deepEqual(tabRecoveredPreferences(tab,undefined),{sort:'name',filters:{query:'blue'}});
+ const queue=new PreferenceOutbox(persistent,'A');
+ assert.deepEqual(tabRecoveredPreferences(tab,'A'),{sort:'name',filters:{query:'blue'}});
+ assert.deepEqual(queue.patch(),{});
+ supersedeTabRecoveredPreferences(tab,{filters:{query:'new'}});
+ assert.deepEqual(tabRecoveredPreferences(tab,'A'),{sort:'name'});
+});
+
+test('unconfirmed edits never rebind a prior account overlay to another account', () => {
+ const tab=storage();saveRecoveredTabPreferences(tab,{sort:'name'});
+ tabRecoveredPreferences(tab,'A');
+ saveUnconfirmedTabPreferences(tab,{filters:{query:'blue'}});
+ assert.deepEqual(tabRecoveredPreferences(tab,undefined),{filters:{query:'blue'}});
+ assert.deepEqual(tabRecoveredPreferences(tab,'B'),{filters:{query:'blue'}});
+ assert.deepEqual(tabRecoveredPreferences(tab,'A'),{});
+ const same=storage();saveRecoveredTabPreferences(same,{sort:'name'});tabRecoveredPreferences(same,'A');
+ saveUnconfirmedTabPreferences(same,{filters:{query:'blue'}});
+ assert.deepEqual(tabRecoveredPreferences(same,'A'),{sort:'name',filters:{query:'blue'}});
 });
