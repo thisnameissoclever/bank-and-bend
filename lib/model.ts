@@ -56,12 +56,14 @@ export const REGION_CENTER:[number,number]=[45.86,-122.65];
 // The research date lives in lib/corpus-date.ts so a refresh does not touch this file.
 export {CORPUS_DATE} from './corpus-date.ts';
 // Current-season prospects come from seasonAssessment. The stored scores.seasonalProspects is read only for a spot without a monthly profile.
-export function scoresFor(spot:Spot):ScoreValues{
+export function scoresFor(spot:Spot):ScoreValues{return scoresForDay(spot);}
+export function scoresForDay(spot:Spot,day?:string):ScoreValues{
  const assessed=Object.fromEntries(Object.keys(SCORE_LABELS).map(key=>{const value=spot.scores[key as ScoreKey];return [key,typeof value==='number'&&Number.isFinite(value)&&value>=1&&value<=10?value:null]})) as ScoreValues;
- return {...assessed,seasonalProspects:seasonAssessment(spot).score};
+ return {...assessed,seasonalProspects:seasonAssessment(spot,day).score};
 }
 // Weighted mean of the rated factors, limited by the lower cap from physical separation and manageable water. See docs/SCORING.md#calculations.
-export function fitAssessment(spot:Spot,weights:ScoreWeights=WEIGHTS){const s=scoresFor(spot);let sum=0,w=0;for(const k of FIT_KEYS){if(s[k]!==null&&Number.isFinite(s[k])){sum+=s[k]!*weights[k];w+=weights[k]}}let cap=10;let limitingFactor='';for(const k of ['seclusion','waterManageability'] as ScoreKey[]){const v=k==='seclusion'&&spot.privacyReview?spot.privacyReview.physicalSpaceScore:s[k];const c=v===null?10:v<=2?4:v===3?5:v===4?6:10;if(c<cap){cap=c;limitingFactor=k==='seclusion'?'Physical separation':SCORE_LABELS[k]}}const raw=w?sum/w:null;return {raw,cap,limitingFactor,value:raw===null?null:Math.min(cap,raw),score:raw===null?null:Math.round(Math.min(cap,raw)*10)/10};}
+export function fitAssessment(spot:Spot,weights:ScoreWeights=WEIGHTS){return fitAssessmentForDay(spot,weights);}
+export function fitAssessmentForDay(spot:Spot,weights:ScoreWeights=WEIGHTS,day?:string){const s=scoresForDay(spot,day);let sum=0,w=0;for(const k of FIT_KEYS){if(s[k]!==null&&Number.isFinite(s[k])){sum+=s[k]!*weights[k];w+=weights[k]}}let cap=10;let limitingFactor='';for(const k of ['seclusion','waterManageability'] as ScoreKey[]){const v=k==='seclusion'&&spot.privacyReview?spot.privacyReview.physicalSpaceScore:s[k];const c=v===null?10:v<=2?4:v===3?5:v===4?6:10;if(c<cap){cap=c;limitingFactor=k==='seclusion'?'Physical separation':SCORE_LABELS[k]}}const raw=w?sum/w:null;return {raw,cap,limitingFactor,value:raw===null?null:Math.min(cap,raw),score:raw===null?null:Math.round(Math.min(cap,raw)*10)/10};}
 export function overall(spot:Spot,weights:ScoreWeights=WEIGHTS){return fitAssessment(spot,weights).score;}
 export function scoreInk(score:number|null){return score!==null&&score>=3.5&&score<7.5?'#122d21':'#ffffff';}
 export function coverage(spot:Spot,weights:ScoreWeights=WEIGHTS){const scores=scoresFor(spot);return FIT_KEYS.filter(k=>weights[k]>0&&scores[k]!==null).length;}

@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decideFavoriteNotifications, decideNearbyNotifications } from '../lib/notification-decisions.ts';
+import { decideFavoriteNotifications as favoriteEnvelope, decideNearbyNotifications as nearbyEnvelope } from '../lib/notification-decisions.ts';
+import { notificationSnapshot } from '../lib/notification-snapshot.ts';
+import { WEIGHTS } from '../lib/model.ts';
+import type { Spot } from '../lib/model.ts';
+const decideFavoriteNotifications = (...args: Parameters<typeof favoriteEnvelope>) => favoriteEnvelope(...args)?.reasons ?? [];
+const decideNearbyNotifications = (...args: Parameters<typeof nearbyEnvelope>) => nearbyEnvelope(...args)?.reasons ?? [];
 import type { FavoriteSettings, NearbySettings, NotificationSpot } from '../lib/notification-decisions.ts';
 
 const spot = (changes: Partial<NotificationSpot> = {}): NotificationSpot => ({ stocking: [], waterQualityAdvisoryId: null, active: true, seasonalScore: 7, overallScore: 7, ...changes });
@@ -60,4 +65,26 @@ test('nearby setting changes, weight baselines, and position alone are silent', 
   assert.deepEqual(decideNearbyNotifications(before, run({ ...nearby, stocked: false, newSpot: false }, after.snapshot), () => 1, null, true), []);
   assert.deepEqual(decideNearbyNotifications(before, before, () => 1), []);
   assert.deepEqual(decideNearbyNotifications(before, run(nearby, { a: spot({ stocking: [delivery('later', 'scheduled')] }) }), () => 1), []);
+});
+
+
+test('snapshot uses one explicit day, retains delivery identities, and contains no private fields', () => {
+ const sample = { id:'__proto__', scores:{bankQuantity:8,bankQuality:8,accessEase:8,seclusion:8,waterManageability:8,seasonalProspects:null,scenery:8,evidence:8}, scoreReasons:{}, sources:[], seasonality:{monthlyScores:[7,8,8,8,8,8,8,8,8,8,8,8],rationale:'profile',sourceIds:[],reviewedAt:'2026-01-01'}, accessAudit:{status:'supported',routeVerified:true}, availability:{active:true,reason:'private',checkedAt:'2026-01-01',sourceUrls:[]}, scheduledClosures:[{from:'2026-01-01',through:'2026-01-31',reason:'closed',checkedAt:'2026-01-01',sourceIds:[]}], waterQuality:{category:'bacteria',status:'caution',summary:'private',checkedAt:'2026-01-01'}, stocking:{events:[{date:'2025-12-01',status:'scheduled',species:' Trout ',quantity:9,sourceIds:[]}]}, lat:44, lng:-122 } as unknown as Spot;
+ const jan = notificationSnapshot([sample],'2026-01-31',WEIGHTS);
+ assert.equal(jan.__proto__.active,false); assert.equal(jan.__proto__.seasonalScore,7);
+ const confirmed = {...sample,stocking:{...sample.stocking!,events:[{...sample.stocking!.events[0],status:'confirmed' as const}]}};
+ const feb = notificationSnapshot([confirmed],'2026-02-01',WEIGHTS,jan);
+ assert.equal(feb.__proto__.active,true); assert.equal(feb.__proto__.seasonalScore,8); assert.equal(feb.__proto__.stocking.length,1);
+ const disappeared = notificationSnapshot([{...confirmed,stocking:{...confirmed.stocking,events:[]}}],'2026-02-01',WEIGHTS,feb);
+ const returned = notificationSnapshot([confirmed],'2026-02-01',WEIGHTS,disappeared);
+ assert.deepEqual(returned,disappeared);
+ assert.equal(JSON.stringify(returned).includes('private'),false); assert.equal(JSON.stringify(returned).includes('-122'),false);
+ assert.throws(()=>notificationSnapshot([sample],'2026-02-30',WEIGHTS));
+});
+
+test('envelopes combine reasons and skip distance for non-candidates',()=>{
+ const before=run(favorites,{a:spot()}); const after=run(favorites,{a:spot({seasonalScore:8,stocking:[delivery('a')]})});
+ assert.deepEqual(favoriteEnvelope(before,after),{spotIds:['a'],reasons:[{type:'stocked',spotIds:['a']},{type:'prospects',spotIds:['a']}]});
+ assert.equal(nearbyEnvelope(run({}, {a:spot()}),run({}, {a:spot()}),()=>{throw new Error('unexpected distance')}),null);
+ assert.equal(favoriteEnvelope(run({...favorites,favoriteIds:['toString']},{}),run({...favorites,favoriteIds:['toString']},{})),null);
 });
