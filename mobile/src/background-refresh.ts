@@ -17,14 +17,14 @@ const policy = createRefreshPolicy({
  write: value => Storage.setItem(INTERVAL_KEY, value),
  available: async () => await TaskManager.isAvailableAsync() && await BackgroundTask.getStatusAsync() === BackgroundTask.BackgroundTaskStatus.Available,
  registeredInterval: async () => {
-  const options = await TaskManager.getTaskOptionsAsync(TASK_NAME);
+  const options = await TaskManager.getTaskOptionsAsync<BackgroundTask.BackgroundTaskOptions | null>(TASK_NAME);
   return typeof options?.minimumInterval === 'number' ? options.minimumInterval : null;
  },
  register: async minimumInterval => {
   // Expo ignores new options for a registered task.
   if (await TaskManager.isTaskRegisteredAsync(TASK_NAME)) await BackgroundTask.unregisterTaskAsync(TASK_NAME);
   await BackgroundTask.registerTaskAsync(TASK_NAME, {minimumInterval});
-  const options = await TaskManager.getTaskOptionsAsync(TASK_NAME);
+  const options = await TaskManager.getTaskOptionsAsync<BackgroundTask.BackgroundTaskOptions | null>(TASK_NAME);
   if (options?.minimumInterval !== minimumInterval) throw new Error('Background refresh registration did not take effect');
  },
 });
