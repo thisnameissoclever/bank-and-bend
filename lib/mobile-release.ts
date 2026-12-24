@@ -34,8 +34,9 @@ export function mobileReleaseDecision(policy: unknown, platform: ReleasePlatform
   const latest = version(release?.latest);
   if (root?.schemaVersion !== 1 || !release || !installed || !latest) return none;
 
-  const minimum = release.minimum == null ? null : version(release.minimum);
-  if ((release.minimum != null && !minimum) || (minimum && compare(minimum, latest) > 0)) return none;
+  if (!Object.prototype.hasOwnProperty.call(release, 'minimum')) return none;
+  const minimum = release.minimum === null ? null : version(release.minimum);
+  if ((release.minimum !== null && !minimum) || (minimum && compare(minimum, latest) > 0)) return none;
   let target: Exclude<ReleaseDecision, { action: 'none' }>['target'];
   if (platform === 'android') {
     target = { kind: 'play', packageName: 'com.bankandbend.app' };

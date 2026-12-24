@@ -35,8 +35,7 @@ test('endpoint is anonymous, uncached, and publishes valid platform policies', a
     }
     if (platform === 'ios') {
       const id = data.platforms.ios.appStoreId;
-      if (release.latest === null) assert.equal(id, null);
-      else assert.match(id, /^[1-9]\d*$/);
+      if (id !== null || release.latest !== null) assert.match(id, /^[1-9]\d*$/);
     }
   }
 });
@@ -62,6 +61,12 @@ test('withdrawal and a lowered minimum remove a previously required update', () 
   assert.equal(mobileReleaseDecision(policy({ latest: '1.10', minimum: '1.1' }, null), 'android', '1.1', true).action, 'optional');
   assert.deepEqual(mobileReleaseDecision(policy({ latest: null, minimum: null }, null), 'android', '1.1', true), none);
   assert.deepEqual(mobileReleaseDecision(policy({ latest: '1.1', minimum: null }, null), 'android', '1.1', true), none);
+  assert.deepEqual(mobileReleaseDecision(policy(null, { latest: null, minimum: null, appStoreId: '123456789' }), 'ios', '1.1', true), none);
+});
+
+test('a missing minimum never prompts on either platform', () => {
+  assert.deepEqual(mobileReleaseDecision(policy({ latest: '1.10' }, null), 'android', '1.0', true), none);
+  assert.deepEqual(mobileReleaseDecision(policy(null, { latest: '1.10', appStoreId: '123456789' }), 'ios', '1.0', true), none);
 });
 
 test('invalid, unavailable, non-store, and unsafe data never prompts', () => {

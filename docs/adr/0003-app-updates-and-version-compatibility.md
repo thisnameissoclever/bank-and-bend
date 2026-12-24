@@ -38,6 +38,6 @@ The release endpoint and comparison logic can be tested independently. Store pro
 
 ## Withdraw an update
 
-If a store release becomes unavailable, clear its minimum and restore its previous available version, or set both version fields to null. Verify the live response and recheck a previously blocked device. A lower minimum removes the requirement even if a newer version remains optional.
+If a store release becomes unavailable, clear its minimum and restore its previous available version, or set both version fields to null. Keep the registered App Store ID. Keep the `minimum` field present even when its value is null. Verify the live response and recheck a previously blocked device. A lower minimum removes the requirement even if a newer version remains optional.
 
 If an over-the-air release fails, republish the last verified update for the same runtime and channel. Confirm the installed version, local data, and offline startup on both platforms. A broken native binary needs a corrected store build.
