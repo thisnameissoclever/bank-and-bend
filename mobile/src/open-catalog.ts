@@ -3,8 +3,9 @@ import * as SQLite from 'expo-sqlite';
 import type {CatalogFiles} from '@bank-and-bend/core/catalog';
 import {createCatalogCache} from './catalog-cache.ts';
 import {createStoredCatalogCache} from './catalog-storage.ts';
+import {createSharedCatalogOpener} from './refresh-policy.ts';
 
-export async function openCatalog() {
+async function createCatalog() {
  const seed = require('../generated/catalog.json') as CatalogFiles;
  const hash = (body: string) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, body);
  let database: SQLite.SQLiteDatabase;
@@ -13,4 +14,12 @@ export async function openCatalog() {
   return createCatalogCache({seed, hash, fetch, initialStorageError: error, repair: true, save: async () => {throw error;}});
  }
  return createStoredCatalogCache({database, seed, hash, fetch});
+}
+
+export const openSharedCatalog = createSharedCatalogOpener(createCatalog);
+
+export function openCatalog() {
+ // Registration is foreground-only and never delays the local snapshot.
+ void import('./background-refresh.ts').then(module => module.startBackgroundRefresh()).catch(() => {});
+ return openSharedCatalog();
 }
