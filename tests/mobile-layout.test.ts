@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {responsiveLayout} from '../mobile/src/responsive-layout.ts';
+import {detailTabLayout, responsiveLayout} from '../mobile/src/responsive-layout.ts';
 
 const layout = (width: number, fontScale = 1, height = 900, insetLeft = 0, insetRight = 0) =>
   responsiveLayout({width, height, fontScale, insetLeft, insetRight});
@@ -33,6 +33,19 @@ test('landscape and split windows respond to live dimensions and insets', () => 
   assert.equal(layout(840, 1.3, 400, 40, 40).compactHeader, false);
   assert.equal(layout(320, 1.3).compactTabs, true);
   assert.equal(layout(600, 1).compactTabs, false);
+});
+
+test('detail tabs stay in one row when they fit and form equal pairs when compact', () => {
+  assert.equal(layout(390, 1.24).compactTabs, false);
+  assert.equal(layout(390, 1.3).compactTabs, false);
+  const boundary = 46 + 248 * 1.3;
+  assert.equal(layout(boundary, 1.3).compactTabs, false);
+  assert.equal(layout(boundary - 0.01, 1.3).compactTabs, true);
+  assert.equal(layout(390, 1.3, 900, 11, 11).compactTabs, true);
+  assert.equal(layout(320, 1.3).compactTabs, true);
+  assert.equal(detailTabLayout.inlineWrap, 'nowrap');
+  assert.equal(detailTabLayout.compactWrap, 'wrap');
+  assert.equal(detailTabLayout.compactBasis, '50%');
 });
 
 test('layout decisions follow fold, split, text size, and inset transitions', () => {

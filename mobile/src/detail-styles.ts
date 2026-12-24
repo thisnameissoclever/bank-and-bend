@@ -1,4 +1,5 @@
 import {StyleSheet} from 'react-native';
+import {detailTabLayout} from './responsive-layout';
 export const d = StyleSheet.create({
   scoreReadingColumn: {width: '100%', maxWidth: 640, alignSelf: 'center'},
   screen: {flex: 1, backgroundColor: '#0c1914'},
@@ -26,7 +27,7 @@ export const d = StyleSheet.create({
   directionReason: {flex: 1},
   tabs: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexWrap: detailTabLayout.inlineWrap,
     marginHorizontal: -10,
     borderBottomWidth: 1,
     borderColor: '#314a3d',
@@ -40,7 +41,8 @@ export const d = StyleSheet.create({
     borderBottomWidth: 2,
     borderBottomColor: 'transparent',
   },
-  compactTab: {flexBasis: '30%'},
+  compactTabs: {flexWrap: detailTabLayout.compactWrap},
+  compactTab: {flexBasis: detailTabLayout.compactBasis, flexShrink: 0},
   tabLabel: {textAlign: 'center'},
   activeTab: {borderBottomColor: '#e7efb7'},
   section: {marginTop: 18},
