@@ -197,6 +197,28 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how the site keeps pending favorites with the right sign-in and protects preference saves across tabs.
 - Linked [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) to the sign-in and save paths. [[ARCHITECTURE]](ARCHITECTURE.md) describes what happens to older unsent settings when an account connects.
 
+## 2026-12-23
+
+- [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md) records the approved Android package, iOS bundle, and app name.
+- [[lessons-learned]](lessons-learned.md) explains how to verify delivery separately from planning.
+- [[ARCHITECTURE]](ARCHITECTURE.md) describes the shared package, versioned downloads, and offline snapshots.
+- [[0014-open-explore-on-the-map]](adr/0014-open-explore-on-the-map.md) records the map as the default on every app launch.
+- [[lessons-learned]](lessons-learned.md) adds a comparison of the same spot on the website and in the mobile design so an overall score cannot hide a weak factor.
+- [[0015-mobile-spot-details-and-filters]](adr/0015-mobile-spot-details-and-filters.md) records the phone and tablet layouts for Overview, Scores, and Filters.
+- [[lessons-learned]](lessons-learned.md) records the Android startup failure caused by a missing database constructor.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to keep the summary small and verify that Android packages the current offline catalog.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how the catalog keeps access records and the audit revision together during a refresh.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to verify compressed catalog downloads.
+
+## 2026-12-23: Stocking on phones and tablets
+
+- [[0016-mobile-stocking]](adr/0016-mobile-stocking.md) records the first view of each tab and how anglers choose between nearby stocked spots.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how the mobile catalog handles closure updates that commit out of order and how it chooses between two local copies.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to keep pins usable before the first map loads.
+- [[0017-tablets-and-foldables]](adr/0017-tablets-and-foldables.md) records support for tablet and unfolded phone screens.
+- Linked the map, shared package, offline catalog, and [Explore launch decision](adr/0014-open-explore-on-the-map.md) to the mobile files that implement them.
+- [[lessons-learned]](lessons-learned.md) records the check for research diagnostics in mobile source descriptions.
+
 ## 2026-12-23: shared emulator reservations
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.

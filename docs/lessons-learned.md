@@ -50,6 +50,50 @@ When the initial account check failed, reconnecting could replace filters chosen
 
 A save can pass authentication before the user deletes the account, then write after deletion. Lock the same Auth row in both transactions. Test both orders for newly created and migrated accounts. After deletion, a delayed save must leave the journal, preferences, and profile empty.
 
+## Read the source notes on the spot screen
+
+The Spearfish Lake history screen displayed an HTTP error from the research log. The app had copied the source note into the spot details. Keep the original note in the catalog. Check the text anglers see for useful access information, dates, and any uncertainty that affects a visit. Test the display against every source note, including notes with a mix of fishing facts and retrieval errors.
+
+Removing an entire sentence about a failed page request also removed evidence that only a search excerpt was available. Read each revised note in full. Check that it still identifies the excerpt and distinguishes a general location from a verified route. Test the sentences before and after the change together.
+
+Spot details also exposed the research log and showed request errors in access findings and score explanations. Keep the log in the research download. Check every source, access finding, uncertainty, and score explanation for error codes with or without a space after HTTP.
+
+## Start the map test without a connection
+
+On a fresh Android installation in airplane mode, Explore counted 169 spots and Stocking counted 56, yet both maps were blank. The app handed the pins to Google as soon as it found a configured key. A previous online session could hide the problem by leaving imagery on the device. Draw the stored pins independently until the native map finishes loading. Test a first launch in airplane mode, open a spot, switch tabs, and reconnect without moving the viewport.
+
+## Check closures that commit out of order
+
+The mobile catalog used the largest audit ID to decide which local copy had newer closures. A transaction with a smaller ID could commit later without changing that number. Count committed entries in the append-only audit in the same query that reads the overrides. In the database test, commit ID 2 before ID 1 and verify that the catalog revision advances after each commit.
+
+## Check an actual compressed catalog response
+
+The Vercel preview served a Brotli-compressed detail file with a weak ETag. The app and the release script expected a quoted digest without the `W/` prefix, so they rejected an otherwise valid update. Accept either tag format and always recompute the digest of the decoded response. Test both download paths with changed files and with altered content carrying the original tag.
+
+## Read closures and their revision together
+
+Two queries in one transaction could return the old access records and the next audit revision if a closure took effect between queries. PostgreSQL uses a new snapshot for each statement at its default isolation level. Read both in one statement. Test an empty set of overrides with an existing audit history as well as several accesses with different revisions.
+
+## Check the offline catalog inside the Android package
+
+After the catalog grew to 584 spots, Gradle reused an older package. React Native watched source files inside the app folder and missed both the generated JSON and the shared code outside that folder. Declare both as inputs to the Android bundle task. After a catalog change, build again without cleaning and verify that the packaged bundle contains the new list tag and all 32 detail tags.
+
+## Launch the optimized Android package before trusting the build
+
+The first optimized Android package installed and then closed during startup. Room loads the WorkManager database by reflection. The optimizer retained the class name and removed its no-argument constructor. The Expo configuration now preserves that constructor. Check the final APK with Android's APK Analyzer and launch it in airplane mode. The saved map should open without a development server.
+
+## Check mobile designs against the same spot on the website
+
+The first mobile detail design showed overall fit and seasonal prospects alone. At Kress Lake, a fit of 7.3 concealed a privacy score of 4. The review checked spacing and controls without comparing the information an angler could use on the website. Check the same record on both surfaces. Find every score, its reason and contribution, the access and water conditions, and the route to each detail section. Compare the filter choices too. Show how someone reaches any information below the first screen.
+
+## Keep Windows native build paths short
+
+Gradle could not start an Expo script that existed at a 260-character path. A shorter drive alias still resolved to the long path. The hoisted mobile install in [[ARCHITECTURE]](ARCHITECTURE.md) shortens the actual path. Verify the Android build completes the native configuration step and produces the expected APK.
+
+## Check the deliverable before closing a build
+
+The mobile project was called complete when the design records and issue list were published. The check covered the planning work alone. Track each platform separately and compare the result with the original request before closing. For an app, verify the installable build, device checks, and any requested release against the tracking issue.
+
 ## Register the emulator before boot
 
 The local test helper took a build queue slot while the shared device registry still showed the emulator as unclaimed. Register the session before opening the emulator and release the claim only after shutdown. Verify that both projects report the same owner during the run and no owner afterward. See [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md).
