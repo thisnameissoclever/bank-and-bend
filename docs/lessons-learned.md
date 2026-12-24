@@ -38,6 +38,8 @@ A foreground refresh and a background task can each read the same saved snapshot
 
 A running app could keep showing old data after a background task saved a newer catalog. It checked for another writer only after a successful network request. Check SQLite when the app resumes. Test with two readers, hold the first request open, and let the second reader save a closure. Verify that the first reader displays the closure before the request completes and keeps it if the request fails.
 
+Two copies with the same availability revision can have different research. Ignoring the server response whenever the saved copy changed could discard a correction. In a test, change the saved copy during a request. Verify that the app asks the server once with the new tag and handles both an unchanged response and a correction.
+
 ## Check the offline catalog inside the Android package
 
 After the catalog grew to 584 spots, Gradle reused an older package. React Native watched source files inside the app folder and missed both the generated JSON and the shared code outside that folder. Declare both as inputs to the Android bundle task. After a catalog change, build again without cleaning and verify that the packaged bundle contains the new list tag and all 32 detail tags.

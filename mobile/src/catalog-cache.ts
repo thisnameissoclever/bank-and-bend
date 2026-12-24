@@ -75,12 +75,11 @@ export async function createCatalogCache(options: Options) {
   if (pending) return pending;
   status = 'refreshing'; lastError = null;
   const run = async (): Promise<Snapshot> => {
-   const started = current;
    const controller = new AbortController();
    let timer: ReturnType<typeof setTimeout> | undefined;
    const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('Catalog refresh timed out')); }, options.timeoutMs ?? 15000); });
-   const work = async () => {
-    const response = await options.fetch(`${base}/list`, {headers: {'If-None-Match': `"${current.files.list.tag}"`}, signal: controller.signal});
+   const work = async (started: Snapshot) => {
+    const response = await options.fetch(`${base}/list`, {headers: {'If-None-Match': `"${started.files.list.tag}"`}, signal: controller.signal});
     if (response.status === 304) return started;
     if (response.status !== 200) throw new Error('Catalog list request failed');
     const body = await response.text();
@@ -89,7 +88,7 @@ export async function createCatalogCache(options: Options) {
     if (await options.hash(body) !== tag) throw new Error('Catalog list tag mismatch');
     const list = JSON.parse(body) as CatalogList;
     if (!Array.isArray(list?.detailTags) || list.detailTags.length !== CATALOG_SHARDS || list.detailTags.some(value => typeof value !== 'string' || !tagPattern.test(value))) throw new Error('Invalid detail tags');
-    const shards = current.files.shards.slice();
+    const shards = started.files.shards.slice();
     let next = 0;
     const worker = async () => {
      while (next < CATALOG_SHARDS) {
@@ -110,41 +109,51 @@ export async function createCatalogCache(options: Options) {
     return candidate;
    };
    try {
-    const result = await Promise.race([work(), timeout]);
-    if (timer) clearTimeout(timer);
-    return await withStorage(async () => {
-     // Preserve a concurrent reconciliation unless the response has newer availability.
-     const candidate = current === started || result.list.availabilityRevision > current.list.availabilityRevision ? result : current;
-     const changed = candidate !== current;
-     if (changed || repair || options.checkStorage) {
-      let conflict: void | SaveConflict;
-      try { conflict = changed || repair ? await options.save(candidate.files) : await options.checkStorage?.(); }
-      catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return current; }
-      let retried = false;
-      while (conflict) {
-       const observed = conflict;
-       try {
-        if (observed.winner === null) throw new Error('Catalog snapshot disappeared during save');
-        const winner = await validate(JSON.parse(observed.winner) as CatalogFiles, options.hash);
-        const candidateWins = winner.list.availabilityRevision < candidate.list.availabilityRevision ||
-         (!changed && preferredSeed && newer(candidate.list, winner.list));
-        if (candidateWins) {
-         observed.accept();
-         if (retried) { current = candidate; repair = true; status = 'storage-error'; lastError = new Error('Catalog changed during repair'); return current; }
-         retried = true;
-         try { conflict = await options.save(candidate.files); }
-         catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return current; }
-         continue;
-        }
-        const changedOnDisk = winner.files.list.tag !== current.files.list.tag;
-        observed.accept(); current = winner; repair = false; preferredSeed = false; status = changedOnDisk ? 'updated' : 'unchanged'; return current;
-       } catch (error) { observed.accept(); repair = true; status = 'storage-error'; lastError = error; return current; }
+    let started = current;
+    let result = await Promise.race([work(started), timeout]);
+    let rechecked = false;
+    while (true) {
+     const outcome = await withStorage(async (): Promise<{snapshot: Snapshot; recheck: boolean}> => {
+      if (controller.signal.aborted) throw new Error('Catalog refresh timed out');
+      if (!rechecked && current !== started && result.list.availabilityRevision === current.list.availabilityRevision && result.files.list.tag !== current.files.list.tag) return {snapshot: current, recheck: true};
+      // Preserve a concurrent reconciliation unless the response has newer availability.
+      const candidate = current === started || result.list.availabilityRevision > current.list.availabilityRevision ? result : current;
+      const changed = candidate !== current;
+      if (changed || repair || options.checkStorage) {
+       let conflict: void | SaveConflict;
+       try { conflict = changed || repair ? await options.save(candidate.files) : await options.checkStorage?.(); }
+       catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return {snapshot: current, recheck: false}; }
+       let retried = false;
+       while (conflict) {
+        const observed = conflict;
+        try {
+         if (observed.winner === null) throw new Error('Catalog snapshot disappeared during save');
+         const winner = await validate(JSON.parse(observed.winner) as CatalogFiles, options.hash);
+         const candidateWins = winner.list.availabilityRevision < candidate.list.availabilityRevision ||
+          (!changed && preferredSeed && newer(candidate.list, winner.list));
+         if (candidateWins) {
+          observed.accept();
+          if (retried) { current = candidate; repair = true; status = 'storage-error'; lastError = new Error('Catalog changed during repair'); return {snapshot: current, recheck: false}; }
+          retried = true;
+          try { conflict = await options.save(candidate.files); }
+          catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return {snapshot: current, recheck: false}; }
+          continue;
+         }
+         const changedOnDisk = winner.files.list.tag !== current.files.list.tag;
+         const needsRecheck = !rechecked && winner.list.availabilityRevision === candidate.list.availabilityRevision && winner.files.list.tag !== candidate.files.list.tag;
+         observed.accept(); current = winner; repair = false; preferredSeed = false; reconciliationError = null; status = changedOnDisk ? 'updated' : 'unchanged'; return {snapshot: current, recheck: needsRecheck};
+        } catch (error) { observed.accept(); repair = true; status = 'storage-error'; lastError = error; return {snapshot: current, recheck: false}; }
+       }
+       current = candidate; repair = false; preferredSeed = false; reconciliationError = null;
       }
-      current = candidate; repair = false; preferredSeed = false;
-     }
-     status = changed ? 'updated' : 'unchanged';
-     return current;
-    });
+      status = changed ? 'updated' : 'unchanged';
+      return {snapshot: current, recheck: false};
+     });
+     if (!outcome.recheck) return outcome.snapshot;
+     started = outcome.snapshot; rechecked = true;
+     if (controller.signal.aborted) throw new Error('Catalog refresh timed out');
+     result = await Promise.race([work(started), timeout]);
+    }
    } catch (error) {
     controller.abort();
     await reconcile();

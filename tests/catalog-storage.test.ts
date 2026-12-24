@@ -249,7 +249,6 @@ test('reconciling an older row retains the repair for a later 304', async () => 
  assert.equal(JSON.parse(row!.body).list.tag, later.list.tag); db.close();
 });
 
-
 test('offline refresh retains a competing storage read failure', async () => {
  const db = new DatabaseSync(':memory:');
  const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
@@ -279,4 +278,40 @@ test('reconciliation adopts changed same-revision research including a rollback'
   await reader.reconcile(); assert.equal(reader.snapshot.files.list.tag, replacement.list.tag);
  }
  db.close();
+});
+
+test('a same-revision race rechecks the adopted snapshot once', async () => {
+ const intermediate = createCatalogFiles({spots: [spot], availabilityRecords: {}, availabilityRevision: 0, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-02'} as CatalogInput);
+ const corrected = createCatalogFiles({spots: [spot], availabilityRecords: {}, availabilityRevision: 0, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-03'} as CatalogInput);
+ for (const viaConflict of [false, true]) for (const serverStillIntermediate of [false, true]) {
+  const db = new DatabaseSync(':memory:');
+  const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+  await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+  await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(seed));
+  let release!: (value: Response) => void; const headers: string[] = [];
+  const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async (_url, init) => {
+   headers.push(new Headers(init?.headers).get('If-None-Match')!);
+   if (headers.length === 1) return new Promise<Response>(resolve => {release = resolve;});
+   return serverStillIntermediate ? new Response(null, {status: 304}) : response(corrected);
+  }});
+  const pending = reader.refresh();
+  await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', JSON.stringify(intermediate));
+  if (!viaConflict) await reader.reconcile();
+  release(response(corrected)); await pending;
+  assert.deepEqual(headers, [`"${seed.list.tag}"`, `"${intermediate.list.tag}"`]);
+  assert.equal(reader.snapshot.files.list.tag, (serverStillIntermediate ? intermediate : corrected).list.tag);
+  const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+  assert.equal(JSON.parse(row!.body).list.tag, reader.snapshot.files.list.tag); db.close();
+ }
+});
+
+test('successful repair clears the reconciliation diagnostic', async () => {
+ const db = new DatabaseSync(':memory:');
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+ await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(seed));
+ const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => new Response(null, {status: 304})});
+ await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', '{broken');
+ await reader.reconcile(); assert.ok(reader.reconciliationError);
+ await reader.refresh(); assert.equal(reader.reconciliationError, null); db.close();
 });

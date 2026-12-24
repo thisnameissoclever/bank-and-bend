@@ -61,7 +61,7 @@ The mobile entry point loads the background catalog task definition. On foregrou
 
 Within one JavaScript runtime, foreground and background calls use the same catalog opener and join any refresh already in progress. When separate runtimes refresh, each SQLite write checks that the stored snapshot still matches the one it read, or that the row is still absent on a first save. If the row has changed, the cache validates the competing snapshot before adopting it. A 304 response with a clean cache and no competing write leaves the stored snapshot untouched.
 
-When the app returns to the foreground, it shows the in-memory catalog immediately and checks SQLite for changes before requesting an update. It also checks SQLite after a failed request so a background download remains usable offline. Local reads and writes run in order while network requests can continue independently. If the local copy changes during a request, only a response with a higher availability revision can replace it.
+When the app returns to the foreground, it shows the in-memory catalog immediately and checks SQLite for changes before requesting an update. It also checks SQLite after a failed request so a background download remains usable offline. Local reads and writes run in order while network requests can continue independently. If a competing update and the response have different availability revisions, the higher revision wins. If the revisions match and the content tags differ, the app checks the server once more with the competing copy’s tag. Both requests share the original time limit.
 
 ## Mobile development
 
