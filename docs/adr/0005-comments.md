@@ -34,4 +34,4 @@ Before this change each account keeps one private block of notes per spot. On 20
 
 ## Consequences
 
-Both app stores set rules for public content: terms accepted before posting, a report button, a way to block a user, content filtering, and a published contact. [[0020-public-comment-screening]](0020-public-comment-screening.md) covers checks before publication. [[0009-administrator-and-admin-panel]](0009-administrator-and-admin-panel.md) covers the admin panel. Location data is stripped from uploaded photos.
+Both app stores set rules for public content: terms accepted before posting, a report button, a way to block a user, content filtering, and a published contact. [[0021-public-comment-screening]](0021-public-comment-screening.md) covers checks before publication. [[0009-administrator-and-admin-panel]](0009-administrator-and-admin-panel.md) covers the admin panel. Location data is stripped from uploaded photos.

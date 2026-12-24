@@ -48,7 +48,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0017-tablets-and-foldables]](adr/0017-tablets-and-foldables.md) describes how the app adapts to tablet, split-screen, and unfolded phone windows.
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) explains how Bank & Bend and STFUAI share the Android emulator.
-- [[0020-public-comment-screening]](adr/0020-public-comment-screening.md) records how public comments are checked before publication.
+- [[0021-public-comment-screening]](adr/0021-public-comment-screening.md) records how public comments are checked before publication.
 
 ## History
 

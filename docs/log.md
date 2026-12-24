@@ -208,5 +208,5 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 ## 2026-12-24
 
-- Recorded the public comment screening decision in [[0020-public-comment-screening]](adr/0020-public-comment-screening.md) and linked it from [[0005-comments]](adr/0005-comments.md).
+- Recorded the public comment screening decision in [[0021-public-comment-screening]](adr/0021-public-comment-screening.md) and linked it from [[0005-comments]](adr/0005-comments.md).
 - [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) records the decision to wait for the account screens before the first iOS Simulator compile.
