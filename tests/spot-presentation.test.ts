@@ -22,7 +22,7 @@ test('source evidence keeps warnings and distinguishes missing imagery dates', (
 
 test('mobile source descriptions retain facts and dates without transport errors', () => {
   const facts = 'Public park with bank access. The trail closes in winter.';
-  assert.equal(sourceEvidence(facts + ' Agency search extracts were readable; direct page retrieval returned 403.'), facts);
+  assert.equal(sourceEvidence(facts + ' Agency search extracts were readable; direct page retrieval returned 403.'), facts + ' Based on a search excerpt.');
   assert.match(sourceEvidence('Direct page retrieval returned 403; indexed text was retrieved October 27.'), /October 27/);
   assert.match(sourceEvidence('Direct PDF retrieval returned 404; the indexed text supplies historical use context, not current access confirmation.'), /Current access remains unconfirmed/);
   assert.equal(sourceEvidence('The trail starts at mile 403. Call the district before entering.'), 'The trail starts at mile 403. Call the district before entering.');
@@ -35,6 +35,21 @@ test('mobile source descriptions retain facts and dates without transport errors
       assert.ok(text.trim(), spot.id + ' / ' + source.id);
     }
   }
+});
+
+test('source summaries distinguish excerpts, area coordinates, and unconfirmed access', () => {
+  const park = 'Public park operated by the Army Corps of Engineers; good walking access around the lake; rainbow trout stocking.';
+  assert.equal(sourceEvidence(park + ' Agency search extracts were readable; direct page retrieval returned 403.'),
+    park + ' Based on a search excerpt.');
+  const fish = 'October 27 delivery: 4,000 rainbow trout at 2.6 fish per pound.';
+  const caution = 'Stocking does not establish the bank route.';
+  assert.equal(sourceEvidence(fish + ' The current indexed WDFW table was read October 31; a separate direct page open returned HTTP 403. ' + caution),
+    fish + ' Checked a search excerpt from the WDFW table on October 31. ' + caution);
+  const area = 'It is not a verified fishing platform or route endpoint. Area identity only.';
+  assert.equal(sourceEvidence(area + ' Oregon Hikers text and feature coordinate were available in indexed search; direct page fetch returned 403.'),
+    area + ' An Oregon Hikers excerpt included coordinates for the island.');
+  assert.equal(sourceEvidence('Fresh retrieval failed HTTP 502; home page timed out. No current bank-access conclusion is drawn from the failed retrieval.'),
+    'The marina map and home page were unavailable. Current bank access remains unconfirmed.');
 });
 
 test('only external HTTP and HTTPS source addresses are offered as links', () => {

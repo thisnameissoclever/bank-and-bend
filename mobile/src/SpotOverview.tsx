@@ -42,7 +42,7 @@ function SourceLink({source}: {source: Source}) {
         <Text style={d.text}>{source.title}</Text>
       )}
       <Text style={d.small}>
-        {source.kind} · Checked {source.checkedAt}
+        {source.kind === 'source access failure' ? 'Source unavailable' : source.kind} · Checked {source.checkedAt}
         {source.publishedAt ? ` · Published ${source.publishedAt}` : ''}
       </Text>
       {!!evidence && <Text style={d.muted}>{evidence}</Text>}

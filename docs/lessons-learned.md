@@ -12,6 +12,8 @@ verified_at: 959e291
 
 The Spearfish Lake history screen displayed an HTTP error from the research log. The app had copied the source note into the spot details. Keep the original note in the catalog. Check the text anglers see for useful access information, dates, and any uncertainty that affects a visit. Test the display against every source note, including notes with a mix of fishing facts and retrieval errors.
 
+Removing an entire sentence about a failed page request also removed evidence that only a search excerpt was available. Read each revised note in full. Check that it still identifies the excerpt and distinguishes a general location from a verified route. Test the sentences before and after the change together.
+
 ## Start the map test without a connection
 
 On a fresh Android installation in airplane mode, Explore counted 169 spots and Stocking counted 56, yet both maps were blank. The app handed the pins to Google as soon as it found a configured key. A previous online session could hide the problem by leaving imagery on the device. Draw the stored pins independently until the native map finishes loading. Test a first launch in airplane mode, open a spot, switch tabs, and reconnect without moving the viewport.

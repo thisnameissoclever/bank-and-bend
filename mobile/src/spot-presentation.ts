@@ -49,15 +49,16 @@ export function externalSourceUrl(value: string, kind = ''): string | null {
 const sourceWording = new Map<string, string>([
   ['Coordinates read from map right-click menus; imagery capture date not shown.', 'Imagery date unknown.'],
   ['Direct page retrieval returned 403; indexed text was retrieved October 27.', 'Based on an excerpt checked October 27.'],
-  ['The current indexed WDFW table was read October 31; a separate direct page open returned HTTP 403.', 'Based on the WDFW table checked October 31.'],
+  ['The current indexed WDFW table was read October 31; a separate direct page open returned HTTP 403.', 'Checked a search excerpt from the WDFW table on October 31.'],
   ['Direct public retrieval succeeded after web extraction returned HTTP 403.', ''],
   ['Direct county news, health and facility requests returned 403; the alternative public hostname returned 503.', 'The county pages were unavailable during this check.'],
   ['Direct web retrieval of the index returned HTTP 403; the current permanent rule was read in full.', 'The current permanent rule was available. The emergency index could not be verified directly.'],
   ['Direct page retrieval returned 403; used only for the trail connection.', 'This source supports the trail connection only.'],
   ['Its URL returned HTTP 404 on November 19, so it is retained as historical evidence and not used as a current stocking result.', 'Historical record only. The page was unavailable on November 19.'],
   ['The former what-we-do URL returned 404; this replacement page was found and read.', ''],
-  ['Fresh retrieval failed HTTP 502; home page timed out.', ''],
-  ['Oregon Hikers text and feature coordinate were available in indexed search; direct page fetch returned 403.', 'The route and coordinates come from an Oregon Hikers excerpt.'],
+  ['Fresh retrieval failed HTTP 502; home page timed out.', 'The marina map and home page were unavailable.'],
+  ['No current bank-access conclusion is drawn from the failed retrieval.', 'Current bank access remains unconfirmed.'],
+  ['Oregon Hikers text and feature coordinate were available in indexed search; direct page fetch returned 403.', 'An Oregon Hikers excerpt included coordinates for the island.'],
   ['Direct meeting-page retrieval returned HTTP 403; no acquisition or reopening conclusion is drawn from it.', 'This source does not confirm a purchase or reopening.'],
   ['This former producer-list URL returned HTTP 404 on November 19.', 'The former producer list was unavailable on November 19.'],
   ['The linked PDF returned HTTP 503 during this review, so no new batch-level delivery record was available.', 'The linked report was unavailable, so individual deliveries could not be verified.'],
@@ -74,8 +75,8 @@ export function sourceEvidence(value: string): string {
   return value.split(/(?<=[.!?])\s+/).map((sentence) => {
     const wording = sourceWording.get(sentence);
     if (wording !== undefined) return wording;
-    if (/^(?:Agency search (?:extracts were readable|excerpt retrieved)|Indexed (?:agency (?:text|content) was readable|official text checked|text was available)); direct (?:page retrieval|retrieval|page) returned (?:HTTP )?40[34]\.$/i.test(sentence)) return '';
-    if (/^(?:Direct (?:agency fetch|retrieval) returned 403; (?:indexed official text was available|the indexed page was available)|Retrieved through indexed official content after direct web retrieval returned 403|Official content was retrieved through web indexing after the direct HTTP request returned 503)\.$/.test(sentence)) return '';
+    if (/^(?:Agency search (?:extracts were readable|excerpt retrieved)|Indexed (?:agency (?:text|content) was readable|official text checked|text was available)); direct (?:page retrieval|retrieval|page) returned (?:HTTP )?40[34]\.$/i.test(sentence)) return 'Based on a search excerpt.';
+    if (/^(?:Direct (?:agency fetch|retrieval) returned 403; (?:indexed official text was available|the indexed page was available)|Retrieved through indexed official content after direct web retrieval returned 403|Official content was retrieved through web indexing after the direct HTTP request returned 503)\.$/.test(sentence)) return 'Based on a search excerpt.';
     if (/^Direct (?:reopen|page fetch|index) returned (?:HTTP )?403\.$/.test(sentence)) return '';
     return sentence
       .replace('its current page returned 404', 'its current page was unavailable')
