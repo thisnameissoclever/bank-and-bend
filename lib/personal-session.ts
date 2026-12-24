@@ -13,7 +13,7 @@ function parse(value: string | null): PreferencePatch {
  return object(JSON.parse(value));
 }
 /** Recover the ownerless old queue only into device settings, marking the saved copy before removing the queue. */
-export function recoverLegacyPreferences(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>): PreferencePatch {
+export function recoverLegacyPreferences(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>, onRecovered?: (patch: PreferencePatch) => void): PreferencePatch {
  const device = parse(storage.getItem(DEVICE_PREFERENCES_KEY));
  const raw = storage.getItem(LEGACY_PENDING_KEY);
  if (!raw || device[RECOVERED_MARKER]) {
@@ -28,6 +28,7 @@ export function recoverLegacyPreferences(storage: Pick<Storage, 'getItem' | 'set
   ...(legacy.weights ? {weights:normalizeSavedWeights(legacy.weights,legacy.weightsRevision),weightsRevision:WEIGHTS_REVISION} : {})};
  const recovered = {...device,...normalized,[RECOVERED_MARKER]:true};
  storage.setItem(DEVICE_PREFERENCES_KEY,JSON.stringify(recovered));
+ onRecovered?.(normalized);
  try { storage.removeItem(LEGACY_PENDING_KEY); } catch { /* The marker prevents a repeated recovery. */ }
  const {[RECOVERED_MARKER]: _marker,...preferences} = recovered;
  return preferences;

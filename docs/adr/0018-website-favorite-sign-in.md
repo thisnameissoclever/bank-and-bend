@@ -6,7 +6,13 @@ created: 2026-12-23
 updated: 2026-12-23
 sources:
   - code: app/FishingFinder.tsx
+  - code: app/FavoritePrompt.tsx
+  - code: app/auth/sign-in/page.tsx
+  - code: app/auth/callback/route.ts
+  - code: app/auth/complete/page.tsx
   - code: lib/favorites.ts
+  - code: lib/favorite-intent.ts
+  - code: lib/favorite-store.ts
 verified_at: f38377b
 ---
 

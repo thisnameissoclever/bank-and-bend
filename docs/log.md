@@ -195,3 +195,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how two tabs can preserve unsent settings and how deletion clears them.
 - [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) records the guest favorite prompt and how the site resumes the save after sign-in.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how the site keeps pending favorites with the right sign-in and protects preference saves across tabs.
+- Linked [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) to the sign-in and save paths. [[ARCHITECTURE]](ARCHITECTURE.md) describes what happens to older unsent settings when an account connects.

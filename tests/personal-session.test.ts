@@ -189,3 +189,39 @@ test('a flush reads the queue after a delayed version snapshot', async () => {
  release();await delayed;
  assert.equal(sent,false);
 });
+
+
+test('fresh ownerless recovery stays visible after account confirmation without entering the outbox', () => {
+ const store=storage({[DEVICE_PREFERENCES_KEY]:JSON.stringify({mapLayer:'satellite',stocking:{view:'old'}}),'bank-bend-pending-v1':JSON.stringify({sort:'score:travelFit'})});
+ let overlay:Record<string,unknown>={filters:{waterType:['river']}};
+ recoverLegacyPreferences(store,patch=>{overlay={...patch,...overlay}});
+ const queue=new PreferenceOutbox(store,'A');
+ assert.deepEqual(overlay,{sort:'drive',filters:{waterType:['river']}});
+ assert.deepEqual(visiblePreferences<Record<string,unknown>>({sort:'name',mapLayer:'map',filters:{}},queue.patch(),overlay),{sort:'drive',mapLayer:'map',filters:{waterType:['river']}});
+ assert.deepEqual(queue.patch(),{});
+ overlay=supersedeDevicePreferences(overlay,{sort:'overall'});
+ assert.deepEqual(visiblePreferences<Record<string,unknown>>({sort:'name'}, {sort:'overall'},overlay).sort,'overall');
+});
+
+test('recovery callback runs once even if the legacy key cannot be removed', () => {
+ const store=storage({'bank-bend-pending-v1':JSON.stringify({sort:'drive'})});
+ const noRemove={...store,removeItem(){throw new Error('blocked')}};
+ const recovered:Record<string,unknown>[]=[];
+ recoverLegacyPreferences(noRemove,patch=>recovered.push(patch));
+ recoverLegacyPreferences(noRemove,patch=>recovered.push(patch));
+ assert.deepEqual(recovered,[{sort:'drive'}]);
+ assert.equal(store.getItem('bank-bend-pending-v1'),JSON.stringify({sort:'drive'}));
+ const blocked={...store,setItem(){throw new Error('full')}};
+ const newStore=storage({'bank-bend-pending-v1':JSON.stringify({sort:'name'})});
+ const noSave={...newStore,setItem:blocked.setItem};
+ assert.throws(()=>recoverLegacyPreferences(noSave,patch=>recovered.push(patch)));
+ assert.equal(recovered.length,1);
+});
+
+
+test('an existing current-tab edit takes priority over recovered legacy data', () => {
+ const store=storage({'bank-bend-pending-v1':JSON.stringify({sort:'name',mapLayer:'satellite'})});
+ let overlay:Record<string,unknown>={sort:'drive'};
+ recoverLegacyPreferences(store,patch=>{overlay={...patch,...overlay}});
+ assert.deepEqual(overlay,{sort:'drive',mapLayer:'satellite'});
+});

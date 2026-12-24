@@ -60,7 +60,7 @@ The [favorite prompt](adr/0018-website-favorite-sign-in.md) remembers the select
 
 The first verified account claims older device favorites. Automatic transfers send the journal revision they read and leave other journal fields intact. Repeating an already saved favorite leaves its revision unchanged.
 
-Older unsent preferences had no owner. The browser recovers those settings on the device and leaves them out of account uploads. Changes made before the map can verify an account stay visible in that tab after reconnection. Editing the same setting while signed in replaces the temporary choice and saves the new value to that account.
+Older unsent preferences had no owner. The browser recovers those settings on the device and leaves them out of account uploads. The tab that recovers them keeps showing those choices when the account connects. The same applies to choices made before the map verifies the account. Editing the same setting while signed in replaces the temporary choice and saves the new value to that account.
 
 When saving a journal entry, favorite, preference, or username, the server takes a shared lock on the Auth user and verifies the migration link inside the same transaction. Deletion takes an exclusive lock on that row first. This lets an earlier save finish before deletion reads the records, and prevents a later save from recreating them.
 
