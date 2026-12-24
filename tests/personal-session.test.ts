@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {PreferenceOutbox, saveRecoveredTabPreferences, saveUnconfirmedTabPreferences, tabRecoveredPreferences, clearTabRecoveredPreferences, supersedeTabRecoveredPreferences, clearDeletedAccountPending, receiveAccountDeletion, preferenceLocks, preferenceSyncError, pendingGenerationPrefix, pendingOutboxPrefix, pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
+import {PreferenceOutbox, mergeNormalizedPreferences, preserveUnconfirmedTabPreferences, saveRecoveredTabPreferences, saveUnconfirmedTabPreferences, tabRecoveredPreferences, clearTabRecoveredPreferences, supersedeTabRecoveredPreferences, clearDeletedAccountPending, receiveAccountDeletion, preferenceLocks, preferenceSyncError, pendingGenerationPrefix, pendingOutboxPrefix, pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
 
 test('personal writes bind every operation to the captured identity', async () => {
  const original = globalThis.fetch;
@@ -283,4 +283,31 @@ test('unconfirmed edits never rebind a prior account overlay to another account'
  const same=storage();saveRecoveredTabPreferences(same,{sort:'name'});tabRecoveredPreferences(same,'A');
  saveUnconfirmedTabPreferences(same,{filters:{query:'blue'}});
  assert.deepEqual(tabRecoveredPreferences(same,'A'),{sort:'name',filters:{query:'blue'}});
+});
+
+
+test('startup and confirmed preference merges apply the tab overlay before normalization', () => {
+ const defaults={sort:'overall',filters:{},stocking:{},weights:{},weightsRevision:0};
+ const scenarios=[
+  {baseline:{},overlay:{sort:'name',filters:{query:'lacamas'}},sort:'name',query:'lacamas'},
+  {baseline:{sort:'rating',filters:{query:'other'}},overlay:{sort:'drive',filters:{query:'kress'}},sort:'drive',query:'kress'},
+  {baseline:{sort:'name'},overlay:{},sort:'name',query:''},
+ ];
+ for(const scenario of scenarios){
+  const result=mergeNormalizedPreferences(defaults,scenario.baseline,{},scenario.overlay);
+  assert.equal(result.sort,scenario.sort);
+  assert.equal((result.filters as {query:string}).query,scenario.query);
+ }
+});
+
+test('guest sign-in reload preserves only ownerless choices while normal invalidation clears them', () => {
+ const guest=storage();saveUnconfirmedTabPreferences(guest,{sort:'name'});
+ preserveUnconfirmedTabPreferences(guest);
+ assert.deepEqual(tabRecoveredPreferences(guest,'A'),{sort:'name'});
+ const bound=storage();saveRecoveredTabPreferences(bound,{sort:'rating'});tabRecoveredPreferences(bound,'A');
+ saveUnconfirmedTabPreferences(bound,{filters:{query:'kress'}});
+ preserveUnconfirmedTabPreferences(bound);
+ assert.deepEqual(tabRecoveredPreferences(bound,'B'),{filters:{query:'kress'}});
+ clearTabRecoveredPreferences(bound);
+ assert.equal(tabRecoveredPreferences(bound,'B'),null);
 });

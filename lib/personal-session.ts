@@ -41,6 +41,11 @@ export function saveDevicePreferences(storage: Pick<Storage, 'getItem' | 'setIte
 export function visiblePreferences<T extends object>(remote: T, pending: Partial<T>, deviceOverlay: Partial<T>): T {
  return {...remote,...pending,...deviceOverlay};
 }
+export function mergeNormalizedPreferences<T extends object>(defaults: T, baseline: Partial<T>, pending: Partial<T>, overlay: Partial<T>) {
+ const saved = visiblePreferences({...defaults, ...baseline}, pending, overlay);
+ const fields = saved as Record<string, unknown>;
+ return {...saved, stocking:normalizeStocking(fields.stocking), sort:normalizeSort(fields.sort), filters:normalizeFilters(fields.filters), weights:normalizeSavedWeights(fields.weights, fields.weightsRevision), weightsRevision:WEIGHTS_REVISION};
+}
 export function supersedeDevicePreferences<T extends object>(overlay: Partial<T>, patch: Partial<T>): Partial<T> {
  const next = {...overlay};
  for (const key of Object.keys(patch) as Array<keyof T>) delete next[key];
@@ -87,6 +92,12 @@ export function tabRecoveredPreferences(storage: TabStorage | null, owner: strin
  return patch;
 }
 
+export function preserveUnconfirmedTabPreferences(storage: TabStorage | null) {
+ const value = readTabLegacy(storage);
+ if (!value) return;
+ const patch = value.owner === null ? {...value.patch,...value.unconfirmed} : {...value.unconfirmed};
+ writeTabLegacy(storage, {owner:null, patch});
+}
 export function clearTabRecoveredPreferences(storage: TabStorage | null, owner?: string) {
  try {
   const value = readTabLegacy(storage);

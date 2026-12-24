@@ -1,5 +1,5 @@
 'use client';
-import {PreferenceOutbox,personalStorage,tabStorage,saveRecoveredTabPreferences,saveUnconfirmedTabPreferences,tabRecoveredPreferences,clearTabRecoveredPreferences,supersedeTabRecoveredPreferences,receiveAccountDeletion,preferenceLocks,preferenceSyncError,ACCOUNT_DELETED_EVENT,ACCOUNT_DELETED_CHANNEL,postPersonal,personalWriteState,recoverLegacyPreferences,visiblePreferences,supersedeDevicePreferences,saveDevicePreferences} from '../lib/personal-session';
+import {PreferenceOutbox,personalStorage,tabStorage,saveRecoveredTabPreferences,saveUnconfirmedTabPreferences,tabRecoveredPreferences,preserveUnconfirmedTabPreferences,mergeNormalizedPreferences,clearTabRecoveredPreferences,supersedeTabRecoveredPreferences,receiveAccountDeletion,preferenceLocks,preferenceSyncError,ACCOUNT_DELETED_EVENT,ACCOUNT_DELETED_CHANNEL,postPersonal,personalWriteState,recoverLegacyPreferences,supersedeDevicePreferences,saveDevicePreferences} from '../lib/personal-session';
 import {useState,useEffect,useRef,useMemo,useLayoutEffect,useCallback} from 'react';
 import {Fish,Link as LinkIcon,Settings2,MapPin,SlidersHorizontal,Search,ChevronDown,ChevronUp,ChevronLeft,ChevronRight,X,Car,Footprints,Check,Heart,ArrowUpRight,ParkingCircle,Navigation,Layers,LocateFixed,Expand,BookOpen,Download,Cloud,CloudOff,RefreshCw,ShieldCheck,Info,Menu,Waves,Trees,NotebookPen,ArrowDownWideNarrow,CheckCircle2,ExternalLink,Map as MapIcon} from 'lucide-react';
 import FishingMap from './FishingMap';
@@ -17,13 +17,13 @@ import WaterQualityDetails,{WaterQualityBadge} from './WaterQualityDetails';
 import {attemptFavoriteMigration,claimFavoriteMigration,finishFavoriteMigration,refreshJournalDraft} from '../lib/favorites';
 import AvailabilityPanel from './AvailabilityPanel';
 import {appendComment,NOTES_LIMIT} from '../lib/comments';
-import {MAX_DRIVE_MINUTES,Spot,Journal,JournalRecord,Filters,ScoreKey,DEFAULT_FILTERS,clearedFilters,activeFilterCount,SCORE_LABELS,SPECIES,WEIGHTS,SCORE_GUIDE,CORPUS_DATE,overall,fitAssessment,scoresFor,color,scoreInk,recordFor,statesFishingLicense,filterSpots,sortSpots,navigationFor,visuallyInspected,missingPinReason,accessIsSupported,mapsArea,isStale,normalizeFilters,WATER_TYPES,WATER_SPEEDS,VISIT_STATES,PIN_LEVELS,AVAILABILITY_STATES,Availability,availabilityFor,editableAvailabilityFor,ScoreWeights,normalizeSavedWeights,WEIGHTS_REVISION,weightShare,effectiveWeightShare,formatScore,normalizeSort} from '../lib/model';
+import {MAX_DRIVE_MINUTES,Spot,Journal,JournalRecord,Filters,ScoreKey,DEFAULT_FILTERS,clearedFilters,activeFilterCount,SCORE_LABELS,SPECIES,WEIGHTS,SCORE_GUIDE,CORPUS_DATE,overall,fitAssessment,scoresFor,color,scoreInk,recordFor,statesFishingLicense,filterSpots,sortSpots,navigationFor,visuallyInspected,missingPinReason,accessIsSupported,mapsArea,isStale,WATER_TYPES,WATER_SPEEDS,VISIT_STATES,PIN_LEVELS,AVAILABILITY_STATES,Availability,availabilityFor,editableAvailabilityFor,ScoreWeights,WEIGHTS_REVISION,weightShare,effectiveWeightShare,formatScore} from '../lib/model';
 import type {gettingToTheWater} from '../lib/model';
 import {seasonAssessment,pacificDate,shortDate} from '../lib/seasonality';
 import SeasonalityDetails from './SeasonalityDetails';
 import StockingDetails from './StockingDetails';
 import {StockingControls,StockingCard} from './StockingView';
-import {DEFAULT_STOCKING,normalizeStocking,stockingSummary,stockingSpecies,stockingFilterCount,recentStockingFirst,type StockingOptions} from '../lib/stocking-view';
+import {DEFAULT_STOCKING,stockingSummary,stockingSpecies,stockingFilterCount,recentStockingFirst,type StockingOptions} from '../lib/stocking-view';
 import {readSharedView,shareLink,detailView,DETAIL_VIEW_KEY,type DetailView,type SharedView} from '../lib/share-links';
 import useDialogFocus from './useDialogFocus';
 import {mapSelection,keepInspection,type Inspection,type InspectionCheckpoint,reloadCheckpoint,checkpointState,inspectionHistory,writeCheckpoint,MAP_STATE_KEY,readMapState,mergeMapState} from '../lib/map-state';
@@ -100,7 +100,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  const stockingSpeciesOptions=useMemo(()=>[...new Set(spots.flatMap(s=>(s.stocking?.events??[]).map(e=>stockingSpecies(e.species))))].sort(),[spots]);
  const visitedCount=spots.filter(s=>recordFor(s,journal).visited).length;
  const filterCount=activeFilterCount(prefs.filters)+(stockingView?stockingFilterCount(prefs.stocking):0);
- function invalidateSession(){if(invalidSession.current)return;clearTabRecoveredPreferences(tabStorage());invalidSession.current=true;authenticated.current=false;if(timer.current)clearTimeout(timer.current);setJournal({});setJournalOwner('invalid');setPrefs(DEFAULT_PREFS);prefsRef.current=DEFAULT_PREFS;window.location.reload()}
+ function invalidateSession(preserveUnconfirmed=false){if(invalidSession.current)return;if(preserveUnconfirmed)preserveUnconfirmedTabPreferences(tabStorage());else clearTabRecoveredPreferences(tabStorage());invalidSession.current=true;authenticated.current=false;if(timer.current)clearTimeout(timer.current);setJournal({});setJournalOwner('invalid');setPrefs(DEFAULT_PREFS);prefsRef.current=DEFAULT_PREFS;window.location.reload()}
  function currentAccount(){if(invalidSession.current||!account.current)throw new Error('Please sign in again.');return account.current}
  function checkWrite(r:Response,owner:string){const state=personalWriteState(r.status,owner,account.current,invalidSession.current);if(state==='invalidate')invalidateSession();if(state!=='current')throw new Error('Account changed. Reloading.')}
  async function withFavoriteWrite<T>(owner:string,operation:(signal:AbortSignal)=>Promise<T>):Promise<T>{
@@ -131,7 +131,8 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
    if(r.status===401){if(account.current){invalidateSession();return}deviceOverlay.current={...tabRecoveredPreferences(tabStorage(),null) as Partial<Preferences>,...deviceOverlay.current};account.current=null;setJournalOwner('guest');authenticated.current=false;setJournal({});setSync('Device only');setSyncError('');return}
    if(!r.ok)throw new Error('Could not connect to your saved preferences.');
    const owner=r.headers.get('X-Confirmed-Account');if(!owner)throw new Error('Could not verify your account.');
-   if(account.current!==undefined&&account.current!==owner){invalidateSession();return}
+   if(deletedAccounts.current.has(owner)){invalidateSession();return}
+   if(account.current!==undefined&&account.current!==owner){invalidateSession(account.current===null);return}
    const first=account.current===undefined;
    const d=await r.json() as {preferences:Partial<Preferences>;records:Journal};
    if(invalidSession.current||(account.current!==undefined&&account.current!==owner))return;
@@ -140,7 +141,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
    deviceOverlay.current={...tabRecoveredPreferences(tabStorage(),owner) as Partial<Preferences>,...deviceOverlay.current};
    if(first)outbox.current=new PreferenceOutbox(personalStorage(),owner);
    authenticated.current=true;
-   if(!saving.current&&preferencesEpoch===prefEpoch.current){const saved=visiblePreferences(d.preferences,(outbox.current?.patch()??{}) as Partial<Preferences>,deviceOverlay.current);const p={...DEFAULT_PREFS,...saved,stocking:normalizeStocking(saved.stocking),sort:normalizeSort(saved.sort),filters:normalizeFilters(saved.filters),weights:normalizeSavedWeights(saved.weights,saved.weightsRevision),weightsRevision:WEIGHTS_REVISION};const view={...p,...(sharedView.current.filters?{filters:sharedView.current.filters,sort:sharedView.current.sort||p.sort}:{}),...(sharedView.current.stocking?{stocking:sharedView.current.stocking}:{})};setPrefs(view);prefsRef.current=view}
+   if(!saving.current&&preferencesEpoch===prefEpoch.current){const p=mergeNormalizedPreferences(DEFAULT_PREFS,d.preferences,(outbox.current?.patch()??{}) as Partial<Preferences>,deviceOverlay.current);const view={...p,...(sharedView.current.filters?{filters:sharedView.current.filters,sort:sharedView.current.sort||p.sort}:{}),...(sharedView.current.stocking?{stocking:sharedView.current.stocking}:{})};setPrefs(view);prefsRef.current=view}
    const records={...d.records};
    let favoriteSyncFailed=false;
    try{
@@ -209,8 +210,9 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
   try{setDetailMode(detailView(localStorage.getItem(DETAIL_VIEW_KEY)))}catch{}
   if(window.matchMedia('(max-width:760px)').matches)setSidebar(false);
   deviceOverlay.current=(tabRecoveredPreferences(tabStorage(),undefined)??{}) as Partial<Preferences>;
-  try{const p=recoverLegacyPreferences(localStorage,patch=>{saveRecoveredTabPreferences(tabStorage(),patch);deviceOverlay.current={...patch as Partial<Preferences>,...deviceOverlay.current}}) as Partial<Preferences>;if(Object.keys(p).length){const next={...DEFAULT_PREFS,...p,stocking:normalizeStocking(p.stocking),sort:normalizeSort(p.sort),filters:normalizeFilters(p.filters),weights:normalizeSavedWeights(p.weights,p.weightsRevision),weightsRevision:WEIGHTS_REVISION};setPrefs(next);prefsRef.current=next}
-  }catch{}
+  let baseline:Partial<Preferences>={};
+  try{baseline=recoverLegacyPreferences(localStorage,patch=>{saveRecoveredTabPreferences(tabStorage(),patch);deviceOverlay.current={...patch as Partial<Preferences>,...deviceOverlay.current}}) as Partial<Preferences>}catch{}
+  const initial=mergeNormalizedPreferences(DEFAULT_PREFS,baseline,{},deviceOverlay.current);setPrefs(initial);prefsRef.current=initial;
   try{setView(localStorage.getItem('bank-bend-view-v1')==='stocking'?'stocking':'explore')}catch{}
   const fromLink=()=>{const view=readSharedView(window.location.hash);sharedView.current=view;if(view.view)setView('stocking');else if(new URLSearchParams(window.location.hash.slice(1)).has('view'))setView('explore');setSharedFilters(!!view.filters);if(view.filters||view.stocking){const p={...prefsRef.current,...(view.filters?{filters:view.filters,sort:view.sort||'overall'}:{}),stocking:view.stocking||prefsRef.current.stocking};setPrefs(p);prefsRef.current=p}if(view.spot&&spots.some(s=>s.id===view.spot)){setSelectedId(view.spot);setDetailHidden(false);setTab('overview');if(window.innerWidth<=760)setSidebar(false)}else setSelectedId(null);};
   const linked=readSharedView(window.location.hash);fromLink();try{const saved=readMapState(localStorage.getItem(MAP_STATE_KEY));const navigation=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined,checkpoint=reloadCheckpoint(history.state,location.href,navigation?.type,saved,linked.spot);if(checkpoint){restoredInspection.current=checkpoint;setInspection({id:checkpoint.id,filters:checkpoint.filters})}else writeCheckpoint(null);if((!linked.spot||linked.spot===saved.spotId)&&saved.spotId&&spots.some(s=>s.id===saved.spotId)){setSelectedId(saved.spotId);setDetailHidden(saved.detailHidden??false);setTab(saved.tab||'overview');if(window.innerWidth<=760)setSidebar(false)}}catch{}setMapRestored(true);void refresh();
