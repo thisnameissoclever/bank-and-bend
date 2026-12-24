@@ -241,6 +241,7 @@ function Explore() {
             offline={offline}
             onSpot={onSpot}
             onLocation={travel.locate}
+            locationRoute={`${tab}:${view}:${selectedId ?? ''}:${sheet ?? ''}`}
             stocking={tab === 'stocking' ? {options: stocking, day} : undefined}
           />
         </View>
