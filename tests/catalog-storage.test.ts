@@ -169,3 +169,114 @@ test('disk read failure keeps the seed usable', async () => {
  assert.equal(cache.status, 'storage-error');
  await cache.refresh(); assert.equal(cache.status, 'refresh-error'); assert.ok(cache.lastError);
 });
+
+test('local reconciliation exposes another reader\'s save before an offline refresh', async () => {
+ const db = new DatabaseSync(':memory:'); let writes = 0;
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => {writes++; return db.prepare(sql).run(...params);}, getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ const writer = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => response(later)});
+ const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => {throw new TypeError('offline');}});
+ await writer.refresh(); writes = 0;
+ await reader.reconcile();
+ assert.equal(reader.snapshot.list.availabilityRevision, 1);
+ await reader.refresh();
+ assert.equal(reader.snapshot.list.availabilityRevision, 1);
+ assert.equal(reader.status, 'refresh-error'); assert.equal(writes, 0);
+ db.close();
+});
+
+test('failed refresh independently discovers a competing save', async () => {
+ const db = new DatabaseSync(':memory:');
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ const writer = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => response(later)});
+ const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => {throw new TypeError('offline');}});
+ await writer.refresh(); await reader.refresh();
+ assert.equal(reader.snapshot.list.availabilityRevision, 1); assert.equal(reader.status, 'refresh-error');
+ db.close();
+});
+
+test('reconciliation proceeds during a stalled request and an old response cannot overwrite it', async () => {
+ const db = new DatabaseSync(':memory:');
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ let release!: (response: Response) => void;
+ const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: () => new Promise<Response>(resolve => {release = resolve;})});
+ const writer = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => response(latest)});
+ const pending = reader.refresh(); await writer.refresh(); await reader.reconcile();
+ assert.equal(reader.snapshot.list.availabilityRevision, 2);
+ release(response(later)); await pending;
+ assert.equal(reader.snapshot.list.availabilityRevision, 2);
+ const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+ assert.equal(JSON.parse(row!.body).list.tag, latest.list.tag); db.close();
+});
+
+test('reconciliation leaves malformed and older competing rows untouched', async () => {
+ for (const replacement of ['{broken', JSON.stringify(seed)]) {
+  const db = new DatabaseSync(':memory:'); let writes = 0;
+  const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => {writes++; return db.prepare(sql).run(...params);}, getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+  await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+  await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(later));
+  const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => new Response(null, {status: 304})});
+  await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', replacement); writes = 0;
+  await reader.reconcile();
+  assert.equal(reader.snapshot.list.availabilityRevision, 1); assert.equal(writes, 0);
+  if (replacement === '{broken') {assert.equal(reader.status, 'storage-error'); assert.ok(reader.lastError);}
+  const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+  assert.equal(row!.body, replacement); db.close();
+ }
+});
+
+test('a newer network availability survives an intermediate disk reconciliation', async () => {
+ const db = new DatabaseSync(':memory:');
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ let release!: (response: Response) => void;
+ const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: () => new Promise<Response>(resolve => {release = resolve;})});
+ const writer = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => response(later)});
+ const pending = reader.refresh(); await writer.refresh(); await reader.reconcile();
+ release(response(latest)); await pending;
+ assert.equal(reader.snapshot.list.availabilityRevision, 2);
+ const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+ assert.equal(JSON.parse(row!.body).list.tag, latest.list.tag); db.close();
+});
+
+test('reconciling an older row retains the repair for a later 304', async () => {
+ const db = new DatabaseSync(':memory:');
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+ await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(later));
+ const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => new Response(null, {status: 304})});
+ await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', JSON.stringify(seed));
+ await reader.reconcile(); await reader.refresh();
+ const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+ assert.equal(JSON.parse(row!.body).list.tag, later.list.tag); db.close();
+});
+
+
+test('offline refresh retains a competing storage read failure', async () => {
+ const db = new DatabaseSync(':memory:');
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+ await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(seed));
+ const offline = new TypeError('offline');
+ const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => {throw offline;}});
+ await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', '{broken');
+ await reader.refresh();
+ assert.equal(reader.status, 'refresh-error'); assert.equal(reader.lastError, offline);
+ assert.ok(reader.reconciliationError instanceof Error); assert.equal(reader.snapshot.files.list.tag, seed.list.tag);
+ await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', JSON.stringify(later));
+ await reader.reconcile(); assert.equal(reader.reconciliationError, null);
+ db.close();
+});
+
+test('reconciliation adopts changed same-revision research including a rollback', async () => {
+ const sameDay = createCatalogFiles({spots: [{...spot, name: `${spot.name} revised`}], availabilityRecords: {}, availabilityRevision: 1, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-02'} as CatalogInput);
+ const rolledBack = createCatalogFiles({spots: [spot], availabilityRecords: {}, availabilityRevision: 1, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-01'} as CatalogInput);
+ const db = new DatabaseSync(':memory:');
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+ await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(later));
+ const reader = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => new Response(null, {status: 304})});
+ for (const replacement of [sameDay, rolledBack]) {
+  await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', JSON.stringify(replacement));
+  await reader.reconcile(); assert.equal(reader.snapshot.files.list.tag, replacement.list.tag);
+ }
+ db.close();
+});

@@ -36,6 +36,8 @@ Two queries in one transaction could return the old access records and the next 
 
 A foreground refresh and a background task can each read the same saved snapshot before either writes. Match each write against the SQLite row it read. In tests, let one cache save a newer availability revision while the other still holds its old read. Verify that the second cache keeps the newer revision, a clean HTTP 304 (unchanged) response makes no snapshot write, and a server response with an older availability revision leaves the current snapshot intact. Also test that the server can restore earlier research or weights at the same availability revision. [[ARCHITECTURE]](ARCHITECTURE.md)
 
+A running app could keep showing old data after a background task saved a newer catalog. It checked for another writer only after a successful network request. Check SQLite when the app resumes. Test with two readers, hold the first request open, and let the second reader save a closure. Verify that the first reader displays the closure before the request completes and keeps it if the request fails.
+
 ## Check the offline catalog inside the Android package
 
 After the catalog grew to 584 spots, Gradle reused an older package. React Native watched source files inside the app folder and missed both the generated JSON and the shared code outside that folder. Declare both as inputs to the Android bundle task. After a catalog change, build again without cleaning and verify that the packaged bundle contains the new list tag and all 32 detail tags.
