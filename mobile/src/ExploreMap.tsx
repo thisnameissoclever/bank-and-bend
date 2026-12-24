@@ -77,7 +77,7 @@ export function ExploreMap({
   const map = useRef<MapView>(null),
     current = useRef(region),
     gesture = useRef<MapGesture | null>(null),
-    canvas = useRef<View>(null),
+    canvas = useRef<React.ComponentRef<typeof View>>(null),
     canvasOrigin = useRef<{x: number; y: number} | null>(null),
     touched = useRef(false),
     restored = useRef(false),
