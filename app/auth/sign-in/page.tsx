@@ -69,6 +69,10 @@ export default function SignIn() {
             clearReturn();
             setMessage('This sign-in or reset link could not be used. Please try again.');
         }
+        if (!deletion && !params.has('recovery') && !params.has('error') && params.get('mode') === 'reset') {
+            change('reset');
+            return;
+        }
         if (favoriteEntry.current) {
             setView(params.get('mode') === 'signup' ? 'signup' : 'login');
             return;
