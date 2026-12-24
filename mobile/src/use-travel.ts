@@ -9,6 +9,7 @@ import {
   type SavedRoutes,
 } from '@bank-and-bend/core/route-loader';
 import type {Spot} from '@bank-and-bend/core/model';
+import {createLocationRequest} from './location-request';
 
 export function useTravel(spots: Spot[], offline: boolean) {
   const [origin, setOrigin] = useState<Origin | null>(null);
@@ -17,54 +18,40 @@ export function useTravel(spots: Spot[], offline: boolean) {
   const originKey = origin ? JSON.stringify(origin) : '';
   const routes = useMemo(() => estimatesFor(saved, originKey, spots), [saved, originKey, spots]);
   const priority = useRef<string[]>([]);
-  const requestId = useRef(0);
-  const locationRequest = useRef(false);
-  const locate = useCallback(async (): Promise<Origin | null> => {
-    const id = ++requestId.current;
-    locationRequest.current = true;
-    try {
-      let permission = await Location.getForegroundPermissionsAsync();
-      if (!permission.granted && id === requestId.current) {
-        setOrigin(null);
-        setSaved({origin: '', routes: {}});
-      }
-      if (!permission.granted && permission.canAskAgain)
-        permission = await Location.requestForegroundPermissionsAsync();
-      if (id !== requestId.current) return null;
-      if (!permission.granted) {
-        if (!permission.canAskAgain)
-          Alert.alert('Location unavailable', 'Allow location access in Settings.', [
-            {text: 'Cancel', style: 'cancel'},
-            {
-              text: 'Open Settings',
-              onPress: () => {
-                void Linking.openSettings().catch(() =>
-                  Alert.alert(
-                    'Settings unavailable',
-                    'Open your device settings to allow location access.',
-                  ),
-                );
-              },
-            },
-          ]);
-        return null;
-      }
+  const request = useRef<ReturnType<typeof createLocationRequest<Origin>> | null>(null);
+  if (!request.current) request.current = createLocationRequest<Origin>({
+    permission: () => Location.getForegroundPermissionsAsync(),
+    ask: () => Location.requestForegroundPermissionsAsync(),
+    chooseSettings: (choose) => Alert.alert('Location unavailable', 'Allow location access in Settings.', [
+      {text: 'Cancel', style: 'cancel', onPress: () => choose(false)},
+      {text: 'Open Settings', onPress: () => choose(true)},
+    ], {cancelable: true, onDismiss: () => choose(false)}),
+    subscribe: (change) => { const listener = AppState.addEventListener('change', change); return () => listener.remove(); },
+    openSettings: () => Linking.openSettings(),
+    position: async () => {
       const fix = await Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced});
-      if (id !== requestId.current) return null;
-      const point = {lat: fix.coords.latitude, lng: fix.coords.longitude};
-      setSaved({origin: JSON.stringify(point), routes: {}});
-      setOrigin(point);
-      return point;
-    } catch {
-      if (id === requestId.current)
-        Alert.alert('Location unavailable', 'Your current location could not be found.');
-      return null;
-    } finally {
-      if (id === requestId.current) locationRequest.current = false;
+      return {lat: fix.coords.latitude, lng: fix.coords.longitude};
+    },
+    denied: () => { setOrigin(null); setSaved({origin: '', routes: {}}); },
+    failed: (settings) => settings
+      ? Alert.alert('Settings unavailable', 'Open your device settings to allow location access.')
+      : Alert.alert('Location unavailable', 'Your current location could not be found.'),
+    success: (point) => { setSaved({origin: JSON.stringify(point), routes: {}}); setOrigin(point); },
+  });
+  const mounted = useRef(false);
+  const locate = useCallback(async () => {
+    setActive(false);
+    const pending = request.current!.locate();
+    const generation = request.current!.generation();
+    try { return await pending; }
+    finally {
+      if (mounted.current && AppState.currentState === 'active' && request.current?.generation() === generation)
+        setActive(true);
     }
   }, []);
   useEffect(() => {
     let alive = true;
+    mounted.current = true;
     let foregroundEpoch = 0;
     const listener = AppState.addEventListener('change', (state) => {
       const epoch = ++foregroundEpoch;
@@ -72,37 +59,29 @@ export function useTravel(spots: Spot[], offline: boolean) {
       setActive(false);
       if (!foreground) {
         if (state === 'background') {
-          requestId.current++;
-          locationRequest.current = false;
+          request.current?.background();
         }
         return;
       }
-      if (locationRequest.current) {
-        setActive(true);
+      if (request.current?.isPending()) {
         return;
       }
-      void Location.getForegroundPermissionsAsync()
+      void request.current!.readForeground()
         .then((permission) => {
           if (!alive || epoch !== foregroundEpoch) return;
-          if (!permission.granted) {
-            requestId.current++;
+          if (permission === 'stale') return;
+          if (permission === 'denied') {
+            request.current?.cancel();
             setOrigin(null);
             setSaved({origin: '', routes: {}});
           }
           setActive(true);
-        })
-        .catch(() => {
-          if (alive && epoch === foregroundEpoch) {
-            requestId.current++;
-            setOrigin(null);
-            setSaved({origin: '', routes: {}});
-            setActive(true);
-          }
         });
     });
     return () => {
       alive = false;
-      requestId.current++;
+      mounted.current = false;
+      request.current?.cancel();
       listener.remove();
     };
   }, []);
