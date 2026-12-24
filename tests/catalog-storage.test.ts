@@ -85,7 +85,7 @@ test('vanished and older competing rows are repaired without regressing the cach
   if (replacement === null) await database.runAsync('DELETE FROM catalog_snapshot WHERE id = 1');
   else await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', replacement);
   await cache.refresh();
-  assert.equal(cache.status, 'storage-error');
+  assert.equal(cache.status, replacement === null ? 'storage-error' : 'unchanged');
   assert.equal(cache.snapshot.list.availabilityRevision, 1);
   await cache.refresh();
   assert.equal(cache.status, 'unchanged');
@@ -93,6 +93,54 @@ test('vanished and older competing rows are repaired without regressing the cach
   assert.equal(JSON.parse(row!.body).list.tag, later.list.tag);
   db.close();
  }
+});
+
+test('concurrent candidates retain the highest availability in either write order', async () => {
+ for (const highFirst of [false, true]) {
+  const db = new DatabaseSync(':memory:');
+  const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+  const low = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => response(later)});
+  const high = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => response(latest)});
+  await (highFirst ? high : low).refresh();
+  await (highFirst ? low : high).refresh();
+  assert.equal((highFirst ? low : high).snapshot.list.availabilityRevision, 2);
+  const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+  assert.equal(JSON.parse(row!.body).list.tag, latest.list.tag);
+  db.close();
+ }
+});
+
+test('another write during the single repair attempt reports an error and preserves the candidate', async () => {
+ const db = new DatabaseSync(':memory:'); let intercept = false;
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => {
+  if (intercept && sql.startsWith('UPDATE catalog_snapshot')) {intercept = false; db.prepare('UPDATE catalog_snapshot SET body = ? WHERE id = 1').run(JSON.stringify(seed));}
+  return db.prepare(sql).run(...params);
+ }, getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ const low = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => response(later)});
+ let first = true;
+ const high = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => {if (first) {first = false; return response(latest);} return new Response(null, {status: 304});}});
+ await low.refresh(); intercept = true; await high.refresh();
+ assert.equal(high.status, 'storage-error'); assert.equal(high.snapshot.list.availabilityRevision, 2);
+ await high.refresh(); assert.equal(high.status, 'unchanged');
+ const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+ assert.equal(JSON.parse(row!.body).list.tag, latest.list.tag);
+ db.close();
+});
+
+test('a newer bundled seed survives a same-revision concurrent older snapshot on 304', async () => {
+ const newerSeed = createCatalogFiles({spots: [spot], availabilityRecords: {}, availabilityRevision: 0, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-03'} as CatalogInput);
+ const older = createCatalogFiles({spots: [spot], availabilityRecords: {}, availabilityRevision: 0, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-02'} as CatalogInput);
+ const db = new DatabaseSync(':memory:');
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+ await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(seed));
+ const cache = await createStoredCatalogCache({database, seed: newerSeed, hash: sha256, fetch: async () => new Response(null, {status: 304})});
+ await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', JSON.stringify(older));
+ await cache.refresh();
+ assert.equal(cache.status, 'unchanged'); assert.equal(cache.snapshot.files.list.tag, newerSeed.list.tag);
+ const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+ assert.equal(JSON.parse(row!.body).list.tag, newerSeed.list.tag);
+ db.close();
 });
 
 test('SQLite stores one snapshot and repairs malformed JSON on a successful 304', async () => {

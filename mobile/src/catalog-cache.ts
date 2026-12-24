@@ -27,6 +27,7 @@ async function validate(files: CatalogFiles, hash: Hash): Promise<Snapshot> {
 export async function createCatalogCache(options: Options) {
  let current: Snapshot;
  let repair = !!options.repair;
+ let preferredSeed = false;
  let status: 'idle'|'refreshing'|'updated'|'unchanged'|'refresh-error'|'storage-error' = options.initialStorageError ? 'storage-error' : 'idle';
  let lastError: unknown = options.initialStorageError ?? null;
  if (options.saved) {
@@ -37,7 +38,7 @@ export async function createCatalogCache(options: Options) {
    const header = JSON.parse(options.seed.list.body) as CatalogList;
    if (newer(header, current.list)) {
     const bundled = await validate(options.seed, options.hash);
-    if (newer(bundled.list, current.list)) { current = bundled; repair = true; }
+    if (newer(bundled.list, current.list)) { current = bundled; repair = true; preferredSeed = true; }
    }
   } catch { /* The validated saved snapshot remains usable. */ }
  } else current = await validate(options.seed, options.hash);
@@ -87,16 +88,27 @@ export async function createCatalogCache(options: Options) {
      let conflict: void | SaveConflict;
      try { conflict = changed || repair ? await options.save(candidate.files) : await options.checkStorage?.(); }
      catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return current; }
-     if (conflict) {
+     let retried = false;
+     while (conflict) {
+      const observed = conflict;
       try {
-       if (conflict.winner === null) throw new Error('Catalog snapshot disappeared during save');
-       const winner = await validate(JSON.parse(conflict.winner) as CatalogFiles, options.hash);
-       if (winner.list.availabilityRevision < current.list.availabilityRevision) throw new Error('Stored catalog availability revision regressed');
+       if (observed.winner === null) throw new Error('Catalog snapshot disappeared during save');
+       const winner = await validate(JSON.parse(observed.winner) as CatalogFiles, options.hash);
+       const candidateWins = winner.list.availabilityRevision < candidate.list.availabilityRevision ||
+        (!changed && preferredSeed && newer(candidate.list, winner.list));
+       if (candidateWins) {
+        observed.accept();
+        if (retried) { current = candidate; repair = true; status = 'storage-error'; lastError = new Error('Catalog changed during repair'); return current; }
+        retried = true;
+        try { conflict = await options.save(candidate.files); }
+        catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return current; }
+        continue;
+       }
        const changedOnDisk = winner.files.list.tag !== current.files.list.tag;
-       conflict.accept(); current = winner; repair = false; status = changedOnDisk ? 'updated' : 'unchanged'; return current;
-      } catch (error) { conflict.accept(); repair = true; status = 'storage-error'; lastError = error; return current; }
+       observed.accept(); current = winner; repair = false; preferredSeed = false; status = changedOnDisk ? 'updated' : 'unchanged'; return current;
+      } catch (error) { observed.accept(); repair = true; status = 'storage-error'; lastError = error; return current; }
      }
-     current = candidate; repair = false;
+     current = candidate; repair = false; preferredSeed = false;
     }
     status = changed ? 'updated' : 'unchanged';
     return current;
