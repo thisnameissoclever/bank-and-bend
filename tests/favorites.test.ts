@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {saveFavorite} from '../lib/favorite-store.ts';
-import {attemptFavoriteMigration,applyDeviceFavorites,readDeviceFavorites,refreshJournalDraft,claimFavoriteMigration,finishFavoriteMigration,clearFavoriteMigration,DEVICE_FAVORITES_KEY,FAVORITE_MIGRATION_KEY} from '../lib/favorites.ts';
+import {favoriteActionsDisabled,attemptFavoriteMigration,applyDeviceFavorites,readDeviceFavorites,refreshJournalDraft,claimFavoriteMigration,finishFavoriteMigration,clearFavoriteMigration,DEVICE_FAVORITES_KEY,FAVORITE_MIGRATION_KEY} from '../lib/favorites.ts';
 import type {JournalRecord,Spot} from '../lib/model.ts';
 
 const record:JournalRecord={visited:true,rating:9,notes:'Quiet bank. No bites.',lastVisited:'2026-10-25',favorite:false,revision:3};
@@ -94,4 +94,20 @@ test('a journal revision conflict keeps the pending favorite; an explicit local 
  const alreadySaved=await attemptFavoriteMigration({...record,favorite:true},async()=>{calls++;return record});
  assert.equal(alreadySaved.saved,true);
  assert.equal(calls,0);
+});
+
+
+test('favorite actions require a settled and valid account state',()=>{
+ const cases:[string,boolean,boolean,string,boolean,boolean][]=[
+  ['initial unknown',false,true,'unconfirmed',false,true],
+  ['initial request failed',true,false,'unconfirmed',false,true],
+  ['confirmed guest',true,false,'guest',false,false],
+  ['confirmed account',true,false,'account-a',false,false],
+  ['invalidated session',true,false,'account-a',true,true],
+  ['invalid owner',true,false,'invalid',false,true],
+  ['refresh in progress',true,true,'account-a',false,true],
+  ['successful retry',true,false,'account-a',false,false],
+ ];
+ for(const [label,hydrated,refreshing,owner,invalid,expected] of cases)
+  assert.equal(favoriteActionsDisabled(hydrated,refreshing,owner,invalid),expected,label);
 });

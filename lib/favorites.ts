@@ -3,6 +3,10 @@ import type {Journal, JournalRecord, Spot} from './model';
 export const DEVICE_FAVORITES_KEY = 'bank-bend-device-favorites-v1';
 export type FavoriteOverrides = Record<string, boolean>;
 
+export function favoriteActionsDisabled(hydrated:boolean, refreshing:boolean, owner:string, invalid:boolean):boolean {
+ return !hydrated || refreshing || owner==='unconfirmed' || owner==='invalid' || invalid;
+}
+
 /** Read only known spot IDs and boolean choices from device storage. */
 export function readDeviceFavorites(raw:string|null, spots:Spot[]):FavoriteOverrides {
  try {

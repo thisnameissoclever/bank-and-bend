@@ -10,6 +10,8 @@ verified_at: 959e291
 
 ## Match a pending favorite to the sign-in that started it
 
+When the first account request failed, the map offered the guest sign-in prompt to someone already signed in. The account page found the session and dropped the favorite request. Keep saving disabled until the map confirms guest access or loads the account records. Test an unavailable account service followed by a successful retry and a single save.
+
 Two tabs can start sign-in before the first request finishes. Reading a shared verifier cookie afterward can pair the first tab’s favorite with the second tab’s account. Capture the verifier digest as the sign-in library writes its cookie in the initiating tab. Test overlapping sign-ins and check that only the matching successful callback resumes the save.
 
 ## Test unsent filters in two tabs
