@@ -227,3 +227,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[SCORING]](SCORING.md) describes how personal weights inherit defaults. [[ARCHITECTURE]](ARCHITECTURE.md) covers account reads, saves, resets, and conflicting edits.
 - [[lessons-learned]](lessons-learned.md) records how to check old scoring choices after preference cleanup.
+- [[SCORING]](SCORING.md) explains how the website applies account weights. [[lessons-learned]](lessons-learned.md) covers slider spacing and button alignment on the built page.

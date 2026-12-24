@@ -12,6 +12,9 @@ sources:
   - code: lib/travel.ts
   - code: lib/corpus.ts
   - code: app/FishingFinder.tsx
+  - code: app/PersonalWeights.tsx
+  - code: lib/effective-personal-weights.ts
+  - code: lib/personal-weights-client.ts
   - code: app/ScoringSettingsPanel.tsx
 verified_at: c5b0006
 ---
@@ -37,7 +40,9 @@ Scores describe the specified bank or shore access under ordinary conditions. A 
 
 Each factor has an independent importance from 0 to 100. Two factors at 80 have equal influence. For each location, multiply each available score by its importance, add the results, and divide by the sum of those available factors’ importances. A missing score contributes to neither sum. Saving a custom set requires at least one positive weight. If no weighted factor has a rating, overall fit is unknown.
 
-The public map, research tools, and `/api/corpus` use the shared defaults. Only the configured, signed-in owner can change those defaults. The existing map refreshes shared settings on focus and every 30 seconds. The account API supports separate private weights. Connecting the map and account controls to them is a separate step in [[0008-personal-scoring-weights]](adr/0008-personal-scoring-weights.md).
+Guests, research tools, and `/api/corpus` use the shared defaults. Only the signed-in administrator can change those defaults. In **Your account**, each person can adjust **Custom weights** or select **Restore default weights** to review the defaults before saving.
+
+The website uses the verified account’s weights for overall fit in Explore, Stocking, map markers, and spot details. The same values determine which spots meet an overall fit filter and how they rank. The map checks the account when it opens, regains focus, or reconnects, and every five minutes while visible. Until it confirms a personal selection, it uses the shared defaults. See [[0008-personal-scoring-weights]](adr/0008-personal-scoring-weights.md).
 
 The server keeps each account’s saved values, including explicit zeros. If an older record contains only some factors, the missing factors take their values from the shared defaults. If this leaves every weight at zero, the account keeps its choices and overall fit is unknown. An old record that matches a previous set of site defaults follows the current defaults. Resetting a personal selection also restores the link to the defaults, including later changes. [[ARCHITECTURE]](ARCHITECTURE.md) describes the account checks and conflict handling.
 
