@@ -254,3 +254,26 @@ test('interoperates with the actual STFUAI ownership guard in both directions', 
   await mobile('start');
   await mobile('release');
 });
+
+test('same-session stale claim can be renewed only after confirmed vacancy',
+  { skip: !process.env.STFUAI_MOBILE_ROOT && 'STFUAI_MOBILE_ROOT is not configured' }, async (t) => {
+    const root = await fixture(t);
+    const mobileRoot = process.env.STFUAI_MOBILE_ROOT;
+    const owner = require(path.join(mobileRoot, 'scripts', 'dev-device-owner.js'));
+    const env = { ...sessionEnv, STFUAI_MOBILE_ROOT: mobileRoot, STFUAI_DEVICE_OWNER_FILE: path.join(root, 'private-owner.json') };
+    const identity = { sessionId: env.CODEX_THREAD_ID, worktree: root };
+    const makeRecord = async (now) => {
+      const record = owner.emptyRecord();
+      record.resources.emulator = owner.buildEntry(identity, { now, starting: true, commandInFlight: true });
+      await writeFile(env.STFUAI_DEVICE_OWNER_FILE, JSON.stringify(record));
+    };
+    const options = { root, env, withHeavyRunSlot: queue, log: noLog };
+    await makeRecord(new Date().toISOString());
+    await assert.rejects(holdEmulator({ ...options, id: 'fresh', probe: free }), /already owns/);
+    await makeRecord('2000-01-01T00:00:00.000Z');
+    assert.equal(owner.isEntryStale(owner.readRecord({ env, strict: true }).resources.emulator, { env }), true);
+    await assert.rejects(holdEmulator({ ...options, id: 'running', probe: running }), /running|unknown/);
+    assert.equal(owner.readRecord({ env, strict: true }).resources.emulator.claimedAt, '2000-01-01T00:00:00.000Z');
+    await holdEmulator({ ...options, id: 'stale', probe: free, sleep: () => stopFromSleep(root, 'stale') });
+    assert.equal(owner.readRecord({ env, strict: true }).resources.emulator, null);
+  });

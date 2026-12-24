@@ -16,6 +16,8 @@ Bank & Bend and STFUAI use the same local Android emulator. The build queue limi
 
 ## Reserve and release
 
+> ⚠️ Register before boot and shut down before releasing the reservation. The registry refuses to adopt a running emulator with no recorded owner.
+
 Use a trusted local checkout of `STFUAI-Podcasts-Mobile` beside the main Bank & Bend checkout. For a different location, set `STFUAI_MOBILE_ROOT` to the absolute path of that checkout. Run the following commands from the Bank & Bend worktree in the same agent session.
 
 1. Run `npm run devices` to see the shared owner and whether an emulator is running. If someone else is using it, coordinate with them first.

@@ -41,8 +41,12 @@ async function libraries(root, env) {
   const guard = require(path.join(mobile, 'scripts', 'device-launch-ownership.js'));
   const owner = require(path.join(mobile, 'scripts', 'dev-device-owner.js'));
   return { withHeavyRunSlot: queue.withHeavyRunSlot, guardLaunchOwnership: guard.guardLaunchOwnership, probe: owner.probeReality,
-    hasExistingClaim: async ({ env }) => owner.isSameConversation(owner.readRecord({ env, strict: true }).resources.emulator,
-      { sessionId: env.CODEX_THREAD_ID }), mobile };
+    hasExistingClaim: async ({ root, env }) => {
+      const entry = owner.readRecord({ env, strict: true }).resources.emulator;
+      if (!owner.isSameConversation(entry, { sessionId: env.CODEX_THREAD_ID })) return false;
+      return owner.normalizeWorktreePath(entry.worktree) !== owner.normalizeWorktreePath(root) ||
+        !owner.isEntryStale(entry, { env });
+    }, mobile };
 }
 
 async function guardCall(guard, action, root, env, probe) {
