@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Check the account header with larger text
+
+At 125 percent text size on a phone, the brand could shrink inside its box while the letters ran into the return link. The page still fit the viewport, so the general layout check missed the collision. Keep each action intact and let the header wrap. Check the space between the two links and verify that the words “Back to map” stay together.
+
 ## Check the account again when someone confirms deletion
 
 An early version of the deletion page sent the current session cookie without checking which account opened the confirmation. A sign-in in another tab could change the account in between. Bind confirmation to the identity shown when the page opened. Test opening the page as one user and submitting with another user's session. Neither account should change.
