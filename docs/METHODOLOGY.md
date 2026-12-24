@@ -2,7 +2,7 @@
 title: Research methodology
 type: guide
 created: 2026-12-19
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
@@ -43,7 +43,7 @@ This is the working playbook for updating Bank & Bend data: checking stocking, f
 | How is stocking evidence recorded and shown? | [Stocking](STOCKING.md), [Stocking view](STOCKING-VIEW.md) |
 | How do I publish, and how do shared availability writes work? | [Update protocol](UPDATE-PROTOCOL.md) |
 
-Each process below has a skill in `.agents/skills` that runs it: [`refresh-stocking`](../.agents/skills/refresh-stocking/SKILL.md), [`refresh-prospects`](../.agents/skills/refresh-prospects/SKILL.md), [`audit-spots`](../.agents/skills/audit-spots/SKILL.md), [`audit-overdue-spots`](../.agents/skills/audit-overdue-spots/SKILL.md) for a full-detail check of every overdue or undated spot, [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps/SKILL.md), [`expand-fishing-area`](../.agents/skills/expand-fishing-area/SKILL.md), and the combined [`tw-refresh-fishing-research`](../.agents/skills/tw-refresh-fishing-research/SKILL.md).
+Each process below has a skill in `.agents/skills` that runs it: [`refresh-stocking`](../.agents/skills/refresh-stocking/SKILL.md), [`refresh-prospects`](../.agents/skills/refresh-prospects/SKILL.md), [`audit-spots`](../.agents/skills/audit-spots/SKILL.md), [`audit-overdue-spots`](../.agents/skills/audit-overdue-spots/SKILL.md) for a full-detail check of every overdue or undated spot, [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps/SKILL.md), [`tw-expand-fishing-area`](../.agents/skills/tw-expand-fishing-area/SKILL.md), and the combined [`tw-refresh-fishing-research`](../.agents/skills/tw-refresh-fishing-research/SKILL.md).
 
 ## How the data fits together
 
@@ -202,9 +202,9 @@ A result is valid through the end of the forecast. The spot's `nextReviewAt` can
 
 ## Expand coverage
 
-There are two modes. [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps/SKILL.md) looks for omitted accesses inside the current envelope. [`expand-fishing-area`](../.agents/skills/expand-fishing-area/SKILL.md) changes or extends the search area and needs the owner to confirm the area first.
+There are two modes. [`find-coverage-gaps`](../.agents/skills/find-coverage-gaps/SKILL.md) looks for omitted accesses inside the current envelope. [`tw-expand-fishing-area`](../.agents/skills/tw-expand-fishing-area/SKILL.md) changes or extends the search area and needs the owner to confirm the area first.
 
-1. Fix the scope. Record the boundary, the public screening point, and the road-time method. [Coverage](COVERAGE.md) gives the current ones. The code currently accepts only Washington and Oregon spots with a marker between 44 and 48 degrees north and 125 and 120 degrees west, and the five species in `SPECIES`. An area outside those limits needs a code and test change, so raise it before adding records.
+1. Fix the scope. Record the boundary, the public screening point, and the road-time method. [Coverage](COVERAGE.md) gives the current ones. The code currently accepts only Washington and Oregon spots with a marker between 43.8 and 48 degrees north and 125 and 120 degrees west, and the five species in `SPECIES`. An area outside those limits needs a code and test change, so raise it before adding records.
 2. Build the candidate inventory from the [coverage sources](SOURCES.md#inventories-for-finding-places). List the counties, corridors, and inventories you plan to search, then record the result of each search, including zero results. Every boat launch is a lead.
 3. Remove duplicates. Compare each candidate with `data/spots.json` and with earlier decisions in `data/coverage-audit.json`. [Avoiding duplicates](DATA-MODEL.md#avoiding-duplicates) gives the comparison.
 4. Decide eligibility with [Coverage](COVERAGE.md#how-to-decide-inclusion): a distinct shore fishery, in scope, with an accepted species and lawful entry.
