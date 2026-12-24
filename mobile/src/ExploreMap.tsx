@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {Modal, PanResponder, Platform, Pressable, ScrollView, Text, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
@@ -8,6 +8,7 @@ import Constants from 'expo-constants';
 import Storage from 'expo-sqlite/kv-store';
 import type {ScoreWeights, Spot} from '@bank-and-bend/core/model';
 import {
+  mapLayers,
   nativeGroups,
   offlineGroups,
   regionForResults,
@@ -60,7 +61,14 @@ export function ExploreMap({
   const [region, setRegion] = useState<Region>(INITIAL_REGION),
     [size, setSize] = useState({width: 0, height: 0}),
     [satellite, setSatellite] = useState(false),
+    [nativeLoaded, setNativeLoaded] = useState(false),
     [nearbyIds, setNearbyIds] = useState<string[] | null>(null);
+  const layers = mapLayers(configured, offline, nativeLoaded);
+  const nativeActive = useRef(layers.native);
+  nativeActive.current = layers.native;
+  const offlineRef = useRef(offline);
+  offlineRef.current = offline;
+  const handoff = useRef<Region | null>(null);
   const pendingZoom = useRef<{key: string; latitudeDelta: number; longitudeDelta: number; zoom?: number} | null>(null);
   const stalledZoom = useRef<string | null>(null);
   const opening = useRef(false);
@@ -88,7 +96,10 @@ export function ExploreMap({
           const saved: unknown = JSON.parse(value);
           if (validRegion(saved)) {
             update(saved);
-            map.current?.animateToRegion(saved, 0);
+            if (nativeActive.current) {
+              handoff.current = null;
+              map.current?.animateToRegion(saved, 0);
+            }
           }
         } catch {
           console.warn('Could not read saved map position');
@@ -102,6 +113,12 @@ export function ExploreMap({
       alive = false;
     };
   }, []);
+  useLayoutEffect(() => {
+    if (!nativeLoaded) return;
+    handoff.current = current.current;
+    map.current?.animateToRegion(current.current, 0);
+    pendingZoom.current = null;
+  }, [nativeLoaded]);
   const pan = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) + Math.abs(g.dy) > 5,
@@ -132,7 +149,10 @@ export function ExploreMap({
     stalledZoom.current = null;
     touched.current = true;
     update(r, save);
-    map.current?.animateToRegion(r, 250);
+    if (nativeActive.current) {
+      handoff.current = null;
+      map.current?.animateToRegion(r, 250);
+    }
   }
   async function locate() {
     const fix = await onLocation();
@@ -152,7 +172,7 @@ export function ExploreMap({
   }, [searchKey]);
   const groups =
     size.width && size.height
-      ? configured
+      ? layers.native
         ? nativeGroups(spots, region, size.width, size.height, !offline, Boolean(stocking))
         : offlineGroups(spots, region, size.width, size.height, Boolean(stocking))
       : [];
@@ -166,7 +186,7 @@ export function ExploreMap({
     }
     const key = group.map((spot) => spot.id).sort().join("|");
     let cameraZoom: number | undefined;
-    if (configured && map.current) {
+    if (nativeActive.current && map.current) {
       try { cameraZoom = (await map.current.getCamera()).zoom; }
       catch { cameraZoom = undefined; }
     }
@@ -190,7 +210,7 @@ export function ExploreMap({
     }
     const groupRegion = {...next, latitude: group[0].lat, longitude: group[0].lng};
     privateRegion.current = false;
-    if (configured) pendingZoom.current = {key, latitudeDelta: current.current.latitudeDelta, longitudeDelta: current.current.longitudeDelta, zoom: cameraZoom};
+    if (nativeActive.current) pendingZoom.current = {key, latitudeDelta: current.current.latitudeDelta, longitudeDelta: current.current.longitudeDelta, zoom: cameraZoom};
     move(groupRegion, true);
     } finally {
       opening.current = false;
@@ -198,20 +218,37 @@ export function ExploreMap({
   }
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
-      {configured ? (
+      {layers.mountNative && (
+        <View style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
+          pointerEvents={layers.native ? 'auto' : 'none'}
+          accessibilityElementsHidden={!layers.native}
+          importantForAccessibility={layers.native ? 'auto' : 'no-hide-descendants'}>
         <MapView
           ref={map}
           style={{flex: 1}}
           provider={PROVIDER_GOOGLE}
-          initialRegion={INITIAL_REGION}
+          initialRegion={current.current}
           mapType={satellite ? 'satellite' : 'standard'}
+          onMapLoaded={() => {
+            if (offlineRef.current || nativeActive.current) return;
+            setNativeLoaded(true);
+          }}
           onPanDrag={() => {
+            if (!nativeActive.current) return;
+            handoff.current = null;
             touched.current = true;
             dragging.current = true;
             stalledZoom.current = null;
             pendingZoom.current = null;
           }}
           onRegionChangeComplete={(r, details) => {
+            if (!nativeActive.current) return;
+            if (handoff.current && !details?.isGesture && !dragging.current) {
+              const target = handoff.current;
+              if (Math.abs(r.latitude - target.latitude) > target.latitudeDelta * 0.01 ||
+                  Math.abs(r.longitude - target.longitude) > target.longitudeDelta * 0.01) return;
+            }
+            handoff.current = null;
             const save = Boolean(restored.current && (details?.isGesture || dragging.current));
             dragging.current = false;
             if (pendingZoom.current) {
@@ -222,7 +259,7 @@ export function ExploreMap({
             update(r, save);
           }}
         >
-          {groups.map((group) => (
+          {layers.native && groups.map((group) => (
             <Marker
               key={group[0].id}
               coordinate={{latitude: group[0].lat, longitude: group[0].lng}}
@@ -233,8 +270,10 @@ export function ExploreMap({
             </Marker>
           ))}
         </MapView>
-      ) : (
-        <View style={{flex: 1}} {...pan.panHandlers}>
+        </View>
+      )}
+      {layers.local && (
+        <View style={{flex: 1, backgroundColor: '#091713'}} {...pan.panHandlers}>
           {groups.map((group) => {
             const p = project(group[0], region, size.width, size.height);
             return (
@@ -245,7 +284,7 @@ export function ExploreMap({
           })}
         </View>
       )}
-      {configured && !offline && (
+      {layers.native && !offline && (
         <View style={m.types}>
           <Pressable
             style={[m.typeButton, !satellite && m.typeSelected]}
@@ -266,7 +305,7 @@ export function ExploreMap({
         </View>
       )}
       {stocking ? (
-        <View style={[m.stockingLegend, {top: configured && !offline ? 64 : 12}]} accessible accessibilityLabel="Overall fit 1 to 10. 7 days since stocking. Dashed means scheduled.">
+        <View style={[m.stockingLegend, {top: layers.native && !offline ? 64 : 12}]} accessible accessibilityLabel="Overall fit 1 to 10. 7 days since stocking. Dashed means scheduled.">
           <Text style={m.legendText}>Overall fit {'\u00b7'} 1 to 10</Text>
           <View style={m.legendRow}><Text style={m.flag}>7d</Text><Text style={m.legendText}>Stocked 7 days ago</Text></View>
           <View style={m.legendRow}><Text style={[m.flag, m.flagScheduled]}>  </Text><Text style={m.legendText}>Dashed: scheduled</Text></View>

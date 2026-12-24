@@ -163,3 +163,9 @@ export function regionForResults(points: Point[]): Region {
     longitudeDelta: Math.min(60, Math.max(0.06, (maxLng - minLng) * 3)),
   };
 }
+
+// Keep an already loaded native map alive offline so retained imagery can remain visible.
+export function mapLayers(configured: boolean, offline: boolean, loaded: boolean) {
+  const native = configured && loaded;
+  return {mountNative: configured && (!offline || loaded), native, local: !native};
+}

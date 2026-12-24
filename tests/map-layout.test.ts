@@ -1,6 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {WEIGHTS, type Spot} from '../lib/model.ts';
+import {publicSpot} from '../lib/public-research.ts';
+import {DEFAULT_STOCKING} from '../lib/stocking-view.ts';
+import {exploreResults, initialExploreState} from '../mobile/src/explore-model.ts';
+import {stockingResults} from '../mobile/src/stocking-model.ts';
 import {
+  mapLayers,
   groupPoints,
   project,
   zoomRegion,
@@ -155,7 +162,7 @@ test('result framing centers a distant match and contains multiple matches', () 
 
 test('long names reserve additional height and clear nearby anchors', () => {
   const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const long = {id: 'long', name: 'Mt. Hood Community College Pond � north bank', lat: 0, lng: 0};
+  const long = {id: 'long', name: 'Mt. Hood Community College Pond · north bank', lat: 0, lng: 0};
   const nearby = {id: 'nearby', name: 'Kress Lake', lat: -2, lng: 0};
   assert.ok(markerBottom(long) > markerBottom(nearby));
   assert.equal(markerFits({x: 200, y: 450}, 400, 600, long), false);
@@ -178,4 +185,26 @@ test('stocking key reserves its footprint without changing ordinary map geometry
   assert.equal(nativeMarkerFits({x: 100, y: 300}, 400, 600, point, true, true), true);
   assert.equal(markerFits({x: 300, y: 100}, 400, 600, point, true), false);
   assert.equal(markerFits({x: 100, y: 300}, 400, 600, point, true), true);
+});
+
+
+test('map layers keep local pins until imagery loads and retain a loaded map offline', () => {
+  assert.deepEqual(mapLayers(true, true, false), {mountNative: false, native: false, local: true});
+  assert.deepEqual(mapLayers(false, false, false), {mountNative: false, native: false, local: true});
+  assert.deepEqual(mapLayers(true, false, false), {mountNative: true, native: false, local: true});
+  assert.deepEqual(mapLayers(true, false, true), {mountNative: true, native: true, local: false});
+  assert.deepEqual(mapLayers(true, true, true), {mountNative: true, native: true, local: false});
+  assert.deepEqual(mapLayers(true, false, true), {mountNative: true, native: true, local: false});
+});
+
+test('initial phone viewport includes catalog pins in Explore and Stocking', () => {
+  const spots = (JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[]).map(publicSpot);
+  const filters = initialExploreState().filters;
+  const drive = () => null;
+  const explore = exploreResults(spots, filters, 'overall', WEIGHTS, {}, drive);
+  const stocking = stockingResults(spots, filters, DEFAULT_STOCKING, '2026-12-23', WEIGHTS, drive);
+  for (const [results, isStocking] of [[explore, false], [stocking, true]] as const) {
+    assert.ok(offlineGroups(results, INITIAL_REGION, 393, 600, isStocking).length > 0);
+    assert.ok(nativeGroups(results, INITIAL_REGION, 393, 600, true, isStocking).length > 0);
+  }
 });

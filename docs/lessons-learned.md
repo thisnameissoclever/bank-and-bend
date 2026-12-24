@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Start the map test without a connection
+
+On a fresh Android installation in airplane mode, Explore counted 169 spots and Stocking counted 56, yet both maps were blank. The app handed the pins to Google as soon as it found a configured key. A previous online session could hide the problem by leaving imagery on the device. Draw the stored pins independently until the native map finishes loading. Test a first launch in airplane mode, open a spot, switch tabs, and reconnect without moving the viewport.
+
 ## Check closures that commit out of order
 
 The mobile catalog used the largest audit ID to decide which local copy had newer closures. A transaction with a smaller ID could commit later without changing that number. Count committed entries in the append-only audit in the same query that reads the overrides. In the database test, commit ID 2 before ID 1 and verify that the catalog revision advances after each commit.
