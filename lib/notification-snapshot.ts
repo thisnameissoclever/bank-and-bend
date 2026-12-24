@@ -27,3 +27,18 @@ export function notificationSnapshot(spots: readonly Spot[], day: string, weight
   }
   return result;
 }
+
+/** Compare both catalog versions using the current weights and accumulated delivery IDs. */
+export function notificationSnapshotPair(
+  beforeSpots: readonly Spot[],
+  beforeDay: string,
+  afterSpots: readonly Spot[],
+  afterDay: string,
+  weights: ScoreWeights,
+  seen?: NotificationSnapshot,
+): { before: NotificationSnapshot; after: NotificationSnapshot } {
+  const before = notificationSnapshot(beforeSpots, beforeDay, weights, seen);
+  const accumulated = Object.assign(Object.create(null), seen, before) as NotificationSnapshot;
+  const after = notificationSnapshot(afterSpots, afterDay, weights, accumulated);
+  return { before, after };
+}

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { decideFavoriteNotifications as favoriteEnvelope, decideNearbyNotifications as nearbyEnvelope } from '../lib/notification-decisions.ts';
-import { notificationSnapshot } from '../lib/notification-snapshot.ts';
+import { notificationSnapshot, notificationSnapshotPair } from '../lib/notification-snapshot.ts';
 import { WEIGHTS } from '../lib/model.ts';
 import type { Spot } from '../lib/model.ts';
 const decideFavoriteNotifications = (...args: Parameters<typeof favoriteEnvelope>) => favoriteEnvelope(...args)?.reasons ?? [];
@@ -68,18 +68,78 @@ test('nearby setting changes, weight baselines, and position alone are silent', 
 });
 
 
-test('snapshot uses one explicit day, retains delivery identities, and contains no private fields', () => {
- const sample = { id:'__proto__', scores:{bankQuantity:8,bankQuality:8,accessEase:8,seclusion:8,waterManageability:8,seasonalProspects:null,scenery:8,evidence:8}, scoreReasons:{}, sources:[], seasonality:{monthlyScores:[7,8,8,8,8,8,8,8,8,8,8,8],rationale:'profile',sourceIds:[],reviewedAt:'2026-01-01'}, accessAudit:{status:'supported',routeVerified:true}, availability:{active:true,reason:'private',checkedAt:'2026-01-01',sourceUrls:[]}, scheduledClosures:[{from:'2026-01-01',through:'2026-01-31',reason:'closed',checkedAt:'2026-01-01',sourceIds:[]}], waterQuality:{category:'bacteria',status:'caution',summary:'private',checkedAt:'2026-01-01'}, stocking:{events:[{date:'2025-12-01',status:'scheduled',species:' Trout ',quantity:9,sourceIds:[]}]}, lat:44, lng:-122 } as unknown as Spot;
- const jan = notificationSnapshot([sample],'2026-01-31',WEIGHTS);
- assert.equal(jan.__proto__.active,false); assert.equal(jan.__proto__.seasonalScore,7);
- const confirmed = {...sample,stocking:{...sample.stocking!,events:[{...sample.stocking!.events[0],status:'confirmed' as const}]}};
- const feb = notificationSnapshot([confirmed],'2026-02-01',WEIGHTS,jan);
- assert.equal(feb.__proto__.active,true); assert.equal(feb.__proto__.seasonalScore,8); assert.equal(feb.__proto__.stocking.length,1);
- const disappeared = notificationSnapshot([{...confirmed,stocking:{...confirmed.stocking,events:[]}}],'2026-02-01',WEIGHTS,feb);
- const returned = notificationSnapshot([confirmed],'2026-02-01',WEIGHTS,disappeared);
- assert.deepEqual(returned,disappeared);
- assert.equal(JSON.stringify(returned).includes('private'),false); assert.equal(JSON.stringify(returned).includes('-122'),false);
- assert.throws(()=>notificationSnapshot([sample],'2026-02-30',WEIGHTS));
+const snapshotSpot: Spot = {
+  id: '__proto__', name: 'Example', state: 'WA', waterType: 'lake', waterSpeed: ['still'],
+  region: 'Example', lat: 44, lng: -122, driveMinutes: null, species: ['trout'],
+  description: '', accessNotes: '', retentionNotes: '', seasonNotes: '', crowdNotes: '',
+  scores: { bankQuantity: 2, bankQuality: 8, accessEase: 8, seclusion: 8, waterManageability: 8, seasonalProspects: null, scenery: 8, evidence: 8 },
+  scoreReasons: { bankQuantity: '', bankQuality: '', accessEase: '', seclusion: '', waterManageability: '', seasonalProspects: '', scenery: '', evidence: '' },
+  sources: [], parking: null, fishing: null, visualVerification: { status: '', method: '', notes: '', sourceIds: [] },
+  walk: { minutes: null, description: '' }, currentStatus: { label: '', summary: '', checkedAt: '2026-01-01' },
+  history: { visited: false, notes: 'private' }, unknowns: [], researchLog: [],
+  seasonality: { monthlyScores: [7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8], rationale: 'profile', sourceIds: [], reviewedAt: '2026-01-01' },
+  accessAudit: { status: 'supported', checkedAt: '2026-01-01', summary: '', parkingVerified: true, fishingVerified: true, routeVerified: true, sourceIds: [], findings: [] },
+  availability: { active: true, reason: 'private', checkedAt: '2026-01-01', sourceUrls: [] },
+  scheduledClosures: [{ from: '2026-01-01', through: '2026-01-31', reason: 'closed', checkedAt: '2026-01-01', sourceIds: [] }],
+  waterQuality: { category: 'bacteria', status: 'caution', summary: 'private', checkedAt: '2026-01-01', nextReviewAt: '2026-02-01', nextReviewAction: '', sourceIds: [] },
+  stocking: { waterbody: 'Example', status: 'schedule-only', summary: '', limitation: '', checkedAt: '2026-01-01', nextReviewAt: '2026-02-01', sourceIds: [], events: [{ date: '2025-12-01', status: 'scheduled', species: ' Trout ', quantity: 9, size: null, sourceIds: [] }] },
+};
+
+test('snapshot uses an explicit day and preserves confirmed delivery identities', () => {
+  const jan = notificationSnapshot([snapshotSpot], '2026-01-31', WEIGHTS);
+  assert.equal(jan.__proto__.active, false);
+  assert.equal(jan.__proto__.seasonalScore, 7);
+  const confirmed: Spot = { ...snapshotSpot, stocking: { ...snapshotSpot.stocking!, events: [{ ...snapshotSpot.stocking!.events[0], status: 'confirmed' }] } };
+  const feb = notificationSnapshot([confirmed], '2026-02-01', WEIGHTS, jan);
+  assert.equal(feb.__proto__.active, true);
+  assert.equal(feb.__proto__.seasonalScore, 8);
+  assert.equal(feb.__proto__.stocking.length, 1);
+  const missing: Spot = { ...confirmed, stocking: { ...confirmed.stocking!, events: [] } };
+  const disappeared = notificationSnapshot([missing], '2026-02-01', WEIGHTS, feb);
+  const returned = notificationSnapshot([confirmed], '2026-02-01', WEIGHTS, disappeared);
+  assert.deepEqual(returned, disappeared);
+  const readded = notificationSnapshotPair([], '2026-02-01', [confirmed], '2026-02-01', WEIGHTS, feb);
+  assert.deepEqual(readded.after.__proto__.stocking, feb.__proto__.stocking);
+  assert.equal(JSON.stringify(returned).includes('private'), false);
+  assert.equal(JSON.stringify(returned).includes('-122'), false);
+  assert.throws(() => notificationSnapshot([snapshotSpot], '2026-02-30', WEIGHTS));
+});
+
+test('pair uses current weights on both sides and detects a real change', () => {
+  const bankWeights = { ...WEIGHTS, bankQuantity: 100, scenery: 0 };
+  const sceneryWeights = { ...WEIGHTS, bankQuantity: 0, scenery: 100 };
+  const baseline = notificationSnapshot([snapshotSpot], '2026-02-01', bankWeights);
+  const pair = notificationSnapshotPair([snapshotSpot], '2026-02-01', [snapshotSpot], '2026-02-01', sceneryWeights, baseline);
+  assert.ok(baseline.__proto__.overallScore! < 8);
+  assert.ok(pair.after.__proto__.overallScore! >= 8);
+  assert.equal(nearbyEnvelope(run(nearby, pair.before), run(nearby, pair.after), () => 1), null);
+  const changed: Spot = { ...snapshotSpot, scores: { ...snapshotSpot.scores, scenery: 10 } };
+  const low: Spot = { ...snapshotSpot, scores: { ...snapshotSpot.scores, scenery: 2 } };
+  const crossing = notificationSnapshotPair([low], '2026-02-01', [changed], '2026-02-01', sceneryWeights);
+  assert.deepEqual(nearbyEnvelope(run(nearby, crossing.before), run(nearby, crossing.after), () => 1), { spotIds: ['__proto__'], reasons: [{ type: 'goodSpot', spotIds: ['__proto__'] }] });
+});
+
+test('metadata updates and duplicate deliveries are silent; advisory status changes notify', () => {
+  const event = { ...snapshotSpot.stocking!.events[0], status: 'confirmed' as const };
+  const original: Spot = { ...snapshotSpot, stocking: { ...snapshotSpot.stocking!, events: [event] } };
+  const updated: Spot = { ...original, waterQuality: { ...original.waterQuality!, summary: 'new summary', checkedAt: '2026-02-02' }, stocking: { ...original.stocking!, events: [{ ...event, quantity: 50 }, event] } };
+  const pair = notificationSnapshotPair([original], '2026-02-01', [updated], '2026-02-02', WEIGHTS);
+  const account = { accountId: 'account', favoriteIds: ['__proto__'] };
+  assert.equal(favoriteEnvelope(run(account, pair.before), run(account, pair.after)), null);
+  const active: Spot = { ...updated, waterQuality: { ...updated.waterQuality!, status: 'active' } };
+  const status = notificationSnapshotPair([updated], '2026-02-02', [active], '2026-02-02', WEIGHTS);
+  assert.deepEqual(favoriteEnvelope(run(account, status.before), run(account, status.after)), { spotIds: ['__proto__'], reasons: [{ type: 'advisory', spotIds: ['__proto__'] }] });
+  const noWater: Spot = { ...original, waterQuality: undefined, currentStatus: { ...original.currentStatus, summary: 'High water' } };
+  const highWater = notificationSnapshotPair([noWater], '2026-02-01', [noWater], '2026-02-02', WEIGHTS);
+  assert.equal(favoriteEnvelope(run(account, highWater.before), run(account, highWater.after)), null);
+});
+
+test('signed-out or disabled favorite settings do not suppress nearby stocking', () => {
+  const before = run(nearby, { a: spot() });
+  const after = run(nearby, { a: spot({ stocking: [delivery('new')] }) });
+  const expected = { spotIds: ['a'], reasons: [{ type: 'stocked', spotIds: ['a'] }] };
+  assert.deepEqual(nearbyEnvelope(before, after, () => 1, { accountId: null, favoriteIds: ['a'] }), expected);
+  assert.deepEqual(nearbyEnvelope(before, after, () => 1, { accountId: 'account', favoriteIds: ['a'], enabled: false }), expected);
 });
 
 test('envelopes combine reasons and skip distance for non-candidates',()=>{
