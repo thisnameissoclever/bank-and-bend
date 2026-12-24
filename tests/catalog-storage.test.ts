@@ -14,6 +14,19 @@ const later = createCatalogFiles({spots: [spot], availabilityRecords: {}, availa
 const latest = createCatalogFiles({spots: [spot], availabilityRecords: {}, availabilityRevision: 2, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-03'} as CatalogInput);
 const response = (files: typeof seed) => new Response(files.list.body, {status: 200, headers: {etag: `"${files.list.tag}"`}});
 
+test('clean 304 performs no writes with an absent or present row', async () => {
+ for (const present of [false, true]) {
+  const db = new DatabaseSync(':memory:'); let writes = 0;
+  const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => {writes++; return db.prepare(sql).run(...params);}, getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+  await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+  if (present) await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(seed));
+  const cache = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => new Response(null, {status: 304})});
+  writes = 0; await cache.refresh();
+  assert.equal(cache.status, 'unchanged'); assert.equal(writes, 0);
+  db.close();
+ }
+});
+
 test('separate cache readers adopt the winner and refresh from its generation', async () => {
  const db = new DatabaseSync(':memory:');
  const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
@@ -55,7 +68,31 @@ test('a corrupt competing snapshot cannot replace the in-memory snapshot', async
  await cache.refresh();
  assert.equal(cache.status, 'storage-error');
  assert.equal(cache.snapshot.files.list.tag, seed.list.tag);
+ await cache.refresh();
+ assert.equal(cache.status, 'updated');
+ const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+ assert.equal(JSON.parse(row!.body).list.tag, later.list.tag);
  db.close();
+});
+
+test('vanished and older competing rows are repaired without regressing the cache', async () => {
+ for (const replacement of [null, JSON.stringify(seed)]) {
+  const db = new DatabaseSync(':memory:');
+  const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+  await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+  await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(later));
+  const cache = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => new Response(null, {status: 304})});
+  if (replacement === null) await database.runAsync('DELETE FROM catalog_snapshot WHERE id = 1');
+  else await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', replacement);
+  await cache.refresh();
+  assert.equal(cache.status, 'storage-error');
+  assert.equal(cache.snapshot.list.availabilityRevision, 1);
+  await cache.refresh();
+  assert.equal(cache.status, 'unchanged');
+  const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+  assert.equal(JSON.parse(row!.body).list.tag, later.list.tag);
+  db.close();
+ }
 });
 
 test('SQLite stores one snapshot and repairs malformed JSON on a successful 304', async () => {
@@ -78,7 +115,7 @@ test('SQLite stores one snapshot and repairs malformed JSON on a successful 304'
 });
 
 test('disk read failure keeps the seed usable', async () => {
- const database: CatalogDatabase = {execAsync: async () => {throw new Error('disk');}, runAsync: async () => {}, getFirstAsync: async () => null};
+ const database: CatalogDatabase = {execAsync: async () => {throw new Error('disk');}, runAsync: async () => ({changes: 0}), getFirstAsync: async () => null};
  const cache = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => {throw new Error('offline');}});
  assert.equal(cache.snapshot.spots[0].id, spot.id);
  assert.equal(cache.status, 'storage-error');

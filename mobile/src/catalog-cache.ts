@@ -4,7 +4,7 @@ import type {CatalogFiles, CatalogList} from '@bank-and-bend/core/catalog';
 export type Hash = (body: string) => string | Promise<string>;
 type Snapshot = {files: CatalogFiles; list: CatalogList; spots: Awaited<ReturnType<typeof reconstructCatalog>>['spots']; effectiveSpots: Awaited<ReturnType<typeof reconstructCatalog>>['effectiveSpots']};
 type SaveConflict = {winner: string | null; accept: () => void};
-export type Options = {seed: CatalogFiles; saved?: CatalogFiles | null; hash: Hash; fetch: typeof fetch; save: (files: CatalogFiles) => Promise<void | SaveConflict>; syncOnUnchanged?: boolean; timeoutMs?: number; concurrency?: number; initialStorageError?: unknown; repair?: boolean};
+export type Options = {seed: CatalogFiles; saved?: CatalogFiles | null; hash: Hash; fetch: typeof fetch; save: (files: CatalogFiles) => Promise<void | SaveConflict>; checkStorage?: () => Promise<void | SaveConflict>; timeoutMs?: number; concurrency?: number; initialStorageError?: unknown; repair?: boolean};
 const base = 'https://bankandbend.com/api/catalog/v1';
 const tagPattern = /^[a-f0-9]{64}$/;
 
@@ -83,9 +83,9 @@ export async function createCatalogCache(options: Options) {
     const candidate = await Promise.race([work(), timeout]);
     if (timer) clearTimeout(timer);
     const changed = candidate !== current;
-    if (changed || repair || options.syncOnUnchanged) {
+    if (changed || repair || options.checkStorage) {
      let conflict: void | SaveConflict;
-     try { conflict = await options.save(candidate.files); }
+     try { conflict = changed || repair ? await options.save(candidate.files) : await options.checkStorage?.(); }
      catch (error) { current = candidate; repair = true; status = 'storage-error'; lastError = error; return current; }
      if (conflict) {
       try {
@@ -94,7 +94,7 @@ export async function createCatalogCache(options: Options) {
        if (winner.list.availabilityRevision < current.list.availabilityRevision) throw new Error('Stored catalog availability revision regressed');
        const changedOnDisk = winner.files.list.tag !== current.files.list.tag;
        conflict.accept(); current = winner; repair = false; status = changedOnDisk ? 'updated' : 'unchanged'; return current;
-      } catch (error) { repair = true; status = 'storage-error'; lastError = error; return current; }
+      } catch (error) { conflict.accept(); repair = true; status = 'storage-error'; lastError = error; return current; }
      }
      current = candidate; repair = false;
     }
