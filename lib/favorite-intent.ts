@@ -91,7 +91,6 @@ export function completeFavoriteCallback():string|null {
 }
 export async function takeFavoriteIntent(owner:string):Promise<string|null> {
  const intent=read();
- if (intent?.stage === 'ready' && intent.owner !== owner) { localStorage.removeItem(KEY); return null; }
  return intent?.stage === 'ready' && intent.owner === owner ? intent.spotId : null;
 }
 export function finishFavoriteIntent(owner:string, spotId:string):void {

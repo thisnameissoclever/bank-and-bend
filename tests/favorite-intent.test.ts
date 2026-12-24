@@ -70,6 +70,8 @@ test('guest, recovery, unrelated sign-in, account changes, and deletion cannot t
  assert.equal(await takeFavoriteIntent('account-a'),null);
  confirmFavoritePassword(nonce,'account-a');
  assert.equal(await takeFavoriteIntent('account-b'),null);
+ assert.equal(await takeFavoriteIntent('account-a'),'river');
+ finishFavoriteIntent('account-a','river');
  assert.equal(await takeFavoriteIntent('account-a'),null);
  nonce=begin();
  confirmFavoritePassword(nonce,'account-a');
