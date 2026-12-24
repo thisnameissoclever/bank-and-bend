@@ -16,14 +16,16 @@ export async function GET(request:Request){
    const {data,error}=await client.auth.exchangeCodeForSession(code);
    const redirectType=(data as typeof data & {redirectType?:string|null}).redirectType;
    if(!error){
-    const response=NextResponse.redirect(new URL(redirectType==='recovery'?'/auth/sign-in?recovery=1':'/auth/complete',url.origin),{headers:{'Cache-Control':'private, no-store'}});
     try{
-     response.cookies.delete(FAVORITE_PROOF_COOKIE);
-     if(redirectType!=='recovery'&&verifier&&data.user?.id){
-      response.cookies.set(FAVORITE_PROOF_COOKIE,JSON.stringify({digest:await verifierDigest(verifier),owner:data.user.id,expires:Date.now()+60000}),{httpOnly:false,secure:url.protocol==='https:',sameSite:'lax',path:'/',maxAge:60});
+     if(redirectType!=='recovery'&&verifier&&verifier.length<=2048&&data.user?.id&&data.user.id.length<=256){
+      const digest=await verifierDigest(verifier),reference=crypto.randomUUID();
+      const destination=new URL('/auth/complete',url.origin);destination.hash=reference;
+      const response=NextResponse.redirect(destination,{headers:{'Cache-Control':'private, no-store'}});
+      response.cookies.set(FAVORITE_PROOF_COOKIE+digest,JSON.stringify({digest,reference,owner:data.user.id,expires:Date.now()+60000}),{httpOnly:false,secure:url.protocol==='https:',sameSite:'lax',path:'/',maxAge:60});
+      return response;
      }
     }catch{}
-    return response;
+    return NextResponse.redirect(new URL(redirectType==='recovery'?'/auth/sign-in?recovery=1':'/auth/complete',url.origin),{headers:{'Cache-Control':'private, no-store'}});
    }
   }catch{}
  }

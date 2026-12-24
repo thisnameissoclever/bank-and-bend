@@ -11,9 +11,9 @@ test('callback redirects verified recovery exchanges to password reset',async()=
  let failed=false;
  let brokenCookie=false;
  let brokenProof=false;
- let brokenDelete=false;
+ let brokenSet=false;
  const mocks:Record<string,unknown>={
-  'next/server':{NextResponse:{redirect:(url:URL,options:{headers:HeadersInit})=>Object.assign(new Response(null,{status:307,headers:{...options.headers as Record<string,string>,location:url.href}}),{cookies:{delete:()=>{if(brokenDelete)throw new Error('cookie deletion');},set:()=>{}}})}},
+  'next/server':{NextResponse:{redirect:(url:URL,options:{headers:HeadersInit})=>Object.assign(new Response(null,{status:307,headers:{...options.headers as Record<string,string>,location:url.href}}),{cookies:{set:()=>{if(brokenSet)throw new Error('cookie write');}}})}},
   '../../../lib/auth/server':{getAuth:async()=>({auth:{exchangeCodeForSession:async()=>({data:{redirectType,user:{id:'verified'}},error:failed?new Error('invalid'):null})}})},
   '../../../lib/auth/configuration':{authConfiguration:()=>({url:'https://project.supabase.co'})},
   '../../../lib/favorite-intent':{FAVORITE_PROOF_COOKIE:'favorite-proof',verifierCookieName:()=> 'verifier',cookieValue:()=>{if(brokenCookie)throw new Error('cookie');return 'verifier';},verifierDigest:async()=>{if(brokenProof)throw new Error('proof');return 'digest';}},
@@ -26,7 +26,7 @@ test('callback redirects verified recovery exchanges to password reset',async()=
  const request=(query:string)=>new Request('https://site.test/auth/callback?'+query);
  assert.equal((await route.GET(request('code=test'))).headers.get('location'),'https://site.test/auth/sign-in?recovery=1');
  redirectType=null;
- assert.equal((await route.GET(request('code=test&recovery=1'))).headers.get('location'),'https://site.test/auth/complete');
+ assert.match((await route.GET(request('code=test&recovery=1'))).headers.get('location')??'',/^https:\/\/site\.test\/auth\/complete#/);
  brokenCookie=true;
  assert.equal((await route.GET(request('code=test'))).headers.get('location'),'https://site.test/auth/complete');
  redirectType='recovery';
@@ -36,7 +36,7 @@ test('callback redirects verified recovery exchanges to password reset',async()=
  redirectType=null;
  assert.equal((await route.GET(request('code=test'))).headers.get('location'),'https://site.test/auth/complete');
  brokenProof=false;
- brokenDelete=true;
+ brokenSet=true;
  assert.equal((await route.GET(request('code=test'))).headers.get('location'),'https://site.test/auth/complete');
  failed=true;
  assert.equal((await route.GET(request('code=test'))).headers.get('location'),'https://site.test/auth/sign-in?error=oauth');

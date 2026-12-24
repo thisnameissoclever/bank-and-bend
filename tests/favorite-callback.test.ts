@@ -25,10 +25,13 @@ function callback(result:ExchangeResult){
 test('the callback issues a verifier-bound proof only for a successful non-recovery exchange',async()=>{
  const value='base64-verifier', request=new Request('https://bank.test/auth/callback?code=one',{headers:{cookie:`sb-project-auth-token-code-verifier=${value}`}});
  const success=callback({data:{user:{id:'account-a'},redirectType:null},error:null});
- assert.equal((await success.get(request)).url,'https://bank.test/auth/complete');
+ const redirect=new URL((await success.get(request)).url);
+ assert.equal(redirect.origin+redirect.pathname,'https://bank.test/auth/complete');
  assert.equal(success.set.length,1);
  const proof=JSON.parse(success.set[0].value);
  assert.equal(proof.digest,await verifierDigest(value));
+ assert.equal(success.set[0].name,FAVORITE_PROOF_COOKIE+proof.digest);
+ assert.equal(redirect.hash.slice(1),proof.reference);
  assert.equal(proof.owner,'account-a');
  assert.ok(proof.expires>Date.now());
  const recovery=callback({data:{user:{id:'account-a'},redirectType:'recovery'},error:null});

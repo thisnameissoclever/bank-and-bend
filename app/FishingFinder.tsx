@@ -9,7 +9,7 @@ import {DIRECT_MILES_PER_MINUTE} from '../lib/travel';
 import {usePanelLayout} from './PanelResize';
 import FavoriteButton from './FavoriteButton';
 import FavoritePrompt from './FavoritePrompt';
-import {startFavoriteSignIn,takeFavoriteIntent,finishFavoriteIntent} from '../lib/favorite-intent';
+import {startFavoriteSignIn,takeFavoriteIntents,finishFavoriteIntent} from '../lib/favorite-intent';
 import useScoringSettings from './useScoringSettings';
 import ScoringSettingsPanel from './ScoringSettingsPanel';
 import {SCORE_DEFINITIONS} from '../lib/score-definitions';
@@ -148,10 +148,10 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
      try{if(!locks)database=window.indexedDB}catch{}
      const legacy=await claimFavoriteMigration(localStorage,owner,spots,locks,database);
      if(invalidSession.current||account.current!==owner)return;
-     const intent=await takeFavoriteIntent(owner);
+     const intents=await takeFavoriteIntents(owner);
      if(invalidSession.current||account.current!==owner)return;
-     const validIntent=intent&&spots.some(spot=>spot.id===intent)?intent:null;
-     const pending=[...new Set([...legacy,...(validIntent?[validIntent]:[])])];
+     const validIntents=intents.filter(id=>spots.some(spot=>spot.id===id));
+     const pending=[...new Set([...legacy,...validIntents])];
      for(const id of pending){
       if(signal.aborted)throw new Error('Favorite sync timed out.');
       if(favoriteWrites.current.has(id))continue;
@@ -161,7 +161,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
       if(!result.saved){favoriteSyncFailed=true;continue}
       if(legacy.includes(id))await finishFavoriteMigration(localStorage,owner,id,locks,database);
       if(invalidSession.current||account.current!==owner)return;
-      if(validIntent===id)finishFavoriteIntent(owner,id);
+      if(validIntents.includes(id))finishFavoriteIntent(owner,id);
      }
     });
    }catch{favoriteSyncFailed=true}
