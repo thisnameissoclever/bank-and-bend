@@ -35,7 +35,6 @@ export default function PersonalWeights({account}:{account:string}) {
  <button ref={saveButton} id="save-weights" aria-describedby={status==='failed'?'weights-save-error':undefined} className="account-primary" type="submit" data-reserved-label="Save weights" data-saved={status==='saved'||undefined} disabled={busy||!!invalid||!!zero||(!dirty&&status!=='conflict')||status==='account'}><span>{busy?'Saving…':status==='failed'?'Try again':status==='saved'?'Saved':'Save weights'}</span></button></div>
  {status==='failed'&&<p id="weights-save-error" className="account-error weight-save-error" role="alert">Couldn’t save your weights.</p>}
  {invalid&&<p id="weights-error" className="account-error" role="alert">Enter a whole number from 0 to 100 for {SCORE_LABELS[invalid]}.</p>}{!invalid&&zero&&<p className="account-error" role="alert">Set at least one weight above 0.</p>}
- {status==='failed'&&<p className="account-error" role="alert">Couldn’t save your weights.</p>}
  {status==='conflict'&&<div role="alert"><p className="account-error">Your preferences changed elsewhere. Your edits are still here.</p><button type="button" onClick={()=>{if(conflict){setSnapshot(conflict);setValues(fields(conflict.weights));setReset(false);setConflict(null);setStatus('ready');}}}>Load saved weights</button></div>}
  <p className="weights-status" role="status">{busy?'Saving weights.':status==='saved'?'Weights saved.':''}</p>
  </form>}</section>;
