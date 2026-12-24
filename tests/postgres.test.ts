@@ -15,7 +15,6 @@ import {safeReturnPath} from '../lib/auth/return-path.ts';
 import {createAccountProfileStore} from '../lib/account-profile.ts';
 
 import {publicSpot} from '../lib/public-research.ts';
-import type {Spot} from '../lib/model.ts';
 import {createCatalogVersions} from '../lib/catalog-server.ts';
 import {catalogResponse} from '../lib/catalog-http.ts';
 import {sha256} from '../lib/catalog-files.ts';
