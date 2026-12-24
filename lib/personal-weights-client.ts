@@ -4,8 +4,15 @@ import {FIT_KEYS} from './model.ts';
 export type WeightSnapshot = {weights: ScoreWeights; defaults: ScoreWeights; custom: boolean; version: string | null};
 export class AccountChanged extends Error {}
 export function equalWeights(a: ScoreWeights, b: ScoreWeights) { return FIT_KEYS.every(key => a[key] === b[key]); }
+const temporary = (response:Response) => [500,502,503,504].includes(response.status) && !response.headers.has('Retry-After');
 export async function readWeights(account: string): Promise<WeightSnapshot> {
- const response = await fetch('/api/me', {cache:'no-store'});
+ let response:Response;
+ try { response=await fetch('/api/me', {cache:'no-store'}); }
+ catch { response=await fetch('/api/me', {cache:'no-store'}); return parseWeights(response,account); }
+ if (temporary(response)) response=await fetch('/api/me', {cache:'no-store'});
+ return parseWeights(response,account);
+}
+async function parseWeights(response:Response, account:string):Promise<WeightSnapshot> {
  if (response.status === 401 || response.status === 412 || (response.ok && response.headers.get('X-Confirmed-Account') !== account)) throw new AccountChanged();
  if (!response.ok) throw new Error('read');
  const data = await response.json();
@@ -33,13 +40,13 @@ export async function saveWeights(account: string, initial: WeightSnapshot, weig
   try {
    const snapshot = await readWeights(account);
    if (matches(snapshot)) return {kind:'saved', snapshot};
+   if (!unchanged(snapshot)) return {kind:'conflict', snapshot};
    if (snapshot.version !== expected || response?.status === 409) {
-    if (!unchanged(snapshot)) return {kind:'conflict', snapshot};
-    if (response?.status === 409) { expected=snapshot.version; continue; }
+    if (response?.status === 409 && !response.headers.has('Retry-After')) { expected=snapshot.version; continue; }
     return {kind:'conflict', snapshot};
    }
    if (response?.ok) return {kind:'conflict', snapshot};
-   if (response && !response.ok) return {kind:'failed'};
+   if (response && !response.ok && !temporary(response)) return {kind:'failed'};
   } catch (error) { return error instanceof AccountChanged ? {kind:'account'} : {kind:'failed'}; }
  }
  return {kind:'failed'};
