@@ -1,5 +1,5 @@
 'use client';
-import {PreferenceOutbox,personalStorage,ACCOUNT_DELETED_EVENT,ACCOUNT_DELETED_CHANNEL,postPersonal,personalWriteState,recoverLegacyPreferences,visiblePreferences,supersedeDevicePreferences,saveDevicePreferences} from '../lib/personal-session';
+import {PreferenceOutbox,personalStorage,receiveAccountDeletion,preferenceLocks,preferenceSyncError,ACCOUNT_DELETED_EVENT,ACCOUNT_DELETED_CHANNEL,postPersonal,personalWriteState,recoverLegacyPreferences,visiblePreferences,supersedeDevicePreferences,saveDevicePreferences} from '../lib/personal-session';
 import {useState,useEffect,useRef,useMemo,useLayoutEffect,useCallback} from 'react';
 import {Fish,Link as LinkIcon,Settings2,MapPin,SlidersHorizontal,Search,ChevronDown,ChevronUp,ChevronLeft,ChevronRight,X,Car,Footprints,Check,Heart,ArrowUpRight,ParkingCircle,Navigation,Layers,LocateFixed,Expand,BookOpen,Download,Cloud,CloudOff,RefreshCw,ShieldCheck,Info,Menu,Waves,Trees,NotebookPen,ArrowDownWideNarrow,CheckCircle2,ExternalLink,Map as MapIcon} from 'lucide-react';
 import FishingMap from './FishingMap';
@@ -181,7 +181,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
   const focus=()=>{if(document.visibilityState==='visible')void refresh()};
   const hide=()=>{void flush()};
   const interval=setInterval(focus,300000);
-  const deleted=(owner:unknown)=>{if(typeof owner!=='string')return;deletedAccounts.current.add(owner);if(owner===account.current)invalidateSession()};
+  const deleted=(owner:unknown)=>{if(receiveAccountDeletion(personalStorage(),deletedAccounts.current,owner,account.current))invalidateSession()};
   const storageChanged=(event:StorageEvent)=>{if(event.key===ACCOUNT_DELETED_EVENT&&event.newValue)deleted(event.newValue)};
   let channel:BroadcastChannel|null=null;try{channel=new BroadcastChannel(ACCOUNT_DELETED_CHANNEL);channel.onmessage=event=>deleted(event.data)}catch{}
   window.addEventListener('storage',storageChanged);
@@ -192,8 +192,8 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  async function flush(){
   if(invalidSession.current||!authenticated.current||!account.current||saving.current||!outbox.current)return;
   const owner=account.current, queue=outbox.current;saving.current=true;setSync('Saving');
-  try{await queue.flush(async patch=>{if(invalidSession.current||account.current!==owner)throw new Error('Account changed. Reloading.');const r=await postPersonal(owner,{kind:'preferences',patch},checkWrite,true);if(!r.ok)throw new Error('Filters are saved on this device. Cloud sync needs a retry.')},navigator.locks);if(mounted.current){setSync('Synced');setSyncError('')}}
-  catch(e){if(mounted.current&&!invalidSession.current){setSync('Device only');setSyncError(e instanceof Error?e.message:'Sync unavailable')}}
+  try{await queue.flush(async patch=>{if(invalidSession.current||account.current!==owner)throw new Error('Account changed. Reloading.');const r=await postPersonal(owner,{kind:'preferences',patch},checkWrite,true);if(!r.ok)throw new Error('Filters are saved on this device. Cloud sync needs a retry.')},preferenceLocks(navigator));if(mounted.current){setSync('Synced');setSyncError('')}}
+  catch(e){if(mounted.current&&!invalidSession.current){setSync('Device only');setSyncError(preferenceSyncError(queue,e))}}
   finally{saving.current=false;if(Object.keys(queue.patch()).length&&mounted.current&&!invalidSession.current&&authenticated.current&&account.current===owner){timer.current=setTimeout(()=>void flush(),1000)}}
  }
  function changePrefs(patch:Partial<Preferences>){

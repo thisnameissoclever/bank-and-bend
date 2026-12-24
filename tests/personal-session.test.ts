@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {PreferenceOutbox, clearDeletedAccountPending, pendingGenerationPrefix, pendingOutboxPrefix, pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
+import {PreferenceOutbox, clearDeletedAccountPending, receiveAccountDeletion, preferenceLocks, preferenceSyncError, pendingGenerationPrefix, pendingOutboxPrefix, pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
 
 test('personal writes bind every operation to the captured identity', async () => {
  const original = globalThis.fetch;
@@ -131,4 +131,37 @@ test('malformed legacy pending data does not prevent newer edits from syncing', 
  const queue=new PreferenceOutbox(store,'A');queue.add({sort:'drive'});
  let sent:Record<string,unknown>={};await queue.flush(async patch=>{sent=patch});
  assert.deepEqual(sent,{sort:'drive'});assert.equal(store.getItem(legacyKey),'{invalid');
+});
+
+
+test('deletion event clears a queue recreated by a delayed account response', () => {
+ const store=storage(), deleted=new Set<string>();
+ const other=new PreferenceOutbox(store,'B');other.add({sort:'drive'});
+ clearDeletedAccountPending(store,'A');
+ const stale=new PreferenceOutbox(store,'A');stale.add({sort:'name'});
+ assert.equal(receiveAccountDeletion(store,deleted,'A','A'),true);
+ assert.equal(stale.add({sort:'overall'}),false);
+ assert.equal([...store.data.keys()].some(key=>key.startsWith(pendingOutboxPrefix('A'))||key.startsWith(pendingGenerationPrefix('A'))),false);
+ assert.deepEqual(other.patch(),{sort:'drive'});
+ assert.equal(receiveAccountDeletion(store,deleted,'C',undefined),false);
+ assert.equal(deleted.has('C'),true);
+ assert.deepEqual(other.patch(),{sort:'drive'});
+});
+
+test('failed sends identify changes held only in memory', async () => {
+ const store=storage();
+ const limited={...store,setItem(key:string,value:string){if(key.startsWith(pendingOutboxPrefix('A')))throw new Error('quota');store.setItem(key,value)}};
+ const queue=new PreferenceOutbox(limited,'A');queue.add({sort:'name'});
+ const networkError=new Error('Network unavailable');
+ await assert.rejects(queue.flush(async()=>{throw networkError}));
+ assert.equal(queue.hasUnsavedMemory(),true);
+ assert.equal(preferenceSyncError(queue,networkError),'Changes are only in this tab. Keep it open until they sync.');
+ await queue.flush(async()=>{});assert.equal(queue.hasUnsavedMemory(),false);
+ const persisted=new PreferenceOutbox(store,'B');persisted.add({sort:'drive'});
+ assert.equal(preferenceSyncError(persisted,networkError),'Network unavailable');
+});
+
+test('inaccessible Web Locks falls back without throwing', () => {
+ const blocked={get locks():LockManager {throw new Error('denied')}};
+ assert.equal(preferenceLocks(blocked),undefined);
 });

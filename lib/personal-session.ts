@@ -103,6 +103,31 @@ export function clearDeletedAccountPending(storage: OutboxStorage, owner: string
  storage.removeItem(pendingPreferencesKey(owner));
 }
 
+export function receiveAccountDeletion(storage: OutboxStorage, deletedAccounts: Set<string>, owner: unknown, current: string | null | undefined) {
+ if (typeof owner !== 'string') return false;
+ deletedAccounts.add(owner);
+ if (owner !== current) return false;
+ try {
+  clearDeletedAccountPending(storage, owner);
+ } catch {
+  // Session invalidation must still proceed if storage is unavailable.
+ }
+ return true;
+}
+
+export function preferenceLocks(navigator: Pick<Navigator, 'locks'>): Pick<LockManager, 'request'> | undefined {
+ try {
+  return navigator.locks;
+ } catch {
+  return undefined;
+ }
+}
+
+export function preferenceSyncError(queue: PreferenceOutbox, error: unknown) {
+ if (queue.hasUnsavedMemory()) return 'Changes are only in this tab. Keep it open until they sync.';
+ return error instanceof Error ? error.message : 'Sync unavailable';
+}
+
 export function signalAccountDeleted(storage: OutboxStorage, owner: string) {
  try {
   storage.setItem(ACCOUNT_DELETED_EVENT, owner);
@@ -211,6 +236,10 @@ export class PreferenceOutbox {
   const legacyKey = pendingPreferencesKey(this.owner);
   return [...entries, ...this.memory].sort((a, b) =>
    a.key === legacyKey ? -1 : b.key === legacyKey ? 1 : a.key.localeCompare(b.key));
+ }
+
+ hasUnsavedMemory() {
+  return this.memory.length > 0;
  }
 
  patch() {
