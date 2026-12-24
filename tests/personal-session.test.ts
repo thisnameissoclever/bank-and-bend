@@ -211,11 +211,16 @@ test('recovery callback runs once even if the legacy key cannot be removed', () 
  recoverLegacyPreferences(noRemove,patch=>recovered.push(patch));
  assert.deepEqual(recovered,[{sort:'drive'}]);
  assert.equal(store.getItem('bank-bend-pending-v1'),JSON.stringify({sort:'drive'}));
- const blocked={...store,setItem(){throw new Error('full')}};
- const newStore=storage({'bank-bend-pending-v1':JSON.stringify({sort:'name'})});
- const noSave={...newStore,setItem:blocked.setItem};
- assert.throws(()=>recoverLegacyPreferences(noSave,patch=>recovered.push(patch)));
- assert.equal(recovered.length,1);
+});
+
+test('failed device storage leaves the legacy queue intact without reporting recovery', () => {
+ const raw=JSON.stringify({sort:'name'});
+ const store=storage({'bank-bend-pending-v1':raw});
+ const noSave={...store,setItem(){throw new Error('full')}};
+ const recovered:Record<string,unknown>[]=[];
+ assert.throws(()=>recoverLegacyPreferences(noSave,patch=>recovered.push(patch)),/full/);
+ assert.deepEqual(recovered,[]);
+ assert.equal(store.getItem('bank-bend-pending-v1'),raw);
 });
 
 
