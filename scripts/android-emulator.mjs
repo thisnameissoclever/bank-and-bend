@@ -118,6 +118,7 @@ export async function holdEmulator({ id, root, env = process.env, withHeavyRunSl
       await guardCall(guardLaunchOwnership, 'start', paths.checkout, env, freeProbe);
       let started = false;
       let interrupted = false;
+      let lastProbeError = null;
       const interrupt = () => { interrupted = true; };
       process.on('SIGINT', interrupt);
       process.on('SIGTERM', interrupt);
@@ -127,21 +128,43 @@ export async function holdEmulator({ id, root, env = process.env, withHeavyRunSl
         fs.writeFileSync(paths.start, JSON.stringify(record), { flag: 'wx' });
         started = true;
         log(`Emulator reservation active: ${id}`);
-        while (!interrupted && now() < record.deadline) {
-          try {
-            if (fs.lstatSync(`${paths.stop}-${record.nonce}`).isFile()) break;
-          } catch (error) {
-            if (error.code !== 'ENOENT') throw error;
+        let stopRequested = false;
+        let shutdownNoticeLogged = false;
+        while (now() < record.deadline) {
+          if (interrupted) stopRequested = true;
+          if (!stopRequested) {
+            try {
+              if (fs.lstatSync(`${paths.stop}-${record.nonce}`).isFile()) stopRequested = true;
+            } catch (error) {
+              if (error.code !== 'ENOENT') throw error;
+            }
           }
-          await sleep(1500);
+          if (stopRequested) {
+            let reality;
+            try {
+              reality = await probe({ env });
+              lastProbeError = null;
+            } catch (error) {
+              lastProbeError = error;
+            }
+            const emulator = reality?.emulator;
+            if (emulator && !emulator.running && !emulator.indeterminate) break;
+            if (!shutdownNoticeLogged) {
+              log(`Stop requested. Shut down the emulator; the reservation remains active until shutdown is confirmed or the hold deadline arrives.${lastProbeError ? ` State check failed: ${lastProbeError.message}` : ''}`);
+              shutdownNoticeLogged = true;
+            }
+          }
+          const remaining = record.deadline - now();
+          if (remaining > 0) await sleep(Math.min(1500, remaining));
         }
+        if (lastProbeError && now() >= record.deadline) throw new Error(`Emulator state could not be verified before the hold deadline: ${lastProbeError.message}`, { cause: lastProbeError });
       } finally {
         process.removeListener('SIGINT', interrupt);
         process.removeListener('SIGTERM', interrupt);
         try {
           await guardCall(guardLaunchOwnership, 'release', paths.checkout, env, probe);
         } catch (error) {
-          throw new Error(`Emulator ownership remains held: ${error.message} Shut down the emulator, then run the release command from this same session and checkout.`, { cause: error });
+          throw new Error(`Emulator ownership remains held: ${error.message}${lastProbeError ? ` Last state check failed: ${lastProbeError.message}.` : ''} Shut down the emulator, then run the release command from this same session and checkout.`, { cause: error });
         } finally {
           if (started) fs.writeFileSync(paths.done, 'finished\n', { flag: 'wx' });
         }

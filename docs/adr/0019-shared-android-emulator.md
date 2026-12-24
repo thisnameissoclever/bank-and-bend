@@ -23,7 +23,7 @@ Use a trusted local checkout of `STFUAI-Podcasts-Mobile` beside the main Bank & 
 3. Open the emulator through the device panel. Keep the holder running throughout testing. Allow time for shutdown within the 22-minute reservation.
 4. Restore any settings you changed and shut down the emulator. Run `npm run devices -- stop phone-01`, wait for the holder to exit, and confirm with `npm run devices` that the emulator is off and unclaimed.
 
-If the holder exits while the emulator is still running, the registry retains the claim. After confirming shutdown, run `npm run devices -- release` from the original session and worktree. If the owner or device state is uncertain, leave the claim intact and check with the holder.
+An early stop request keeps the queue slot until the emulator is off or the 22-minute limit expires. At the limit the queue slot expires even if the device is still running. The registry retains the device claim if it cannot confirm shutdown. After confirming shutdown, run `npm run devices -- release` from the original session and worktree to clear a remaining claim. If the owner or device state is uncertain, leave the claim intact and check with the holder.
 
 ## Verify interoperability
 

@@ -123,15 +123,95 @@ test('a refused ownership claim never writes a start marker', async (t) => {
   assert.equal(events.includes('release'), false);
 });
 
-test('a running emulator prevents release and keeps the ownership claim', async (t) => {
-  const root = await fixture(t);
-  const events = [];
-  const guard = fakeGuard(events, { release: async () => { throw new Error('shutdown has not been confirmed'); } });
-  await assert.rejects(holdEmulator({ id: 'running', root, env: sessionEnv, probe: running, hasExistingClaim: noClaim, log: noLog,
-    withHeavyRunSlot: queue, guardLaunchOwnership: guard,
-    sleep: () => stopFromSleep(root, 'running') }), /shutdown has not been confirmed/);
-  assert.equal(events.includes('release'), true);
-});
+for (const deadlineReached of [false, true]) {
+  test(deadlineReached ? 'deadline drops the queue but retains a running emulator claim' : 'early stop retains queue and claim until shutdown',
+    { skip: !process.env.STFUAI_MOBILE_ROOT && 'STFUAI_MOBILE_ROOT is not configured' }, async (t) => {
+      const root = await fixture(t);
+      const mobileRoot = process.env.STFUAI_MOBILE_ROOT;
+      const { guardLaunchOwnership } = require(path.join(mobileRoot, 'scripts', 'device-launch-ownership.js'));
+      const owner = require(path.join(mobileRoot, 'scripts', 'dev-device-owner.js'));
+      const env = { ...sessionEnv, STFUAI_MOBILE_ROOT: mobileRoot, STFUAI_DEVICE_OWNER_FILE: path.join(root, 'private-owner.json') };
+      const foreignEnv = { ...env, CODEX_THREAD_ID: 'foreign-session' };
+      let activeQueue = false;
+      let time = 0;
+      let sleeps = 0;
+      let isRunning = false;
+      const probe = () => isRunning ? running() : free();
+      const queued = async (_options, run) => {
+        activeQueue = true;
+        try { return await run({ ticket: 'test-ticket' }); } finally { activeQueue = false; }
+      };
+      const hold = holdEmulator({ id: 'stop-running', root, env, withHeavyRunSlot: queued,
+        guardLaunchOwnership, probe, now: () => time, log: noLog,
+        sleep: async () => {
+          sleeps += 1;
+          assert.ok(sleeps <= 2, 'unexpected repeated sleep');
+          assert.equal(activeQueue, true);
+          if (sleeps === 1) {
+            isRunning = true;
+            await stopFromSleep(root, 'stop-running');
+          } else {
+            assert.equal(owner.readRecord({ env, strict: true }).resources.emulator.sessionId, env.CODEX_THREAD_ID);
+            await assert.rejects(guardLaunchOwnership({ resource: 'emulator', action: 'start', projectRoot: mobileRoot,
+              env: foreignEnv, probe: running }), /Refusing|ownership/i);
+            if (deadlineReached) time = 22 * 60 * 1000;
+            else isRunning = false;
+          }
+        },
+      });
+      if (deadlineReached) {
+        await assert.rejects(hold, /ownership remains held|shutdown has not been confirmed/i);
+        assert.equal(activeQueue, false);
+        assert.equal(time, 22 * 60 * 1000);
+        assert.equal(owner.readRecord({ env, strict: true }).resources.emulator.sessionId, env.CODEX_THREAD_ID);
+        await assert.rejects(guardLaunchOwnership({ resource: 'emulator', action: 'start', projectRoot: mobileRoot,
+          env: foreignEnv, probe: running }), /Refusing|ownership/i);
+        await guardLaunchOwnership({ resource: 'emulator', action: 'release', projectRoot: root, env, probe: free });
+      } else {
+        await hold;
+        assert.equal(activeQueue, false);
+        assert.equal(owner.readRecord({ env, strict: true }).resources.emulator, null);
+      }
+      assert.equal(sleeps, 2);
+    });
+}
+
+test('an unavailable probe retains the queue and claim until shutdown is confirmed',
+  { skip: !process.env.STFUAI_MOBILE_ROOT && 'STFUAI_MOBILE_ROOT is not configured' }, async (t) => {
+    const root = await fixture(t);
+    const mobileRoot = process.env.STFUAI_MOBILE_ROOT;
+    const { guardLaunchOwnership } = require(path.join(mobileRoot, 'scripts', 'device-launch-ownership.js'));
+    const owner = require(path.join(mobileRoot, 'scripts', 'dev-device-owner.js'));
+    const env = { ...sessionEnv, STFUAI_MOBILE_ROOT: mobileRoot, STFUAI_DEVICE_OWNER_FILE: path.join(root, 'private-owner.json') };
+    let queued = false;
+    let sleeps = 0;
+    let unavailable = false;
+    const probe = async () => {
+      if (unavailable) throw new Error('probe unavailable');
+      return free();
+    };
+    await holdEmulator({ id: 'probe-error', root, env, guardLaunchOwnership, probe, log: noLog,
+      withHeavyRunSlot: async (_options, run) => {
+        queued = true;
+        try { return await run({ ticket: 'test-ticket' }); } finally { queued = false; }
+      },
+      sleep: async () => {
+        sleeps += 1;
+        assert.ok(sleeps <= 2, 'unexpected repeated sleep');
+        if (sleeps === 1) {
+          unavailable = true;
+          await stopFromSleep(root, 'probe-error');
+        } else {
+          assert.equal(queued, true);
+          assert.equal(owner.readRecord({ env, strict: true }).resources.emulator.sessionId, env.CODEX_THREAD_ID);
+          unavailable = false;
+        }
+      },
+    });
+    assert.equal(sleeps, 2);
+    assert.equal(queued, false);
+    assert.equal(owner.readRecord({ env, strict: true }).resources.emulator, null);
+  });
 
 test('interoperates with the actual STFUAI ownership guard in both directions', { skip: !process.env.STFUAI_MOBILE_ROOT && 'STFUAI_MOBILE_ROOT is not configured' }, async (t) => {
   const root = await fixture(t);
