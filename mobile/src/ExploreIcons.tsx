@@ -1,9 +1,9 @@
 import React from 'react';
 import Svg, {Path, Circle, Rect} from 'react-native-svg';
 
-export function Logo() {
+export function Logo({size = 34}: {size?: number}) {
   return (
-    <Svg width={34} height={34} viewBox="0 0 64 64">
+    <Svg width={size} height={size} viewBox="0 0 64 64">
       <Rect width="64" height="64" rx="16" fill="#133e36" />
       <Path d="M12 35c8-17 28-18 39-3-10 15-29 15-39 3Zm0 0-6-8v16Z" fill="#e7efb7" />
       <Circle cx="42" cy="31" r="2" fill="#133e36" />
