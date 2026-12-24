@@ -22,3 +22,5 @@ After the visitor chooses guest access or completes authentication, offer the [[
 Remember completion on the device. Later launches open [[0014-open-explore-on-the-map]](0014-open-explore-on-the-map.md) directly, even if the last session ended in List. A visitor without service can use the [[0004-local-first-data-and-offline]](0004-local-first-data-and-offline.md) catalog.
 
 The controller checks foreground location and notifications in sequence. A refusal or error on either leaves the other choice available. If the device cannot save completion, the controller checks again when the app returns to the foreground. Closing the app before storage recovers can lose that first-launch choice.
+
+Create one first-launch session when the app starts. Pass it to each new instance of the opening screen. Rebuilding the screen during sign-in, a permission prompt, or a save then reconnects it to the same operation.
