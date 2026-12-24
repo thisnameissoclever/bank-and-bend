@@ -14,7 +14,13 @@ function fixture() {
   registeredInterval: async () => registered,
   register: async value => {calls.push(value); registered = value;},
  });
- return {policy, calls, get saved() {return saved;}, set saved(value) {saved = value;}, set enabled(value) {enabled = value;}};
+ return {
+  policy,
+  calls,
+  get saved() {return saved;},
+  set saved(value: string | null) {saved = value;},
+  set enabled(value: boolean) {enabled = value;},
+ };
 }
 
 test('restores the default and preserves an unchanged registration', async () => {

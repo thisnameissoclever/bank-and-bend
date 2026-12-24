@@ -213,3 +213,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-24: resume offline
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how a running app picks up background downloads when the connection stalls or fails.
+
+## 2026-12-24: mobile build checks
+
+- [[lessons-learned]](lessons-learned.md) covers the website compiler’s checks on mobile tests and how to catch long native paths in a fresh checkout.

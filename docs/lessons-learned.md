@@ -32,6 +32,10 @@ The Vercel preview served a Brotli-compressed detail file with a weak ETag. The 
 
 Two queries in one transaction could return the old access records and the next audit revision if a closure took effect between queries. PostgreSQL uses a new snapshot for each statement at its default isolation level. Read both in one statement. Test an empty set of overrides with an existing audit history as well as several accesses with different revisions.
 
+## Check mobile tests with the website compiler
+
+The mobile type check and refresh tests passed while the website preview failed on an untyped setter in a test fixture. The website compiler includes the root `tests` directory. The mobile compiler checks the app, and the Node test runner strips TypeScript annotations before execution. When a mobile change touches root tests, run both type checks and the production website build before publishing it.
+
 ## Check catalog refreshes with separate readers
 
 A foreground refresh and a background task can each read the same saved snapshot before either writes. Match each write against the SQLite row it read. In tests, let one cache save a newer availability revision while the other still holds its old read. Verify that the second cache keeps the newer revision, a clean HTTP 304 (unchanged) response makes no snapshot write, and a server response with an older availability revision leaves the current snapshot intact. Also test that the server can restore earlier research or weights at the same availability revision. [[ARCHITECTURE]](ARCHITECTURE.md)
@@ -54,7 +58,7 @@ The first mobile detail design showed overall fit and seasonal prospects alone. 
 
 ## Keep Windows native build paths short
 
-Gradle could not start an Expo script that existed at a 260-character path. A shorter drive alias still resolved to the long path. The hoisted mobile install in [[ARCHITECTURE]](ARCHITECTURE.md) shortens the actual path. Verify the Android build completes the native configuration step and produces the expected APK.
+Gradle could not start an Expo script that existed at a 260-character path. A shorter drive alias still resolved to the long path. The hoisted mobile install in [[ARCHITECTURE]](ARCHITECTURE.md) shortens the actual path. A fresh checkout brought the problem back when its isolated install put the script at 269 characters. Before starting Gradle, verify the mobile installation uses the hoisted layout and any cached native module paths still match it. Verify the Android build completes native configuration and produces the expected APK.
 
 ## Check the deliverable before closing a build
 
