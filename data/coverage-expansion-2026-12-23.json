@@ -1,0 +1,2653 @@
+{
+  "checkedAt": "2026-12-23",
+  "sourceRetrievalWindow": "2026-12-23",
+  "baselineCommit": "882f697",
+  "baselineLocations": 584,
+  "availabilityRevisionRead": 600,
+  "savedOverrideCount": 173,
+  "privateDataChanged": false,
+  "existingRecordsModified": [
+    "grays-covered-bridge-north-bank",
+    "elochoman-beaver-creek-easement"
+  ],
+  "existingRecordsModifiedReason": "Live high-water check on 2026-12-23 flipped two revision-0 Washington spots to short on updated NWPS forecasts; both were paused without changing any live override.",
+  "availabilityProposalsModified": false,
+  "addedIds": [
+    "or-junction-city-pond-bank",
+    "or-alton-baker-canal-day-island-bank",
+    "or-alton-baker-willamette-bank",
+    "or-island-park-willamette-bank",
+    "or-west-d-street-willamette-bank",
+    "or-beltline-landing-willamette-bank",
+    "or-delta-ponds-bank",
+    "or-west-bank-park-willamette-bank",
+    "or-skinner-butte-willamette-bank",
+    "or-willow-bend-willamette-bank",
+    "willamette-hileman-park-bank",
+    "or-whitely-landing-willamette-bank",
+    "or-armitage-park-mckenzie-bank",
+    "or-hayden-bridge-mckenzie-bank",
+    "or-hendricks-bridge-mckenzie-bank",
+    "or-deerhorn-park-mckenzie-bank",
+    "or-rodakowski-landing-mckenzie-bank",
+    "or-bellinger-landing-mckenzie-bank",
+    "or-clearwater-park-middle-fork-bank",
+    "or-jasper-state-middle-fork-bank",
+    "or-pengra-access-middle-fork-bank",
+    "or-howard-buford-coast-fork-bank",
+    "or-springfield-mill-race-bank",
+    "middle-fork-elijah-bristow-bank",
+    "coast-fork-cloverdale-greenway-bank",
+    "coast-fork-lynx-hollow-bank",
+    "fern-ridge-coyote-creek-access",
+    "fern-ridge-perkins-peninsula-pier",
+    "fern-ridge-orchard-point-bank",
+    "fern-ridge-zumwalt-park-bank",
+    "dexter-reservoir-state-park-bank",
+    "dexter-reservoir-lowell-park-bank",
+    "fall-creek-north-shore-bank",
+    "fall-creek-winberry-bank",
+    "lookout-point-meridian-park-bank",
+    "harrisburg-riverfront-park-bank",
+    "harrisburg-eagle-park-bank",
+    "willamette-mccartney-park-bank",
+    "willamette-irish-bend-park-bank",
+    "willamette-anderson-point-bank",
+    "willamette-marshall-island-bank",
+    "willamette-browns-landing-bank",
+    "willamette-christensens-landing-bank",
+    "bond-butte-pond-bank"
+  ],
+  "newLocations": 44,
+  "totalLocations": 628,
+  "newActiveLocations": 14,
+  "newInactiveLocations": 30,
+  "newSupportedAccesses": 35,
+  "newUnresolvedAccesses": 8,
+  "newBlockedAccesses": 1,
+  "countsByState": {
+    "baseline": {
+      "WA": 239,
+      "OR": 345
+    },
+    "added": {
+      "WA": 0,
+      "OR": 44
+    },
+    "total": {
+      "WA": 239,
+      "OR": 389
+    }
+  },
+  "scope": {
+    "kind": "permanent-expansion",
+    "southernBoundBefore": 44,
+    "southernBoundAfter": 43.8,
+    "eugeneCenter": {
+      "lat": 44.0521,
+      "lng": -123.0868,
+      "radiusMiles": 15
+    },
+    "springfieldCenter": {
+      "lat": 44.0462,
+      "lng": -122.981,
+      "radiusMiles": 15
+    },
+    "harrisburgCorridor": {
+      "southLat": 44.15,
+      "northLat": 44.46,
+      "westLng": -123.35,
+      "eastLng": -123,
+      "note": "Willamette River corridor from Eugene through Harrisburg north to existing Peoria County Park, plus Bond Butte Pond and adjacent leads."
+    },
+    "publicScreeningOrigin": {
+      "name": "Vancouver city center",
+      "lat": 45.6387,
+      "lng": -122.6615
+    },
+    "existingFootprintRetained": true,
+    "driveFilterLimitUnchangedMinutes": 150
+  },
+  "routeMethod": "Non-live public OSRM driving table estimates from generic Vancouver city center (45.6387, -122.6615) using no fallback speed, matching lib/travel.ts. Used strictly for research screening; driveMinutes stays null on every spot record and no drive times are stored in data/coverage-audit.json.",
+  "jurisdictionAuthorities": {
+    "stateAngling": "Oregon Department of Fish and Wildlife (ODFW) Willamette Zone",
+    "stateBoating": "Oregon State Marine Board (OSMB)",
+    "stateHealth": "Oregon Health Authority (OHA) fish consumption and harmful algae advisories",
+    "landManagers": [
+      "City of Eugene",
+      "City of Springfield",
+      "Willamalane Park and Recreation District",
+      "City of Harrisburg",
+      "Lane County Parks",
+      "Linn County Parks",
+      "Benton County Parks",
+      "Oregon Parks and Recreation Department (OPRD)",
+      "U.S. Army Corps of Engineers (USACE)",
+      "U.S. Fish and Wildlife Service (USFWS)"
+    ]
+  },
+  "harrisburgSpots": [
+    {
+      "id": "harrisburg-riverfront-park-bank",
+      "name": "Willamette River · Harrisburg Riverfront Park bank",
+      "waterType": "river",
+      "region": "Harrisburg · Linn County",
+      "species": [
+        "smallmouth bass",
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 3.53,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public City of Harrisburg riverfront park with verified parking and shoreline pins 3.5 feet above expected high water (305.5 ft ground vs. 302.0 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "harrisburg-eagle-park-bank",
+      "name": "Willamette River · Eagle Park bank",
+      "waterType": "river",
+      "region": "Harrisburg · Linn County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": -2.24,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2027-05-24",
+      "reason": "City of Harrisburg closes Eagle Park to motor vehicles during fall, winter, and spring (open to vehicles Memorial Day through Labor Day only); winter legal parking near Sommerville Avenue is unconfirmed, and the December 23, 2026 high-water check measured -2.24 feet of clearance against the 3-foot requirement (306.41 feet ground vs. 308.65 feet expected water, valid through 2026-12-30)."
+    },
+    {
+      "id": "willamette-mccartney-park-bank",
+      "name": "Willamette River · McCartney County Park bank",
+      "waterType": "river",
+      "region": "Harrisburg / Halsey · Linn County",
+      "species": [
+        "smallmouth bass",
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": -1.03,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -1.0 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -0.9 feet)."
+    },
+    {
+      "id": "willamette-irish-bend-park-bank",
+      "name": "Willamette River · Irish Bend Park bank",
+      "waterType": "river",
+      "region": "Monroe · Benton County",
+      "species": [
+        "smallmouth bass",
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": -5.54,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -5.5 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -4.0 feet)."
+    },
+    {
+      "id": "willamette-anderson-point-bank",
+      "name": "Willamette River · Anderson Point bank",
+      "waterType": "river",
+      "region": "Monroe · Benton County",
+      "species": [
+        "smallmouth bass",
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "unresolved",
+      "hasParking": true,
+      "hasFishing": false,
+      "waterSpeed": [],
+      "highWaterStatus": "none",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-03-23",
+      "reason": "Dense riparian canopy hides the Benton County shoreline northeast of the boat ramp and no county park page documents a usable shore-fishing route clear of the launch lane; field verification and a high-water check are needed."
+    },
+    {
+      "id": "willamette-marshall-island-bank",
+      "name": "Willamette River · Marshall Island Access bank",
+      "waterType": "river",
+      "region": "Junction City · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "fast"
+      ],
+      "highWaterStatus": "short",
+      "margin": 1.57,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by 1.6 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance 2.8 feet)."
+    },
+    {
+      "id": "willamette-browns-landing-bank",
+      "name": "Willamette River · Browns Landing bank",
+      "waterType": "river",
+      "region": "Junction City · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "unresolved",
+      "hasParking": true,
+      "hasFishing": false,
+      "waterSpeed": [],
+      "highWaterStatus": "none",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-03-23",
+      "reason": "OPRD's 0.36-acre parcel shoreline at Browns Landing is obscured by tree canopy at the hand-carry launch while the adjacent open clearing to the east is private property; usable public shore footing needs field verification and a high-water check."
+    },
+    {
+      "id": "willamette-christensens-landing-bank",
+      "name": "Willamette River · Christensens Landing bank",
+      "waterType": "river",
+      "region": "Coburg / Junction City · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "unresolved",
+      "hasParking": true,
+      "hasFishing": false,
+      "waterSpeed": [],
+      "highWaterStatus": "none",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-03-23",
+      "reason": "Dense riparian forest hides OPRD's 3.05-acre shoreline north of the boat ramp at Christensens Landing while the open gravel bar south of the ramp is private property; a usable public bank position needs field verification and a high-water check."
+    },
+    {
+      "id": "bond-butte-pond-bank",
+      "name": "Bond Butte Pond · south bank",
+      "waterType": "pond",
+      "region": "Halsey / Shedd · Linn County",
+      "species": [
+        "crappie"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "notConnected",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-01-20",
+      "reason": "Open public ODFW borrow-pit pond with verified parking and bank pins. Isolated from rivers and streams (no surface connection), so river high-water limits do not apply."
+    }
+  ],
+  "eugeneSpots": [
+    {
+      "id": "or-junction-city-pond-bank",
+      "name": "Junction City Pond bank",
+      "waterType": "pond",
+      "region": "Junction City · Lane County",
+      "species": [
+        "trout"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "short",
+      "margin": -5.19,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -5.2 feet, short of the required 3 feet, and a 15-meter inland check also fell short."
+    },
+    {
+      "id": "or-alton-baker-canal-day-island-bank",
+      "name": "Alton Baker Canoe Canal · Day Island Road bank",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": -6.78,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -6.8 feet, short of the required 3 feet, and a 15-meter inland check also fell short."
+    },
+    {
+      "id": "or-alton-baker-willamette-bank",
+      "name": "Willamette River · Alton Baker Park bank",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": -1.99,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -2.0 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance 1.2 feet)."
+    },
+    {
+      "id": "or-island-park-willamette-bank",
+      "name": "Willamette River · Island Park bank",
+      "waterType": "river",
+      "region": "Springfield · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 3.4,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access and a verified bank position 3.4 feet above expected high water (436.1 ft ground vs. 432.7 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "or-west-d-street-willamette-bank",
+      "name": "Willamette River · West D Street bank",
+      "waterType": "river",
+      "region": "Springfield · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "unknown",
+      "margin": null,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. Lidar at the mapped shoreline point shows water, and inland probes within 15 meters fell short of the required 3 feet (best clearance -4.4 feet)."
+    },
+    {
+      "id": "or-beltline-landing-willamette-bank",
+      "name": "Willamette River · Beltline Landing bank",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "unresolved",
+      "hasParking": false,
+      "hasFishing": false,
+      "waterSpeed": [],
+      "highWaterStatus": "none",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-01-23",
+      "reason": "Legal public parking and a clear public shoreline position at Beltline Landing are not yet confirmed on imagery."
+    },
+    {
+      "id": "or-delta-ponds-bank",
+      "name": "Delta Ponds bank",
+      "waterType": "pond",
+      "region": "Eugene · Lane County",
+      "species": [
+        "crappie"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "short",
+      "margin": -7.86,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -7.9 feet, short of the required 3 feet, and a 15-meter inland check also fell short."
+    },
+    {
+      "id": "or-west-bank-park-willamette-bank",
+      "name": "Willamette River · West Bank Park bank",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 7.6,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access and a verified bank position 7.6 feet above expected high water (406.1 ft ground vs. 398.5 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "or-skinner-butte-willamette-bank",
+      "name": "Willamette River · Skinner Butte Park bank",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 5.29,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access and a verified bank position 5.3 feet above expected high water (411.0 ft ground vs. 405.7 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "or-willow-bend-willamette-bank",
+      "name": "Willamette River · Willow Bend bank",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 4.51,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access and a verified bank position 4.5 feet above expected high water (388.6 ft ground vs. 384.1 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "willamette-hileman-park-bank",
+      "name": "Willamette River · Hileman Park bank",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "unresolved",
+      "hasParking": false,
+      "hasFishing": false,
+      "waterSpeed": [],
+      "highWaterStatus": "none",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-01-23",
+      "reason": "Locked gate blocks vehicle entry to Hileman Park; legal walk-in parking outside the gate and a shoreline pin are not yet confirmed."
+    },
+    {
+      "id": "or-whitely-landing-willamette-bank",
+      "name": "Willamette River · Whitely Landing bank",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": -1.54,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -1.5 feet, short of the required 3 feet, and a 15-meter inland check also fell short."
+    },
+    {
+      "id": "or-armitage-park-mckenzie-bank",
+      "name": "McKenzie River · Armitage Park bank",
+      "waterType": "river",
+      "region": "Eugene / Coburg · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "fast"
+      ],
+      "highWaterStatus": "short",
+      "margin": -3.83,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -3.8 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -4.2 feet)."
+    },
+    {
+      "id": "or-hayden-bridge-mckenzie-bank",
+      "name": "McKenzie River · Hayden Bridge bank",
+      "waterType": "river",
+      "region": "Springfield · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 11.41,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access and a verified bank position 11.4 feet above expected high water (474.6 ft ground vs. 463.2 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "or-hendricks-bridge-mckenzie-bank",
+      "name": "McKenzie River · Hendricks Bridge Park bank",
+      "waterType": "river",
+      "region": "Springfield · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "fast"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 3.31,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access with verified parking and shoreline pins 3.3 feet above expected high water (566.9 ft ground vs. 563.6 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "or-deerhorn-park-mckenzie-bank",
+      "name": "McKenzie River · Deerhorn County Park bank",
+      "waterType": "river",
+      "region": "Deerhorn · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "fast"
+      ],
+      "highWaterStatus": "short",
+      "margin": -3.32,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -3.3 feet, short of the required 3 feet, and a 15-meter inland check also fell short."
+    },
+    {
+      "id": "or-rodakowski-landing-mckenzie-bank",
+      "name": "McKenzie River · Rodakowski Landing bank",
+      "waterType": "river",
+      "region": "Springfield · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "fast"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 4.69,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "reason": "Lane County lists Rodakowski/Harvest Landing open year-round while Willamalane lists Harvest Landing Temporarily Closed; listing stays paused until manager status is confirmed."
+    },
+    {
+      "id": "or-bellinger-landing-mckenzie-bank",
+      "name": "McKenzie River · Bellinger Landing bank",
+      "waterType": "river",
+      "region": "Springfield · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "unresolved",
+      "hasParking": false,
+      "hasFishing": false,
+      "waterSpeed": [],
+      "highWaterStatus": "none",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-01-23",
+      "reason": "Tree canopy hides the 3-car gravel lot and McKenzie shoreline at Bellinger Landing on aerial imagery."
+    },
+    {
+      "id": "or-clearwater-park-middle-fork-bank",
+      "name": "Middle Fork Willamette · Clearwater Park bank",
+      "waterType": "river",
+      "region": "Springfield · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 9.99,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access and a verified bank position 10.0 feet above expected high water (489.8 ft ground vs. 479.8 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "or-jasper-state-middle-fork-bank",
+      "name": "Middle Fork Willamette · Jasper State Recreation Site bank",
+      "waterType": "river",
+      "region": "Jasper · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 3.48,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access with verified parking and shoreline pins 3.5 feet above expected high water (537.1 ft ground vs. 533.6 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "or-pengra-access-middle-fork-bank",
+      "name": "Middle Fork Willamette · Pengra Access bank",
+      "waterType": "river",
+      "region": "Lowell · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "unresolved",
+      "hasParking": true,
+      "hasFishing": false,
+      "waterSpeed": [],
+      "highWaterStatus": "none",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-01-23",
+      "reason": "Gravel parking is verified, while riparian brush hides an open Middle Fork shoreline position clear of the boat launch lane."
+    },
+    {
+      "id": "or-howard-buford-coast-fork-bank",
+      "name": "Coast Fork Willamette · Howard Buford bank",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 5.79,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access with verified parking and shoreline pins 5.8 feet above expected high water (472.6 ft ground vs. 466.8 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "or-springfield-mill-race-bank",
+      "name": "Springfield Mill Race bank",
+      "waterType": "river",
+      "region": "Springfield · Lane County",
+      "species": [
+        "trout",
+        "salmon",
+        "crappie"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 3.78,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "Open public day-use access with verified parking and shoreline pins 3.8 feet above expected high water (437.6 ft ground vs. 433.8 ft water, valid through 2026-12-30)."
+    },
+    {
+      "id": "middle-fork-elijah-bristow-bank",
+      "name": "Middle Fork Willamette · Elijah Bristow bank",
+      "waterType": "river",
+      "region": "Pleasant Hill · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "unresolved",
+      "hasParking": false,
+      "hasFishing": false,
+      "waterSpeed": [],
+      "highWaterStatus": "none",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-01-23",
+      "reason": "Dense tree canopy hides the Middle Fork hand-launch parking lot and south-shore bank opening in aerial imagery."
+    },
+    {
+      "id": "coast-fork-cloverdale-greenway-bank",
+      "name": "Coast Fork Willamette · Cloverdale Greenway bank",
+      "waterType": "river",
+      "region": "Creswell · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": -4.54,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -4.5 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -1.9 feet)."
+    },
+    {
+      "id": "coast-fork-lynx-hollow-bank",
+      "name": "Coast Fork Willamette · Lynx Hollow bank",
+      "waterType": "river",
+      "region": "Creswell · Lane County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": -6.06,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -6.1 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -2.4 feet)."
+    },
+    {
+      "id": "fern-ridge-coyote-creek-access",
+      "name": "Coyote Creek · Fern Ridge wildlife-area access",
+      "waterType": "river",
+      "region": "Eugene · Lane County",
+      "species": [
+        "crappie"
+      ],
+      "active": false,
+      "auditStatus": "blocked",
+      "hasParking": false,
+      "hasFishing": false,
+      "waterSpeed": [],
+      "highWaterStatus": "none",
+      "margin": null,
+      "required": null,
+      "validThrough": null,
+      "nextReviewAt": "2027-04-02",
+      "reason": "ODFW closes Coyote Creek Access, including walk-in entry, through April 1, 2027 for construction."
+    },
+    {
+      "id": "fern-ridge-perkins-peninsula-pier",
+      "name": "Fern Ridge Reservoir · Perkins Peninsula pier",
+      "waterType": "reservoir",
+      "region": "Eugene · Lane County",
+      "species": [
+        "crappie"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "short",
+      "margin": -5.28,
+      "required": 2,
+      "validThrough": "2027-01-20",
+      "nextReviewAt": "2027-03-15",
+      "reason": "OSMB reports Fern Ridge Reservoir near 2 percent capacity on December 22, 2026, leaving water below the Perkins Peninsula pier."
+    },
+    {
+      "id": "fern-ridge-orchard-point-bank",
+      "name": "Fern Ridge Reservoir · Orchard Point bank",
+      "waterType": "reservoir",
+      "region": "Eugene · Lane County",
+      "species": [
+        "crappie"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "short",
+      "margin": -1.52,
+      "required": 2,
+      "validThrough": "2027-01-20",
+      "nextReviewAt": "2027-03-15",
+      "reason": "OSMB reports Fern Ridge near 2 percent capacity with Orchard Point Marina closed and water below the ramp."
+    },
+    {
+      "id": "fern-ridge-zumwalt-park-bank",
+      "name": "Fern Ridge Reservoir · Zumwalt Park bank",
+      "waterType": "reservoir",
+      "region": "Veneta · Lane County",
+      "species": [
+        "crappie"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "short",
+      "margin": 1.8,
+      "required": 2,
+      "validThrough": "2027-01-20",
+      "nextReviewAt": "2027-03-15",
+      "reason": "OSMB reports Fern Ridge Reservoir near 2 percent capacity on December 22, 2026, leaving winter water away from the Zumwalt shoreline."
+    },
+    {
+      "id": "dexter-reservoir-state-park-bank",
+      "name": "Dexter Reservoir · Dexter State Park bank",
+      "waterType": "reservoir",
+      "region": "Dexter · Lane County",
+      "species": [
+        "trout",
+        "smallmouth bass"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 2.66,
+      "required": 2,
+      "validThrough": "2027-01-20",
+      "nextReviewAt": "2027-01-20",
+      "reason": "Open public day-use access with verified parking and shoreline pins 2.7 feet above expected high water (703.7 ft ground vs. 701.1 ft water, valid through 2027-01-20)."
+    },
+    {
+      "id": "dexter-reservoir-lowell-park-bank",
+      "name": "Dexter Reservoir · Lowell Park bank",
+      "waterType": "reservoir",
+      "region": "Lowell · Lane County",
+      "species": [
+        "trout",
+        "smallmouth bass"
+      ],
+      "active": true,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "pass",
+      "margin": 2.42,
+      "required": 2,
+      "validThrough": "2027-01-20",
+      "nextReviewAt": "2027-01-20",
+      "reason": "Open public day-use access with verified parking and shoreline pins 2.4 feet above expected high water (703.5 ft ground vs. 701.1 ft water, valid through 2027-01-20)."
+    },
+    {
+      "id": "fall-creek-north-shore-bank",
+      "name": "Fall Creek Reservoir · North Shore bank",
+      "waterType": "reservoir",
+      "region": "Lowell · Lane County",
+      "species": [
+        "trout",
+        "crappie"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "short",
+      "margin": -15.31,
+      "required": 2,
+      "validThrough": "2027-01-20",
+      "nextReviewAt": "2027-04-01",
+      "reason": "Oregon State Parks closes Fall Creek North Shore from October 31 through March 31, and OSMB reports reservoir capacity near 2 percent."
+    },
+    {
+      "id": "fall-creek-winberry-bank",
+      "name": "Fall Creek Reservoir · Winberry bank",
+      "waterType": "reservoir",
+      "region": "Lowell · Lane County",
+      "species": [
+        "trout",
+        "crappie"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "short",
+      "margin": -17.83,
+      "required": 2,
+      "validThrough": "2027-01-20",
+      "nextReviewAt": "2027-05-01",
+      "reason": "OSMB lists Winberry park facilities closed October through April and reservoir capacity near 2 percent."
+    },
+    {
+      "id": "lookout-point-meridian-park-bank",
+      "name": "Lookout Point Reservoir · Meridian Park bank",
+      "waterType": "reservoir",
+      "region": "Lowell · Lane County",
+      "species": [
+        "trout",
+        "crappie"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "still"
+      ],
+      "highWaterStatus": "short",
+      "margin": -34.96,
+      "required": 2,
+      "validThrough": "2027-01-20",
+      "nextReviewAt": "2027-05-15",
+      "reason": "U.S. Army Corps of Engineers lists Meridian Park open mid-May through mid-September, and winter drawdown lowers Lookout Point Lake."
+    }
+  ],
+  "eugeneCandidates": [
+    {
+      "name": "Junction City Pond",
+      "water": "Junction City Pond",
+      "decision": "include",
+      "matchedSpotId": "or-junction-city-pond-bank",
+      "reason": "ODFW parking lot, level accessible path, and pond shoreline beside the platform are verified on aerial imagery. No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -5.2 feet, short of the required 3 feet, and a 15-meter inland check also fell short.",
+      "sourceUrls": [
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://myodfw.com/articles/disabled-angler-access-map",
+        "https://www.dfw.state.or.us/news/2024/03_Mar/030524.asp",
+        "https://www.oregon.gov/deq/FilterDocs/dwpjunctioncity.pdf"
+      ]
+    },
+    {
+      "name": "Alton Baker Canoe Canal west end / Day Island Road",
+      "water": "Alton Baker Canoe Canal",
+      "decision": "include",
+      "matchedSpotId": "or-alton-baker-canal-day-island-bank",
+      "reason": "City of Eugene Day Island lot, paved park path, and canal edge are verified on aerial imagery. No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -6.8 feet, short of the required 3 feet, and a 15-meter inland check also fell short.",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Alton-Baker-Park-29",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/articles/easy-angling-willamette-zone",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.eugene-or.gov/1096/Park-Rules"
+      ]
+    },
+    {
+      "name": "Alton Baker midpoint pond",
+      "water": "Alton Baker Canoe Canal midpoint pond",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Live 65 Places names a midpoint pond that offers good fishing and leaves that pond's species unnamed. The metro trout assignment lacks a pond-specific official species list. Keep proposed record or-alton-baker-midpoint-pond-bank unpublished.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/easy-angling-willamette-zone",
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Alton-Baker-Park-29"
+      ]
+    },
+    {
+      "name": "Alton Baker Park Willamette bank",
+      "water": "Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-alton-baker-willamette-bank",
+      "reason": "Paved Alton Baker riverfront lot, public trail, and Willamette shoreline opening are verified on aerial imagery. No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -2.0 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance 1.2 feet).",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Alton-Baker-Park-29",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.eugene-or.gov/1096/Park-Rules"
+      ]
+    },
+    {
+      "name": "Alton Baker east launch / Autzen canal bank",
+      "water": "Alton Baker Canoe Canal",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Imagery shows a lot, canal, and paths near Autzen. A distinct listing still needs a confirmed public lot, route, and standing position separate from the Day Island canal record.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-willamette-zone",
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Alton-Baker-Park-29"
+      ]
+    },
+    {
+      "name": "Canoe Launch",
+      "water": "Willamette River / Alton Baker Canoe Canal",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The Marine Board lists a canoe launch near Alton Baker. A launch is a lead. Bank fishing still needs a legal parking-to-bank route and a casting position that keeps the launch lane clear.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+      ]
+    },
+    {
+      "name": "Island Park Willamette bank",
+      "water": "Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-island-park-willamette-bank",
+      "reason": "Willamalane parking lot, paved park path, and moved higher-elevation Willamette shoreline pin are verified on aerial imagery. Open public day-use access and a verified bank position 3.4 feet above expected high water (436.1 ft ground vs. 432.7 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://willamalane.org/places/island-park",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "West D Street / D Street boat ramp banks",
+      "water": "Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-west-d-street-willamette-bank",
+      "reason": "Willamalane paved parking pad, short approach, and open shoreline east of the launch lane are verified on aerial imagery. No place to stand is confirmed above expected high water. Lidar at the mapped shoreline point shows water, and inland probes within 15 meters fell short of the required 3 feet (best clearance -4.4 feet).",
+      "sourceUrls": [
+        "https://willamalane.org/places/west-d-street-greenway",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Beltline Landing",
+      "water": "Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-beltline-landing-willamette-bank",
+      "reason": "ODFW lists Beltline Landing, but legal public parking and a verified shoreline opening are not framed on imagery. Legal public parking and a clear public shoreline position at Beltline Landing are not yet confirmed on imagery.",
+      "sourceUrls": [
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Valley River Willamette launch",
+      "water": "Willamette River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The Marine Board lists Valley River as a City of Eugene launch. Metro treated this as a different point from ODFW Beltline Landing. Mall lots are unconfirmed as legal fishing parking.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Delta Ponds",
+      "water": "Delta Ponds",
+      "decision": "include",
+      "matchedSpotId": "or-delta-ponds-bank",
+      "reason": "City of Eugene Goodpasture lot, park trail, and pond shoreline are verified on aerial imagery. No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -7.9 feet, short of the required 3 feet, and a 15-meter inland check also fell short.",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/facilities/facility/details/Delta-Ponds-133",
+        "https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=296875",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Jessen Pond",
+      "water": "Jessen Pond",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "Official species are largemouth bass, bluegill, warmouth, and brown bullhead. No accepted retained species is named.",
+      "sourceUrls": [
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://www.dfw.state.or.us/fish/RE/projects/cycle_15-5_applications/15-065_app_w_att_Redacted.pdf"
+      ]
+    },
+    {
+      "name": "Garden Lake Park",
+      "water": "Garden Lake",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "The City of Creswell page retrieved 2026-12-23 says catch and release only and bars consumption. Creswell Municipal Code 9.30.020.M bars violating posted park rules. Exclude for no retained target unless a later check finds the city wording is meal advice only.",
+      "sourceUrls": [
+        "https://www.ci.creswell.or.us/page/garden-lake-park/",
+        "https://ecode360.com/50867199",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Kirk Pond / West Kirk Park",
+      "water": "Kirk Pond",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "ODFW names bluegill immediately below the dam in Kirk Pond. Trout and crappie stay unnamed at that pond. Proposed record fern-ridge-kirk-park-bank has an empty species list and stays out of the catalog.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
+        "https://myodfw.com/fern-ridge-wildlife-area-visitors-guide",
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf"
+      ]
+    },
+    {
+      "name": "Ruth Bascom Riverbank Path System",
+      "water": "Willamette River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "ODFW names the path system from Island Park to Beltline as a bank fishery. The path is a corridor. Named parks along the path stay separate records. Leave the path off as one listing.",
+      "sourceUrls": [
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+      ]
+    },
+    {
+      "name": "West Bank Park",
+      "water": "Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-west-bank-park-willamette-bank",
+      "reason": "City of Eugene Fir Lane lot, continuous public path and street route, and park shoreline are verified by taxlot records and aerial imagery. Open public day-use access and a verified bank position 7.6 feet above expected high water (406.1 ft ground vs. 398.5 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/facilities/facility/details/West-Bank-Park-143",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.eugene-or.gov/facilities/facility/details/Maurie-Jacobs-Park-114"
+      ]
+    },
+    {
+      "name": "Maurie Jacobs Park",
+      "water": "Willamette River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The city page lists a parking lot, path, and restrooms. Fishing is absent from the feature list. A distinct standing bank separate from West Bank Park and the Ruth Bascom corridor still needs confirmation.",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/facilities/facility/details/Maurie-Jacobs-Park-114",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+      ]
+    },
+    {
+      "name": "Skinner Butte Park",
+      "water": "Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-skinner-butte-willamette-bank",
+      "reason": "Cheshire Avenue paved lot, park paths, and open Willamette shoreline are verified on aerial imagery. Open public day-use access and a verified bank position 5.3 feet above expected high water (411.0 ft ground vs. 405.7 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/facilities/facility/details/skinnerbuttepark-55",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.eugene-or.gov/1096/Park-Rules"
+      ]
+    },
+    {
+      "name": "Willow Bend Park",
+      "water": "Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-willow-bend-willamette-bank",
+      "reason": "Willow Bend paved lot, pedestrian park path, and Willamette shoreline opening are verified on aerial imagery. Open public day-use access and a verified bank position 4.5 feet above expected high water (388.6 ft ground vs. 384.1 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Willow-Bend-175",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Hileman Landing / Hileman Park",
+      "water": "Willamette River",
+      "decision": "include",
+      "matchedSpotId": "willamette-hileman-park-bank",
+      "reason": "Lane County names fishing and 6-car parking, but a locked gate blocks vehicles and legal walk-in parking and shoreline pins are unconfirmed. Locked gate blocks vehicle entry to Hileman Park; legal walk-in parking outside the gate and a shoreline pin are not yet confirmed.",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/hileman_park",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://lookouteugene-springfield.com/story/latest-news/northwest-eugene/2026/09/22/right-of-way-or-red-tape-landowner-and-lane-county-clash-over-hileman-landing-park-gate/"
+      ]
+    },
+    {
+      "name": "Whitely Landing",
+      "water": "Willamette River backchannel",
+      "decision": "include",
+      "matchedSpotId": "or-whitely-landing-willamette-bank",
+      "reason": "Lane County gravel lot, park trail, and backchannel shoreline opening are verified on aerial imagery. No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -1.5 feet, short of the required 3 feet, and a 15-meter inland check also fell short.",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/whitley_landing/",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/park_rules"
+      ]
+    },
+    {
+      "name": "Browns Landing",
+      "water": "Willamette River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "This is an in-radius Willamette launch toward Harrisburg. Bank fishing evidence and a confirmed legal parking-to-bank route are still incomplete.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.dfw.state.or.us/news/2013/august/080113.asp"
+      ]
+    },
+    {
+      "name": "Christensens Landing",
+      "water": "Willamette River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Launch and parking are visible on the east bank opposite Marshall Island. A manager statement naming bank fishing at this landing is still missing.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=194"
+      ]
+    },
+    {
+      "name": "Marshall Island Access",
+      "water": "Willamette River",
+      "decision": "include",
+      "matchedSpotId": "willamette-marshall-island-bank",
+      "reason": "Transferred to the Harrisburg corridor set. OPRD operates Marshall Island Access as a 40-acre day-use park with paved parking and an open shoreline approach inside the greenway boundary. No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by 1.6 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance 2.8 feet).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=216",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Eagle Park, Harrisburg",
+      "water": "Willamette River and Eagle Park ponds",
+      "decision": "include",
+      "matchedSpotId": "harrisburg-eagle-park-bank",
+      "reason": "Transferred to the Harrisburg corridor set. City of Harrisburg owns parcel 15S04W21 00300 with a gravel parking pad beside the dog park and a continuous public trail to the river-inlet shoreline during open vehicle season. City of Harrisburg closes Eagle Park to motor vehicles during fall, winter, and spring (open to vehicles Memorial Day through Labor Day only); winter legal parking near Sommerville Avenue is unconfirmed, and the December 23, 2026 high-water check measured -2.24 feet of clearance against the 3-foot requirement (306.41 feet ground vs. 308.65 feet expected water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://www.ci.harrisburg.or.us/parksrec/page/eagle-park-no-camping-or-fires",
+        "https://www.ci.harrisburg.or.us/parksrec",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Eugene Upland Pumpout",
+      "water": "Willamette River",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "The Marine Board facility is a pump-and-dump station.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Armitage Park McKenzie bank",
+      "water": "McKenzie River",
+      "decision": "include",
+      "matchedSpotId": "or-armitage-park-mckenzie-bank",
+      "reason": "Armitage Park paved day-use lot, interior park trail network, and wide McKenzie cobble shoreline are verified on aerial imagery. No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -3.8 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -4.2 feet).",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/armitage_park",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Hayden Bridge",
+      "water": "McKenzie River",
+      "decision": "include",
+      "matchedSpotId": "or-hayden-bridge-mckenzie-bank",
+      "reason": "Paved Hayden Bridge landing lot, short level approach, and open shoreline edge south of the launch lane are verified on aerial imagery. Open public day-use access and a verified bank position 11.4 feet above expected high water (474.6 ft ground vs. 463.2 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/hayden_bridge",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Hendricks Bridge Park",
+      "water": "McKenzie River",
+      "decision": "include",
+      "matchedSpotId": "or-hendricks-bridge-mckenzie-bank",
+      "reason": "Lane County paved lot, direct short approach, and wide sunlit cobble shoreline are verified on aerial imagery. Open public day-use access with verified parking and shoreline pins 3.3 feet above expected high water (566.9 ft ground vs. 563.6 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/hendricks_bridge_park",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Deerhorn County Park",
+      "water": "McKenzie River",
+      "decision": "include",
+      "matchedSpotId": "or-deerhorn-park-mckenzie-bank",
+      "reason": "Lane County paved lot, level lawn approach, and grassy McKenzie shoreline are verified on aerial imagery. No place to stand is confirmed above expected high water. The accepted shoreline point clears high water by -3.3 feet, short of the required 3 feet, and a 15-meter inland check also fell short.",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/deerhorn_landing",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Deadmonds Ferry Landing",
+      "water": "McKenzie River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The county master plan names a boat slide and gravel parking. Trees hide the lot and boat skid. The county fishing list omits Deadmonds.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_3585797/File/Government/County%20Departments/Public%20Works/Parks/MP%20Parks%20Masterplan%20Update/Lane%20County%20Parks%20DRAFT%20Master%20Plan%20Update%20August%202015.pdf"
+      ]
+    },
+    {
+      "name": "Rodakowski Landing / Harvest Landing",
+      "water": "McKenzie River",
+      "decision": "include",
+      "matchedSpotId": "or-rodakowski-landing-mckenzie-bank",
+      "reason": "Paved lot and adjacent McKenzie shoreline are verified on imagery, while manager status wording conflicts between Lane County and Willamalane. Lane County lists Rodakowski/Harvest Landing open year-round while Willamalane lists Harvest Landing Temporarily Closed; listing stays paused until manager status is confirmed.",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/rodakowski_landing",
+        "https://www.willamalane.org/places/harvest-landing",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/park_rules",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Myers Tract",
+      "water": "McKenzie River",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "The Lane County 2015 master plan says Myers Tract has no development or public access. Keep excluded unless a later source shows a legal public route.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://lcmaps.lanecounty.org/PDF/Parks/Overview/Myers.pdf"
+      ]
+    },
+    {
+      "name": "Bellinger Landing",
+      "water": "McKenzie River",
+      "decision": "include",
+      "matchedSpotId": "or-bellinger-landing-mckenzie-bank",
+      "reason": "Lane County lists Bellinger Landing, but tree canopy hides the 3-car lot and shoreline in aerial frames. Tree canopy hides the 3-car gravel lot and McKenzie shoreline at Bellinger Landing on aerial imagery.",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/bellinger_landing",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Vickery Park",
+      "water": "McKenzie River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The county parking-pass list includes Vickery with no pass required. The county omits fishing. Candidate parking is 44.066507, -122.894259. The trail to the McKenzie and a usable bank still need confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://lcmaps.lanecounty.org/PDF/Parks/Overview/Vickery.pdf"
+      ]
+    },
+    {
+      "name": "Walterville landing",
+      "water": "McKenzie River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The Marine Board lists Walterville, managed by EWEB. Bank fishing evidence and legal parking are unconfirmed. Walterville Canal is a different water.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Taylor Landing",
+      "water": "McKenzie River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "This is a BLM launch inside 15 miles of Springfield. Parking, a bank, and bank fishing evidence are unconfirmed.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Emmerich Landing Slide",
+      "water": "McKenzie River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "This is a county boat slide inside 15 miles of Springfield. Bank fishing evidence and an imagery inspection are still open.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Clearwater Park Middle Fork bank",
+      "water": "Middle Fork Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-clearwater-park-middle-fork-bank",
+      "reason": "Willamalane paved parking lot, short paved walkway, and open Middle Fork point between launch lanes are verified on aerial imagery. Open public day-use access and a verified bank position 10.0 feet above expected high water (489.8 ft ground vs. 479.8 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://willamalane.org/places/clearwater-park",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://springfield-or.gov/city/springfield-mill-race/"
+      ]
+    },
+    {
+      "name": "Clearwater Park paddle access south or opposite bank",
+      "water": "Middle Fork Willamette River",
+      "decision": "duplicate",
+      "matchedSpotId": null,
+      "reason": "This is the same Clearwater Park fishery as the boat-ramp listing unless a later review finds a materially different bank.",
+      "sourceUrls": [
+        "https://willamalane.org/places/clearwater-park",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Jasper State Recreation Site",
+      "water": "Middle Fork Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-jasper-state-middle-fork-bank",
+      "reason": "Oregon State Parks paved lot, level picnic-area path, and sunlit Middle Fork shoreline clearing are verified on aerial imagery. Open public day-use access with verified parking and shoreline pins 3.5 feet above expected high water (537.1 ft ground vs. 533.6 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=178",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Jasper Bridge Access",
+      "water": "Middle Fork Willamette River",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "The Marine Board lists Jasper Bridge Access permanently closed and gated. The older ODFW bank-fishing listing leaves the gated site closed. Keep excluded while the launch remains gated.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+      ]
+    },
+    {
+      "name": "Pengra Access",
+      "water": "Middle Fork Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-pengra-access-middle-fork-bank",
+      "reason": "Gravel parking pad is verified on imagery, but riparian brush hides any open shoreline position clear of the boat-launch lane. Gravel parking is verified, while riparian brush hides an open Middle Fork shoreline position clear of the boat launch lane.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=215",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Dilley Landing",
+      "water": "Coast Fork Willamette River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "This is an ODFW-managed Coast Fork launch under the Highway 58 bridge. A standing bank off the launch lane and a manager statement that bank fishing is allowed still need confirmation.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+      ]
+    },
+    {
+      "name": "Howard Buford Recreation Area / Mt Pisgah",
+      "water": "Coast Fork Willamette River",
+      "decision": "include",
+      "matchedSpotId": "or-howard-buford-coast-fork-bank",
+      "reason": "South arboretum paved lot, short park trail, and Coast Fork shoreline are verified on recenter aerial imagery. Open public day-use access with verified parking and shoreline pins 5.8 feet above expected high water (472.6 ft ground vs. 466.8 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/howard_buford_recreation_area",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/park_rules",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Coast Fork and Middle Fork confluence",
+      "water": "Willamette River confluence",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The Marine Board lists an unnamed confluence point with no manager. No named public parking or bank permission was found.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Elijah Bristow Hand Launch",
+      "water": "Middle Fork Willamette River",
+      "decision": "include",
+      "matchedSpotId": "middle-fork-elijah-bristow-bank",
+      "reason": "Oregon State Parks names Middle Fork salmon and steelhead fishing, but tall canopy hides the hand-launch lot and shoreline on aerial imagery. Dense tree canopy hides the Middle Fork hand-launch parking lot and south-shore bank opening in aerial imagery.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=60",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Middle Fork boat launch below Dexter Dam",
+      "water": "Middle Fork Willamette River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The Marine Board lists the Middle Fork boat launch below Dexter Dam open. Bank fishing evidence is still missing. Keep unresolved.",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=179",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Dexter hand launch / South Shore Park",
+      "water": "Middle Fork Willamette River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "A legal bank outside the north-shore closure from Dexter Dam downstream about 700 feet still needs a pin and a route. Pass-2 marked this included. The reservoir pass left it unresolved. Keep unresolved.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=179",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Cloverdale Road Access",
+      "water": "Coast Fork Willamette River",
+      "decision": "duplicate",
+      "matchedSpotId": "coast-fork-cloverdale-greenway-bank",
+      "reason": "This is the same Coast Fork access as Cloverdale Greenway. The catalog Cloverdale on the Nestucca is a different water.",
+      "sourceUrls": [
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Cloverdale Greenway Access",
+      "water": "Coast Fork Willamette River",
+      "decision": "include",
+      "matchedSpotId": "coast-fork-cloverdale-greenway-bank",
+      "reason": "Public Cloverdale lot, direct dirt trail, and open sunlit Coast Fork shoreline clearing are verified on aerial imagery. No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -4.5 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -1.9 feet).",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://willamettewatertrail.org/map/cloverdale-access/",
+        "https://www.oregonfishreports.com/fish_reports/239724/chinook-fishing-should-be-good!.php"
+      ]
+    },
+    {
+      "name": "Lynx Hollow Access",
+      "water": "Coast Fork Willamette River",
+      "decision": "include",
+      "matchedSpotId": "coast-fork-lynx-hollow-bank",
+      "reason": "Paved Lynx Hollow parking lot, day-use park trail, and sunlit Coast Fork cobble bar are verified on aerial imagery. No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -6.1 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -2.4 feet).",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.dfw.state.or.us/news/2013/august/080113.asp"
+      ]
+    },
+    {
+      "name": "Springfield Mill Race",
+      "water": "Springfield Mill Race",
+      "decision": "include",
+      "matchedSpotId": "or-springfield-mill-race-bank",
+      "reason": "Willamalane parking lot, level walkway, public overlook plaza, and city fishing permission are verified by sources and recenter imagery. Open public day-use access with verified parking and shoreline pins 3.8 feet above expected high water (437.6 ft ground vs. 433.8 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://springfield-or.gov/city/springfield-mill-race/",
+        "https://willamalane.org/places/millrace-park",
+        "https://www.willamalane.org/sites/default/files/documents/6A1.%20Ord%20100%20clean%20copy.pdf",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Junction City municipal parks",
+      "water": "Junction City parks",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "The city park list names no shore fishery. Junction City Pond is an ODFW site and is recorded separately.",
+      "sourceUrls": [
+        "https://www.junctioncityoregon.gov/index.asp?SEC=F53E6BDD-F7F9-4DC2-8859-98B48B5EE2B0&Type=B_PRGSRV"
+      ]
+    },
+    {
+      "name": "Golden Gardens Park ponds",
+      "water": "Golden Gardens ponds",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The city lists fishing. Official pages retrieved on 2026-12-23 leave trout, smallmouth bass, salmon, crappie, and perch unnamed at Golden Gardens.",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Golden-Gardens-Park-68",
+        "https://www.eugene-or.gov/DocumentCenter/View/65098/2022-Golden-Gardens-Map",
+        "https://www.dfw.state.or.us/fish/RE/projects/cycle_15-5_applications/15-065_app_w_att_Redacted.pdf"
+      ]
+    },
+    {
+      "name": "Walnut Grove Park pond",
+      "water": "Walnut Grove pond",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "This is a public park pond. The city page omits fishing. Angler-app reports of white crappie are leads only.",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/facilities/facility/details/Walnut-Grove-Park-95",
+        "https://www.eugene-or.gov/645/Waterways"
+      ]
+    },
+    {
+      "name": "Sorrel Pond",
+      "water": "Sorrel Pond",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "This is a public pond. Species and fishing permission are still missing. Angler reports that name largemouth are leads only.",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/Facilities/Facility/Details/67",
+        "https://www.eugene-or.gov/645/Waterways"
+      ]
+    },
+    {
+      "name": "Empire Pond",
+      "water": "Empire Pond",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "This is a public pond. Species and whether visitors may fish the bank are still missing.",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/facilities/facility/details/Empire-Pond-167"
+      ]
+    },
+    {
+      "name": "Harrisburg Riverfront Park",
+      "water": "Willamette River",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "Straight-line distance is outside the 15-mile union around Eugene and Springfield.",
+      "sourceUrls": [
+        "https://www.ci.harrisburg.or.us/parksrec/page/riverfront-park",
+        "https://willamettewatertrail.org/map/harrisburg-park/"
+      ]
+    },
+    {
+      "name": "Coburg municipal parks and Jacob Spores Park",
+      "water": "McKenzie River nearby",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "City pages retrieved leave a distinct shore fishery unnamed. Armitage is recorded separately. The Jacob Spores URL tried during inventory returned 404.",
+      "sourceUrls": [
+        "https://www.coburgoregon.gov/219/Parks-and-Recreation"
+      ]
+    },
+    {
+      "name": "Green Island",
+      "water": "McKenzie River",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "This is McKenzie River Trust land west of Coburg. The city says it is open only during special events. No standing public bank fishery is documented.",
+      "sourceUrls": [
+        "https://www.coburgoregon.gov/219/Parks-and-Recreation"
+      ]
+    },
+    {
+      "name": "McCartney Park",
+      "water": "Willamette River",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "This Linn County ramp north of Harrisburg is outside the 15-mile union.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+      ]
+    },
+    {
+      "name": "Coyote Creek Access / Fern Ridge Wildlife Area",
+      "water": "Coyote Creek / Fern Ridge",
+      "decision": "include",
+      "matchedSpotId": "fern-ridge-coyote-creek-access",
+      "reason": "ODFW closes Coyote Creek Access, including walk-in entry, through April 1, 2027; parking and shoreline pins stay withheld. ODFW closes Coyote Creek Access, including walk-in entry, through April 1, 2027 for construction.",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/info/Documents/News-Releases/CoyoteCrkFernRidgeWildlifeNMAccess.pdf",
+        "https://myodfw.com/fern-ridge-wildlife-area-visitors-guide",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Below the Dam Access, Long Tom River",
+      "water": "Long Tom River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "This is a launch lead with no manager. It may overlap Kirk Park. Landowner and bank evidence are still missing.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "High Pass Road Launch",
+      "water": "Long Tom River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "This is a county launch lead with no parking listed. Legal parking, bank access, and species still need evidence.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Jeans Park",
+      "water": "Fern Ridge Lake",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The Army Corps lists this park on Jeans Road, open year-round, with limited parking. Bank fishing, coordinates, and an in-radius check still need evidence.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area"
+      ]
+    },
+    {
+      "name": "Shore Lane Park",
+      "water": "Fern Ridge Lake",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The Army Corps describes a paddle site open mid-May to early September. Bank fishing, coordinates, and an in-radius check still need evidence.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area"
+      ]
+    },
+    {
+      "name": "Perkins Peninsula Park",
+      "water": "Fern Ridge Reservoir",
+      "decision": "include",
+      "matchedSpotId": "fern-ridge-perkins-peninsula-pier",
+      "reason": "Paved parking lot, level park path, and fixed fishing pier are verified on aerial imagery; winter low pool currently prevents fishing. OSMB reports Fern Ridge Reservoir near 2 percent capacity on December 22, 2026, leaving water below the Perkins Peninsula pier.",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/perkins_peninsula_park",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Orchard Point Park",
+      "water": "Fern Ridge Reservoir",
+      "decision": "include",
+      "matchedSpotId": "fern-ridge-orchard-point-bank",
+      "reason": "Paved lakeside lot, pedestrian bridge path, and open reservoir shoreline are verified on aerial imagery; winter low pool and marina closure apply. OSMB reports Fern Ridge near 2 percent capacity with Orchard Point Marina closed and water below the ramp.",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/orchard_point",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Zumwalt Park",
+      "water": "Fern Ridge Reservoir",
+      "decision": "include",
+      "matchedSpotId": "fern-ridge-zumwalt-park-bank",
+      "reason": "Zumwalt Park parking lot, level park path, and sunlit eastern point shoreline are verified on aerial imagery; winter low pool applies. OSMB reports Fern Ridge Reservoir near 2 percent capacity on December 22, 2026, leaving winter water away from the Zumwalt shoreline.",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/zumwalt_park",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Richardson Park",
+      "water": "Fern Ridge Reservoir",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Pass-2 marked this included. The reservoir pass left it unresolved because winter vehicle access to legal parking is unconfirmed. The day-use area stays closed to vehicles in the off season.",
+      "sourceUrls": [
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/richardson_park",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/things_to_do/fish",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/fern-ridge-wildlife-area-visitors-guide"
+      ]
+    },
+    {
+      "name": "Fern Ridge Shores RV Park",
+      "water": "Fern Ridge Reservoir",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "This is private land. Owner permission for public bank fishing is still missing.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/"
+      ]
+    },
+    {
+      "name": "Fern Ridge dam face",
+      "water": "Fern Ridge Reservoir",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "ODFW names bank fishing and crappie along the dam face. A legal parking point and a standing position on the dam rock still need a manager map and a pin. Pass-2 marked this included. The reservoir pass left it unresolved. Keep unresolved until parking and a standing position are sourced.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
+        "https://www.dfw.state.or.us/wildlife/management_plans/wildlife_areas/docs/FRWA%20Management%20Plan%202020.pdf"
+      ]
+    },
+    {
+      "name": "Fern Ridge Wildlife Area canoe access / Long Tom River Nature Trail",
+      "water": "Fern Ridge / Long Tom River",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "ODFW names a canoe launch at the Long Tom River Nature Trail parking area. The named lot, winter access, and a bank pin still need a map-based recenter.",
+      "sourceUrls": [
+        "https://myodfw.com/fern-ridge-wildlife-area-visitors-guide",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area"
+      ]
+    },
+    {
+      "name": "Dexter State Recreation Site reservoir bank",
+      "water": "Dexter Reservoir",
+      "decision": "include",
+      "matchedSpotId": "dexter-reservoir-state-park-bank",
+      "reason": "Oregon State Parks paved lot, level day-use walk, and open Dexter Reservoir shoreline north of the ramp are verified on aerial imagery. Open public day-use access with verified parking and shoreline pins 2.7 feet above expected high water (703.7 ft ground vs. 701.1 ft water, valid through 2027-01-20).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=179",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.oregonfishreports.com/fish_reports/236272/dexter-reservoir-fishing-report.php",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Lowell State Recreation Site",
+      "water": "Dexter Reservoir",
+      "decision": "include",
+      "matchedSpotId": "dexter-reservoir-lowell-park-bank",
+      "reason": "Paved lakeside parking lot, open lawn walk, and Dexter Reservoir shoreline east of the marina are verified on aerial imagery. Open public day-use access with verified parking and shoreline pins 2.4 feet above expected high water (703.5 ft ground vs. 701.1 ft water, valid through 2027-01-20).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=177",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.oregonfishreports.com/fish_reports/236272/dexter-reservoir-fishing-report.php",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Dexter Lake Orchard Park",
+      "water": "Dexter Reservoir",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The Army Corps lists Orchard Park on Dexter Lake open mid-May to mid-September. Coordinates, in-radius status, and bank fishing still need evidence.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/"
+      ]
+    },
+    {
+      "name": "Dexter causeway picnic bank",
+      "water": "Dexter Reservoir",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The ODFW easy-angling page names bank fishing from the picnic area on the causeway near the Lowell covered bridge. Parking and a pin still need evidence.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-willamette-zone"
+      ]
+    },
+    {
+      "name": "Fall Creek North Shore",
+      "water": "Fall Creek Lake",
+      "decision": "include",
+      "matchedSpotId": "fall-creek-north-shore-bank",
+      "reason": "Paved parking lot, direct park approach, and open Fall Creek shoreline are verified on imagery; seasonal park closure runs through March 31. Oregon State Parks closes Fall Creek North Shore from October 31 through March 31, and OSMB reports reservoir capacity near 2 percent.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Winberry day-use area",
+      "water": "Fall Creek Lake",
+      "decision": "include",
+      "matchedSpotId": "fall-creek-winberry-bank",
+      "reason": "Paved north car lot, direct path, and wide sandy Winberry shoreline are verified on imagery; seasonal winter closure runs October through April. OSMB lists Winberry park facilities closed October through April and reservoir capacity near 2 percent.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Cascara Campground",
+      "water": "Fall Creek Lake",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "ODFW names bank fishing at Cascara for trout, bass, and crappie. Pass-2 marked this included with an approximate distance. A sourced coordinate and in-radius check are still missing, and no proposed record exists.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+      ]
+    },
+    {
+      "name": "Fall Creek Free Meadow",
+      "water": "Fall Creek Lake",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Oregon State Parks names Free Meadow. Coordinates, the radius check, and bank evidence are still missing.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
+      ]
+    },
+    {
+      "name": "Fall Creek Lakeside 1",
+      "water": "Fall Creek Lake",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Oregon State Parks names Lakeside 1. Coordinates, the radius check, and bank evidence are still missing.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
+      ]
+    },
+    {
+      "name": "Fall Creek Lakeside 2",
+      "water": "Fall Creek Lake",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Oregon State Parks names Lakeside 2. Coordinates, the radius check, and bank evidence are still missing.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
+      ]
+    },
+    {
+      "name": "Fall Creek Fisherman's Point",
+      "water": "Fall Creek Lake",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Oregon State Parks names Fisherman's Point. Coordinates, the radius check, and bank evidence are still missing.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
+      ]
+    },
+    {
+      "name": "Tufti Park",
+      "water": "Fall Creek",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "reason": "The Army Corps lists Tufti Park as a day-use park on Fall Creek, open year-round. Distance, parking, and bank fishing still need a check.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
+      ]
+    },
+    {
+      "name": "Lookout Point Meridian Park",
+      "water": "Lookout Point Lake",
+      "decision": "include",
+      "matchedSpotId": "lookout-point-meridian-park-bank",
+      "reason": "Army Corps lakeside lot, short direct walk, and open reservoir shoreline are verified on imagery; park is closed outside its mid-May to mid-September season. U.S. Army Corps of Engineers lists Meridian Park open mid-May through mid-September, and winter drawdown lowers Lookout Point Lake.",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Orchard Point Pumpout",
+      "water": "Fern Ridge Reservoir",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "This is a pump-and-dump station at Orchard Point.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Fern Ridge Reservoir Floating Restroom",
+      "water": "Fern Ridge Reservoir",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "This Marine Board facility is a floating restroom.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Richardson Park Pumpout",
+      "water": "Fern Ridge Reservoir",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "This is a pump-and-dump station at Richardson Park.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Lookout Point Signal Point",
+      "water": "Lookout Point Lake",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "Signal Point is outside the 15-mile radius.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+      ]
+    },
+    {
+      "name": "Harrisburg Landing",
+      "water": "Willamette River",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "Harrisburg Landing is outside the 15-mile radius.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Cottage Grove Reservoir parks",
+      "water": "Cottage Grove Reservoir",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "The Cottage Grove area is outside the 15-mile union.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+      ]
+    },
+    {
+      "name": "Dorena Reservoir / Baker Bay",
+      "water": "Dorena Reservoir",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "Dorena is outside the 15-mile union.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+      ]
+    },
+    {
+      "name": "Leaburg Lake and Leaburg landings",
+      "water": "McKenzie River / Leaburg Lake",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "The Leaburg area is outside the 15-mile union.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+      ]
+    },
+    {
+      "name": "Black Canyon Campground",
+      "water": "Middle Fork Willamette / Lookout Point",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "reason": "This Oakridge-area site is outside the 15-mile union.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+      ]
+    }
+  ],
+  "harrisburgCandidates": [
+    {
+      "name": "Harrisburg Riverfront Park (Harrisburg Landing)",
+      "waterbody": "Willamette River",
+      "county": "Linn",
+      "decision": "include",
+      "matchedSpotId": "harrisburg-riverfront-park-bank",
+      "lat": 44.27145,
+      "lng": -123.173933,
+      "reason": "City of Harrisburg operates Riverfront Park at 100 Smith Street with paved parking and a level walk to open public shoreline clear of the boat ramp. Open public City of Harrisburg riverfront park with verified parking and shoreline pins 3.5 feet above expected high water (305.5 ft ground vs. 302.0 ft water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://www.ci.harrisburg.or.us/parksrec/page/riverfront-park",
+        "https://www.ci.harrisburg.or.us/parksrec",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Eagle Park (Willamette River bank)",
+      "waterbody": "Willamette River",
+      "county": "Linn",
+      "decision": "include",
+      "matchedSpotId": "harrisburg-eagle-park-bank",
+      "lat": 44.259007,
+      "lng": -123.171611,
+      "reason": "City of Harrisburg owns parcel 15S04W21 00300 with a gravel parking pad beside the dog park and a continuous public trail to the river-inlet shoreline during open vehicle season. City of Harrisburg closes Eagle Park to motor vehicles during fall, winter, and spring (open to vehicles Memorial Day through Labor Day only); winter legal parking near Sommerville Avenue is unconfirmed, and the December 23, 2026 high-water check measured -2.24 feet of clearance against the 3-foot requirement (306.41 feet ground vs. 308.65 feet expected water, valid through 2026-12-30).",
+      "sourceUrls": [
+        "https://www.ci.harrisburg.or.us/parksrec",
+        "https://www.ci.harrisburg.or.us/parksrec/page/eagle-park-no-camping-or-fires",
+        "https://www.ci.harrisburg.or.us/parksrec/page/eagle-park-grants-development-planned",
+        "https://gis.co.linn.or.us/arcgis/rest/services/AssessmentTax/pub_taxlots_web/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "McCartney County Park",
+      "waterbody": "Willamette River",
+      "county": "Linn",
+      "decision": "include",
+      "matchedSpotId": "willamette-mccartney-park-bank",
+      "lat": 44.318007,
+      "lng": -123.216248,
+      "reason": "Linn County owns and operates McCartney Park with a gravel lot and level public field leading directly to open shoreline north of the boat ramp. No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -1.0 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -0.9 feet).",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://gis.co.linn.or.us/arcgis/rest/services/Places/Linn_County_Parks/MapServer/0",
+        "https://gis.co.linn.or.us/arcgis/rest/services/AssessmentTax/Linn_County_Owned_Tax_Lots/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Irish Bend Park",
+      "waterbody": "Willamette River",
+      "county": "Benton",
+      "decision": "include",
+      "matchedSpotId": "willamette-irish-bend-park-bank",
+      "lat": 44.36204,
+      "lng": -123.21962,
+      "reason": "Benton County operates Irish Bend Park dawn to dusk with a designated road-end parking clearing and walk-in path onto county-owned gravel beach parcel 144070000300. No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by -5.5 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance -4.0 feet).",
+      "sourceUrls": [
+        "https://nape.bentoncountyor.gov/directory/irish-bend-park/",
+        "https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/MapServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Anderson Point",
+      "waterbody": "Willamette River",
+      "county": "Benton",
+      "decision": "include",
+      "matchedSpotId": "willamette-anderson-point-bank",
+      "lat": 44.337749,
+      "lng": -123.24196,
+      "reason": "OSMB and Benton County GIS confirm public parcel 145240000890 and an unpaved boat-launch approach, but dense canopy hides the shoreline and no county page confirms a usable bank path clear of the ramp. Dense riparian canopy hides the Benton County shoreline northeast of the boat ramp and no county park page documents a usable shore-fishing route clear of the launch lane; field verification and a high-water check are needed.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/MapServer/0",
+        "https://nape.bentoncountyor.gov/directory/",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Marshall Island Access",
+      "waterbody": "Willamette River",
+      "county": "Lane",
+      "decision": "include",
+      "matchedSpotId": "willamette-marshall-island-bank",
+      "lat": 44.1879,
+      "lng": -123.14654,
+      "reason": "OPRD operates Marshall Island Access as a 40-acre day-use park with paved parking and an open shoreline approach inside the greenway boundary. No place to stand is confirmed above expected high water. The mapped shoreline point clears high water by 1.6 feet, short of the required 3 feet, and a 15-meter inland check also fell short (best clearance 2.8 feet).",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=216",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/OR_State_Park_Viewonly/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Browns Landing",
+      "waterbody": "Willamette River",
+      "county": "Lane",
+      "decision": "include",
+      "matchedSpotId": "willamette-browns-landing-bank",
+      "lat": 44.198173,
+      "lng": -123.164217,
+      "reason": "OPRD owns only a 0.36-acre turnaround and narrow canopy-covered hand-carry bank (1604100000201), while the adjacent open clearing east of the site is private property. OPRD's 0.36-acre parcel shoreline at Browns Landing is obscured by tree canopy at the hand-carry launch while the adjacent open clearing to the east is private property; usable public shore footing needs field verification and a high-water check.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/OR_State_Park_Viewonly/FeatureServer/0",
+        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Default/MapServer/4",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Christensens Landing (Christensen's Boat Ramp)",
+      "waterbody": "Willamette River",
+      "county": "Lane",
+      "decision": "include",
+      "matchedSpotId": "willamette-christensens-landing-bank",
+      "lat": 44.18825,
+      "lng": -123.1439,
+      "reason": "OPRD owns gravel parking and 3.05 acres north of the boat ramp (1604110001001), but canopy hides the public shoreline and the open gravel bar south of the ramp is private. Dense riparian forest hides OPRD's 3.05-acre shoreline north of the boat ramp at Christensens Landing while the open gravel bar south of the ramp is private property; a usable public bank position needs field verification and a high-water check.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/OR_State_Park_Viewonly/FeatureServer/0",
+        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Default/MapServer/4",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "Bond Butte Pond",
+      "waterbody": "Bond Butte Pond",
+      "county": "Linn",
+      "decision": "include",
+      "matchedSpotId": "bond-butte-pond-bank",
+      "lat": 44.324247,
+      "lng": -123.059207,
+      "reason": "ODFW manages Bond Butte Pond with a public gravel parking lot off Bond Butte Drive and a flat perimeter path to open south-bank fishing positions. Open public ODFW borrow-pit pond with verified parking and bank pins. Isolated from rivers and streams (no surface connection), so river high-water limits do not apply.",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2026-12-31&field_waterbody_name_value_1=BOND&field_zone_value=All",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=BOND&field_zone_value=All"
+      ]
+    },
+    {
+      "name": "Peoria County Park",
+      "waterbody": "Willamette River",
+      "county": "Linn",
+      "decision": "duplicate",
+      "matchedSpotId": "willamette-peoria-park-bank",
+      "lat": 44.45408,
+      "lng": -123.20977,
+      "reason": "Already present in data/spots.json as willamette-peoria-park-bank.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://gis.co.linn.or.us/arcgis/rest/services/Places/Linn_County_Parks/MapServer/0"
+      ]
+    },
+    {
+      "name": "Eagle Park lower ponds (former gravel-mine ponds)",
+      "waterbody": "Eagle Park ponds",
+      "county": "Linn",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "lat": 44.2535,
+      "lng": -123.1715,
+      "reason": "City of Harrisburg documents two linked lower ponds and a third smaller pond inside Eagle Park with planned RTP trail access, but neither ODFW nor the city names any fish species or stocking in those separate lower ponds.",
+      "sourceUrls": [
+        "https://www.ci.harrisburg.or.us/parksrec/page/eagle-park-no-camping-or-fires",
+        "https://www.ci.harrisburg.or.us/parksrec/page/eagle-park-grants-development-planned",
+        "https://www.ci.harrisburg.or.us/parksrec"
+      ]
+    },
+    {
+      "name": "Snag Boat Bend Unit (William L. Finley National Wildlife Refuge)",
+      "waterbody": "Lake Creek / Willamette River sloughs",
+      "county": "Linn",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "lat": 44.4316,
+      "lng": -123.2266,
+      "reason": "USFWS states fishing is allowed at the Snag Boat Bend Unit under state regulations and notes high-water boat entry into Lake Creek from Peoria boat launch, but names no bank-fishing spot or accepted shore species and closes trails beyond the boardwalk seasonally from October 1 through January 31.",
+      "sourceUrls": [
+        "https://www.fws.gov/refuge/william-l-finley/visit-us/activities/fishing",
+        "https://www.fws.gov/refuge/william-l-finley"
+      ]
+    },
+    {
+      "name": "Monroe City Park Launch (Long Tom River)",
+      "waterbody": "Long Tom River",
+      "county": "Benton",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "lat": 44.315498,
+      "lng": -123.295847,
+      "reason": "OSMB lists this Long Tom River hand-carry launch with public_display=No and PARKING=No; Benton County GIS shows City of Monroe riverfront parcels around the Monroe drop structure, but city park pages did not confirm public bank-fishing permission, parking, or safe footing around the low-head dam.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    {
+      "name": "High Pass Road Launch (Long Tom River)",
+      "waterbody": "Long Tom River",
+      "county": "Lane",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "lat": 44.215312,
+      "lng": -123.268886,
+      "reason": "OSMB lists public_display=No and PARKING=No; aerial imagery shows a rural highway bridge crossing flanked by private agricultural fields with no public parking lot or documented bank access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Old River Road Access (Long Tom River)",
+      "waterbody": "Long Tom River",
+      "county": "Benton",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "lat": 44.37372,
+      "lng": -123.261229,
+      "reason": "OSMB lists public_display=No and PARKING=No; aerial imagery shows a narrow county road bridge surrounded by private fields and dense riparian brush with no public parking or bank-fishing access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Bundy Road Bridge Access (Long Tom River)",
+      "waterbody": "Long Tom River",
+      "county": "Benton",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "lat": 44.380051,
+      "lng": -123.248855,
+      "reason": "OSMB lists public_display=No and PARKING=No; aerial imagery shows a narrow road bridge bordered by orchards and private land with no public parking lot or documented bank access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "West bank of Willamette River at Hwy 99E bridge (Harrisburg)",
+      "waterbody": "Willamette River",
+      "county": "Lane",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "lat": 44.2695,
+      "lng": -123.1765,
+      "reason": "Lane County RLID shows a small Lane County parcel (1504160000101) and a Willamette Riverkeeper parcel (1504160001200) near the west bridge approach, with a dirt pullout south of Hwy 99E, but no manager page or signage documents lawful public parking or shore-fishing access there.",
+      "sourceUrls": [
+        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Default/MapServer/4"
+      ]
+    },
+    {
+      "name": "Other Harrisburg City Parks (Arrow Leaf, Priceboro, BN, Skate Park, Heritage Park)",
+      "waterbody": "None (inland parks)",
+      "county": "Linn",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "lat": 44.2725,
+      "lng": -123.168,
+      "reason": "City of Harrisburg Parks System lists these five municipal parks as inland playgrounds, skate/tennis courts, picnic lawns, and museum grounds with no river or pond frontage.",
+      "sourceUrls": [
+        "https://www.ci.harrisburg.or.us/parksrec"
+      ]
+    },
+    {
+      "name": "OPRD boat-in Willamette River Greenway parcels (12 corridor parcels: Buckskin Mary, Marshall Island Landing, Gravel Bar, Beacon, Harkens Lake North/South, Hoacum Island, Halsey, Willis Refuge, Blue Ruin Island/Landing, Sam Daws, Scandia)",
+      "waterbody": "Willamette River",
+      "county": "Lane / Linn / Benton",
+      "decision": "exclude",
+      "matchedSpotId": null,
+      "lat": 44.31,
+      "lng": -123.19,
+      "reason": "OPRD GIS marks all 12 greenway properties REC_DISPLAY=NO without public road approaches, day-use parking, or OSMB road-access listings; they are undeveloped river islands or boat-in greenway conservation parcels.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/OR_State_Park_Viewonly/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "Thompson's Mill State Heritage Site (Calapooia River)",
+      "waterbody": "Calapooia River",
+      "county": "Linn",
+      "decision": "unresolved",
+      "matchedSpotId": null,
+      "lat": 44.46148,
+      "lng": -123.0816,
+      "reason": "Lies slightly north of the 44.46 N Harrisburg corridor boundary on the Calapooia River (not the Willamette mainstem) and requires a separate Calapooia River rules and OPRD fishing-permission review before inclusion.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/OR_State_Park_Viewonly/FeatureServer/0"
+      ]
+    }
+  ],
+  "waPausedForHighWater": [
+    {
+      "id": "grays-covered-bridge-north-bank",
+      "name": "Grays River · Covered Bridge north bank",
+      "waterType": "river",
+      "region": "Grays River · Wahkiakum County",
+      "species": [
+        "salmon",
+        "trout"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": 1.28,
+      "required": 2,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. The forecast for Grays at the covered bridge rose to 28.35 feet, leaving 1.28 feet of clearance below the 29.6-foot bank top, short of the required 2 feet."
+    },
+    {
+      "id": "elochoman-beaver-creek-easement",
+      "name": "Elochoman River · Beaver Creek east-bank easement",
+      "waterType": "river",
+      "region": "Cathlamet · Wahkiakum County",
+      "species": [
+        "trout",
+        "salmon"
+      ],
+      "active": false,
+      "auditStatus": "supported",
+      "hasParking": true,
+      "hasFishing": true,
+      "waterSpeed": [
+        "slow"
+      ],
+      "highWaterStatus": "short",
+      "margin": 0.88,
+      "required": 3,
+      "validThrough": "2026-12-30",
+      "nextReviewAt": "2026-12-30",
+      "reason": "No place to stand is confirmed above expected high water. Estimated high water is 56.8 feet (lidar water surface 50.1 feet plus the 6.7-foot rise at Elochoman above Cathlamet), leaving 0.88 feet of clearance below the 57.7-foot bank top, short of the required 3 feet."
+    }
+  ],
+  "limitations": [
+    "linncountyor.gov returned HTTP 403 Cloudflare challenge; McCartney County Park relied on OSMB open status, Linn County GIS park and owned-parcel layers, 2025 county orthoimagery, and centered Esri imagery.",
+    "codepublishing.com/OR/Harrisburg/ returned a Cloudflare challenge; City of Harrisburg park pages were used directly.",
+    "Benton County Anderson Point page returned HTTP 404; Anderson Point shoreline remains canopy-covered and unresolved.",
+    "FEMA NFHL fetch failed; Bond Butte Pond isolation uses USGS NHD waterbody FCODE 43615 and flowline geometry (nearest intermittent stream 754 m east).",
+    "Harrisburg (USGS 14166000), Corvallis (USGS 14171600), and Vida (USGS 14162500) lack surveyed NAVD88 datums and supply stage rises only."
+  ]
+}
