@@ -272,8 +272,7 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .detail-tabs{overflow-x:auto}.detail-tabs button{flex-shrink:0}
 @media(max-width:760px){
  .map-tile-status{top:57px;right:12px}
- .map-area:has(.detail-panel) .map-filter-reset{display:flex}
- .map-area:has(.map-filter-reset) .map-tile-status{top:108px}
+ .map-area:has(.map-filter-reset):not(:has(.detail-panel)) .map-tile-status{top:126px}
+ .map-area:has(.detail-panel) .map-tile-status{top:57px}
  .workspace .map-area:has(.map-tile-status) .detail-panel:not(.detail-modal):not(.detail-fullscreen){height:min(var(--detail-height,88%),calc(100% - 115px))}
- .workspace .map-area:has(.map-tile-status):has(.map-filter-reset) .detail-panel:not(.detail-modal):not(.detail-fullscreen){height:min(var(--detail-height,88%),calc(100% - 166px))}
 }
