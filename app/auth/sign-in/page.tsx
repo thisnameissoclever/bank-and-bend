@@ -161,6 +161,7 @@ export default function SignIn() {
                         if (verified.error || !data.user?.id || verified.data.user?.id !== data.user.id) throw new Error('Account changed');
                         confirmFavoritePassword(favoriteEntry.current, data.user.id);
                     }
+                    setPassword('');
                     clearReturn();
                     window.location.assign(favoriteDestination(favoriteEntry.current) ?? returnTo());
                     return;
@@ -211,7 +212,8 @@ export default function SignIn() {
         }
         catch {
             if (view === 'signup') clearReturn();
-            setPassword('');
+            if (view !== 'signup') setPassword('');
+            setShow(false);
             setMessage(view === 'login' ? 'Check your email and password and try again.' : view === 'signup' ? 'We couldn’t create your account. Try again.' : view === 'recovery' ? 'Could not save your password. Request a new link and try again.' : 'We couldn’t complete that request. Try again.');
         }
         finally {
@@ -308,7 +310,7 @@ export default function SignIn() {
 <section className="account-view">
 <div className="account-card">
   <div className="account-intro">
-<h1>{title[view]}</h1>{(view === 'login' || view === 'signup') && <p>Keep favorites and visits in sync across devices.</p>}{view === 'reset' && <p>Enter the email address you use to log in.</p>}{view === 'check' && <p>{notice}</p>}{view === 'delete' && <p>This permanently deletes your account and all its data, including favorites and visits.</p>}</div>
+<h1>{title[view]}</h1>{view === 'account' && notice && <p role="status">{notice}</p>}{(view === 'login' || view === 'signup') && <p>Keep favorites and visits in sync across devices.</p>}{view === 'reset' && <p>Enter the email address you use to log in.</p>}{view === 'check' && <p>{notice}</p>}{view === 'delete' && <p>This permanently deletes your account and all its data, including favorites and visits.</p>}</div>
   {(view === 'login' || view === 'signup') && <>
 <div className="account-providers">
 <button disabled={busy} onClick={() => oauth('google')}>
@@ -340,12 +342,12 @@ export default function SignIn() {
    {view === 'recovery' && message && <button type="button" disabled={busy} className="account-text" onClick={() => change('reset')}>Request a new reset link</button>}
    {message && <p className="account-error" role="alert">{message}</p>}
    <button className="account-primary" disabled={busy || (view === 'account' && (!username.trim() || username === saved))}>{view === 'login' ? 'Log in' : view === 'signup' ? 'Create account' : view === 'reset' ? 'Send reset link' : view === 'recovery' ? 'Save password' : 'Save username'}</button>
-   {view === 'account' && notice && <p role="status">{notice}</p>}
   </form>}
   {!['login', 'signup', 'reset', 'recovery', 'account'].includes(view) && message && <p className="account-error" role="alert">{message}</p>}
   {(view === 'login' || view === 'signup') && <p className="account-switch">{view === 'login' ? 'New to Bank & Bend?' : 'Already have an account?'} <button disabled={busy} className="account-text" onClick={() => change(view === 'login' ? 'signup' : 'login')}>{view === 'login' ? 'Sign up' : 'Log in'}</button>
 </p>}
-  {(view === 'reset' || view === 'check' || (view === 'saved' && !message)) && <button disabled={busy} className="account-text" onClick={() => change('login')}>Back to log in</button>}
+  {(view === 'reset' || view === 'check') && <button disabled={busy} className="account-text" onClick={() => change('login')}>Back to log in</button>}
+  {view === 'saved' && !message && <button disabled={busy} className="account-primary" onClick={() => change('login')}>Log in</button>}
   {view === 'saved' && message && <button disabled={busy} onClick={retryRecoverySignOut}>Sign out</button>}
   {view === 'account' && <div className="account-actions">
 <button disabled={busy} onClick={signOut}>Sign out</button>

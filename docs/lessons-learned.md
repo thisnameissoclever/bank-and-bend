@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Retry a failed signup without refilling the form
+
+The signup test used to type the password again after a failed submission. That masked a form reset that prevented a direct retry. Keep the password masked in the open form until the visitor succeeds or leaves signup. Test a failed submission with the password visible, check that it becomes hidden, and retry without entering it again.
+
 ## Verify dialog placement on the actual page
 
 The standalone favorite prompt was centered, but the site reset the browser’s default dialog margins. The prompt opened in the upper-left corner. Set the dialog margins explicitly and check the center of the rendered dialog against the viewport on phones, unfolded screens, tablets, and desktops. A page can pass an overflow check with the dialog in the wrong place.
