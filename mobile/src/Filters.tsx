@@ -1,5 +1,6 @@
+import {useResponsiveLayout} from './use-responsive-layout';
 import React, {useState} from 'react';
-import {Modal, Pressable, ScrollView, Text, useWindowDimensions, View} from 'react-native';
+import {Modal, Pressable, ScrollView, Text, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {
   AVAILABILITY_STATES,
@@ -55,7 +56,7 @@ export function Filters({
   onClose,
   countFor,
 }: Props) {
-  const wide = useWindowDimensions().width >= 700;
+  const {filterColumns: wide} = useResponsiveLayout();
   const [draft, setDraft] = useState<FilterValues>(() => ({
     ...filters,
     minScores: {...filters.minScores},

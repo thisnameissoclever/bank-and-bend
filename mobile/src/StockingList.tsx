@@ -1,5 +1,6 @@
+import {useResponsiveLayout} from './use-responsive-layout';
 import React from 'react';
-import {FlatList, Text, useWindowDimensions, View} from 'react-native';
+import {FlatList, Text, View} from 'react-native';
 import type {Spot, ScoreWeights} from '@bank-and-bend/core/model';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import {StockingCard} from './StockingCard';
@@ -16,7 +17,7 @@ type Props = {
 };
 
 export function StockingList({spots, weights, day, options, onSpot, onHistory, travelLabel}: Props) {
-  const wide = useWindowDimensions().width >= 700;
+  const {columns: wide} = useResponsiveLayout();
   const rows: Spot[][] = [];
   for (let i = 0; i < spots.length; i += wide ? 2 : 1) {
     rows.push(spots.slice(i, i + (wide ? 2 : 1)));

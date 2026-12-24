@@ -1,5 +1,6 @@
+import {useResponsiveLayout} from './use-responsive-layout';
 import React, {useState} from 'react';
-import {Modal, Pressable, ScrollView, Text, useWindowDimensions, View} from 'react-native';
+import {Modal, Pressable, ScrollView, Text, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {STOCKING_DAYS, type StockingOptions, type StockingSize} from '@bank-and-bend/core/stocking-view';
 import {Choices, Select} from './FilterControls';
@@ -15,7 +16,7 @@ type Props = {
 };
 
 export function StockingFilters({options, species, countFor, onApply, onSpotFilters, onClose}: Props) {
-  const wide = useWindowDimensions().width >= 700;
+  const {filterColumns: wide} = useResponsiveLayout();
   const [draft, setDraft] = useState<StockingOptions>(() => ({
     ...options, sizes: [...options.sizes], species: [...options.species],
   }));

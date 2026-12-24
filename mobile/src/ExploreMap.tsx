@@ -8,6 +8,8 @@ import Constants from 'expo-constants';
 import Storage from 'expo-sqlite/kv-store';
 import type {ScoreWeights, Spot} from '@bank-and-bend/core/model';
 import {
+  mapGesture,
+  type MapGesture,
   mapLayers,
   nativeGroups,
   offlineGroups,
@@ -74,7 +76,9 @@ export function ExploreMap({
   const opening = useRef(false);
   const map = useRef<MapView>(null),
     current = useRef(region),
-    start = useRef(region),
+    gesture = useRef<MapGesture | null>(null),
+    canvas = useRef<View>(null),
+    canvasOrigin = useRef<{x: number; y: number} | null>(null),
     touched = useRef(false),
     restored = useRef(false),
     dragging = useRef(false),
@@ -121,28 +125,26 @@ export function ExploreMap({
   }, [nativeLoaded]);
   const pan = useRef(
     PanResponder.create({
-      onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) + Math.abs(g.dy) > 5,
-      onPanResponderGrant: () => {
-        start.current = current.current;
+      onMoveShouldSetPanResponder: (e, g) => e.nativeEvent.touches.length >= 2 || Math.abs(g.dx) + Math.abs(g.dy) > 5,
+      onPanResponderGrant: (e) => {
         touched.current = true;
+        gesture.current = null;
+        applyTouches(e.nativeEvent.touches);
       },
-      onPanResponderMove: (_, g) => {
-        const r = start.current;
-        update({
-          ...r,
-          longitude: Math.max(
-            -180,
-            Math.min(180, r.longitude - (g.dx / Math.max(1, sizeRef.current.width)) * r.longitudeDelta),
-          ),
-          latitude: Math.max(
-            -85,
-            Math.min(85, r.latitude + (g.dy / Math.max(1, sizeRef.current.height)) * r.latitudeDelta),
-          ),
-        });
-      },
-      onPanResponderRelease: () => update(current.current, true),
+      onPanResponderStart: (e) => applyTouches(e.nativeEvent.touches),
+      onPanResponderMove: (e) => applyTouches(e.nativeEvent.touches),
+      onPanResponderEnd: (e) => applyTouches(e.nativeEvent.touches),
+      onPanResponderRelease: () => { gesture.current = null; update(current.current, true); },
+      onPanResponderTerminate: () => { gesture.current = null; update(current.current, true); },
     }),
   ).current;
+  function applyTouches(touches: readonly {identifier: number; pageX: number; pageY: number}[]) {
+    const origin = canvasOrigin.current;
+    if (!origin) return;
+    const next = mapGesture(gesture.current, current.current, touches.map(t => ({id: t.identifier, x: t.pageX - origin.x, y: t.pageY - origin.y})), sizeRef.current.width, sizeRef.current.height);
+    gesture.current = next;
+    if (next) update(next.region);
+  }
   const sizeRef = useRef(size);
   sizeRef.current = size;
   function move(r: Region, save = false) {
@@ -273,7 +275,7 @@ export function ExploreMap({
         </View>
       )}
       {layers.local && (
-        <View style={{flex: 1, backgroundColor: '#091713'}} {...pan.panHandlers}>
+        <View ref={canvas} onLayout={() => canvas.current?.measureInWindow((x, y) => { canvasOrigin.current = {x, y}; })} style={{flex: 1, backgroundColor: '#091713'}} {...pan.panHandlers}>
           {groups.map((group) => {
             const p = project(group[0], region, size.width, size.height);
             return (

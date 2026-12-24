@@ -1,5 +1,6 @@
+import {useResponsiveLayout} from './use-responsive-layout';
 import React, {useEffect, useRef, useState} from 'react';
-import {Alert, Linking, Pressable, Text, View, useWindowDimensions} from 'react-native';
+import {Alert, Linking, Pressable, Text, View} from 'react-native';
 import {
   SCORE_LABELS,
   availabilityFor,
@@ -47,8 +48,10 @@ function SourceLink({source}: {source: Source}) {
     </View>
   );
 }
-function Disclosure({label, children, onToggle}: {label: string; children: React.ReactNode; onToggle?: () => void}) {
-  const [open, setOpen] = useState(false);
+function Disclosure({label, children, onToggle, expanded, onExpandedChange}: {label: string; children: React.ReactNode; onToggle?: () => void; expanded?: boolean; onExpandedChange?: (open: boolean) => void}) {
+  const [localOpen, setLocalOpen] = useState(false);
+  const open = expanded ?? localOpen;
+  const setOpen = onExpandedChange ?? setLocalOpen;
   return (
     <View>
       <Pressable
@@ -103,8 +106,9 @@ export function SpotOverview({
   onScore: (key: ScoreKey) => void;
   onSection: (section: 'stocking' | 'sources', y: number | null) => void;
 }) {
+  const [accessExpanded, setAccessExpanded] = useState(false);
   const scores = scoresFor(spot),
-    wide = useWindowDimensions().width >= 700;
+    wide = useResponsiveLayout().columns;
   const keys = Object.keys(SCORE_LABELS) as ScoreKey[],
     groups = wide ? [keys.slice(0, 4), keys.slice(4)] : [keys];
   const availability = availabilityFor(spot),
@@ -173,7 +177,7 @@ export function SpotOverview({
           {c.from} to {c.through}: {c.reason} · Checked {c.checkedAt}
         </Text>
       ))}
-      <Disclosure label="Access evidence and route limits" onToggle={() => remeasure(['stocking', 'sources'])}>
+      <Disclosure label="Access evidence and route limits" expanded={accessExpanded} onExpandedChange={setAccessExpanded} onToggle={() => remeasure(['stocking', 'sources'])}>
         {spot.accessAudit && (
           <>
             <Text style={d.paragraph}>{spot.accessAudit.summary}</Text>

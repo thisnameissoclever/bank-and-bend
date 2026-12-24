@@ -1,5 +1,6 @@
+import {useResponsiveLayout} from './use-responsive-layout';
 import React from 'react';
-import {FlatList, Pressable, Text, TextInput, useWindowDimensions, View} from 'react-native';
+import {FlatList, Pressable, Text, TextInput, View} from 'react-native';
 import type {Spot, ScoreWeights} from '@bank-and-bend/core/model';
 import {ExploreCard} from './ExploreCard';
 import {Icon, Logo} from './ExploreIcons';
@@ -31,35 +32,37 @@ export function ExploreHeader({
   view,
   onViewChange,
 }: HeaderProps) {
-  const wide = useWindowDimensions().width >= 700;
+  const {headerControlsInline: inline, compactHeader} = useResponsiveLayout();
   return (
     <View style={s.header}>
-      <View style={s.brandRow}>
-        <View style={s.brand}>
-          <Logo />
-          <Text style={s.brandText}>Bank & Bend</Text>
-        </View>
-        {offline && (
-          <View style={s.offline}>
-            <Icon name="offline" />
-            <Text style={s.muted}>Offline</Text>
+      <View style={compactHeader && s.headingWide}>
+        <View style={s.brandRow}>
+          <View style={s.brand}>
+            <Logo />
+            <Text style={s.brandText}>Bank & Bend</Text>
           </View>
-        )}
-      </View>
-      <View style={s.titleRow}>
-        <View style={s.sectionTabs}>
-          {(['explore', 'stocking'] as const).map((item) => (
-            <Pressable key={item} onPress={() => onTabChange(item)} accessibilityRole="tab" accessibilityState={{selected: tab === item}} style={[s.sectionTab, tab === item && s.sectionTabSelected]}>
-              <Text style={[s.sectionTabText, tab === item && s.sectionTabTextSelected]}>{item === 'explore' ? 'Explore' : 'Stocking'}</Text>
-            </Pressable>
-          ))}
+          {offline && (
+            <View style={s.offline}>
+              <Icon name="offline" />
+              <Text style={s.muted}>Offline</Text>
+            </View>
+          )}
         </View>
-        <Text style={s.muted}>
-          {count} {count === 1 ? 'spot' : 'spots'}
-        </Text>
+        <View style={[s.titleRow, compactHeader && s.titleRowWide]}>
+          <View style={s.sectionTabs}>
+            {(['explore', 'stocking'] as const).map((item) => (
+              <Pressable key={item} onPress={() => onTabChange(item)} accessibilityRole="tab" accessibilityState={{selected: tab === item}} style={[s.sectionTab, tab === item && s.sectionTabSelected]}>
+                <Text style={[s.sectionTabText, tab === item && s.sectionTabTextSelected]}>{item === 'explore' ? 'Explore' : 'Stocking'}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <Text style={s.muted}>
+            {count} {count === 1 ? 'spot' : 'spots'}
+          </Text>
+        </View>
       </View>
-      <View style={[s.controls, wide && s.controlsWide]}>
-        <View style={[s.search, wide && {flex: 1}]}>
+      <View style={[s.controls, inline && s.controlsWide]}>
+        <View style={[s.search, inline && {flex: 1}]}>
           <Icon name="search" />
           <TextInput
             style={s.input}
@@ -72,7 +75,7 @@ export function ExploreHeader({
         </View>
         <View style={s.actions}>
           <Pressable
-            style={[s.button, !wide && {flex: 1}]}
+            style={[s.button, !inline && {flexGrow: 1, flexShrink: 0}]}
             onPress={onSort}
             accessibilityRole="button"
             accessibilityLabel={`Sort: ${sortLabel}`}
@@ -81,7 +84,7 @@ export function ExploreHeader({
             <Icon name="down" size={14} />
           </Pressable>
           <Pressable
-            style={[s.button, !wide && {flex: 1}, !onFilters && {opacity: 0.5}]}
+            style={[s.button, !inline && {flexGrow: 1, flexShrink: 0}, !onFilters && {opacity: 0.5}]}
             onPress={onFilters}
             disabled={!onFilters}
             accessibilityState={{disabled: !onFilters}}
@@ -123,7 +126,7 @@ export function ExploreList({
   onSpot: (spot: Spot) => void;
   travelLabel?: (spot: Spot) => string;
 }) {
-  const wide = useWindowDimensions().width >= 700;
+  const {columns: wide} = useResponsiveLayout();
   const rows: Spot[][] = [];
   for (let i = 0; i < spots.length; i += wide ? 2 : 1) rows.push(spots.slice(i, i + (wide ? 2 : 1)));
   return (

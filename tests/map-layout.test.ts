@@ -7,6 +7,7 @@ import {DEFAULT_STOCKING} from '../lib/stocking-view.ts';
 import {exploreResults, initialExploreState} from '../mobile/src/explore-model.ts';
 import {stockingResults} from '../mobile/src/stocking-model.ts';
 import {
+  mapGesture,
   mapLayers,
   groupPoints,
   project,
@@ -207,4 +208,38 @@ test('initial phone viewport includes catalog pins in Explore and Stocking', () 
     assert.ok(offlineGroups(results, INITIAL_REGION, 393, 600, isStocking).length > 0);
     assert.ok(nativeGroups(results, INITIAL_REGION, 393, 600, true, isStocking).length > 0);
   }
+});
+
+
+test('local pinch keeps the geographic point beneath the moving gesture center', () => {
+  const start = [{id: 1, x: 80, y: 180}, {id: 2, x: 180, y: 180}];
+  const first = mapGesture(null, INITIAL_REGION, start, 400, 600)!;
+  const expanded = mapGesture(first, first.region, [{id: 1, x: 60, y: 210}, {id: 2, x: 260, y: 210}], 400, 600)!;
+  assert.equal(expanded.region.latitudeDelta, INITIAL_REGION.latitudeDelta / 2);
+  const anchor = {id: 'anchor', lng: INITIAL_REGION.longitude + (130 / 400 - 0.5) * INITIAL_REGION.longitudeDelta, lat: INITIAL_REGION.latitude - (180 / 600 - 0.5) * INITIAL_REGION.latitudeDelta};
+  const projected = project(anchor, expanded.region, 400, 600);
+  assert.ok(Math.abs(projected.x - 160) < 1e-9 && Math.abs(projected.y - 210) < 1e-9);
+  const shrunk = mapGesture(first, first.region, [{id: 1, x: 105, y: 180}, {id: 2, x: 155, y: 180}], 400, 600)!;
+  assert.equal(shrunk.region.latitudeDelta, INITIAL_REGION.latitudeDelta * 2);
+});
+
+test('local gesture rebases when fingers change and clamps invalid or extreme input', () => {
+  const one = mapGesture(null, INITIAL_REGION, [{id: 1, x: 100, y: 100}], 400, 600)!;
+  const pan = mapGesture(one, one.region, [{id: 1, x: 130, y: 120}], 400, 600)!;
+  const added = mapGesture(pan, pan.region, [{id: 1, x: 130, y: 120}, {id: 2, x: 200, y: 120}], 400, 600)!;
+  assert.deepEqual(added.region, pan.region);
+  const removed = mapGesture(added, added.region, [{id: 2, x: 200, y: 120}], 400, 600)!;
+  assert.deepEqual(removed.region, added.region);
+  const continued = mapGesture(removed, removed.region, [{id: 2, x: 210, y: 120}], 400, 600)!;
+  assert.ok(continued.region.longitude < removed.region.longitude);
+  const zero = mapGesture(null, INITIAL_REGION, [{id: 1, x: 1, y: 1}, {id: 2, x: 1, y: 1}], 400, 600)!;
+  const separated = mapGesture(zero, zero.region, [{id: 1, x: 0, y: 1}, {id: 2, x: 2, y: 1}], 400, 600)!;
+  assert.deepEqual(separated.region, INITIAL_REGION);
+  assert.equal(mapGesture(null, INITIAL_REGION, [{id: 1, x: 0, y: 0}], Infinity, 600), null);
+  const extreme = mapGesture(added, added.region, [{id: 1, x: -100000000, y: -100000000}, {id: 2, x: 100000000, y: 100000000}], 400, 600)!;
+  assert.ok(extreme.region.latitudeDelta >= 0.0001 && extreme.region.longitudeDelta >= 0.0001);
+  const far = mapGesture(one, one.region, [{id: 1, x: 1e8, y: 1e8}], 400, 600)!;
+  assert.ok(Math.abs(far.region.latitude) <= 85 && Math.abs(far.region.longitude) <= 180);
+  const wide = mapGesture(added, added.region, [{id: 1, x: 164.999, y: 120}, {id: 2, x: 165.001, y: 120}], 400, 600)!;
+  assert.ok(wide.region.latitudeDelta <= 30 && wide.region.longitudeDelta <= 60);
 });

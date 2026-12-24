@@ -7,7 +7,6 @@ import {
   Share,
   Text,
   View,
-  useWindowDimensions,
 } from 'react-native';
 import {
   availabilityFor,
@@ -23,6 +22,7 @@ import {SpotOverview} from './SpotOverview';
 import {ScoreDetails} from './ScoreDetails';
 import {d} from './detail-styles';
 import {Icon} from './ExploreIcons';
+import {useResponsiveLayout} from './use-responsive-layout';
 
 export function SpotDetails({
   spot,
@@ -55,14 +55,14 @@ export function SpotDetails({
   const pending = useRef<Target | null>(startAtStocking ? 'stocking' : null);
   const generation = useRef(0);
   const scheduled = useRef(false);
-  const dimensions = useWindowDimensions();
+  const {columns: wide, compactTabs} = useResponsiveLayout();
   const layoutKey = useMemo(() => {
     generation.current += 1;
     bodyY.current = null;
     tabsHeight.current = null;
     positions.current = {};
     return generation.current;
-  }, [spot, allSpots, day, weights, page, dimensions.width, dimensions.height, dimensions.fontScale]);
+  }, [spot, allSpots, day, weights, page]);
   const availability = availabilityFor(spot),
     fit = fitAssessment(spot, weights);
   const flush = () => {
@@ -121,8 +121,8 @@ export function SpotDetails({
             </Pressable>
             {offline && <Text style={d.muted}>Offline</Text>}
           </View>
-          <View style={[d.row, dimensions.width >= 700 && {alignSelf: 'flex-start', maxWidth: 640}]}>
-            <View style={dimensions.width >= 700 ? {flexShrink: 1} : {flex: 1}}>
+          <View style={[d.row, wide && {alignSelf: 'flex-start', maxWidth: 640}]}>
+            <View style={wide ? {flexShrink: 1} : {flex: 1}}>
               <Text style={d.title}>{spot.name}</Text>
               <Text style={d.muted}>
                 {spot.region}, {spot.state} ·{' '}
@@ -227,7 +227,7 @@ export function SpotDetails({
                 key={tab}
                 style={[
                   d.tab,
-                  dimensions.width < 300 * dimensions.fontScale + 46 && d.compactTab,
+                  compactTabs && d.compactTab,
                   tab === activeTab && d.activeTab,
                 ]}
                 accessibilityRole="tab"
