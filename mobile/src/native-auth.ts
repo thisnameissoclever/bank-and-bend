@@ -103,7 +103,7 @@ export function createNativeAuth(notify: (event: Notice) => void) {
       if (provider === 'google') {
         installNativeWebCrypto(globalThis, {
           fill: bytes => { Crypto.getRandomValues(bytes); },
-          sha256: bytes => Crypto.digest(Crypto.CryptoDigestAlgorithm.SHA256, bytes),
+          sha256: bytes => Crypto.digest(Crypto.CryptoDigestAlgorithm.SHA256, new Uint8Array(bytes)),
         });
         const result = await client.auth.signInWithOAuth({provider: 'google', options: {redirectTo: AUTH_CALLBACK, skipBrowserRedirect: true}});
         if (signal.aborted || disposed) return 'cancelled';
@@ -114,7 +114,10 @@ export function createNativeAuth(notify: (event: Notice) => void) {
         const exchanged = await client.auth.exchangeCodeForSession(callbackCode(browser.url));
         if (signal.aborted || disposed) return 'cancelled';
         if (exchanged.error) throw exchanged.error;
-        if (exchanged.data.redirectType === 'recovery') { notify('recovery'); return 'cancelled'; }
+        if ('redirectType' in exchanged.data && exchanged.data.redirectType === 'recovery') {
+          notify('recovery');
+          return 'cancelled';
+        }
         return succeed(client, exchanged.data.session, signal, started);
       }
       const nonce = Crypto.randomUUID();
