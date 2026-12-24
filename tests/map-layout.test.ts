@@ -189,6 +189,30 @@ test('stocking key reserves its footprint without changing ordinary map geometry
 });
 
 
+test('raised Explore legend clears marker bounds and leaves Stocking geometry unchanged', () => {
+  const point = {id: 'a', lat: 0, lng: 0};
+  assert.equal(markerFits({x: 100, y: 421}, 400, 600, point), true);
+  assert.equal(markerFits({x: 100, y: 422}, 400, 600, point), false);
+  assert.equal(markerFits({x: 100, y: 422}, 400, 600, point, true), true);
+  assert.equal(markerFits({x: 220, y: 422}, 400, 600, point), true);
+  assert.equal(nativeMarkerFits({x: 100, y: 442}, 400, 600, point), true);
+  assert.equal(nativeMarkerFits({x: 100, y: 443}, 400, 600, point), false);
+  assert.equal(nativeMarkerFits({x: 100, y: 443}, 400, 600, point, true, true), true);
+  assert.equal(nativeMarkerFits({x: 220, y: 443}, 400, 600, point), true);
+});
+
+test('grouping chooses an anchor clear of the raised Explore legend', () => {
+  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
+  const at = (id: string, x: number, y: number) => ({id, lat: (0.5 - y / 600) * 10, lng: (x / 400 - 0.5) * 10});
+  for (const [group, blockedY, clearY] of [[offlineGroups, 423, 420], [nativeGroups, 444, 440]] as const) {
+    const blocked = at('blocked', 100, blockedY), clear = at('clear', 100, clearY);
+    const groups = group([blocked, clear], region, 400, 600);
+    assert.equal(groups.length, 1);
+    assert.equal(groups[0][0].id, 'clear');
+    assert.deepEqual(groups[0].map(p => p.id).sort(), ['blocked', 'clear']);
+  }
+});
+
 test('map layers keep local pins until imagery loads and retain a loaded map offline', () => {
   assert.deepEqual(mapLayers(true, true, false), {mountNative: false, native: false, local: true});
   assert.deepEqual(mapLayers(false, false, false), {mountNative: false, native: false, local: true});

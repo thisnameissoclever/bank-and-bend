@@ -37,10 +37,22 @@ test('mobile source descriptions retain facts and dates without transport errors
     for (const note of evidence) {
       if (!note) continue;
       const text = sourceEvidence(note);
-      assert.doesNotMatch(text, /\b(?:HTTP\s*|returned\s+)[45]\d{2}\b|retrieval (?:blocked|failed)|failed to retrieve|browser rendering succeeded|could not be retrieved separately/i, spot.id + ' / ' + text);
+      assert.doesNotMatch(text, /\b(?:HTTP\s*|returned\s*)[45]\d{2}\b|retrieval (?:blocked|failed|was restricted)|automated retrieval|direct page retrieval succeeds|direct retrieval still ends|failed to retrieve|browser rendering succeeded|could not be retrieved separately/i, spot.id + ' / ' + text);
       assert.ok(text.trim(), spot.id + ' / ' + note);
     }
   }
+});
+
+test('source wording preserves dated facts while describing unavailable pages plainly', () => {
+  assert.equal(sourceEvidence('Direct retrieval was restricted; indexed agency text was available.'), 'Based on a search excerpt.');
+  assert.equal(sourceEvidence('The 2026 rate-sheet DOCX was unreadable through web extraction and direct retrieval returned403; a separate charge for bank-only visitors was not established.'),
+    'The 2026 rate sheet was unavailable. A separate fee for bank fishing remains unconfirmed.');
+  assert.equal(sourceEvidence('November 6 direct retrieval still ends July 20, 2010: anatoxin-a 0.060 and microcystin 0.211 micrograms/L. These historical samples do not establish current clearance.'),
+    'As of November 6, the latest sample was from July 20, 2010. Anatoxin-a 0.060 and microcystin 0.211 micrograms/L. These historical samples do not establish current clearance.');
+  assert.equal(sourceEvidence('Wind on the exposed lake and nearshore weeds can restrict control and retrieval.'),
+    'Wind on the exposed lake and nearshore weeds can restrict control and retrieval.');
+  assert.equal(sourceEvidence('November 13 retrieval still lists September 22 as the latest sample: anatoxin-a below detection and microcystin 0.400 micrograms/L, both below recreational guidance.'),
+    'As of November 13, the latest sample was from September 22. Anatoxin-a below detection and microcystin 0.400 micrograms/L, both below recreational guidance.');
 });
 
 test('spot pages keep the research log out of the public source list', () => {
