@@ -34,6 +34,10 @@ When the initial account check failed, reconnecting could replace filters chosen
 
 A save can pass authentication before the user deletes the account, then write after deletion. Lock the same Auth row in both transactions. Test both orders for newly created and migrated accounts. After deletion, a delayed save must leave the journal, preferences, and profile empty.
 
+## Register the emulator before boot
+
+The local test helper took a build queue slot while the shared device registry still showed the emulator as unclaimed. Register the session before opening the emulator and release the claim only after shutdown. Verify that both projects report the same owner during the run and no owner afterward. See [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md).
+
 ## New access records need the complete spot shape
 
 An inactive Big Eddy draft omitted the walk object and supplied two current categories. The map still reads walk data when filtering inactive spots, and the current filter expects one category for the casting position. Keep the walk object with a null duration when the route is uncertain. Use an empty current category list when evidence cannot establish the primary current at an inactive spot. Run the model, access navigation and public research tests before publishing a new record.

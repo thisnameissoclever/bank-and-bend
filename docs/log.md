@@ -196,3 +196,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) records the guest favorite prompt and how the site resumes the save after sign-in.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how the site keeps pending favorites with the right sign-in and protects preference saves across tabs.
 - Linked [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) to the sign-in and save paths. [[ARCHITECTURE]](ARCHITECTURE.md) describes what happens to older unsent settings when an account connects.
+
+## 2026-12-23: shared emulator reservations
+
+- [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
