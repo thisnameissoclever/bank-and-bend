@@ -49,6 +49,8 @@ Read these before designing or changing the apps, comments, accounts, notificati
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) explains how Bank & Bend and STFUAI share the Android emulator.
 
+- [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) explains guest access and when the app opens straight to Explore Map.
+
 ## History
 
 - [[lessons-learned]](lessons-learned.md): mistakes from past updates and how to avoid them

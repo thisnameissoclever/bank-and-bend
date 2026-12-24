@@ -205,3 +205,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: shared emulator reservations
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
+
+## 2026-12-23: first launch
+
+- [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) records the approved account choices and the return to Explore Map on later launches.
