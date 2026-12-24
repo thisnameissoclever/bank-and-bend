@@ -84,6 +84,7 @@ export function markerFits(
   width: number,
   height: number,
   point?: Point,
+  stocking = false,
 ): boolean {
   const left = p.x - 75,
     right = p.x + 75,
@@ -92,13 +93,15 @@ export function markerFits(
   if (left < 0 || right > width || top < 0 || bottom > height) return false;
   const overlaps = (a: number, b: number, c: number, d: number) =>
     right > a && left < c && bottom > b && top < d;
-  return !overlaps(width - 66, height - 186, width, height) && !overlaps(0, height - 64, 135, height);
+  return !(stocking && overlaps(width - 190, 12, width, 112)) &&
+    !overlaps(width - 66, height - 186, width, height) && !overlaps(0, height - 64, 135, height);
 }
 export function offlineGroups<T extends Point>(
   points: T[],
   region: Region,
   width: number,
   height: number,
+  stocking = false,
 ): T[][] {
   const visible = points.filter((point) => {
     const p = project(point, region, width, height);
@@ -106,11 +109,11 @@ export function offlineGroups<T extends Point>(
   });
   const ordered = [...visible].sort(
     (a, b) =>
-      Number(markerFits(project(b, region, width, height), width, height, b)) -
-      Number(markerFits(project(a, region, width, height), width, height, a)),
+      Number(markerFits(project(b, region, width, height), width, height, b, stocking)) -
+      Number(markerFits(project(a, region, width, height), width, height, a, stocking)),
   );
   return groupPoints(ordered, region, width, height).filter((g) =>
-    markerFits(project(g[0], region, width, height), width, height, g[0]),
+    markerFits(project(g[0], region, width, height), width, height, g[0], stocking),
   );
 }
 
@@ -121,6 +124,7 @@ export function nativeMarkerFits(
   height: number,
   point: Point,
   showTypes = true,
+  stocking = false,
 ): boolean {
   const markerHeight = 15 + markerBottom(point);
   const left = p.x - 75, right = p.x + 75;
@@ -128,19 +132,20 @@ export function nativeMarkerFits(
   if (left < 0 || right > width || top < 0 || bottom > height) return false;
   const overlaps = (a: number, b: number, c: number, d: number) =>
     right > a && left < c && bottom > b && top < d;
-  return !(showTypes && overlaps(width - 165, 0, width, 70)) &&
+  return !(stocking && overlaps(width - 190, showTypes ? 64 : 12, width, showTypes ? 164 : 112)) &&
+    !(showTypes && overlaps(width - 165, 0, width, 70)) &&
     !overlaps(width - 66, height - 186, width, height) &&
     !overlaps(0, height - 64, 135, height);
 }
 
 export function nativeGroups<T extends Point>(
-  points: T[], region: Region, width: number, height: number, showTypes = true,
+  points: T[], region: Region, width: number, height: number, showTypes = true, stocking = false,
 ): T[][] {
   const visible = points.filter((point) => {
     const p = project(point, region, width, height);
     return p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height;
   });
-  const fits = (point: T) => nativeMarkerFits(project(point, region, width, height), width, height, point, showTypes);
+  const fits = (point: T) => nativeMarkerFits(project(point, region, width, height), width, height, point, showTypes, stocking);
   const ordered = [...visible].sort((a, b) => Number(fits(b)) - Number(fits(a)));
   return groupPoints(ordered, region, width, height).filter((group) => fits(group[0]));
 }

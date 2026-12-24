@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Check closures that commit out of order
+
+The mobile catalog used the largest audit ID to decide which local copy had newer closures. A transaction with a smaller ID could commit later without changing that number. Count committed entries in the append-only audit in the same query that reads the overrides. In the database test, commit ID 2 before ID 1 and verify that the catalog revision advances after each commit.
+
 ## Check an actual compressed catalog response
 
 The Vercel preview served a Brotli-compressed detail file with a weak ETag. The app and the release script expected a quoted digest without the `W/` prefix, so they rejected an otherwise valid update. Accept either tag format and always recompute the digest of the decoded response. Test both download paths with changed files and with altered content carrying the original tag.

@@ -52,9 +52,9 @@ The mobile cache reads a complete snapshot from SQLite or the bundled copy befor
 
 For local development, `node --experimental-strip-types scripts/build-mobile-seed.ts` generates the bundled copy from sanitized repository data and baseline weights. It omits live overrides. For a release, add `--live` to obtain the published catalog with current overrides and default weights. A failed download stops generation. Keep the generated file out of Git.
 
-The server reads the current access records and their audit revision in one SQL statement. This keeps the revision and the closures it describes together if someone updates an access during a download.
+The server reads the current access records and their audit revision in one SQL statement. The mobile catalog uses the count of committed rows in the append-only availability audit. Two transactions can commit in the opposite order from their assigned IDs. Counting the rows advances the revision on either commit. The website and research export keep the highest audit ID as their revision.
 
-When both local copies are valid, the app uses the one with the newer availability revision. The research date breaks ties, followed by the default weights revision. This lets a new app release bring a closure to a phone that has no signal. A download with an older availability revision cannot replace the current copy. At the same availability revision, the server can restore earlier research or default weights to correct a bad release.
+When both local copies are valid, the app uses the one with the newer availability revision. The research date breaks ties, followed by the default weights revision. If all three match, the app keeps the saved copy. Content tags can distinguish same-day edits but cannot establish their order, so the next successful refresh resolves those ties. This lets a new app release bring a closure to a phone that has no signal. A download with an older availability revision cannot replace the current copy. At the same availability revision, the server can restore earlier research or default weights to correct a bad release.
 
 ## Mobile development
 

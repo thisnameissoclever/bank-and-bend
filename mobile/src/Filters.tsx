@@ -38,6 +38,7 @@ type Props = {
   drive?: DriveLookup;
   hasLocation: boolean;
   onLocation: () => void;
+  countFor?: (filters: FilterValues) => number;
   onApply: (filters: FilterValues) => void;
   onClose: () => void;
 };
@@ -52,6 +53,7 @@ export function Filters({
   onLocation,
   onApply,
   onClose,
+  countFor,
 }: Props) {
   const wide = useWindowDimensions().width >= 700;
   const [draft, setDraft] = useState<FilterValues>(() => ({
@@ -60,7 +62,7 @@ export function Filters({
   }));
   const change = (patch: Partial<FilterValues>) => setDraft((current) => ({...current, ...patch}));
   const effective = availableFilters(draft, journal !== undefined);
-  const count = filterSpots(
+  const count = countFor ? countFor(effective) : filterSpots(
     spots,
     effective,
     journal ?? {},

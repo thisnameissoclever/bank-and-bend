@@ -142,6 +142,34 @@ test('PostgreSQL availability reads records and audit revision in one statement'
   await pg.close();
  }
 });
+test('catalog availability revision advances when audit IDs commit out of order',async()=>{
+ const {db,pg}=await database();
+ let prepared=0;
+ const counted:Database={prepare(sql){prepared++;return db.prepare(sql);},batch(statements){return db.batch(statements);}};
+ const store=createAvailabilityStore(counted,'owner');
+ const read=async(mode:'website'|'catalog')=>{prepared=0;const result=await store.get(mode);assert.equal(prepared,1);return result;};
+ try{
+  assert.deepEqual(await read('catalog'),{records:{},revision:0});
+  const payload=JSON.stringify({active:false,reason:'The access road is closed.',checkedAt:'2026-11-02',nextReviewAt:'2026-11-09',sourceUrls:['https://example.gov/park']});
+  const commit=async(id:number,spot:string)=>pg.transaction(async tx=>{
+   await tx.query('INSERT INTO availability_overrides(spot_id,payload,revision,updated_at,updated_by,change_id) VALUES($1,$2,1,$3,$4,$5)',[spot,payload,'2026-11-02','owner',spot]);
+   await tx.query('INSERT INTO availability_audit(id,spot_id,payload,revision,actor_id,changed_at,change_id) VALUES($1,$2,$3,1,$4,$5,$6)',[id,spot,payload,'owner','2026-11-02',spot]);
+  });
+  await commit(2,'lake');
+  assert.equal((await read('catalog')).revision,1);
+  assert.equal((await store.get()).revision,2);
+  const list=await createCatalogVersions([],()=>db,'owner').get('v1')!.list();
+  assert.equal(JSON.parse(list.body).availabilityRevision,1);
+  await commit(1,'river');
+  const catalog=await read('catalog');
+  assert.equal(catalog.revision,2);
+  assert.equal(catalog.records.lake.revision,1);
+  assert.equal(catalog.records.river.revision,1);
+  assert.equal((await store.get()).revision,2);
+  await db.prepare('DELETE FROM availability_overrides').run();
+  assert.deepEqual(await read('catalog'),{records:{},revision:2});
+ }finally{await pg.close();}
+});
 test('new tables deny direct public reads unless the server role is used',async()=>{
  const {pg}=await database();try{
  const grants=await pg.query<{tablename:string;anon_read:boolean;authenticated_read:boolean}>("SELECT tablename,has_table_privilege('anon','public.'||tablename,'SELECT') AS anon_read,has_table_privilege('authenticated','public.'||tablename,'SELECT') AS authenticated_read FROM pg_tables WHERE schemaname='public'");

@@ -11,7 +11,7 @@ export function createCatalogVersions(spots:Spot[],db:()=>Database|undefined,edi
   shards,
   async list(){
    const scoring=await createScoringStore(db(),editorId).get();
-   const availability=await createAvailabilityStore(db(),editorId).get();
+   const availability=await createAvailabilityStore(db(),editorId).get('catalog');
    return createCatalogFiles({spots,availabilityRecords:availability.records,availabilityRevision:availability.revision,weights:scoring.weights,weightsRevision:scoring.revision,checkedAt:CORPUS_DATE},shards).list;
   },
  }]]);

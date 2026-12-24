@@ -7,6 +7,8 @@ import {s} from './explore-styles';
 
 type HeaderProps = {
   offline: boolean;
+  tab: 'explore' | 'stocking';
+  onTabChange: (tab: 'explore' | 'stocking') => void;
   count: number;
   query: string;
   onQueryChange: (value: string) => void;
@@ -18,6 +20,8 @@ type HeaderProps = {
 };
 export function ExploreHeader({
   offline,
+  tab,
+  onTabChange,
   count,
   query,
   onQueryChange,
@@ -43,7 +47,13 @@ export function ExploreHeader({
         )}
       </View>
       <View style={s.titleRow}>
-        <Text style={s.title}>Explore</Text>
+        <View style={s.sectionTabs}>
+          {(['explore', 'stocking'] as const).map((item) => (
+            <Pressable key={item} onPress={() => onTabChange(item)} accessibilityRole="tab" accessibilityState={{selected: tab === item}} style={[s.sectionTab, tab === item && s.sectionTabSelected]}>
+              <Text style={[s.sectionTabText, tab === item && s.sectionTabTextSelected]}>{item === 'explore' ? 'Explore' : 'Stocking'}</Text>
+            </Pressable>
+          ))}
+        </View>
         <Text style={s.muted}>
           {count} {count === 1 ? 'spot' : 'spots'}
         </Text>
@@ -53,11 +63,11 @@ export function ExploreHeader({
           <Icon name="search" />
           <TextInput
             style={s.input}
-            placeholder="Search spots or fish"
+            placeholder={tab === 'stocking' ? 'Search spots or stocked fish' : 'Search spots or fish'}
             placeholderTextColor="#b9cbc0"
             value={query}
             onChangeText={onQueryChange}
-            accessibilityLabel="Search spots or fish"
+            accessibilityLabel={tab === 'stocking' ? 'Search spots or stocked fish' : 'Search spots or fish'}
           />
         </View>
         <View style={s.actions}>

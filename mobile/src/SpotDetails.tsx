@@ -32,6 +32,8 @@ export function SpotDetails({
   offline,
   onClose,
   travelLabel,
+  startAtStocking = false,
+  backLabel = 'Explore',
 }: {
   spot: Spot;
   allSpots: Spot[];
@@ -40,15 +42,17 @@ export function SpotDetails({
   offline: boolean;
   onClose: () => void;
   travelLabel?: string;
+  startAtStocking?: boolean;
+  backLabel?: 'Explore' | 'Stocking';
 }) {
   const [page, setPage] = useState<'overview' | 'scores'>('overview');
-  const [activeTab, setActiveTab] = useState<'Overview' | 'Stocking' | 'Scores' | 'Sources'>('Overview');
+  const [activeTab, setActiveTab] = useState<'Overview' | 'Stocking' | 'Scores' | 'Sources'>(startAtStocking ? 'Stocking' : 'Overview');
   type Target = ScoreKey | 'stocking' | 'sources' | 'body';
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const bodyY = useRef<number | null>(null);
   const tabsHeight = useRef<number | null>(null);
   const positions = useRef<Partial<Record<Target, number>>>({});
-  const pending = useRef<Target | null>(null);
+  const pending = useRef<Target | null>(startAtStocking ? 'stocking' : null);
   const generation = useRef(0);
   const scheduled = useRef(false);
   const dimensions = useWindowDimensions();
@@ -113,7 +117,7 @@ export function SpotDetails({
         <View>
           <View style={d.top}>
             <Pressable accessibilityRole="button" onPress={onClose}>
-              <Text style={d.link}>‹ Explore</Text>
+              <Text style={d.link}>‹ {backLabel}</Text>
             </Pressable>
             {offline && <Text style={d.muted}>Offline</Text>}
           </View>

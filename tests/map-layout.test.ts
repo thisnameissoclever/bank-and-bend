@@ -169,3 +169,13 @@ test('long names reserve additional height and clear nearby anchors', () => {
     ['long', 'nearby'],
   );
 });
+
+
+test('stocking key reserves its footprint without changing ordinary map geometry', () => {
+  const point = {id: 'a', lat: 0, lng: 0, name: 'Kress Lake'};
+  assert.equal(nativeMarkerFits({x: 300, y: 135}, 400, 600, point, false), true);
+  assert.equal(nativeMarkerFits({x: 300, y: 135}, 400, 600, point, false, true), false);
+  assert.equal(nativeMarkerFits({x: 100, y: 300}, 400, 600, point, true, true), true);
+  assert.equal(markerFits({x: 300, y: 100}, 400, 600, point, true), false);
+  assert.equal(markerFits({x: 100, y: 300}, 400, 600, point, true), true);
+});

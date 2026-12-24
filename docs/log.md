@@ -177,3 +177,8 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to keep the summary small and verify that Android packages the current offline catalog.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how the catalog keeps access records and the audit revision together during a refresh.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to verify compressed catalog downloads.
+
+## 2026-12-23: Stocking on phones and tablets
+
+- [[0015-mobile-stocking]](adr/0015-mobile-stocking.md) records the first view of each tab and how anglers choose between nearby stocked spots.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how the mobile catalog handles closure updates that commit out of order and how it chooses between two local copies.

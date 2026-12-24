@@ -4,13 +4,17 @@ import NetInfo from '@react-native-community/netinfo';
 import Storage from 'expo-sqlite/kv-store';
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import {pacificDate} from '@bank-and-bend/core/seasonality';
-import type {Spot} from '@bank-and-bend/core/model';
+import type {Filters as FilterValues, Spot} from '@bank-and-bend/core/model';
+import {DEFAULT_STOCKING, normalizeStocking, type StockingOptions} from '@bank-and-bend/core/stocking-view';
 import {ExploreHeader, ExploreList} from './src/ExploreList';
 import {ExploreMap} from './src/ExploreMap';
 import {exploreResults, initialExploreState} from './src/explore-model';
 import {openCatalog} from './src/open-catalog';
 import {SpotDetails} from './src/SpotDetails';
 import {Filters} from './src/Filters';
+import {StockingFilters} from './src/StockingFilters';
+import {StockingList} from './src/StockingList';
+import {stockedSpecies, stockingResults} from './src/stocking-model';
 import {useTravel} from './src/use-travel';
 
 type Cache = Awaited<ReturnType<typeof openCatalog>>;
@@ -21,11 +25,18 @@ const sorts = [
   {value: 'drive', label: 'Drive time'},
 ] as const;
 
+const stockingSorts = [{value: 'recent', label: 'Recent'}, ...sorts] as const;
+
 function Explore() {
   const [state, setState] = useState(initialExploreState);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [groupIds, setGroupIds] = useState<string[] | null>(null);
+  const [tab, setTab] = useState<'explore' | 'stocking'>('explore');
+  const [stockingView, setStockingView] = useState<'list' | 'map'>('list');
+  const [stocking, setStocking] = useState<StockingOptions>(DEFAULT_STOCKING);
+  const [sheet, setSheet] = useState<'stocking' | 'shared' | null>(null);
+  const [draftStocking, setDraftStocking] = useState<StockingOptions>(DEFAULT_STOCKING);
+  const [draftFilters, setDraftFilters] = useState<FilterValues>(initialExploreState().filters);
+  const [startAtStocking, setStartAtStocking] = useState(false);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [offline, setOffline] = useState(false);
   const [error, setError] = useState(false);
@@ -68,7 +79,11 @@ function Explore() {
       .then((raw) => {
         if (!alive.current) return;
         try {
-          if (raw) setState(initialExploreState(JSON.parse(raw)));
+          if (raw) {
+            const saved = JSON.parse(raw);
+            setState(initialExploreState(saved));
+            setStocking(normalizeStocking(saved?.stocking));
+          }
           setPreferencesWritable(true);
         } catch {
           console.warn('Unable to read Explore preferences.');
@@ -123,18 +138,18 @@ function Explore() {
   useEffect(() => {
     if (!preferencesLoaded || !preferencesWritable) return;
     const {query, ...filters} = state.filters;
-    const value = JSON.stringify({filters, sort: state.sort});
+    const value = JSON.stringify({filters, sort: state.sort, stocking});
     preferenceWrites.current = preferenceWrites.current
       .then(() => Storage.setItem('explore-preferences', value))
       .catch(() => {
         console.warn('Unable to save Explore preferences.');
       });
-  }, [state.filters, state.sort, preferencesLoaded, preferencesWritable]);
+  }, [state.filters, state.sort, stocking, preferencesLoaded, preferencesWritable]);
   const allSpots = useMemo(() => snapshot?.effectiveSpots ?? [], [snapshot]);
   const travel = useTravel(allSpots, offline);
-  const results = useMemo(
+  const explore = useMemo(
     () =>
-      snapshot
+      snapshot && tab === 'explore'
         ? exploreResults(
             allSpots,
             state.filters,
@@ -144,13 +159,22 @@ function Explore() {
             travel.comparison,
           )
         : [],
-    [snapshot, allSpots, state.filters, state.sort, day, travel.comparison],
+    [snapshot, tab, allSpots, state.filters, state.sort, day, travel.comparison],
   );
+  const stocked = useMemo(
+    () =>
+      snapshot && tab === 'stocking'
+        ? stockingResults(allSpots, state.filters, stocking, day, snapshot.list.weights, travel.comparison)
+        : [],
+    [snapshot, tab, allSpots, state.filters, stocking, day, travel.comparison],
+  );
+  const results = tab === 'stocking' ? stocked : explore;
+  const species = useMemo(() => sheet === 'stocking' ? stockedSpecies(allSpots) : [], [sheet, allSpots]);
   const selected = allSpots.find((spot) => spot.id === selectedId);
   useEffect(() => {
     const listener = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (filtersOpen) {
-        setFiltersOpen(false);
+      if (sheet) {
+        setSheet(sheet === 'shared' && tab === 'stocking' ? 'stocking' : null);
         return true;
       }
       if (selectedId) {
@@ -160,31 +184,20 @@ function Explore() {
       return false;
     });
     return () => listener.remove();
-  }, [filtersOpen, selectedId]);
-  useEffect(() => {
-    setGroupIds(null);
-  }, [state.filters]);
-  useEffect(() => {
-    setGroupIds((current) => {
-      if (!current) return null;
-      const available = new Set(results.map((spot) => spot.id));
-      const remaining = current.filter((id) => available.has(id));
-      return remaining.length === current.length ? current : remaining;
-    });
-  }, [results]);
-  const displayed = useMemo(
-    () => (groupIds === null ? results : results.filter((spot) => groupIds.includes(spot.id))),
-    [results, groupIds],
-  );
+  }, [sheet, tab, selectedId]);
   travel.priority.current = [
     ...(selected ? [selected.id] : []),
-    ...displayed.slice(0, 15).map((spot) => spot.id),
+    ...results.slice(0, 15).map((spot) => spot.id),
   ];
   useEffect(() => {
     if (snapshot && selectedId && !selected) setSelectedId(null);
   }, [snapshot, selectedId, selected]);
-  const onSpot = (spot: Spot) => setSelectedId(spot.id);
-  const sortIndex = sorts.findIndex((item) => item.value === state.sort);
+  const onSpot = (spot: Spot, history = false) => { setStartAtStocking(history); setSelectedId(spot.id); };
+  const choices = tab === 'stocking' ? stockingSorts : sorts;
+  const sortValue = tab === 'stocking' ? stocking.sort : state.sort;
+  const sortIndex = choices.findIndex((item) => item.value === sortValue);
+  const view = tab === 'stocking' ? stockingView : state.view;
+  const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, snapshot!.list.weights, travel.comparison).length;
   if (!snapshot || !preferencesLoaded)
     return (
       <View style={{flex: 1, backgroundColor: '#0c1b16', justifyContent: 'center', alignItems: 'center'}}>
@@ -196,23 +209,31 @@ function Explore() {
       <View style={{flex: 1, display: selected ? 'none' : 'flex'}}>
         <ExploreHeader
           offline={offline}
-          count={displayed.length}
+          tab={tab}
+          onTabChange={setTab}
+          count={results.length}
           query={state.filters.query}
           onQueryChange={(query) =>
             setState((current) => ({...current, filters: {...current.filters, query}}))
           }
-          sortLabel={sorts[sortIndex]?.label ?? 'Best fit'}
-          onSort={() =>
-            setState((current) => ({...current, sort: sorts[(sortIndex + 1) % sorts.length].value}))
-          }
-          onFilters={() => setFiltersOpen(true)}
-          view={state.view}
-          onViewChange={(view) => {
-            if (view === 'map') setGroupIds(null);
-            setState((current) => ({...current, view}));
+          sortLabel={choices[sortIndex]?.label ?? (tab === 'stocking' ? 'Recent' : 'Best fit')}
+          onSort={() => {
+            const next = choices[(sortIndex + 1) % choices.length].value;
+            if (tab === 'stocking') setStocking((current) => ({...current, sort: next}));
+            else setState((current) => ({...current, sort: next}));
+          }}
+          onFilters={() => {
+            setDraftStocking(stocking);
+            setDraftFilters(state.filters);
+            setSheet(tab === 'stocking' ? 'stocking' : 'shared');
+          }}
+          view={view}
+          onViewChange={(next) => {
+            if (tab === 'stocking') setStockingView(next);
+            else setState((current) => ({...current, view: next}));
           }}
         />
-        <View style={{flex: 1, display: state.view === 'map' ? 'flex' : 'none'}}>
+        <View style={{flex: 1, display: view === 'map' ? 'flex' : 'none'}}>
           <ExploreMap
             spots={results}
             searchQuery={state.filters.query}
@@ -220,24 +241,26 @@ function Explore() {
             offline={offline}
             onSpot={onSpot}
             onLocation={travel.locate}
-            onGroup={(spots) => {
-              setGroupIds(spots.map((spot) => spot.id));
-              setState((current) => ({...current, view: 'list'}));
-            }}
+            stocking={tab === 'stocking' ? {options: stocking, day} : undefined}
           />
         </View>
-        <View style={{flex: 1, display: state.view === 'list' ? 'flex' : 'none'}}>
-          <ExploreList
-            spots={displayed}
-            weights={snapshot.list.weights}
-            onSpot={onSpot}
+        <View style={{flex: 1, display: view === 'list' ? 'flex' : 'none'}}>
+          {tab === 'stocking' ? <StockingList
+            spots={results} weights={snapshot.list.weights} day={day} options={stocking}
+            onSpot={onSpot} onHistory={(spot) => onSpot(spot, true)}
             travelLabel={travel.origin ? travel.description : undefined}
-          />
+          /> : <ExploreList
+            spots={results} weights={snapshot.list.weights} onSpot={onSpot}
+            travelLabel={travel.origin ? travel.description : undefined}
+          />}
         </View>
       </View>
       {selected && (
         <SpotDetails
+          key={`${selected.id}-${startAtStocking}`}
           spot={selected}
+          startAtStocking={startAtStocking}
+          backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}
           allSpots={allSpots}
           day={day}
           weights={snapshot.list.weights}
@@ -246,9 +269,16 @@ function Explore() {
           travelLabel={travel.origin ? travel.description(selected) : undefined}
         />
       )}
-      {filtersOpen && (
+      {sheet === 'stocking' && (
+        <StockingFilters options={draftStocking} species={species}
+          countFor={(options) => countFor(draftFilters, options)}
+          onApply={(options) => { setStocking(options); setState((current) => ({...current, filters: draftFilters})); setSheet(null); }}
+          onSpotFilters={(options) => { setDraftStocking(options); setSheet('shared'); }}
+          onClose={() => setSheet(null)} />
+      )}
+      {sheet === 'shared' && (
         <Filters
-          filters={state.filters}
+          filters={tab === 'stocking' ? draftFilters : state.filters}
           spots={allSpots}
           weights={snapshot.list.weights}
           drive={travel.comparison}
@@ -256,11 +286,12 @@ function Explore() {
           onLocation={() => {
             void travel.locate();
           }}
+          countFor={tab === 'stocking' ? (filters) => countFor(filters, draftStocking) : undefined}
           onApply={(filters) => {
-            setState((current) => ({...current, filters}));
-            setFiltersOpen(false);
+            if (tab === 'stocking') { setDraftFilters(filters); setSheet('stocking'); }
+            else { setState((current) => ({...current, filters})); setSheet(null); }
           }}
-          onClose={() => setFiltersOpen(false)}
+          onClose={() => setSheet(tab === 'stocking' ? 'stocking' : null)}
         />
       )}
     </View>

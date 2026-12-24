@@ -1,5 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {PanResponder, Platform, Pressable, Text, View} from 'react-native';
+import {Modal, PanResponder, Platform, Pressable, ScrollView, Text, View} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
+import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import Svg, {Circle, Path} from 'react-native-svg';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import Constants from 'expo-constants';
@@ -38,7 +40,7 @@ export function ExploreMap({
   weights,
   onSpot,
   offline,
-  onGroup,
+  stocking,
   onLocation,
   searchQuery = '',
 }: {
@@ -46,7 +48,7 @@ export function ExploreMap({
   weights: ScoreWeights;
   onSpot: (spot: Spot) => void;
   offline: boolean;
-  onGroup?: (spots: Spot[]) => void;
+  stocking?: {options: StockingOptions; day: string};
   onLocation: () => Promise<{lat: number; lng: number} | null>;
   searchQuery?: string;
 }) {
@@ -57,7 +59,11 @@ export function ExploreMap({
   );
   const [region, setRegion] = useState<Region>(INITIAL_REGION),
     [size, setSize] = useState({width: 0, height: 0}),
-    [satellite, setSatellite] = useState(false);
+    [satellite, setSatellite] = useState(false),
+    [nearbyIds, setNearbyIds] = useState<string[] | null>(null);
+  const pendingZoom = useRef<{key: string; latitudeDelta: number; longitudeDelta: number; zoom?: number} | null>(null);
+  const stalledZoom = useRef<string | null>(null);
+  const opening = useRef(false);
   const map = useRef<MapView>(null),
     current = useRef(region),
     start = useRef(region),
@@ -123,6 +129,7 @@ export function ExploreMap({
   const sizeRef = useRef(size);
   sizeRef.current = size;
   function move(r: Region, save = false) {
+    stalledZoom.current = null;
     touched.current = true;
     update(r, save);
     map.current?.animateToRegion(r, 250);
@@ -146,12 +153,31 @@ export function ExploreMap({
   const groups =
     size.width && size.height
       ? configured
-        ? nativeGroups(spots, region, size.width, size.height, !offline)
-        : offlineGroups(spots, region, size.width, size.height)
+        ? nativeGroups(spots, region, size.width, size.height, !offline, Boolean(stocking))
+        : offlineGroups(spots, region, size.width, size.height, Boolean(stocking))
       : [];
-  function open(group: Spot[]) {
+  async function open(group: Spot[]) {
+    if (opening.current) return;
+    opening.current = true;
+    try {
     if (group.length === 1) {
       onSpot(group[0]);
+      return;
+    }
+    const key = group.map((spot) => spot.id).sort().join("|");
+    let cameraZoom: number | undefined;
+    if (configured && map.current) {
+      try { cameraZoom = (await map.current.getCamera()).zoom; }
+      catch { cameraZoom = undefined; }
+    }
+    const previousAttempt = pendingZoom.current;
+    if (previousAttempt?.key === key && cameraZoom !== undefined && previousAttempt.zoom !== undefined && cameraZoom <= previousAttempt.zoom + 0.01) {
+      pendingZoom.current = null;
+      setNearbyIds(group.map((spot) => spot.id));
+      return;
+    }
+    if (stalledZoom.current === key) {
+      setNearbyIds(group.map((spot) => spot.id));
       return;
     }
     const next = zoomRegion(current.current, 0.5);
@@ -159,12 +185,16 @@ export function ExploreMap({
       next.latitudeDelta === current.current.latitudeDelta &&
       next.longitudeDelta === current.current.longitudeDelta
     ) {
-      onGroup?.(group);
+      setNearbyIds(group.map((spot) => spot.id));
       return;
     }
     const groupRegion = {...next, latitude: group[0].lat, longitude: group[0].lng};
     privateRegion.current = false;
+    if (configured) pendingZoom.current = {key, latitudeDelta: current.current.latitudeDelta, longitudeDelta: current.current.longitudeDelta, zoom: cameraZoom};
     move(groupRegion, true);
+    } finally {
+      opening.current = false;
+    }
   }
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
@@ -178,10 +208,17 @@ export function ExploreMap({
           onPanDrag={() => {
             touched.current = true;
             dragging.current = true;
+            stalledZoom.current = null;
+            pendingZoom.current = null;
           }}
           onRegionChangeComplete={(r, details) => {
             const save = Boolean(restored.current && (details?.isGesture || dragging.current));
             dragging.current = false;
+            if (pendingZoom.current) {
+              const previous = pendingZoom.current;
+              stalledZoom.current = r.latitudeDelta >= previous.latitudeDelta * 0.99 && r.longitudeDelta >= previous.longitudeDelta * 0.99 ? previous.key : null;
+              pendingZoom.current = null;
+            }
             update(r, save);
           }}
         >
@@ -190,9 +227,9 @@ export function ExploreMap({
               key={group[0].id}
               coordinate={{latitude: group[0].lat, longitude: group[0].lng}}
               anchor={{x: 0.5, y: 0.3}}
-              onPress={() => open(group)}
+              onPress={() => void open(group)}
             >
-              <MapPin spots={group} weights={weights} onPress={() => open(group)} />
+              <MapPin spots={group} weights={weights} stocking={stocking} onPress={() => void open(group)} />
             </Marker>
           ))}
         </MapView>
@@ -202,7 +239,7 @@ export function ExploreMap({
             const p = project(group[0], region, size.width, size.height);
             return (
               <View key={group[0].id} style={{position: 'absolute', left: p.x - 75, top: p.y - 15}}>
-                <MapPin spots={group} weights={weights} onPress={() => open(group)} />
+                <MapPin spots={group} weights={weights} stocking={stocking} onPress={() => void open(group)} />
               </View>
             );
           })}
@@ -228,7 +265,13 @@ export function ExploreMap({
           </Pressable>
         </View>
       )}
-      <Text style={m.legend}>Overall fit · 1–10</Text>
+      {stocking ? (
+        <View style={[m.stockingLegend, {top: configured && !offline ? 64 : 12}]} accessible accessibilityLabel="Overall fit 1 to 10. 7 days since stocking. Dashed means scheduled.">
+          <Text style={m.legendText}>Overall fit {'\u00b7'} 1 to 10</Text>
+          <View style={m.legendRow}><Text style={m.flag}>7d</Text><Text style={m.legendText}>Stocked 7 days ago</Text></View>
+          <View style={m.legendRow}><Text style={[m.flag, m.flagScheduled]}>  </Text><Text style={m.legendText}>Dashed: scheduled</Text></View>
+        </View>
+      ) : <Text style={m.legend}>Overall fit {'\u00b7'} 1{'\u2013'}10</Text>}
       <View style={m.controls}>
         <Pressable
           style={m.button}
@@ -255,6 +298,27 @@ export function ExploreMap({
           <Text style={m.buttonText}>−</Text>
         </Pressable>
       </View>
+      <Modal transparent visible={nearbyIds !== null} animationType="fade" onRequestClose={() => setNearbyIds(null)}>
+        <SafeAreaView style={m.sheetBackdrop}>
+          <View style={m.sheet} accessibilityViewIsModal>
+            <View style={m.sheetHeader}>
+              <Text style={m.sheetTitle}>Nearby spots</Text>
+              <Pressable onPress={() => setNearbyIds(null)} accessibilityRole="button" accessibilityLabel="Close nearby spots"><Text style={m.sheetClose}>{"\u00d7"}</Text></Pressable>
+            </View>
+            <ScrollView>
+              {spots.filter((spot) => nearbyIds?.includes(spot.id)).map((spot, index, members) => {
+                const duplicate = members.filter((member) => member.name === spot.name).length > 1;
+                const detail = [spot.generalAreaName, spot.region, spot.state].filter(Boolean).join(' \u00b7 ');
+                return <Pressable key={spot.id} style={m.sheetRow} accessibilityRole="button"
+                  onPress={() => {setNearbyIds(null); onSpot(spot);}}>
+                  <Text style={m.sheetName}>{spot.name}{duplicate ? ` (${members.slice(0, index + 1).filter((member) => member.name === spot.name).length})` : ''}</Text>
+                  {!!detail && <Text style={m.sheetDetail}>{detail}</Text>}
+                </Pressable>;
+              })}
+            </ScrollView>
+          </View>
+        </SafeAreaView>
+      </Modal>
     </View>
   );
 }
