@@ -1,7 +1,9 @@
 import React, {useEffect, useState} from 'react';
-import {AppState, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View} from 'react-native';
+import {AppState, BackHandler, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Logo} from './ExploreIcons';
+import {AccountScreen} from './AccountScreen';
+import {type AccountFormSession, type AccountState} from './account-form';
 import {type FirstLaunchChoice, type FirstLaunchSession, type FirstLaunchState} from './first-launch';
 
 type ChoiceProps = {onChoose(choice: FirstLaunchChoice): void; busy?: boolean};
@@ -38,11 +40,17 @@ export function FirstLaunchChoiceScreen({onChoose, busy = false}: ChoiceProps) {
   );
 }
 
-export function FirstLaunchGate({session: flow, children}: {
+export function FirstLaunchGate({session: flow, accountSession, children}: {
   session: FirstLaunchSession;
+  accountSession?: AccountFormSession;
   children: React.ReactNode;
 }) {
   const [state, setState] = useState<FirstLaunchState>(flow.getState());
+  const [accountState, setAccountState] = useState<AccountState>(accountSession?.getState() ?? null);
+  useEffect(() => {
+    setAccountState(accountSession?.getState() ?? null);
+    return accountSession?.subscribe(setAccountState);
+  }, [accountSession]);
   useEffect(() => {
     const unsubscribe = flow.subscribe(setState);
     setState(flow.getState());
@@ -52,7 +60,18 @@ export function FirstLaunchGate({session: flow, children}: {
     });
     return () => { unsubscribe(); subscription.remove(); };
   }, [flow]);
-  if (state === 'complete') return <>{children}</>;
+  useEffect(() => {
+    if (state === 'complete' || !accountSession || !accountState) return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => { accountSession.cancel(); return true; });
+    return () => subscription.remove();
+  }, [state, accountSession, accountState]);
+  if (state === 'complete') return <>
+    {children}
+    <Modal visible={!!accountState} animationType="slide" onRequestClose={() => accountSession?.cancel()}>
+      {accountSession && accountState && <AccountScreen session={accountSession} />}
+    </Modal>
+  </>;
+  if (accountSession && accountState) return <AccountScreen session={accountSession} />;
   if (state === 'loading') return <View style={styles.screen} />;
   return <FirstLaunchChoiceScreen busy={state === 'working'} onChoose={(choice) => {
     void flow.choose(choice);

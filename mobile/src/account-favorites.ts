@@ -104,3 +104,93 @@ export function createAccountFavoritesClient(options: Options) {
     },
   };
 }
+
+export type MobileFavoriteState = {saved: boolean; busy: boolean; prompt: boolean; loaded: boolean};
+export function createMobileFavoriteController(spotId: string, options: {
+  getSession(): AccountSession | null;
+  logIn(): Promise<'success' | 'cancelled'>;
+  signUp(): Promise<'success' | 'cancelled'>;
+  onError(code: FavoriteErrorCode): void;
+  client?: ReturnType<typeof createAccountFavoritesClient>;
+}) {
+  const client = options.client ?? createAccountFavoritesClient({getSession: options.getSession});
+  let state: MobileFavoriteState = {saved: false, busy: false, prompt: false, loaded: false};
+  let generation = 0;
+  let revision = 0;
+  let identity: AccountSession | null = null;
+  const listeners = new Set<(state: MobileFavoriteState) => void>();
+  const emit = (next: MobileFavoriteState) => { state = next; listeners.forEach(listener => listener(next)); };
+  const same = (a: AccountSession | null, b: AccountSession | null) => !!a && !!b && a.userId === b.userId && a.accessToken === b.accessToken;
+  const report = (error: unknown) => options.onError(error instanceof FavoriteError ? error.code : 'request-failed');
+  async function load(current: AccountSession, version: number, keepBusy = false) {
+    const records = await client.getFavorites();
+    if (version !== generation) return false;
+    if (!same(current, options.getSession())) { await refresh(); return false; }
+    const item = records.find(record => record.spotId === spotId);
+    revision = item?.revision ?? 0;
+    identity = current;
+    emit({saved: item?.favorite ?? false, busy: keepBusy, prompt: false, loaded: true});
+    return true;
+  }
+  async function refresh() {
+    const version = ++generation;
+    const current = options.getSession();
+    identity = null;
+    revision = 0;
+    if (!current) { emit({saved: false, busy: false, prompt: false, loaded: true}); return; }
+    emit({saved: false, busy: true, prompt: false, loaded: false});
+    try { await load(current, version); }
+    catch (error) { if (version === generation) { emit({saved: false, busy: false, prompt: false, loaded: false}); report(error); } }
+  }
+  async function save(value: boolean, continuation = false) {
+    if (state.busy && !continuation) return;
+    if (!state.loaded) {
+      await refresh();
+      if (!state.loaded || state.busy) return;
+    }
+    const current = options.getSession();
+    if (!current) { if (value) emit({...state, prompt: true}); return; }
+    if (!same(identity, current)) { await refresh(); return; }
+    if (state.saved === value) { if (continuation) emit({...state, busy: false}); return; }
+    const version = generation;
+    emit({...state, busy: true, prompt: false});
+    if (version !== generation) return;
+    if (!same(current, options.getSession())) { await refresh(); return; }
+    try {
+      const result = await client.saveFavorite(spotId, value, revision);
+      if (version !== generation) return;
+      if (!same(current, options.getSession())) { await refresh(); return; }
+      revision = result.revision;
+      emit({saved: result.favorite, busy: false, prompt: false, loaded: true});
+    } catch (error) {
+      if (version !== generation) return;
+      emit({...state, busy: false, loaded: false});
+      report(error);
+    }
+  }
+  async function authenticate(mode: 'login' | 'signup') {
+    if (!state.prompt || state.busy) return;
+    const version = ++generation;
+    emit({...state, busy: true, prompt: false});
+    try {
+      const result = await (mode === 'login' ? options.logIn() : options.signUp());
+      if (version !== generation) return;
+      const current = options.getSession();
+      if (result !== 'success' || !current) { emit({saved: false, busy: false, prompt: false, loaded: true}); return; }
+      if (!await load(current, version, true) || version !== generation) return;
+      if (!same(current, options.getSession())) { await refresh(); return; }
+      await save(true, true);
+    } catch (error) {
+      if (version !== generation) return;
+      emit({saved: false, busy: false, prompt: false, loaded: false});
+      report(error);
+    }
+  }
+  return {
+    spotId, getState: () => state,
+    subscribe(listener: (state: MobileFavoriteState) => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
+    refresh, save: () => save(true), remove: () => save(false), authenticate,
+    cancel() { generation++; emit({...state, busy: false, prompt: false}); },
+  };
+}
+export type MobileFavoriteController = ReturnType<typeof createMobileFavoriteController>;
