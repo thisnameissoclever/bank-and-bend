@@ -9,17 +9,17 @@ import type {LocationFix} from '../lib/location-watch';
 
 // Precise location and routing results live in this page's memory only.
 export default function useTravel(spots:Spot[],priority?:()=>readonly string[]){
- const [origin,setOrigin]=useState<LocationFix|null>(null),[routeOrigin,setRouteOrigin]=useState<Origin|null>(null),[locationState,setLocationState]=useState<'locating'|'current'|'fallback'>('locating'),[reason,setReason]=useState('Finding your location…'),[saved,setSaved]=useState<SavedRoutes>({origin:'',routes:{}}),[routingBusy,setRoutingBusy]=useState(false),[attempt,setAttempt]=useState(0),[watchAttempt,setWatchAttempt]=useState(0),[watching,setWatching]=useState(false),[routeTime,setRouteTime]=useState<number|null>(null);
+ const [origin,setOrigin]=useState<LocationFix|null>(null),[routeOrigin,setRouteOrigin]=useState<Origin|null>(null),[locationState,setLocationState]=useState<'locating'|'current'|'fallback'>('locating'),[reason,setReason]=useState('Finding your location…'),[locationDenied,setLocationDenied]=useState(false),[saved,setSaved]=useState<SavedRoutes>({origin:'',routes:{}}),[routingBusy,setRoutingBusy]=useState(false),[attempt,setAttempt]=useState(0),[watchAttempt,setWatchAttempt]=useState(0),[watching,setWatching]=useState(false),[routeTime,setRouteTime]=useState<number|null>(null);
  const originKey=routeOrigin?JSON.stringify(routeOrigin):'';
  const routes=useMemo(()=>estimatesFor(saved,originKey,spots),[spots,saved,originKey]);
  const lastRouting=useRef<{origin:Origin|null;at:number}>({origin:null,at:0}),forceRefresh=useRef(false);
- const locateNow=useCallback(async()=>{forceRefresh.current=true;setLocationState('locating');setReason('Finding your location…');setWatchAttempt(n=>n+1)},[]);
+ const locateNow=useCallback(async()=>{forceRefresh.current=true;setLocationDenied(false);setLocationState('locating');setReason('Finding your location…');setWatchAttempt(n=>n+1)},[]);
  useEffect(()=>watchForegroundLocation(navigator.geolocation,document,fix=>{
-  setOrigin(fix);setLocationState('current');setReason('');const now=Date.now();
+  setOrigin(fix);setLocationDenied(false);setLocationState('current');setReason('');const now=Date.now();
   if(forceRefresh.current||shouldRefreshRoutes(lastRouting.current.origin,fix,lastRouting.current.at,now)){
    forceRefresh.current=false;const point={lat:fix.lat,lng:fix.lng};lastRouting.current={origin:point,at:now};setRouteOrigin(point);setRouteTime(now);
   }
- },code=>{setOrigin(null);setRouteOrigin(null);setSaved({origin:'',routes:{}});lastRouting.current={origin:null,at:0};setLocationState('fallback');setReason(code===1?'Location permission is off. Enable it to calculate drive times.':'Current location unavailable. Drive times will appear when it is available.');},setWatching),[watchAttempt]);
+ },code=>{setOrigin(null);setRouteOrigin(null);setSaved({origin:'',routes:{}});lastRouting.current={origin:null,at:0};setLocationState('fallback');setLocationDenied(code===1);setReason(code===1?'Location permission is off. Enable it to calculate drive times.':'Current location unavailable. Drive times will appear when it is available.');},setWatching),[watchAttempt]);
  useEffect(()=>{
   if(!routeOrigin){setRoutingBusy(false);return}
   const controller=new AbortController();
@@ -41,5 +41,5 @@ export default function useTravel(spots:Spot[],priority?:()=>readonly string[]){
  },[lat,lng,minutes,routes]);
  const hint=origin?(unknown?'Spots without a road time are filtered and sorted by straight-line distance.':'Road estimates from your location, without live traffic.'):'Enable location to calculate road times. Spots remain visible while travel time is unknown.';
  const description=useCallback((spot:Spot)=>{const min=minutes(spot);if(!origin)return 'Drive time unavailable';const route=routes[spot.id];if(min!==null&&route)return `${min} min · ${route.miles!.toFixed(1)} mi${route.approximate?' · area est.':''}`;return `${directMiles(origin,destination(spot)).toFixed(1)} mi direct · ${routingBusy?'calculating drive':'drive unavailable'}`},[minutes,origin,routes,routingBusy]);
- return useMemo(()=>({origin,label,locationState,reason,hint,minutes,comparison,description,routingBusy,unknown,watching,routeTime,locateNow,retry:()=>{if(origin){const point={lat:origin.lat,lng:origin.lng},now=Date.now();lastRouting.current={origin:point,at:now};setRouteOrigin(point);setRouteTime(now)}setAttempt(n=>n+1)}}),[origin,label,locationState,reason,hint,minutes,comparison,description,routingBusy,unknown,watching,routeTime,locateNow]);
+ return useMemo(()=>({origin,label,locationState,locationDenied,reason,hint,minutes,comparison,description,routingBusy,unknown,watching,routeTime,locateNow,retry:()=>{if(origin){const point={lat:origin.lat,lng:origin.lng},now=Date.now();lastRouting.current={origin:point,at:now};setRouteOrigin(point);setRouteTime(now)}setAttempt(n=>n+1)}}),[origin,label,locationState,locationDenied,reason,hint,minutes,comparison,description,routingBusy,unknown,watching,routeTime,locateNow]);
 }
