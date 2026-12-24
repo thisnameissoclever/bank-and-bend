@@ -13,9 +13,11 @@ export function createLocationRequest<T>(deps: {
 }) {
   let cancelCurrent: (() => void) | null = null;
   let settingsTrip = false;
+  let generation = 0;
   const cancel = () => { cancelCurrent?.(); };
   const background = () => { if (!settingsTrip) cancel(); };
   async function locate(): Promise<T | null> {
+    generation++;
     cancel();
     let cancelled = false;
     let cleanup = () => {};
@@ -67,5 +69,11 @@ export function createLocationRequest<T>(deps: {
       if (cancelCurrent === stop) { cleanup(); cancelCurrent = null; settingsTrip = false; }
     }
   }
-  return {locate, cancel, background, isPending: () => cancelCurrent !== null};
+  const readForeground = async (): Promise<'granted' | 'denied' | 'stale'> => {
+    const started = generation;
+    let granted = false;
+    try { granted = (await deps.permission()).granted; } catch { /* Treat an unreadable permission as revoked. */ }
+    return generation !== started ? 'stale' : granted ? 'granted' : 'denied';
+  };
+  return {locate, cancel, background, readForeground, generation: () => generation, isPending: () => cancelCurrent !== null};
 }
