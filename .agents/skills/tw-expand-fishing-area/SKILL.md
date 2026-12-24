@@ -1,11 +1,11 @@
 ---
-name: expand-fishing-area
+name: tw-expand-fishing-area
 description: Discover Bank & Bend spots in a requested region or extend its current coverage boundary after confirming the search area with the user.
 ---
 
 # TW Expand Fishing Coverage
 
-Use `$expand-fishing-area` for a targeted search or an approved coverage expansion.
+Use `$tw-expand-fishing-area` for a targeted search or an approved coverage expansion.
 
 Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
 

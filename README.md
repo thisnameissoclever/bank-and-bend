@@ -24,7 +24,7 @@ Tests use an isolated PostgreSQL runtime and do not require production credentia
 
 ## Research maintenance
 
-Run `TW Refresh Bank & Bend Research` with `$tw-refresh-fishing-research` to review every existing access and search for omissions within the current Washington and Oregon coverage area. The skills in `.agents/skills` also run each part alone: `$refresh-stocking`, `$refresh-prospects`, `$audit-spots`, `$find-coverage-gaps`, and `$expand-fishing-area`.
+Run `TW Refresh Bank & Bend Research` with `$tw-refresh-fishing-research` to review every existing access and search for omissions within the current Washington and Oregon coverage area. The skills in `.agents/skills` also run each part alone: `$refresh-stocking`, `$refresh-prospects`, `$audit-spots`, `$find-coverage-gaps`, and `$tw-expand-fishing-area`.
 
 Start with [the research methodology](docs/METHODOLOGY.md). It gives the steps for each kind of update and the rules for active and inactive spots, and links to the references:
 
