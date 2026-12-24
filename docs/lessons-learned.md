@@ -2,7 +2,7 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 verified_at: 959e291
 ---
 
@@ -31,6 +31,10 @@ The Vercel preview served a Brotli-compressed detail file with a weak ETag. The 
 ## Read closures and their revision together
 
 Two queries in one transaction could return the old access records and the next audit revision if a closure took effect between queries. PostgreSQL uses a new snapshot for each statement at its default isolation level. Read both in one statement. Test an empty set of overrides with an existing audit history as well as several accesses with different revisions.
+
+## Check catalog refreshes with separate readers
+
+A foreground refresh and a background task can each read the same saved snapshot before either writes. Match each write against the SQLite row it read. In tests, let one cache save a newer availability revision while the other still holds its old read. Verify that the second cache keeps the newer revision, a clean HTTP 304 (unchanged) response makes no snapshot write, and a server response with an older availability revision leaves the current snapshot intact. Also test that the server can restore earlier research or weights at the same availability revision. [[ARCHITECTURE]](ARCHITECTURE.md)
 
 ## Check the offline catalog inside the Android package
 

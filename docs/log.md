@@ -205,3 +205,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: shared emulator reservations
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
+
+## 2026-12-24: mobile background catalog refresh
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) describes how the app schedules background catalog refresh and coordinates writes from separate runtimes. [[lessons-learned]](lessons-learned.md) records the checks for competing reads, unchanged responses, and older server revisions.
