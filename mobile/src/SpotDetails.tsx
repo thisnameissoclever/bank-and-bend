@@ -217,7 +217,7 @@ export function SpotDetails({
             flush();
           }}
         >
-          <View style={d.tabs}>
+          <View style={[d.tabs, compactTabs && d.compactTabs]}>
             {(['Overview', 'Stocking', 'Scores', 'Sources'] as const).map((tab) => (
               <Pressable
                 key={tab}
