@@ -32,6 +32,22 @@ const stockingSorts = [{value: 'recent', label: 'Recent'}, ...sorts] as const;
 
 function Explore({account}: {account: MobileAccountRuntime}) {
   const [state, setState] = useState(initialExploreState);
+  const [favorites, setFavorites] = useState(account.getFavorites);
+  useEffect(() => {
+    const update = () => setFavorites(account.getFavorites());
+    update();
+    const unsubscribe = account.subscribeFavorites(update);
+    const app = AppState.addEventListener('change', next => { if (next === 'active') void account.refreshFavorites(); });
+    return () => { unsubscribe(); app.remove(); };
+  }, [account]);
+  const previousUser = useRef(favorites.userId);
+  useEffect(() => {
+    if (previousUser.current === favorites.userId) return;
+    previousUser.current = favorites.userId;
+    const clear = (filters: FilterValues) => ({...filters, favorites: false, visited: [], minRating: 0});
+    setState(current => ({...current, filters: clear(current.filters)}));
+    setDraftFilters(clear);
+  }, [favorites.userId]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [favoriteController, setFavoriteController] = useState<MobileFavoriteController | null>(null);
   useEffect(() => {
@@ -89,7 +105,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         try {
           if (raw) {
             const saved = JSON.parse(raw);
-            setState(initialExploreState(saved));
+            const restored = initialExploreState(saved);
+            setState({...restored, filters: {...restored.filters, favorites: false, visited: [], minRating: 0}});
             setStocking(normalizeStocking(saved?.stocking));
           }
           setPreferencesWritable(true);
@@ -145,7 +162,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   }, []);
   useEffect(() => {
     if (!preferencesLoaded || !preferencesWritable) return;
-    const {query, ...filters} = state.filters;
+    const {query, favorites: _favorites, visited: _visited, minRating: _minRating, ...filters} = state.filters;
     const value = JSON.stringify({filters, sort: state.sort, stocking});
     preferenceWrites.current = preferenceWrites.current
       .then(() => Storage.setItem('explore-preferences', value))
@@ -163,18 +180,18 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             state.filters,
             state.sort,
             snapshot.list.weights,
-            {},
+            favorites.journal,
             travel.comparison,
           )
         : [],
-    [snapshot, tab, allSpots, state.filters, state.sort, day, travel.comparison],
+    [snapshot, tab, allSpots, state.filters, state.sort, day, travel.comparison, favorites.journal],
   );
   const stocked = useMemo(
     () =>
       snapshot && tab === 'stocking'
-        ? stockingResults(allSpots, state.filters, stocking, day, snapshot.list.weights, travel.comparison)
+        ? stockingResults(allSpots, state.filters, stocking, day, snapshot.list.weights, travel.comparison, favorites.journal)
         : [],
-    [snapshot, tab, allSpots, state.filters, stocking, day, travel.comparison],
+    [snapshot, tab, allSpots, state.filters, stocking, day, travel.comparison, favorites.journal],
   );
   const results = tab === 'stocking' ? stocked : explore;
   const species = useMemo(() => sheet === 'stocking' ? stockedSpecies(allSpots) : [], [sheet, allSpots]);
@@ -205,7 +222,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const sortValue = tab === 'stocking' ? stocking.sort : state.sort;
   const sortIndex = choices.findIndex((item) => item.value === sortValue);
   const view = tab === 'stocking' ? stockingView : state.view;
-  const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, snapshot!.list.weights, travel.comparison).length;
+  const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, snapshot!.list.weights, travel.comparison, favorites.journal).length;
   if (!snapshot || !preferencesLoaded)
     return (
       <View style={{flex: 1, backgroundColor: '#0c1b16', justifyContent: 'center', alignItems: 'center'}}>
@@ -288,9 +305,11 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       )}
       {sheet === 'shared' && (
         <Filters
+          key={favorites.userId ?? 'guest'}
           filters={tab === 'stocking' ? draftFilters : state.filters}
           spots={allSpots}
           weights={snapshot.list.weights}
+          favoritesJournal={favorites.available ? favorites.journal : undefined}
           drive={travel.comparison}
           hasLocation={!!travel.origin}
           onLocation={() => {

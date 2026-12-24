@@ -213,3 +213,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: first-launch recovery
 
 - Added the permission order and storage recovery behavior to [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) and the failed-read test case to [[lessons-learned]](lessons-learned.md).
+
+## 2026-12-24: mobile account configuration
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) lists the public build settings, sign-in callback, website dependencies, and session recovery behavior.

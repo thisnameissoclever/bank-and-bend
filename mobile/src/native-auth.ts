@@ -3,6 +3,9 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Crypto from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
 import * as WebBrowser from 'expo-web-browser';
+import NetInfo from '@react-native-community/netinfo';
+import {AppState} from 'react-native';
+import {createSessionRestorer} from './restore-session.ts';
 import type {AccountCallbacks} from './account-form.ts';
 import type {AccountChange} from './account-runtime.ts';
 import type {AccountSession} from './account-favorites.ts';
@@ -26,6 +29,8 @@ export function createNativeAuth(notify: (event: Notice) => void) {
   let revision = 0;
   let generation = 0;
   let writes = Promise.resolve();
+  let restorer: ReturnType<typeof createSessionRestorer<{client: SupabaseClient; session: Session}>> | undefined;
+  let removeReconnectListeners = () => {};
 
   const publish = (session: Session | null, operation?: AbortSignal) => {
     generation++;
@@ -56,6 +61,8 @@ export function createNativeAuth(notify: (event: Notice) => void) {
   };
   const adopt = (client: SupabaseClient, session: Session, signal?: AbortSignal) => {
     if (disposed || signal?.aborted) return false;
+    restorer?.stop();
+    removeReconnectListeners();
     active?.auth.stopAutoRefresh();
     activeSubscription?.unsubscribe();
     active = client;
@@ -143,24 +150,60 @@ export function createNativeAuth(notify: (event: Notice) => void) {
     onError() { if (!disposed) notify('error'); },
   };
 
-  if (url && key) void (async () => {
-    let initial: string | null;
-    try { initial = await durable.getItem(STORAGE_KEY); }
-    catch { if (!disposed) notify('error'); return; }
-    try {
-      if (disposed || active || !initial) return;
-      const client = makeClient('implicit', initial);
-      const result = await client.auth.getSession();
-      if (disposed || active) return;
-      if (result.error) throw result.error;
-      if (result.data.session) adopt(client, result.data.session);
-    } catch { /* Keep the saved session for a later launch when the network recovers. */ }
-  })();
+  if (url && key) {
+    restorer = createSessionRestorer({
+      async attempt() {
+        const initial = await durable.getItem(STORAGE_KEY);
+        if (!initial) return {kind: 'empty'};
+        const client = makeClient('implicit', initial);
+        const result = await client.auth.getSession();
+        if (result.error) {
+          if (result.error.code === 'refresh_token_not_found') return {kind: 'invalid'};
+          return {kind: 'retry'};
+        }
+        if (!result.data.session) return {kind: 'retry'};
+        return {kind: 'success', value: {client, session: result.data.session}};
+      },
+      commit(result) {
+        if (disposed || active) return;
+        if (result.kind === 'invalid') save(null);
+        if (result.kind === 'success') adopt(result.value.client, result.value.session);
+      },
+    });
+    const unsubscribeNetwork = NetInfo.addEventListener(state => {
+      if (state.isConnected === true && state.isInternetReachable !== false) restorer?.request();
+    });
+    const appSubscription = AppState.addEventListener('change', state => {
+      if (state === 'active') restorer?.request();
+    });
+    let removed = false;
+    removeReconnectListeners = () => {
+      if (removed) return;
+      removed = true;
+      unsubscribeNetwork();
+      appSubscription.remove();
+    };
+    restorer.request();
+    const email = authentication.email;
+    const provider = authentication.provider;
+    authentication.email = async (mode, address, password, signal) => {
+      const resume = restorer!.suspend();
+      signal.addEventListener('abort', resume, {once: true});
+      try { return await email(mode, address, password, signal); }
+      finally { signal.removeEventListener('abort', resume); resume(); }
+    };
+    authentication.provider = async (name, mode, signal) => {
+      const resume = restorer!.suspend();
+      signal.addEventListener('abort', resume, {once: true});
+      try { return await provider(name, mode, signal); }
+      finally { signal.removeEventListener('abort', resume); resume(); }
+    };
+  }
 
   return {
     authentication,
     getSession: () => current,
     subscribeSession(listener: (change: AccountChange) => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
-    dispose() { disposed = true; active?.auth.stopAutoRefresh(); activeSubscription?.unsubscribe(); listeners.clear(); },
+    dispose() { disposed = true; restorer?.stop(); removeReconnectListeners(); active?.auth.stopAutoRefresh(); activeSubscription?.unsubscribe(); listeners.clear(); },
   };
 }
