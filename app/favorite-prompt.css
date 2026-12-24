@@ -1,4 +1,4 @@
-.favorite-prompt { width:min(27rem,calc(100% - 2rem)); max-width:none; max-height:calc(100dvh - 2rem); padding:1.4rem; border:1px solid #3b5447; border-radius:16px; background:#192b22; color:#e5eee7; box-shadow:0 18px 42px #06110b80; }
+.favorite-prompt { inset:0; margin:auto; width:min(27rem,calc(100% - 2rem)); max-width:none; max-height:calc(100dvh - 2rem); padding:1.4rem; border:1px solid #3b5447; border-radius:16px; background:#192b22; color:#e5eee7; box-shadow:0 18px 42px #06110b80; }
 .favorite-prompt::backdrop { background:#060e0ab5; backdrop-filter:blur(1px); }
 .favorite-prompt-heading { display:flex; align-items:start; gap:.7rem; margin-block-end:1.1rem; }
 .favorite-prompt-heading svg { width:1.2rem; height:1.2rem; flex:none; margin-top:.22rem; color:#dbe8af; }

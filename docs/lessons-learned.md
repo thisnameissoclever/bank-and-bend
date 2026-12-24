@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Verify dialog placement on the actual page
+
+The standalone favorite prompt was centered, but the site reset the browser’s default dialog margins. The prompt opened in the upper-left corner. Set the dialog margins explicitly and check the center of the rendered dialog against the viewport on phones, unfolded screens, tablets, and desktops. A page can pass an overflow check with the dialog in the wrong place.
+
 ## Match a pending favorite to the sign-in that started it
 
 When the first account request failed, the map offered the guest sign-in prompt to someone already signed in. The account page found the session and dropped the favorite request. Keep saving disabled until the map confirms guest access or loads the account records. Test an unavailable account service followed by a successful retry and a single save.
