@@ -4,6 +4,7 @@ export default {
   version: '0.1.0',
   platforms: ['android', 'ios'],
   userInterfaceStyle: 'dark',
+  icon: './assets/icon.png',
   extra: {
     androidMapsConfigured: Boolean(process.env.GOOGLE_MAPS_ANDROID_KEY),
     iosMapsConfigured: Boolean(process.env.GOOGLE_MAPS_IOS_KEY),
@@ -14,6 +15,10 @@ export default {
   },
   android: {
     package: 'com.bankandbend.app',
+    adaptiveIcon: {
+      foregroundImage: './assets/adaptive-icon-foreground.png',
+      backgroundColor: '#0E2125',
+    },
     blockedPermissions: [
       'android.permission.READ_EXTERNAL_STORAGE',
       'android.permission.WRITE_EXTERNAL_STORAGE',
