@@ -1,4 +1,4 @@
-import {CATALOG_SHARDS, reconstructCatalog} from '@bank-and-bend/core/catalog';
+import {CATALOG_SHARDS, parseCatalogETag, reconstructCatalog} from '@bank-and-bend/core/catalog';
 import type {CatalogFiles, CatalogList} from '@bank-and-bend/core/catalog';
 
 export type Hash = (body: string) => string | Promise<string>;
@@ -53,9 +53,8 @@ export async function createCatalogCache(options: Options) {
     if (response.status === 304) return current;
     if (response.status !== 200) throw new Error('Catalog list request failed');
     const body = await response.text();
-    const etag = response.headers.get('etag');
-    if (!etag || !/^"[a-f0-9]{64}"$/.test(etag)) throw new Error('Invalid catalog ETag');
-    const tag = etag.slice(1, -1);
+    const tag = parseCatalogETag(response.headers.get('etag'));
+    if (!tag) throw new Error('Invalid catalog ETag');
     if (await options.hash(body) !== tag) throw new Error('Catalog list tag mismatch');
     const list = JSON.parse(body) as CatalogList;
     if (!Array.isArray(list?.detailTags) || list.detailTags.length !== CATALOG_SHARDS || list.detailTags.some(value => typeof value !== 'string' || !tagPattern.test(value))) throw new Error('Invalid detail tags');
@@ -67,7 +66,7 @@ export async function createCatalogCache(options: Options) {
       const index = next++;
       if (shards[index].tag === list.detailTags[index]) continue;
       const part = await options.fetch(`${base}/${index}`, {signal: controller.signal});
-      if (part.status !== 200 || part.headers.get('etag') !== `"${list.detailTags[index]}"`) throw new Error('Invalid part response');
+      if (part.status !== 200 || parseCatalogETag(part.headers.get('etag')) !== list.detailTags[index]) throw new Error('Invalid part response');
       const partBody = await part.text();
       if (await options.hash(partBody) !== list.detailTags[index]) throw new Error('Catalog part tag mismatch');
       shards[index] = {body: partBody, tag: list.detailTags[index]};

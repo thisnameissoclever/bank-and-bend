@@ -158,3 +158,50 @@ test('refresh blocks availability regression while allowing a static rollback', 
   assert.equal(cache.status, accepted ? 'updated' : 'refresh-error');
  }
 });
+
+
+test('refresh accepts strong and weak tags for list and changed detail', async () => {
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'new weak detail'}]});
+ for (const [listWeak, detailWeak] of [[false, false], [true, true], [true, false], [false, true]]) {
+  let saves = 0, detailRequests = 0;
+  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {saves++;}, fetch: async url => {
+   const path = String(url).split('/').at(-1)!;
+   const isList = path === 'list';
+   const file = isList ? updated.list : updated.shards[Number(path)];
+   if (!isList) detailRequests++;
+   return new Response(file.body, {headers: {etag: `${(isList ? listWeak : detailWeak) ? 'W/' : ''}"${file.tag}"`}});
+  }});
+  await cache.refresh();
+  assert.equal(cache.status, 'updated');
+  assert.equal(cache.snapshot.spots[0].description, 'new weak detail');
+  assert.equal(detailRequests, 1); assert.equal(saves, 1);
+ }
+});
+
+test('refresh rejects malformed, mismatched, and tampered weak tags without saving', async () => {
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'new weak detail'}]});
+ const malformed = [null, '', 'w/"' + 'a'.repeat(64) + '"', 'W/"' + 'A'.repeat(64) + '"', 'W/"' + 'a'.repeat(63) + '"', 'W/"' + 'a'.repeat(64) + '", "' + 'b'.repeat(64) + '"'];
+ for (const target of ['list', 'detail'] as const) {
+  for (const invalid of [...malformed, 'mismatch', 'tamper', 'other-body']) {
+   if (target === 'list' && invalid === 'other-body') continue;
+   let saves = 0;
+   const cache = await createCatalogCache({seed, hash: sha256, save: async () => {saves++;}, fetch: async url => {
+    const path = String(url).split('/').at(-1)!;
+    const isTarget = (path === 'list') === (target === 'list');
+    const file = path === 'list' ? updated.list : updated.shards[Number(path)];
+    let value: string | null = `W/"${file.tag}"`;
+    let body = file.body;
+    if (isTarget) {
+     if (invalid === 'mismatch') value = `W/"${'0'.repeat(64)}"`;
+     else if (invalid === 'tamper') body += ' ';
+     else if (invalid === 'other-body') { body += ' '; value = `W/"${sha256(body)}"`; }
+     else value = invalid;
+    }
+    return new Response(body, {headers: value === null ? {} : {etag: value}});
+   }});
+   await cache.refresh();
+   assert.equal(cache.status, 'refresh-error', `${target}: ${invalid}`);
+   assert.equal(cache.snapshot.files.list.tag, seed.list.tag); assert.equal(saves, 0);
+  }
+ }
+});

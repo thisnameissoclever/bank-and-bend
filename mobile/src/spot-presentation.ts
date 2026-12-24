@@ -45,6 +45,13 @@ export function externalSourceUrl(value: string, kind = ''): string | null {
   }
 }
 
+export function sourceEvidence(value: string): string {
+  return value.replace(
+    'Coordinates read from map right-click menus; imagery capture date not shown.',
+    'Imagery date unknown.',
+  );
+}
+
 export function waterQualityLabel(review: WaterQuality): string {
   if (review.category === 'fish-consumption' && review.status === 'active')
     return 'Fish consumption limits';

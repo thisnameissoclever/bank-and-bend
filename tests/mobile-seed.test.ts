@@ -37,3 +37,41 @@ test('live seed accepts a consistent snapshot sequentially', async () => {
  };
  assert.deepEqual(await liveSeed(fetcher), files);
 });
+
+
+test('live seed accepts strong, weak, and mixed tags', async () => {
+ const files = await developmentSeed();
+ for (const [listWeak, detailWeak] of [[false, false], [true, true], [true, false], [false, true]]) {
+  const fetcher: typeof fetch = async input => {
+   const path = String(input).split('/').at(-1)!;
+   const isList = path === 'list';
+   const file = isList ? files.list : files.shards[Number(path)];
+   return new Response(file.body, {headers: {etag: `${(isList ? listWeak : detailWeak) ? 'W/' : ''}"${file.tag}"`}});
+  };
+  assert.deepEqual(await liveSeed(fetcher), files);
+ }
+});
+
+test('live seed rejects malformed, mismatched, and tampered weak tags', async () => {
+ const files = await developmentSeed();
+ const malformed = [null, '', 'w/"' + 'a'.repeat(64) + '"', 'W/"' + 'A'.repeat(64) + '"', 'W/"' + 'a'.repeat(63) + '"', 'W/"' + 'a'.repeat(64) + '", "' + 'b'.repeat(64) + '"'];
+ for (const target of ['list', '0'] as const) {
+  for (const invalid of [...malformed, 'mismatch', 'tamper', 'other-body']) {
+   const fetcher: typeof fetch = async input => {
+    const path = String(input).split('/').at(-1)!;
+    const file = path === 'list' ? files.list : files.shards[Number(path)];
+    let value: string | null = `W/"${file.tag}"`;
+    let body = file.body;
+    if (path === target) {
+     if (invalid === 'mismatch') value = `W/"${'0'.repeat(64)}"`;
+     else if (invalid === 'tamper') body += ' ';
+     else if (invalid === 'other-body') { body += ' '; value = `W/"${sha256(body)}"`; }
+     else value = invalid;
+    }
+    return new Response(body, {headers: value === null ? {} : {etag: value}});
+   };
+   if (target === 'list' && invalid === 'other-body') continue;
+   await assert.rejects(liveSeed(fetcher), /Invalid catalog tag|hash mismatch|shard tag mismatch/, `${target}: ${invalid}`);
+  }
+ }
+});

@@ -116,6 +116,32 @@ test('PostgreSQL availability writes retain audit history and roll back together
  rejectAudit();await assert.rejects(store.save('owner','lake',closed,2),/Audit/);assert.deepEqual(await store.get(),result);
  }finally{await pg.close();}
 });
+test('PostgreSQL availability reads records and audit revision in one statement',async()=>{
+ const {db,pg}=await database();
+ const previousName=process.env.RESEARCH_PRIVATE_NAME;
+ let prepared=0,batches=0;
+ const counted:Database={prepare(sql){prepared++;return db.prepare(sql);},batch(statements){batches++;return db.batch(statements);}};
+ const store=createAvailabilityStore(counted,'owner');
+ const read=async()=>{prepared=0;batches=0;const result=await store.get();assert.equal(prepared,1);assert.equal(batches,0);return result;};
+ try{
+  process.env.RESEARCH_PRIVATE_NAME='Example Person';
+  assert.deepEqual(await read(),{records:{},revision:0});
+  const closed={active:false,reason:'Example Person found the road closed.',checkedAt:'2026-11-02',nextReviewAt:'2026-11-09',sourceUrls:['https://example.gov/park']};
+  await store.save('owner','lake',closed,0);
+  await store.save('owner','lake',closed,1);
+  await store.save('owner','river',closed,0);
+  const populated=await read();
+  assert.equal(populated.revision,3);
+  assert.equal(populated.records.lake.revision,2);
+  assert.equal(populated.records.river.revision,1);
+  assert.equal(populated.records.lake.reason,'an angler found the road closed.');
+  await db.prepare('DELETE FROM availability_overrides').run();
+  assert.deepEqual(await read(),{records:{},revision:3});
+ }finally{
+  if(previousName===undefined)delete process.env.RESEARCH_PRIVATE_NAME;else process.env.RESEARCH_PRIVATE_NAME=previousName;
+  await pg.close();
+ }
+});
 test('new tables deny direct public reads unless the server role is used',async()=>{
  const {pg}=await database();try{
  const grants=await pg.query<{tablename:string;anon_read:boolean;authenticated_read:boolean}>("SELECT tablename,has_table_privilege('anon','public.'||tablename,'SELECT') AS anon_read,has_table_privilege('authenticated','public.'||tablename,'SELECT') AS authenticated_read FROM pg_tables WHERE schemaname='public'");

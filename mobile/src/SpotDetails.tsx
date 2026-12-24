@@ -221,7 +221,11 @@ export function SpotDetails({
             {(['Overview', 'Stocking', 'Scores', 'Comments', 'Sources'] as const).map((tab) => (
               <Pressable
                 key={tab}
-                style={[d.tab, tab === activeTab && d.activeTab]}
+                style={[
+                  d.tab,
+                  dimensions.width < 300 * dimensions.fontScale + 46 && d.compactTab,
+                  tab === activeTab && d.activeTab,
+                ]}
                 accessibilityRole="tab"
                 accessibilityState={{
                   selected: tab === activeTab,

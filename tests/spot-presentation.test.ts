@@ -6,10 +6,18 @@ import {
   externalSourceUrl,
   fishingLicenseText,
   seasonPresentation,
+  sourceEvidence,
   stockingPresentation,
   stockingPlanningNotes,
   waterQualityLabel,
 } from '../mobile/src/spot-presentation.ts';
+
+test('source evidence replaces only the specified imagery sentence', () => {
+  const evidence = 'Superseded audit from 2024-01-02. Coordinates read from map right-click menus; imagery capture date not shown. Warning: the bank may be closed.';
+  assert.equal(sourceEvidence(evidence), 'Superseded audit from 2024-01-02. Imagery date unknown. Warning: the bank may be closed.');
+  const otherEvidence = 'Coordinates read from a survey; imagery capture date not shown. Warning: footing is uncertain.';
+  assert.equal(sourceEvidence(otherEvidence), otherEvidence);
+});
 
 test('only external HTTP and HTTPS source addresses are offered as links', () => {
   assert.equal(externalSourceUrl('https://example.org/report'), 'https://example.org/report');

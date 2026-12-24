@@ -14,6 +14,13 @@ export type CatalogFile = {body:string; tag:string};
 export type CatalogFiles = {list:CatalogFile; shards:CatalogFile[]};
 export type CatalogInput = {spots:Spot[]; availabilityRecords:AvailabilityRecords; availabilityRevision:number; weights:ScoreWeights; weightsRevision:number; checkedAt:string};
 
+// Return the digest from a single strong or weak HTTP entity tag.
+export function parseCatalogETag(value:string|null):string|null {
+ if (value === null) return null;
+ const match = /^(?:W\/)?"([a-f0-9]{64})"$/.exec(value);
+ return match && match[0] === value ? match[1] : null;
+}
+
 // FNV-1a over UTF-16 code units is identical in JavaScript runtimes.
 export function catalogShard(id:string):number { let hash=2166136261; for(let i=0;i<id.length;i++) hash=Math.imul(hash^id.charCodeAt(i),16777619); return (hash>>>0)%CATALOG_SHARDS; }
 

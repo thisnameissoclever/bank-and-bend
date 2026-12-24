@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createCatalogFiles, sha256} from '../lib/catalog-files.ts';
-import {CATALOG_SHARDS, reconstructCatalog} from '../lib/catalog.ts';
+import {CATALOG_SHARDS, parseCatalogETag, reconstructCatalog} from '../lib/catalog.ts';
 import type {CatalogFile, CatalogFiles, CatalogList} from '../lib/catalog.ts';
 import type {Spot} from '../lib/model.ts';
 import {WEIGHTS} from '../lib/model.ts';
@@ -25,9 +25,9 @@ export async function liveSeed(fetcher: typeof fetch = fetch, timeoutMs = 15000)
    return await Promise.race([(async () => {
     const response = await fetcher(`${url}/${path}`, {signal: controller.signal});
     if (response.status !== 200) throw new Error(`Catalog request failed: ${path}`);
-    const etag = response.headers.get('etag');
-    if (!etag || !/^"[a-f0-9]{64}"$/.test(etag)) throw new Error(`Invalid catalog tag: ${path}`);
-    const body = await response.text(); const tag = etag.slice(1, -1);
+    const tag = parseCatalogETag(response.headers.get('etag'));
+    if (!tag) throw new Error(`Invalid catalog tag: ${path}`);
+    const body = await response.text();
     if (sha256(body) !== tag) throw new Error(`Catalog hash mismatch: ${path}`);
     return {body, tag};
    })(), deadline]);

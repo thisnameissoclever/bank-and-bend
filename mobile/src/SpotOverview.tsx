@@ -19,6 +19,7 @@ import {
   externalSourceUrl,
   fishingLicenseText,
   seasonPresentation,
+  sourceEvidence,
   stockingPresentation,
   stockingPlanningNotes,
   waterQualityLabel,
@@ -42,7 +43,7 @@ function SourceLink({source}: {source: Source}) {
         {source.kind} · Checked {source.checkedAt}
         {source.publishedAt ? ` · Published ${source.publishedAt}` : ''}
       </Text>
-      {!!source.supports && <Text style={d.muted}>{source.supports}</Text>}
+      {!!source.supports && <Text style={d.muted}>{sourceEvidence(source.supports)}</Text>}
     </View>
   );
 }

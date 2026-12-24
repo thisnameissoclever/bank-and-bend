@@ -175,3 +175,5 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[0014-mobile-spot-details-and-filters]](adr/0014-mobile-spot-details-and-filters.md) records the phone and tablet layouts for Overview, Scores, and Filters.
 - [[lessons-learned]](lessons-learned.md) records the Android startup failure caused by a missing database constructor.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to keep the summary small and verify that Android packages the current offline catalog.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how the catalog keeps access records and the audit revision together during a refresh.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to verify compressed catalog downloads.

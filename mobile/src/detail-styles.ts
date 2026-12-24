@@ -40,6 +40,7 @@ export const d = StyleSheet.create({
     borderBottomWidth: 2,
     borderBottomColor: 'transparent',
   },
+  compactTab: {flexBasis: '30%'},
   tabLabel: {textAlign: 'center'},
   activeTab: {borderBottomColor: '#e7efb7'},
   section: {marginTop: 18},

@@ -8,6 +8,14 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Check an actual compressed catalog response
+
+The Vercel preview served a Brotli-compressed detail file with a weak ETag. The app and the release script expected a quoted digest without the `W/` prefix, so they rejected an otherwise valid update. Accept either tag format and always recompute the digest of the decoded response. Test both download paths with changed files and with altered content carrying the original tag.
+
+## Read closures and their revision together
+
+Two queries in one transaction could return the old access records and the next audit revision if a closure took effect between queries. PostgreSQL uses a new snapshot for each statement at its default isolation level. Read both in one statement. Test an empty set of overrides with an existing audit history as well as several accesses with different revisions.
+
 ## Check the offline catalog inside the Android package
 
 After the catalog grew to 584 spots, Gradle reused an older package. React Native watched source files inside the app folder and missed both the generated JSON and the shared code outside that folder. Declare both as inputs to the Android bundle task. After a catalog change, build again without cleaning and verify that the packaged bundle contains the new list tag and all 32 detail tags.
