@@ -1,0 +1,185 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
+import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const HOLD_MS = 22 * 60 * 1000;
+
+function identity(env) {
+  const session = [env.CODEX_THREAD_ID, env.T3CODE_THREAD_ID, env.CLAUDE_CODE_SESSION_ID]
+    .map(value => String(value || '').trim()).find(Boolean);
+  if (!session) throw new Error('A conversation session ID is required to own the emulator.');
+  return { ...env, CODEX_THREAD_ID: session };
+}
+
+function markerPaths(root, id) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id || '') || id.length > 100) throw new Error('Invalid hold ID.');
+  const checkout = fs.realpathSync(root);
+  const dir = path.join(checkout, '.local-build');
+  fs.mkdirSync(dir, { recursive: true });
+  if (fs.realpathSync(dir) !== dir) throw new Error('The hold directory must be a real directory inside the checkout.');
+  const base = path.join(dir, `hold-${id}`);
+  return { checkout, dir, start: `${base}.start`, stop: `${base}.stop`, done: `${base}.done` };
+}
+
+function mobileRoot(root, env) {
+  if (env.STFUAI_MOBILE_ROOT) return fs.realpathSync(env.STFUAI_MOBILE_ROOT);
+  const common = execFileSync('git', ['-C', root, 'rev-parse', '--git-common-dir'], {
+    encoding: 'utf8', timeout: 5000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
+  const mainRoot = path.dirname(path.resolve(root, common));
+  return fs.realpathSync(path.join(path.dirname(mainRoot), 'STFUAI-Podcasts-Mobile'));
+}
+
+async function libraries(root, env) {
+  const mobile = mobileRoot(root, env);
+  const queue = await import(pathToFileURL(path.join(mobile, 'scripts', 'heavy-run-queue.mjs')).href);
+  const guard = require(path.join(mobile, 'scripts', 'device-launch-ownership.js'));
+  const owner = require(path.join(mobile, 'scripts', 'dev-device-owner.js'));
+  return { withHeavyRunSlot: queue.withHeavyRunSlot, guardLaunchOwnership: guard.guardLaunchOwnership, probe: owner.probeReality,
+    hasExistingClaim: async ({ env }) => owner.isSameConversation(owner.readRecord({ env, strict: true }).resources.emulator,
+      { sessionId: env.CODEX_THREAD_ID }), mobile };
+}
+
+async function guardCall(guard, action, root, env, probe) {
+  const result = await guard({ action, resource: 'emulator', projectRoot: root, env, probe });
+  if (result?.automated !== true) throw new Error('The ownership guard did not recognize this automated session.');
+  return result;
+}
+
+function live(pid) {
+  if (!Number.isSafeInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return true; } catch (error) { return error.code !== 'ESRCH'; }
+}
+
+function readStart(paths) {
+  if (!fs.lstatSync(paths.start).isFile()) throw new Error('Invalid hold record; inspect it before proceeding.');
+  const record = JSON.parse(fs.readFileSync(paths.start, 'utf8'));
+  if (!record || !Number.isSafeInteger(record.pid) || record.pid <= 0 ||
+      typeof record.sessionId !== 'string' || !record.sessionId || record.root !== paths.checkout ||
+      !/^[a-f0-9]{32}$/.test(record.nonce || '') || !Number.isFinite(record.deadline)) {
+    throw new Error('Invalid hold record; inspect it before proceeding.');
+  }
+  return record;
+}
+
+function active(paths, record) {
+  return !fs.existsSync(paths.done) && Date.now() <= record.deadline + 5000 && live(record.pid);
+}
+
+function ensureNoLiveHold(root) {
+  const dir = markerPaths(root, 'check').dir;
+  for (const file of fs.readdirSync(dir)) {
+    const match = /^hold-([a-z0-9]+(?:-[a-z0-9]+)*)\.start$/.exec(file);
+    if (!match) continue;
+    const paths = markerPaths(root, match[1]);
+    if (!fs.lstatSync(paths.start).isFile()) throw new Error('Invalid hold record; inspect it before proceeding.');
+    const contents = fs.readFileSync(paths.start, 'utf8').trim();
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(contents) &&
+        !Number.isNaN(Date.parse(contents)) && new Date(contents).toISOString() === contents &&
+        fs.lstatSync(paths.start).isFile() && fs.existsSync(paths.stop) && fs.lstatSync(paths.stop).isFile()) continue;
+    const record = readStart(paths);
+    if (!fs.existsSync(paths.done) && live(record.pid)) throw new Error(`Hold ${match[1]} is still active; stop it before releasing ownership.`);
+  }
+}
+
+export async function holdEmulator({ id, root, env = process.env, withHeavyRunSlot, guardLaunchOwnership, probe,
+  hasExistingClaim, now = Date.now, sleep = delay, log = console.log }) {
+  env = identity(env);
+  const paths = markerPaths(root, id);
+  if ([paths.start, paths.stop, paths.done].some(file => fs.existsSync(file))) throw new Error('This hold ID was already used; choose a new ID.');
+  if (!withHeavyRunSlot || !guardLaunchOwnership || !probe || !hasExistingClaim) {
+    const defaults = await libraries(paths.checkout, env);
+    withHeavyRunSlot ||= defaults.withHeavyRunSlot;
+    guardLaunchOwnership ||= defaults.guardLaunchOwnership;
+    probe ||= defaults.probe;
+    hasExistingClaim ||= defaults.hasExistingClaim;
+  }
+  return withHeavyRunSlot({ label: `Bank & Bend ${id}`, budgetMinutes: 22, timing: { maxWaitMs: 60000 },
+    worktree: paths.checkout, env }, async slot => {
+    if (!slot?.ticket || slot.unqueued) throw new Error('The shared heavy-run queue did not grant a ticket.');
+    if (await hasExistingClaim({ root: paths.checkout, env })) {
+      throw new Error('This session already owns the emulator; retain that claim and resolve it before starting a hold.');
+    }
+    return acquire();
+
+    async function acquire() {
+      const freeProbe = async options => {
+        const reality = await probe(options);
+        if (!reality?.emulator || reality.emulator.running || reality.emulator.indeterminate) {
+          throw new Error('The emulator is running or its state is unknown; a new hold requires a confirmed shutdown.');
+        }
+        return reality;
+      };
+      await guardCall(guardLaunchOwnership, 'start', paths.checkout, env, freeProbe);
+      let started = false;
+      let interrupted = false;
+      const interrupt = () => { interrupted = true; };
+      process.on('SIGINT', interrupt);
+      process.on('SIGTERM', interrupt);
+      try {
+        const record = { pid: process.pid, sessionId: env.CODEX_THREAD_ID, root: paths.checkout,
+          deadline: now() + HOLD_MS, nonce: randomBytes(16).toString('hex') };
+        fs.writeFileSync(paths.start, JSON.stringify(record), { flag: 'wx' });
+        started = true;
+        log(`Emulator reservation active: ${id}`);
+        while (!interrupted && now() < record.deadline) {
+          try {
+            if (fs.lstatSync(`${paths.stop}-${record.nonce}`).isFile()) break;
+          } catch (error) {
+            if (error.code !== 'ENOENT') throw error;
+          }
+          await sleep(1500);
+        }
+      } finally {
+        process.removeListener('SIGINT', interrupt);
+        process.removeListener('SIGTERM', interrupt);
+        try {
+          await guardCall(guardLaunchOwnership, 'release', paths.checkout, env, probe);
+        } catch (error) {
+          throw new Error(`Emulator ownership remains held: ${error.message} Shut down the emulator, then run the release command from this same session and checkout.`, { cause: error });
+        } finally {
+          if (started) fs.writeFileSync(paths.done, 'finished\n', { flag: 'wx' });
+        }
+      }
+      log('Emulator reservation released.');
+    }
+  });
+}
+
+export async function main(args = process.argv.slice(2), root = process.cwd(), env = process.env) {
+  const [command = 'status', id, ...extra] = args;
+  if (extra.length || !['hold', 'stop', 'status', 'release'].includes(command) ||
+      (['hold', 'stop'].includes(command) ? !id : id !== undefined)) throw new Error('Usage: android-emulator.mjs hold <id> | stop <id> | status | release');
+  if (command === 'hold') return holdEmulator({ id, root, env });
+  if (command === 'status') {
+    const mobile = mobileRoot(root, env);
+    const child = spawnSync(process.execPath, [path.join(mobile, 'scripts', 'dev-devices.mjs'), 'status'],
+      { stdio: 'inherit', env, shell: false, windowsHide: true, timeout: 15000 });
+    if (child.error) throw child.error;
+    if (child.status !== 0) throw new Error(`Device status failed with exit code ${child.status}.`);
+    return;
+  }
+  env = identity(env);
+  const checkout = fs.realpathSync(root);
+  const { guardLaunchOwnership, probe } = await libraries(checkout, env);
+  if (command === 'release') {
+    ensureNoLiveHold(checkout);
+    await guardCall(guardLaunchOwnership, 'release', checkout, env, probe);
+    return;
+  }
+  const paths = markerPaths(checkout, id);
+  const record = readStart(paths);
+  if (record.sessionId !== env.CODEX_THREAD_ID || !active(paths, record)) throw new Error('This hold is not live in this session and checkout.');
+  await guardCall(guardLaunchOwnership, 'assert', checkout, env, probe);
+  if (!active(paths, record)) throw new Error('The hold ended before it could be stopped.');
+  fs.writeFileSync(`${paths.stop}-${record.nonce}`, '', { flag: 'wx' });
+}
+
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+}

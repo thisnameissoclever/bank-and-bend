@@ -1,0 +1,176 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { holdEmulator, main } from '../scripts/android-emulator.mjs';
+
+const require = createRequire(import.meta.url);
+const sessionEnv = { CODEX_THREAD_ID: 'bank-session' };
+const free = async () => ({ emulator: { running: false, indeterminate: false, serials: [] } });
+const running = async () => ({ emulator: { running: true, indeterminate: false, serials: ['emulator-5554'] } });
+const noLog = () => {};
+const noClaim = async () => false;
+const marker = (root, id, suffix) => path.join(root, '.local-build', `hold-${id}.${suffix}`);
+const queue = async (_options, run) => run({ ticket: 'test-ticket' });
+
+async function fixture(t) {
+  const root = await mkdtemp(path.join(tmpdir(), 'bank-emulator-test-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  return root;
+}
+
+async function stopFromSleep(root, id, observe = () => {}) {
+  const record = JSON.parse(await readFile(marker(root, id, 'start'), 'utf8'));
+  await observe(record);
+  await writeFile(marker(root, id, `stop-${record.nonce}`), '');
+}
+
+function fakeGuard(events, extra = {}) {
+  return async ({ action, ...options }) => {
+    events.push(action);
+    if (action === 'assert') throw new Error('Refusing emulator mutation: this session has no matching ownership record.');
+    if (extra[action]) await extra[action](options);
+    return { automated: true };
+  };
+}
+
+test('the marker appears only after the queue grants a slot and ownership is claimed, then stop releases it', async (t) => {
+  const root = await fixture(t);
+  const events = [];
+  let inQueue = false;
+  const guard = fakeGuard(events, { start: async () => {
+    assert.equal(inQueue, true);
+    await assert.rejects(readFile(marker(root, 'one', 'start')));
+  }});
+  await holdEmulator({ id: 'one', root, env: sessionEnv, guardLaunchOwnership: guard, probe: free, hasExistingClaim: noClaim, log: noLog,
+    withHeavyRunSlot: async (_options, run) => {
+      await assert.rejects(readFile(marker(root, 'one', 'start')));
+      inQueue = true;
+      try { return await run({ ticket: 'test-ticket' }); } finally { inQueue = false; }
+    },
+    sleep: () => stopFromSleep(root, 'one', (record) => {
+      assert.equal(inQueue, true);
+      assert.ok(events.includes('start'));
+      assert.equal(record.sessionId, sessionEnv.CODEX_THREAD_ID);
+      assert.ok(record.nonce);
+    }),
+  });
+  assert.deepEqual(events.filter((event) => event !== 'assert'), ['start', 'release']);
+});
+
+test('an unrelated stop signal cannot end another hold', async (t) => {
+  const root = await fixture(t);
+  const events = [];
+  let sleeps = 0;
+  await holdEmulator({ id: 'signal', root, env: sessionEnv, guardLaunchOwnership: fakeGuard(events),
+    probe: free, hasExistingClaim: noClaim, log: noLog, withHeavyRunSlot: queue,
+    sleep: async () => {
+      sleeps += 1;
+      if (sleeps === 1) {
+        await writeFile(marker(root, 'signal', 'stop-00000000000000000000000000000000'), '');
+      } else {
+        assert.equal(events.includes('release'), false);
+        await stopFromSleep(root, 'signal');
+      }
+    },
+  });
+  assert.equal(sleeps, 2);
+  assert.equal(events.includes('release'), true);
+});
+
+test('a queue refusal never claims ownership or writes a start marker', async (t) => {
+  const root = await fixture(t);
+  const events = [];
+  await assert.rejects(holdEmulator({ id: 'denied', root, env: sessionEnv, guardLaunchOwnership: fakeGuard(events),
+    probe: free, hasExistingClaim: noClaim, log: noLog, withHeavyRunSlot: async () => { throw new Error('queue denied'); } }), /queue denied/);
+  assert.equal(events.includes('start'), false);
+  await assert.rejects(readFile(marker(root, 'denied', 'start')));
+  await assert.rejects(holdEmulator({ id: 'unqueued', root, env: sessionEnv, guardLaunchOwnership: fakeGuard(events),
+    probe: free, hasExistingClaim: noClaim, log: noLog, withHeavyRunSlot: async (_options, run) => run({ unqueued: true }) }), /queue/i);
+  assert.equal(events.includes('start'), false);
+});
+
+test('a failed start marker releases the claim', async (t) => {
+  const root = await fixture(t);
+  const events = [];
+  const guard = fakeGuard(events, { start: async () => {
+    await mkdir(path.dirname(marker(root, 'bad-marker', 'start')), { recursive: true });
+    await mkdir(marker(root, 'bad-marker', 'start'));
+  }});
+  await assert.rejects(holdEmulator({ id: 'bad-marker', root, env: sessionEnv, guardLaunchOwnership: guard,
+    probe: free, hasExistingClaim: noClaim, log: noLog, withHeavyRunSlot: queue }));
+  assert.deepEqual(events.filter((event) => event !== 'assert'), ['start', 'release']);
+});
+
+test('missing session and invalid identifiers cannot claim the emulator', async (t) => {
+  const root = await fixture(t);
+  for (const [id, env] of [['valid', {}], ['../escape', sessionEnv], ['', sessionEnv]]) {
+    const events = [];
+    await assert.rejects(holdEmulator({ id, root, env, guardLaunchOwnership: fakeGuard(events),
+      probe: free, hasExistingClaim: noClaim, log: noLog, withHeavyRunSlot: queue }));
+    assert.equal(events.includes('start'), false);
+  }
+});
+
+test('a refused ownership claim never writes a start marker', async (t) => {
+  const root = await fixture(t);
+  const events = [];
+  await assert.rejects(holdEmulator({ id: 'blocked', root, env: sessionEnv, probe: free, hasExistingClaim: noClaim, log: noLog,
+    withHeavyRunSlot: queue, guardLaunchOwnership: fakeGuard(events, { start: () => { throw new Error('foreign owner'); } }) }), /foreign owner/);
+  await assert.rejects(readFile(marker(root, 'blocked', 'start')));
+  assert.equal(events.includes('release'), false);
+});
+
+test('a running emulator prevents release and keeps the ownership claim', async (t) => {
+  const root = await fixture(t);
+  const events = [];
+  const guard = fakeGuard(events, { release: async () => { throw new Error('shutdown has not been confirmed'); } });
+  await assert.rejects(holdEmulator({ id: 'running', root, env: sessionEnv, probe: running, hasExistingClaim: noClaim, log: noLog,
+    withHeavyRunSlot: queue, guardLaunchOwnership: guard,
+    sleep: () => stopFromSleep(root, 'running') }), /shutdown has not been confirmed/);
+  assert.equal(events.includes('release'), true);
+});
+
+test('interoperates with the actual STFUAI ownership guard in both directions', { skip: !process.env.STFUAI_MOBILE_ROOT && 'STFUAI_MOBILE_ROOT is not configured' }, async (t) => {
+  const root = await fixture(t);
+  const mobileRoot = process.env.STFUAI_MOBILE_ROOT;
+  const { guardLaunchOwnership } = require(path.join(mobileRoot, 'scripts', 'device-launch-ownership.js'));
+  const owner = require(path.join(mobileRoot, 'scripts', 'dev-device-owner.js'));
+  const env = { ...sessionEnv, STFUAI_MOBILE_ROOT: mobileRoot, STFUAI_DEVICE_OWNER_FILE: path.join(root, 'private-owner.json') };
+  const foreignEnv = { ...env, CODEX_THREAD_ID: 'mobile-session' };
+  const mobile = (action, probe = free) => guardLaunchOwnership({ resource: 'emulator', action, projectRoot: mobileRoot, env: foreignEnv, probe });
+  const record = () => owner.readRecord({ env, strict: true }).resources.emulator;
+
+  // A mobile start holds the boot window even while the probe reports vacancy.
+  await mobile('start');
+  await assert.rejects(holdEmulator({ id: 'mobile-first', root, env, withHeavyRunSlot: queue,
+    guardLaunchOwnership, probe: free, log: noLog }), /Refusing|ownership/i);
+  assert.equal(record().sessionId, foreignEnv.CODEX_THREAD_ID);
+  await mobile('release');
+
+  // An existing claim in this checkout remains owned after a rejected nested hold.
+  await guardLaunchOwnership({ resource: 'emulator', action: 'start', projectRoot: root, env, probe: free });
+  await assert.rejects(holdEmulator({ id: 'same-session', root, env, withHeavyRunSlot: queue,
+    guardLaunchOwnership, probe: free, log: noLog }), /already owns/i);
+  assert.equal(record().sessionId, env.CODEX_THREAD_ID);
+  await guardLaunchOwnership({ resource: 'emulator', action: 'release', projectRoot: root, env, probe: free });
+
+  // A Bank & Bend claim blocks mobile during boot and while the device runs.
+  await holdEmulator({ id: 'bank-first', root, env, withHeavyRunSlot: queue, guardLaunchOwnership, probe: free, log: noLog,
+    sleep: async () => {
+      assert.equal(record().sessionId, env.CODEX_THREAD_ID);
+      await assert.rejects(main(['stop', 'bank-first'], root, { ...foreignEnv, STFUAI_MOBILE_ROOT: mobileRoot }), /session/i);
+      await assert.rejects(main(['release'], root, { ...env, STFUAI_MOBILE_ROOT: mobileRoot }), /active/i);
+      await assert.rejects(mobile('start', free), /Refusing|ownership/i);
+      await assert.rejects(mobile('start', running), /Refusing|ownership/i);
+      await assert.rejects(guardLaunchOwnership({ resource: 'emulator', action: 'release', projectRoot: root,
+        env, probe: running }), /shutdown has not been confirmed/i);
+      assert.equal(record().sessionId, env.CODEX_THREAD_ID);
+      await main(['stop', 'bank-first'], root, { ...env, STFUAI_MOBILE_ROOT: mobileRoot });
+    } });
+  assert.equal(record(), null);
+  await mobile('start');
+  await mobile('release');
+});
