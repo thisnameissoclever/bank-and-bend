@@ -59,3 +59,12 @@ test('private guest records cannot be read even by the verified guest', () => {
  assert.equal(canEditComment(malformed, guest), false);
  assert.equal(canRemoveComment(malformed, guest), false);
 });
+
+
+test('guest posting requires a trusted verified guest identifier', () => {
+ for (const verifiedGuestId of [null, '', '   ']) {
+  assert.deepEqual(normalizeCommentDraft({name:'Guest',text:'x'}, {...guest,verifiedGuestId}), {ok:false,reason:'invalid'});
+  assert.deepEqual(normalizeCommentDraft({name:'Guest',text:'x',photoRequested:true}, {...guest,verifiedGuestId}), {ok:false,reason:'sign-in-required'});
+ }
+ assert.equal(normalizeCommentDraft({name:'Guest',text:'x'}, guest).ok, true);
+});

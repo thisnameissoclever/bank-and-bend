@@ -43,3 +43,25 @@ test('blank source is retained without empty drafts and whitespace prefixes stay
  assert.equal(preview.drafts[0].text, 'Text');
  assert.equal(preview.drafts[0].source, notes);
 });
+
+
+test('date lines within comment text stay visible and ambiguous splits require review', () => {
+ let notes = appendComment('', 'First line\nOctober 25, 2026:\nliteral', new Date('2026-10-25T01:30:00Z'));
+ notes = appendComment(notes, 'Second\n\nOctober 26, 2026:\nambiguous', new Date('2026-10-25T02:00:00Z'));
+ const preview = previewLegacyComments(notes, null, false);
+ assert.equal(preview.drafts[0].text, 'First line\nOctober 25, 2026:\nliteral\n\n');
+ assert.deepEqual(preview.drafts.map(d => d.date), ['2026-10-24','2026-10-24','2026-10-26']);
+ assert.equal(preview.drafts.map(d => d.source).join(''), notes);
+ assert.equal(preview.requiresReview, true);
+ assert.deepEqual(preview.privateOriginal, {visibility:'private',text:notes});
+});
+
+test('CRLF date content and ambiguous separators preserve the private original', () => {
+ const notes = 'prefix\r\nOctober 1, 2026:\r\nline\r\nOctober 2, 2026:\r\nliteral\r\n\r\nOctober 2, 2026:\r\nnext';
+ const preview = previewLegacyComments(notes, '2026-10-03T12:00:00Z', true);
+ assert.equal(preview.drafts[1].text, 'line\r\nOctober 2, 2026:\r\nliteral\r\n\r\n');
+ assert.equal(preview.drafts[2].text, 'next');
+ assert.equal(preview.drafts.map(d => d.source).join(''), notes);
+ assert.equal(preview.privateOriginal.text, notes);
+ assert.equal(preview.requiresReview, true);
+});

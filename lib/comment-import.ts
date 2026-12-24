@@ -1,5 +1,5 @@
 export type LegacyDraft = { visibility: 'private'; date: string | null; text: string; source: string };
-export type LegacyPreview = { source: string; drafts: LegacyDraft[]; ownerReviewPossible: boolean };
+export type LegacyPreview = { source: string; drafts: LegacyDraft[]; privateOriginal: {visibility: 'private'; text: string}; requiresReview: boolean; ownerReviewPossible: boolean };
 
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -36,7 +36,11 @@ export function previewLegacyComments(notes: string, updatedAt: string | null, o
   if (date) headers.push({start: match.index!, body: match.index! + match[0].length, date});
  }
  // An empty header may be literal content. Retain it in the surrounding draft.
- const usable = headers.filter((header, index) => notes.slice(header.body, headers[index + 1]?.start ?? notes.length).trim().length > 0);
+ const candidates = headers.filter((header, index) => notes.slice(header.body, headers[index + 1]?.start ?? notes.length).trim().length > 0);
+ const usable: typeof headers = [];
+ for (const header of candidates) {
+  if (usable.length === 0 || /(?:\r\n\r\n|(?<!\r)\n\n|\r\r)$/.test(notes.slice(0, header.start))) usable.push(header);
+ }
  const drafts: LegacyDraft[] = [];
  const prefixEnd = usable[0]?.start ?? notes.length;
  const hasPrefix = notes.slice(0, prefixEnd).trim().length > 0;
@@ -45,5 +49,5 @@ export function previewLegacyComments(notes: string, updatedAt: string | null, o
   const end = usable[index + 1]?.start ?? notes.length;
   drafts.push({visibility: 'private', date: header.date, text: notes.slice(header.body, end), source: notes.slice(index === 0 && !hasPrefix ? 0 : header.start, end)});
  });
- return {source: notes, drafts, ownerReviewPossible: ownerReviewPossible === true};
+ return {source: notes, drafts, privateOriginal: {visibility: 'private', text: notes}, requiresReview: drafts.length > 0, ownerReviewPossible: ownerReviewPossible === true};
 }

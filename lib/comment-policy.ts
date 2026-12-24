@@ -20,6 +20,7 @@ export function normalizeCommentDraft(input: unknown, principal: CommentPrincipa
      principal.validatedPhotoIds.some(id => !nonblank(id) || !/^[A-Za-z0-9_-]+$/.test(id)) ||
      new Set(principal.validatedPhotoIds).size !== principal.validatedPhotoIds.length) return {ok: false, reason: 'invalid'};
  if (principal.kind === 'guest' && (value.photoRequested === true || principal.validatedPhotoIds.length > 0)) return {ok: false, reason: 'sign-in-required'};
+ if (principal.kind === 'guest' && !nonblank(principal.verifiedGuestId)) return {ok: false, reason: 'invalid'};
  if (principal.kind === 'account' && value.photoRequested === true && principal.validatedPhotoIds.length === 0) return {ok: false, reason: 'invalid'};
  if (principal.kind === 'guest' && value.visibility === 'private') return {ok: false, reason: 'invalid'};
  if (principal.termsAccepted !== true) return {ok: false, reason: 'terms-required'};
