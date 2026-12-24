@@ -28,16 +28,32 @@ test('mobile source descriptions retain facts and dates without transport errors
   assert.equal(sourceEvidence('The trail starts at mile 403. Call the district before entering.'), 'The trail starts at mile 403. Call the district before entering.');
   const spots = JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[];
   for (const spot of spots) {
-    for (const source of spot.sources) {
-      if (!source.supports) continue;
-      const text = sourceEvidence(source.supports);
-      assert.doesNotMatch(text, /\b(?:HTTP|returned)\s+[45]\d{2}\b/i, spot.id + ' / ' + source.id);
-      assert.ok(text.trim(), spot.id + ' / ' + source.id);
+    const evidence = [
+      ...spot.sources.map(source => source.supports),
+      ...(spot.accessAudit?.findings ?? []),
+      ...spot.unknowns,
+      ...Object.values(spot.scoreReasons),
+    ];
+    for (const note of evidence) {
+      if (!note) continue;
+      const text = sourceEvidence(note);
+      assert.doesNotMatch(text, /\b(?:HTTP\s*|returned\s+)[45]\d{2}\b|retrieval (?:blocked|failed)|failed to retrieve|browser rendering succeeded|could not be retrieved separately/i, spot.id + ' / ' + text);
+      assert.ok(text.trim(), spot.id + ' / ' + note);
     }
   }
 });
 
+test('spot pages keep the research log out of the public source list', () => {
+  for (const file of ['SpotOverview', 'SpotDetails', 'ScoreDetails']) {
+    const view = readFileSync(new URL(`../mobile/src/${file}.tsx`, import.meta.url), 'utf8');
+    assert.doesNotMatch(view, /\bresearchLog\b/, file);
+  }
+});
+
 test('source summaries distinguish excerpts, area coordinates, and unconfirmed access', () => {
+  assert.equal(sourceEvidence('Direct State Parks alert-index retrieval returned HTTP403, so that full live index could not be inspected.'),
+    'The full list of current State Parks alerts was unavailable.');
+  assert.equal(sourceEvidence('Indexed excerpt was available; direct old and new document URLs failed to retrieve.'), 'Only a search excerpt was available.');
   const park = 'Public park operated by the Army Corps of Engineers; good walking access around the lake; rainbow trout stocking.';
   assert.equal(sourceEvidence(park + ' Agency search extracts were readable; direct page retrieval returned 403.'),
     park + ' Based on a search excerpt.');

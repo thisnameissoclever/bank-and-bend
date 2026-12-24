@@ -12,6 +12,7 @@ import {
 import {SCORE_DEFINITIONS} from '@bank-and-bend/core/score-definitions';
 import {seasonAssessment} from '@bank-and-bend/core/seasonality';
 import {d, scoreColor} from './detail-styles';
+import {sourceEvidence} from './spot-presentation';
 
 export function ScoreDetails({
   spot,
@@ -65,7 +66,7 @@ export function ScoreDetails({
             <Text style={[d.paragraph, {marginTop: 8}]}>
               {k === 'seasonalProspects'
                 ? seasonAssessment(spot).reason
-                : spot.scoreReasons[k] || 'Evidence is not sufficient to assign this score yet.'}
+                : sourceEvidence(spot.scoreReasons[k] || 'Evidence is not sufficient to assign this score yet.')}
             </Text>
             {k === 'seclusion' && spot.privacyReview && (
               <>

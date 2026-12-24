@@ -47,6 +47,15 @@ export function externalSourceUrl(value: string, kind = ''): string | null {
 
 // Translate known audit wording at display time. Preserve the original evidence in the catalog.
 const sourceWording = new Map<string, string>([
+  ['Search fetch of this exact detail URL was inaccessible; browser rendering succeeded.', ''],
+  ['Search-tool retrieval failed, but direct retrieval succeeded.', ''],
+  ['Direct page retrieval returned HTTP403.', 'The full page was unavailable.'],
+  ['Direct State Parks alert-index retrieval returned HTTP403, so that full live index could not be inspected.', 'The full list of current State Parks alerts was unavailable.'],
+  ['Manager URL found but automated retrieval blocked; public fishing and bank directions independently supported by ODFW inventory.', 'The ODFW inventory confirms public fishing and bank directions. The manager’s page was unavailable.'],
+  ['Indexed excerpt was available; direct old and new document URLs failed to retrieve.', 'Only a search excerpt was available.'],
+  ['This supports open public-recreation exposure; linked image files could not be retrieved separately.', 'This supports exposure to other visitors. The linked images were unavailable.'],
+  ['Direct page retrieval failed.', 'The full page was unavailable.'],
+  ['Direct Linn County Parks webpage (linncountyor.gov) returned HTTP 403 Cloudflare block on 2026-12-23; verify any posted seasonal flood gate or fee notice directly when accessible.', 'The Linn County Parks page was unavailable on 2026-12-23. Check posted notices for seasonal flood gates and fees.'],
   ['Coordinates read from map right-click menus; imagery capture date not shown.', 'Imagery date unknown.'],
   ['Direct page retrieval returned 403; indexed text was retrieved October 27.', 'Based on an excerpt checked October 27.'],
   ['The current indexed WDFW table was read October 31; a separate direct page open returned HTTP 403.', 'Checked a search excerpt from the WDFW table on October 31.'],
@@ -79,6 +88,8 @@ export function sourceEvidence(value: string): string {
     if (/^(?:Direct (?:agency fetch|retrieval) returned 403; (?:indexed official text was available|the indexed page was available)|Retrieved through indexed official content after direct web retrieval returned 403|Official content was retrieved through web indexing after the direct HTTP request returned 503)\.$/.test(sentence)) return 'Based on a search excerpt.';
     if (/^Direct (?:reopen|page fetch|index) returned (?:HTTP )?403\.$/.test(sentence)) return '';
     return sentence
+      .replace(' (URL returned HTTP 404)', '')
+      .replace('; linncountyor.gov returned HTTP 403.', '. The Linn County website was unavailable.')
       .replace('its current page returned 404', 'its current page was unavailable')
       .replace('The main district recreation page returned HTTP 403.', 'The district recreation page was unavailable.')
       .replace('Direct related Joe Dancer Loop page returned HTTP 403.', 'The Joe Dancer Loop page was unavailable.')

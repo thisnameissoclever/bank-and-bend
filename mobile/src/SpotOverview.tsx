@@ -184,7 +184,7 @@ export function SpotOverview({
             <Text style={d.paragraph}>{spot.accessAudit.summary}</Text>
             {spot.accessAudit.findings.map((x, i) => (
               <Text key={i} style={d.paragraph}>
-                {x}
+                {sourceEvidence(x)}
               </Text>
             ))}
             <Text style={d.muted}>Checked {spot.accessAudit.checkedAt}</Text>
@@ -349,7 +349,7 @@ export function SpotOverview({
       <Text style={d.heading}>What we don't know</Text>
       {spot.unknowns.map((x, i) => (
         <Text key={i} style={d.paragraph}>
-          {x}
+          {sourceEvidence(x)}
         </Text>
       ))}
     </View>
@@ -360,15 +360,6 @@ export function SpotOverview({
       {spot.sources.map((source) => (
         <SourceLink key={source.id} source={source} />
       ))}
-      {spot.researchLog.length > 0 && (
-        <Disclosure label="Research history">
-          {spot.researchLog.map((x, i) => (
-            <Text key={i} style={d.paragraph}>
-              {x}
-            </Text>
-          ))}
-        </Disclosure>
-      )}
     </View>
   );
   return (

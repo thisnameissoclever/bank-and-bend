@@ -14,6 +14,8 @@ The Spearfish Lake history screen displayed an HTTP error from the research log.
 
 Removing an entire sentence about a failed page request also removed evidence that only a search excerpt was available. Read each revised note in full. Check that it still identifies the excerpt and distinguishes a general location from a verified route. Test the sentences before and after the change together.
 
+Spot details also exposed the research log and showed request errors in access findings and score explanations. Keep the log in the research download. Check every source, access finding, uncertainty, and score explanation for error codes with or without a space after HTTP.
+
 ## Start the map test without a connection
 
 On a fresh Android installation in airplane mode, Explore counted 169 spots and Stocking counted 56, yet both maps were blank. The app handed the pins to Google as soon as it found a configured key. A previous online session could hide the problem by leaving imagery on the device. Draw the stored pins independently until the native map finishes loading. Test a first launch in airplane mode, open a spot, switch tabs, and reconnect without moving the viewport.
