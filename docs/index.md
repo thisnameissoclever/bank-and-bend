@@ -47,6 +47,8 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0016-mobile-stocking]](adr/0016-mobile-stocking.md) records the approved Stocking list, filters, and grouped map pins.
 - [[0017-tablets-and-foldables]](adr/0017-tablets-and-foldables.md) describes how the app adapts to tablet, split-screen, and unfolded phone windows.
 
+- [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) explains how Bank & Bend and STFUAI share the Android emulator.
+
 ## History
 
 - [[lessons-learned]](lessons-learned.md): mistakes from past updates and how to avoid them

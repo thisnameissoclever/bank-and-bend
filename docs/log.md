@@ -201,3 +201,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[0017-tablets-and-foldables]](adr/0017-tablets-and-foldables.md) records support for tablet and unfolded phone screens.
 - Linked the map, shared package, offline catalog, and [Explore launch decision](adr/0014-open-explore-on-the-map.md) to the mobile files that implement them.
 - [[lessons-learned]](lessons-learned.md) records the check for research diagnostics in mobile source descriptions.
+
+## 2026-12-23: shared emulator reservations
+
+- [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
