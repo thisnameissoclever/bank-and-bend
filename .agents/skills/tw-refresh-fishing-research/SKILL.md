@@ -5,7 +5,7 @@ description: Run a manual, full Bank & Bend research refresh for every listed ac
 
 # TW Refresh Bank & Bend Research
 
-Use `$tw-refresh-fishing-research` to start a manual review. Keep the existing footprint, public screening origin, road-time method, filter limits, and schedules. Use the separate `$expand-fishing-area` skill for an approved change in geographic scope.
+Use `$tw-refresh-fishing-research` to start a manual review. Keep the existing footprint, public screening origin, road-time method, filter limits, and schedules. Use the separate `$tw-expand-fishing-area` skill for an approved change in geographic scope.
 
 Use T1 or T2 for research exploration, investigation, source analysis, judgments, and all human-readable prose, including reviews and notes. Assign T3 or T4 only precisely specified mechanical work with no authorship.
 

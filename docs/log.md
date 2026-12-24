@@ -164,3 +164,12 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: mobile account verification
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) explains how the server verifies app access tokens and when it uses a website session.
+
+## 2026-12-23: expand-coverage skill name
+
+- [[METHODOLOGY]](METHODOLOGY.md): the coverage-expansion skill is now `$tw-expand-fishing-area` at `.agents/skills/tw-expand-fishing-area/SKILL.md`.
+
+## 2026-12-23: Eugene, Springfield, and Harrisburg coverage expansion
+
+- [[COVERAGE]](COVERAGE.md), [[DATA-MODEL]](DATA-MODEL.md), and [[METHODOLOGY]](METHODOLOGY.md) update the southern marker latitude bound from 44.0 to 43.8 degrees north to match `tests/model.test.ts`.
+- The [2026-12-23 Eugene, Springfield, and Harrisburg coverage expansion](research/2026-12-23-eugene-harrisburg-coverage-expansion.md) records 44 new Oregon accesses (35 in Eugene and Springfield and 9 along the Harrisburg and Willamette River corridor north to Peoria Park), high-water checks, 15-meter inland bank moves, and two live high-water pauses in Washington.
