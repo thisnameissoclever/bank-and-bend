@@ -27,7 +27,7 @@
 
 ## Decisions
 
-Read these before designing or changing the apps, comments, accounts, notifications, or scoring weights. Each records what the owner decided and why. The records state what to build; check the code for what exists.
+Read these before designing or changing the apps, comments, accounts, notifications, scoring weights, availability gates, or the admin panel. Each records what the owner decided and why. The records state what to build; check the code for what exists.
 
 - [[0001-google-or-apple-maps]](adr/0001-google-or-apple-maps.md): the map uses Google's maps, and OpenStreetMap-based maps are ruled out
 - [[0002-expo-app-with-shared-logic]](adr/0002-expo-app-with-shared-logic.md): the apps are a native Expo interface sharing logic with the site, and when the site may move to the same code
