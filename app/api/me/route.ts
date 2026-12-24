@@ -1,13 +1,16 @@
 import {getPersonal,patchPreferences,saveRecord,recordSchema,preferencePatch} from '../../../lib/store';
 import {spots} from '../../../lib/corpus';
 import {getDatabase} from '../../../lib/database';
-import {getUserId,getAccountIdentity} from '../../../lib/auth/server';
+import {getAccountIdentity} from '../../../lib/auth/server';
 import {saveFavorite} from '../../../lib/favorite-store';
 const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
-export async function GET(req:Request){const user=await getUserId(req);if(!user)return response({error:'Sign in to sync your journal and preferences.'},401);try{return response(await getPersonal(user));}catch{return response({error:'Sync is unavailable. Your unsaved changes are still on this screen.'},503);}}
+export async function GET(req:Request){try{const identity=await getAccountIdentity(req);if(!identity)return response({error:'Sign in to sync your journal and preferences.'},401);return Response.json(await getPersonal(identity.storageId),{headers:{'Cache-Control':'private, no-store','X-Confirmed-Account':identity.authId}});}catch{return response({error:'Sync is unavailable. Your unsaved changes are still on this screen.'},503);}}
 export async function POST(req:Request){
  const identity=await getAccountIdentity(req);
  if(!identity)return response({error:'Sign in to save changes.'},401);
+ const confirmed=req.headers.get('x-confirmed-account');
+ const bearer=/^Bearer\s+\S+$/i.test(req.headers.get('authorization')??'');
+ if((!bearer&&confirmed===null)||(confirmed!==null&&confirmed!==identity.authId))return response({error:'Account changed. Please confirm again.'},412);
  const origin=req.headers.get('origin');
  if(origin&&origin!==new URL(req.url).origin)return response({error:'Origin not allowed'},403);
  try{

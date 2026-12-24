@@ -19,6 +19,7 @@ export default function SignIn() {
     const [profileLoaded, setProfileLoaded] = useState(false);
     const [confirmedUserId, setConfirmedUserId] = useState<string | null>(null);
     const cleanupSession = useRef<Awaited<ReturnType<typeof captureConfirmedSession>> | null>(null);
+    const signOutSession = useRef<Awaited<ReturnType<typeof captureConfirmedSession>> | null>(null);
     const change = (next: View) => {
         setMessage('');
         setNotice('');
@@ -200,12 +201,13 @@ export default function SignIn() {
         setBusy(false);
     }
     async function signOut() {
+        if (busy || !confirmedUserId) return;
         setBusy(true);
         setMessage('');
         try {
-            const { error } = await getBrowserAuth().auth.signOut();
-            if (error)
-                throw error;
+            if (!signOutSession.current) signOutSession.current = await captureConfirmedSession(confirmedUserId);
+            await clearCapturedSession(signOutSession.current, document, 'global');
+            signOutSession.current = null;
             window.location.assign('/');
         }
         catch {

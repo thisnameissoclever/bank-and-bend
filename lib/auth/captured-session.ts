@@ -54,11 +54,15 @@ export async function updateCapturedPassword(session: CapturedSession, password:
 }
 
 /** Never remove a replacement session or any PKCE verifier cookies. */
-export async function clearCapturedSession(session: CapturedSession, doc: CookieDocument = document) {
+export async function clearCapturedSession(session: CapturedSession, doc: CookieDocument = document, scope: 'local' | 'global' = 'local') {
     const { url, publishableKey } = authConfiguration();
     try {
-        await fetch(`${url}/auth/v1/logout?scope=local`, { method: 'POST', headers: { apikey: publishableKey, Authorization: `Bearer ${session.token}` }, credentials: 'omit', redirect: 'error' });
-    } catch { /* Local cleanup is still required. */ }
+        const response = await fetch(`${url}/auth/v1/logout?scope=${scope}`, { method: 'POST', headers: { apikey: publishableKey, Authorization: `Bearer ${session.token}` }, credentials: 'omit', redirect: 'error' });
+        if (scope === 'global' && !response.ok && ![401, 403, 404].includes(response.status)) throw new Error('Sign-out failed');
+    } catch (error) {
+        if (scope === 'global') throw error;
+        // Local cleanup remains necessary when the provider is unavailable.
+    }
     for (const name of Object.keys(session.cookies)) {
         if (!sameCookies(authCookies(doc, session.key), session.cookies)) return;
         doc.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;

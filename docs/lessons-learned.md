@@ -14,6 +14,8 @@ An early version of the deletion page sent the current session cookie without ch
 
 The password form verified the account, then asked the shared browser client to change the password. The client read the session again, so a sign-in in another tab could redirect the change to a different account. Use the verified token throughout the operation. Test a switch during verification, the password change, deletion, and sign-out. Check which token each request used and which cookies remain.
 
+The map used to upload pending filters before checking the account when a tab regained focus. If another tab had signed in to a different account, that account could receive the changes. Bind each save to the account that loaded the data and keep pending changes separate. Test switching accounts with unsaved filters and an open journal draft.
+
 A save can pass authentication before the user deletes the account, then write after deletion. Lock the same Auth row in both transactions. Test both orders for newly created and migrated accounts. After deletion, a delayed save must leave the journal, preferences, and profile empty.
 
 ## New access records need the complete spot shape

@@ -86,3 +86,53 @@ test('switch during password update or logout leaves replacement cookies intact'
   assert.equal([...j.values.entries()].filter(([name]) => name.startsWith(key + '.')).map(([,value]) => value).join(''), encode('B'));
  }
 });
+test('manual global sign-out uses the verified token and preserves a switched account', async () => {
+ for (const switchAt of ['verify', 'logout']) {
+  const j = jar('A', true); const calls: string[] = [];
+  globalThis.fetch = async (input, init) => {
+   const method = init?.method || 'GET';
+   calls.push(`${method} ${new Headers(init?.headers).get('authorization')}`);
+   if (method === 'GET' && switchAt === 'verify') j.setSession('B');
+   if (method === 'POST') {
+    assert.equal(new URL(String(input)).searchParams.get('scope'), 'global');
+    if (switchAt === 'logout') j.setSession('B');
+   }
+   return Response.json(method === 'GET' ? { id: 'user-A' } : {});
+  };
+  const session = await captureConfirmedSession('user-A', j.doc);
+  await clearCapturedSession(session, j.doc, 'global');
+  assert.deepEqual(calls, ['GET Bearer A', 'POST Bearer A']);
+  assert.equal([...j.values.entries()].filter(([name]) => name.startsWith(key + '.')).map(([,value]) => value).join(''), encode('B'));
+ }
+});
+test('manual sign-out rejects an account mismatch before logout', async () => {
+ const j = jar('B'); let calls = 0;
+ globalThis.fetch = async () => { calls++; return Response.json({ id: 'user-B' }); };
+ await assert.rejects(captureConfirmedSession('user-A', j.doc));
+ assert.equal(calls, 1); assert.equal(j.values.get(key), encode('B'));
+});
+test('manual sign-out retains local session for retry on provider errors', async () => {
+ for (const failure of ['500', 'network']) {
+  const j = jar('A'); let rejectLogout = true;
+  globalThis.fetch = async (_input, init) => {
+   if (!init?.method) return Response.json({ id: 'user-A' });
+   if (rejectLogout && failure === 'network') throw new Error('network');
+   return rejectLogout ? new Response('', { status: 500 }) : new Response('', { status: 200 });
+  };
+  const session = await captureConfirmedSession('user-A', j.doc);
+  await assert.rejects(clearCapturedSession(session, j.doc, 'global'));
+  assert.equal(j.values.get(key), encode('A'));
+  rejectLogout = false;
+  await clearCapturedSession(session, j.doc, 'global');
+  assert.equal(j.values.has(key), false);
+ }
+});
+test('manual sign-out clears an expired or missing provider session locally', async () => {
+ for (const status of [401, 403, 404]) {
+  const j = jar('A');
+  globalThis.fetch = async (_input, init) => init?.method ? new Response('', { status }) : Response.json({ id: 'user-A' });
+  const session = await captureConfirmedSession('user-A', j.doc);
+  await clearCapturedSession(session, j.doc, 'global');
+  assert.equal(j.values.has(key), false);
+ }
+});

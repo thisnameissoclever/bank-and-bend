@@ -174,3 +174,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-23: account changes in another tab
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how password changes and sign-out stay tied to the verified session.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how the map checks who owns each save when accounts change between tabs.

@@ -72,10 +72,23 @@ test('API handlers verify bearer tokens and enforce account ownership',async()=>
    assert.equal((await routes[name].POST(req('POST',undefined,body))).status,401,name);
    cookieUser='cookie-user';
   }
-  assert.equal((await (await routes.me.GET(req('GET','Bearer owner-token'))).json()).user,'owner');
+  const migrated=await routes.me.GET(req('GET','Bearer owner-token'));
+  assert.equal(migrated.headers.get('x-confirmed-account'),'native-owner');
+  assert.match(migrated.headers.get('cache-control')??'',/no-store/);
+  assert.equal((await migrated.json()).user,'owner');
   assert.equal((await (await routes.me.GET(req('GET'))).json()).user,'cookie-user');
   assert.equal((await routes.me.GET(req('GET','Bearer invalid'))).status,401);
   assert.equal((await routes.me.GET(req('GET','Bearer a, Bearer b'))).status,401);
+  const personal=(token:string|undefined,confirmed:string|undefined)=>new Request('https://site.test/api/me',{method:'POST',headers:{...(token?{authorization:token}:{}),...(confirmed!==undefined?{'x-confirmed-account':confirmed}:{})},body:JSON.stringify({kind:'preferences',patch:{}})});
+  const before=writes.length;
+  assert.equal((await routes.me.POST(personal(undefined,undefined))).status,412);
+  assert.equal((await routes.me.POST(personal(undefined,'another-account'))).status,412);
+  assert.equal(writes.length,before);
+  assert.equal((await routes.me.POST(personal(undefined,'cookie-user'))).status,200);
+  assert.equal(writes.at(-1),'cookie-user');
+  assert.equal((await routes.me.POST(personal('Bearer owner-token','owner'))).status,412);
+  assert.equal((await routes.me.POST(personal('Bearer owner-token','native-owner'))).status,200);
+  assert.equal(writes.at(-1),'owner');
   assert.equal((await routes.me.POST(req('POST','Bearer other-token',{kind:'preferences',patch:{}}))).status,200);
   assert.equal(writes.at(-1),'native-other');
   assert.equal((await routes.me.POST(req('POST','Bearer invalid',{kind:'preferences',patch:{}}))).status,401);
