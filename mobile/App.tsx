@@ -16,6 +16,9 @@ import {StockingFilters} from './src/StockingFilters';
 import {StockingList} from './src/StockingList';
 import {stockedSpecies, stockingResults} from './src/stocking-model';
 import {useTravel} from './src/use-travel';
+import {FirstLaunchGate} from './src/FirstLaunch';
+import {useMobileAccount, type MobileAccountRuntime} from './src/mobile-account';
+import {type MobileFavoriteController} from './src/account-favorites';
 
 type Cache = Awaited<ReturnType<typeof openCatalog>>;
 type Snapshot = Cache['snapshot'];
@@ -27,9 +30,14 @@ const sorts = [
 
 const stockingSorts = [{value: 'recent', label: 'Recent'}, ...sorts] as const;
 
-function Explore() {
+function Explore({account}: {account: MobileAccountRuntime}) {
   const [state, setState] = useState(initialExploreState);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [favoriteController, setFavoriteController] = useState<MobileFavoriteController | null>(null);
+  useEffect(() => {
+    setFavoriteController(account.selectSpot(selectedId));
+    return () => { account.selectSpot(null); };
+  }, [account, selectedId]);
   const [tab, setTab] = useState<'explore' | 'stocking'>('explore');
   const [stockingView, setStockingView] = useState<'list' | 'map'>('list');
   const [stocking, setStocking] = useState<StockingOptions>(DEFAULT_STOCKING);
@@ -260,6 +268,7 @@ function Explore() {
         <SpotDetails
           key={`${selected.id}-${startAtStocking}`}
           spot={selected}
+          favoriteController={favoriteController ?? undefined}
           startAtStocking={startAtStocking}
           backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}
           allSpots={allSpots}
@@ -299,11 +308,14 @@ function Explore() {
   );
 }
 export default function App() {
+  const account = useMobileAccount();
   return (
     <SafeAreaProvider>
       <SafeAreaView style={{flex: 1, backgroundColor: '#0c1b16'}}>
         <StatusBar barStyle="light-content" />
-        <Explore />
+        {account && <FirstLaunchGate session={account.firstLaunchSession} accountSession={account.accountSession}>
+          <Explore account={account} />
+        </FirstLaunchGate>}
       </SafeAreaView>
     </SafeAreaProvider>
   );
