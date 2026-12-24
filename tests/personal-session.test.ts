@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
+import {PreferenceOutbox, clearDeletedAccountPending, pendingGenerationPrefix, pendingOutboxPrefix, pendingPreferencesKey, personalWriteState, postPersonal, recoverLegacyPreferences, saveDevicePreferences, visiblePreferences, supersedeDevicePreferences, DEVICE_PREFERENCES_KEY} from '../lib/personal-session.ts';
 
 test('personal writes bind every operation to the captured identity', async () => {
  const original = globalThis.fetch;
@@ -28,7 +28,7 @@ test('unauthorized, replaced, and late writes cannot be accepted', async () => {
 
 function storage(initial: Record<string,string> = {}) {
  const data = new Map(Object.entries(initial));
- return {data, getItem(key:string) {return data.get(key) ?? null;}, setItem(key:string,value:string) {data.set(key,value);}, removeItem(key:string) {data.delete(key);}};
+ return {data, get length(){return data.size}, key(index:number){return [...data.keys()][index]??null}, getItem(key:string) {return data.get(key) ?? null;}, setItem(key:string,value:string) {data.set(key,value);}, removeItem(key:string) {data.delete(key);}};
 }
 test('ownerless legacy queue is normalized and recovered only to device preferences', () => {
  const store = storage({[DEVICE_PREFERENCES_KEY]:JSON.stringify({mapLayer:'map'}),'bank-bend-pending-v1':JSON.stringify({mapLayer:'satellite',sort:'score:travelFit',filters:{waterType:'all'}})});
@@ -59,4 +59,76 @@ test('unconfirmed edits stay visible through refresh without entering either acc
  overlay = supersedeDevicePreferences(overlay,{sort:'overall'});
  assert.deepEqual(visiblePreferences(accountA,{sort:'overall'},overlay),{sort:'overall',mapLayer:'map'});
  assert.deepEqual(visiblePreferences(accountB,{},{}),accountB);
+});
+
+
+test('two tabs retain independent edits across failure, reload, and a successful flush', async () => {
+ const store=storage({[pendingPreferencesKey('A')]:JSON.stringify({sort:'old'})});
+ const a=new PreferenceOutbox(store,'A'), b=new PreferenceOutbox(store,'A');
+ a.add({sort:'new'});b.add({mapLayer:'satellite'});
+ await assert.rejects(a.flush(async()=>{throw new Error('offline')}));
+ const reloaded=new PreferenceOutbox(store,'A');
+ assert.deepEqual(reloaded.patch(),{sort:'new',mapLayer:'satellite'});
+ let sent:Record<string,unknown>={};await reloaded.flush(async patch=>{sent=patch});
+ assert.deepEqual(sent,{sort:'new',mapLayer:'satellite'});
+ let again=false;await b.flush(async()=>{again=true});assert.equal(again,false);
+});
+
+test('an edit during a send survives and a queued flush reads after acquiring its lock', async () => {
+ const store=storage(), a=new PreferenceOutbox(store,'A'), b=new PreferenceOutbox(store,'A');
+ let release!:()=>void, started!:()=>void;
+ const waiting=new Promise<void>(resolve=>{release=resolve}), posting=new Promise<void>(resolve=>{started=resolve});
+ let last=Promise.resolve();
+ const locks={request:(_name:string, callback:()=>Promise<unknown>)=>{const next=last.then(callback);last=next.then(()=>{},()=>{});return next}} as unknown as Pick<LockManager,'request'>;
+ a.add({sort:'name'});
+ const sends:Record<string,unknown>[]=[];
+ const first=a.flush(async patch=>{sends.push(patch);started();await waiting},locks);
+ await posting;b.add({mapLayer:'satellite'});
+ const second=b.flush(async patch=>{sends.push(patch)},locks);
+ release();await Promise.all([first,second]);
+ assert.deepEqual(sends,[{sort:'name'},{mapLayer:'satellite'}]);assert.deepEqual(a.patch(),{});
+});
+
+test('deletion removes only the selected account queue and invalidates open instances', () => {
+ const store=storage({[DEVICE_PREFERENCES_KEY]:'device','bank-bend-pending-v1':'guest'});
+ const a=new PreferenceOutbox(store,'A'), b=new PreferenceOutbox(store,'B');
+ a.add({sort:'name'});b.add({sort:'drive'});store.setItem(pendingPreferencesKey('A'),'{}');
+ clearDeletedAccountPending(store,'A');
+ assert.equal([...store.data.keys()].some(key=>key.startsWith(pendingGenerationPrefix('A'))),false);
+ assert.equal([...store.data.keys()].some(key=>key.startsWith(pendingOutboxPrefix('A'))),false);
+ assert.equal(store.getItem(pendingPreferencesKey('A')),null);
+ assert.equal(a.add({sort:'overall'}),false);
+ assert.deepEqual(b.patch(),{sort:'drive'});
+ assert.equal(store.getItem(DEVICE_PREFERENCES_KEY),'device');assert.equal(store.getItem('bank-bend-pending-v1'),'guest');
+});
+
+test('unavailable storage retains edits in the current tab', async () => {
+ const store=storage();const unavailable={...store,getItem(){throw Error('unavailable')},setItem(){throw Error('unavailable')}};
+ const a=new PreferenceOutbox(unavailable,'A');a.add({sort:'name'});assert.deepEqual(a.patch(),{sort:'name'});
+ let sent:Record<string,unknown>={};await a.flush(async patch=>{sent=patch});assert.deepEqual(sent,{sort:'name'});assert.deepEqual(a.patch(),{});
+});
+
+
+test('one marker per owner bounds storage across many open outboxes', () => {
+ const store=storage();
+ const outboxes=Array.from({length:100},()=>new PreferenceOutbox(store,'A'));
+ assert.equal([...store.data.keys()].filter(key=>key.startsWith(pendingGenerationPrefix('A'))).length,1);
+ for(const outbox of outboxes) assert.equal(outbox.add({sort:'name'}),true);
+ clearDeletedAccountPending(store,'A');
+ assert.equal(store.data.size,0);
+ for(const outbox of outboxes) assert.equal(outbox.add({sort:'drive'}),false);
+});
+
+test('successive edits retain their order when the clock is unchanged', () => {
+ const store=storage(), queue=new PreferenceOutbox(store,'A',()=>1000);
+ queue.add({sort:'name'});queue.add({sort:'drive'});queue.add({sort:'overall'});
+ assert.deepEqual(queue.patch(),{sort:'overall'});
+ assert.deepEqual(queue.read().map(entry=>entry.patch.sort),['name','drive','overall']);
+});
+
+test('malformed legacy pending data does not prevent newer edits from syncing', async () => {
+ const legacyKey=pendingPreferencesKey('A'), store=storage({[legacyKey]:'{invalid'});
+ const queue=new PreferenceOutbox(store,'A');queue.add({sort:'drive'});
+ let sent:Record<string,unknown>={};await queue.flush(async patch=>{sent=patch});
+ assert.deepEqual(sent,{sort:'drive'});assert.equal(store.getItem(legacyKey),'{invalid');
 });

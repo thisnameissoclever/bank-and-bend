@@ -52,6 +52,8 @@ The deletion page at `/account/delete` requires confirmation before it sends an 
 
 The map gets the verified Auth ID in the `X-Confirmed-Account` response header from `GET /api/me`. It sends that ID back when saving journal entries, favorites, and preferences. The server rejects a missing or mismatched confirmation on a cookie-based write. The same bearer token rules apply as for profiles. The browser keeps pending preference changes separate for each account.
 
+Each signed-in change has a separate entry in browser storage. A successful save removes only the entries it included. Other tabs can recover unsent changes after a reload. Confirmed account deletion clears that account’s unsent changes on this browser.
+
 Older unsent preferences had no owner. The browser recovers those settings on the device and leaves them out of account uploads. Changes made before the map can verify an account stay visible in that tab after reconnection. Editing the same setting while signed in replaces the temporary choice and saves the new value to that account.
 
 When saving a journal entry, favorite, preference, or username, the server takes a shared lock on the Auth user and verifies the migration link inside the same transaction. Deletion takes an exclusive lock on that row first. This lets an earlier save finish before deletion reads the records, and prevents a later save from recreating them.

@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Test unsent filters in two tabs
+
+Two tabs for the same account shared one saved copy of their unsent changes. A successful save in one tab could erase a failed change from the other. Keep each change until the server accepts it. Test with two tabs offline, change a different setting in each, reload, and verify that both choices reach the account after reconnection. Confirm that deleting the account clears its unsent changes without affecting another account on the same browser.
+
 ## Check the account header with larger text
 
 At 125 percent text size on a phone, the brand could shrink inside its box while the letters ran into the return link. The page still fit the viewport, so the general layout check missed the collision. Keep each action intact and let the header wrap. Check the space between the two links and verify that the words “Back to map” stay together.

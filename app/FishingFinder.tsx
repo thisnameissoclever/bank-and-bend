@@ -1,5 +1,5 @@
 'use client';
-import {pendingPreferencesKey,postPersonal,personalWriteState,recoverLegacyPreferences,visiblePreferences,supersedeDevicePreferences,saveDevicePreferences} from '../lib/personal-session';
+import {PreferenceOutbox,personalStorage,ACCOUNT_DELETED_EVENT,ACCOUNT_DELETED_CHANNEL,postPersonal,personalWriteState,recoverLegacyPreferences,visiblePreferences,supersedeDevicePreferences,saveDevicePreferences} from '../lib/personal-session';
 import {useState,useEffect,useRef,useMemo,useLayoutEffect,useCallback} from 'react';
 import {Fish,Link as LinkIcon,Settings2,MapPin,SlidersHorizontal,Search,ChevronDown,ChevronUp,ChevronLeft,ChevronRight,X,Car,Footprints,Check,Heart,ArrowUpRight,ParkingCircle,Navigation,Layers,LocateFixed,Expand,BookOpen,Download,Cloud,CloudOff,RefreshCw,ShieldCheck,Info,Menu,Waves,Trees,NotebookPen,ArrowDownWideNarrow,CheckCircle2,ExternalLink,Map as MapIcon} from 'lucide-react';
 import FishingMap from './FishingMap';
@@ -53,7 +53,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  useEffect(()=>{let saved:string|null=null;try{saved=localStorage.getItem(MAP_KEY_KEY)}catch{}setKeyOpen(saved?saved==='open':!window.matchMedia('(max-width:760px)').matches)},[]);
  function toggleKey(){const next=!keyOpen;setKeyOpen(next);try{localStorage.setItem(MAP_KEY_KEY,next?'open':'folded')}catch{}}
  const [detailMode,setDetailMode]=useState<DetailView>('panel'),[sharedFilters,setSharedFilters]=useState(false),[shareUrl,setShareUrl]=useState(''),[shareMessage,setShareMessage]=useState('');
- const sharedView=useRef<SharedView>({}),prefEpoch=useRef(0),inFlightPrefs=useRef<Partial<Preferences>>({});
+ const sharedView=useRef<SharedView>({}),prefEpoch=useRef(0);
  const detailsRef=useRef<HTMLElement>(null),displayRef=useRef<HTMLElement>(null),shareRef=useRef<HTMLElement>(null);
  const [availability,setAvailability]=useState<Record<string,Availability>>({}),[canEditAvailability,setCanEditAvailability]=useState(false),[availabilityError,setAvailabilityError]=useState('');
  const [scoreDay,setScoreDay]=useState(()=>pacificDate());
@@ -62,8 +62,8 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  async function refreshAvailability(){try{const r=await fetch('/api/availability',{cache:'no-store'});if(!r.ok)throw new Error('Current availability could not load. Showing the saved research status.');const d=await r.json() as {records:Record<string,Availability>;canEdit:boolean};setAvailability(d.records??{});setCanEditAvailability(!!d.canEdit);setAvailabilityError('')}catch(e){setAvailabilityError(e instanceof Error?e.message:'Availability could not load.')}}
  async function saveAvailability(spotId:string,next:Availability){const {revision,...status}=next;const r=await fetch('/api/availability',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({spotId,expectedRevision:revision??0,availability:status})});const d=await r.json() as {record:Availability;error?:string};if(!r.ok)throw new Error(d.error??'Could not save availability.');setAvailability(a=>({...a,[spotId]:d.record}));return d.record as Availability;}
  const [prefs,setPrefs]=useState<Preferences>(DEFAULT_PREFS),[journal,setJournal]=useState<Journal>({}),[hydrated,setHydrated]=useState(false),[sync,setSync]=useState('Connecting'),[syncError,setSyncError]=useState(''),[selectedId,setSelectedId]=useState<string|null>(null),[sidebar,setSidebar]=useState(true),[filterOpen,setFilterOpen]=useState(false),[researchOpen,setResearchOpen]=useState(false),[action,setAction]=useState({type:'',nonce:0}),[tab,setTab]=useState('overview'),[detailHidden,setDetailHidden]=useState(false);
- const deviceOverlay=useRef<Partial<Preferences>>({}),pendingPrefs=useRef<Partial<Preferences>>({}),saving=useRef(false),timer=useRef<ReturnType<typeof setTimeout>|null>(null),prefsRef=useRef(prefs),mounted=useRef(true),authenticated=useRef(false);
- const account=useRef<string|null|undefined>(undefined),invalidSession=useRef(false);
+ const deviceOverlay=useRef<Partial<Preferences>>({}),outbox=useRef<PreferenceOutbox|null>(null),saving=useRef(false),timer=useRef<ReturnType<typeof setTimeout>|null>(null),prefsRef=useRef(prefs),mounted=useRef(true),authenticated=useRef(false);
+ const account=useRef<string|null|undefined>(undefined),invalidSession=useRef(false),deletedAccounts=useRef(new Set<string>());
  const [journalOwner,setJournalOwner]=useState('unconfirmed');
  const [inspection,setInspection]=useState<Inspection>(null);
  const restoredInspection=useRef<InspectionCheckpoint|null>(null);
@@ -123,9 +123,10 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
    const d=await r.json() as {preferences:Partial<Preferences>;records:Journal};
    if(invalidSession.current||(account.current!==undefined&&account.current!==owner))return;
    account.current=owner;setJournalOwner(owner);
-   if(first){try{const pending=JSON.parse(localStorage.getItem(pendingPreferencesKey(owner))??'{}');if(pending&&typeof pending==='object')pendingPrefs.current=pending}catch{}}
+   if(deletedAccounts.current.has(owner)){invalidateSession();return}
+   if(first)outbox.current=new PreferenceOutbox(personalStorage(),owner);
    authenticated.current=true;
-   if(!saving.current&&preferencesEpoch===prefEpoch.current){const saved=visiblePreferences(d.preferences,pendingPrefs.current,deviceOverlay.current);const p={...DEFAULT_PREFS,...saved,stocking:normalizeStocking(saved.stocking),sort:normalizeSort(saved.sort),filters:normalizeFilters(saved.filters),weights:normalizeSavedWeights(saved.weights,saved.weightsRevision),weightsRevision:WEIGHTS_REVISION};const view={...p,...(sharedView.current.filters?{filters:sharedView.current.filters,sort:sharedView.current.sort||p.sort}:{}),...(sharedView.current.stocking?{stocking:sharedView.current.stocking}:{})};setPrefs(view);prefsRef.current=view}
+   if(!saving.current&&preferencesEpoch===prefEpoch.current){const saved=visiblePreferences(d.preferences,(outbox.current?.patch()??{}) as Partial<Preferences>,deviceOverlay.current);const p={...DEFAULT_PREFS,...saved,stocking:normalizeStocking(saved.stocking),sort:normalizeSort(saved.sort),filters:normalizeFilters(saved.filters),weights:normalizeSavedWeights(saved.weights,saved.weightsRevision),weightsRevision:WEIGHTS_REVISION};const view={...p,...(sharedView.current.filters?{filters:sharedView.current.filters,sort:sharedView.current.sort||p.sort}:{}),...(sharedView.current.stocking?{stocking:sharedView.current.stocking}:{})};setPrefs(view);prefsRef.current=view}
    const records={...d.records};
    let favoriteSyncFailed=false;
    for(const [id,favorite] of Object.entries(deviceFavorites.current)){
@@ -140,7 +141,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
    if(journalEpoch.current===epoch)setJournal(applyDeviceFavorites(records,spots,deviceFavorites.current));
    setSync(favoriteSyncFailed?'Device only':'Synced');
    setSyncError(favoriteSyncFailed?'Favorites are saved on this device. Cloud sync needs a retry.':'');
-   if(Object.keys(pendingPrefs.current).length)void flush();
+   if(Object.keys(outbox.current?.patch()??{}).length)void flush();
   }catch(e){if(!invalidSession.current){setSync('Offline');setSyncError(e instanceof Error?e.message:'Sync unavailable')}}
   finally{refreshing.current=false;setPersonalRefreshing(false);setHydrated(true)}
  }
@@ -180,17 +181,20 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
   const focus=()=>{if(document.visibilityState==='visible')void refresh()};
   const hide=()=>{void flush()};
   const interval=setInterval(focus,300000);
+  const deleted=(owner:unknown)=>{if(typeof owner!=='string')return;deletedAccounts.current.add(owner);if(owner===account.current)invalidateSession()};
+  const storageChanged=(event:StorageEvent)=>{if(event.key===ACCOUNT_DELETED_EVENT&&event.newValue)deleted(event.newValue)};
+  let channel:BroadcastChannel|null=null;try{channel=new BroadcastChannel(ACCOUNT_DELETED_CHANNEL);channel.onmessage=event=>deleted(event.data)}catch{}
+  window.addEventListener('storage',storageChanged);
   document.addEventListener('visibilitychange',focus);document.addEventListener('visibilitychange',hide);window.addEventListener('focus',focus);window.addEventListener('online',focus);window.addEventListener('hashchange',changedLink);window.addEventListener('pagehide',hide);
-  return()=>{mounted.current=false;clearInterval(interval);document.removeEventListener('visibilitychange',focus);document.removeEventListener('visibilitychange',hide);window.removeEventListener('focus',focus);window.removeEventListener('online',focus);window.removeEventListener('hashchange',changedLink);window.removeEventListener('pagehide',hide);if(timer.current)clearTimeout(timer.current)};
+  return()=>{mounted.current=false;channel?.close();window.removeEventListener('storage',storageChanged);clearInterval(interval);document.removeEventListener('visibilitychange',focus);document.removeEventListener('visibilitychange',hide);window.removeEventListener('focus',focus);window.removeEventListener('online',focus);window.removeEventListener('hashchange',changedLink);window.removeEventListener('pagehide',hide);if(timer.current)clearTimeout(timer.current)};
  },[]);
  useEffect(()=>{if(!mapRestored)return;try{localStorage.setItem(MAP_STATE_KEY,JSON.stringify(mergeMapState(localStorage.getItem(MAP_STATE_KEY),{spotId:selectedId,tab,detailHidden})))}catch{}},[mapRestored,selectedId,tab,detailHidden]);
- function persistPending(owner:string){try{localStorage.setItem(pendingPreferencesKey(owner),JSON.stringify({...inFlightPrefs.current,...pendingPrefs.current}))}catch{}}
  async function flush(){
-  if(invalidSession.current||!authenticated.current||!account.current)return;if(saving.current||!Object.keys(pendingPrefs.current).length)return;
-  const owner=account.current;saving.current=true;setSync('Saving');const patch=pendingPrefs.current;inFlightPrefs.current=patch;pendingPrefs.current={};persistPending(owner);
-  try{const r=await postPersonal(owner,{kind:'preferences',patch},checkWrite,true);if(!r.ok)throw new Error('Filters are saved on this device. Cloud sync needs a retry.');if(mounted.current){setSync('Synced');setSyncError('')}}
-  catch(e){pendingPrefs.current={...patch,...pendingPrefs.current};if(mounted.current&&!invalidSession.current){setSync('Device only');setSyncError(e instanceof Error?e.message:'Sync unavailable')}}
-  finally{saving.current=false;inFlightPrefs.current={};persistPending(owner);if(Object.keys(pendingPrefs.current).length&&mounted.current&&!invalidSession.current&&authenticated.current&&account.current===owner){timer.current=setTimeout(()=>void flush(),1000)}}
+  if(invalidSession.current||!authenticated.current||!account.current||saving.current||!outbox.current)return;
+  const owner=account.current, queue=outbox.current;saving.current=true;setSync('Saving');
+  try{await queue.flush(async patch=>{if(invalidSession.current||account.current!==owner)throw new Error('Account changed. Reloading.');const r=await postPersonal(owner,{kind:'preferences',patch},checkWrite,true);if(!r.ok)throw new Error('Filters are saved on this device. Cloud sync needs a retry.')},navigator.locks);if(mounted.current){setSync('Synced');setSyncError('')}}
+  catch(e){if(mounted.current&&!invalidSession.current){setSync('Device only');setSyncError(e instanceof Error?e.message:'Sync unavailable')}}
+  finally{saving.current=false;if(Object.keys(queue.patch()).length&&mounted.current&&!invalidSession.current&&authenticated.current&&account.current===owner){timer.current=setTimeout(()=>void flush(),1000)}}
  }
  function changePrefs(patch:Partial<Preferences>){
   if(invalidSession.current)return;
@@ -198,7 +202,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
   if((sharedView.current.filters||sharedView.current.stocking)&&(patch.filters||patch.sort||patch.stocking)){patch={filters:prefsRef.current.filters,sort:prefsRef.current.sort,stocking:prefsRef.current.stocking,...patch};sharedView.current={spot:sharedView.current.spot};setSharedFilters(false);const url=new URL(window.location.href);const hash=new URLSearchParams(url.hash.slice(1));hash.delete('filters');hash.delete('sort');hash.delete('stocking');url.hash=hash.toString();window.history.replaceState(inspectionHistory(window.history.state,location.href,url.href,inspected,selectedId),'',url)}
   prefEpoch.current++;const next={...prefsRef.current,...patch};prefsRef.current=next;setPrefs(next);
   if(!authenticated.current||!account.current){deviceOverlay.current={...deviceOverlay.current,...patch};try{saveDevicePreferences(localStorage,next)}catch{}return}
-  const owner=account.current;deviceOverlay.current=supersedeDevicePreferences(deviceOverlay.current,patch);pendingPrefs.current={...pendingPrefs.current,...patch};persistPending(owner);if(timer.current)clearTimeout(timer.current);timer.current=setTimeout(()=>void flush(),450);
+  const owner=account.current;deviceOverlay.current=supersedeDevicePreferences(deviceOverlay.current,patch);if(!outbox.current?.add(patch)){invalidateSession();return}if(timer.current)clearTimeout(timer.current);timer.current=setTimeout(()=>void flush(),450);
  }
  function chooseDetailMode(mode:DetailView){setDetailMode(mode);try{localStorage.setItem(DETAIL_VIEW_KEY,mode)}catch{}}
  function closeDetails(){setSelectedId(null);const url=new URL(window.location.href);const hash=new URLSearchParams(url.hash.slice(1));hash.delete('spot');url.hash=hash.toString();window.history.replaceState(checkpointState(window.history.state,null),'',url);}

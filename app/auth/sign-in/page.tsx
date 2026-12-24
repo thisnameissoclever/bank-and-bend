@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { captureConfirmedSession, clearCapturedSession, updateCapturedPassword } from '../../../lib/auth/captured-session';
 import { getBrowserAuth } from '../../../lib/auth/client';
+import { clearDeletedAccountPending, signalAccountDeleted, personalStorage } from '../../../lib/personal-session';
 import { safeReturnPath } from '../../../lib/auth/return-path';
 import './signin.css';
 type View = 'loading' | 'login' | 'signup' | 'reset' | 'check' | 'recovery' | 'saved' | 'account' | 'delete' | 'deleted';
@@ -62,7 +63,7 @@ export default function SignIn() {
             void getBrowserAuth().auth.getUser().then(async ({ data, error }) => {
                 if (error || !data.user) {
                     if (params.has('recovery'))
-                        setMessage('This reset link has expired. Request a new link.');
+                        setMessage('We couldn’t verify this reset link. Request a new one.');
                     setView(params.has('recovery') ? 'reset' : 'login');
                     return;
                 }
@@ -230,6 +231,8 @@ export default function SignIn() {
             const result = await response.json();
             if (!response.ok || !result.deleted)
                 throw new Error('delete');
+            try { clearDeletedAccountPending(personalStorage(), confirmedUserId); } catch {}
+            try { signalAccountDeleted(personalStorage(), confirmedUserId); } catch {}
         }
         catch {
             setMessage('We couldn’t complete the deletion. Try again.');

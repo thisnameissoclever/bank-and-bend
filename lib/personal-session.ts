@@ -60,3 +60,187 @@ export function personalWriteState(status: number, owner: string, current: strin
  if (invalid || current !== owner) return 'stale';
  return 'current';
 }
+export type PendingEntry = { key: string; raw: string; patch: PreferencePatch };
+const OUTBOX_PREFIX = 'bank-bend-pending-v3:';
+const GENERATION_PREFIX = 'bank-bend-pending-generation-v1:';
+export const ACCOUNT_DELETED_EVENT = 'bank-bend-account-deleted-event-v1';
+export const ACCOUNT_DELETED_CHANNEL = 'bank-bend-account-deleted-v1';
+
+export function pendingOutboxPrefix(owner: string) {
+ return OUTBOX_PREFIX + encodeURIComponent(owner) + ':';
+}
+export function pendingGenerationPrefix(owner: string) {
+ return GENERATION_PREFIX + encodeURIComponent(owner) + ':';
+}
+type OutboxStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>;
+
+export function personalStorage(): OutboxStorage {
+ try {
+  return window.localStorage;
+ } catch {
+  // A throwing adapter lets the outbox keep changes in memory when storage is unavailable.
+  const unavailable = () => { throw new Error('Storage unavailable'); };
+  return { get length() { return unavailable(); }, key: unavailable, getItem: unavailable, setItem: unavailable, removeItem: unavailable };
+ }
+}
+
+export function clearDeletedAccountPending(storage: OutboxStorage, owner: string) {
+ const removeMatching = (prefix: string) => {
+  const keys: string[] = [];
+  for (let i = 0; i < storage.length; i++) {
+   const key = storage.key(i);
+   if (key?.startsWith(prefix)) {
+    keys.push(key);
+   }
+  }
+  for (const key of keys) {
+   storage.removeItem(key);
+  }
+ };
+ // Remove the marker first, so already-open outboxes reject new edits.
+ removeMatching(pendingGenerationPrefix(owner));
+ removeMatching(pendingOutboxPrefix(owner));
+ storage.removeItem(pendingPreferencesKey(owner));
+}
+
+export function signalAccountDeleted(storage: OutboxStorage, owner: string) {
+ try {
+  storage.setItem(ACCOUNT_DELETED_EVENT, owner);
+  storage.removeItem(ACCOUNT_DELETED_EVENT);
+ } catch {
+  // BroadcastChannel can still notify tabs if local storage is unavailable.
+ }
+ notifyAccountDeleted(owner);
+}
+
+export function notifyAccountDeleted(owner: string) {
+ try {
+  const channel = new BroadcastChannel(ACCOUNT_DELETED_CHANNEL);
+  channel.postMessage(owner);
+  channel.close();
+ } catch {
+  // The storage event is the fallback when BroadcastChannel is unavailable.
+ }
+}
+
+let lastEditTime = 0;
+function editTime(now: () => number) {
+ lastEditTime = Math.max(lastEditTime + 1, Math.floor(now() * 1000));
+ return String(lastEditTime).padStart(16, '0');
+}
+
+export class PreferenceOutbox {
+ private memory: PendingEntry[] = [];
+ private storage: OutboxStorage;
+ private owner: string;
+ private generation: string | null = null;
+ private now: () => number;
+
+ constructor(storage: OutboxStorage, owner: string, now = () => performance.timeOrigin + performance.now()) {
+  this.storage = storage;
+  this.owner = owner;
+  this.now = now;
+  try {
+   const key = pendingGenerationPrefix(owner);
+   storage.setItem(key, '1');
+   this.generation = key;
+  } catch {
+   // Changes will remain in memory if storage is unavailable.
+  }
+ }
+
+ private invalidated() {
+  return this.generation !== null && this.storage.getItem(this.generation) !== '1';
+ }
+
+ add(patch: PreferencePatch) {
+  const key = pendingOutboxPrefix(this.owner) + editTime(this.now) + ':' + crypto.randomUUID();
+  const raw = JSON.stringify(patch);
+  const entry = { key, raw, patch: parse(raw) };
+  try {
+   if (this.invalidated()) {
+    return false;
+   }
+   this.storage.setItem(key, raw);
+   if (this.invalidated()) {
+    this.storage.removeItem(key);
+    return false;
+   }
+  } catch {
+   this.memory.push(entry);
+  }
+  return true;
+ }
+
+ read(): PendingEntry[] {
+  const entries: PendingEntry[] = [];
+  const addEntry = (key: string, raw: string) => {
+   try {
+    entries.push({ key, raw, patch: parse(raw) });
+   } catch {
+    // Preserve malformed stored data for recovery while reading other entries.
+   }
+  };
+  try {
+   if (this.invalidated()) {
+    this.memory = [];
+    return [];
+   }
+   const legacyKey = pendingPreferencesKey(this.owner);
+   const legacy = this.storage.getItem(legacyKey);
+   if (legacy) {
+    addEntry(legacyKey, legacy);
+   }
+   const prefix = pendingOutboxPrefix(this.owner);
+   const keys: string[] = [];
+   for (let i = 0; i < this.storage.length; i++) {
+    const key = this.storage.key(i);
+    if (key?.startsWith(prefix)) {
+     keys.push(key);
+    }
+   }
+   for (const key of keys.sort()) {
+    const raw = this.storage.getItem(key);
+    if (raw) {
+     addEntry(key, raw);
+    }
+   }
+  } catch {
+   // Keep edits made while storage is unavailable in memory.
+  }
+  const legacyKey = pendingPreferencesKey(this.owner);
+  return [...entries, ...this.memory].sort((a, b) =>
+   a.key === legacyKey ? -1 : b.key === legacyKey ? 1 : a.key.localeCompare(b.key));
+ }
+
+ patch() {
+  return Object.assign({}, ...this.read().map(entry => entry.patch)) as PreferencePatch;
+ }
+
+ remove(entries: PendingEntry[]) {
+  for (const entry of entries) {
+   try {
+    if (this.storage.getItem(entry.key) === entry.raw) {
+     this.storage.removeItem(entry.key);
+    }
+   } catch {
+    // Leave an entry in storage if removal fails, so it can be retried.
+   }
+  }
+  const keys = new Set(entries.map(entry => entry.key));
+  this.memory = this.memory.filter(entry => !keys.has(entry.key));
+ }
+
+ async flush(send: (patch: PreferencePatch) => Promise<void>, locks?: Pick<LockManager, 'request'>) {
+  const run = async () => {
+   const entries = this.read();
+   if (!entries.length) {
+    return false;
+   }
+   await send(Object.assign({}, ...entries.map(entry => entry.patch)));
+   this.remove(entries);
+   return true;
+  };
+  return locks ? locks.request('bank-bend-preferences:' + encodeURIComponent(this.owner), run) : run();
+ }
+}
