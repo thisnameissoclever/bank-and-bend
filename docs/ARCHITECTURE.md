@@ -66,7 +66,7 @@ Explore and Stocking draw local pins while Google loads the map. Panning, zoomin
 
 After changing Expo plugins, run `pnpm exec expo prebuild --platform android --no-install --no-clean` from `mobile` to update an existing Android project in place. The catalog plugin tells Gradle to rebuild the bundle when the generated catalog or shared TypeScript changes.
 
-Set `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY` in the private mobile build environment. Each key must be restricted to its platform, SDK, and [[0012-mobile-app-identity]](adr/0012-mobile-app-identity.md). Android also needs the signing certificate fingerprint. Rebuild the native app after changing keys. A development build without a key uses the local pins without imagery. Check map imagery with a configured build before release.
+Set `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY` in the private mobile build environment. Each key must be restricted to its platform, SDK, and [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md). Android also needs the signing certificate fingerprint. Rebuild the native app after changing keys. A development build without a key uses the local pins without imagery. Check map imagery with a configured build before release.
 
 ## Environment
 

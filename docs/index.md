@@ -27,7 +27,7 @@
 
 ## Decisions
 
-Read these before designing or changing the apps, comments, accounts, notifications, or scoring weights. Each records what the owner decided and why. The records state what to build; check the code for what exists.
+Read these before designing or changing the apps, comments, accounts, notifications, scoring weights, availability gates, or the admin panel. Each records what the owner decided and why. The records state what to build; check the code for what exists.
 
 - [[0001-google-or-apple-maps]](adr/0001-google-or-apple-maps.md): the map uses Google's maps, and OpenStreetMap-based maps are ruled out
 - [[0002-expo-app-with-shared-logic]](adr/0002-expo-app-with-shared-logic.md): the apps are a native Expo interface sharing logic with the site, and when the site may move to the same code
@@ -40,11 +40,12 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0009-administrator-and-admin-panel]](adr/0009-administrator-and-admin-panel.md): the administrator account and its panel
 - [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md): build routes, test devices, and hosted cost
 - [[0011-store-requirements-and-listing]](adr/0011-store-requirements-and-listing.md): store rules and listing claims
-- [[0012-mobile-app-identity]](adr/0012-mobile-app-identity.md) records the store name and both app identifiers.
-- [[0013-open-explore-on-the-map]](adr/0013-open-explore-on-the-map.md) specifies which view opens on launch.
-- [[0014-mobile-spot-details-and-filters]](adr/0014-mobile-spot-details-and-filters.md) records the approved score breakdown and filters.
-- [[0015-mobile-stocking]](adr/0015-mobile-stocking.md) records the approved Stocking list, filters, and grouped map pins.
-- [[0016-tablets-and-foldables]](adr/0016-tablets-and-foldables.md) describes how the app adapts to tablet, split-screen, and unfolded phone windows.
+- [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md): availability is never gated on automated lidar or river-gauge high-water clearance checks
+- [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md) records the store name and both app identifiers.
+- [[0014-open-explore-on-the-map]](adr/0014-open-explore-on-the-map.md) specifies which view opens on launch.
+- [[0015-mobile-spot-details-and-filters]](adr/0015-mobile-spot-details-and-filters.md) records the approved score breakdown and filters.
+- [[0016-mobile-stocking]](adr/0016-mobile-stocking.md) records the approved Stocking list, filters, and grouped map pins.
+- [[0017-tablets-and-foldables]](adr/0017-tablets-and-foldables.md) describes how the app adapts to tablet, split-screen, and unfolded phone windows.
 
 ## History
 

@@ -174,14 +174,20 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[COVERAGE]](COVERAGE.md), [[DATA-MODEL]](DATA-MODEL.md), and [[METHODOLOGY]](METHODOLOGY.md) update the southern marker latitude bound from 44.0 to 43.8 degrees north to match `tests/model.test.ts`.
 - The [2026-12-23 Eugene, Springfield, and Harrisburg coverage expansion](research/2026-12-23-eugene-harrisburg-coverage-expansion.md) records 44 new Oregon accesses (35 in Eugene and Springfield and 9 along the Harrisburg and Willamette River corridor north to Peoria Park), high-water checks, 15-meter inland bank moves, and two live high-water pauses in Washington.
 
+## 2026-12-23: removed automated high-water gate
+
+- Added [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md) recording the owner's decision to remove the automated lidar and river-gauge high-water check and deleting `lib/water-check.ts`, `scripts/check-water-levels.ts`, `tests/water-check.test.ts`, and `data/water-checks.json`.
+- Updated [[METHODOLOGY]](METHODOLOGY.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md), [[DATA-MODEL]](DATA-MODEL.md), and [[lessons-learned]](lessons-learned.md) (plus `index.md`, `AGENTS.md`, and the research skills) to remove the high-water gate steps and keep river levels as spot-note context.
+- Reactivated the 13 open Harrisburg, Eugene, and Springfield spots from the December 23 expansion plus the 2 Washington spots (`grays-covered-bridge-north-bank` and `elochoman-beaver-creek-easement`) paused in that run.
+
 ## 2026-12-23
 
-- [[0012-mobile-app-identity]](adr/0012-mobile-app-identity.md) records the approved Android package, iOS bundle, and app name.
+- [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md) records the approved Android package, iOS bundle, and app name.
 - [[lessons-learned]](lessons-learned.md) explains how to verify delivery separately from planning.
 - [[ARCHITECTURE]](ARCHITECTURE.md) describes the shared package, versioned downloads, and offline snapshots.
-- [[0013-open-explore-on-the-map]](adr/0013-open-explore-on-the-map.md) records the map as the default on every app launch.
+- [[0014-open-explore-on-the-map]](adr/0014-open-explore-on-the-map.md) records the map as the default on every app launch.
 - [[lessons-learned]](lessons-learned.md) adds a comparison of the same spot on the website and in the mobile design so an overall score cannot hide a weak factor.
-- [[0014-mobile-spot-details-and-filters]](adr/0014-mobile-spot-details-and-filters.md) records the phone and tablet layouts for Overview, Scores, and Filters.
+- [[0015-mobile-spot-details-and-filters]](adr/0015-mobile-spot-details-and-filters.md) records the phone and tablet layouts for Overview, Scores, and Filters.
 - [[lessons-learned]](lessons-learned.md) records the Android startup failure caused by a missing database constructor.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to keep the summary small and verify that Android packages the current offline catalog.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how the catalog keeps access records and the audit revision together during a refresh.
@@ -189,7 +195,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 ## 2026-12-23: Stocking on phones and tablets
 
-- [[0015-mobile-stocking]](adr/0015-mobile-stocking.md) records the first view of each tab and how anglers choose between nearby stocked spots.
+- [[0016-mobile-stocking]](adr/0016-mobile-stocking.md) records the first view of each tab and how anglers choose between nearby stocked spots.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how the mobile catalog handles closure updates that commit out of order and how it chooses between two local copies.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how to keep pins usable before the first map loads.
-- [[0016-tablets-and-foldables]](adr/0016-tablets-and-foldables.md) records support for tablet and unfolded phone screens.
+- [[0017-tablets-and-foldables]](adr/0017-tablets-and-foldables.md) records support for tablet and unfolded phone screens.

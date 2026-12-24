@@ -40,8 +40,6 @@ Record the exact failed source request and its result, the alternatives checked,
 
 ## Integrate and verify once
 
-Run the [high-water check](../../../docs/UPDATE-PROTOCOL.md#high-water-check) on the final data. Keep an available spot on connected water only with a passing result.
-
 For a changed closure, route, or keeper advisory, check what visitors would see with the candidate data and the current shared availability record. Verify parking directions, fishing directions, the closure reason, and the effective keeper score. For dated changes, repeat the check on the first day, the last day, and the day after expiry in Pacific time. Verify that a still-active catch-and-release advisory keeps the keeper score unknown after a short override expires. Record any discrepancy that still needs a shared availability update.
 
 Record confirmed, fixed closure dates in the spot's `scheduledClosures` when a facility closure blocks the route or a fishing rule closes the mapped bank to all fishing. Give the first and last closed days, the reason, the checked date, and the source IDs. Record the facility's visitor hours separately. Check each year's rule before carrying a temporary order forward. An open-ended closure still needs evidence of reopening.
