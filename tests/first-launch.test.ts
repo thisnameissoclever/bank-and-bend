@@ -160,3 +160,51 @@ test('authentication errors return to choice and are reported to the caller', as
   assert.equal(flow.getState(), 'choice');
   assert.equal(values.size, 0);
 });
+
+
+test('remount shares failed persistence and recovers on resume', async () => {
+  let value: string | null = null;
+  let writes = 0;
+  let available = false;
+  const store: FirstLaunchStore = {
+    async getItem() { return value; },
+    async setItem(_key, next) { writes++; if (!available) throw new Error('unavailable'); value = next; },
+  };
+  const {actions, permissions} = setup();
+  const first = createFirstLaunchFlow(store, actions);
+  await first.initialize();
+  await first.choose('guest');
+  await first.retryCompletion();
+  const reopened = createFirstLaunchFlow(store, actions);
+  await reopened.initialize();
+  assert.equal(reopened.getState(), 'complete');
+  available = true;
+  await reopened.retryCompletion();
+  assert.equal(value, '1');
+  assert.equal(writes, 3);
+  assert.equal(permissions(), 1);
+});
+
+test('remount during a pending write shares the operation and isolates other stores', async () => {
+  let finish!: () => void;
+  let writes = 0;
+  const store: FirstLaunchStore = {
+    async getItem() { return null; },
+    setItem() { writes++; return new Promise<void>(resolve => { finish = resolve; }); },
+  };
+  const {actions, permissions} = setup();
+  const first = createFirstLaunchFlow(store, actions);
+  await first.initialize();
+  await first.choose('guest');
+  const reopened = createFirstLaunchFlow(store, actions);
+  await reopened.initialize();
+  assert.equal(reopened.getState(), 'complete');
+  const retry = reopened.retryCompletion();
+  const other = createFirstLaunchFlow({async getItem() { return null; }, async setItem() {}}, actions);
+  await other.initialize();
+  assert.equal(other.getState(), 'choice');
+  assert.equal(writes, 1);
+  finish();
+  await retry;
+  assert.equal(permissions(), 1);
+});
