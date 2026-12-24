@@ -3,18 +3,13 @@ import {publicResearch} from './public-research.ts';
 import {availabilityWriteSchema,requireAvailabilityEditor} from './availability.ts';
 import type {Availability,AvailabilityRecords} from './availability.ts';
 
-type AvailabilityRow={spot_id:string;payload:string;revision:number};
+type AvailabilityRow={spot_id:string|null;payload:string|null;revision:number|null;audit_revision:number|string;audit_count:number|string};
 export function createAvailabilityStore(db:Database|undefined,editorId:string|undefined){
  const storage=()=>{if(!db)throw new Error('Availability storage is unavailable.');return db;};
  return {
-  async get():Promise<{records:AvailabilityRecords;revision:number}>{
-   const database=storage();
-   const results=await database.batch([
-    database.prepare('SELECT spot_id,payload,revision FROM availability_overrides'),
-    database.prepare('SELECT COALESCE(MAX(id),0) AS revision FROM availability_audit'),
-   ]);
-   const rows=results[0].results as AvailabilityRow[];
-   return {records:Object.fromEntries(rows.map(row=>[row.spot_id,{...publicResearch(JSON.parse(row.payload)),revision:row.revision}])),revision:Number((results[1].results[0] as {revision:number}).revision)};
+  async get(mode:'website'|'catalog'='website'):Promise<{records:AvailabilityRecords;revision:number}>{
+   const {results:rows}=await storage().prepare('SELECT o.spot_id,o.payload,o.revision,a.audit_revision,a.audit_count FROM (SELECT COALESCE(MAX(id),0) AS audit_revision,COUNT(*) AS audit_count FROM availability_audit) a LEFT JOIN availability_overrides o ON true').all<AvailabilityRow>();
+   return {records:Object.fromEntries(rows.filter((row):row is AvailabilityRow&{spot_id:string;payload:string;revision:number}=>row.spot_id!==null).map(row=>[row.spot_id,{...publicResearch(JSON.parse(row.payload)),revision:row.revision}])),revision:Number(mode==='catalog'?rows[0].audit_count:rows[0].audit_revision)};
   },
   async save(userId:string|null|undefined,spotId:string,input:unknown,expectedRevision:number):Promise<{record:Availability;conflict?:false}|{conflict:true}>{
    requireAvailabilityEditor(userId,editorId);

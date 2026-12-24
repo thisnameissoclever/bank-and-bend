@@ -20,6 +20,12 @@ sources:
   - code: lib/preferences.ts
   - code: app/FishingFinder.tsx
   - code: scripts/availability-maintenance.ts
+  - code: lib/package.json
+  - code: lib/catalog.ts
+  - code: app/api/catalog
+  - code: mobile/src
+  - code: mobile/plugins
+  - code: scripts/build-mobile-seed.ts
 verified_at: 8c7b4f2
 ---
 
@@ -35,6 +41,32 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 - Web and MCP writes to scoring and availability require the configured owner identity. Authorized deployment operators can apply a checked-in [availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) through the trusted PostgreSQL connection. Availability changes and audit records commit in one transaction after revision checks. Operator writes use `operator:availability-maintenance` as the audit actor.
 - Row-level security is enabled with no public policies. The trusted server connection owns the tables. Never expose its URL or grant browser roles direct table access.
 - Device-local map view, panel dimensions, detail presentation and the map key's fold choice stay local. Cloud preferences contain filters, sorting, map layer and compatible historical preference fields. GPS positions remain in memory.
+
+## Shared logic and offline research
+
+The website and the Expo project import `@bank-and-bend/core` from the `lib` workspace. Its export list separates portable modules from server code in the same directory. Keep database access, environment variables, and browser APIs outside that list. The package test checks imports across the shared modules.
+
+`/api/catalog/v1/list` serves the public spot summaries, default weights, live availability records, revisions, and content tags for 32 detail files. A spot's stable ID determines which file holds its detail. The files run from `/api/catalog/v1/0` through `/api/catalog/v1/31`. Each response has an ETag. A matching `If-None-Match` returns 304 without a body. The Research download still uses `/api/corpus`.
+
+The mobile cache reads a complete snapshot from SQLite or the bundled copy before requesting updates. A refresh fetches the list and only the detail files whose tags changed. Compression can add a `W/` prefix to a quoted ETag. Both the app and the release script check the SHA-256 digest of the decoded body against the tag in either format. The app reassembles the spots before replacing the saved snapshot in a single write. It can recalculate scores and scheduled closures from the stored evidence as the Pacific date changes.
+
+For local development, `node --experimental-strip-types scripts/build-mobile-seed.ts` generates the bundled copy from sanitized repository data and baseline weights. It omits live overrides. For a release, add `--live` to obtain the published catalog with current overrides and default weights. A failed download stops generation. Keep the generated file out of Git.
+
+The server reads the current access records and their audit revision in one SQL statement. The mobile catalog uses the count of committed rows in the append-only availability audit. Two transactions can commit in the opposite order from their assigned IDs. Counting the rows advances the revision on either commit. The website and research export keep the highest audit ID as their revision.
+
+When both local copies are valid, the app uses the one with the newer availability revision. The research date breaks ties, followed by the default weights revision. If all three match, the app keeps the saved copy. Content tags can distinguish same-day edits but cannot establish their order, so the next successful refresh resolves those ties. This lets a new app release bring a closure to a phone that has no signal. A download with an older availability revision cannot replace the current copy. At the same availability revision, the server can restore earlier research or default weights to correct a bad release.
+
+## Mobile development
+
+The workspace uses separate lockfiles so the website and React Native can use their own compatible React versions. Install from the repository root with `pnpm install --frozen-lockfile --strict-peer-dependencies`. In deep Windows checkouts, follow that with `pnpm --filter @bank-and-bend/mobile install --frozen-lockfile --strict-peer-dependencies --config.node-linker=hoisted` before building Android. This shortens the paths that Gradle passes to Windows. The phone and tablet use the same Expo project in `mobile`.
+
+The app reassembles each spot before it calculates scores or filters results. Access audits, privacy reviews, and water quality records travel in the detail files to keep the summary download small.
+
+Explore and Stocking draw local pins while Google loads the map. Panning, zooming, and selecting a spot work on this surface even on a first launch in airplane mode. When Google finishes loading, the map uses the current position and zoom. If the connection drops after that, the app keeps the loaded map in place so any imagery the SDK still holds can stay visible.
+
+After changing Expo plugins, run `pnpm exec expo prebuild --platform android --no-install --no-clean` from `mobile` to update an existing Android project in place. The catalog plugin tells Gradle to rebuild the bundle when the generated catalog or shared TypeScript changes.
+
+Set `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY` in the private mobile build environment. Each key must be restricted to its platform, SDK, and [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md). Android also needs the signing certificate fingerprint. Rebuild the native app after changing keys. A development build without a key uses the local pins without imagery. Check map imagery with a configured build before release.
 
 ## Environment
 
