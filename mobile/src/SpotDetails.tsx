@@ -158,10 +158,6 @@ export function SpotDetails({
               <Icon name="share" color="#d9edc3" />
               <Text style={d.link}>Share spot</Text>
             </Pressable>
-            <Pressable style={[d.button, d.actionRow]} disabled accessibilityState={{disabled: true}}>
-              <Icon name="heart" color="#b5c8bd" />
-              <Text style={d.muted}>Favorite</Text>
-            </Pressable>
           </View>
           <Text style={d.small}>Map & directions</Text>
           <View style={d.directions}>
@@ -222,7 +218,7 @@ export function SpotDetails({
           }}
         >
           <View style={d.tabs}>
-            {(['Overview', 'Stocking', 'Scores', 'Comments', 'Sources'] as const).map((tab) => (
+            {(['Overview', 'Stocking', 'Scores', 'Sources'] as const).map((tab) => (
               <Pressable
                 key={tab}
                 style={[
@@ -231,11 +227,7 @@ export function SpotDetails({
                   tab === activeTab && d.activeTab,
                 ]}
                 accessibilityRole="tab"
-                accessibilityState={{
-                  selected: tab === activeTab,
-                  disabled: tab === 'Comments',
-                }}
-                disabled={tab === 'Comments'}
+                accessibilityState={{selected: tab === activeTab}}
                 onPress={() => {
                   if (tab === 'Overview' || tab === 'Scores') {
                     setActiveTab(tab);
@@ -254,7 +246,7 @@ export function SpotDetails({
                 }}
               >
                 <Text
-                  style={[tab === 'Comments' ? d.muted : d.link, d.tabLabel, tab === activeTab && {color: '#e7efb7'}]}
+                  style={[d.link, d.tabLabel, tab === activeTab && {color: '#e7efb7'}]}
                 >
                   {tab}
                 </Text>

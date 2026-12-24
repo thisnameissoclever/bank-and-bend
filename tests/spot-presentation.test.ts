@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import type {Spot} from '@bank-and-bend/core/model';
 import {
@@ -12,11 +13,28 @@ import {
   waterQualityLabel,
 } from '../mobile/src/spot-presentation.ts';
 
-test('source evidence replaces only the specified imagery sentence', () => {
+test('source evidence keeps warnings and distinguishes missing imagery dates', () => {
   const evidence = 'Superseded audit from 2024-01-02. Coordinates read from map right-click menus; imagery capture date not shown. Warning: the bank may be closed.';
   assert.equal(sourceEvidence(evidence), 'Superseded audit from 2024-01-02. Imagery date unknown. Warning: the bank may be closed.');
   const otherEvidence = 'Coordinates read from a survey; imagery capture date not shown. Warning: footing is uncertain.';
   assert.equal(sourceEvidence(otherEvidence), otherEvidence);
+});
+
+test('mobile source descriptions retain facts and dates without transport errors', () => {
+  const facts = 'Public park with bank access. The trail closes in winter.';
+  assert.equal(sourceEvidence(facts + ' Agency search extracts were readable; direct page retrieval returned 403.'), facts);
+  assert.match(sourceEvidence('Direct page retrieval returned 403; indexed text was retrieved October 27.'), /October 27/);
+  assert.match(sourceEvidence('Direct PDF retrieval returned 404; the indexed text supplies historical use context, not current access confirmation.'), /Current access remains unconfirmed/);
+  assert.equal(sourceEvidence('The trail starts at mile 403. Call the district before entering.'), 'The trail starts at mile 403. Call the district before entering.');
+  const spots = JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[];
+  for (const spot of spots) {
+    for (const source of spot.sources) {
+      if (!source.supports) continue;
+      const text = sourceEvidence(source.supports);
+      assert.doesNotMatch(text, /\b(?:HTTP|returned)\s+[45]\d{2}\b/i, spot.id + ' / ' + source.id);
+      assert.ok(text.trim(), spot.id + ' / ' + source.id);
+    }
+  }
 });
 
 test('only external HTTP and HTTPS source addresses are offered as links', () => {

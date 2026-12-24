@@ -28,6 +28,7 @@ import {
 
 function SourceLink({source}: {source: Source}) {
   const url = externalSourceUrl(source.url, source.kind);
+  const evidence = source.supports ? sourceEvidence(source.supports) : '';
   return (
     <View style={{marginBottom: 12}}>
       {url ? (
@@ -44,7 +45,7 @@ function SourceLink({source}: {source: Source}) {
         {source.kind} · Checked {source.checkedAt}
         {source.publishedAt ? ` · Published ${source.publishedAt}` : ''}
       </Text>
-      {!!source.supports && <Text style={d.muted}>{sourceEvidence(source.supports)}</Text>}
+      {!!evidence && <Text style={d.muted}>{evidence}</Text>}
     </View>
   );
 }
