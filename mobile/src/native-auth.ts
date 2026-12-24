@@ -151,7 +151,7 @@ export function createNativeAuth(notify: (event: Notice) => void) {
   };
 
   if (url && key) {
-    restorer = createSessionRestorer({
+    restorer = createSessionRestorer<{client: SupabaseClient; session: Session}>({
       async attempt() {
         const initial = await durable.getItem(STORAGE_KEY);
         if (!initial) return {kind: 'empty'};
