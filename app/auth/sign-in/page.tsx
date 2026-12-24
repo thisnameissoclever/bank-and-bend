@@ -211,6 +211,7 @@ export default function SignIn() {
             window.location.assign('/');
         }
         catch {
+            if (!signOutSession.current?.globalAcknowledged) signOutSession.current = null;
             setMessage('Could not sign out. Please try again.');
             setBusy(false);
         }

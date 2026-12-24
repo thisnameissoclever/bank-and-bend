@@ -3,7 +3,7 @@ import { stringFromBase64URL } from '@supabase/ssr';
 import { authConfiguration } from './configuration.ts';
 
 type CookieDocument = Pick<Document, 'cookie'>;
-type CapturedSession = { token: string; cookies: Record<string, string>; key: string };
+type CapturedSession = { token: string; cookies: Record<string, string>; key: string; globalAcknowledged?: boolean };
 
 function authCookies(doc: CookieDocument, key: string): Record<string, string> {
     const result: Record<string, string> = {};
@@ -57,8 +57,11 @@ export async function updateCapturedPassword(session: CapturedSession, password:
 export async function clearCapturedSession(session: CapturedSession, doc: CookieDocument = document, scope: 'local' | 'global' = 'local') {
     const { url, publishableKey } = authConfiguration();
     try {
-        const response = await fetch(`${url}/auth/v1/logout?scope=${scope}`, { method: 'POST', headers: { apikey: publishableKey, Authorization: `Bearer ${session.token}` }, credentials: 'omit', redirect: 'error' });
-        if (scope === 'global' && !response.ok && ![401, 403, 404].includes(response.status)) throw new Error('Sign-out failed');
+        if (!(scope === 'global' && session.globalAcknowledged)) {
+            const response = await fetch(`${url}/auth/v1/logout?scope=${scope}`, { method: 'POST', headers: { apikey: publishableKey, Authorization: `Bearer ${session.token}` }, credentials: 'omit', redirect: 'error' });
+            if (scope === 'global' && !response.ok) throw new Error('Sign-out failed');
+            if (scope === 'global') session.globalAcknowledged = true;
+        }
     } catch (error) {
         if (scope === 'global') throw error;
         // Local cleanup remains necessary when the provider is unavailable.

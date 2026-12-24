@@ -127,12 +127,41 @@ test('manual sign-out retains local session for retry on provider errors', async
   assert.equal(j.values.has(key), false);
  }
 });
-test('manual sign-out clears an expired or missing provider session locally', async () => {
- for (const status of [401, 403, 404]) {
+test('manual global sign-out requires provider acknowledgement', async () => {
+ for (const status of [401, 403, 404, 500]) {
   const j = jar('A');
   globalThis.fetch = async (_input, init) => init?.method ? new Response('', { status }) : Response.json({ id: 'user-A' });
   const session = await captureConfirmedSession('user-A', j.doc);
-  await clearCapturedSession(session, j.doc, 'global');
-  assert.equal(j.values.has(key), false);
+  await assert.rejects(clearCapturedSession(session, j.doc, 'global'));
+  assert.equal(j.values.get(key), encode('A'));
+  assert.equal(session.globalAcknowledged, undefined);
  }
+});
+test('retry verifies the original owner before using a refreshed token', async () => {
+ const j = jar('A'); const tokens: string[] = [];
+ globalThis.fetch = async (_input, init) => {
+  const token = new Headers(init?.headers).get('authorization')!; tokens.push(token);
+  if (init?.method) return new Response('', {status: token === 'Bearer A' ? 401 : 200});
+  return Response.json({id: token === 'Bearer B' ? 'user-B' : 'user-A'});
+ };
+ const first = await captureConfirmedSession('user-A', j.doc);
+ await assert.rejects(clearCapturedSession(first, j.doc, 'global'));
+ j.setSession('B');
+ await assert.rejects(captureConfirmedSession('user-A', j.doc));
+ j.setSession('A-refreshed');
+ const refreshed = await captureConfirmedSession('user-A', j.doc);
+ await clearCapturedSession(refreshed, j.doc, 'global');
+ assert.deepEqual(tokens, ['Bearer A','Bearer A','Bearer B','Bearer A-refreshed','Bearer A-refreshed']);
+ assert.equal(j.values.has(key), false);
+});
+test('acknowledged global logout retries cookie cleanup without contacting the provider again', async () => {
+ const j = jar('A'); let blocked = true; let posts = 0;
+ const doc = {get cookie() {return j.doc.cookie;}, set cookie(value:string) {if (!blocked) j.doc.cookie = value;}};
+ globalThis.fetch = async (_input, init) => {if (init?.method) posts++; return Response.json(init?.method ? {} : {id:'user-A'});};
+ const session = await captureConfirmedSession('user-A', doc);
+ await assert.rejects(clearCapturedSession(session, doc, 'global'));
+ blocked = false;
+ await clearCapturedSession(session, doc, 'global');
+ assert.equal(posts, 1);
+ assert.equal(j.values.has(key), false);
 });

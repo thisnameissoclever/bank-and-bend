@@ -16,6 +16,8 @@ The password form verified the account, then asked the shared browser client to 
 
 The map used to upload pending filters before checking the account when a tab regained focus. If another tab had signed in to a different account, that account could receive the changes. Bind each save to the account that loaded the data and keep pending changes separate. Test switching accounts with unsaved filters and an open journal draft.
 
+When the initial account check failed, reconnecting could replace filters chosen offline with the settings on the server. Keep those choices in the tab until the person changes them. Test a failed initial request followed by a successful refresh and check both the visible choices and the outgoing requests.
+
 A save can pass authentication before the user deletes the account, then write after deletion. Lock the same Auth row in both transactions. Test both orders for newly created and migrated accounts. After deletion, a delayed save must leave the journal, preferences, and profile empty.
 
 ## New access records need the complete spot shape

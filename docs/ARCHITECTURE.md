@@ -21,6 +21,7 @@ sources:
   - code: lib/account-profile.ts
   - code: lib/account-deletion.ts
   - code: lib/preferences.ts
+  - code: lib/personal-session.ts
   - code: app/FishingFinder.tsx
   - code: scripts/availability-maintenance.ts
 verified_at: 8c7b4f2
@@ -43,13 +44,15 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 
 The map is open to guests. The site offers Google, Apple, and email with a password. Supabase must have each provider enabled before it can accept that method. The callback exchanges the code for a session and checks the recovery type returned by Supabase. A password reset requires a valid session. Test the confirmation and recovery links in the browser that started each request.
 
-When someone submits a new password or signs out, the browser verifies the session token with Supabase and compares the returned account ID with the one that opened the form. It uses that same token for the request. Explicit sign-out applies to all sessions for that account. After a reset or deletion, the browser requests sign-out for the captured session only. It checks each session cookie before removing it so a later sign-in in another tab can stay active. If Supabase is unreachable, local cleanup alone cannot confirm that the server revoked the session.
+When someone submits a new password or signs out, the browser verifies the session token with Supabase and compares the returned account ID with the one that opened the form. It uses that same token for the request. Explicit sign-out asks Supabase to revoke all sessions for that account and requires confirmation before leaving the page. After a reset or deletion, the browser requests sign-out for the captured session only. It checks each session cookie before removing it so a later sign-in in another tab can stay active. If Supabase is unreachable, local cleanup alone cannot confirm that the server revoked the session.
 
 The first request for a profile assigns a three-word username. The server uses the verified account to read or change it at `/api/account/profile`. PostgreSQL enforces uniqueness without regard to case. The response contains the public username only. See [[0005-comments]](adr/0005-comments.md) for its use on comments.
 
 The deletion page at `/account/delete` requires confirmation before it sends an empty `DELETE /api/account` request. For profile reads, profile changes, and deletion, the browser sends the account ID it verified when the page opened in `X-Confirmed-Account`. The server verifies the current session independently. If another tab switched accounts, the IDs differ and the server refuses the request. A native client sending a bearer token can omit the header. When present, it must match the verified identity.
 
 The map gets the verified Auth ID in the `X-Confirmed-Account` response header from `GET /api/me`. It sends that ID back when saving journal entries, favorites, and preferences. The server rejects a missing or mismatched confirmation on a cookie-based write. The same bearer token rules apply as for profiles. The browser keeps pending preference changes separate for each account.
+
+Older unsent preferences had no owner. The browser recovers those settings on the device and leaves them out of account uploads. Changes made before the map can verify an account stay visible in that tab after reconnection. Editing the same setting while signed in replaces the temporary choice and saves the new value to that account.
 
 When saving a journal entry, favorite, preference, or username, the server takes a shared lock on the Auth user and verifies the migration link inside the same transaction. Deletion takes an exclusive lock on that row first. This lets an earlier save finish before deletion reads the records, and prevents a later save from recreating them.
 
