@@ -1,12 +1,15 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Logo} from './ExploreIcons';
 import {createFirstLaunchFlow, type FirstLaunchActions, type FirstLaunchChoice, type FirstLaunchState, type FirstLaunchStore} from './first-launch';
 
 type ChoiceProps = {onChoose(choice: FirstLaunchChoice): void; busy?: boolean};
 
 export function FirstLaunchChoiceScreen({onChoose, busy = false}: ChoiceProps) {
-  const {width} = useWindowDimensions();
+  const {width: windowWidth} = useWindowDimensions();
+  const {left, right} = useSafeAreaInsets();
+  const width = Math.max(0, windowWidth - left - right);
   const wide = width >= 700;
   const titleSize = width <= 360 ? 34 : width >= 832 ? 44 : wide ? 38 : 40;
   const button = (label: string, choice: FirstLaunchChoice, kind: 'primary' | 'secondary' | 'guest') => (
@@ -23,7 +26,7 @@ export function FirstLaunchChoiceScreen({onChoose, busy = false}: ChoiceProps) {
           <Text accessibilityRole="header" style={[styles.title, {fontSize: titleSize, lineHeight: titleSize * 1.4}, wide && styles.textWide]}>Bank &amp; Bend</Text>
           <Text style={[styles.benefit, wide && styles.textWide]}>Explore fishing spots. Sign in to save favorites.</Text>
         </View>
-        <View style={styles.actions}>
+        <View style={[styles.actions, wide && styles.actionsWide]}>
           <View style={styles.accountActions}>
             {button('Sign up', 'signup', 'primary')}
             {button('Log in', 'login', 'secondary')}
@@ -72,7 +75,8 @@ const styles = StyleSheet.create({
   title: {color: '#e7efb7', fontWeight: '700', letterSpacing: -1.3, textAlign: 'center', marginTop: 7},
   benefit: {color: '#b9cbc0', fontSize: 16, lineHeight: 23.2, textAlign: 'center', maxWidth: 260},
   textWide: {textAlign: 'left'},
-  actions: {gap: 16, flexGrow: 1, flexBasis: 0},
+  actions: {gap: 16},
+  actionsWide: {flexGrow: 1, flexBasis: 0},
   accountActions: {gap: 10},
   button: {minHeight: 54, padding: 12, borderWidth: 1, borderRadius: 12, justifyContent: 'center', alignItems: 'center'},
   primary: {backgroundColor: '#e7efb7', borderColor: '#e7efb7'},
