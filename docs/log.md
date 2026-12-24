@@ -173,3 +173,9 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[COVERAGE]](COVERAGE.md), [[DATA-MODEL]](DATA-MODEL.md), and [[METHODOLOGY]](METHODOLOGY.md) update the southern marker latitude bound from 44.0 to 43.8 degrees north to match `tests/model.test.ts`.
 - The [2026-12-23 Eugene, Springfield, and Harrisburg coverage expansion](research/2026-12-23-eugene-harrisburg-coverage-expansion.md) records 44 new Oregon accesses (35 in Eugene and Springfield and 9 along the Harrisburg and Willamette River corridor north to Peoria Park), high-water checks, 15-meter inland bank moves, and two live high-water pauses in Washington.
+
+## 2026-12-23: removed automated high-water gate
+
+- Added [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md) recording the owner's decision to remove the automated lidar and river-gauge high-water check and deleting `lib/water-check.ts`, `scripts/check-water-levels.ts`, `tests/water-check.test.ts`, and `data/water-checks.json`.
+- Updated [[METHODOLOGY]](METHODOLOGY.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md), [[DATA-MODEL]](DATA-MODEL.md), and [[lessons-learned]](lessons-learned.md) (plus `index.md`, `AGENTS.md`, and the research skills) to remove the high-water gate steps and keep river levels as spot-note context.
+- Reactivated the 13 open Harrisburg, Eugene, and Springfield spots from the December 23 expansion plus the 2 Washington spots (`grays-covered-bridge-north-bank` and `elochoman-beaver-creek-easement`) paused in that run.

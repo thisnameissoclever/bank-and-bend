@@ -2,12 +2,11 @@
 title: Research updates
 type: guide
 created: 2026-11-02
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - code: scripts/apply-availability.mjs
   - code: scripts/availability-maintenance.ts
   - code: scripts/check-review-backlog.ts
-  - code: scripts/check-water-levels.ts
   - code: app/api/availability
   - code: lib/score-definitions.ts
 verified_at: c5b0006
@@ -72,18 +71,6 @@ Treat each listed item as open work for this run:
 - A `conflict`: the live record moved after the proposal was written. Read the live record and reconcile before applying.
 
 A run that cannot apply its proposal, for want of authorization or because a write failed, is unfinished. Report the blocker and each pending record. The next run starts from them.
-
-## High-water check
-
-```sh
-node --experimental-strip-types scripts/check-water-levels.ts
-```
-
-Run it in every update that reviews availability or moves a fishing point, and again on the final data. It reads public gauges, forecasts, and lidar, then writes `data/water-checks.json`. It exits 1 and prints a `PROBLEM` line for each available spot that fails, has no result, or has a review date past its result. `--dry-run` writes nothing. `--survey <id>` measures the ground again.
-
-After a fishing point moves, the script measures the new point. A check that measures another place, such as the shore end of a dock, keeps the old point and stays a `PROBLEM`. Measure that place again, then update the check's `fishing` point.
-
-Before adding or reopening a spot on connected water, add its entry to the file. [Methodology](METHODOLOGY.md#check-the-place-to-stand-against-high-water) gives the rules and what to do when a spot falls short. Commit the file with the availability changes it caused.
 
 ## Apply a shared availability proposal
 
