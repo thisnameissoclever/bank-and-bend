@@ -41,3 +41,21 @@ test('private comments and photos are author-only, including for guests', () => 
  assert.equal(canRemoveComment(guestComment,guest),true);
  assert.equal(canRemoveComment(guestComment,{...guest,verifiedGuestId:null}),false);
 });
+
+
+test('requested and validated photos cannot be silently dropped or duplicated', () => {
+ assert.deepEqual(normalizeCommentDraft({text:'x', photoRequested:true}, account), {ok:false,reason:'invalid'});
+ assert.equal(normalizeCommentDraft({text:'x'}, account).ok, true);
+ assert.equal(normalizeCommentDraft({text:'x',photoIds:['forged']}, account).ok, false);
+ assert.equal(normalizeCommentDraft({text:'x'}, {...account,validatedPhotoIds:['p1','p1']}).ok, false);
+ assert.deepEqual(normalizeCommentDraft({name:'G',text:'x',photoRequested:true}, {...guest,termsAccepted:false}), {ok:false,reason:'sign-in-required'});
+ assert.deepEqual(normalizeCommentDraft({text:'x'}, {...account,termsAccepted:false}), {ok:false,reason:'terms-required'});
+});
+
+test('private guest records cannot be read even by the verified guest', () => {
+ const malformed: CommentAccess = {visibility:'private',author:{kind:'guest',verifiedGuestId:'g1'}};
+ assert.equal(canReadComment(malformed, guest), false);
+ assert.equal(canReadCommentPhoto(malformed, guest), false);
+ assert.equal(canEditComment(malformed, guest), false);
+ assert.equal(canRemoveComment(malformed, guest), false);
+});

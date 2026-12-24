@@ -31,3 +31,15 @@ test('a date-looking content line is preserved in the source preview', () => {
  const notes = 'October 1, 2026:\nfirst\nOctober 2, 2026:\nsecond';
  assert.equal(previewLegacyComments(notes, null, true).drafts.map(d => d.source).join(''), notes);
 });
+
+
+test('blank source is retained without empty drafts and whitespace prefixes stay in source', () => {
+ const blank = previewLegacyComments(' \r\n ', null, false);
+ assert.equal(blank.source, ' \r\n ');
+ assert.deepEqual(blank.drafts, []);
+ const notes = ' \r\nOctober 24, 2026:\r\nText';
+ const preview = previewLegacyComments(notes, null, true);
+ assert.equal(preview.drafts.length, 1);
+ assert.equal(preview.drafts[0].text, 'Text');
+ assert.equal(preview.drafts[0].source, notes);
+});

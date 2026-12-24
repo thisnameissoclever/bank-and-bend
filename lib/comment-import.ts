@@ -1,5 +1,5 @@
 export type LegacyDraft = { visibility: 'private'; date: string | null; text: string; source: string };
-export type LegacyPreview = { drafts: LegacyDraft[]; ownerReviewPossible: boolean };
+export type LegacyPreview = { source: string; drafts: LegacyDraft[]; ownerReviewPossible: boolean };
 
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -39,10 +39,11 @@ export function previewLegacyComments(notes: string, updatedAt: string | null, o
  const usable = headers.filter((header, index) => notes.slice(header.body, headers[index + 1]?.start ?? notes.length).trim().length > 0);
  const drafts: LegacyDraft[] = [];
  const prefixEnd = usable[0]?.start ?? notes.length;
- if (prefixEnd > 0) drafts.push({visibility: 'private', date: pacificDate(updatedAt), text: notes.slice(0, prefixEnd), source: notes.slice(0, prefixEnd)});
+ const hasPrefix = notes.slice(0, prefixEnd).trim().length > 0;
+ if (hasPrefix) drafts.push({visibility: 'private', date: pacificDate(updatedAt), text: notes.slice(0, prefixEnd), source: notes.slice(0, prefixEnd)});
  usable.forEach((header, index) => {
   const end = usable[index + 1]?.start ?? notes.length;
-  drafts.push({visibility: 'private', date: header.date, text: notes.slice(header.body, end), source: notes.slice(header.start, end)});
+  drafts.push({visibility: 'private', date: header.date, text: notes.slice(header.body, end), source: notes.slice(index === 0 && !hasPrefix ? 0 : header.start, end)});
  });
- return {drafts, ownerReviewPossible: ownerReviewPossible === true};
+ return {source: notes, drafts, ownerReviewPossible: ownerReviewPossible === true};
 }
