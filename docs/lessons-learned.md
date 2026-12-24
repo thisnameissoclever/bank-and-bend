@@ -2,11 +2,15 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 verified_at: 959e291
 ---
 
 # Lessons learned
+
+## Check scoring choices after preference cleanup
+
+The database removes the retired species weight before the account loader checks for historical defaults. Requiring that key prevented a match and made old defaults look like personal choices. Test both historical sets before and after cleanup, plus a one-factor edit that should survive. Also test a partial record that turns off the only factor with a positive default. Keep the saved zero even when there is no weight left to calculate a score.
 
 ## Retry a failed signup without refilling the form
 

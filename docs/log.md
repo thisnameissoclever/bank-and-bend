@@ -204,3 +204,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-24: private scoring preferences
 
 - [[SCORING]](SCORING.md) describes how personal weights inherit defaults. [[ARCHITECTURE]](ARCHITECTURE.md) covers account reads, saves, resets, and conflicting edits.
+- [[lessons-learned]](lessons-learned.md) records how to check old scoring choices after preference cleanup.

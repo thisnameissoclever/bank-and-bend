@@ -8,7 +8,7 @@ import {createScoringStore} from '../lib/scoring-settings.ts';
 import {createAvailabilityStore} from '../lib/availability-store.ts';
 import {guardedPreferenceWriteSql,preferenceWriteSql} from '../lib/preference-storage.ts';
 import {RETIRE_SPECIES_PREFERENCES} from '../lib/retired-score-storage.ts';
-import {WEIGHTS,FIT_KEYS,clearedFilters,overall} from '../lib/model.ts';
+import {WEIGHTS,WEIGHTS_REVISION,FIT_KEYS,clearedFilters,overall} from '../lib/model.ts';
 import type {ScoreWeights,Spot} from '../lib/model.ts';
 import {resolvePersonalScoring,savePersonalScoring} from '../lib/personal-scoring.ts';
 import {safeReturnPath} from '../lib/auth/return-path.ts';
@@ -138,6 +138,29 @@ test('personal scoring validates commands and retains existing zero weights',asy
  const defaults={...WEIGHTS,bankQuantity:76,scenery:33};
  assert.deepEqual(resolvePersonalScoring({weights:{seclusion:80,scenery:0}},defaults),{weights:{...defaults,seclusion:80,scenery:0},custom:true});
  const zero=Object.fromEntries(FIT_KEYS.map(k=>[k,0])) as ScoreWeights;
+ const onlyPrivacy={...zero,seclusion:80};
+ const sparseZero=resolvePersonalScoring({weights:{seclusion:0}},onlyPrivacy);
+ assert.deepEqual(sparseZero,{weights:zero,custom:true});
+ const spots=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
+ assert.ok(spots.length>0);assert.equal(overall(spots[0],sparseZero.weights),null);
+ assert.deepEqual(resolvePersonalScoring({weights:zero},defaults),{weights:defaults,custom:false});
+ assert.deepEqual(resolvePersonalScoring({weights:{...WEIGHTS,scenery:101}},defaults),{weights:defaults,custom:false});
+ const historical=[
+  {fishProspects:30,seclusion:15,quietness:10,bankQuantity:4,bankQuality:8,accessEase:3,waterManageability:15,scenery:10,evidence:0,seasonalProspects:0,travelFit:3,speciesFit:2},
+  {fishProspects:20,seclusion:12,quietness:7,bankQuantity:16,bankQuality:1,accessEase:2,waterManageability:10,scenery:7,evidence:0,seasonalProspects:20,travelFit:3,speciesFit:2},
+ ];
+ for(const [index,weights] of historical.entries()){
+  const user=`legacy-${index}`;
+  await db.prepare('INSERT INTO preferences VALUES($1,$2,$3)').bind(user,JSON.stringify({weights,weightsRevision:1,sort:'drive'}),'2026-11-02').run();
+  const read=async()=>JSON.parse((await db.prepare('SELECT payload FROM preferences WHERE user_id=$1').bind(user).first<{payload:string}>())!.payload);
+  assert.deepEqual(resolvePersonalScoring(await read(),defaults),{weights:defaults,custom:false});
+  assert.equal((await db.prepare(RETIRE_SPECIES_PREFERENCES).bind(user).run()).meta.changes,1);
+  const cleaned=await read();assert.equal('speciesFit' in cleaned.weights,false);assert.equal(cleaned.sort,'drive');
+  assert.deepEqual(resolvePersonalScoring(cleaned,defaults),{weights:defaults,custom:false});
+  const active=Object.fromEntries(FIT_KEYS.map(k=>[k,weights[k]])) as ScoreWeights;
+  assert.deepEqual(resolvePersonalScoring({...cleaned,weights:{...cleaned.weights,scenery:99}},defaults),{weights:{...active,scenery:99},custom:true});
+  assert.deepEqual(resolvePersonalScoring({...cleaned,weightsRevision:WEIGHTS_REVISION},defaults),{weights:active,custom:true});
+ }
  for(const command of [
   {weights:zero,expectedPreferenceVersion:null},
   {weights:{...WEIGHTS,scenery:101},expectedPreferenceVersion:null},

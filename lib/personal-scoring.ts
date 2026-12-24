@@ -1,6 +1,6 @@
 import type {Database} from './database.ts';
 import {z} from 'zod';
-import {FIT_KEYS,normalizeSavedWeights,normalizeWeights,WEIGHTS_REVISION} from './model.ts';
+import {FIT_KEYS,isLegacyDefaultWeights,normalizeSavedWeights,normalizeWeights,WEIGHTS_REVISION} from './model.ts';
 import type {ScoreWeights} from './model.ts';
 import {weightsSchema} from './preferences.ts';
 import {guardedPreferenceWriteSql} from './preference-storage.ts';
@@ -11,16 +11,18 @@ const savedWeightsSchema=z.object(Object.fromEntries(
 
 export function resolvePersonalScoring(saved:unknown,defaults:ScoreWeights):{weights:ScoreWeights;custom:boolean}{
  const preference=saved && typeof saved==='object' && !Array.isArray(saved) ? saved as Record<string,unknown> : null;
+ const savedWeights=savedWeightsSchema.safeParse(preference?.weights);
+ if(savedWeights.success && isLegacyDefaultWeights(savedWeights.data,preference?.weightsRevision))return {weights:{...defaults},custom:false};
  const full=weightsSchema.safeParse(preference?.weights);
  if(full.success)return {weights:normalizeSavedWeights(full.data,preference?.weightsRevision),custom:true};
- const partial=savedWeightsSchema.safeParse(preference?.weights);
- if(partial.success && FIT_KEYS.some(key=>partial.data[key]!==undefined)){
+ const partial=savedWeights;
+ if(partial.success && FIT_KEYS.some(key=>partial.data[key]!==undefined) && FIT_KEYS.some(key=>partial.data[key]===undefined)){
   const weights={...defaults};
   for(const key of FIT_KEYS){
    const value=partial.data[key];
    if(value!==undefined)weights[key]=value;
   }
-  if(FIT_KEYS.some(key=>weights[key]>0))return {weights,custom:true};
+  return {weights,custom:true};
  }
  return {weights:{...defaults},custom:false};
 }

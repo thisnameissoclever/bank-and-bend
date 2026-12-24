@@ -23,12 +23,15 @@ export const FIT_KEYS=Object.keys(WEIGHTS) as ScoreKey[];
 export function normalizeWeights(input:unknown):ScoreWeights{const source=input&&typeof input==='object'?input as Partial<ScoreWeights>:{};const result={...WEIGHTS};for(const k of FIT_KEYS){const v=source[k];if(typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100)result[k]=Math.round(v)}return FIT_KEYS.some(k=>result[k]>0)?result:{...WEIGHTS};}
 export const WEIGHTS_REVISION=5;
 const LEGACY_WEIGHTS={fishProspects:30,seclusion:15,quietness:10,bankQuantity:4,bankQuality:8,accessEase:3,waterManageability:15,scenery:10,evidence:0,seasonalProspects:0,travelFit:3,speciesFit:2};
-export function normalizeSavedWeights(input:unknown,revision?:unknown):ScoreWeights{
+export function isLegacyDefaultWeights(input:unknown,revision?:unknown):boolean{
  const source=input&&typeof input==='object'?input as Record<string,unknown>:{};
  const previous={fishProspects:20,seclusion:12,quietness:7,bankQuantity:16,bankQuality:1,accessEase:2,waterManageability:10,scenery:7,evidence:0,seasonalProspects:20,travelFit:3,speciesFit:2};
- const matches=(baseline:Record<string,number>)=>Object.keys(baseline).every(k=>source[k]===baseline[k]);
+ const matches=(baseline:Record<string,number>)=>Object.keys(baseline).every(k=>k==='speciesFit' && !(k in source) || source[k]===baseline[k]);
  const old=revision===undefined||revision===null||revision===1||revision===2;
- return normalizeWeights(old&&(matches(LEGACY_WEIGHTS)||matches(previous))?WEIGHTS:input);
+ return old&&(matches(LEGACY_WEIGHTS)||matches(previous));
+}
+export function normalizeSavedWeights(input:unknown,revision?:unknown):ScoreWeights{
+ return normalizeWeights(isLegacyDefaultWeights(input,revision)?WEIGHTS:input);
 }
 export function normalizeSort(input:unknown):string{
  if(input==='score:travelFit')return 'drive';
