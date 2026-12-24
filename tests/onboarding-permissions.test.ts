@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
-import {createFirstLaunchFlow, type FirstLaunchStore} from '../mobile/src/first-launch.ts';
+import {createFirstLaunchFlow, createFirstLaunchSession, type FirstLaunchStore} from '../mobile/src/first-launch.ts';
 import {createOnboardingPermissions, type OnboardingPermissionAdapter} from '../mobile/src/onboarding-permissions.ts';
 
 const granted = {granted: true, canAskAgain: true};
@@ -101,3 +101,47 @@ for (const choice of ['signup', 'login'] as const) {
     assert.equal(flow.getState(), 'complete');
   });
 }
+
+test('session survives remount during each serialized permission prompt', async () => {
+  const values = new Map<string, string>();
+  const store: FirstLaunchStore = {
+    async getItem(key) { return values.get(key) ?? null; },
+    async setItem(key, value) { values.set(key, value); },
+  };
+  const calls: string[] = [];
+  let finishLocation!: (value: typeof granted) => void;
+  let finishNotifications!: (value: typeof granted) => void;
+  let notificationStarted!: () => void;
+  const notificationPending = new Promise<void>(resolve => { notificationStarted = resolve; });
+  const requestPermissions = createOnboardingPermissions({
+    foregroundLocation: {async read() { return askable; }, request() {
+      calls.push('location'); return new Promise(resolve => { finishLocation = resolve; });
+    }},
+    notifications: {async read() { return askable; }, request() {
+      calls.push('notifications'); notificationStarted(); return new Promise(resolve => { finishNotifications = resolve; });
+    }},
+  });
+  const session = createFirstLaunchSession(store, {
+    async signUp() { return 'success'; }, async logIn() { return 'success'; }, requestPermissions,
+  }, () => {});
+  await session.initialize();
+  let unsubscribe = session.subscribe(() => {});
+  const selection = session.choose('guest');
+  await Promise.resolve();
+  unsubscribe();
+  unsubscribe = session.subscribe(() => {});
+  await session.initialize();
+  await session.choose('guest');
+  assert.deepEqual(calls, ['location']);
+  finishLocation(granted);
+  await notificationPending;
+  unsubscribe();
+  unsubscribe = session.subscribe(() => {});
+  await session.initialize();
+  await session.choose('guest');
+  assert.deepEqual(calls, ['location', 'notifications']);
+  finishNotifications(granted);
+  await selection;
+  assert.equal(session.getState(), 'complete');
+  unsubscribe();
+});

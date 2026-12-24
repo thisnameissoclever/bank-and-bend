@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
-import {createFirstLaunchFlow, FIRST_LAUNCH_KEY, type FirstLaunchActions, type FirstLaunchStore} from '../mobile/src/first-launch.ts';
+import {createFirstLaunchFlow, createFirstLaunchSession, FIRST_LAUNCH_KEY, type FirstLaunchActions, type FirstLaunchStore} from '../mobile/src/first-launch.ts';
 
 function setup() {
   const values = new Map<string, string>();
@@ -162,7 +162,34 @@ test('authentication errors return to choice and are reported to the caller', as
 });
 
 
-test('remount shares failed persistence and recovers on resume', async () => {
+
+test('session survives remount during authentication and reports errors once', async () => {
+  const {store, actions, permissions} = setup();
+  let finish!: (value: 'success') => void;
+  let calls = 0;
+  actions.signUp = () => { calls++; return new Promise(resolve => { finish = resolve; }); };
+  const errors: unknown[] = [];
+  const session = createFirstLaunchSession(store, actions, error => errors.push(error));
+  const unsubscribe = session.subscribe(() => {});
+  await session.initialize();
+  const first = session.choose('signup');
+  unsubscribe();
+  const unsubscribeAgain = session.subscribe(() => {});
+  await session.initialize();
+  await session.choose('guest');
+  assert.equal(calls, 1);
+  finish('success');
+  await first;
+  await session.retryCompletion();
+  assert.equal(permissions(), 1);
+  unsubscribeAgain();
+  const fresh = createFirstLaunchSession({getItem: store.getItem, setItem: store.setItem}, actions, error => errors.push(error));
+  await fresh.initialize();
+  assert.equal(fresh.getState(), 'complete');
+  assert.equal(errors.length, 0);
+});
+
+test('session remount shares pending completion and recovers on resume', async () => {
   let value: string | null = null;
   let writes = 0;
   let available = false;
@@ -171,40 +198,67 @@ test('remount shares failed persistence and recovers on resume', async () => {
     async setItem(_key, next) { writes++; if (!available) throw new Error('unavailable'); value = next; },
   };
   const {actions, permissions} = setup();
-  const first = createFirstLaunchFlow(store, actions);
-  await first.initialize();
-  await first.choose('guest');
-  await first.retryCompletion();
-  const reopened = createFirstLaunchFlow(store, actions);
-  await reopened.initialize();
-  assert.equal(reopened.getState(), 'complete');
+  const session = createFirstLaunchSession(store, actions, () => {});
+  const unsubscribe = session.subscribe(() => {});
+  await session.initialize();
+  await session.choose('guest');
+  unsubscribe();
+  await session.retryCompletion();
+  session.subscribe(() => {});
+  await session.initialize();
+  assert.equal(session.getState(), 'complete');
   available = true;
-  await reopened.retryCompletion();
+  await Promise.all([session.retryCompletion(), session.retryCompletion()]);
   assert.equal(value, '1');
   assert.equal(writes, 3);
   assert.equal(permissions(), 1);
 });
 
-test('remount during a pending write shares the operation and isolates other stores', async () => {
+test('session remount during login reports authentication failure exactly once', async () => {
+  const {store, actions} = setup();
+  let reject!: (error: Error) => void;
+  let calls = 0;
+  actions.logIn = () => { calls++; return new Promise((_resolve, fail) => { reject = fail; }); };
+  const errors: unknown[] = [];
+  const session = createFirstLaunchSession(store, actions, error => errors.push(error));
+  await session.initialize();
+  const unsubscribe = session.subscribe(() => {});
+  const login = session.choose('login');
+  unsubscribe();
+  const again = session.subscribe(() => {});
+  await session.initialize();
+  await session.choose('login');
+  reject(new Error('offline'));
+  await login;
+  assert.equal(calls, 1);
+  assert.equal(errors.length, 1);
+  assert.match(String(errors[0]), /offline/);
+  assert.equal(session.getState(), 'choice');
+  again();
+});
+
+test('session remount while completion write is pending shares that write', async () => {
   let finish!: () => void;
   let writes = 0;
+  let value: string | null = null;
   const store: FirstLaunchStore = {
-    async getItem() { return null; },
-    setItem() { writes++; return new Promise<void>(resolve => { finish = resolve; }); },
+    async getItem() { return value; },
+    setItem(_key, next) { writes++; return new Promise<void>(resolve => { finish = () => { value = next; resolve(); }; }); },
   };
   const {actions, permissions} = setup();
-  const first = createFirstLaunchFlow(store, actions);
-  await first.initialize();
-  await first.choose('guest');
-  const reopened = createFirstLaunchFlow(store, actions);
-  await reopened.initialize();
-  assert.equal(reopened.getState(), 'complete');
-  const retry = reopened.retryCompletion();
-  const other = createFirstLaunchFlow({async getItem() { return null; }, async setItem() {}}, actions);
-  await other.initialize();
-  assert.equal(other.getState(), 'choice');
+  const session = createFirstLaunchSession(store, actions, () => {});
+  await session.initialize();
+  const unsubscribe = session.subscribe(() => {});
+  await session.choose('guest');
+  unsubscribe();
+  const again = session.subscribe(() => {});
+  await session.initialize();
+  const retry = session.retryCompletion();
+  assert.equal(session.getState(), 'complete');
   assert.equal(writes, 1);
   finish();
   await retry;
   assert.equal(permissions(), 1);
+  assert.equal(value, '1');
+  again();
 });

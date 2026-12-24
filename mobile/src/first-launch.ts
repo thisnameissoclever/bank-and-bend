@@ -13,38 +13,31 @@ export type FirstLaunchActions = {
 
 export const FIRST_LAUNCH_KEY = 'first-launch-complete';
 
-type PendingCompletion = {recovery?: Promise<void>};
-const pendingCompletions = new WeakMap<FirstLaunchStore, PendingCompletion>();
-
-async function reconcileCompletion(store: FirstLaunchStore, pending: PendingCompletion) {
-  try {
-    if (await store.getItem(FIRST_LAUNCH_KEY) !== '1') await store.setItem(FIRST_LAUNCH_KEY, '1');
-    if (pendingCompletions.get(store) === pending) pendingCompletions.delete(store);
-  } catch { /* Retry on a later resume. */ }
-}
-
-function retryCompletion(store: FirstLaunchStore) {
-  const pending = pendingCompletions.get(store);
-  if (!pending) return Promise.resolve();
-  if (!pending.recovery) pending.recovery = reconcileCompletion(store, pending).finally(() => { pending.recovery = undefined; });
-  return pending.recovery;
-}
-
-function saveCompletion(store: FirstLaunchStore) {
-  const pending: PendingCompletion = {};
-  pendingCompletions.set(store, pending);
-  pending.recovery = (async () => {
-    try {
-      await store.setItem(FIRST_LAUNCH_KEY, '1');
-      if (pendingCompletions.get(store) === pending) pendingCompletions.delete(store);
-    } catch { await reconcileCompletion(store, pending); }
-  })().finally(() => { pending.recovery = undefined; });
-}
-
 // The controller owns the single-flight lock, including across repeated taps.
 export function createFirstLaunchFlow(store: FirstLaunchStore, actions: FirstLaunchActions) {
   let state: FirstLaunchState = 'loading';
   let initialization: Promise<void> | undefined;
+  let pending = false;
+  let recovery: Promise<void> | undefined;
+  const reconcile = async () => {
+    try {
+      if (await store.getItem(FIRST_LAUNCH_KEY) !== '1') await store.setItem(FIRST_LAUNCH_KEY, '1');
+      pending = false;
+    } catch { /* Retry on a later resume. */ }
+  };
+  const retryCompletion = () => {
+    if (!pending) return Promise.resolve();
+    if (!recovery) recovery = reconcile().finally(() => { recovery = undefined; });
+    return recovery;
+  };
+  const saveCompletion = () => {
+    pending = true;
+    recovery = (async () => {
+      try { await store.setItem(FIRST_LAUNCH_KEY, '1'); pending = false; }
+      catch { await reconcile(); }
+    })().finally(() => { recovery = undefined; });
+  };
+
   const listeners = new Set<(state: FirstLaunchState) => void>();
   const setState = (next: FirstLaunchState) => {
     state = next;
@@ -52,7 +45,7 @@ export function createFirstLaunchFlow(store: FirstLaunchStore, actions: FirstLau
   };
   return {
     getState: () => state,
-    retryCompletion: () => retryCompletion(store),
+    retryCompletion,
     subscribe(listener: (state: FirstLaunchState) => void) {
       listeners.add(listener);
       return () => { listeners.delete(listener); };
@@ -60,9 +53,7 @@ export function createFirstLaunchFlow(store: FirstLaunchStore, actions: FirstLau
     initialize() {
       if (!initialization) initialization = (async () => {
         try {
-          if (pendingCompletions.has(store)) { setState('complete'); return; }
-          const value = await store.getItem(FIRST_LAUNCH_KEY);
-          setState(value === '1' || pendingCompletions.has(store) ? 'complete' : 'choice');
+          setState(await store.getItem(FIRST_LAUNCH_KEY) === '1' ? 'complete' : 'choice');
         } catch {
           setState('complete');
         }
@@ -81,7 +72,7 @@ export function createFirstLaunchFlow(store: FirstLaunchStore, actions: FirstLau
           }
         }
         try { await actions.requestPermissions(); } catch { /* Permissions are optional. */ }
-        saveCompletion(store);
+        saveCompletion();
         setState('complete');
       } catch (error) {
         setState('choice');
@@ -90,3 +81,18 @@ export function createFirstLaunchFlow(store: FirstLaunchStore, actions: FirstLau
     },
   };
 }
+
+// Create once at app bootstrap and retain this session across gate remounts.
+export function createFirstLaunchSession(store: FirstLaunchStore, actions: FirstLaunchActions, onError: (error: unknown) => void) {
+  const flow = createFirstLaunchFlow(store, actions);
+  return {
+    getState: flow.getState,
+    subscribe: flow.subscribe,
+    initialize: flow.initialize,
+    retryCompletion: flow.retryCompletion,
+    async choose(choice: FirstLaunchChoice) {
+      try { await flow.choose(choice); } catch (error) { onError(error); }
+    },
+  };
+}
+export type FirstLaunchSession = ReturnType<typeof createFirstLaunchSession>;

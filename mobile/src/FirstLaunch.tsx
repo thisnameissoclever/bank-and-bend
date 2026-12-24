@@ -1,8 +1,8 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {AppState, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Logo} from './ExploreIcons';
-import {createFirstLaunchFlow, type FirstLaunchActions, type FirstLaunchChoice, type FirstLaunchState, type FirstLaunchStore} from './first-launch';
+import {type FirstLaunchChoice, type FirstLaunchSession, type FirstLaunchState} from './first-launch';
 
 type ChoiceProps = {onChoose(choice: FirstLaunchChoice): void; busy?: boolean};
 
@@ -38,19 +38,10 @@ export function FirstLaunchChoiceScreen({onChoose, busy = false}: ChoiceProps) {
   );
 }
 
-export function FirstLaunchGate({store, actions, children, onError}: {
-  store: FirstLaunchStore;
-  actions: FirstLaunchActions;
+export function FirstLaunchGate({session: flow, children}: {
+  session: FirstLaunchSession;
   children: React.ReactNode;
-  onError(error: unknown): void;
 }) {
-  const actionsRef = useRef(actions);
-  actionsRef.current = actions;
-  const [flow] = useState(() => createFirstLaunchFlow(store, {
-    signUp: () => actionsRef.current.signUp(),
-    logIn: () => actionsRef.current.logIn(),
-    requestPermissions: () => actionsRef.current.requestPermissions(),
-  }));
   const [state, setState] = useState<FirstLaunchState>(flow.getState());
   useEffect(() => {
     const unsubscribe = flow.subscribe(setState);
@@ -64,7 +55,7 @@ export function FirstLaunchGate({store, actions, children, onError}: {
   if (state === 'complete') return <>{children}</>;
   if (state === 'loading') return <View style={styles.screen} />;
   return <FirstLaunchChoiceScreen busy={state === 'working'} onChoose={(choice) => {
-    void flow.choose(choice).catch((error) => onError(error));
+    void flow.choose(choice);
   }} />;
 }
 
