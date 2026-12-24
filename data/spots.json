@@ -239640,24 +239640,24 @@
     ],
     "description": "ODFW pond west of Highway 99 south of Junction City with a gravel lot, paved path, and fishing platforms.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 3,
+      "bankQuantity": 8,
+      "bankQuality": 8,
+      "accessEase": 9,
+      "waterManageability": 10,
+      "scenery": 4,
       "seasonalProspects": null,
-      "evidence": 6
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "The open perimeter path, cantilevered platforms, and adjacent Highway 99 parking lot leave anglers fully visible across the pond basin.",
+      "bankQuantity": "An accessible perimeter path encircles nearly the entire pond, providing extensive continuous shoreline and dedicated platforms.",
+      "bankQuality": "Paved path, cantilevered fishing platforms, and clear shoreline banks give stable footing and open backcast room.",
+      "accessEase": "Very short 1 to 3 minute level accessible walk leads directly from the paved ODFW parking stalls to the platforms.",
+      "waterManageability": "Calm, enclosed stillwater pond lets beginners keep bobbers, bait, or spinners in place with zero current.",
+      "scenery": "Open farm fields and Highway 99 border the simple gravel-pit pond with minimal tree cover.",
       "seasonalProspects": "Repeated legal trout plants from late fall through spring, with weaker summer holdover prospects.",
-      "evidence": "ODFW guide, stocking schedule, 2024 access news, hours rule, and pond imagery align. Pins are unconverted."
+      "evidence": "ODFW guide, live stocking schedule and recreation report, 2024 reopening notice, OAR site rules, centered aerial confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -239683,7 +239683,7 @@
         "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
         "checkedAt": "2026-12-23",
         "kind": "agency",
-        "supports": "Lists Junction City Pond 1,300 legals for the week of 12/21/2026."
+        "supports": "Lists a confirmed plant of 2,000 legal rainbow trout for the week of December 7, 2026 and 1,300 legals scheduled for the week of December 21, 2026."
       },
       {
         "id": "odfw-jc-news-20240305",
@@ -239792,14 +239792,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact parking and platform coordinates after image-extent conversion."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after live high-water check measured -5.2 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check."
+      "2026-12-23: Kept inactive after live high-water check measured -5.2 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check.",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Set stocking.status to confirmed-record for the confirmed December 7 to 11, 2026 2,000-fish delivery, aligned odfw-report-20261223 supports text, and appended four March 2027 scheduled legal trout windows (10 events total)."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -239820,7 +239820,7 @@
       "findings": [
         "ODFW lists trout stocking, accessible paths, and fishing platforms at Junction City Pond.",
         "Centered aerial confirmation frames place the paved lot and shoreline platform area on public property.",
-        "Draft connected-water high-water check fell short on the bank pin and on a 15-meter northwest sample."
+        "Connected-water high-water check on December 23, 2026 measured -5.19 feet of clearance against the 3-foot requirement (338.65 feet ground vs. 343.84 feet expected water, valid through 2026-12-30), and a 15-meter northwest sample also fell short."
       ]
     },
     "availability": {
@@ -239838,13 +239838,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "odfw-65-pdf-20261223"
+        "odfw-65-pdf-20261223",
+        "aerial-confirm-fishing-or-junction-city-pond-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand crowd count; ODFW notes heavy urban angling use after winter and spring trout plants."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Full perimeter shoreline allows anglers to spread around the pond, though post-stocking crowds cluster near the lot and platforms."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -239883,8 +239884,8 @@
     },
     "stocking": {
       "waterbody": "Junction City Pond",
-      "status": "schedule-only",
-      "summary": "ODFW schedule lists legal rainbow trout for the week of December 21, 2026, and later winter windows.",
+      "status": "confirmed-record",
+      "summary": "ODFW confirmed 2,000 legal rainbow trout planted the week of December 7, 2026, with additional winter and early-spring legal trout windows scheduled through March 2027.",
       "limitation": "The December 21-25 window is still open on December 23, 2026. Delivery confirmation belongs on the recreation report after the week ends.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2026-12-30",
@@ -239958,6 +239959,50 @@
           "sourceIds": [
             "odfw-stock-20261223"
           ]
+        },
+        {
+          "date": "2027-03-01",
+          "through": "2027-03-05",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 1250,
+          "size": "legal",
+          "sourceIds": [
+            "odfw-stock-20261223"
+          ]
+        },
+        {
+          "date": "2027-03-15",
+          "through": "2027-03-19",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 1660,
+          "size": "legal",
+          "sourceIds": [
+            "odfw-stock-20261223"
+          ]
+        },
+        {
+          "date": "2027-03-22",
+          "through": "2027-03-26",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 1500,
+          "size": "legal",
+          "sourceIds": [
+            "odfw-stock-20261223"
+          ]
+        },
+        {
+          "date": "2027-03-29",
+          "through": "2027-04-02",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 2750,
+          "size": "legal",
+          "sourceIds": [
+            "odfw-stock-20261223"
+          ]
         }
       ]
     },
@@ -239985,24 +240030,24 @@
     ],
     "description": "West end of the Alton Baker Canoe Canal at the Day Island Road park entrance, with parking, paths, and stocked trout.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 2,
+      "bankQuantity": 8,
+      "bankQuality": 7,
+      "accessEase": 9,
+      "waterManageability": 9,
+      "scenery": 5,
       "seasonalProspects": null,
-      "evidence": 6
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "Paved urban park paths, footbridges, and busy Day Island Road parking lots surround the west canal basin with constant pedestrian sightlines.",
+      "bankQuantity": "ODFW notes a public trail running along nearly the entire canal length, offering extensive reachable bank openings.",
+      "bankQuality": "Paved trail edge and mowed park banks give level footing and clear casting lanes between scattered park trees.",
+      "accessEase": "Very short 2 to 4 minute paved park walk leads north from the Day Island Road parking lot to the canal.",
+      "waterManageability": "Controlled canoe canal channel moves slowly with gentle, even water suited to simple bobber, bait, and light-lure presentations.",
+      "scenery": "Manicured urban park lawns, footbridges, and scattered shade trees sit beside nearby parking lots and city roads.",
       "seasonalProspects": "Canal trout plants from February through the main season, with weaker winter holdover fishing.",
-      "evidence": "City park page, ODFW canal guide, stocking schedule, and canal imagery align. Pins are unconverted."
+      "evidence": "City of Eugene park page, ODFW guides, live stocking schedule, centered aerial pin confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -240135,15 +240180,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact parking and bank coordinates.",
-      "High-water margin at the chosen bank."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after live high-water check measured -6.8 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check."
+      "2026-12-23: Kept inactive after live high-water check measured -6.8 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check.",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Appended two March 2027 scheduled legal trout windows from odfw-stock-canal-20261223 (4 events total) and updated stocking.summary."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -240163,7 +240207,7 @@
       "findings": [
         "City of Eugene lists fishing and parking at Alton Baker Park on Day Island Road.",
         "Centered aerial confirmation frames verify the paved parking stalls and the canal shoreline beside the path.",
-        "Draft high-water check fell short on the canal shoreline pin and on a 15-meter east sample."
+        "High-water check on December 23, 2026 measured -6.78 feet of clearance against the 3-foot requirement (409.23 feet ground vs. 416.01 feet expected water, valid through 2026-12-30), and a 15-meter east sample also fell short."
       ]
     },
     "availability": {
@@ -240180,13 +240224,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "eugene-alton-baker-20261223"
+        "eugene-alton-baker-20261223",
+        "aerial-confirm-fishing-or-alton-baker-canal-day-island-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand crowd count; urban park path traffic and post-plant trout angling keep visibility high."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Long canal-side park trail offers space to move away from the Day Island basin, though heavy urban foot traffic shares the edge."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -240226,7 +240271,7 @@
     "stocking": {
       "waterbody": "Alton Baker Canal",
       "status": "schedule-only",
-      "summary": "ODFW schedule lists 1,250 legal rainbow trout for February 1-5 and February 15-19, 2027.",
+      "summary": "ODFW schedule lists 1,250 legal rainbow trout for the weeks of February 1 to 5 and February 15 to 19, 2027, and 1,000 legal rainbow trout for the weeks of March 1 to 5 and March 15 to 19, 2027.",
       "limitation": "No December 2026 plant is listed.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2026-12-30",
@@ -240251,6 +240296,28 @@
           "status": "scheduled",
           "species": "rainbow trout",
           "quantity": 1250,
+          "size": "legal",
+          "sourceIds": [
+            "odfw-stock-canal-20261223"
+          ]
+        },
+        {
+          "date": "2027-03-01",
+          "through": "2027-03-05",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 1000,
+          "size": "legal",
+          "sourceIds": [
+            "odfw-stock-canal-20261223"
+          ]
+        },
+        {
+          "date": "2027-03-15",
+          "through": "2027-03-19",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 1000,
           "size": "legal",
           "sourceIds": [
             "odfw-stock-canal-20261223"
@@ -240282,24 +240349,24 @@
     ],
     "description": "City of Eugene park on the north bank of the Willamette with fishing listed and a trail along the river.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 4,
+      "bankQuantity": 5,
+      "bankQuality": 5,
+      "accessEase": 8,
+      "waterManageability": 7,
+      "scenery": 6,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "Riparian trees screen the riverfront opening partly from the open Alton Baker field, while nearby park paths and urban river users remain close.",
+      "bankQuantity": "Dense riverside brush and trees limit access along this stretch to a few trail openings down to the water.",
+      "bankQuality": "The narrow dirt trail opening is bordered closely on both sides by trees and brush that restrict side casts and backcasts.",
+      "accessEase": "Short 2 to 4 minute walk along the park trail connects the paved riverfront lot to the Willamette opening.",
+      "waterManageability": "Broad lower-gradient Eugene mainstem Willamette glide allows ordinary bait, float, and lure control when river flows drop.",
+      "scenery": "Wooded north and south riverbanks give a green corridor feel inside Eugene.",
       "seasonalProspects": "Year-round mainstem trout and hatchery steelhead, with coho in late fall.",
-      "evidence": "City page, ODFW guide, and park imagery align. Pins are unconverted."
+      "evidence": "City of Eugene park page, ODFW guide, OSMB mapping, centered aerial confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -240412,7 +240479,7 @@
       "description": "Short park trail heads southwest from the riverfront lot to the Willamette opening."
     },
     "accessNotes": "City of Eugene park rules apply (6 a.m. to 11 p.m.). Free park lot serves the riverfront path.",
-    "retentionNotes": "Mainstem Willamette rules. Canal rules are separate. Smallmouth stays off this Eugene-to-Harrisburg bank until a current official source names smallmouth there.",
+    "retentionNotes": "Willamette River (Mouth of McKenzie River to Coast Fork): open all year for trout (2 wild trout per day, 8-inch minimum; 5 hatchery trout per day, no minimum), hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches; coho open October 1 through December 31; bait allowed. Alton Baker Canoe Canal rules are separate.",
     "seasonNotes": "Year-round trout and hatchery steelhead; coho Oct 1-Dec 31.",
     "crowdNotes": "Large urban park.",
     "currentStatus": {
@@ -240424,15 +240491,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact parking and bank pins.",
-      "High-water margin."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -1.99, best inland 1.19 of 3 ft; valid through 2026-12-30)."
+      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -1.99, best inland 1.19 of 3 ft; valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Updated retentionNotes to Mouth of McKenzie River to Coast Fork rules and moved catalog species note here; smallmouth bass stays off catalog species until a current official source names smallmouth on this reach."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -240466,13 +240532,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "eugene-alton-river-20261223"
+        "eugene-alton-river-20261223",
+        "aerial-confirm-fishing-or-alton-baker-willamette-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand visitor count; leaf-off riparian trees reduce screening from the paved riverfront path behind the bank."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 5,
+      "physicalSpaceReason": "Narrow dirt trail clearing through riverside trees limits room for more than a couple of anglers at the pinned opening."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -240532,24 +240599,24 @@
     ],
     "description": "Willamalane park on the Willamette in Springfield with parking, a south boat ramp, and ODFW-listed bank access.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 3,
+      "bankQuantity": 6,
+      "bankQuality": 7,
+      "accessEase": 8,
+      "waterManageability": 8,
+      "scenery": 6,
       "seasonalProspects": null,
-      "evidence": 6
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "Downtown Springfield riverfront path, open park lawn, and nearby amphitheater and boat ramp keep anglers in plain sight of frequent visitors.",
+      "bankQuantity": "Several open riverfront stretches line the Willamalane park path north and west of the south boat ramp.",
+      "bankQuality": "Open grass and dirt ground beside the park walkway gives clear casting space with scattered riverside trees.",
+      "accessEase": "Short 3 to 5 minute walk on a level paved park walkway leads from the free paved lot to the shoreline.",
+      "waterManageability": "Broad slow Willamette River pool and gentle glide above the Millrace low-head dam suit simple bait, bobber, or lure control.",
+      "scenery": "Wide river channel and wooded islands are balanced by downtown Springfield park buildings and paths.",
       "seasonalProspects": "Year-round mainstem trout and hatchery steelhead, with coho in late fall and stronger summer steelhead.",
-      "evidence": "Willamalane page, ODFW guide, OA report, and park imagery align. Pins are unconverted."
+      "evidence": "Willamalane park page, ODFW guide, OSMB live open report, centered aerial pin confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -240662,7 +240729,7 @@
       "description": "Paved park walkway leads northwest from the Island Park lot to the open Willamette riverfront."
     },
     "accessNotes": "Willamalane Park and Recreation District site open dawn to dusk; free public lot.",
-    "retentionNotes": "Willamette from McKenzie mouth to Coast Fork: trout, hatchery Chinook, hatchery steelhead; coho Oct 1-Dec 31. Smallmouth stays off this Eugene-to-Harrisburg bank until a current official source names smallmouth there.",
+    "retentionNotes": "Willamette River (Mouth of McKenzie River to Coast Fork): open all year for trout (2 wild trout per day, 8-inch minimum; 5 hatchery trout per day, no minimum), hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches; coho open October 1 through December 31; bait allowed.",
     "seasonNotes": "December coho window is open through December 31. Summer steelhead use the town run.",
     "crowdNotes": "Downtown park with events and ramp traffic.",
     "currentStatus": {
@@ -240674,15 +240741,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact parking and bank pins.",
-      "High-water margin."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Activated after live high-water check passed with 3.4 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check passed with 3.4 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Updated retentionNotes to Mouth of McKenzie River to Coast Fork rules and moved catalog species note here; smallmouth bass stays off catalog species until a current official source names smallmouth on this reach."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -240700,7 +240766,7 @@
       ],
       "findings": [
         "Willamalane and ODFW document public bank access and parking at Island Park.",
-        "Moved shoreline pin 44.047415, -123.028208 sits on open grass and dirt on the river side of the path and passed the draft high-water check."
+        "Moved shoreline pin 44.047415, -123.028208 sits on open grass and dirt on the river side of the path and passed the December 23, 2026 high-water check with 3.40 feet of clearance against the 3-foot requirement (436.13 feet ground vs. 432.73 feet expected water, valid through 2026-12-30)."
       ]
     },
     "availability": {
@@ -240716,13 +240782,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "willamalane-island-20261223"
+        "willamalane-island-20261223",
+        "aerial-confirm-fishing-or-island-park-willamette-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand crowd count; sightlines reflect aerial layout and downtown park event use."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Several open stretches along the park path offer moderate room to spread out away from the boat ramp."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -240782,24 +240849,24 @@
     ],
     "description": "Willamalane greenway and boat ramp on the Willamette at West D Street and Aspen Street in Springfield.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 3,
+      "bankQuantity": 4,
+      "bankQuality": 5,
+      "accessEase": 8,
+      "waterManageability": 7,
+      "scenery": 5,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 7
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "Boaters and rafters using the West D Street launch pass immediately beside the opening, and an industrial yard sits directly across the river.",
+      "bankQuantity": "Dense riparian canopy on both sides of the ramp limits open shoreline to a short sandy pocket east of the concrete launch lane.",
+      "bankQuality": "The small sandy pocket beside the ramp is hemmed in by trees behind and boat-launch activity to the west.",
+      "accessEase": "Short 1 to 3 minute walk down the paved ramp apron reaches the shoreline from the Willamalane parking lot.",
+      "waterManageability": "Sheltered mainstem Willamette glide past West D Street holds gentle-to-moderate current manageable with ordinary gear at normal flows.",
+      "scenery": "Wooded north greenway shoreline is offset by an industrial storage yard visible directly across the channel.",
       "seasonalProspects": "Year-round mainstem trout and hatchery steelhead, with coho in late fall.",
-      "evidence": "Willamalane page, ODFW D Street take-out mention, and imagery align. Bank fishing is allowed on open public park land unless a closure is found. Pins are unconverted."
+      "evidence": "Willamalane page, ODFW take-out reference, centered aerial confirmations, and the December 23, 2026 high-water check align, though 2021 lidar returned water at the low sandy pocket."
     },
     "sources": [
       {
@@ -240904,7 +240971,7 @@
       "description": "Short walk down the paved access apron leads to the open shoreline east of the boat launch lane."
     },
     "accessNotes": "Willamalane greenway open dawn to dusk. Keep the boat launch apron clear for boats and rafts.",
-    "retentionNotes": "Mainstem Willamette rules for this reach. Smallmouth stays off this Eugene-to-Harrisburg bank until a current official source names smallmouth there.",
+    "retentionNotes": "Willamette River (Mouth of McKenzie River to Coast Fork): open all year for trout (2 wild trout per day, 8-inch minimum; 5 hatchery trout per day, no minimum), hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches; coho open October 1 through December 31; bait allowed.",
     "seasonNotes": "Year-round trout and hatchery steelhead; coho Oct 1-Dec 31.",
     "crowdNotes": "Ramp and path users.",
     "currentStatus": {
@@ -240916,15 +240983,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact parking and bank pins.",
-      "High-water margin."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old unknown null, best inland -4.41 of 3 ft; valid through 2026-12-30)."
+      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old unknown null, best inland -4.41 of 3 ft; valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Updated retentionNotes to Mouth of McKenzie River to Coast Fork rules and moved catalog species note here; smallmouth bass stays off catalog species until a current official source names smallmouth on this reach."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -240956,13 +241022,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "willamalane-westd-20261223"
+        "willamalane-westd-20261223",
+        "aerial-confirm-fishing-or-west-d-street-willamette-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand crowd count; summer raft and kayak take-out traffic directly borders the opening."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "Small shoreline opening pinched between the boat launch apron and dense riparian brush leaves tight room for multiple anglers."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -241104,7 +241171,7 @@
       "description": "Public route from legal parking to the named Beltline gravel landing is not yet verified."
     },
     "accessNotes": "ODFW lists Beltline Landing at Beltline and River Avenue, but legal public parking and a clear bank opening still need confirmation.",
-    "retentionNotes": "Trout, hatchery Chinook, and hatchery steelhead. Smallmouth stays off this reach.",
+    "retentionNotes": "Willamette River (Mouth of McKenzie River to Coast Fork): open all year for trout (2 wild trout per day, 8-inch minimum; 5 hatchery trout per day, no minimum), hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches; coho open October 1 through December 31; bait allowed.",
     "seasonNotes": "Year-round trout, with seasonal salmon and steelhead.",
     "crowdNotes": "Urban landing near Beltline.",
     "currentStatus": {
@@ -241125,7 +241192,8 @@
     "researchLog": [
       "2026-12-23: Added as an inactive general-area listing.",
       "2026-12-23 finish: keep inactive. Landing still not clearly framed.",
-      "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution."
+      "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
+      "2026-12-23: Updated retentionNotes to Mouth of McKenzie River to Coast Fork rules and moved catalog species note here; smallmouth bass stays off catalog species until a current official source names smallmouth on this reach."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -241145,7 +241213,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Hold: legal public parking and a clear public shoreline position at Beltline Landing are not yet confirmed on imagery.",
+      "reason": "Legal public parking and a clear public shoreline position at Beltline Landing are not yet confirmed on imagery.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-01-23",
       "sourceUrls": [
@@ -241221,24 +241289,24 @@
     ],
     "description": "City of Eugene ponds beside the Willamette. The city lists fishing. USGS lists established white crappie.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 4,
+      "bankQuantity": 5,
+      "bankQuality": 5,
+      "accessEase": 8,
+      "waterManageability": 9,
+      "scenery": 6,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "Brush and trees partially buffer Goodpasture Island Road traffic to the west, while walkers along the urban natural-area trail pass close behind.",
+      "bankQuantity": "Trail-edge openings give a few reachable pockets along the heavily vegetated off-channel pond network.",
+      "bankQuality": "Riparian brush, overhead branches, and dense warm-season aquatic vegetation restrict casting lanes and landing spots.",
+      "accessEase": "Short 2 to 4 minute level path walk leads northeast from the Goodpasture Island Road parking lot to the pond edge.",
+      "waterManageability": "Still, enclosed off-channel pond water makes bobber and light-jig control easy once clear of surface vegetation.",
+      "scenery": "Natural wetland channels and marsh vegetation provide an attractive urban wildlife corridor tempered by nearby Goodpasture Island Road.",
       "seasonalProspects": "Established white crappie. Spring is the stronger warmwater window.",
-      "evidence": "City lists fishing. USGS NAS specimen 296875 lists established white crappie. Bank pin and high water remain open."
+      "evidence": "City of Eugene park page, USGS NAS specimen 296875 for established white crappie, ODFW stocking check, centered aerial confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -241371,15 +241439,13 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Standing bank coordinate.",
-      "High-water clearance on the connected ponds."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass metro coverage. Morning notes left Delta Ponds unresolved for missing official crappie evidence.",
       "2026-12-23 finish: include for crappie from USGS NAS specimen 296875. Candidate parking 44.077924, -123.107976. Pins stay null.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after live high-water check measured -7.9 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check."
+      "2026-12-23: Kept inactive after live high-water check measured -7.9 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check.",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -241399,7 +241465,7 @@
       "findings": [
         "City of Eugene lists fishing and a parking lot at Delta Ponds; USGS NAS specimen 296875 documents established white crappie.",
         "Centered aerial confirmation frames verify the Goodpasture parking lot and pond shoreline beside the path.",
-        "Draft high-water check fell short on the shoreline pin and on a 15-meter west sample."
+        "Connected-water high-water check on December 23, 2026 measured -7.86 feet of clearance against the 3-foot requirement (385.70 feet ground vs. 393.56 feet expected water, valid through 2026-12-30), and a 15-meter west sample also fell short."
       ]
     },
     "availability": {
@@ -241416,13 +241482,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "eugene-delta-20261223"
+        "eugene-delta-20261223",
+        "aerial-confirm-fishing-or-delta-ponds-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unpinned."
+        "No firsthand visitor count; pedestrian frequency along the urban nature trail varies by day and season."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 5,
+      "physicalSpaceReason": "Narrow trail-side openings along the wetland channels offer limited room at any single pond edge."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -241496,24 +241563,24 @@
     ],
     "description": "City of Eugene riverfront park with informal river access along the West Bank Path.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 3,
+      "bankQuantity": 7,
+      "bankQuality": 7,
+      "accessEase": 5,
+      "waterManageability": 7,
+      "scenery": 6,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "The open cobble bank sits directly below the busy paved Ruth Bascom West Bank Path and within view of nearby Stephens Drive homes.",
+      "bankQuantity": "Informal public riverfront openings extend along the 50-acre park corridor between Maurie Jacobs Park and the Owosso Bike Bridge.",
+      "bankQuality": "Open cobble and dirt shoreline below the grassy slope offers clear forward casts and room to land fish.",
+      "accessEase": "Reaching the shoreline requires a 12 to 18 minute walk along the paved path and Stephens Drive from the Maurie Jacobs Fir Lane lot because the park lacks its own lot.",
+      "waterManageability": "Broad lower-gradient Willamette River glide along the west bank allows ordinary bait, float, and lure control with modest adjustment.",
+      "scenery": "Forested opposite bank and wide river channel sit beside residential buildings and overhead utility lines.",
       "seasonalProspects": "Year-round trout and seasonal salmon or steelhead when rules and flows allow.",
-      "evidence": "City lists Fishing and informal river access. The feature list does not name a parking lot."
+      "evidence": "City of Eugene park pages, Eugene GIS taxlot ownership checks along the full route, centered aerial pin confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -241618,7 +241685,7 @@
       "description": "Follow the paved Ruth Bascom West Bank Path north from the Fir Lane lot, jog along public Stephens Drive, and return to the park shoreline."
     },
     "accessNotes": "City of Eugene park open 6 a.m. to 11 p.m. Use the Fir Lane lot rather than private commercial parking along River Road.",
-    "retentionNotes": "Trout, hatchery Chinook, and steelhead. Smallmouth stays off this reach.",
+    "retentionNotes": "Willamette River (Mouth of McKenzie River to Coast Fork): open all year for trout (2 wild trout per day, 8-inch minimum; 5 hatchery trout per day, no minimum), hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches; coho open October 1 through December 31; bait allowed.",
     "seasonNotes": "Year-round trout, with seasonal salmon and steelhead.",
     "crowdNotes": "Greenway path use is common.",
     "currentStatus": {
@@ -241630,16 +241697,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Public parking for anglers.",
-      "Standing bank pin.",
-      "High-water clearance."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Added as an inactive general-area listing.",
       "2026-12-23 finish: city page still lists Fishing and no parking lot.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Activated after live high-water check passed with 7.6 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check passed with 7.6 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Updated retentionNotes to Mouth of McKenzie River to Coast Fork rules and moved catalog species note here; smallmouth bass stays off catalog species until a current official source names smallmouth on this reach."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -241657,7 +241722,7 @@
       "findings": [
         "City of Eugene lists fishing along West Bank Park and public parking at Maurie Jacobs Park on Fir Lane.",
         "Eugene GIS taxlot checks confirm public city ownership on the Fir Lane lot (1704251203100), the shoreline parcel (1704244200100), and every path vertex.",
-        "Draft high-water check passed on the confirmed West Bank Park shoreline pin."
+        "High-water check on December 23, 2026 passed on the confirmed West Bank Park shoreline pin with 7.60 feet of clearance against the 3-foot requirement (406.09 feet ground vs. 398.49 feet expected water, valid through 2026-12-30)."
       ]
     },
     "availability": {
@@ -241672,13 +241737,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "eugene-west-bank-20261223"
+        "eugene-west-bank-20261223",
+        "aerial-confirm-fishing-or-west-bank-park-willamette-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unpinned."
+        "No firsthand pedestrian count; bike and foot traffic along the paved greenway path vary by hour and season."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Long informal shoreline frontage provides room to spread out away from other anglers, though path users pass directly above."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -241739,24 +241805,24 @@
     ],
     "description": "City of Eugene riverfront park from Ferry Street Bridge to the I-105 Bridge. The city lists fishing and a parking lot.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 2,
+      "bankQuantity": 6,
+      "bankQuality": 7,
+      "accessEase": 8,
+      "waterManageability": 6,
+      "scenery": 6,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "The riverside platform sits immediately beside the heavily traveled downtown Eugene Riverbank Path, park playground, and opposite-bank trail.",
+      "bankQuantity": "The riverside platform and multiple shoreline openings between riparian trees line the park frontage from Ferry Street Bridge to the I-105 Bridge.",
+      "bankQuality": "Level platform and adjacent open bank give stable footing and clear forward casts with mature park trees set behind.",
+      "accessEase": "Short 3 to 5 minute walk on paved park paths connects the free Cheshire Avenue lot to the riverfront.",
+      "waterManageability": "Mainstem Willamette current with visible offshore riffles requires modest line control and weight adjustment along the bank edge.",
+      "scenery": "Broad river channel and mature park canopy are offset by downtown paths, playground structures, and nearby highway bridges.",
       "seasonalProspects": "Year-round trout and seasonal salmon or steelhead when rules and flows allow.",
-      "evidence": "City lists Fishing and Parking lot. Imagery shows lots, paths, and the river bank. Pins remain unconverted."
+      "evidence": "City of Eugene park page, centered aerial confirmations for the Cheshire Avenue lot and platform, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -241853,7 +241919,7 @@
       "description": "Paved park paths run northwest from the Cheshire Avenue lot to the riverside opening."
     },
     "accessNotes": "City of Eugene park open 6 a.m. to 11 p.m. with free lot parking off Cheshire Avenue.",
-    "retentionNotes": "Trout, hatchery Chinook, and steelhead. Smallmouth stays off this reach.",
+    "retentionNotes": "Willamette River (Mouth of McKenzie River to Coast Fork): open all year for trout (2 wild trout per day, 8-inch minimum; 5 hatchery trout per day, no minimum), hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches; coho open October 1 through December 31; bait allowed.",
     "seasonNotes": "Year-round trout, with seasonal salmon and steelhead.",
     "crowdNotes": "Busy downtown river park.",
     "currentStatus": {
@@ -241865,15 +241931,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Converted parking and fishing pins.",
-      "High-water clearance."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Added as an inactive general-area listing.",
       "2026-12-23 finish: live city page lists Fishing and Parking lot.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Activated after live high-water check passed with 5.3 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check passed with 5.3 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Updated retentionNotes to Mouth of McKenzie River to Coast Fork rules and moved catalog species note here; smallmouth bass stays off catalog species until a current official source names smallmouth on this reach."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -241890,7 +241955,7 @@
       "findings": [
         "City of Eugene lists fishing and parking at 248 Cheshire Avenue in Skinner Butte Park.",
         "Centered aerial confirmation frames verify the Cheshire Avenue lot and the open riverfront platform area.",
-        "Draft high-water check passed on the confirmed shoreline pin."
+        "High-water check on December 23, 2026 passed on the confirmed shoreline pin with 5.29 feet of clearance against the 3-foot requirement (410.98 feet ground vs. 405.69 feet expected water, valid through 2026-12-30)."
       ]
     },
     "availability": {
@@ -241898,18 +241963,21 @@
       "reason": "Open public day-use access and a verified bank position 5.3 feet above expected high water (411.0 ft ground vs. 405.7 ft water, valid through 2026-12-30).",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2026-12-30",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.eugene-or.gov/facilities/facility/details/skinnerbuttepark-55"
+      ]
     },
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "eugene-skinner-20261223"
+        "eugene-skinner-20261223",
+        "aerial-confirm-fishing-or-skinner-butte-willamette-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unpinned."
+        "No firsthand crowd count; rating reflects busy downtown park path and playground sightlines."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 5,
+      "physicalSpaceReason": "Several shoreline openings along the park path offer space between anglers, though steady pedestrian traffic shares the edge."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -241970,24 +242038,24 @@
     ],
     "description": "City of Eugene park west of Umpqua Avenue with fishing, a parking lot, and pedestrian access to the river.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 6,
+      "bankQuantity": 6,
+      "bankQuality": 6,
+      "accessEase": 7,
+      "waterManageability": 7,
+      "scenery": 8,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "A wide meadow and riverside tree fringe separate the shoreline from the cul-de-sac lot and adjacent neighborhood with light pedestrian traffic.",
+      "bankQuantity": "Multiple informal openings along the tree-lined east bend give workable stretches of public Willamette frontage.",
+      "bankQuality": "Level dirt ground sits just inland of the tree fringe, though shoreline trees narrow some backcast and side-cast angles.",
+      "accessEase": "A 3 to 6 minute walk along the park pedestrian path leads from the paved cul-de-sac lot to the riverfront.",
+      "waterManageability": "Wide, lower-gradient Willamette River bend north of Beltline carries steady current manageable with ordinary bait or lure gear.",
+      "scenery": "Natural wooded river islands and open meadow views dominate the bend with minimal visible development.",
       "seasonalProspects": "Year-round trout and seasonal salmon or steelhead when rules and flows allow.",
-      "evidence": "City lists Fishing and Parking lot. Standing pin and parking-to-bank route still need inspection."
+      "evidence": "City of Eugene park page, centered aerial confirmations for the cul-de-sac lot and shoreline, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -242028,7 +242096,7 @@
         "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.098941,44.104216,-123.092941,44.110216&bboxSR=4326&imageSR=4326&size=900,900&format=png&f=image",
         "checkedAt": "2026-12-23",
         "kind": "aerial imagery",
-        "supports": "Area frame around the Umpqua Avenue park listing. Standing bank inspection is still incomplete."
+        "supports": "Area frame around the Umpqua Avenue park listing. Centered shoreline inspection was completed by aerial-confirm-fishing-or-willow-bend-willamette-bank-20261223."
       },
       {
         "id": "aerial-confirm-parking-or-willow-bend-willamette-bank-20261223",
@@ -242084,7 +242152,7 @@
       "description": "Park pedestrian path leads northwest from the cul-de-sac lot to the Willamette riverfront."
     },
     "accessNotes": "City of Eugene park with paved parking and signed pedestrian access to the Willamette River.",
-    "retentionNotes": "Trout, hatchery Chinook, and hatchery steelhead. Smallmouth stays off this reach.",
+    "retentionNotes": "Willamette River (Mouth of McKenzie River to Coast Fork): open all year for trout (2 wild trout per day, 8-inch minimum; 5 hatchery trout per day, no minimum), hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches; coho open October 1 through December 31; bait allowed.",
     "seasonNotes": "Year-round trout, with seasonal salmon and steelhead.",
     "crowdNotes": "New neighborhood park.",
     "currentStatus": {
@@ -242096,15 +242164,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Converted parking and fishing pins.",
-      "High-water clearance."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Added as an inactive general-area listing after the city page listed Fishing.",
       "2026-12-23 finish: live city page still lists Fishing and Parking lot.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Activated after live high-water check passed with 4.5 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check passed with 4.5 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Updated retentionNotes to Mouth of McKenzie River to Coast Fork rules and moved catalog species note here; smallmouth bass stays off catalog species until a current official source names smallmouth on this reach."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -242128,18 +242195,21 @@
       "reason": "Open public day-use access and a verified bank position 4.5 feet above expected high water (388.6 ft ground vs. 384.1 ft water, valid through 2026-12-30).",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2026-12-30",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Willow-Bend-175"
+      ]
     },
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "eugene-willow-bend-20261223"
+        "eugene-willow-bend-20261223",
+        "aerial-confirm-fishing-or-willow-bend-willamette-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unpinned."
+        "No firsthand visitor count; leaf-off deciduous screening thins between the meadow path and the bank in winter."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "Wide park meadow and tree-fringed east riverbend provide ample room to spread out away from other visitors."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -242214,7 +242284,7 @@
       "accessEase": "No basis yet.",
       "waterManageability": "No basis yet.",
       "scenery": "No basis yet.",
-      "seasonalProspects": "Year-round trout and seasonal salmon or steelhead. Winter high water can cover park paths.",
+      "seasonalProspects": "Seasonal hatchery Chinook, hatchery steelhead, and October through December coho supply keeper opportunity on this artificial-lures reach, while trout are catch-and-release only.",
       "evidence": "County names fishing and 6-car parking. A September 22, 2026 report says a locked gate blocks vehicles. Parking pin is missing."
     },
     "sources": [
@@ -242295,8 +242365,8 @@
       "description": "A September 22, 2026 report notes a locked gate blocking vehicles while pedestrians still walk the lane; legal walk-in parking outside the gate is unconfirmed."
     },
     "accessNotes": "Lane County park (Eugene address) normally requires a day pass and opens dawn to dusk, but vehicle entry is currently blocked by a locked gate.",
-    "retentionNotes": "Trout, hatchery Chinook, and hatchery steelhead. Smallmouth stays off this reach.",
-    "seasonNotes": "Year-round trout, with seasonal salmon and steelhead. Winter high water can cover paths.",
+    "retentionNotes": "Willamette River (Hwy 99 bridge at Harrisburg to McKenzie River mouth): artificial flies and lures only (no bait). Trout are open all year for catch-and-release only under general Willamette Zone stream rules. Hatchery Chinook salmon, hatchery steelhead, and white sturgeon (1 per day, 2 per year, 38 to 54 inches fork length) are open all year; coho open October 1 through December 31.",
+    "seasonNotes": "Spring and fall bring migrating hatchery Chinook, hatchery steelhead, and October through December coho on this artificial-lures reach; trout are catch-and-release only. Winter high water can cover park paths.",
     "crowdNotes": "Quiet neighborhood natural area.",
     "currentStatus": {
       "label": "inactive",
@@ -242315,7 +242385,8 @@
     "researchLog": [
       "2026-12-23: Added as an inactive general-area listing.",
       "2026-12-23 finish: keep inactive. Parking pin still missing.",
-      "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution."
+      "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
+      "2026-12-23: Updated retentionNotes, seasonNotes, and monthly seasonality to Hwy 99 bridge at Harrisburg to McKenzie River mouth rules (artificial flies and lures only, trout catch-and-release only); smallmouth bass stays off catalog species until a current official source names smallmouth at Hileman Park."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -242371,20 +242442,20 @@
     },
     "seasonality": {
       "monthlyScores": [
+        3,
+        3,
+        3,
+        4,
         5,
-        5,
-        5,
-        6,
-        6,
         7,
+        8,
+        8,
         7,
-        7,
-        6,
-        6,
         5,
-        5
+        4,
+        3
       ],
-      "rationale": "Year-round trout and seasonal salmon or steelhead. Winter high water can cover park paths.",
+      "rationale": "Seasonal hatchery Chinook, hatchery steelhead, and October through December coho supply keeper opportunity on this artificial-lures reach, while trout are catch-and-release only.",
       "sourceIds": [
         "lane-hileman-20261223",
         "or-willamette-regs-20261223"
@@ -242415,24 +242486,24 @@
     ],
     "description": "Lane County backchannel landing north of Eugene with a boat ramp, picnic area, and parking for 20 cars.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 7,
+      "bankQuantity": 6,
+      "bankQuality": 6,
+      "accessEase": 7,
+      "waterManageability": 8,
+      "scenery": 7,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "A thick riparian tree belt screens the backchannel clearing from the 20-car gravel lot and nearby homes, keeping observer traffic low.",
+      "bankQuantity": "Walkable grass and dirt stretches along the backchannel provide several usable openings between tree clusters.",
+      "bankQuality": "Open grass and dirt clearing gives workable footing, with nearby trees framing backcast lanes.",
+      "accessEase": "A 3 to 5 minute walk along the park path leads northeast from the Lane County gravel lot to the backchannel edge.",
+      "waterManageability": "Sheltered Willamette River backchannel holds gentle current that keeps simple bait, bobber, and lure presentations under easy control.",
+      "scenery": "Quiet wooded backchannel and natural riparian canopy feel tucked away north of Eugene.",
       "seasonalProspects": "Year-round trout and seasonal salmon or steelhead when rules and flows allow.",
-      "evidence": "County names the landing, ramp, and 20-car lot. County fishing list includes Whitely. Bank pin is withheld under canopy."
+      "evidence": "Lane County page, OSMB mapping, ODFW reach rules, centered aerial confirmations for the lot and backchannel opening, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -242537,7 +242608,7 @@
       "description": "Park path runs northeast from the gravel lot along the Willamette backchannel."
     },
     "accessNotes": "Lane County park open dawn to dusk; day or annual county parking pass required.",
-    "retentionNotes": "This reach is open for trout, hatchery Chinook, and hatchery steelhead. Artificial flies and lures only. Smallmouth stays off.",
+    "retentionNotes": "Willamette River (Mouth of McKenzie River to Coast Fork): open all year for trout (2 wild trout per day, 8-inch minimum; 5 hatchery trout per day, no minimum), hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches; coho open October 1 through December 31; bait allowed.",
     "seasonNotes": "Year-round trout, with seasonal salmon and steelhead.",
     "crowdNotes": "Quiet backchannel landing.",
     "currentStatus": {
@@ -242549,15 +242620,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "A bank on land visible through the canopy.",
-      "High-water clearance."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Added as an inactive general-area listing.",
       "2026-12-23 finish: candidate parking 44.116109, -123.109410. Fishing pin withheld.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after live high-water check measured -1.5 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check."
+      "2026-12-23: Kept inactive after live high-water check measured -1.5 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check.",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Corrected retentionNotes to Mouth of McKenzie River to Coast Fork rules (bait allowed, 2 wild trout 8-inch min, 5 hatchery trout, wild steelhead over 24 inches, coho Oct 1 through Dec 31); smallmouth bass stays off catalog species until a current official source names smallmouth on this bank."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -242575,7 +242645,7 @@
       "findings": [
         "Lane County lists fishing, a boat ramp, restrooms, and 20-car parking at Whitely Landing.",
         "Centered aerial confirmation frames verify the gravel lot and open shoreline grass and dirt beside the backchannel.",
-        "Draft high-water check fell short on the confirmed shoreline pin and on all four 15-meter inland samples."
+        "High-water check on December 23, 2026 measured -1.54 feet of clearance against the 3-foot requirement (381.05 feet ground vs. 382.59 feet expected water, valid through 2026-12-30), and all four 15-meter inland samples also fell short."
       ]
     },
     "availability": {
@@ -242590,13 +242660,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "lane-whitely-20261223"
+        "lane-whitely-20261223",
+        "aerial-confirm-fishing-or-whitely-landing-willamette-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unpinned."
+        "No firsthand visitor count; deciduous tree screening between the backchannel and gravel lot thins in winter."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "Broad grass and dirt backchannel clearing and adjoining bank stretch provide comfortable room to spread out."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -242654,24 +242725,24 @@
     ],
     "description": "Lane County park on the lower McKenzie with a boat ramp, river path, and ODFW-listed bank fishing.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 5,
+      "bankQuantity": 8,
+      "bankQuality": 8,
+      "accessEase": 5,
+      "waterManageability": 5,
+      "scenery": 6,
       "seasonalProspects": null,
-      "evidence": 6
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "The broad open cobble bar sits well away from the campground and day-use lot, though open sightlines across the river and from park walkers limit concealment.",
+      "bankQuantity": "An extensive, continuous sunlit cobble and gravel bar lines the south park frontage of the lower McKenzie River.",
+      "bankQuality": "Wide open cobble shoreline clear of overhead trees gives generous backcast space and easy landing room on uneven river rock.",
+      "accessEase": "Reaching the cobble bar from the paved day-use lot takes an 8 to 12 minute walk along park roads and riverfront paths.",
+      "waterManageability": "Brisk mainstem lower McKenzie riffle and steady run require weighted drifts or active lure control.",
+      "scenery": "Open river cobble bar and tree-lined park edge are tempered by an overhead utility crossing and cleared farmland across the river.",
       "seasonalProspects": "Year-round McKenzie trout and seasonal salmon and steelhead.",
-      "evidence": "County page, ODFW guide, OA report, and park imagery align. Pins are unconverted."
+      "evidence": "Lane County page, ODFW guide, OSMB open report, centered aerial confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -242796,15 +242867,13 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact parking and bank pins.",
-      "High-water margin."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -3.83, best inland -4.19 of 3 ft; valid through 2026-12-30)."
+      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -3.83, best inland -4.19 of 3 ft; valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -242838,13 +242907,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "lane-armitage-20261223"
+        "lane-armitage-20261223",
+        "aerial-confirm-fishing-or-armitage-park-mckenzie-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand visitor count; summer campground and river-trail use increase foot traffic toward the cobble bar."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 8,
+      "physicalSpaceReason": "Extensive continuous cobble bar along the lower McKenzie gives abundant room to spread out."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -242904,24 +242974,24 @@
     ],
     "description": "McKenzie boat ramp and limited bank access at Hayden Bridge in Springfield.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 3,
+      "bankQuantity": 4,
+      "bankQuality": 6,
+      "accessEase": 8,
+      "waterManageability": 7,
+      "scenery": 5,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "Boat-launch turnaround traffic, the paved parking lot, and the Hayden Bridge road crossing immediately downstream keep the bank readily visible.",
+      "bankQuantity": "Lane County and ODFW describe limited bank access, confined mainly to the short open edge south of the boat-launch turnaround between riverside trees.",
+      "bankQuality": "Open dirt and grass behind the bank edge provide clear backcast room, while flanking riparian trees narrow lateral casting lanes.",
+      "accessEase": "Short 1 to 3 minute walk from the paved landing lot reaches the riverfront past the boat-launch turnaround.",
+      "waterManageability": "Deep slower pool and bankside eddy on the west side of the McKenzie just upstream of the bridge piers hold simple presentations better than faster riffles.",
+      "scenery": "Forested opposite shoreline is offset by the highway and rail bridges, boat turnaround, and roadside commercial buildings just downstream.",
       "seasonalProspects": "Year-round McKenzie trout and seasonal salmon and steelhead.",
-      "evidence": "County page, ODFW guide, and imagery align. Bank length is limited and pins are unconverted."
+      "evidence": "Lane County page, ODFW guide, OSMB open report, centered aerial pin confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -243046,15 +243116,13 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact standing pin off the ramp.",
-      "High-water margin."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Activated after live high-water check passed with 11.4 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check passed with 11.4 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -243088,13 +243156,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "lane-hayden-20261223"
+        "lane-hayden-20261223",
+        "aerial-confirm-fishing-or-hayden-bridge-mckenzie-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand crowd count; boat-launch and float traffic fluctuate seasonally."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 5,
+      "physicalSpaceReason": "An open dirt clearing behind the limited bank edge gives moderate room to step back from ramp traffic, though castable shoreline width is short."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -243154,24 +243223,24 @@
     ],
     "description": "Lane County park on the McKenzie east of Springfield with a ramp, trail, and ODFW-listed bank access.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 3,
+      "bankQuantity": 7,
+      "bankQuality": 8,
+      "accessEase": 9,
+      "waterManageability": 5,
+      "scenery": 6,
       "seasonalProspects": null,
-      "evidence": 6
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "The striped paved parking lot, concrete boat ramp, and Highway 126 sit directly behind the open park terrace and cobble shoreline.",
+      "bankQuantity": "Wide sunlit cobble bar and adjacent park terrace provide substantial castable frontage east of the boat ramp.",
+      "bankQuality": "Open park terrace and wide cobble shoreline offer stable footing and unobstructed backcast space clear of overhead canopy.",
+      "accessEase": "Very short 1 to 2 minute level walk from the striped paved Lane County lot reaches the shoreline terrace.",
+      "waterManageability": "Swift McKenzie River riffle and continuous mainstem run along the cobble bar require weighted drifts and frequent line adjustment.",
+      "scenery": "Clear cobble river and forested south hillside are balanced by Highway 126 and the large paved parking lot behind the bank.",
       "seasonalProspects": "Year-round McKenzie trout and seasonal salmon and steelhead.",
-      "evidence": "County page, ODFW guide, OA report, and park imagery align. Pins are unconverted."
+      "evidence": "Lane County page, ODFW guide, OSMB open report, centered aerial confirmations including the inland terrace move, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -243305,16 +243374,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact parking and bank pins.",
-      "High-water margin."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
       "2026-12-23: Moved fishing pin 13.46 m inland from (44.056089, -122.829027) to (44.056188, -122.82893) for high-water clearance; confirmed open public ground on centered Esri World Imagery (.local-build/inland-moves/confirm/or-hendricks-bridge-mckenzie-bank-13.5m-35.png).",
-      "2026-12-23: Activated after live high-water check on the moved inland pin passed with 3.3 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check on the moved inland pin passed with 3.3 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -243348,13 +243415,15 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "lane-hendricks-20261223"
+        "lane-hendricks-20261223",
+        "aerial-confirm-fishing-or-hendricks-bridge-mckenzie-bank-20261223",
+        "esri-inland-move-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand crowd count; visibility from Highway 126, the picnic area, and the boat ramp stays high."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "Wide cobble bar and adjacent open park terrace give generous room to spread out east of the launch lane."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -243414,24 +243483,24 @@
     ],
     "description": "Lane County park on the McKenzie with a boat landing, parking, and a half-mile of ODFW-listed bank access.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 3,
+      "bankQuantity": 7,
+      "bankQuality": 6,
+      "accessEase": 8,
+      "waterManageability": 5,
+      "scenery": 7,
       "seasonalProspects": null,
-      "evidence": 6
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "Open park lawn, adjacent neighborhood homes behind the park road, and Highway 126 along the opposite north bank leave anglers readily visible.",
+      "bankQuantity": "ODFW lists a half-mile of public bank access along the south park frontage with grassy openings between shoreline brush.",
+      "bankQuality": "Open park lawn provides ample backcast room, while riparian brush along the immediate water edge narrows some landing spots.",
+      "accessEase": "Short 1 to 3 minute level walk crosses the park lawn from the 16-space paved Lane County lot to the river.",
+      "waterManageability": "Swift McKenzie River run and riffle along the park frontage require weighted presentations and frequent drift adjustment.",
+      "scenery": "Clear swift river and forested hillside backdrop are attractive, tempered slightly by Highway 126 across the channel and neighboring houses.",
       "seasonalProspects": "Year-round McKenzie trout and seasonal salmon and steelhead.",
-      "evidence": "County page, ODFW guide, OA report, and park imagery align. Pins are unconverted."
+      "evidence": "Lane County page, ODFW guide, OSMB open report, centered aerial confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -243556,15 +243625,13 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact parking and bank pins.",
-      "High-water margin."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after live high-water check measured -3.3 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check."
+      "2026-12-23: Kept inactive after live high-water check measured -3.3 ft of 3 ft (valid through 2026-12-30) following an earlier 15 m inland check.",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -243583,7 +243650,7 @@
       "findings": [
         "Lane County lists fishing, picnic areas, and parking at Deerhorn County Park.",
         "Centered aerial confirmation frames verify the paved parking lot and open grassy shoreline.",
-        "Draft high-water check fell short on the shoreline pin and on a 15-meter south inland sample."
+        "High-water check on December 23, 2026 measured -3.32 feet of clearance against the 3-foot requirement (639.46 feet ground vs. 642.78 feet expected water, valid through 2026-12-30), and a 15-meter south inland sample also fell short."
       ]
     },
     "availability": {
@@ -243599,13 +243666,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "lane-deerhorn-20261223"
+        "lane-deerhorn-20261223",
+        "aerial-confirm-fishing-or-deerhorn-park-mckenzie-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand crowd count; highway sightlines across the river and adjacent residences remain open year-round."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Half-mile park riverfront gives workable separation along the lawn, though the small 16-space lot concentrates use near the landing."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -243668,24 +243736,24 @@
     ],
     "description": "Lane County McKenzie landing also known as Harvest Landing, with a paved lot and boat ramp.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 4,
+      "bankQuantity": 4,
+      "bankQuality": 5,
+      "accessEase": 9,
+      "waterManageability": 6,
+      "scenery": 6,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 6
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "The shoreline sits immediately beside the 9-space paved landing lot and boat ramp, with open fields behind and a tree-lined island channel ahead.",
+      "bankQuantity": "Open public shoreline is limited to a short gravel and dirt stretch beside the landing lot and boat ramp.",
+      "bankQuality": "Gravel and dirt edge beside the ramp gives usable footing, while bordering riparian trees restrict wider casting arcs.",
+      "accessEase": "Very short 1 to 2 minute level walk from the paved landing stalls reaches the adjacent shoreline.",
+      "waterManageability": "Lower McKenzie side channel carries moderate current that requires ordinary weight and drift control.",
+      "scenery": "Tree-lined McKenzie island and side channel are pleasant, bordered by rural pasture and the paved landing apron.",
       "seasonalProspects": "Year-round McKenzie trout and steelhead, with seasonal Chinook.",
-      "evidence": "County names the landing, paved lot, and year-round hours. Willamalane still lists Harvest Landing as temporarily closed."
+      "evidence": "Centered aerial pin confirmations and the December 23, 2026 high-water check are complete, while conflicting Lane County open and Willamalane Temporarily Closed notices leave current status unresolved."
     },
     "sources": [
       {
@@ -243811,14 +243879,13 @@
       "notes": ""
     },
     "unknowns": [
-      "Which manager statement controls current access.",
-      "Converted pins.",
-      "High-water clearance."
+      "Which manager statement controls current access."
     ],
     "researchLog": [
       "2026-12-23: Added as an inactive general-area listing.",
       "2026-12-23 finish: keep inactive until Willamalane and Lane County wording are reconciled.",
-      "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution."
+      "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -243836,12 +243903,12 @@
       "findings": [
         "Lane County Parks (retrieved 2026-12-23) lists Rodakowski/Harvest Landing open year-round dawn to dusk.",
         "Willamalane (retrieved 2026-12-23) still lists Harvest Landing as Temporarily Closed while noting Lane County owns the ramp and lot.",
-        "Centered aerial confirmation frames verify the paved lot and shoreline; draft high-water check passed, but publication stays on hold until manager notices match."
+        "Centered aerial confirmation frames verify the paved lot and shoreline; the December 23, 2026 high-water check passed with 4.69 feet of clearance against the 3-foot requirement (448.97 feet ground vs. 444.28 feet expected water, valid through 2026-12-30), and the listing stays inactive until manager notices match."
       ]
     },
     "availability": {
       "active": false,
-      "reason": "Hold: Lane County lists Rodakowski/Harvest Landing open year-round while Willamalane lists Harvest Landing Temporarily Closed; reconcile before opening.",
+      "reason": "Lane County lists Rodakowski/Harvest Landing open year-round while Willamalane lists Harvest Landing Temporarily Closed; reconcile before opening.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-01-13",
       "sourceUrls": [
@@ -243851,13 +243918,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "lane-rodakowski-20261223"
+        "lane-rodakowski-20261223",
+        "aerial-confirm-fishing-or-rodakowski-landing-mckenzie-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unpinned."
+        "No firsthand visitor count; boat-ramp activity sits immediately beside the short bank opening."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 5,
+      "physicalSpaceReason": "Short gravel stretch beside the small paved lot holds only a few anglers clear of the ramp."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -244044,7 +244112,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Unresolved: tree canopy hides the 3-car gravel lot and McKenzie shoreline at Bellinger Landing on aerial imagery.",
+      "reason": "Tree canopy hides the 3-car gravel lot and McKenzie shoreline at Bellinger Landing on aerial imagery.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-01-23",
       "sourceUrls": [
@@ -244118,24 +244186,24 @@
     ],
     "description": "Willamalane park on the Middle Fork with fishing, a boat ramp, parking, and a path trailhead.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 4,
+      "bankQuantity": 5,
+      "bankQuality": 7,
+      "accessEase": 9,
+      "waterManageability": 8,
+      "scenery": 7,
       "seasonalProspects": null,
-      "evidence": 6
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. Exact fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "The riverfront point is visible from the main Willamalane parking lot, greenway path, and adjacent boat and paddle launch lanes.",
+      "bankQuantity": "The open point between the west paddle ramp and main boat ramp offers a compact fishable stretch with limited adjoining bank openings.",
+      "bankQuality": "Level paved and gravel park point stays clear of overhead tree canopy and gives clean footing for casting and landing.",
+      "accessEase": "Very short 1 to 3 minute paved walkway runs directly from the striped main parking lot to the shoreline point.",
+      "waterManageability": "Sheltered Middle Fork Willamette cove and gentle pool beside the point make float, bait, and spinner control easy.",
+      "scenery": "Forested hillside across the Middle Fork frames the water well, with the paved park lot and ramps behind.",
       "seasonalProspects": "Year-round Middle Fork trout and seasonal hatchery salmon and steelhead.",
-      "evidence": "Willamalane page, ODFW guide, OA report, and park imagery align. Pins are unconverted."
+      "evidence": "Willamalane page, ODFW guide, OSMB open report, centered aerial pin confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -244260,15 +244328,13 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact parking and bank pins.",
-      "High-water margin."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: First-pass Eugene-Springfield metro coverage. Added as an inactive general-area listing.",
       "2026-12-23 finish: kept inactive. Pins remain unconverted. High-water check is still open on connected water.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Activated after live high-water check passed with 10.0 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check passed with 10.0 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -244302,13 +244368,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "willamalane-clearwater-20261223"
+        "willamalane-clearwater-20261223",
+        "aerial-confirm-fishing-or-clearwater-park-middle-fork-bank-20261223"
       ],
       "limitations": [
-        "The bank position is unknown."
+        "No firsthand crowd count; boat-launch and greenway path traffic vary with weather and weekend use."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Open shoreline point and adjacent cove edge provide workable separation clear of both launch lanes."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -244371,24 +244438,24 @@
     ],
     "description": "Oregon State Parks riverside site on the Middle Fork. The park page says angling is popular and river access is present.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 5,
+      "bankQuantity": 7,
+      "bankQuality": 7,
+      "accessEase": 8,
+      "waterManageability": 8,
+      "scenery": 7,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "Scattered park trees partly screen the riverfront clearing from the paved state-park lot, while the nearby picnic shelter and lawn draw moderate day-use visitors.",
+      "bankQuantity": "Several open riverfront clearings and wooded bank stretches line the Oregon State Parks frontage along the Middle Fork.",
+      "bankQuality": "Level mowed park terrace and adjoining sandy shoreline clearing give steady footing and open casting room away from scattered shade trees.",
+      "accessEase": "Short 2 to 4 minute level park walk leads east from the striped state-park lot past the picnic shelter to the riverfront.",
+      "waterManageability": "Broad steady Middle Fork Willamette pool and gentle glide along the park frontage hold simple bait or lure presentations cleanly.",
+      "scenery": "Wide river channel and densely forested opposite hillside create an attractive natural setting framed by park trees.",
       "seasonalProspects": "Year-round Middle Fork trout and seasonal salmon or steelhead.",
-      "evidence": "OPRD names angling and river access. Imagery shows parking, paths, and the river. Pins remain unconverted."
+      "evidence": "OPRD park page, OSMB mapping, centered aerial confirmations including the inland terrace move, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -244514,16 +244581,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Converted parking and fishing pins.",
-      "High-water clearance."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Morning notes left Jasper unresolved because docs still said 44 N.",
       "2026-12-23 finish: tests accept 43.8 N. Added as an inactive general-area listing.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
       "2026-12-23: Moved fishing pin 8.96 m inland from (43.987383, -122.89976) to (43.987383, -122.899872) for high-water clearance; confirmed open public ground on centered Esri World Imagery (.local-build/inland-moves/confirm/or-jasper-state-middle-fork-bank-9m-270.png).",
-      "2026-12-23: Activated after live high-water check on the moved inland pin passed with 3.5 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check on the moved inland pin passed with 3.5 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -244555,13 +244620,15 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "oprd-jasper-20261223"
+        "oprd-jasper-20261223",
+        "aerial-confirm-fishing-or-jasper-state-middle-fork-bank-20261223",
+        "esri-inland-move-20261223"
       ],
       "limitations": [
-        "The bank position is unpinned."
+        "No firsthand visitor count; summer picnic and river-float crowding increase visibility from the park lawn."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "Open shoreline clearing and adjoining park riverfront offer comfortable room to spread out."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -244779,7 +244846,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Unresolved: gravel parking is verified, but riparian brush hides an open Middle Fork shoreline position clear of the boat launch lane.",
+      "reason": "Gravel parking is verified, while riparian brush hides an open Middle Fork shoreline position clear of the boat launch lane.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-01-23",
       "sourceUrls": [
@@ -244857,24 +244924,24 @@
     ],
     "description": "Lane County park on the Coast Fork. Public land with parking and river access.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 6,
+      "bankQuantity": 6,
+      "bankQuality": 6,
+      "accessEase": 8,
+      "waterManageability": 7,
+      "scenery": 8,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "A wooded riparian strip screens the Coast Fork clearing from the paved Mount Pisgah Arboretum parking lot, leaving trail walkers as the main passersby.",
+      "bankQuantity": "The trailhead opening and adjoining Coast Fork gravel-bar frontage provide a workable stretch of reachable bank.",
+      "bankQuality": "Open dirt trailhead terrace gives clear footing, while riparian trees bordering both sides frame casting angles.",
+      "accessEase": "Short 2 to 4 minute park trail leads west from the paved south arboretum lot to the shoreline clearing.",
+      "waterManageability": "Slow-to-moderate lower Coast Fork Willamette run beside Mount Pisgah allows controlled drifts and spinner retrieves with modest adjustment.",
+      "scenery": "Wooded Coast Fork riparian corridor and forested Mount Pisgah slopes create a scenic natural river setting.",
       "seasonalProspects": "Year-round Coast Fork trout and seasonal salmon or steelhead.",
-      "evidence": "County park on the Coast Fork. Shoreline inventory marks fishing. Which lot serves the river bank still needs inspection."
+      "evidence": "Lane County page, OSMB mapping, centered aerial confirmations including the inland terrace move, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -245000,17 +245067,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Which lot serves the river bank.",
-      "Standing bank pin.",
-      "High-water clearance."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Added as an inactive general-area listing.",
       "2026-12-23 finish: county page still lists the Arboretum lot construction alert.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
       "2026-12-23: Moved fishing pin 14.78 m inland from (44.0074, -122.982333) to (44.007525, -122.98227) for high-water clearance; confirmed open public ground on centered Esri World Imagery (.local-build/inland-moves/confirm/or-howard-buford-coast-fork-bank-14.8m-20.png).",
-      "2026-12-23: Activated after live high-water check on the moved inland pin passed with 5.8 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check on the moved inland pin passed with 5.8 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -245042,13 +245106,15 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "lane-buford-20261223"
+        "lane-buford-20261223",
+        "aerial-confirm-fishing-or-howard-buford-coast-fork-bank-20261223",
+        "esri-inland-move-20261223"
       ],
       "limitations": [
-        "The bank position is unpinned."
+        "No firsthand observer count; winter leaf loss reduces tree screening toward the arboretum parking lot."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "Open dirt trailhead terrace and adjacent river frontage offer good room to spread out away from other anglers."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -245110,24 +245176,24 @@
     ],
     "description": "Springfield Mill Race along Willamalane Millrace Park. City of Springfield lists fishing access and names Chinook salmon, cutthroat trout, rainbow trout, and white crappie.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 2,
+      "bankQuantity": 4,
+      "bankQuality": 7,
+      "accessEase": 8,
+      "waterManageability": 8,
+      "scenery": 4,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 8
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The fishing position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
+      "seclusion": "The compact overlook plaza sits directly beside the Highway 126 twin bridges, adjacent parking stalls, and downtown Springfield pedestrian paths.",
+      "bankQuantity": "Usable bank at Millrace Park centers on the paved overlook plaza and a short adjoining mill-race frontage.",
+      "bankQuality": "Level paved overlook plaza provides stable footing and unobstructed forward casts across the narrow channel.",
+      "accessEase": "Short 3 to 5 minute walk along a level paved park walkway leads west from the South Mill Street lot to the overlook.",
+      "waterManageability": "Controlled Springfield Mill Race channel carries gentle, predictable current easy to fish with bobbers, bait, or light lures.",
+      "scenery": "Highway 126 bridge spans directly overhead and an adjacent urban yard dominate the compact greenway setting.",
       "seasonalProspects": "Year-round mill-race trout and seasonal salmon or steelhead.",
-      "evidence": "Regulations name the mill race fishery. Willamalane lists Millrace Park parking. Standing bank still needs inspection."
+      "evidence": "City of Springfield Mill Race page, Willamalane park page and Ordinance 100, ODFW rules, centered aerial confirmations, and the December 23, 2026 high-water check align."
     },
     "sources": [
       {
@@ -245253,17 +245319,14 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Standing bank on the mill race.",
-      "Converted pins.",
-      "High-water clearance."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Added as an inactive general-area listing.",
       "2026-12-23 finish: mill-race imagery still needs a recenter.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
       "2026-12-23: Moved fishing pin 5.51 m inland from (44.045163, -123.026332) to (44.045163, -123.026263) for high-water clearance; confirmed open public ground on centered Esri World Imagery (.local-build/inland-moves/confirm/or-springfield-mill-race-bank-5.5m-90.png).",
-      "2026-12-23: Activated after live high-water check on the moved inland pin passed with 3.8 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check on the moved inland pin passed with 3.8 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -245298,13 +245361,15 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "or-willamette-regs-millrace-20261223"
+        "willamalane-millrace-20261223",
+        "aerial-confirm-fishing-or-springfield-mill-race-bank-20261223",
+        "esri-inland-move-20261223"
       ],
       "limitations": [
-        "The bank position is unpinned."
+        "No firsthand visitor count; highway bridge traffic and downtown park use keep visual exposure high."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "The small overlook plaza accommodates only a few anglers comfortably before crowding the channel edge."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -245486,7 +245551,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Unresolved: dense tree canopy hides the Middle Fork hand-launch parking lot and south-shore bank opening in aerial imagery.",
+      "reason": "Dense tree canopy hides the Middle Fork hand-launch parking lot and south-shore bank opening in aerial imagery.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-01-23",
       "sourceUrls": [
@@ -245721,7 +245786,7 @@
       "description": "Clear dirt trail leads northwest from the Cloverdale lot directly to the open Coast Fork shoreline."
     },
     "accessNotes": "Public greenway access off Cloverdale Road near Sears Road with free parking.",
-    "retentionNotes": "Coast Fork Willamette is open all year for trout, hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches. Follow OHA Coast Fork mercury meal limits for resident fish. Catalog species uses salmon for salmon and steelhead.",
+    "retentionNotes": "Coast Fork Willamette is open all year for trout, hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches. Follow OHA Coast Fork mercury meal limits for resident fish.",
     "seasonNotes": "Trout when flows are fishable. Winter high water can cover the bank.",
     "crowdNotes": "Local greenway and launch use.",
     "currentStatus": {
@@ -245740,7 +245805,8 @@
       "2026-12-23: Converted Cloverdale parking and bank pins. Kept inactive pending high-water clearance.",
       "2026-12-23 coordinator review: added salmon because Coast Fork regulations and 2026 ODFW reports name hatchery Chinook and steelhead. Left inactive.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -4.54, best inland -1.92 of 3 ft; valid through 2026-12-30)."
+      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -4.54, best inland -1.92 of 3 ft; valid through 2026-12-30).",
+      "2026-12-23: Removed catalog-modeling sentence from visitor retentionNotes; catalog species tag uses salmon for both salmon and steelhead."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -245842,23 +245908,23 @@
     ],
     "description": "Oregon Parks greenway on the Coast Fork named by ODFW for trout and walk-in access.",
     "scores": {
-      "seclusion": null,
-      "bankQuantity": null,
-      "bankQuality": null,
-      "accessEase": null,
-      "waterManageability": null,
-      "scenery": null,
+      "seclusion": 6,
+      "bankQuantity": 7,
+      "bankQuality": 7,
+      "accessEase": 6,
+      "waterManageability": 7,
+      "scenery": 8,
       "seasonalProspects": null,
-      "evidence": 5
+      "evidence": 7
     },
     "scoreReasons": {
-      "seclusion": "No basis yet. The bank position is unpinned.",
-      "bankQuantity": "No basis yet.",
-      "bankQuality": "No basis yet.",
-      "accessEase": "No basis yet.",
-      "waterManageability": "No basis yet.",
-      "scenery": "No basis yet.",
-      "evidence": "ODFW names the place and trout fishery. Pins are missing.",
+      "seclusion": "A wooded riparian tree belt screens the sunlit Coast Fork cobble bar from the day-use field and parking lot, keeping foot traffic light.",
+      "bankQuantity": "Wide sunlit cobble and sand bar along the braided river bend provides substantial fishable shoreline.",
+      "bankQuality": "Open cobble bar gives generous backcast room away from the bordering tree line on uneven cobble footing.",
+      "accessEase": "A 4 to 7 minute walk on park trails crosses the day-use field from the paved entrance lot to the cobble bar.",
+      "waterManageability": "Slow-to-moderate Coast Fork pool and tailout beside the cobble bar allow controlled bait, float, and spinner presentations at normal flows.",
+      "scenery": "Forested braided Coast Fork islands and wooded banks provide a scenic natural river bend south of Creswell.",
+      "evidence": "ODFW guides and 2026 Coast Fork reports, centered aerial confirmations, and the December 23, 2026 high-water check align; seasonal gate hours and county pass rules still need direct confirmation.",
       "seasonalProspects": "Year-round trout and seasonal salmon or bass when rules and flows allow."
     },
     "sources": [
@@ -245981,7 +246047,7 @@
       "description": "Park trails lead southeast from the paved lot through the day-use field to the open Coast Fork cobble bar."
     },
     "accessNotes": "Lane County park along the Coast Fork south of Creswell; verify seasonal gate hours and pass requirements before visiting.",
-    "retentionNotes": "Coast Fork Willamette is open all year for trout, hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches. Follow OHA Coast Fork mercury meal limits for resident fish. Catalog species uses salmon for salmon and steelhead.",
+    "retentionNotes": "Coast Fork Willamette is open all year for trout, hatchery Chinook salmon, hatchery steelhead, and wild steelhead over 24 inches. Follow OHA Coast Fork mercury meal limits for resident fish.",
     "seasonNotes": "Trout when flows are fishable.",
     "crowdNotes": "Walk-in greenway use.",
     "currentStatus": {
@@ -245994,14 +246060,15 @@
       "notes": ""
     },
     "unknowns": [
-      "Gate location and winter vehicle access.",
-      "Standing bank pin from the walk-in route."
+      "Gate location and winter vehicle access."
     ],
     "researchLog": [
       "2026-12-23: Included as an inactive general-area listing. Pins withheld because imagery did not clearly show the gate or bank route.",
       "2026-12-23 coordinator review: added salmon because Coast Fork regulations and 2026 ODFW reports name hatchery Chinook and steelhead. Left inactive.",
       "2026-12-23: Finalized pins, sibling water-quality and stocking consistency, waterSpeed, and inactive availability pending high-water script run or seasonal/hold resolution.",
-      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -6.06, best inland -2.36 of 3 ft; valid through 2026-12-30)."
+      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -6.06, best inland -2.36 of 3 ft; valid through 2026-12-30).",
+      "2026-12-23: Scored site factors, physical separation, and privacy review from centered aerial confirmation frames, manager pages, and completed high-water check.",
+      "2026-12-23: Removed catalog-modeling sentence from visitor retentionNotes; catalog species tag uses salmon for both salmon and steelhead."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -246037,13 +246104,14 @@
     "privacyReview": {
       "checkedAt": "2026-12-23",
       "sourceIds": [
-        "odfw-65-lane-20261223"
+        "odfw-65-lane-20261223",
+        "aerial-confirm-fishing-coast-fork-lynx-hollow-bank-20261223"
       ],
       "limitations": [
-        "Bank position is unpinned."
+        "No firsthand visitor count; winter leaf loss thins tree screening between the cobble bar and park field."
       ],
-      "physicalSpaceScore": null,
-      "physicalSpaceReason": "No basis yet."
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "Wide cobble and sand bar along the river bend provides generous room to spread out."
     },
     "waterQuality": {
       "category": "fish-consumption",
@@ -246259,7 +246327,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Closed: ODFW closes Coyote Creek Access, including walk-in entry, through April 1, 2027 for construction.",
+      "reason": "ODFW closes Coyote Creek Access, including walk-in entry, through April 1, 2027 for construction.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-04-02",
       "sourceUrls": [
@@ -246573,7 +246641,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Winter low pool: OSMB reports Fern Ridge Reservoir near 2 percent capacity on December 22, 2026, leaving water below the Perkins Peninsula pier.",
+      "reason": "OSMB reports Fern Ridge Reservoir near 2 percent capacity on December 22, 2026, leaving water below the Perkins Peninsula pier.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-03-15",
       "sourceUrls": [
@@ -246873,7 +246941,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Winter low pool: OSMB reports Fern Ridge near 2 percent capacity with Orchard Point Marina closed and water below the ramp.",
+      "reason": "OSMB reports Fern Ridge near 2 percent capacity with Orchard Point Marina closed and water below the ramp.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-03-15",
       "sourceUrls": [
@@ -247172,7 +247240,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Winter low pool: OSMB reports Fern Ridge Reservoir near 2 percent capacity on December 22, 2026, leaving winter water away from the Zumwalt shoreline.",
+      "reason": "OSMB reports Fern Ridge Reservoir near 2 percent capacity on December 22, 2026, leaving winter water away from the Zumwalt shoreline.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-03-15",
       "sourceUrls": [
@@ -248231,7 +248299,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Seasonal closure: Oregon State Parks closes Fall Creek North Shore from October 31 through March 31, and OSMB reports reservoir capacity near 2 percent.",
+      "reason": "Oregon State Parks closes Fall Creek North Shore from October 31 through March 31, and OSMB reports reservoir capacity near 2 percent.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-04-01",
       "sourceUrls": [
@@ -248545,7 +248613,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Seasonal closure: OSMB lists Winberry park facilities closed October through April and reservoir capacity near 2 percent.",
+      "reason": "OSMB lists Winberry park facilities closed October through April and reservoir capacity near 2 percent.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-05-01",
       "sourceUrls": [
@@ -248880,7 +248948,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Seasonal closure: U.S. Army Corps of Engineers lists Meridian Park open mid-May through mid-September, and winter drawdown lowers Lookout Point Lake.",
+      "reason": "U.S. Army Corps of Engineers lists Meridian Park open mid-May through mid-September, and winter drawdown lowers Lookout Point Lake.",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-05-15",
       "sourceUrls": [
@@ -249128,12 +249196,11 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact winter high-water margin at the southern lawn bank pending lidar check."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Added from City of Harrisburg park pages, OSMB inventory, and Linn County 2025 6-inch ortho plus centered Esri confirmation PNGs. Confirmed Highway 99E downstream reach rules (bait allowed, 2 trout/day 8-in min). Kept inactive pending scripts/check-water-levels.ts run.",
-      "2026-12-23: Activated after live high-water check passed with 3.53 ft margin (valid through 2026-12-30)."
+      "2026-12-23: Activated after live high-water check passed with 3.53 ft margin (valid through 2026-12-30).",
+      "2026-12-23: Removed completed high-water lidar item from unknowns."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -249384,7 +249451,7 @@
     "fishingBackground": "Former gravel-mine floodplain directly breached to the upper mainstem Willamette River upstream of Highway 99E; this record covers the river-connected mainstem backwater, not the separate lower isolated ponds.",
     "currentStatus": {
       "label": "Closed to vehicles for winter",
-      "summary": "City of Harrisburg restricts motor vehicles to Memorial Day through Labor Day; pedestrian and bicycle entry stays open, and a high-water check is pending.",
+      "summary": "City of Harrisburg restricts motor vehicles to Memorial Day through Labor Day; pedestrian and bicycle entry stays open, while the December 23, 2026 high-water check measured -2.24 feet of clearance against the 3-foot requirement (valid through 2026-12-30).",
       "checkedAt": "2026-12-23"
     },
     "history": {
@@ -249392,12 +249459,12 @@
       "notes": ""
     },
     "unknowns": [
-      "Whether the city leaves the northern dog-park gravel pad open to vehicles in winter or gates the Sommerville Avenue entrance.",
-      "Exact high-water elevation margin at the river-inlet clearing pending lidar check."
+      "Whether the city leaves the northern dog-park gravel pad open to vehicles in winter or gates the Sommerville Avenue entrance."
     ],
     "researchLog": [
       "2026-12-23: Added Eagle Park Willamette River bank from City of Harrisburg pages, Linn County taxlot 15S04W21 00300, 2025 Linn County ortho, and centered Esri confirmation PNGs. Verified Highway 99E upstream artificial-lures-only and catch-and-release trout rule. Kept inactive due to City fall/winter/spring vehicle closure (Memorial Day to Labor Day vehicle season) and pending high-water check. Lower Eagle Park ponds tracked separately as unresolved lead.",
-      "2026-12-23: Live high-water check measured -2.24 ft of 3 ft required (ground 306.4 ft vs. water 308.6 ft, valid through 2026-12-30). Stays inactive for fall/winter/spring motor-vehicle closure."
+      "2026-12-23: Live high-water check measured -2.24 ft of 3 ft required (ground 306.4 ft vs. water 308.6 ft, valid through 2026-12-30). Stays inactive for fall/winter/spring motor-vehicle closure.",
+      "2026-12-23: Replaced pending high-water wording in availability, currentStatus, and unknowns with the completed December 23, 2026 measurement (-2.24 ft of 3 ft, valid through 2026-12-30)."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -249423,7 +249490,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "City of Harrisburg closes Eagle Park to motor vehicles during fall, winter, and spring (open to vehicles Memorial Day through Labor Day only); winter legal parking near Sommerville Avenue is unconfirmed and a high-water check is pending.",
+      "reason": "City of Harrisburg closes Eagle Park to motor vehicles during fall, winter, and spring (open to vehicles Memorial Day through Labor Day only); winter legal parking near Sommerville Avenue is unconfirmed, and the December 23, 2026 high-water check measured -2.24 feet of clearance against the 3-foot requirement (306.41 feet ground vs. 308.65 feet expected water, valid through 2026-12-30).",
       "checkedAt": "2026-12-23",
       "nextReviewAt": "2027-05-24",
       "sourceUrls": [
@@ -249658,12 +249725,12 @@
       "notes": ""
     },
     "unknowns": [
-      "Direct Linn County Parks webpage (linncountyor.gov) returned HTTP 403 Cloudflare block on 2026-12-23; verify any posted seasonal flood gate or fee notice directly when accessible.",
-      "Exact winter high-water margin at the north shoreline pending lidar check."
+      "Direct Linn County Parks webpage (linncountyor.gov) returned HTTP 403 Cloudflare block on 2026-12-23; verify any posted seasonal flood gate or fee notice directly when accessible."
     ],
     "researchLog": [
       "2026-12-23: Added McCartney County Park from OSMB inventory/status, Linn County GIS park and owned-parcel layers (14S04W29 00301 and 00302), 2025 Linn County ortho, and centered Esri confirmation PNGs. Noted linncountyor.gov HTTP 403 Cloudflare block accurately without bypassing. Kept inactive pending scripts/check-water-levels.ts run.",
-      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -1.03, best inland -0.9 of 3 ft; valid through 2026-12-30)."
+      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -1.03, best inland -0.9 of 3 ft; valid through 2026-12-30).",
+      "2026-12-23: Removed completed high-water lidar item from unknowns."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -249914,12 +249981,11 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Winter water depth over the low gravel bar pending lidar high-water check."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Added Irish Bend Park (previously excluded 2026-12-12 solely for distance outside the 10-mile buffer) using Benton County park page, Benton County TaxlotOwners parcel 144070000300, OSMB inventory, and centered Esri confirmation PNGs. Kept inactive pending scripts/check-water-levels.ts run.",
-      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -5.54, best inland -3.98 of 3 ft; valid through 2026-12-30)."
+      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short -5.54, best inland -3.98 of 3 ft; valid through 2026-12-30).",
+      "2026-12-23: Removed completed high-water lidar item from unknowns."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -250402,12 +250468,11 @@
       "visited": false,
       "notes": ""
     },
-    "unknowns": [
-      "Exact winter high-water margin at the southern bank opening pending lidar check."
-    ],
+    "unknowns": [],
     "researchLog": [
       "2026-12-23: Added Marshall Island Access from OPRD profile (parkId=216), OPRD GIS boundary, OSMB inventory, and centered Esri confirmation PNGs. Confirmed Highway 99E upstream artificial-lures-only and catch-and-release trout rules. Kept inactive pending scripts/check-water-levels.ts run.",
-      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short 1.57, best inland 2.77 of 3 ft; valid through 2026-12-30)."
+      "2026-12-23: Kept inactive after <=15 m inland high-water probes failed to find a visually open passing bank (old short 1.57, best inland 2.77 of 3 ft; valid through 2026-12-30).",
+      "2026-12-23: Removed completed high-water lidar item from unknowns."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
