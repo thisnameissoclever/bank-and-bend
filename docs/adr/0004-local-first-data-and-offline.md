@@ -3,7 +3,13 @@ title: Every screen draws from on-device data before any network request
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
+sources:
+  - code: mobile/App.tsx
+  - code: mobile/src/open-catalog.ts
+  - code: mobile/src/catalog-cache.ts
+  - code: mobile/src/catalog-storage.ts
+  - code: scripts/build-mobile-seed.ts
 verified_at: a8295d0
 ---
 

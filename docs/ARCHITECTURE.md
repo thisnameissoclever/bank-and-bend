@@ -24,6 +24,12 @@ sources:
   - code: lib/personal-session.ts
   - code: app/FishingFinder.tsx
   - code: scripts/availability-maintenance.ts
+  - code: lib/package.json
+  - code: lib/catalog.ts
+  - code: app/api/catalog
+  - code: mobile/src
+  - code: mobile/plugins
+  - code: scripts/build-mobile-seed.ts
 verified_at: 8c7b4f2
 ---
 
@@ -73,6 +79,32 @@ Before deploying, apply the profile schema, confirm the server database role has
 Renew the [Apple web client secret](https://supabase.com/docs/guides/auth/social-sign-in/auth-apple) before **June 16, 2027 at 23:08 UTC**. Generate a replacement with the protected Sign in with Apple key and the website Services ID. Update the Apple provider in Supabase, keeping the Services ID first and the iPhone bundle ID second. Confirm that the website returns from Apple to the correct account and record the new expiry here. A redirect to Apple alone tests only the start of sign-in.
 
 The sender is `noreply@auth.bankandbend.com`. Supabase limits authentication mail to 30 messages per hour. The current Resend plan shares 100 emails a day and 3,000 a month across all domains. If users stop getting links, check both limits and the [Resend delivery errors](https://resend.com/docs/api-reference/errors) before requesting more emails. Confirm delivery with a test account and follow the link in the browser that requested it. See [[0006-accounts-sign-in-and-onboarding]](adr/0006-accounts-sign-in-and-onboarding.md) for the approved scope.
+
+## Shared logic and offline research
+
+The website and the Expo project import `@bank-and-bend/core` from the `lib` workspace. Its export list separates portable modules from server code in the same directory. Keep database access, environment variables, and browser APIs outside that list. The package test checks imports across the shared modules.
+
+`/api/catalog/v1/list` serves the public spot summaries, default weights, live availability records, revisions, and content tags for 32 detail files. A spot's stable ID determines which file holds its detail. The files run from `/api/catalog/v1/0` through `/api/catalog/v1/31`. Each response has an ETag. A matching `If-None-Match` returns 304 without a body. The Research download still uses `/api/corpus`.
+
+The mobile cache reads a complete snapshot from SQLite or the bundled copy before requesting updates. A refresh fetches the list and only the detail files whose tags changed. Compression can add a `W/` prefix to a quoted ETag. Both the app and the release script check the SHA-256 digest of the decoded body against the tag in either format. The app reassembles the spots before replacing the saved snapshot in a single write. It can recalculate scores and scheduled closures from the stored evidence as the Pacific date changes.
+
+For local development, `node --experimental-strip-types scripts/build-mobile-seed.ts` generates the bundled copy from sanitized repository data and baseline weights. It omits live overrides. For a release, add `--live` to obtain the published catalog with current overrides and default weights. A failed download stops generation. Keep the generated file out of Git.
+
+The server reads the current access records and their audit revision in one SQL statement. The mobile catalog uses the count of committed rows in the append-only availability audit. Two transactions can commit in the opposite order from their assigned IDs. Counting the rows advances the revision on either commit. The website and research export keep the highest audit ID as their revision.
+
+When both local copies are valid, the app uses the one with the newer availability revision. The research date breaks ties, followed by the default weights revision. If all three match, the app keeps the saved copy. Content tags can distinguish same-day edits but cannot establish their order, so the next successful refresh resolves those ties. This lets a new app release bring a closure to a phone that has no signal. A download with an older availability revision cannot replace the current copy. At the same availability revision, the server can restore earlier research or default weights to correct a bad release.
+
+## Mobile development
+
+The workspace uses separate lockfiles so the website and React Native can use their own compatible React versions. Install from the repository root with `pnpm install --frozen-lockfile --strict-peer-dependencies`. In deep Windows checkouts, follow that with `pnpm --filter @bank-and-bend/mobile install --frozen-lockfile --strict-peer-dependencies --config.node-linker=hoisted` before building Android. This shortens the paths that Gradle passes to Windows. The phone and tablet use the same Expo project in `mobile`.
+
+The app reassembles each spot before it calculates scores or filters results. Access audits, privacy reviews, and water quality records travel in the detail files to keep the summary download small.
+
+Explore and Stocking draw local pins while Google loads the map. Panning, zooming, and selecting a spot work on this surface even on a first launch in airplane mode. When Google finishes loading, the map uses the current position and zoom. If the connection drops after that, the app keeps the loaded map in place so any imagery the SDK still holds can stay visible.
+
+After changing Expo plugins, run `pnpm exec expo prebuild --platform android --no-install --no-clean` from `mobile` to update an existing Android project in place. The catalog plugin tells Gradle to rebuild the bundle when the generated catalog or shared TypeScript changes.
+
+Set `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY` in the private mobile build environment. Each key must be restricted to its platform, SDK, and [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md). Android also needs the signing certificate fingerprint. Rebuild the native app after changing keys. A development build without a key uses the local pins without imagery. Check map imagery with a configured build before release.
 
 ## Environment
 

@@ -1,0 +1,207 @@
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {WEIGHTS} from '../lib/model.ts';
+import assert from 'node:assert/strict';
+import {createCatalogFiles, sha256} from '../lib/catalog-files.ts';
+import {catalogShard} from '../lib/catalog.ts';
+import type {CatalogInput} from '../lib/catalog.ts';
+import {createCatalogCache} from '../mobile/src/catalog-cache.ts';
+
+const spot = JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8'))[0] as CatalogInput['spots'][number];
+const input = {spots: [spot], availabilityRecords: {}, availabilityRevision: 0, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-01'} as CatalogInput;
+const seed = createCatalogFiles(input);
+const changed = createCatalogFiles({...input, checkedAt: '2026-01-02'});
+const reply = (body: string, tag: string) => new Response(body, {status: 200, headers: {etag: `"${tag}"`}});
+const neverFetch: typeof fetch = async () => { throw new Error('offline'); };
+
+test('starts offline and rejects corrupt or incomplete saved files', async () => {
+ for (const saved of [{...seed, list: {...seed.list, body: 'bad'}}, {...seed, shards: []}]) {
+  const cache = await createCatalogCache({seed, saved, hash: sha256, fetch: neverFetch, save: async () => {}});
+  assert.equal(cache.snapshot.list.checkedAt, input.checkedAt);
+  assert.equal((await cache.refresh()).list.checkedAt, input.checkedAt);
+ }
+});
+
+test('chooses newer bundled data and handles 304 with a quoted conditional tag', async () => {
+ let header = '';
+ const cache = await createCatalogCache({seed: changed, saved: seed, hash: sha256, save: async () => {}, fetch: async (_url, init) => { header = (init?.headers as Record<string,string>)['If-None-Match']; return new Response(null, {status: 304}); }});
+ assert.equal(cache.snapshot.list.checkedAt, '2026-01-02');
+ await cache.refresh();
+ assert.equal(header, `"${changed.list.tag}"`);
+});
+
+test('updates changed list and only changed shard, saving once', async () => {
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'new'}]});
+ const paths: string[] = []; let saves = 0;
+ const cache = await createCatalogCache({seed, hash: sha256, save: async () => { saves++; }, fetch: async url => {
+  const path = String(url).split('/').at(-1)!; paths.push(path);
+  return path === 'list' ? reply(updated.list.body, updated.list.tag) : reply(updated.shards[Number(path)].body, updated.shards[Number(path)].tag);
+ }});
+ await cache.refresh();
+ assert.equal(cache.snapshot.spots[0].description, 'new');
+ assert.equal(paths.length, 2); assert.equal(saves, 1);
+});
+
+test('rejects wrong tags without saving', async () => {
+ let saves = 0;
+ const cache = await createCatalogCache({seed, hash: sha256, save: async () => { saves++; }, fetch: async () => reply(changed.list.body, seed.list.tag)});
+ await cache.refresh(); assert.equal(cache.snapshot.list.checkedAt, input.checkedAt); assert.equal(saves, 0);
+});
+
+test('uses a validated closure after a save failure and repairs storage on 304', async () => {
+ const closure = {active:false, reason:'Closed', checkedAt:'2026-01-02', sourceUrls:[], revision:1};
+ const remote = createCatalogFiles({...input, availabilityRecords:{[spot.id]:closure}, availabilityRevision:1});
+ let saves = 0, requests = 0, durable = seed;
+ const cache = await createCatalogCache({seed, saved:seed, hash:sha256, save:async files => {
+  if (++saves === 1) throw new Error('disk'); durable = files;
+ }, fetch:async () => ++requests === 1 ? reply(remote.list.body,remote.list.tag) : new Response(null,{status:304})});
+ await cache.refresh();
+ assert.equal(cache.status,'storage-error'); assert.ok(cache.lastError);
+ assert.equal(cache.snapshot.effectiveSpots[0].availability?.active,false);
+ assert.equal(durable.list.tag,seed.list.tag);
+ await cache.refresh();
+ assert.equal(cache.status,'unchanged'); assert.equal(durable.list.tag,remote.list.tag); assert.equal(saves,2);
+});
+
+test('uses verified data when opening storage failed', async () => {
+ const cache = await createCatalogCache({seed, hash:sha256, initialStorageError:new Error('open'), repair:true,
+  save:async () => {throw new Error('disk');}, fetch:async () => reply(changed.list.body,changed.list.tag)});
+ await cache.refresh(); assert.equal(cache.status,'storage-error'); assert.equal(cache.snapshot.list.checkedAt,'2026-01-02');
+});
+
+test('times out stalled response bodies and shares concurrent refreshes', async () => {
+ let calls = 0;
+ const cache = await createCatalogCache({seed, hash: sha256, timeoutMs: 20, save: async () => {}, fetch: async () => { calls++; return {status: 200, headers: new Headers({etag: `"${changed.list.tag}"`}), text: () => new Promise<string>(() => {})} as Response; }});
+ const first = cache.refresh(); const second = cache.refresh();
+ assert.equal(first, second);
+ await first; assert.equal(calls, 1); assert.equal(cache.snapshot.list.checkedAt, input.checkedAt);
+});
+
+test('rejects correctly tagged malformed list data', async () => {
+ for (const mutate of [
+  (list: any) => {list.version = 2;}, (list: any) => {list.spots = [];},
+  (list: any) => {list.weights.seclusion = 'bad';}, (list: any) => {delete list.spots[0].name;},
+  (list: any) => {list.spots[0].walk.description = null;},
+  (list: any) => {list.spots[0].currentStatus.summary = 1;},
+  (list: any) => {list.spots[0].visualVerification.sourceIds = [null];},
+  (list: any) => {list.spots[0].parking = {lat: 1};},
+  (list: any) => {list.spots[0].scheduledClosures = [null];},
+  (list: any) => {list.spots[0].scheduledClosures = [{from:'2026-02-30',through:'2026-03-01',checkedAt:'2026-01-01',reason:'closed',sourceIds:[] }];},
+  (list: any) => {list.spots[0].scheduledClosures = [{from:'2026-03-02',through:'2026-03-01',checkedAt:'2026-01-01',reason:'closed',sourceIds:[] }];},
+  (list: any) => {list.spots[0].description = 'Injected';},
+  (list: any) => {list.spots[0].accessAudit = {status:'supported'};},
+  (list: any) => {list.spots[0].stocking = {events: [null]};},
+  (list: any) => {list.availabilityRecords[spot.id] = {active: false};},
+ ]) {
+  const list = JSON.parse(seed.list.body); mutate(list); const body = JSON.stringify(list); const tag = sha256(body);
+  let saves = 0;
+  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {saves++;}, fetch: async () => reply(body, tag)});
+  await cache.refresh(); assert.equal(cache.status, 'refresh-error'); assert.equal(cache.snapshot.files.list.tag, seed.list.tag); assert.equal(saves, 0); assert.ok(cache.lastError);
+ }
+});
+
+test('retains the saved snapshot when a correctly tagged detail is malformed', async () => {
+ for (const mutate of [(entry:any) => {for (const key of Object.keys(entry)) if (key !== 'id') delete entry[key];}, (entry:any) => {entry.sources = [null];}, (entry:any) => {entry.privacyReview = {limitations: 'bad'};}]) {
+  const index = catalogShard(spot.id), part = JSON.parse(seed.shards[index].body);
+  mutate(part.entries[0]);
+  const partBody = JSON.stringify(part), partTag = sha256(partBody);
+  const list = JSON.parse(seed.list.body); list.detailTags[index] = partTag; list.checkedAt = '2026-01-02';
+  const listBody = JSON.stringify(list), listTag = sha256(listBody);
+  let saves = 0;
+  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {saves++;}, fetch: async url => String(url).endsWith('/list') ? reply(listBody,listTag) : reply(partBody,partTag)});
+  await cache.refresh();
+  assert.equal(cache.status,'refresh-error'); assert.equal(cache.snapshot.files.list.tag,seed.list.tag); assert.equal(saves,0);
+ }
+});
+
+test('does not start additional shard requests after timeout', async () => {
+ const changedFiles = createCatalogFiles({...input, spots: [{...spot, description: 'changed'}]});
+ let shardCalls = 0;
+ const cache = await createCatalogCache({seed, hash: sha256, concurrency: 1, timeoutMs: 20, save: async () => {}, fetch: async url => {
+  if (String(url).endsWith('/list')) return reply(changedFiles.list.body, changedFiles.list.tag);
+  shardCalls++; return new Promise<Response>(() => {});
+ }});
+ await cache.refresh(); assert.equal(cache.status, 'refresh-error'); assert.equal(shardCalls, 1);
+});
+
+test('selects complete snapshot by availability, research date, then weights', async () => {
+ const cases = [
+  [{availabilityRevision: 2, checkedAt: '2026-01-01', weightsRevision: 0}, {availabilityRevision: 1, checkedAt: '2026-01-02', weightsRevision: 5}, true],
+  [{availabilityRevision: 1, checkedAt: '2026-01-01', weightsRevision: 9}, {availabilityRevision: 2, checkedAt: '2026-01-02', weightsRevision: 0}, false],
+  [{availabilityRevision: 1, checkedAt: '2026-01-02', weightsRevision: 0}, {availabilityRevision: 1, checkedAt: '2026-01-01', weightsRevision: 9}, true],
+  [{availabilityRevision: 1, checkedAt: '2026-01-01', weightsRevision: 2}, {availabilityRevision: 1, checkedAt: '2026-01-01', weightsRevision: 1}, true],
+ ] as const;
+ for (const [bundleFields, savedFields, bundleWins] of cases) {
+  const bundle = createCatalogFiles({...input, ...bundleFields});
+  const saved = createCatalogFiles({...input, ...savedFields});
+  let conditional = '';
+  const cache = await createCatalogCache({seed: bundle, saved, hash: sha256, save: async () => {}, fetch: async (_url, init) => {conditional = (init?.headers as Record<string,string>)['If-None-Match']; return new Response(null, {status: 304});}});
+  const expected = bundleWins ? bundle : saved;
+  assert.equal(cache.snapshot.files.list.tag, expected.list.tag);
+  await cache.refresh(); assert.equal(conditional, `"${expected.list.tag}"`);
+ }
+});
+
+test('valid saved catalog survives a corrupt newer seed', async () => {
+ const corrupt = {...changed, shards: []};
+ const cache = await createCatalogCache({seed: corrupt, saved: seed, hash: sha256, fetch: neverFetch, save: async () => {}});
+ assert.equal(cache.snapshot.files.list.tag, seed.list.tag);
+});
+
+test('refresh blocks availability regression while allowing a static rollback', async () => {
+ const current = createCatalogFiles({...input, availabilityRevision: 3, checkedAt: '2026-03-01'});
+ for (const [revision, accepted] of [[2, false], [3, true], [4, true]] as const) {
+  const remote = createCatalogFiles({...input, availabilityRevision: revision, checkedAt: '2026-01-01'});
+  const cache = await createCatalogCache({seed: current, hash: sha256, fetch: async () => reply(remote.list.body, remote.list.tag), save: async () => {}});
+  await cache.refresh();
+  assert.equal(cache.snapshot.files.list.tag, accepted ? remote.list.tag : current.list.tag);
+  assert.equal(cache.status, accepted ? 'updated' : 'refresh-error');
+ }
+});
+
+
+test('refresh accepts strong and weak tags for list and changed detail', async () => {
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'new weak detail'}]});
+ for (const [listWeak, detailWeak] of [[false, false], [true, true], [true, false], [false, true]]) {
+  let saves = 0, detailRequests = 0;
+  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {saves++;}, fetch: async url => {
+   const path = String(url).split('/').at(-1)!;
+   const isList = path === 'list';
+   const file = isList ? updated.list : updated.shards[Number(path)];
+   if (!isList) detailRequests++;
+   return new Response(file.body, {headers: {etag: `${(isList ? listWeak : detailWeak) ? 'W/' : ''}"${file.tag}"`}});
+  }});
+  await cache.refresh();
+  assert.equal(cache.status, 'updated');
+  assert.equal(cache.snapshot.spots[0].description, 'new weak detail');
+  assert.equal(detailRequests, 1); assert.equal(saves, 1);
+ }
+});
+
+test('refresh rejects malformed, mismatched, and tampered weak tags without saving', async () => {
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'new weak detail'}]});
+ const malformed = [null, '', 'w/"' + 'a'.repeat(64) + '"', 'W/"' + 'A'.repeat(64) + '"', 'W/"' + 'a'.repeat(63) + '"', 'W/"' + 'a'.repeat(64) + '", "' + 'b'.repeat(64) + '"'];
+ for (const target of ['list', 'detail'] as const) {
+  for (const invalid of [...malformed, 'mismatch', 'tamper', 'other-body']) {
+   if (target === 'list' && invalid === 'other-body') continue;
+   let saves = 0;
+   const cache = await createCatalogCache({seed, hash: sha256, save: async () => {saves++;}, fetch: async url => {
+    const path = String(url).split('/').at(-1)!;
+    const isTarget = (path === 'list') === (target === 'list');
+    const file = path === 'list' ? updated.list : updated.shards[Number(path)];
+    let value: string | null = `W/"${file.tag}"`;
+    let body = file.body;
+    if (isTarget) {
+     if (invalid === 'mismatch') value = `W/"${'0'.repeat(64)}"`;
+     else if (invalid === 'tamper') body += ' ';
+     else if (invalid === 'other-body') { body += ' '; value = `W/"${sha256(body)}"`; }
+     else value = invalid;
+    }
+    return new Response(body, {headers: value === null ? {} : {etag: value}});
+   }});
+   await cache.refresh();
+   assert.equal(cache.status, 'refresh-error', `${target}: ${invalid}`);
+   assert.equal(cache.snapshot.files.list.tag, seed.list.tag); assert.equal(saves, 0);
+  }
+ }
+});

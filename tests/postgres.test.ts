@@ -12,6 +12,14 @@ import {WEIGHTS,clearedFilters} from '../lib/model.ts';
 import {safeReturnPath} from '../lib/auth/return-path.ts';
 import {createAccountProfileStore} from '../lib/account-profile.ts';
 
+import {publicSpot} from '../lib/public-research.ts';
+import type {Spot} from '../lib/model.ts';
+import {createCatalogVersions} from '../lib/catalog-server.ts';
+import {catalogResponse} from '../lib/catalog-http.ts';
+import {sha256} from '../lib/catalog-files.ts';
+import {liveSeed} from '../scripts/build-mobile-seed.ts';
+import {createCatalogCache} from '../mobile/src/catalog-cache.ts';
+
 async function database(){
  const pg=new PGlite();
  await pg.exec('CREATE ROLE anon; CREATE ROLE authenticated;');
@@ -28,6 +36,32 @@ async function database(){
  const db:Database={prepare(sql){return new Query(sql);},async batch(statements){return pg.transaction(async tx=>{const results:DatabaseResult[]=[];for(const s of statements){const q=s as Query;if(rejectAudit&&q.sql.startsWith('INSERT INTO availability_audit'))throw new Error('Audit unavailable');const r=await tx.query<Record<string,unknown>>(q.sql,q.values);results.push({results:r.rows,meta:{changes:r.affectedRows??0},success:true});}return results;});}};
  return {db,pg,rejectAudit(){rejectAudit=true;}};
 }
+test('mobile refresh receives live database availability through the catalog handler',async()=>{
+ const {db,pg}=await database();
+ try{
+  const spot=publicSpot((JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[])[0]);
+  const versions=createCatalogVersions([spot],()=>db,'owner');
+  const paths:string[]=[],statuses:number[]=[];
+  const fetcher:typeof fetch=async(input,init)=>{
+   const request=new Request(input,init),parts=new URL(request.url).pathname.split('/');
+   const file=parts.at(-1)!;paths.push(file);
+   const response=await catalogResponse(request,parts.at(-2)!,file,versions);
+   statuses.push(response.status);return response;
+  };
+  const seed=await liveSeed(fetcher);
+  let saved=0;
+  const cache=await createCatalogCache({seed,hash:sha256,fetch:fetcher,save:async()=>{saved++;}});
+  await db.prepare('INSERT INTO personal_records VALUES($1,$2,$3,1,$4)').bind('private-owner',spot.id,JSON.stringify({notes:'private-note'}),'2026-11-02').run();
+  await createAvailabilityStore(db,'owner').save('owner',spot.id,{active:false,reason:'The access road is closed.',checkedAt:'2026-11-02',nextReviewAt:'2026-11-09',sourceUrls:['https://example.gov/park']},0);
+  paths.length=0;statuses.length=0;
+  const updated=await cache.refresh();
+  assert.equal(cache.status,'updated');assert.deepEqual(paths,['list']);assert.deepEqual(statuses,[200]);
+  assert.equal(updated.list.availabilityRecords[spot.id].active,false);
+  assert.equal(saved,1);assert.ok(!JSON.stringify(updated.files).includes('private-note'));assert.ok(!JSON.stringify(updated.files).includes('private-owner'));
+  paths.length=0;statuses.length=0;
+  await cache.refresh();assert.equal(cache.status,'unchanged');assert.deepEqual(paths,['list']);assert.deepEqual(statuses,[304]);assert.equal(saved,1);
+ }finally{await pg.close();}
+});
 test('PostgreSQL favorites preserve comments and visits and isolate accounts',async()=>{
  const {db,pg}=await database();
  try{
@@ -108,6 +142,60 @@ test('PostgreSQL availability writes retain audit history and roll back together
  const result=await store.get();assert.equal(result.revision,2);assert.equal(result.records.lake.revision,2);assert.equal(result.records.lake.inactiveFrom,undefined);
  const audits=await db.prepare('SELECT revision,actor_id FROM availability_audit ORDER BY id').all<{revision:number;actor_id:string}>();assert.deepEqual(audits.results,[{revision:1,actor_id:'owner'},{revision:2,actor_id:'owner'}]);
  rejectAudit();await assert.rejects(store.save('owner','lake',closed,2),/Audit/);assert.deepEqual(await store.get(),result);
+ }finally{await pg.close();}
+});
+test('PostgreSQL availability reads records and audit revision in one statement',async()=>{
+ const {db,pg}=await database();
+ const previousName=process.env.RESEARCH_PRIVATE_NAME;
+ let prepared=0,batches=0;
+ const counted:Database={prepare(sql){prepared++;return db.prepare(sql);},batch(statements){batches++;return db.batch(statements);}};
+ const store=createAvailabilityStore(counted,'owner');
+ const read=async()=>{prepared=0;batches=0;const result=await store.get();assert.equal(prepared,1);assert.equal(batches,0);return result;};
+ try{
+  process.env.RESEARCH_PRIVATE_NAME='Example Person';
+  assert.deepEqual(await read(),{records:{},revision:0});
+  const closed={active:false,reason:'Example Person found the road closed.',checkedAt:'2026-11-02',nextReviewAt:'2026-11-09',sourceUrls:['https://example.gov/park']};
+  await store.save('owner','lake',closed,0);
+  await store.save('owner','lake',closed,1);
+  await store.save('owner','river',closed,0);
+  const populated=await read();
+  assert.equal(populated.revision,3);
+  assert.equal(populated.records.lake.revision,2);
+  assert.equal(populated.records.river.revision,1);
+  assert.equal(populated.records.lake.reason,'an angler found the road closed.');
+  await db.prepare('DELETE FROM availability_overrides').run();
+  assert.deepEqual(await read(),{records:{},revision:3});
+ }finally{
+  if(previousName===undefined)delete process.env.RESEARCH_PRIVATE_NAME;else process.env.RESEARCH_PRIVATE_NAME=previousName;
+  await pg.close();
+ }
+});
+test('catalog availability revision advances when audit IDs commit out of order',async()=>{
+ const {db,pg}=await database();
+ let prepared=0;
+ const counted:Database={prepare(sql){prepared++;return db.prepare(sql);},batch(statements){return db.batch(statements);}};
+ const store=createAvailabilityStore(counted,'owner');
+ const read=async(mode:'website'|'catalog')=>{prepared=0;const result=await store.get(mode);assert.equal(prepared,1);return result;};
+ try{
+  assert.deepEqual(await read('catalog'),{records:{},revision:0});
+  const payload=JSON.stringify({active:false,reason:'The access road is closed.',checkedAt:'2026-11-02',nextReviewAt:'2026-11-09',sourceUrls:['https://example.gov/park']});
+  const commit=async(id:number,spot:string)=>pg.transaction(async tx=>{
+   await tx.query('INSERT INTO availability_overrides(spot_id,payload,revision,updated_at,updated_by,change_id) VALUES($1,$2,1,$3,$4,$5)',[spot,payload,'2026-11-02','owner',spot]);
+   await tx.query('INSERT INTO availability_audit(id,spot_id,payload,revision,actor_id,changed_at,change_id) VALUES($1,$2,$3,1,$4,$5,$6)',[id,spot,payload,'owner','2026-11-02',spot]);
+  });
+  await commit(2,'lake');
+  assert.equal((await read('catalog')).revision,1);
+  assert.equal((await store.get()).revision,2);
+  const list=await createCatalogVersions([],()=>db,'owner').get('v1')!.list();
+  assert.equal(JSON.parse(list.body).availabilityRevision,1);
+  await commit(1,'river');
+  const catalog=await read('catalog');
+  assert.equal(catalog.revision,2);
+  assert.equal(catalog.records.lake.revision,1);
+  assert.equal(catalog.records.river.revision,1);
+  assert.equal((await store.get()).revision,2);
+  await db.prepare('DELETE FROM availability_overrides').run();
+  assert.deepEqual(await read('catalog'),{records:{},revision:2});
  }finally{await pg.close();}
 });
 test('new tables deny direct public reads unless the server role is used',async()=>{

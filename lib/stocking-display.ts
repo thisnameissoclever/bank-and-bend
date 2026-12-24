@@ -224,8 +224,8 @@ function groups(events:StockingEvent[]):StockingEvent[][]{
 const total=(group:StockingEvent[])=>group.reduce((sum,event)=>sum+(event.quantity??0),0);
 const separateOffices=(group:StockingEvent[])=>new Set(group.map(office)).size>1&&group.some(event=>MAY_OVERLAP.test(event.notes??''));
 /** Keep office labels when filters hide some of the overlapping lists. */
-export function stockingOfficeRows(group:StockingEvent[],window:StockingEvent[],state?:string):StockingDisplayRow[]|null{
- if(!separateOffices(window))return null;
+export function stockingOfficeRows(group:StockingEvent[],windowEvents:StockingEvent[],state?:string):StockingDisplayRow[]|null{
+ if(!separateOffices(windowEvents))return null;
  const offices=new Map<string,StockingEvent[]>();
  for(const event of group)offices.set(office(event),[...(offices.get(office(event))??[]),event]);
  return [...offices.entries()].sort((a,b)=>total(b[1])-total(a[1])).flatMap(([name,events])=>rows(events,stockingOfficeLabel(name,state)));
@@ -234,17 +234,17 @@ export function stockingOfficeRows(group:StockingEvent[],window:StockingEvent[],
  * A window's rows. When separate office lists share the window and a stored note says the combined quantity is unknown or the entries may overlap,
  * each office's rows carry the office name and are never summed with another office's.
  */
-function base(group:StockingEvent[],today:string,withYear:boolean,state?:string,window:StockingEvent[]=group):WindowBase{
+function base(group:StockingEvent[],today:string,withYear:boolean,state?:string,windowEvents:StockingEvent[]=group):WindowBase{
  return {dateText:stockingDateText(group[0],today,withYear),start:group[0].date,end:eventEnd(group[0]),
-  rows:stockingOfficeRows(group,window,state)??rows(group)};
+  rows:stockingOfficeRows(group,windowEvents,state)??rows(group)};
 }
 /** One delivery window as the panel shows it. The Stocking list and map use it too, so their dates, ages and rows match. */
 export function stockingDelivery(group:StockingEvent[],today:string,assumed:boolean,state?:string,allEvents:StockingEvent[]=group):StockingDisplayDelivery{
- const window=base(group,today,true,state,allEvents);
+ const deliveryWindow=base(group,today,true,state,allEvents);
  // A window given only as months reads its age in months. An assumed delivery dates from the window's last month.
- const ageText=stockingMonthWindow(group[0])?stockingMonthAgeText(assumed?window.end:window.start,window.end,today)
-  :assumed?stockingAgeText(window.end,today):stockingAgeRangeText(window.start,window.end,today);
- return {...window,assumed,ageText};
+ const ageText=stockingMonthWindow(group[0])?stockingMonthAgeText(assumed?deliveryWindow.end:deliveryWindow.start,deliveryWindow.end,today)
+  :assumed?stockingAgeText(deliveryWindow.end,today):stockingAgeRangeText(deliveryWindow.start,deliveryWindow.end,today);
+ return {...deliveryWindow,assumed,ageText};
 }
 
 /** A confirmed delivery of the same species inside a passed plan's window covers that plan. A running window is never covered: it stays in Next planned. */
@@ -428,15 +428,15 @@ export function stockingDisplay(review:StockingReview,today:string,context:Stock
  const planSource=context.planSource??review.events.some(event=>event.status==='scheduled');
  let planned:StockingDisplay['planned']=review.status==='discontinued'?null:planSource?'none-announced':'no-schedule';
  if(upcoming[0]&&review.status!=='discontinued'){
-  const sample=upcoming[0][0], window=base(upcoming[0],today,true,state);
-  planned={...window,dateText:stockingPlanDateText(sample,today),inProgress:window.start<=today};
+  const sample=upcoming[0][0], deliveryWindow=base(upcoming[0],today,true,state);
+  planned={...deliveryWindow,dateText:stockingPlanDateText(sample,today),inProgress:deliveryWindow.start<=today};
  }
  return {
   heading,cards:true,lastCatchable,youngLine,planned,otherDeliveries,otherLabel:typeof lastCatchable==='object'&&lastCatchable||youngLine?OTHER_DELIVERIES_LABEL:PAST_DELIVERIES_LABEL,
   laterPlans:review.status==='discontinued'?[]:upcoming.slice(1).map(group=>{
    // Two plans can overlap, so a later plan may also have started.
-   const window=base(group,today,true,state), inProgress=window.start<=today;
-   return inProgress?{...window,dateText:stockingPlanDateText(group[0],today),inProgress}:{...base(group,today,false,state),inProgress};
+   const deliveryWindow=base(group,today,true,state), inProgress=deliveryWindow.start<=today;
+   return inProgress?{...deliveryWindow,dateText:stockingPlanDateText(group[0],today),inProgress}:{...base(group,today,false,state),inProgress};
   }),
  };
 }
