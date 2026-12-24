@@ -54,6 +54,12 @@ The map gets the verified Auth ID in the `X-Confirmed-Account` response header f
 
 Each signed-in change has a separate entry in browser storage. A successful save removes only the entries it included. Other tabs can recover unsent changes after a reload. Confirmed account deletion clears that account’s unsent changes on this browser.
 
+The browser uses Web Locks to serialize preference saves for the same account. Where that API is unavailable, it fetches the version of the saved settings before reading the queue. The server accepts the write only if that version still matches. A conflict leaves the edits queued for another attempt. Each top-level preference is one choice, so changing the filters saves the complete filter set, including cleared values.
+
+The [[favorite prompt]](adr/0017-website-favorite-sign-in.md) remembers the selected spot in the initiating browser. The guest has 30 minutes to start signing in. Once an email confirmation or provider redirect is underway, the browser keeps the request for up to 24 hours. Password sign-in verifies the returned account. A redirect must match the verifier for the original sign-in attempt. A link opened in a different browser cannot resume that save.
+
+The first verified account claims older device favorites. Automatic transfers send the journal revision they read and leave other journal fields intact. Repeating an already saved favorite leaves its revision unchanged.
+
 Older unsent preferences had no owner. The browser recovers those settings on the device and leaves them out of account uploads. Changes made before the map can verify an account stay visible in that tab after reconnection. Editing the same setting while signed in replaces the temporary choice and saves the new value to that account.
 
 When saving a journal entry, favorite, preference, or username, the server takes a shared lock on the Auth user and verifies the migration link inside the same transaction. Deletion takes an exclusive lock on that row first. This lets an earlier save finish before deletion reads the records, and prevents a later save from recreating them.

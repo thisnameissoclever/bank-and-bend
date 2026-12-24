@@ -8,6 +8,10 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Match a pending favorite to the sign-in that started it
+
+Two tabs can start sign-in before the first request finishes. Reading a shared verifier cookie afterward can pair the first tab’s favorite with the second tab’s account. Capture the verifier digest as the sign-in library writes its cookie in the initiating tab. Test overlapping sign-ins and check that only the matching successful callback resumes the save.
+
 ## Test unsent filters in two tabs
 
 Two tabs for the same account shared one saved copy of their unsent changes. A successful save in one tab could erase a failed change from the other. Keep each change until the server accepts it. Test with two tabs offline, change a different setting in each, reload, and verify that both choices reach the account after reconnection. Confirm that deleting the account clears its unsent changes without affecting another account on the same browser.

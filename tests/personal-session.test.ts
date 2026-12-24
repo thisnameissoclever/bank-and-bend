@@ -165,3 +165,27 @@ test('inaccessible Web Locks falls back without throwing', () => {
  const blocked={get locks():LockManager {throw new Error('denied')}};
  assert.equal(preferenceLocks(blocked),undefined);
 });
+
+test('a stale failed acknowledgment preserves entries added during another send', async () => {
+ const store=storage(), a=new PreferenceOutbox(store,'A'), b=new PreferenceOutbox(store,'A');
+ let rejectStale!:()=>void, started!:()=>void;
+ const waiting=new Promise<void>(resolve=>{rejectStale=resolve}), posting=new Promise<void>(resolve=>{started=resolve});
+ a.add({sort:'name'});
+ const stale=a.flush(async()=>{started();await waiting;throw new Error('conflict')});
+ await posting;b.add({mapLayer:'satellite'});
+ await b.flush(async()=>{});a.add({sort:'drive'});
+ rejectStale();await assert.rejects(stale,/conflict/);
+ assert.deepEqual(a.patch(),{sort:'drive'});
+});
+
+test('a flush reads the queue after a delayed version snapshot', async () => {
+ const store=storage(), slow=new PreferenceOutbox(store,'A'), fast=new PreferenceOutbox(store,'A');
+ let release!:()=>void;
+ const snapshot=new Promise<void>(resolve=>{release=resolve});
+ slow.add({sort:'name'});
+ let sent=false;
+ const delayed=(async()=>{await snapshot;await slow.flush(async()=>{sent=true})})();
+ await fast.flush(async()=>{});
+ release();await delayed;
+ assert.equal(sent,false);
+});

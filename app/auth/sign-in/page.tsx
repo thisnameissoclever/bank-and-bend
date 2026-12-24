@@ -1,10 +1,9 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { captureConfirmedSession, clearCapturedSession, updateCapturedPassword } from '../../../lib/auth/captured-session';
-import { getBrowserAuth } from '../../../lib/auth/client';
+import { getBrowserAuth, observeFavoriteVerifier } from '../../../lib/auth/client';
 import { clearDeletedAccountPending, signalAccountDeleted, personalStorage } from '../../../lib/personal-session';
 import { safeReturnPath } from '../../../lib/auth/return-path';
-import { authConfiguration } from '../../../lib/auth/configuration';
 import { clearFavoriteIntentForOwner, confirmFavoritePassword, discardFavoriteIntent, discardPendingFavoriteIntent, enterFavoriteSignIn, favoriteDestination, prepareFavoriteCallback } from '../../../lib/favorite-intent';
 import { clearFavoriteMigration } from '../../../lib/favorites';
 import './signin.css';
@@ -109,11 +108,13 @@ export default function SignIn() {
         setMessage('');
         remember();
         try {
-            const { data, error } = await getBrowserAuth().auth.signInWithOAuth({ provider, options: { redirectTo: new URL('/auth/callback', window.location.origin).href, skipBrowserRedirect: !!favoriteEntry.current } });
+            const operation=()=>getBrowserAuth().auth.signInWithOAuth({ provider, options: { redirectTo: new URL('/auth/callback', window.location.origin).href, skipBrowserRedirect: !!favoriteEntry.current } });
+            const observed=favoriteEntry.current ? await observeFavoriteVerifier(operation) : {result:await operation(),digest:null};
+            const { data, error } = observed.result;
             if (error)
                 throw error;
             if (favoriteEntry.current) {
-                await prepareFavoriteCallback(favoriteEntry.current, authConfiguration().url);
+                await prepareFavoriteCallback(favoriteEntry.current, observed.digest);
                 if (!data.url) throw new Error('Sign-in unavailable');
                 window.location.assign(data.url);
             }
@@ -147,7 +148,9 @@ export default function SignIn() {
             }
             if (view === 'signup') {
                 remember();
-                const { data, error } = await auth.signUp({ email, password, options: { emailRedirectTo: new URL('/auth/callback', window.location.origin).href } });
+                const operation=()=>auth.signUp({ email, password, options: { emailRedirectTo: new URL('/auth/callback', window.location.origin).href } });
+                const observed=favoriteEntry.current ? await observeFavoriteVerifier(operation) : {result:await operation(),digest:null};
+                const { data, error } = observed.result;
                 if (error)
                     throw error;
                 if (data.session) {
@@ -160,7 +163,7 @@ export default function SignIn() {
                     window.location.assign(favoriteDestination(favoriteEntry.current) ?? returnTo());
                     return;
                 }
-                if (favoriteEntry.current) await prepareFavoriteCallback(favoriteEntry.current, authConfiguration().url);
+                if (favoriteEntry.current) await prepareFavoriteCallback(favoriteEntry.current, observed.digest);
                 setPassword('');
                 setNotice('If you can sign up with that email address, you’ll receive a confirmation link.');
                 setView('check');

@@ -31,6 +31,12 @@ export function refreshJournalDraft(draft:JournalRecord, previous:JournalRecord,
 }
 
 
+/** Keep a pending choice when a concurrent journal edit prevents the favorite save. */
+export async function attemptFavoriteMigration(current:JournalRecord|undefined,save:()=>Promise<JournalRecord>):Promise<{record:JournalRecord;saved:boolean}> {
+ const record=current?.favorite?current:await save();
+ return {record,saved:record.favorite};
+}
+
 export const FAVORITE_MIGRATION_KEY = 'bank-bend-favorite-migration-v1';
 type Migration = {owner:string; pending:string[]};
 type FavoriteStorage = Pick<Storage,'getItem'|'setItem'|'removeItem'>;

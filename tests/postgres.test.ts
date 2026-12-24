@@ -6,7 +6,7 @@ import type {Database,Statement,DatabaseResult} from '../lib/database.ts';
 import {saveFavorite} from '../lib/favorite-store.ts';
 import {createScoringStore} from '../lib/scoring-settings.ts';
 import {createAvailabilityStore} from '../lib/availability-store.ts';
-import {preferenceWriteSql} from '../lib/preference-storage.ts';
+import {guardedPreferenceWriteSql,preferenceWriteSql} from '../lib/preference-storage.ts';
 import {RETIRE_SPECIES_PREFERENCES} from '../lib/retired-score-storage.ts';
 import {WEIGHTS,clearedFilters} from '../lib/model.ts';
 import {safeReturnPath} from '../lib/auth/return-path.ts';
@@ -53,11 +53,27 @@ test('PostgreSQL favorites preserve comments and visits and isolate accounts',as
 });
 test('PostgreSQL preference patches replace nested filters and retain other settings',async()=>{
  const {db,pg}=await database();try{
- const write=(user:string,patch:object)=>db.prepare(preferenceWriteSql(Object.keys(patch))).bind(user,JSON.stringify(patch),'2026-11-02').run();
+ const write=(user:string,patch:object)=>db.prepare(preferenceWriteSql(Object.keys(patch))).bind(user,JSON.stringify(patch)).run();
  await write('owner',{filters:{...clearedFilters(),query:'lake',minScores:{seclusion:9}},sort:'drive',mapLayer:'satellite'});
  await write('owner',{filters:clearedFilters()});await write('other',{sort:'name'});
  const row=await db.prepare('SELECT payload FROM preferences WHERE user_id=$1').bind('owner').first<{payload:string}>();
  assert.deepEqual(JSON.parse(row!.payload),{filters:clearedFilters(),sort:'drive',mapLayer:'satellite'});
+ }finally{await pg.close();}
+});
+test('PostgreSQL guarded preference writes reject stale snapshots',async()=>{
+ const {db,pg}=await database();try{
+ const read=()=>db.prepare('SELECT payload,updated_at FROM preferences WHERE user_id=$1').bind('owner').first<{payload:string;updated_at:string}>();
+ const guarded=(patch:object,version:string|null)=>{const statement=db.prepare(guardedPreferenceWriteSql(version));return (version===null?statement.bind('owner',JSON.stringify(patch)):statement.bind('owner',JSON.stringify(patch),version)).run()};
+ assert.equal(await read(),null);
+ assert.equal((await guarded({sort:'name'},null)).meta.changes,1);
+ const original=(await read())!.updated_at;
+ assert.equal((await guarded({mapLayer:'satellite'},original)).meta.changes,1);
+ const newer=await read();assert.notEqual(newer!.updated_at,original);
+ assert.equal((await guarded({sort:'drive'},original)).meta.changes,0);
+ assert.equal((await guarded({sort:'drive'},null)).meta.changes,0);
+ assert.deepEqual(JSON.parse((await read())!.payload),{sort:'name',mapLayer:'satellite'});
+ assert.equal((await guarded({sort:'drive'},newer!.updated_at)).meta.changes,1);
+ assert.notEqual((await read())!.updated_at,newer!.updated_at);
  }finally{await pg.close();}
 });
 test('PostgreSQL retired preference keys are removed without changing other choices',async()=>{

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {saveFavorite} from '../lib/favorite-store.ts';
-import {applyDeviceFavorites,readDeviceFavorites,refreshJournalDraft,claimFavoriteMigration,finishFavoriteMigration,clearFavoriteMigration,DEVICE_FAVORITES_KEY,FAVORITE_MIGRATION_KEY} from '../lib/favorites.ts';
+import {attemptFavoriteMigration,applyDeviceFavorites,readDeviceFavorites,refreshJournalDraft,claimFavoriteMigration,finishFavoriteMigration,clearFavoriteMigration,DEVICE_FAVORITES_KEY,FAVORITE_MIGRATION_KEY} from '../lib/favorites.ts';
 import type {JournalRecord,Spot} from '../lib/model.ts';
 
 const record:JournalRecord={visited:true,rating:9,notes:'Quiet bank. No bites.',lastVisited:'2026-10-25',favorite:false,revision:3};
@@ -70,4 +70,28 @@ test('a failed claim keeps unowned favorites and an unavailable lock fails close
  assert.ok(storage.getItem(DEVICE_FAVORITES_KEY));
  await assert.rejects(claimFavoriteMigration(storage,'owner-a',[spot]));
  assert.ok(storage.getItem(DEVICE_FAVORITES_KEY));
+});
+
+
+test('a journal revision conflict keeps the pending favorite; an explicit local removal clears it',async()=>{
+ const storage=memoryStorage({[DEVICE_FAVORITES_KEY]:JSON.stringify({river:true})});
+ assert.deepEqual(await claimFavoriteMigration(storage,'owner-a',[spot],locks),['river']);
+ const changedJournal={...record,notes:'Edited on another device',revision:4};
+ const conflict=await attemptFavoriteMigration(record,async()=>changedJournal);
+ assert.equal(conflict.saved,false);
+ assert.equal(conflict.record.notes,'Edited on another device');
+ assert.deepEqual(await claimFavoriteMigration(storage,'owner-a',[spot],locks),['river']);
+ const retried=await attemptFavoriteMigration(conflict.record,async()=>({...changedJournal,favorite:true,revision:5}));
+ assert.equal(retried.saved,true);
+ await finishFavoriteMigration(storage,'owner-a','river',locks);
+ assert.deepEqual(await claimFavoriteMigration(storage,'owner-a',[spot],locks),[]);
+
+ const second=memoryStorage({[DEVICE_FAVORITES_KEY]:JSON.stringify({river:true})});
+ await claimFavoriteMigration(second,'owner-a',[spot],locks);
+ await finishFavoriteMigration(second,'owner-a','river',locks);
+ assert.deepEqual(await claimFavoriteMigration(second,'owner-a',[spot],locks),[]);
+ let calls=0;
+ const alreadySaved=await attemptFavoriteMigration({...record,favorite:true},async()=>{calls++;return record});
+ assert.equal(alreadySaved.saved,true);
+ assert.equal(calls,0);
 });

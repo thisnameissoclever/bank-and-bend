@@ -14,7 +14,7 @@ import useScoringSettings from './useScoringSettings';
 import ScoringSettingsPanel from './ScoringSettingsPanel';
 import {SCORE_DEFINITIONS} from '../lib/score-definitions';
 import WaterQualityDetails,{WaterQualityBadge} from './WaterQualityDetails';
-import {claimFavoriteMigration,finishFavoriteMigration,refreshJournalDraft} from '../lib/favorites';
+import {attemptFavoriteMigration,claimFavoriteMigration,finishFavoriteMigration,refreshJournalDraft} from '../lib/favorites';
 import AvailabilityPanel from './AvailabilityPanel';
 import {appendComment,NOTES_LIMIT} from '../lib/comments';
 import {MAX_DRIVE_MINUTES,Spot,Journal,JournalRecord,Filters,ScoreKey,DEFAULT_FILTERS,clearedFilters,activeFilterCount,SCORE_LABELS,SPECIES,WEIGHTS,SCORE_GUIDE,CORPUS_DATE,overall,fitAssessment,scoresFor,color,scoreInk,recordFor,statesFishingLicense,filterSpots,sortSpots,navigationFor,visuallyInspected,missingPinReason,accessIsSupported,mapsArea,isStale,normalizeFilters,WATER_TYPES,WATER_SPEEDS,VISIT_STATES,PIN_LEVELS,AVAILABILITY_STATES,Availability,availabilityFor,editableAvailabilityFor,ScoreWeights,normalizeSavedWeights,WEIGHTS_REVISION,weightShare,effectiveWeightShare,formatScore,normalizeSort} from '../lib/model';
@@ -71,7 +71,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  const restoredInspection=useRef<InspectionCheckpoint|null>(null);
  useLayoutEffect(()=>{const update=()=>{const canvas=document.querySelector<HTMLElement>('.map-canvas');if(canvas)settleMarkers(canvas)};update();const list=document.querySelector<HTMLElement>('.sidebar');if(!list)return;const observer=new ResizeObserver(update);observer.observe(list);return()=>observer.disconnect()},[sidebar]);
  const [favoriteBusy,setFavoriteBusy]=useState<string[]>([]),[favoriteNotice,setFavoriteNotice]=useState(''),[favoriteError,setFavoriteError]=useState(false),[personalRefreshing,setPersonalRefreshing]=useState(true);
- const favoriteWrites=useRef(new Set<string>()),journalEpoch=useRef(0),refreshing=useRef(false);
+ const favoriteWrites=useRef(new Set<string>()),favoriteSyncPending=useRef(false),journalEpoch=useRef(0),refreshing=useRef(false);
  const [favoritePrompt,setFavoritePrompt]=useState<Spot|null>(null),favoritePromptOpener=useRef<HTMLElement|null>(null);
  const selected=spots.find(s=>s.id===selectedId)??null;
  useDialogFocus(detailsRef,!!selected&&!detailHidden&&detailMode!=='panel'&&!displaySettingsOpen&&!shareUrl&&!settingsOpen&&!researchOpen&&!favoritePrompt,()=>closeDetails());
@@ -152,13 +152,13 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
      if(invalidSession.current||account.current!==owner)return;
      const validIntent=intent&&spots.some(spot=>spot.id===intent)?intent:null;
      const pending=[...new Set([...legacy,...(validIntent?[validIntent]:[])])];
-     for(const id of pending){if(current.records[id])records[id]=current.records[id];else delete records[id]}
-     }
      for(const id of pending){
       if(signal.aborted)throw new Error('Favorite sync timed out.');
       if(favoriteWrites.current.has(id))continue;
-      if(!records[id]?.favorite)records[id]=await requestFavorite(id,true,signal,records[id]?.revision??0);
+      const result=await attemptFavoriteMigration(records[id],()=>requestFavorite(id,true,signal,records[id]?.revision??0));
       if(invalidSession.current||account.current!==owner)return;
+      records[id]=result.record;
+      if(!result.saved){favoriteSyncFailed=true;continue}
       if(legacy.includes(id))await finishFavoriteMigration(localStorage,owner,id,locks,database);
       if(invalidSession.current||account.current!==owner)return;
       if(validIntent===id)finishFavoriteIntent(owner,id);
@@ -167,6 +167,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
    }catch{favoriteSyncFailed=true}
    if(invalidSession.current||account.current!==owner)return;
    if(journalEpoch.current===epoch)setJournal(records);
+   favoriteSyncPending.current=favoriteSyncFailed;
    setSync(favoriteSyncFailed?'Device only':'Synced');
    setSyncError(favoriteSyncFailed?'Favorites could not sync. Please retry.':'');
    if(Object.keys(outbox.current?.patch()??{}).length)void flush();
@@ -226,7 +227,9 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  async function flush(){
   if(invalidSession.current||!authenticated.current||!account.current||saving.current||!outbox.current)return;
   const owner=account.current, queue=outbox.current;saving.current=true;setSync('Saving');
-  try{await queue.flush(async patch=>{if(invalidSession.current||account.current!==owner)throw new Error('Account changed. Reloading.');const r=await postPersonal(owner,{kind:'preferences',patch},checkWrite,true);if(!r.ok)throw new Error('Filters are saved on this device. Cloud sync needs a retry.')},preferenceLocks(navigator));if(mounted.current){setSync('Synced');setSyncError('')}}
+  try{const locks=preferenceLocks(navigator);let version:string|null|undefined;
+   if(!locks){const snapshot=await fetch('/api/me',{cache:'no-store'});checkWrite(snapshot,owner);if(!snapshot.ok)throw new Error('Filters are saved on this device. Cloud sync needs a retry.');if(snapshot.headers.get('X-Confirmed-Account')!==owner){invalidateSession();throw new Error('Account changed. Reloading.')}const data=await snapshot.json() as {preferenceVersion?:unknown};checkWrite(snapshot,owner);if(data.preferenceVersion!==null&&(typeof data.preferenceVersion!=='string'||!data.preferenceVersion))throw new Error('Filters are saved on this device. Cloud sync needs a retry.');version=data.preferenceVersion as string|null;}
+   await queue.flush(async patch=>{if(invalidSession.current||account.current!==owner)throw new Error('Account changed. Reloading.');const r=await postPersonal(owner,{kind:'preferences',patch,...(!locks?{expectedPreferenceVersion:version}:{})},checkWrite,true);if(!r.ok)throw new Error('Filters are saved on this device. Cloud sync needs a retry.')},locks);if(mounted.current){setSync(favoriteSyncPending.current?'Device only':'Synced');setSyncError(favoriteSyncPending.current?'Favorites could not sync. Please retry.':'')}}
   catch(e){if(mounted.current&&!invalidSession.current){setSync('Device only');setSyncError(preferenceSyncError(queue,e))}}
   finally{saving.current=false;if(Object.keys(queue.patch()).length&&mounted.current&&!invalidSession.current&&authenticated.current&&account.current===owner){timer.current=setTimeout(()=>void flush(),1000)}}
  }
@@ -251,7 +254,7 @@ export default function FishingFinder({spots:seedSpots,directions}:{spots:Spot[]
  function select(id:string){const url=new URL(window.location.href);const hash=new URLSearchParams(url.hash.slice(1));hash.set('spot',id);url.hash=hash.toString();window.history.replaceState(inspectionHistory(window.history.state,location.href,url.href,inspected,id),'',url);if(window.innerWidth<=760)setSidebar(false);setDetailHidden(false);setSelectedId(id);setTab('overview');setFilterOpen(false)}
  function mapAction(type:string){setAction(a=>({type,nonce:a.nonce+1}))}
  useEffect(()=>{function key(e:KeyboardEvent){if(e.key==='Escape'&&!e.defaultPrevented){setResearchOpen(false);setFilterOpen(false);if(!settingsOpen&&!displaySettingsOpen&&!shareUrl)closeDetails()}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[settingsOpen,displaySettingsOpen,shareUrl]);
- async function saveLog(spotId:string,record:JournalRecord,owner:string){if(currentAccount()!==owner)throw new Error('Account changed. Reloading.');const {revision,...entry}=record;const r=await postPersonal(owner,{kind:'record',spotId,record:entry,expectedRevision:revision},checkWrite);const d=await r.json() as {error?:string;record:JournalRecord};checkWrite(r,owner);if(!r.ok)throw new Error(d.error??'Save failed');journalEpoch.current++;setJournal(j=>({...j,[spotId]:d.record}));setSync('Synced');return d.record as JournalRecord}
+ async function saveLog(spotId:string,record:JournalRecord,owner:string){if(currentAccount()!==owner)throw new Error('Account changed. Reloading.');const {revision,...entry}=record;const r=await postPersonal(owner,{kind:'record',spotId,record:entry,expectedRevision:revision},checkWrite);const d=await r.json() as {error?:string;record:JournalRecord};checkWrite(r,owner);if(!r.ok)throw new Error(d.error??'Save failed');journalEpoch.current++;setJournal(j=>({...j,[spotId]:d.record}));setSync(favoriteSyncPending.current?'Device only':'Synced');return d.record as JournalRecord}
  async function exportAll(){const r=await fetch('/api/corpus');if(!r.ok){setSyncError('Could not download the research. Please retry.');return}DownloadFile('bank-and-bend-research-and-journal.json',{...(await r.json() as Record<string,unknown>),personal:{preferences:{...prefs,weights:scoring.weights},records:journal},exportedAt:new Date().toISOString()})}
  return <main className={"finder "+(stockingView?"stocking-view":"")}><header className="topbar"><a className="brand" href="/" aria-label="Bank and Bend home"><span className="brand-mark"><Fish size={25}/></span><span>Bank <i>&</i> Bend<small>FIND YOUR NEXT BANK</small></span></a><nav><button className={"nav-item "+(!stockingView?"active":"")} onClick={()=>{switchView('explore');filter({visited:[]})}}><MapIcon size={16}/>Explore</button><button className={"nav-item "+(stockingView?"active":"")} onClick={()=>switchView('stocking')}><Fish size={16}/>Stocking</button><button className="nav-item" onClick={()=>{switchView('explore');filter({visited:['visited'],drive:MAX_DRIVE_MINUTES})}}><NotebookPen size={16}/>My visits <span>{visitedCount}</span></button><button className="nav-item" onClick={()=>setResearchOpen(true)}><BookOpen size={16}/>Research</button><button className="nav-item" aria-label="Settings" onClick={()=>setDisplaySettingsOpen(true)}><Settings2 size={16}/>Settings</button></nav><div className="header-right"><span className="privacy"><ShieldCheck size={14}/>Public map</span><button className={'sync-status '+(sync==='Synced'?'good':'')} onClick={()=>void refresh()} title={syncError||'Your preferences and journal sync across devices'}>{sync==='Synced'?<Cloud size={15}/>:<CloudOff size={15}/>}<span>{sync}</span></button><a className="account-link" href="/auth/sign-in?return_to=%2F" onClick={e=>{e.currentTarget.href='/auth/sign-in?return_to='+encodeURIComponent(window.location.pathname+window.location.search+window.location.hash)}} target="_top"><span className="account-full">{sync==='Synced'?'Account synced':'Sign in to sync'}</span><span className="account-compact">{sync==='Synced'?'Account':'Sign in'}</span></a></div></header>
  <div style={panels.style} className={'workspace '+(!sidebar?'sidebar-collapsed':'')}>

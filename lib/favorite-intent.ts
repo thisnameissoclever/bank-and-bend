@@ -4,12 +4,13 @@ const KEY = 'bank-bend-favorite-intent-v1';
 const ENTRY = 'bank-bend-favorite-entry-v1';
 export const FAVORITE_PROOF_COOKIE = 'bank-bend-favorite-proof';
 const LIFETIME = 30 * 60 * 1000;
+const PENDING_LIFETIME = 24 * 60 * 60 * 1000;
 type Intent = {nonce:string; spotId:string; destination:string; expires:number; stage:'chosen'|'pending'|'ready'; digest?:string; owner?:string};
 
 function read():Intent|null {
  try {
   const value = JSON.parse(localStorage.getItem(KEY) || 'null') as Intent|null;
-  if (!value || typeof value.nonce !== 'string' || typeof value.spotId !== 'string' || !value.spotId || typeof value.destination !== 'string' || typeof value.expires !== 'number' || value.expires <= Date.now() || value.expires > Date.now() + LIFETIME || !['chosen','pending','ready'].includes(value.stage)) return null;
+  if (!value || typeof value.nonce !== 'string' || typeof value.spotId !== 'string' || !value.spotId || typeof value.destination !== 'string' || typeof value.expires !== 'number' || value.expires <= Date.now() || value.expires > Date.now() + PENDING_LIFETIME || !['chosen','pending','ready'].includes(value.stage)) return null;
   return value;
  } catch { return null; }
 }
@@ -63,15 +64,13 @@ export function discardFavoriteIntent(nonce?:string|null) {
 export function discardPendingFavoriteIntent() {
  try { if (read()?.stage === 'pending') localStorage.removeItem(KEY); } catch {}
 }
-export async function prepareFavoriteCallback(nonce:string|null, authUrl:string) {
+export async function prepareFavoriteCallback(nonce:string|null, digest:string|null) {
  if (!nonce) return;
  const intent=read();
  if (!intent || intent.stage === 'ready' || intent.nonce !== nonce) throw new Error('Favorite selection expired');
- const verifier=cookieValue(document.cookie, verifierCookieName(authUrl));
- if (!verifier) throw new Error('Sign-in verifier unavailable');
- const digest=await verifierDigest(verifier);
+ if (!digest || !/^[0-9a-f]{64}$/.test(digest)) throw new Error('Sign-in verifier unavailable');
  if (read()?.nonce !== nonce) throw new Error('Favorite selection changed');
- save({...intent,stage:'pending',digest});
+ save({...intent,stage:'pending',digest,expires:Date.now()+PENDING_LIFETIME});
 }
 export function confirmFavoritePassword(nonce:string|null, owner:string) {
  const intent=read();

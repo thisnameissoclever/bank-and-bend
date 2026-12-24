@@ -23,8 +23,10 @@ export async function POST(req:Request){
    return response(await getDatabase().withAccountWrite(identity,db=>saveFavorite(db,user,spot.id,b.favorite,visited,b.expectedRevision)));
   }
   if(b.kind==='preferences'){
+   if(b.expectedPreferenceVersion!==undefined&&b.expectedPreferenceVersion!==null&&(typeof b.expectedPreferenceVersion!=='string'||b.expectedPreferenceVersion.length===0||b.expectedPreferenceVersion.length>128))return response({error:'Invalid request'},400);
    const patch=preferencePatch.parse(b.patch);
-   return response(await getDatabase().withAccountWrite(identity,db=>patchPreferences(user,patch,db)));
+   const result=await getDatabase().withAccountWrite(identity,db=>patchPreferences(user,patch,db,b.expectedPreferenceVersion));
+   return result.conflict?response({error:'Preference conflict'},409):response(result);
   }
   if(b.kind==='record'&&spots.some(s=>s.id===b.spotId)&&Number.isInteger(b.expectedRevision)&&b.expectedRevision>=0){
    const record=recordSchema.parse(b.record);
