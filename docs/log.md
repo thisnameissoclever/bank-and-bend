@@ -174,6 +174,12 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[COVERAGE]](COVERAGE.md), [[DATA-MODEL]](DATA-MODEL.md), and [[METHODOLOGY]](METHODOLOGY.md) update the southern marker latitude bound from 44.0 to 43.8 degrees north to match `tests/model.test.ts`.
 - The [2026-12-23 Eugene, Springfield, and Harrisburg coverage expansion](research/2026-12-23-eugene-harrisburg-coverage-expansion.md) records 44 new Oregon accesses (35 in Eugene and Springfield and 9 along the Harrisburg and Willamette River corridor north to Peoria Park), high-water checks, 15-meter inland bank moves, and two live high-water pauses in Washington.
 
+## 2026-12-23: removed automated high-water gate
+
+- Added [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md) recording the owner's decision to remove the automated lidar and river-gauge high-water check and deleting `lib/water-check.ts`, `scripts/check-water-levels.ts`, `tests/water-check.test.ts`, and `data/water-checks.json`.
+- Updated [[METHODOLOGY]](METHODOLOGY.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md), [[DATA-MODEL]](DATA-MODEL.md), and [[lessons-learned]](lessons-learned.md) (plus `index.md`, `AGENTS.md`, and the research skills) to remove the high-water gate steps and keep river levels as spot-note context.
+- Reactivated the 13 open Harrisburg, Eugene, and Springfield spots from the December 23 expansion plus the 2 Washington spots (`grays-covered-bridge-north-bank` and `elochoman-beaver-creek-easement`) paused in that run.
+
 ## 2026-12-23: website accounts
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) describes sign-in, password recovery, public usernames, and removal of an account and its private records.
@@ -187,5 +193,5 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[ARCHITECTURE]](ARCHITECTURE.md) explains how the browser recovers older preferences and confirms sign-out.
 - [[lessons-learned]](lessons-learned.md) describes how to check the account header with larger text.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how two tabs can preserve unsent settings and how deletion clears them.
-- [[0017-website-favorite-sign-in]](adr/0017-website-favorite-sign-in.md) records the guest favorite prompt and how the site resumes the save after sign-in.
+- [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) records the guest favorite prompt and how the site resumes the save after sign-in.
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how the site keeps pending favorites with the right sign-in and protects preference saves across tabs.

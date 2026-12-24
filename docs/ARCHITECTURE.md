@@ -56,7 +56,7 @@ Each signed-in change has a separate entry in browser storage. A successful save
 
 The browser uses Web Locks to serialize preference saves for the same account. Where that API is unavailable, it fetches the version of the saved settings before reading the queue. The server accepts the write only if that version still matches. A conflict leaves the edits queued for another attempt. Each top-level preference is one choice, so changing the filters saves the complete filter set, including cleared values.
 
-The [favorite prompt](adr/0017-website-favorite-sign-in.md) remembers the selected spot in the initiating browser. The guest has 30 minutes to start signing in. Once an email confirmation or provider redirect is underway, the browser keeps the request for up to 24 hours. Password sign-in verifies the returned account. A redirect must match the verifier for the original sign-in attempt. A link opened in a different browser cannot resume that save.
+The [favorite prompt](adr/0018-website-favorite-sign-in.md) remembers the selected spot in the initiating browser. The guest has 30 minutes to start signing in. Once an email confirmation or provider redirect is underway, the browser keeps the request for up to 24 hours. Password sign-in verifies the returned account. A redirect must match the verifier for the original sign-in attempt. A link opened in a different browser cannot resume that save.
 
 The first verified account claims older device favorites. Automatic transfers send the journal revision they read and leave other journal fields intact. Repeating an already saved favorite leaves its revision unchanged.
 

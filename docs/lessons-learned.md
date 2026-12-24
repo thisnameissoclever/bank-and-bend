@@ -54,7 +54,7 @@ The December 22 expansion accepted coordinates near the intended fishing spots w
 
 ## Trace water control to the fishing position
 
-The December 22 expansion missed lake-level controls and used the reservoir level at one dam to judge banks where releases from another dam change the water level. Before marking an access active, trace the inflow, outlet, and controls, then verify that the gauge, forecast, or operator's maximum describes water at the fishing position. Check that water and ground heights use the same elevation reference. Record the inputs in `data/water-checks.json` and run the water-level check. Leave directions disabled when the available evidence cannot establish the required clearance.
+The December 22 expansion missed lake-level controls and used the reservoir level at one dam to judge banks where releases from another dam change the water level. When describing water conditions at a bank, trace the inflow, outlet, and dam controls, and verify that any gauge, forecast, or operator reading cited describes water at the fishing position. The automated high-water elevation gate was removed on 2026-12-23 ([[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md)), so record river and reservoir levels as fishing context in spot notes and keep open public banks active unless a real closure or access obstacle applies.
 
 ## Verify what a map date means
 
