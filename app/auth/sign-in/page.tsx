@@ -69,17 +69,19 @@ export default function SignIn() {
             clearReturn();
             setMessage('This sign-in or reset link could not be used. Please try again.');
         }
+        if (favoriteEntry.current) {
+            setView(params.get('mode') === 'signup' ? 'signup' : 'login');
+            return;
+        }
         try {
             void getBrowserAuth().auth.getUser().then(async ({ data, error }) => {
                 if (error || !data.user) {
                     if (params.has('recovery'))
                         setMessage('We couldn’t verify this reset link. Request a new one.');
-                    setView(params.has('recovery') ? 'reset' : favoriteEntry.current && params.get('mode') === 'signup' ? 'signup' : 'login');
+                    setView(params.has('recovery') ? 'reset' : 'login');
                     return;
                 }
                 setConfirmedUserId(data.user.id);
-                discardFavoriteIntent(favoriteEntry.current);
-                favoriteEntry.current = null;
                 if (params.has('recovery')) {
                     setView('recovery');
                     return;
