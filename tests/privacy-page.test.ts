@@ -73,6 +73,5 @@ test('homepage and sign-in screen link directly to /privacy', () => {
   assert.ok(!externalLinks.includes('·'), 'settings-external-links should use flex gap instead of middle dots');
 
   const signIn = readFileSync(resolve(root, 'app/auth/sign-in/page.tsx'), 'utf8');
-  assert.match(signIn, /className="auth-footer-links"/);
-  assert.match(signIn, /href="\/privacy" className="auth-back">Privacy policy<\/a>/);
+  assert.match(signIn, /className="account-privacy" href="\/privacy">Privacy policy<\/a>/);
 });
