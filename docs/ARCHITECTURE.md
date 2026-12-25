@@ -22,6 +22,10 @@ sources:
   - code: app/mcp
   - code: app/auth
   - code: app/api/comments
+  - code: app/api/admin
+  - code: app/admin
+  - code: lib/admin-store.ts
+  - code: lib/admin-routes.ts
   - code: app/SpotComments.tsx
   - code: app/PostingTermsDialog.tsx
   - code: scripts/migrate.mjs
@@ -106,6 +110,10 @@ Uploaded JPEG, PNG, and WebP photos pass through `lib/photo-sanitize.ts`, which 
 Public comment text and attached photos are screened by OpenAI's `omni-moderation-latest` endpoint via `lib/comment-screening.ts` before publication ([[0021-public-comment-screening]](adr/0021-public-comment-screening.md)). If `OPENAI_API_KEY` is missing, the request fails, or any part is flagged, the comment and its photos are saved as `held` so only their author can read them pending owner review. Private comments never invoke OpenAI screening. Editing a public comment re-runs screening.
 
 `scripts/migrate-legacy-notes.ts` copies `personal_records.notes` into `spot_comments` idempotently without changing `personal_records`, defaulting to `--dry-run`. Non-owner drafts always migrate as `private`; owner drafts migrate as `public` only when their SHA-256 hash matches an entry in the operator-supplied `--approved-hashes-file`.
+
+## Administrator panel
+
+The site-only administrator panel lives at `/admin` and calls `/api/admin`, `/api/admin/moderation`, `/api/admin/accounts`, `/api/scoring`, and `/api/availability`. Every `/api/admin*` handler and every `POST` to `/api/scoring` or `/api/availability` verifies the caller via Supabase Auth and checks `AVAILABILITY_EDITOR_ID` against the resolved storage ID, returning HTTP 401 when signed out and HTTP 403 for non-admin accounts or an empty configuration. `GET /api/scoring` and `GET /api/availability` remain public reads returning `canEdit: false` for non-administrators. The administrator can inspect photos attached to `public` comments held by screening, while `private` comments, private photos, and private comment counts remain inaccessible to the administrator. `/api/admin*` writes require same-origin checks and `X-Confirmed-Account` on cookie requests (`412` on missing or mismatched); `POST /api/scoring` and `POST /api/availability` reject mismatched `X-Confirmed-Account` headers with `412`.
 
 ### Sign-in maintenance
 
