@@ -1,4 +1,4 @@
-import React, {useMemo, useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   Alert,
   Linking,
@@ -59,40 +59,39 @@ export function SpotDetails({
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const bodyY = useRef<number | null>(null);
   const tabsHeight = useRef<number | null>(null);
-  const positions = useRef<Partial<Record<Target, number>>>({});
+  const pageKey = `${spot.id}\0${page}`;
+  const activePageKey = useRef(pageKey);
+  const positions = useRef<Record<string, Partial<Record<Target, number>>>>({});
   const pending = useRef<Target | null>(startAtStocking ? 'stocking' : null);
-  const generation = useRef(0);
   const scheduled = useRef(false);
   const {columns: wide, compactTabs} = useResponsiveLayout();
-  const layoutKey = useMemo(() => {
-    generation.current += 1;
-    bodyY.current = null;
-    tabsHeight.current = null;
-    positions.current = {};
-    return generation.current;
-  }, [spot, allSpots, day, weights, page]);
+  // Scope section offsets to spot.id and page instead of keying the body container on
+  // catalog, date, or weight references. Returning from the photo picker or camera emits
+  // AppState "active", which refreshes those references and previously unmounted SpotComments,
+  // wiping draft text, visibility, and in-flight uploads.
+  useEffect(() => {
+    activePageKey.current = pageKey;
+  }, [pageKey]);
   const availability = availabilityFor(spot),
     fit = fitAssessment(spot, weights);
-  const flush = () => {
+  const flush = (targetPageKey = pageKey) => {
     const target = pending.current;
     if (!target || bodyY.current === null || tabsHeight.current === null) return;
-    const offset = target === 'body' ? 0 : positions.current[target];
+    const offset = target === 'body' ? 0 : positions.current[targetPageKey]?.[target];
     if (offset === undefined) return;
     if (scheduled.current) return;
     scheduled.current = true;
-    const version = generation.current;
     requestAnimationFrame(() => {
       scheduled.current = false;
       if (
-        version !== generation.current ||
+        activePageKey.current !== targetPageKey ||
         target !== pending.current ||
         bodyY.current === null ||
         tabsHeight.current === null
       ) {
-        flush();
         return;
       }
-      const currentOffset = target === 'body' ? 0 : positions.current[target];
+      const currentOffset = target === 'body' ? 0 : positions.current[targetPageKey]?.[target];
       if (currentOffset === undefined) return;
       pending.current = null;
       scroll.current?.scrollTo({
@@ -105,17 +104,17 @@ export function SpotDetails({
     const next = target === 'stocking' || target === 'sources' ? 'overview' : 'scores';
     pending.current = target;
     setActiveTab(target === 'stocking' ? 'Stocking' : target === 'sources' ? 'Sources' : 'Scores');
-    if (next === page) flush();
+    if (next === page) flush(pageKey);
     else setPage(next);
   };
   const position = (key: ScoreKey | 'stocking' | 'sources', y: number | null) => {
-    if (layoutKey !== generation.current) return;
+    const bucket = (positions.current[pageKey] ??= {});
     if (y === null) {
-      delete positions.current[key];
+      delete bucket[key];
       return;
     }
-    positions.current[key] = y;
-    flush();
+    bucket[key] = y;
+    flush(pageKey);
   };
   const parking = navigationFor(spot, 'parking'),
     fishing = navigationFor(spot, 'fishing');
@@ -219,7 +218,6 @@ export function SpotDetails({
           </View>
         </View>
         <View
-          key={`tabs-${layoutKey}`}
           style={{backgroundColor: '#0c1914'}}
           onLayout={(e) => {
             tabsHeight.current = e.nativeEvent.layout.height;
@@ -265,9 +263,7 @@ export function SpotDetails({
           </View>
         </View>
         <View
-          key={layoutKey}
           onLayout={(e) => {
-            if (layoutKey !== generation.current) return;
             bodyY.current = e.nativeEvent.layout.y;
             flush();
           }}

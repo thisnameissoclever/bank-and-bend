@@ -607,3 +607,16 @@ test('camera permission checks current state and opens settings when permanently
   assert.equal(asked, 2);
   assert.equal(prompted, 2);
 });
+
+test('SpotDetails does not remount SpotComments when catalog or weight references refresh', () => {
+  const source = readFileSync('mobile/src/SpotDetails.tsx', 'utf8');
+  // Returning from Android's photo picker or camera emits AppState "active", which refreshes
+  // catalog and weight object references in App.tsx. Any React key or memo reset tied to those
+  // references tears down SpotComments mid-upload and wipes the draft text and Private toggle.
+  assert.doesNotMatch(source, /key=\{(?:`tabs-\$\{layoutKey\}`|layoutKey|pageGeneration|pageKey)\}/);
+  assert.match(source, /const\s+pageKey\s*=\s*`\$\{spot\.id\}\\0\$\{page\}`;/);
+  const bodyIdx = source.indexOf('<SpotComments');
+  assert.ok(bodyIdx > 0, 'Expected SpotComments mount inside SpotDetails.tsx');
+  const wrapperSlice = source.slice(Math.max(0, bodyIdx - 420), bodyIdx);
+  assert.doesNotMatch(wrapperSlice, /<View\s+[^>]*\bkey=/);
+});
