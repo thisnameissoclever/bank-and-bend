@@ -472,15 +472,14 @@ export function AccountSettingsScreen({
             </Pressable>
           </View>
 
-          <View style={styles.card}>
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => setNotificationsOpen(true)}
-              style={({pressed}) => [styles.btnSecondary, pressed && styles.pressed]}
-            >
-              <Text style={styles.btnSecondaryText}>Notification settings</Text>
-            </Pressable>
-          </View>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setNotificationsOpen(true)}
+            style={({pressed}) => [styles.card, styles.navCardRow, pressed && styles.pressed]}
+          >
+            <Text style={styles.cardTitle}>Notification settings</Text>
+            <Text style={styles.navChevron} accessibilityElementsHidden importantForAccessibility="no">›</Text>
+          </Pressable>
 
           <View style={styles.card}>
             <Pressable
@@ -566,7 +565,7 @@ const styles = StyleSheet.create({
   brandText: {fontSize: 18, fontWeight: '700', color: '#e7efb7'},
   back: {minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 8},
   backText: {color: '#e7efb7', fontSize: 14, fontWeight: '600'},
-  scroll: {padding: 16, paddingBottom: 28, alignItems: 'center'},
+  scroll: {padding: 16, paddingBottom: 48, alignItems: 'center'},
   inner: {width: '100%', maxWidth: 480, gap: 14},
   title: {fontSize: 24, lineHeight: 29, fontWeight: '700', color: '#e7efb7'},
   card: {
@@ -577,6 +576,13 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 12,
   },
+  navCardRow: {
+    minHeight: 54,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  navChevron: {color: '#e7efb7', fontSize: 22, lineHeight: 24, fontWeight: '600'},
   cardHead: {gap: 4},
   cardTitle: {fontSize: 16, fontWeight: '700', color: '#eef5f0'},
   sub: {fontSize: 13, color: '#a9bfb2'},

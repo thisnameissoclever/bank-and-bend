@@ -8,7 +8,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   View,
 } from 'react-native';
@@ -30,6 +29,34 @@ function BackArrow() {
     <Svg width={16} height={16} viewBox="0 0 20 20" accessibilityElementsHidden importantForAccessibility="no">
       <Path d="M16 10H4M9 5l-5 5 5 5" stroke="#e7efb7" strokeWidth="1.9" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
+  );
+}
+
+// Android SwitchCompat scales the thumb over the track so a dark ON thumb vanishes
+// against the card background and leaves a cream crescent on the left.
+function ToggleSwitch({
+  label,
+  value,
+  disabled,
+  onValueChange,
+}: {
+  label: string;
+  value: boolean;
+  disabled: boolean;
+  onValueChange: (next: boolean) => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityState={{checked: value, disabled}}
+      accessibilityLabel={label}
+      disabled={disabled}
+      hitSlop={8}
+      onPress={() => onValueChange(!value)}
+      style={[styles.switchTrack, value && styles.switchTrackOn, disabled && styles.switchDisabled]}
+    >
+      <View style={[styles.switchThumb, value && styles.switchThumbOn]} />
+    </Pressable>
   );
 }
 
@@ -278,12 +305,10 @@ function NotificationSettingsInner({
                   <Text style={styles.sectionTitle}>Favorite spots</Text>
                   <Text style={styles.rowDesc}>Applies to your account across devices</Text>
                 </View>
-                <Switch
-                  accessibilityLabel="Favorite notifications"
+                <ToggleSwitch
+                  label="Favorite notifications"
                   value={draft.enabled}
                   disabled={loading || saving}
-                  trackColor={{false: '#263c32', true: '#e7efb7'}}
-                  thumbColor={draft.enabled ? '#142c20' : '#eef5f0'}
                   onValueChange={(value) => {
                     editedRef.current = true;
                     setNotice('');
@@ -299,12 +324,10 @@ function NotificationSettingsInner({
                       <Text style={styles.rowLabel}>Stocked</Text>
                       <Text style={styles.rowDesc}>Confirmed fish deliveries</Text>
                     </View>
-                    <Switch
-                      accessibilityLabel="Stocked"
+                    <ToggleSwitch
+                      label="Stocked"
                       value={draft.stocked}
                       disabled={loading || saving}
-                      trackColor={{false: '#263c32', true: '#e7efb7'}}
-                      thumbColor={draft.stocked ? '#142c20' : '#eef5f0'}
                       onValueChange={(value) => {
                         editedRef.current = true;
                         setNotice('');
@@ -319,12 +342,10 @@ function NotificationSettingsInner({
                         <Text style={styles.rowLabel}>Current-season prospects</Text>
                         <Text style={styles.rowDesc}>At or above minimum score</Text>
                       </View>
-                      <Switch
-                        accessibilityLabel="Current-season prospects"
+                      <ToggleSwitch
+                        label="Current-season prospects"
                         value={draft.prospects}
                         disabled={loading || saving}
-                        trackColor={{false: '#263c32', true: '#e7efb7'}}
-                        thumbColor={draft.prospects ? '#142c20' : '#eef5f0'}
                         onValueChange={(value) => {
                           editedRef.current = true;
                           setNotice('');
@@ -369,12 +390,10 @@ function NotificationSettingsInner({
                       <Text style={styles.rowLabel}>Reopens</Text>
                       <Text style={styles.rowDesc}>Spot changes from closed to open</Text>
                     </View>
-                    <Switch
-                      accessibilityLabel="Reopens"
+                    <ToggleSwitch
+                      label="Reopens"
                       value={draft.reopened}
                       disabled={loading || saving}
-                      trackColor={{false: '#263c32', true: '#e7efb7'}}
-                      thumbColor={draft.reopened ? '#142c20' : '#eef5f0'}
                       onValueChange={(value) => {
                         editedRef.current = true;
                         setNotice('');
@@ -388,12 +407,10 @@ function NotificationSettingsInner({
                       <Text style={styles.rowLabel}>Water-quality advisory</Text>
                       <Text style={styles.rowDesc}>New caution or health advisory</Text>
                     </View>
-                    <Switch
-                      accessibilityLabel="Water-quality advisory"
+                    <ToggleSwitch
+                      label="Water-quality advisory"
                       value={draft.advisory}
                       disabled={loading || saving}
-                      trackColor={{false: '#263c32', true: '#e7efb7'}}
-                      thumbColor={draft.advisory ? '#142c20' : '#eef5f0'}
                       onValueChange={(value) => {
                         editedRef.current = true;
                         setNotice('');
@@ -426,13 +443,13 @@ function NotificationSettingsInner({
           ) : (
             <View style={styles.card}>
               <Text style={styles.cardTitle}>Favorite spots</Text>
-              <Text style={styles.rowDesc}>Log in to receive updates when a favorite spot changes.</Text>
+              <Text style={styles.rowDesc}>Sign in to receive updates when a favorite spot changes.</Text>
               <Pressable
                 accessibilityRole="button"
                 onPress={() => { void account.accountSession.present('login'); }}
                 style={({pressed}) => [styles.btnSecondary, pressed && styles.pressed]}
               >
-                <Text style={styles.btnSecondaryText}>Log in</Text>
+                <Text style={styles.btnSecondaryText}>Sign in</Text>
               </Pressable>
             </View>
           )}
@@ -455,7 +472,7 @@ const styles = StyleSheet.create({
   },
   back: {minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, paddingRight: 8},
   backText: {color: '#e7efb7', fontSize: 14, fontWeight: '600'},
-  scroll: {padding: 16, paddingBottom: 28, alignItems: 'center'},
+  scroll: {padding: 16, paddingBottom: 48, alignItems: 'center'},
   inner: {width: '100%', maxWidth: 480, gap: 14},
   title: {fontSize: 24, lineHeight: 29, fontWeight: '700', color: '#e7efb7'},
   card: {
@@ -470,18 +487,39 @@ const styles = StyleSheet.create({
   sectionTitle: {fontSize: 16, fontWeight: '700', color: '#e7efb7'},
   permissionRow: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap'},
   toggleRow: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 32},
+  switchTrack: {
+    width: 46,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: '#3c594b',
+    backgroundColor: '#263c32',
+    padding: 2,
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  switchTrackOn: {backgroundColor: '#e7efb7', borderColor: '#e7efb7'},
+  switchThumb: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: '#eef5f0',
+    alignSelf: 'flex-start',
+  },
+  switchThumbOn: {backgroundColor: '#142c20', alignSelf: 'flex-end'},
+  switchDisabled: {opacity: 0.55},
   rowText: {flex: 1, gap: 2},
   rowLabel: {fontSize: 14, fontWeight: '600', color: '#eef5f0'},
   rowDesc: {fontSize: 12, color: '#a9bfb2', lineHeight: 17},
   indent: {paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: '#294437', gap: 12},
-  cardActions: {gap: 10, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#24392f'},
+  cardActions: {gap: 10, paddingTop: 14, borderTopWidth: 1, borderTopColor: '#24392f'},
   subGroup: {gap: 8},
   inlineSetting: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap'},
   inlineLabel: {fontSize: 13, color: '#a9bfb2'},
   chipRow: {flexDirection: 'row', gap: 6, flexWrap: 'wrap', maxWidth: '100%', flexShrink: 1},
   chip: {
-    minWidth: 38,
-    minHeight: 36,
+    minWidth: 44,
+    minHeight: 44,
     paddingHorizontal: 10,
     borderRadius: 8,
     borderWidth: 1,

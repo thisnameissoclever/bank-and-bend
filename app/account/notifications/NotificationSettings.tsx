@@ -308,8 +308,8 @@ export default function NotificationSettings() {
     unsupported: 'This browser cannot receive notifications',
     'ios-home-screen': 'Add Bank & Bend to your Home Screen to enable notifications on iPhone',
     denied: 'Blocked in browser settings. Allow notifications for this site, then reload.',
-    off: 'Turned off for this browser',
-    on: 'Turned on for this browser',
+    off: 'Applies to this browser',
+    on: 'Applies to this browser',
     unavailable: 'Not available right now',
   };
 
@@ -388,6 +388,15 @@ export default function NotificationSettings() {
                       void toggleBrowserPush();
                     }}
                   />
+                )}
+                {pushState === 'denied' && (
+                  <button
+                    type="button"
+                    className="notify-btn-secondary"
+                    onClick={() => window.location.reload()}
+                  >
+                    Reload
+                  </button>
                 )}
               </div>
               {pushError && (
