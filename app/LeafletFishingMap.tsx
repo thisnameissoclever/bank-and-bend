@@ -1,6 +1,8 @@
 'use client';
 import {stockingMarker,type StockingOptions} from '../lib/stocking-view';
 import {useEffect,useRef,useState} from 'react';
+import {X} from 'lucide-react';
+import {createTileRecovery} from '../lib/tile-recovery';
 import type * as Leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {Spot,Journal,REGION_CENTER,overall,color,scoreInk,recordFor,availabilityFor,supportedPin,ScoreWeights,formatScore} from '../lib/model';
@@ -16,7 +18,7 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
  const inspected=useRef<{id:string;center:Leaflet.LatLng;zoom:number}|null>(null);
  const latest=useRef({spots,selected,weights});
  useEffect(()=>{latest.current={spots,selected,weights}});
- const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[fallback,setFallback]=useState(false),[loading,setLoading]=useState(false);callback.current=onSelect;
+ const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[initFailed,setInitFailed]=useState(false),[retrying,setRetrying]=useState(false),[fallback,setFallback]=useState(false),[loading,setLoading]=useState(false);const retry=useRef(()=>{}),dismiss=useRef(()=>{});callback.current=onSelect;
  useEffect(()=>{if(inspectionFit?.center&&inspectionFit.zoom!==undefined&&inspectionFit.id===selected?.id&&lib.current)inspected.current={id:inspectionFit.id,center:lib.current.latLng(inspectionFit.center),zoom:inspectionFit.zoom}},[inspectionFit,selected?.id,ready]);
  const grouper=useRef(createGrouper()),flags=useRef(createFlagMeasure()),drawn=useRef(''),zooming=useRef(false),counting=useRef(false),focusAfterZoom=useRef<string|null>(null),draw=useRef(()=>{});
  // World pixels at a zoom, unrounded, so the grouping a fit predicts is the grouping drawn.
@@ -49,7 +51,7 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
 let frames=0;m.on('move',event=>{if((event as {flyTo?:boolean}).flyTo)frames++});
 const interrupted=()=>{if(!zooming.current)return;const seen=frames;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cancelled||!zooming.current||frames!==seen||m.getPane('mapPane')!.classList.contains('leaflet-zoom-anim'))return;focusAfterZoom.current=null;settled()}))};m.on('dragstart moveend',interrupted);
 // A two-finger tap stops a flight without firing either.
-L.DomEvent.on(m.getContainer(),'touchend touchcancel',interrupted);L.control.zoom({position:'bottomright'}).addTo(m);L.control.scale({position:'bottomleft',imperial:true,metric:false}).addTo(m);markers.current=L.layerGroup().addTo(m);m.on('moveend zoomend resize',()=>requestAnimationFrame(()=>{if(!cancelled)settleMarkers(m.getContainer())}));pins.current=L.layerGroup();observer=new ResizeObserver(()=>m.invalidateSize());observer.observe(el.current);setReady(true)}).catch(()=>setFailed(true));return()=>{cancelled=true;observer?.disconnect();map.current?.remove();map.current=null}} ,[]);
+L.DomEvent.on(m.getContainer(),'touchend touchcancel',interrupted);L.control.zoom({position:'bottomright'}).addTo(m);L.control.scale({position:'bottomleft',imperial:true,metric:false}).addTo(m);markers.current=L.layerGroup().addTo(m);m.on('moveend zoomend resize',()=>requestAnimationFrame(()=>{if(!cancelled)settleMarkers(m.getContainer())}));pins.current=L.layerGroup();observer=new ResizeObserver(()=>m.invalidateSize());observer.observe(el.current);setReady(true)}).catch(()=>setInitFailed(true));return()=>{cancelled=true;observer?.disconnect();map.current?.remove();map.current=null}} ,[]);
  useEffect(()=>{
   if(!ready||!map.current||!lib.current)return;const L=lib.current,m=map.current;
   if(!origin){originMarker.current?.remove();originMarker.current=null;accuracyCircle.current?.remove();accuracyCircle.current=null;return;}
@@ -64,7 +66,8 @@ L.DomEvent.on(m.getContainer(),'touchend touchcancel',interrupted);L.control.zoo
  },[ready,origin]);
  useEffect(()=>{
   if(!ready||!map.current||!lib.current)return;
-  tiles.current?.remove();setFailed(false);setFallback(false);setLoading(false);const errors=new Set<HTMLElement>();
+  tiles.current?.remove();setFailed(false);setRetrying(false);setFallback(false);setLoading(false);const recovery=createTileRecovery<HTMLElement>();let disposed=false;
+  const update=()=>{if(disposed)return;const state=recovery.snapshot();if(!state.visible&&document.activeElement?.closest('.map-tile-status'))document.querySelector<HTMLElement>('.map-layer-control button.active')?.focus({preventScroll:true});setFailed(state.visible);setRetrying(state.retrying)};
   const satellite=layer==='satellite';
   // Keep React from replacing the interaction classes Leaflet adds to its root.
   el.current?.classList.toggle('map-topographic',!satellite);
@@ -74,8 +77,10 @@ L.DomEvent.on(m.getContainer(),'touchend touchcancel',interrupted);L.control.zoo
    attribution:'<a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank">USGS The National Map</a>'
   });
   tiles.current=next;
-  next.on('loading',()=>setLoading(true)).on('load',()=>setLoading(false)).on('tileerror',event=>{errors.add(event.tile);setFailed(true)}).on('tileunload',event=>{errors.delete(event.tile);setFailed(errors.size>0)}).addTo(map.current);
-  return()=>{next.remove();next.off();if(tiles.current===next)tiles.current=null};
+  retry.current=()=>{if(recovery.retry()){update();next.redraw()}};
+  dismiss.current=()=>{recovery.dismiss();update()};
+  next.on('loading',()=>{if(!disposed)setLoading(true)}).on('load',()=>{if(disposed)return;setLoading(false);const redraw=recovery.loaded();update();if(redraw)next.redraw()}).on('tileerror',event=>{if(!disposed){recovery.error(event.tile);update()}}).on('tileunload',event=>{if(!disposed){recovery.unload(event.tile);update()}}).addTo(map.current);
+  return()=>{disposed=true;retry.current=()=>{};dismiss.current=()=>{};next.remove();next.off();if(tiles.current===next)tiles.current=null};
  },[ready,layer]);
  // Draws one marker for each group's leader, with +N beside it for the spots folded into it.
  draw.current=()=>{
@@ -118,5 +123,5 @@ L.DomEvent.on(m.getContainer(),'touchend touchcancel',interrupted);L.control.zoo
  useEffect(()=>{draw.current();showPins();if(map.current)settleMarkers(map.current.getContainer())},[spots,selected?.id,ready,journal,weights,stocking,stockingDay,sortChoice,filterChoice,fontsLoaded]);
  useEffect(()=>{if(!ready||!map.current||!lib.current||!pins.current)return;pins.current.clearLayers();accessPins.current=[];if(!selected){lastSelection.current=null;settleMarkers(map.current!.getContainer());return;}const L=lib.current;for(const [kind,p] of [['P',supportedPin(selected,'parking')],['F',supportedPin(selected,'fishing')]] as const){if(!p)continue;const title=(kind==='P'?'Parking: ':'Fishing access: ')+p.label;const marker=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'access-pin '+(kind==='P'?'parking':'fishing'),html:`<b>${kind}</b>`,iconSize:[28,28],iconAnchor:[14,28]}),title,zIndexOffset:1200}).bindTooltip(title).addTo(pins.current);accessPins.current.push({kind,marker,point:[p.lat,p.lng],placed:''})}if(shouldCenterSelection(selected.id,lastSelection.current,savedView.current)){initialLocationCentered.current=true;map.current.invalidateSize({animate:false});map.current.flyTo([selected.lat,selected.lng],Math.max(map.current.getZoom(),11),{duration:.45});}lastSelection.current=selected.id;showPins();settleMarkers(map.current.getContainer());},[selected,ready]);
  useEffect(()=>{if(!ready||!map.current||!lib.current)return;const m=map.current;m.invalidateSize({animate:false});if(action.type==='home')m.flyTo(origin?[origin.lat,origin.lng]:REGION_CENTER,11);if(action.type==='fit'&&spots.length){const size=m.getSize(),next=fitMarkers(itemsRef.current(),{zoom:m.getZoom(),width:size.x,height:size.y,obstacles:mapObstacles(m.getContainer(),keySymbols(spots,selected,weights)),snap:.5,minZoom:m.getMinZoom(),maxZoom:12,selectedId:selected?.id});m.setView(m.unproject([next.x,next.y],m.getZoom()),next.zoom)}const left=inspected.current,untouched=!!left&&left.id===selected?.id&&left.zoom===m.getZoom()&&m.project(left.center,left.zoom).distanceTo(m.project(m.getCenter(),left.zoom))<=3;if((action.type==='access'||action.type==='reveal'&&untouched&&selectedCovered(m.getContainer()))&&selected){const zoom=m.getZoom(),size=m.getSize(),pts=[supportedPin(selected,'parking'),supportedPin(selected,'fishing')].filter(p=>!!p).map(p=>m.project([p.lat,p.lng],zoom));const next=fitAccess(itemsRef.current(),{id:selected.id,...m.project([selected.lat,selected.lng],zoom)},pts,{zoom,width:size.x,height:size.y,obstacles:mapObstacles(m.getContainer(),keySymbols(spots,selected,weights)),snap:.5,minZoom:m.getMinZoom(),maxZoom:18});const center=m.unproject([next.x,next.y],zoom);if(action.type==='access'){inspected.current={id:selected.id,center,zoom:next.zoom};recordInspectionFit(selected.id,[center.lat,center.lng],next.zoom)}m.setView(center,next.zoom)}},[action.nonce,ready]);
- return <><div ref={el} className="map-canvas" aria-label="Interactive map of filtered fishing locations"/>{!ready&&!failed&&<div className="map-loading">Opening the map…</div>}{failed?<div className="map-error" role="status">Some map tiles are unavailable. Try the other map layer.</div>:fallback?<div className="map-error" role="status">Detailed imagery unavailable here. Showing overview imagery.</div>:loading&&<div className="map-error" role="status">Loading {layer==='satellite'?'imagery':'map'}…</div>}</>;
+ return <><div ref={el} className="map-canvas" aria-label="Interactive map of filtered fishing locations"/>{!ready&&!initFailed&&<div className="map-loading">Opening the map…</div>}{initFailed?<div className="map-error" role="status">Some map tiles are unavailable. Try the other map layer.</div>:failed?<div className="map-tile-status"><span role="status">Missing map imagery</span><button type="button" disabled={retrying} onClick={()=>retry.current()}>{retrying?'Retrying…':'Retry'}</button><button type="button" aria-label="Dismiss" onClick={()=>dismiss.current()}><X size={16}/></button></div>:fallback?<div className="map-error" role="status">Detailed imagery unavailable here. Showing overview imagery.</div>:loading&&<div className="map-error" role="status">Loading {layer==='satellite'?'imagery':'map'}…</div>}</>;
 }

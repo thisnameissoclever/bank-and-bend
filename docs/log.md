@@ -180,6 +180,23 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - Updated [[METHODOLOGY]](METHODOLOGY.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md), [[DATA-MODEL]](DATA-MODEL.md), and [[lessons-learned]](lessons-learned.md) (plus `index.md`, `AGENTS.md`, and the research skills) to remove the high-water gate steps and keep river levels as spot-note context.
 - Reactivated the 13 open Harrisburg, Eugene, and Springfield spots from the December 23 expansion plus the 2 Washington spots (`grays-covered-bridge-north-bank` and `elochoman-beaver-creek-easement`) paused in that run.
 
+## 2026-12-23: website accounts
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) describes sign-in, password recovery, public usernames, and removal of an account and its private records.
+- [[lessons-learned]](lessons-learned.md) covers a switch of accounts while a deletion confirmation is open.
+- [[0006-accounts-sign-in-and-onboarding]](adr/0006-accounts-sign-in-and-onboarding.md) records the sender decision. [[ARCHITECTURE]](ARCHITECTURE.md) lists the delivery limits and the Apple renewal deadline.
+
+## 2026-12-23: account changes in another tab
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how password changes and sign-out stay tied to the verified session.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how the map checks who owns each save when accounts change between tabs.
+- [[ARCHITECTURE]](ARCHITECTURE.md) explains how the browser recovers older preferences and confirms sign-out.
+- [[lessons-learned]](lessons-learned.md) describes how to check the account header with larger text.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how two tabs can preserve unsent settings and how deletion clears them.
+- [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) records the guest favorite prompt and how the site resumes the save after sign-in.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) describe how the site keeps pending favorites with the right sign-in and protects preference saves across tabs.
+- Linked [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) to the sign-in and save paths. [[ARCHITECTURE]](ARCHITECTURE.md) describes what happens to older unsent settings when an account connects.
+
 ## 2026-12-23
 
 - [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md) records the approved Android package, iOS bundle, and app name.

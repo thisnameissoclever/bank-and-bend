@@ -22,11 +22,17 @@ CREATE TABLE IF NOT EXISTS scoring_settings (
 CREATE TABLE IF NOT EXISTS account_links (
  auth_user_id text PRIMARY KEY, legacy_user_id text NOT NULL UNIQUE, linked_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS account_profiles (
+ user_id text PRIMARY KEY,
+ username text NOT NULL CHECK (char_length(username) BETWEEN 3 AND 32 AND username ~ '^[A-Za-z0-9]([A-Za-z0-9_ -]*[A-Za-z0-9])$' AND username !~ '  ')
+);
+CREATE UNIQUE INDEX IF NOT EXISTS account_profiles_username_unique ON account_profiles (lower(username));
 ALTER TABLE personal_records ENABLE ROW LEVEL SECURITY;
 ALTER TABLE preferences ENABLE ROW LEVEL SECURITY;
 ALTER TABLE availability_overrides ENABLE ROW LEVEL SECURITY;
 ALTER TABLE availability_audit ENABLE ROW LEVEL SECURITY;
 ALTER TABLE scoring_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE account_links ENABLE ROW LEVEL SECURITY;
+ALTER TABLE account_profiles ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON personal_records, preferences, availability_overrides,
- availability_audit, scoring_settings, account_links FROM anon, authenticated;
+ availability_audit, scoring_settings, account_links, account_profiles FROM anon, authenticated;

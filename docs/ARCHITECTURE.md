@@ -17,7 +17,11 @@ sources:
   - code: scripts/migrate.mjs
   - code: app/api/scoring
   - code: app/api/me
+  - code: app/api/account
+  - code: lib/account-profile.ts
+  - code: lib/account-deletion.ts
   - code: lib/preferences.ts
+  - code: lib/personal-session.ts
   - code: app/FishingFinder.tsx
   - code: scripts/availability-maintenance.ts
   - code: lib/package.json
@@ -33,7 +37,7 @@ verified_at: 8c7b4f2
 
 # Application architecture
 
-Next.js serves the public map and authenticated APIs on Vercel. Supabase PostgreSQL stores private journals and preferences, shared scoring settings, availability overrides, and the availability audit trail. Supabase Auth verifies Google sign-in. The same-origin OAuth callback exchanges a single-use code using PKCE; protected APIs call getUser before resolving account ownership. The me, availability, and scoring APIs also accept a bearer access token verified by Supabase Auth. An explicit Authorization header takes precedence over cookies and must contain a valid bearer token. No request header may supply a trusted user identity.
+Next.js serves the public map and authenticated APIs on Vercel. Supabase PostgreSQL stores private journals and preferences, shared scoring settings, availability overrides, and the availability audit trail. Supabase Auth verifies sign-ins. The same-origin OAuth callback exchanges a single-use code using PKCE; protected APIs call getUser before resolving account ownership. The me, availability, and scoring APIs also accept a bearer access token verified by Supabase Auth. An explicit Authorization header takes precedence over cookies and must contain a valid bearer token. No request header may supply a trusted user identity.
 
 ## Data boundaries
 
@@ -43,6 +47,40 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 - Web and MCP writes to scoring and availability require the configured owner identity. Authorized deployment operators can apply a checked-in [availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) through the trusted PostgreSQL connection. Availability changes and audit records commit in one transaction after revision checks. Operator writes use `operator:availability-maintenance` as the audit actor.
 - Row-level security is enabled with no public policies. The trusted server connection owns the tables. Never expose its URL or grant browser roles direct table access.
 - Device-local map view, panel dimensions, detail presentation and the map key's fold choice stay local. Cloud preferences contain filters, sorting, map layer and compatible historical preference fields. GPS positions remain in memory.
+
+## Website accounts
+
+The map is open to guests. The site offers Google, Apple, and email with a password. Supabase must have each provider enabled before it can accept that method. The callback exchanges the code for a session and checks the recovery type returned by Supabase. A password reset requires a valid session. Test the confirmation and recovery links in the browser that started each request.
+
+When someone submits a new password or signs out, the browser verifies the session token with Supabase and compares the returned account ID with the one that opened the form. It uses that same token for the request. Explicit sign-out asks Supabase to revoke all sessions for that account and requires confirmation before leaving the page. After a reset or deletion, the browser requests sign-out for the captured session only. It checks each session cookie before removing it so a later sign-in in another tab can stay active. If Supabase is unreachable, local cleanup alone cannot confirm that the server revoked the session.
+
+The first request for a profile assigns a three-word username. The server uses the verified account to read or change it at `/api/account/profile`. PostgreSQL enforces uniqueness without regard to case. The response contains the public username only. See [[0005-comments]](adr/0005-comments.md) for its use on comments.
+
+The deletion page at `/account/delete` requires confirmation before it sends an empty `DELETE /api/account` request. For profile reads, profile changes, and deletion, the browser sends the account ID it verified when the page opened in `X-Confirmed-Account`. The server verifies the current session independently. If another tab switched accounts, the IDs differ and the server refuses the request. A native client sending a bearer token can omit the header. When present, it must match the verified identity.
+
+The map gets the verified Auth ID in the `X-Confirmed-Account` response header from `GET /api/me`. It sends that ID back when saving journal entries, favorites, and preferences. The server rejects a missing or mismatched confirmation on a cookie-based write. The same bearer token rules apply as for profiles. The browser keeps pending preference changes separate for each account.
+
+Each signed-in change has a separate entry in browser storage. A successful save removes only the entries it included. Other tabs can recover unsent changes after a reload. Confirmed account deletion clears that account’s unsent changes on this browser.
+
+The browser uses Web Locks to serialize preference saves for the same account. Where that API is unavailable, it fetches the version of the saved settings before reading the queue. The server accepts the write only if that version still matches. A conflict leaves the edits queued for another attempt. Each top-level preference is one choice, so changing the filters saves the complete filter set, including cleared values.
+
+The [favorite prompt](adr/0018-website-favorite-sign-in.md) remembers the selected spot in the initiating browser. The guest has 30 minutes to start signing in. Once an email confirmation or provider redirect is underway, the browser keeps the request for up to 24 hours. Password sign-in verifies the returned account. A redirect must match the verifier for the original sign-in attempt. A link opened in a different browser cannot resume that save.
+
+The first verified account claims older device favorites. Automatic transfers send the journal revision they read and leave other journal fields intact. Repeating an already saved favorite leaves its revision unchanged.
+
+Older unsent preferences had no owner. The browser recovers those settings on the device and leaves them out of account uploads. The tab that recovers them keeps showing those choices when the account connects. The same applies to choices made before the map verifies the account. Editing the same setting while signed in replaces the temporary choice and saves the new value to that account.
+
+When saving a journal entry, favorite, preference, or username, the server takes a shared lock on the Auth user and verifies the migration link inside the same transaction. Deletion takes an exclusive lock on that row first. This lets an earlier save finish before deletion reads the records, and prevents a later save from recreating them.
+
+The server uses the verified Auth ID to check the migration link and remove the Auth user, the link, and the personal records, preferences, and profile in one transaction. A conflicting identity blocks deletion. Shared availability, scoring defaults, and the audit trail remain.
+
+Before deploying, apply the profile schema, confirm the server database role has the required access, and test deletion with synthetic accounts in an isolated database. When comment or photo storage is added, include it in the deletion process and verify cleanup before publishing those features.
+
+### Sign-in maintenance
+
+Renew the [Apple web client secret](https://supabase.com/docs/guides/auth/social-sign-in/auth-apple) before **June 16, 2027 at 23:08 UTC**. Generate a replacement with the protected Sign in with Apple key and the website Services ID. Update the Apple provider in Supabase, keeping the Services ID first and the iPhone bundle ID second. Confirm that the website returns from Apple to the correct account and record the new expiry here. A redirect to Apple alone tests only the start of sign-in.
+
+The sender is `noreply@auth.bankandbend.com`. Supabase limits authentication mail to 30 messages per hour. The current Resend plan shares 100 emails a day and 3,000 a month across all domains. If users stop getting links, check both limits and the [Resend delivery errors](https://resend.com/docs/api-reference/errors) before requesting more emails. Confirm delivery with a test account and follow the link in the browser that requested it. See [[0006-accounts-sign-in-and-onboarding]](adr/0006-accounts-sign-in-and-onboarding.md) for the approved scope.
 
 ## Shared logic and offline research
 

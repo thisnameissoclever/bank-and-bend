@@ -32,7 +32,7 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .current-explanation b{color:var(--ink)}
 
 .filter-button>span{color:#173f35}
-.account-link{color:var(--muted);font-size:11px;text-decoration:none;white-space:nowrap}.account-link:hover{color:var(--text)}
+.account-link{color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.account-link:hover{color:var(--ink)}
 .availability-panel{border:1px solid #355545;background:#192e24;border-radius:10px;padding:14px;margin-bottom:18px}.availability-panel.is-inactive{border-color:#7c5c36;background:#342b20}.availability-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.availability-heading>b{color:#c4dec8}.is-inactive .availability-heading>b{color:#f2c58a}.availability-panel p{margin:8px 0;line-height:1.55;font-size:12px}.availability-panel small{font-size:10px;color:#b2b9b2}.availability-sources{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px}.availability-sources a{font-size:11px;color:#bcd4c1}.availability-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}.availability-form{margin-top:14px}.availability-form textarea,.availability-form input{max-width:100%;box-sizing:border-box}.availability-error{font-size:11px;color:#e5c39b;margin:6px 22px}.availability-error button{margin-left:8px;color:inherit;text-decoration:underline}.inactive-location{border-left:3px solid #ae8253}.inactive-marker span{outline:2px dashed #ffd5a2;outline-offset:3px}.inactive-marker span:after{content:'×';position:absolute;right:-5px;top:-8px;background:#4a3724;color:#ffd5a2;border-radius:50%;font-size:14px;width:15px;height:15px;line-height:14px}
 @media(max-width:760px){.account-link{font-size:10px}.header-right .privacy{display:none}}
 
@@ -253,6 +253,28 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .map-view[data-pins] .legend-pins,.map-view[data-unavailable] .legend-unavailable,.map-view[data-no-score] .legend-no-score{display:flex}
 .legend-pins{gap:4px;font-size:9px;white-space:nowrap}.legend-pins b{display:grid;place-items:center;flex:none;width:14px;height:14px;border:1.5px solid #7f966f;border-radius:4px 4px 4px 0;background:#17251f;color:var(--accent);font-size:8px}.legend-pins b.fishing{background:var(--pine);color:white;margin-left:5px}
 .legend-unavailable .legend-sample>span{border:0;outline:2px dashed #ffd5a2;outline-offset:1px;color:#ffd5a2;font-size:11px}
+/* Settings and detail favorite controls */
+.detail-favorite{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:12px;align-items:stretch}
+.detail-favorite .favorite-save,.detail-favorite .favorite-state,.detail-favorite .favorite-remove{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #52745d;border-radius:8px;font-size:13px;font-weight:650;line-height:1.3;text-align:left}
+.detail-favorite .favorite-save{justify-content:flex-start}.detail-favorite .favorite-state{padding-left:0;color:#e8f3bc;border-color:transparent}.detail-favorite .favorite-remove{justify-content:center;color:#9db0a5}.detail-favorite .favorite-remove:hover{background:#294536}.detail-favorite .is-unavailable{visibility:hidden}.detail-favorite [hidden]{display:none}.detail-favorite [aria-disabled=true]{opacity:.45;cursor:default}.detail-favorite :focus-visible{outline-offset:-4px}
+.display-settings{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:36px 42px}.display-settings h2{margin:0 36px 21px 0}.display-settings fieldset{min-inline-size:0;margin:0;padding:0;border:0}.display-settings legend,.display-settings h3{margin:0 0 9px;padding:0;color:var(--muted);font-size:14px;font-weight:700}.display-settings .display-choices{gap:8px}.display-settings .display-choices label{align-items:center;gap:11px;min-height:44px;padding:8px 13px}.display-settings .display-choices input{margin:0}.display-settings .location-settings{margin-top:21px}.display-settings .location-settings p{margin:0 0 10px;color:var(--ink);font-size:14px;line-height:1.55}.display-settings .scoring-settings-entry{margin-top:20px}
+@media(max-width:760px){.display-settings{padding:26px 23px;border-radius:12px}.display-settings h2{font-size:29px}}
+
+/* Keep imagery status in the map space above a mobile detail sheet. */
+.map-tile-status{position:absolute;top:68px;right:22px;z-index:800;display:flex;align-items:center;gap:4px;max-width:calc(100% - 24px);padding:0 2px 0 10px;border:1px solid #486655;border-radius:7px;background:#121e19;color:var(--ink);font-size:12px;line-height:1.35;white-space:nowrap}
+.map-tile-status button{min-height:44px;min-width:44px;border-radius:6px;color:var(--accent)}
+.map-tile-status button:hover{background:#2b4739}
+.map-tile-status button:first-of-type{text-decoration:underline;font-weight:650}
+.map-tile-status button:last-child{display:grid;place-items:center;color:var(--muted)}
+.map-area:has(.map-filter-reset) .map-tile-status{top:112px}
+.detail-tabs{overflow-x:auto}.detail-tabs button{flex-shrink:0}
+@media(max-width:760px){
+ .map-tile-status{top:57px;right:12px}
+ .map-area:has(.map-filter-reset):not(:has(.detail-panel)) .map-tile-status{top:126px}
+ .map-area:has(.detail-panel) .map-tile-status{top:57px}
+ .workspace .map-area:has(.map-tile-status) .detail-panel:not(.detail-modal):not(.detail-fullscreen){height:min(var(--detail-height,88%),calc(100% - 115px))}
+}
+
 /* Keep the desktop topbar single-row once Privacy policy joins the right cluster alongside real web fonts. */
 .header-privacy-link{color:var(--muted);font-size:11px;font-weight:400;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .header-privacy-link:hover{color:var(--ink)}

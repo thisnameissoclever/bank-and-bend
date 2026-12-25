@@ -11,16 +11,18 @@ const ts=require('typescript');
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 let cookieUser:string|null='cookie-user';
 const writes:string[]=[];
+const favoriteWrites:unknown[][]=[];
+const preferenceVersions:unknown[]=[];
 const owner=(user:string|null,editor:string)=>!!user&&user===editor;
 const mocks:Record<string,unknown>={
  '@supabase/ssr':{createServerClient:()=>({auth:{getUser:async()=>({data:{user:cookieUser?{id:cookieUser}:null},error:null})}})},
  'next/headers':{cookies:async()=>({getAll:()=>[],set:()=>{}})},
- 'lib/database':{getDatabase:()=>({prepare:()=>({bind:(id:string)=>({first:async()=>id==='native-owner'?{legacy_user_id:'owner'}:null})})})},
+ 'lib/database':{getDatabase:()=>({prepare:()=>({bind:(id:string)=>({first:async()=>id==='native-owner'?{legacy_user_id:'owner'}:null})}),withAccountWrite:async(_identity:unknown,work:(db:unknown)=>Promise<unknown>)=>work({})})},
  'lib/runtime':{env:{DB:{},AVAILABILITY_EDITOR_ID:'owner'}},
  'lib/corpus':{spots:[{id:'spot'}]},
  'lib/model':{accessIsSupported:()=>true},
- 'lib/store':{getPersonal:async(user:string)=>({user,records:{}}),patchPreferences:async(user:string)=>{writes.push(user);return {user};},saveRecord:async()=>({})},
- 'lib/favorite-store':{saveFavorite:async()=>({})},
+ 'lib/store':{getPersonal:async(user:string)=>({user,records:{}}),patchPreferences:async(user:string,_patch:unknown,_db:unknown,version:unknown)=>{writes.push(user);preferenceVersions.push(version);return version==='stale'?{conflict:true}:{user};},saveRecord:async()=>({}),preferencePatch:{parse:(value:unknown)=>value},recordSchema:{parse:(value:unknown)=>value}},
+ 'lib/favorite-store':{saveFavorite:async(...args:unknown[])=>{favoriteWrites.push(args);if(args[5]===999){const error=new Error('conflict');error.name='FavoriteRevisionConflict';throw error;}return {record:{favorite:false,revision:5}};}},
  'lib/availability':{canEditAvailability:owner,availabilityWriteSchema:{parse:(value:unknown)=>value},AvailabilityPermissionError:class extends Error{}},
  'lib/availability-store':{createAvailabilityStore:()=>({get:async()=>({records:{}}),save:async(user:string)=>{writes.push(user);return {saved:true};}})},
  'lib/scoring-settings':{canEditScoring:owner,ScoringPermissionError:class extends Error{},createScoringStore:()=>({get:async()=>({weights:{}}),save:async(user:string)=>{writes.push(user);return {settings:{saved:true}};}})},
@@ -72,14 +74,45 @@ test('API handlers verify bearer tokens and enforce account ownership',async()=>
    assert.equal((await routes[name].POST(req('POST',undefined,body))).status,401,name);
    cookieUser='cookie-user';
   }
-  assert.equal((await (await routes.me.GET(req('GET','Bearer owner-token'))).json()).user,'owner');
+  const migrated=await routes.me.GET(req('GET','Bearer owner-token'));
+  assert.equal(migrated.headers.get('x-confirmed-account'),'native-owner');
+  assert.match(migrated.headers.get('cache-control')??'',/no-store/);
+  assert.equal((await migrated.json()).user,'owner');
   assert.equal((await (await routes.me.GET(req('GET'))).json()).user,'cookie-user');
   assert.equal((await routes.me.GET(req('GET','Bearer invalid'))).status,401);
   assert.equal((await routes.me.GET(req('GET','Bearer a, Bearer b'))).status,401);
+  const personal=(token:string|undefined,confirmed:string|undefined)=>new Request('https://site.test/api/me',{method:'POST',headers:{...(token?{authorization:token}:{}),...(confirmed!==undefined?{'x-confirmed-account':confirmed}:{})},body:JSON.stringify({kind:'preferences',patch:{}})});
+  const before=writes.length;
+  assert.equal((await routes.me.POST(personal(undefined,undefined))).status,412);
+  assert.equal((await routes.me.POST(personal(undefined,'another-account'))).status,412);
+  assert.equal(writes.length,before);
+  assert.equal((await routes.me.POST(personal(undefined,'cookie-user'))).status,200);
+  assert.equal(writes.at(-1),'cookie-user');
+  assert.equal((await routes.me.POST(personal('Bearer owner-token','owner'))).status,412);
+  assert.equal((await routes.me.POST(personal('Bearer owner-token','native-owner'))).status,200);
+  assert.equal(writes.at(-1),'owner');
   assert.equal((await routes.me.POST(req('POST','Bearer other-token',{kind:'preferences',patch:{}}))).status,200);
   assert.equal(writes.at(-1),'native-other');
   assert.equal((await routes.me.POST(req('POST','Bearer invalid',{kind:'preferences',patch:{}}))).status,401);
   assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{kind:'preferences',patch:{}},'https://other.test'))).status,403);
+  for(const expectedPreferenceVersion of [42,true,'',{},'x'.repeat(129)])assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{kind:'preferences',patch:{},expectedPreferenceVersion}))).status,400);
+  assert.equal((await routes.me.POST(req('POST','Bearer invalid',{kind:'preferences',patch:{},expectedPreferenceVersion:null}))).status,401);
+  assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{kind:'preferences',patch:{},expectedPreferenceVersion:null}))).status,200);
+  assert.equal(preferenceVersions.at(-1),null);
+  assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{kind:'preferences',patch:{},expectedPreferenceVersion:'stale'}))).status,409);
+
+  const favorite={kind:'favorite',spotId:'spot',favorite:true};
+  const automatic=await routes.me.POST(req('POST','Bearer owner-token',{...favorite,expectedRevision:4}));
+  assert.equal(automatic.status,200);assert.deepEqual(await automatic.json(),{record:{favorite:false,revision:5}});
+  assert.deepEqual(favoriteWrites.at(-1)?.slice(1),['owner','spot',true,false,4]);
+  assert.equal((await routes.me.POST(req('POST','Bearer owner-token',favorite))).status,200);
+  assert.equal(favoriteWrites.at(-1)?.[5],undefined);
+  assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{...favorite,expectedRevision:0}))).status,200);
+  const beforeInvalid=favoriteWrites.length;
+  for(const expectedRevision of [-1,1.5,Number.MAX_SAFE_INTEGER+1,null,'1'])assert.equal((await routes.me.POST(req('POST','Bearer owner-token',{...favorite,expectedRevision}))).status,400);
+  assert.equal(favoriteWrites.length,beforeInvalid);
+  const conflict=await routes.me.POST(req('POST','Bearer owner-token',{...favorite,expectedRevision:999}));
+  assert.equal(conflict.status,409);assert.deepEqual(await conflict.json(),{error:'Favorite revision conflict'});
   assert.ok(calls.includes('Bearer owner-token'));
  }finally{
   globalThis.fetch=oldFetch;

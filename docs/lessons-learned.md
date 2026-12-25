@@ -8,6 +8,44 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Retry a failed signup without refilling the form
+
+The signup test used to type the password again after a failed submission. That masked a form reset that prevented a direct retry. Keep the password masked in the open form until the visitor succeeds or leaves signup. Test a failed submission with the password visible, check that it becomes hidden, and retry without entering it again.
+
+## Verify dialog placement on the actual page
+
+The standalone favorite prompt was centered, but the site reset the browser’s default dialog margins. The prompt opened in the upper-left corner. Set the dialog margins explicitly and check the center of the rendered dialog against the viewport on phones, unfolded screens, tablets, and desktops. A page can pass an overflow check with the dialog in the wrong place.
+
+## Match a pending favorite to the sign-in that started it
+
+When the first account request failed, the map offered the guest sign-in prompt to someone already signed in. The account page found the session and dropped the favorite request. Keep saving disabled until the map confirms guest access or loads the account records. Test an unavailable account service followed by a successful retry and a single save.
+
+Another tab can sign in after the map confirms guest access. A fresh favorite request must still open the sign-in or signup form the visitor chose. Verify that opening the form leaves the other account untouched and that only completing the chosen sign-in saves the spot.
+
+Two tabs can start sign-in before the first request finishes. Reading a shared verifier cookie afterward can pair the first tab’s favorite with the second tab’s account. Capture the verifier digest as the sign-in library writes its cookie in the initiating tab. Test overlapping sign-ins and check that only the matching successful callback resumes the save.
+
+## Test unsent filters in two tabs
+
+The map recovered old unsent filters in memory, then lost them when sign-in navigated away. Keep those fields in the tab across the redirect. A change with no known owner stays out of the account upload queue. Test the round trip from the map through sign-in, reload the page, then switch accounts and check which filters appear.
+
+Two tabs for the same account shared one saved copy of their unsent changes. A successful save in one tab could erase a failed change from the other. Keep each change until the server accepts it. Test with two tabs offline, change a different setting in each, reload, and verify that both choices reach the account after reconnection. Confirm that deleting the account clears its unsent changes without affecting another account on the same browser.
+
+## Check the account header with larger text
+
+At 125 percent text size on a phone, the brand could shrink inside its box while the letters ran into the return link. The page still fit the viewport, so the general layout check missed the collision. Keep each action intact and let the header wrap. Check the space between the two links and verify that the words “Back to map” stay together.
+
+## Check the account again when someone confirms deletion
+
+An early version of the deletion page sent the current session cookie without checking which account opened the confirmation. A sign-in in another tab could change the account in between. Bind confirmation to the identity shown when the page opened. Test opening the page as one user and submitting with another user's session. Neither account should change.
+
+The password form verified the account, then asked the shared browser client to change the password. The client read the session again, so a sign-in in another tab could redirect the change to a different account. Use the verified token throughout the operation. Test a switch during verification, the password change, deletion, and sign-out. Check which token each request used and which cookies remain.
+
+The map used to upload pending filters before checking the account when a tab regained focus. If another tab had signed in to a different account, that account could receive the changes. Bind each save to the account that loaded the data and keep pending changes separate. Test switching accounts with unsaved filters and an open journal draft.
+
+When the initial account check failed, reconnecting could replace filters chosen offline with the settings on the server. Keep those choices in the tab until the person changes them. Test a failed initial request followed by a successful refresh and check both the visible choices and the outgoing requests.
+
+A save can pass authentication before the user deletes the account, then write after deletion. Lock the same Auth row in both transactions. Test both orders for newly created and migrated accounts. After deletion, a delayed save must leave the journal, preferences, and profile empty.
+
 ## Keep the map available when the first-launch record is unreadable
 
 The first-launch controller treated a failed read as a fresh install. A returning angler could see the account choices and permission prompts again. If the read fails, open the map for that session and leave the record alone. When saving completion fails, check whether the write reached storage before trying again. Test both a lost response and unavailable storage, then reopen the app after storage recovers and check that no prompt repeats.

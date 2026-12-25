@@ -3,7 +3,7 @@ title: No account is required, and sign-in offers Google, Apple, and a password
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - code: lib/auth
   - code: lib/favorites.ts
@@ -25,6 +25,12 @@ People can use the map and read research without an account. The owner wants the
 - People sign in with their email address and a password. The username is a separate public name shown on comments ([[0005-comments]](0005-comments.md)).
 - The site offers the same methods, because the apps and the site share accounts.
 - Apple requires a second, privacy-limited sign-in beside Google on iPhone, which Sign in with Apple provides. Google blocks its sign-in inside app web views, so the apps use the native Google and Apple sign-in flows.
+
+## Account email
+
+Supabase sends confirmation and password reset links through Resend from `auth.bankandbend.com`. The owner approved using the last available domain on the existing free plan. [Supabase's default sender](https://supabase.com/docs/guides/auth/auth-smtp) limits delivery to project team members, so it cannot serve public sign-ups.
+
+Use a sending-only key restricted to that subdomain. Leave existing mail routing alone. The owner approved no additional charges. Check [[ARCHITECTURE]](../ARCHITECTURE.md) for limits and renewal steps.
 
 ## Onboarding and permissions
 

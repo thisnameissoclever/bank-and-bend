@@ -6,10 +6,12 @@ import type {Database,Statement,DatabaseResult} from '../lib/database.ts';
 import {saveFavorite} from '../lib/favorite-store.ts';
 import {createScoringStore} from '../lib/scoring-settings.ts';
 import {createAvailabilityStore} from '../lib/availability-store.ts';
-import {preferenceWriteSql} from '../lib/preference-storage.ts';
+import {guardedPreferenceWriteSql,preferenceWriteSql} from '../lib/preference-storage.ts';
 import {RETIRE_SPECIES_PREFERENCES} from '../lib/retired-score-storage.ts';
 import {WEIGHTS,clearedFilters} from '../lib/model.ts';
 import {safeReturnPath} from '../lib/auth/return-path.ts';
+import {createAccountProfileStore} from '../lib/account-profile.ts';
+
 import {publicSpot} from '../lib/public-research.ts';
 import type {Spot} from '../lib/model.ts';
 import {createCatalogVersions} from '../lib/catalog-server.ts';
@@ -69,17 +71,43 @@ test('PostgreSQL favorites preserve comments and visits and isolate accounts',as
  await saveFavorite(db,'other','lake',false);
  assert.equal((await db.prepare('SELECT COUNT(*)::int AS count FROM personal_records').first<{count:number}>())?.count,2);
  const stale=await db.prepare('UPDATE personal_records SET payload=$1 WHERE user_id=$2 AND spot_id=$3 AND revision=$4').bind('{}','owner','lake',3).run();assert.equal(stale.meta.changes,0);
- assert.equal((await saveFavorite(db,'owner','lake',false)).record.notes,initial.notes);
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true)).record,{...initial,favorite:true,revision:4});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',false)).record,{...initial,favorite:false,revision:5});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true,false,4)).record,{...initial,favorite:false,revision:5});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true,false,0)).record,{...initial,favorite:false,revision:5});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true,false,5)).record,{...initial,favorite:true,revision:6});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true,false,6)).record,{...initial,favorite:true,revision:6});
+ const added=await saveFavorite(db,'owner','new',true,true,0);
+ assert.deepEqual(added.record,{visited:true,rating:null,notes:'',lastVisited:'',favorite:true,revision:1});
+ assert.deepEqual((await saveFavorite(db,'owner','new',true,false,0)).record,added.record);
+ await assert.rejects(saveFavorite(db,'owner','missing',true,false,2),{name:'FavoriteRevisionConflict'});
+ assert.equal(await db.prepare('SELECT payload FROM personal_records WHERE user_id=$1 AND spot_id=$2').bind('owner','missing').first(),null);
  await assert.rejects(saveFavorite(db,'','lake',true),/Sign in/);
  }finally{await pg.close();}
 });
 test('PostgreSQL preference patches replace nested filters and retain other settings',async()=>{
  const {db,pg}=await database();try{
- const write=(user:string,patch:object)=>db.prepare(preferenceWriteSql(Object.keys(patch))).bind(user,JSON.stringify(patch),'2026-11-02').run();
+ const write=(user:string,patch:object)=>db.prepare(preferenceWriteSql(Object.keys(patch))).bind(user,JSON.stringify(patch)).run();
  await write('owner',{filters:{...clearedFilters(),query:'lake',minScores:{seclusion:9}},sort:'drive',mapLayer:'satellite'});
  await write('owner',{filters:clearedFilters()});await write('other',{sort:'name'});
  const row=await db.prepare('SELECT payload FROM preferences WHERE user_id=$1').bind('owner').first<{payload:string}>();
  assert.deepEqual(JSON.parse(row!.payload),{filters:clearedFilters(),sort:'drive',mapLayer:'satellite'});
+ }finally{await pg.close();}
+});
+test('PostgreSQL guarded preference writes reject stale snapshots',async()=>{
+ const {db,pg}=await database();try{
+ const read=()=>db.prepare('SELECT payload,updated_at FROM preferences WHERE user_id=$1').bind('owner').first<{payload:string;updated_at:string}>();
+ const guarded=(patch:object,version:string|null)=>{const statement=db.prepare(guardedPreferenceWriteSql(version));return (version===null?statement.bind('owner',JSON.stringify(patch)):statement.bind('owner',JSON.stringify(patch),version)).run()};
+ assert.equal(await read(),null);
+ assert.equal((await guarded({sort:'name'},null)).meta.changes,1);
+ const original=(await read())!.updated_at;
+ assert.equal((await guarded({mapLayer:'satellite'},original)).meta.changes,1);
+ const newer=await read();assert.notEqual(newer!.updated_at,original);
+ assert.equal((await guarded({sort:'drive'},original)).meta.changes,0);
+ assert.equal((await guarded({sort:'drive'},null)).meta.changes,0);
+ assert.deepEqual(JSON.parse((await read())!.payload),{sort:'name',mapLayer:'satellite'});
+ assert.equal((await guarded({sort:'drive'},newer!.updated_at)).meta.changes,1);
+ assert.notEqual((await read())!.updated_at,newer!.updated_at);
  }finally{await pg.close();}
 });
 test('PostgreSQL retired preference keys are removed without changing other choices',async()=>{
@@ -173,7 +201,7 @@ test('catalog availability revision advances when audit IDs commit out of order'
 test('new tables deny direct public reads unless the server role is used',async()=>{
  const {pg}=await database();try{
  const grants=await pg.query<{tablename:string;anon_read:boolean;authenticated_read:boolean}>("SELECT tablename,has_table_privilege('anon','public.'||tablename,'SELECT') AS anon_read,has_table_privilege('authenticated','public.'||tablename,'SELECT') AS authenticated_read FROM pg_tables WHERE schemaname='public'");
- assert.equal(grants.rows.length,6);
+ assert.equal(grants.rows.length,7);
  assert.ok(grants.rows.every(row=>!row.anon_read&&!row.authenticated_read));
  await pg.exec('CREATE ROLE anonymous');
  await pg.exec('GRANT USAGE ON SCHEMA public TO anonymous; GRANT SELECT ON ALL TABLES IN SCHEMA public TO anonymous;');
@@ -181,6 +209,36 @@ test('new tables deny direct public reads unless the server role is used',async(
  await pg.exec('SET ROLE anonymous');
  assert.equal((await pg.query('SELECT * FROM preferences')).rows.length,0);
  await pg.exec('RESET ROLE');
+ }finally{await pg.close();}
+});
+test('PostgreSQL account profiles enforce unique public names and isolate users',async()=>{
+ const {db,pg}=await database();try{
+ await pg.exec(readFileSync(new URL('../db/001-initial.sql',import.meta.url),'utf8'));
+ const store=createAccountProfileStore(db,()=> 'amber river pine');
+ assert.deepEqual(await store.update('first','  River   Walker  '),{username:'River Walker'});
+ assert.deepEqual(await store.getOrCreate('first'),{username:'River Walker'});
+ assert.deepEqual(await store.update('second','river walker'),{conflict:true});
+ assert.deepEqual(await store.update('second','Lake Friend'),{username:'Lake Friend'});
+ assert.deepEqual(await store.update('second','RIVER WALKER'),{conflict:true});
+ assert.deepEqual(await store.getOrCreate('second'),{username:'Lake Friend'});
+ await assert.rejects(store.update('second','name@example.com'),/Invalid username/);
+ assert.deepEqual(await store.getOrCreate('second'),{username:'Lake Friend'});
+ await assert.rejects(pg.query('INSERT INTO account_profiles VALUES($1,$2)',['third','river walker']));
+ await assert.rejects(pg.query('INSERT INTO account_profiles VALUES($1,$2)',['third',' email@example.com']));
+ }finally{await pg.close();}
+});
+test('PostgreSQL account profiles handle concurrent creation and generated collisions',async()=>{
+ const {db,pg}=await database();try{
+ await createAccountProfileStore(db).update('reserved','amber river pine');
+ let index=0;
+ const generated=['amber river pine','blue lake oak','green creek fern','gold shore moss'];
+ const store=createAccountProfileStore(db,()=>generated[index++]??'willow brook dawn');
+ const [one,same,other]=await Promise.all([store.getOrCreate('one'),store.getOrCreate('one'),store.getOrCreate('other')]);
+ assert.deepEqual(one,same);
+ assert.notEqual(one.username.toLowerCase(),other.username.toLowerCase());
+ assert.deepEqual(Object.keys(one),['username']);
+ assert.deepEqual(Object.keys(other),['username']);
+ assert.equal((await pg.query('SELECT * FROM account_profiles WHERE user_id=$1',['one'])).rows.length,1);
  }finally{await pg.close();}
 });
 test('sign-in return paths reject external and recursive destinations',()=>{
