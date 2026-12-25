@@ -214,6 +214,10 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - Added the permission order and storage recovery behavior to [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) and the failed-read test case to [[lessons-learned]](lessons-learned.md).
 
+## 2026-12-24: stocking delivery and advisory IDs
+
+- [[DATA-MODEL]](DATA-MODEL.md) explains how to preserve a delivery's identity through corrections and distinguish replacement water advisories. [[METHODOLOGY]](METHODOLOGY.md) links to the delivery rules from the stocking checks.
+
 ## 2026-12-24: project credentials
 
 - [[0022-credential-storage]](adr/0022-credential-storage.md) records credential permissions, lifetimes, and encrypted synchronization. [[ARCHITECTURE]](ARCHITECTURE.md) links to the decision from the environment reference.
