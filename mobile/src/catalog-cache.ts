@@ -105,7 +105,8 @@ export async function createCatalogCache(options: Options) {
     await Promise.all(Array.from({length: Math.max(1, Math.min(8, Math.floor(options.concurrency ?? 4) || 1))}, worker));
     const candidate = await validate({list: {body, tag}, shards}, options.hash);
     if (controller.signal.aborted) throw new Error('Catalog refresh timed out');
-    if (candidate.list.availabilityRevision < current.list.availabilityRevision) throw new Error('Catalog availability revision regressed');
+    // Compare against the baseline used for this request so concurrent reconciliation wins cleanly instead of tripping a false regression error.
+    if (candidate.list.availabilityRevision < started.list.availabilityRevision) throw new Error('Catalog availability revision regressed');
     return candidate;
    };
    try {

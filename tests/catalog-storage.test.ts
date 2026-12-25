@@ -204,6 +204,8 @@ test('reconciliation proceeds during a stalled request and an old response canno
  assert.equal(reader.snapshot.list.availabilityRevision, 2);
  release(response(later)); await pending;
  assert.equal(reader.snapshot.list.availabilityRevision, 2);
+ assert.equal(reader.status, 'unchanged');
+ assert.equal(reader.lastError, null);
  const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
  assert.equal(JSON.parse(row!.body).list.tag, latest.list.tag); db.close();
 });
@@ -314,4 +316,35 @@ test('successful repair clears the reconciliation diagnostic', async () => {
  await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', '{broken');
  await reader.reconcile(); assert.ok(reader.reconciliationError);
  await reader.refresh(); assert.equal(reader.reconciliationError, null); db.close();
+});
+
+test('a same-revision recheck shares the original timeout deadline', async () => {
+ const intermediate = createCatalogFiles({spots: [spot], availabilityRecords: {}, availabilityRevision: 0, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-02'} as CatalogInput);
+ const corrected = createCatalogFiles({spots: [spot], availabilityRecords: {}, availabilityRevision: 0, weights: WEIGHTS, weightsRevision: 0, checkedAt: '2026-01-03'} as CatalogInput);
+ const db = new DatabaseSync(':memory:');
+ const database: CatalogDatabase = {execAsync: async sql => db.exec(sql), runAsync: async (sql, ...params) => db.prepare(sql).run(...params), getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null};
+ await database.execAsync('CREATE TABLE catalog_snapshot (id INTEGER PRIMARY KEY, body TEXT NOT NULL)');
+ await database.runAsync('INSERT INTO catalog_snapshot VALUES (1, ?)', JSON.stringify(seed));
+ let calls = 0; let secondAborted = false; let releaseFirst!: (value: Response) => void;
+ const reader = await createStoredCatalogCache({database, seed, hash: sha256, timeoutMs: 300, fetch: async (_url, init) => {
+  calls++;
+  if (calls === 1) return new Promise<Response>(resolve => {releaseFirst = resolve;});
+  return new Promise<Response>((_resolve, reject) => {
+   init?.signal?.addEventListener('abort', () => {secondAborted = true; reject(new DOMException('aborted', 'AbortError'));}, {once: true});
+  });
+ }});
+ const start = Date.now();
+ const pending = reader.refresh();
+ await database.runAsync('UPDATE catalog_snapshot SET body = ? WHERE id = 1', JSON.stringify(intermediate));
+ await reader.reconcile();
+ setTimeout(() => releaseFirst(response(corrected)), 150);
+ await pending;
+ const elapsed = Date.now() - start;
+ assert.equal(calls, 2);
+ assert.equal(secondAborted, true);
+ assert.equal(reader.status, 'refresh-error');
+ assert.match(String(reader.lastError), /timed out/);
+ // A fresh 300 ms timer on the second request would push completion past ~450 ms.
+ assert.ok(elapsed < 420, `Expected shared timeout under 420ms, got ${elapsed}ms`);
+ db.close();
 });
