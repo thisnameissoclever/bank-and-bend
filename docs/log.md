@@ -219,6 +219,10 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - Recorded the public comment screening decision in [[0021-public-comment-screening]](adr/0021-public-comment-screening.md) and linked it from [[0005-comments]](adr/0005-comments.md).
 - [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) records the decision to wait for the account screens before the first iOS Simulator compile.
 
+## 2026-12-24: stocking delivery and advisory IDs
+
+- [[DATA-MODEL]](DATA-MODEL.md) explains how to preserve a delivery's identity through corrections and distinguish replacement water advisories. [[METHODOLOGY]](METHODOLOGY.md) links to the delivery rules from the stocking checks.
+
 ## 2026-12-24: project credentials
 
 - [[0022-credential-storage]](adr/0022-credential-storage.md) records credential permissions, lifetimes, and encrypted synchronization. [[ARCHITECTURE]](ARCHITECTURE.md) links to the decision from the environment reference.
