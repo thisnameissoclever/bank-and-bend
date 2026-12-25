@@ -17,6 +17,8 @@
 .account-shell button:not(.account-primary):not(.account-danger):not(.account-text):not(:disabled):hover,.account-guest:hover{background:#263f33}.account-shell button:disabled{opacity:.6;cursor:default}
 .account-shell .account-primary{background:var(--primary);border-color:var(--primary);color:#152118}
 .account-shell .account-primary:not(:disabled):hover{background:#d5e7aa;border-color:#d5e7aa}
+.account-shell .account-primary:disabled{background:#22352c;border-color:#446053;color:#b9cdbe;opacity:1}
+.account-shell .account-delete{color:#f1b0a7!important;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 12px}
 .account-shell .account-danger{background:#f1b0a7;border-color:#f1b0a7;color:#321b18}
 .account-shell .account-danger:not(:disabled):hover{background:#ffd0c8;border-color:#ffd0c8}
 .account-providers,.account-shell form,.account-actions{display:grid;gap:14px}

@@ -355,7 +355,7 @@ export default function SignIn() {
   {view === 'saved' && message && <button disabled={busy} onClick={retryRecoverySignOut}>Sign out</button>}
   {view === 'account' && <div className="account-actions">
 <button disabled={busy} onClick={signOut}>Sign out</button>
-<a className="account-text" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>
+<a className="account-text account-delete" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>
 </div>}
   {view === 'delete' && <div className="account-decision">
 <button disabled={busy || !confirmedUserId} onClick={() => { window.history.replaceState(null, '', '/auth/sign-in'); if (confirmedUserId) void loadProfile(confirmedUserId).then(() => change('account')).catch(() => { setMessage('Could not load your account.'); setView('account'); }); }}>Cancel</button>
