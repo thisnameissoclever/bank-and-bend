@@ -119,3 +119,30 @@ test('real release client keeps required gate active across offline, HTTP error,
     {action: 'none'},
   ]);
 });
+
+test('withdrawing a release with latest null and minimum null clears required gate', async () => {
+  const policyUrl = 'https://policy.example/api/mobile/v1/releases';
+  const requiredBody = {schemaVersion: 1, platforms: {android: {latest: '0.2.0', minimum: '0.2.0'}}};
+  const removedBody = {schemaVersion: 1, platforms: {android: {latest: null, minimum: null}}};
+  const responses = [requiredBody, removedBody];
+  const client = createMobileReleaseClient('android', '0.1.0', true, async () => ({ok: true, url: policyUrl, json: async () => responses.shift()}), 5000, policyUrl);
+  const decisions: ReleaseDecision[] = [];
+  const controller = createStoreUpdateController(client, {onDecision: (d) => decisions.push(d), onOptionalIos() {}});
+  await controller.check();
+  await controller.check();
+  assert.deepEqual(decisions, [
+    {action: 'required', target: {kind: 'play', packageName: 'com.bankandbend.app'}},
+    {action: 'none'},
+  ]);
+});
+
+test('invalidate settles a pending check immediately even when fetch ignores AbortSignal', async () => {
+  const client = createMobileReleaseClient('android', '0.1.0', true, () => new Promise(() => {}), 60000);
+  const pending = client.checkOutcome();
+  client.invalidate();
+  const outcome = await Promise.race([
+    pending,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('hung after invalidate')), 250)),
+  ]);
+  assert.deepEqual(outcome, {status: 'unavailable'});
+});

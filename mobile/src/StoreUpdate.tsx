@@ -1,7 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import Constants from 'expo-constants';
-import {SafeAreaView} from 'react-native-safe-area-context';
 import {createMobileReleaseClient, type ReleaseDecision} from '@bank-and-bend/core/mobile-release';
 import {createStoreUpdateController} from './store-update';
 
@@ -19,7 +18,9 @@ export function StoreUpdate({children, onOptionalPlayUpdate}: Props) {
   const [decision, setDecision] = useState<ReleaseDecision>({action: 'none'});
   const controllerRef = useRef<ReturnType<typeof createStoreUpdateController> | null>(null);
   const optionalPlayRef = useRef(onOptionalPlayUpdate);
-  optionalPlayRef.current = onOptionalPlayUpdate;
+  useEffect(() => {
+    optionalPlayRef.current = onOptionalPlayUpdate;
+  }, [onOptionalPlayUpdate]);
 
   const hasOptionalPlay = Boolean(onOptionalPlayUpdate);
   useEffect(() => {
@@ -58,9 +59,10 @@ export function StoreUpdate({children, onOptionalPlayUpdate}: Props) {
 
   const required = decision.action === 'required' ? decision : null;
   // Render in place of children so iOS never tries to present a second Modal over an open sheet.
+  // App.tsx already wraps StoreUpdate in SafeAreaView, so a plain View avoids doubled insets.
   if (required) {
     return (
-      <SafeAreaView style={styles.screen}>
+      <View style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.panel}>
             <Text accessibilityRole="header" style={styles.title}>Update required</Text>
@@ -75,7 +77,7 @@ export function StoreUpdate({children, onOptionalPlayUpdate}: Props) {
             </View>
           </View>
         </ScrollView>
-      </SafeAreaView>
+      </View>
     );
   }
   return <>{children}</>;

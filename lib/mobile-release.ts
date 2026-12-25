@@ -32,10 +32,18 @@ function parseReleasePolicy(policy: unknown, platform: ReleasePlatform, installe
   const platforms = record(root?.platforms);
   const release = record(platforms?.[platform]);
   const installed = version(installedVersion);
-  const latest = version(release?.latest);
-  if (root?.schemaVersion !== 1 || !release || !installed || !latest) return { status: 'unavailable' };
-
+  if (root?.schemaVersion !== 1 || !release || !installed) return { status: 'unavailable' };
   if (!Object.prototype.hasOwnProperty.call(release, 'minimum')) return { status: 'unavailable' };
+  // An explicit null pair withdraws the release and unblocks any previously gated build.
+  if (release.latest === null && release.minimum === null) {
+    if (platform === 'ios' && release.appStoreId !== null && !(typeof release.appStoreId === 'string' && /^[1-9]\d*$/.test(release.appStoreId))) {
+      return { status: 'unavailable' };
+    }
+    return { status: 'ok', decision: { action: 'none' } };
+  }
+  const latest = version(release.latest);
+  if (!latest) return { status: 'unavailable' };
+
   const minimum = release.minimum === null ? null : version(release.minimum);
   if ((release.minimum !== null && !minimum) || (minimum && compare(minimum, latest) > 0)) return { status: 'unavailable' };
   let target: Exclude<ReleaseDecision, { action: 'none' }>['target'];
@@ -76,6 +84,7 @@ export function createMobileReleaseClient(
   let pendingDecision: Promise<ReleaseDecision> | null = null;
   let controller: AbortController | null = null;
   let activeTimer: ReturnType<typeof setTimeout> | undefined;
+  let resolveTimeout: ((outcome: ReleaseOutcome) => void) | null = null;
   let generation = 0;
   let disposed = false;
   const unavailable: ReleaseOutcome = { status: 'unavailable' };
@@ -84,6 +93,11 @@ export function createMobileReleaseClient(
     if (activeTimer !== undefined) {
       clearTimeout(activeTimer);
       activeTimer = undefined;
+    }
+    if (resolveTimeout) {
+      const done = resolveTimeout;
+      resolveTimeout = null;
+      done(unavailable);
     }
   }
 
@@ -105,7 +119,10 @@ export function createMobileReleaseClient(
     const requestController = new AbortController();
     controller = requestController;
     const timeout = new Promise<ReleaseOutcome>(resolve => {
+      resolveTimeout = resolve;
       activeTimer = setTimeout(() => {
+        activeTimer = undefined;
+        resolveTimeout = null;
         requestController.abort();
         resolve(unavailable);
       }, Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : RELEASE_TIMEOUT_MS);

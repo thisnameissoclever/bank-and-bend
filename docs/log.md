@@ -201,7 +201,6 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[0017-tablets-and-foldables]](adr/0017-tablets-and-foldables.md) records support for tablet and unfolded phone screens.
 - Linked the map, shared package, offline catalog, and [Explore launch decision](adr/0014-open-explore-on-the-map.md) to the mobile files that implement them.
 - [[lessons-learned]](lessons-learned.md) records the check for research diagnostics in mobile source descriptions.
-- [[0003-app-updates-and-version-compatibility]](adr/0003-app-updates-and-version-compatibility.md) covers staggered store releases, minimum versions, and how to withdraw an update.
 
 ## 2026-12-23: shared emulator reservations
 
@@ -247,3 +246,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: store listing copy
 
 - Added [[store-listing]](store-listing.md) with the Apple App Store and Google Play titles, descriptions, promotional text, and Oregon and Washington city coverage list.
+
+## 2026-12-25: mobile store updates
+
+- [[0003-app-updates-and-version-compatibility]](adr/0003-app-updates-and-version-compatibility.md) covers staggered store releases, minimum versions, and how to withdraw an update.
