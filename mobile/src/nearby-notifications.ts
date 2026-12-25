@@ -46,11 +46,18 @@ export const DEFAULT_NEARBY_NOTIFICATION_SETTINGS: NearbyNotificationSettings = 
   goodSpotThreshold: 8,
 };
 
+export type FavoriteBaselineContext = {
+  userId: string;
+  favoriteIds: string[];
+  stockedEnabled: boolean;
+} | null;
+
 type NearbyBaseline = {
   day: string;
   spots: ProjectedNearbySpot[];
   seen: NotificationSnapshot;
   settings: NearbyNotificationSettings;
+  favoriteBaseline?: FavoriteBaselineContext;
 };
 
 type ProjectedNearbySpot = Pick<
@@ -306,6 +313,60 @@ export async function clearLastForegroundPosition(store: StorageAdapter): Promis
   await store.removeItem(NEARBY_LAST_POSITION_KEY).catch(() => {});
 }
 
+export async function ensureForegroundLocationForNearby(deps: {
+  getPermission: () => Promise<{granted: boolean; canAskAgain: boolean}>;
+  requestPermission: () => Promise<{granted: boolean; canAskAgain: boolean}>;
+  readPosition: () => Promise<Origin>;
+  savePosition: (point: Origin) => Promise<boolean>;
+  hasSavedPosition: () => Promise<boolean>;
+  promptOpenSettings: () => void;
+}): Promise<{permission: 'granted' | 'denied' | 'settings'; hasPosition: boolean}> {
+  let perm = await deps.getPermission();
+  if (!perm.granted && perm.canAskAgain) {
+    perm = await deps.requestPermission();
+  }
+  if (!perm.granted) {
+    if (!perm.canAskAgain) {
+      deps.promptOpenSettings();
+      return {permission: 'settings', hasPosition: false};
+    }
+    return {permission: 'denied', hasPosition: false};
+  }
+  if (await deps.hasSavedPosition()) {
+    return {permission: 'granted', hasPosition: true};
+  }
+  try {
+    const point = await deps.readPosition();
+    const saved = await deps.savePosition(point);
+    return {permission: 'granted', hasPosition: saved};
+  } catch {
+    return {permission: 'granted', hasPosition: false};
+  }
+}
+
+export function intersectNearbyFavoriteBaseline(
+  store: StorageAdapter,
+  userId: string,
+  favSettings: {enabled: boolean; stocked: boolean},
+): Promise<void> {
+  return serialize(async () => {
+    const rawBaseline = await store.getItem(NEARBY_BASELINE_KEY).catch(() => null);
+    if (!rawBaseline) return;
+    const parsed = readBaseline(rawBaseline);
+    if (!parsed?.favoriteBaseline || parsed.favoriteBaseline.userId !== userId) return;
+    const nextStocked = parsed.favoriteBaseline.stockedEnabled && favSettings.enabled && favSettings.stocked;
+    if (nextStocked === parsed.favoriteBaseline.stockedEnabled) return;
+    const updated: NearbyBaseline = {
+      ...parsed,
+      favoriteBaseline: {
+        ...parsed.favoriteBaseline,
+        stockedEnabled: nextStocked,
+      },
+    };
+    await store.setItem(NEARBY_BASELINE_KEY, JSON.stringify(updated)).catch(() => {});
+  });
+}
+
 export async function readNearbyNotificationSettings(
   store: StorageAdapter,
 ): Promise<NearbyNotificationSettings> {
@@ -458,11 +519,28 @@ function readBaseline(raw: string | null): NearbyBaseline | null {
     }
     const settings = parseNearbyNotificationSettings(parsed.settings);
     if (!settings) return null;
+    let favoriteBaseline: FavoriteBaselineContext = null;
+    if (isObject(parsed.favoriteBaseline)) {
+      const fb = parsed.favoriteBaseline;
+      if (
+        typeof fb.userId === 'string' &&
+        fb.userId.trim().length > 0 &&
+        Array.isArray(fb.favoriteIds) &&
+        typeof fb.stockedEnabled === 'boolean'
+      ) {
+        favoriteBaseline = {
+          userId: fb.userId,
+          favoriteIds: fb.favoriteIds.filter((id): id is string => typeof id === 'string' && id.trim().length > 0),
+          stockedEnabled: fb.stockedEnabled,
+        };
+      }
+    }
     return {
       day: parsed.day,
       spots: parsed.spots as ProjectedNearbySpot[],
       seen: parsed.seen as NotificationSnapshot,
       settings,
+      favoriteBaseline,
     };
   } catch {
     return null;
@@ -511,6 +589,7 @@ export type EvaluateNearbyOptions = {
   catalogWeightsRevision?: number;
   day?: string;
   getPermission: () => Promise<{granted: boolean}>;
+  getLocationPermission?: () => Promise<{granted: boolean}>;
   scheduleLocalNotification: (payload: LocalNotificationPayload) => Promise<void>;
 };
 
@@ -524,12 +603,21 @@ export function evaluateNearbyNotifications(
     const day = options.day ?? pacificDate();
     if (!validSeasonDate(day)) throw new Error('Invalid Pacific calendar day');
 
-    const [settings, rawBaseline, favoriteContext, lastPosition] = await Promise.all([
+    const [settings, rawBaseline, favoriteContext, rawPosition] = await Promise.all([
       readNearbyNotificationSettings(options.store),
       options.store.getItem(NEARBY_BASELINE_KEY).catch(() => null),
       readCachedFavoriteContext(options.store),
       readLastForegroundPosition(options.store),
     ]);
+
+    let lastPosition = rawPosition;
+    if (options.getLocationPermission) {
+      const locPerm = await options.getLocationPermission().catch(() => ({granted: false}));
+      if (!locPerm.granted) {
+        await clearLastForegroundPosition(options.store);
+        lastPosition = null;
+      }
+    }
 
     const effectiveWeights = await resolveEffectiveWeightsFromStorage(
       options.store,
@@ -542,7 +630,13 @@ export function evaluateNearbyNotifications(
 
     if (!previousBaseline) {
       const seen = notificationSnapshot(options.effectiveSpots, day, effectiveWeights);
-      const nextBaseline: NearbyBaseline = {day, spots: projected, seen, settings};
+      const nextBaseline: NearbyBaseline = {
+        day,
+        spots: projected,
+        seen,
+        settings,
+        favoriteBaseline: favoriteContext,
+      };
       await options.store.setItem(NEARBY_BASELINE_KEY, JSON.stringify(nextBaseline));
       return {status: 'initialized', scheduled: false, envelope: null, payload: null};
     }
@@ -557,17 +651,19 @@ export function evaluateNearbyNotifications(
       previousBaseline.seen,
     );
 
-    // Suppress Stocking nearby silently when the spot is a favorite with Favorite stocked enabled.
+    // Suppress Stocking nearby silently only when BOTH the previous baseline and current state qualify for Favorite stocked.
+    const prevFav = previousBaseline.favoriteBaseline ?? null;
+    const currFav = favoriteContext;
     const favoriteEnvelope =
-      favoriteContext && favoriteContext.favoriteIds.length > 0 && favoriteContext.stockedEnabled
+      prevFav && currFav
         ? decideFavoriteNotifications(
             {
               snapshot: pair.before,
               settings: {
-                accountId: favoriteContext.userId,
-                favoriteIds: favoriteContext.favoriteIds,
-                enabled: true,
-                stocked: true,
+                accountId: prevFav.userId,
+                favoriteIds: prevFav.favoriteIds,
+                enabled: prevFav.stockedEnabled,
+                stocked: prevFav.stockedEnabled,
                 prospects: false,
                 reopened: false,
                 advisory: false,
@@ -576,10 +672,10 @@ export function evaluateNearbyNotifications(
             {
               snapshot: pair.after,
               settings: {
-                accountId: favoriteContext.userId,
-                favoriteIds: favoriteContext.favoriteIds,
-                enabled: true,
-                stocked: true,
+                accountId: currFav.userId,
+                favoriteIds: currFav.favoriteIds,
+                enabled: currFav.stockedEnabled,
+                stocked: currFav.stockedEnabled,
                 prospects: false,
                 reopened: false,
                 advisory: false,
@@ -603,7 +699,13 @@ export function evaluateNearbyNotifications(
       favoriteEnvelope,
     );
 
-    const nextBaseline: NearbyBaseline = {day, spots: projected, seen: pair.seen, settings};
+    const nextBaseline: NearbyBaseline = {
+      day,
+      spots: projected,
+      seen: pair.seen,
+      settings,
+      favoriteBaseline: currFav,
+    };
     await options.store.setItem(NEARBY_BASELINE_KEY, JSON.stringify(nextBaseline));
 
     const anyEnabled = settings.stocked || settings.newSpot || settings.goodSpot;

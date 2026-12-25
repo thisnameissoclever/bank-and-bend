@@ -121,6 +121,7 @@ export type MobileNotificationsClientOptions = {
   fetch?: typeof fetch;
   origin?: string;
   timeoutMs?: number;
+  onSettingsCached?: (userId: string, settings: FavoriteNotificationSettings) => void;
 };
 
 export function createMobileNotificationsClient(options: MobileNotificationsClientOptions) {
@@ -177,6 +178,7 @@ export function createMobileNotificationsClient(options: MobileNotificationsClie
     } catch {
       // Keep the in-memory copy if local storage is unavailable.
     }
+    options.onSettingsCached?.(userId, settings);
   }
 
   async function clearAccountSettingsCache(userId?: string | null): Promise<void> {

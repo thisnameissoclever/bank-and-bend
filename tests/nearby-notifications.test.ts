@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {WEIGHTS, type ScoreWeights, type Spot} from '@bank-and-bend/core/model';
-import {FAVORITE_IDS_CACHE_KEY} from '../mobile/src/account-runtime.ts';
+import {createAccountRuntime, FAVORITE_IDS_CACHE_KEY} from '../mobile/src/account-runtime.ts';
 import {ACCOUNT_WEIGHTS_KEY, type StorageAdapter} from '../mobile/src/account-settings-client.ts';
 import {
   clearLastForegroundPosition,
+  ensureForegroundLocationForNearby,
   evaluateNearbyNotifications,
+  intersectNearbyFavoriteBaseline,
   NEARBY_LAST_POSITION_KEY,
   readLastForegroundPosition,
   readNearbyNotificationSettings,
@@ -509,4 +511,237 @@ test('overlapping wake evaluations serialize and never send duplicate location n
     assert.equal(wire.includes(String(secretLng)), false);
     assert.equal(/lat|lng|latitude|longitude|location/i.test(wire), false);
   }
+});
+
+test('does not prematurely suppress Stocking nearby after newly favoriting or toggling Favorite stocked off and back on', async () => {
+  const store = memoryStore();
+  const sent: LocalNotificationPayload[] = [];
+  await saveLastForegroundPosition(store, HOME);
+  await saveNearbyNotificationSettings(store, {
+    stocked: true,
+    newSpot: false,
+    goodSpot: false,
+    stockedMiles: 25,
+    newSpotMiles: 25,
+    goodSpotMiles: 20,
+    goodSpotThreshold: 8,
+  });
+
+  // Wake 1 while signed out (favoriteBaseline = null).
+  await evaluateNearbyNotifications({
+    store,
+    effectiveSpots: [NEAR_SPOT],
+    catalogWeights: WEIGHTS,
+    day: '2026-03-01',
+    getPermission: async () => ({granted: true}),
+    scheduleLocalNotification: async (p) => { sent.push(p); },
+  });
+
+  // User signs in and favorites NEAR_SPOT between Wake 1 and Wake 2.
+  await store.setItem(FAVORITE_IDS_CACHE_KEY, JSON.stringify({userId: 'user-a', favoriteIds: ['near-lake']}));
+  await store.setItem(
+    'favorite-notification-settings-v1:user-a',
+    JSON.stringify({enabled: true, stocked: true, prospects: true, reopened: true, advisory: true, prospectsThreshold: 8}),
+  );
+  const delivery1 = makeSpot('near-lake', 'Near Lake', 45.72, -122.71, {
+    stocking: {
+      ...NEAR_SPOT.stocking!,
+      events: [{date: '2026-03-02', species: 'rainbow trout', quantity: 500, size: 'catchable', status: 'confirmed', sourceIds: [], deliveryId: 'new-fav-1'}],
+    },
+  });
+  const wake2 = await evaluateNearbyNotifications({
+    store,
+    effectiveSpots: [delivery1],
+    catalogWeights: WEIGHTS,
+    day: '2026-03-02',
+    getPermission: async () => ({granted: true}),
+    scheduleLocalNotification: async (p) => { sent.push(p); },
+  });
+  assert.equal(wake2.scheduled, true);
+  assert.equal(sent.length, 1);
+
+  // User disables Favorite stocked and re-enables it before Wake 3.
+  await intersectNearbyFavoriteBaseline(store, 'user-a', {enabled: true, stocked: false});
+  await intersectNearbyFavoriteBaseline(store, 'user-a', {enabled: true, stocked: true});
+  const delivery2 = makeSpot('near-lake', 'Near Lake', 45.72, -122.71, {
+    stocking: {
+      ...NEAR_SPOT.stocking!,
+      events: [
+        {date: '2026-03-02', species: 'rainbow trout', quantity: 500, size: 'catchable', status: 'confirmed', sourceIds: [], deliveryId: 'new-fav-1'},
+        {date: '2026-03-03', species: 'rainbow trout', quantity: 500, size: 'catchable', status: 'confirmed', sourceIds: [], deliveryId: 'new-fav-2'},
+      ],
+    },
+  });
+  const wake3 = await evaluateNearbyNotifications({
+    store,
+    effectiveSpots: [delivery2],
+    catalogWeights: WEIGHTS,
+    day: '2026-03-03',
+    getPermission: async () => ({granted: true}),
+    scheduleLocalNotification: async (p) => { sent.push(p); },
+  });
+  assert.equal(wake3.scheduled, true);
+  assert.equal(sent.length, 2);
+
+  // By Wake 4, Favorite stocked is stable on both sides so Stocking nearby is suppressed.
+  const delivery3 = makeSpot('near-lake', 'Near Lake', 45.72, -122.71, {
+    stocking: {
+      ...NEAR_SPOT.stocking!,
+      events: [
+        {date: '2026-03-02', species: 'rainbow trout', quantity: 500, size: 'catchable', status: 'confirmed', sourceIds: [], deliveryId: 'new-fav-1'},
+        {date: '2026-03-03', species: 'rainbow trout', quantity: 500, size: 'catchable', status: 'confirmed', sourceIds: [], deliveryId: 'new-fav-2'},
+        {date: '2026-03-04', species: 'rainbow trout', quantity: 500, size: 'catchable', status: 'confirmed', sourceIds: [], deliveryId: 'new-fav-3'},
+      ],
+    },
+  });
+  const wake4 = await evaluateNearbyNotifications({
+    store,
+    effectiveSpots: [delivery3],
+    catalogWeights: WEIGHTS,
+    day: '2026-03-04',
+    getPermission: async () => ({granted: true}),
+    scheduleLocalNotification: async (p) => { sent.push(p); },
+  });
+  assert.equal(wake4.scheduled, false);
+  assert.equal(sent.length, 2);
+});
+
+test('revoked foreground location permission clears stored coordinates on wake', async () => {
+  const store = memoryStore();
+  const sent: LocalNotificationPayload[] = [];
+  await saveLastForegroundPosition(store, HOME);
+  await saveNearbyNotificationSettings(store, {
+    stocked: true,
+    newSpot: false,
+    goodSpot: false,
+    stockedMiles: 25,
+    newSpotMiles: 25,
+    goodSpotMiles: 20,
+    goodSpotThreshold: 8,
+  });
+  await evaluateNearbyNotifications({
+    store,
+    effectiveSpots: [NEAR_SPOT],
+    catalogWeights: WEIGHTS,
+    day: '2026-03-01',
+    getPermission: async () => ({granted: true}),
+    getLocationPermission: async () => ({granted: true}),
+    scheduleLocalNotification: async (p) => { sent.push(p); },
+  });
+
+  const stockedNear = makeSpot('near-lake', 'Near Lake', 45.72, -122.71, {
+    stocking: {
+      ...NEAR_SPOT.stocking!,
+      events: [{date: '2026-03-02', species: 'rainbow trout', quantity: 500, size: 'catchable', status: 'confirmed', sourceIds: [], deliveryId: 'revoked-1'}],
+    },
+  });
+  const result = await evaluateNearbyNotifications({
+    store,
+    effectiveSpots: [stockedNear],
+    catalogWeights: WEIGHTS,
+    day: '2026-03-02',
+    getPermission: async () => ({granted: true}),
+    getLocationPermission: async () => ({granted: false}),
+    scheduleLocalNotification: async (p) => { sent.push(p); },
+  });
+  assert.equal(result.scheduled, false);
+  assert.equal(sent.length, 0);
+  assert.equal(await readLastForegroundPosition(store), null);
+});
+
+test('signOut invalidates in-flight favorites and clearStaleGuestCaches removes expired account caches', async () => {
+  const store = memoryStore();
+  let session: {userId: string; accessToken: string} | null = {userId: 'user-a', accessToken: 'tok-a'};
+  let releaseFavorites!: () => void;
+  const favGate = new Promise<void>((resolve) => { releaseFavorites = resolve; });
+  let releaseSignOut!: () => void;
+  const signOutGate = new Promise<void>((resolve) => { releaseSignOut = resolve; });
+  let weightsCleared = 0;
+
+  const runtime = createAccountRuntime({
+    store,
+    profileStore: store,
+    foregroundLocation: {read: async () => ({granted: true, canAskAgain: true}), request: async () => ({granted: true, canAskAgain: true})},
+    notifications: {read: async () => ({granted: true, canAskAgain: true}), request: async () => ({granted: true, canAskAgain: true})},
+    authentication: {
+      email: async () => 'cancelled',
+      provider: async () => 'cancelled',
+      recover: async () => {},
+      onError: () => {},
+    },
+    getSession: () => session,
+    subscribeSession: () => () => {},
+    createFavoriteClient: () => ({
+      getFavorites: async () => {
+        await favGate;
+        return [{spotId: 'near-lake', favorite: true, revision: 1}];
+      },
+      saveFavorite: async (spotId, favorite, revision) => ({spotId, favorite, revision}),
+    }),
+    weightsStore: {clearAccount: () => { weightsCleared++; }} as never,
+    signOut: async () => {
+      await signOutGate;
+      session = null;
+    },
+    onFirstLaunchError: () => {},
+    onFavoriteError: () => {},
+  });
+
+  const signOutPromise = runtime.signOut();
+  releaseFavorites();
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  releaseSignOut();
+  await signOutPromise;
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(store.entries.has(FAVORITE_IDS_CACHE_KEY), false);
+
+  await store.setItem(FAVORITE_IDS_CACHE_KEY, JSON.stringify({userId: 'expired-user', favoriteIds: ['near-lake']}));
+  await store.setItem(ACCOUNT_WEIGHTS_KEY, JSON.stringify({userId: 'expired-user'}));
+  runtime.clearStaleGuestCaches();
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(store.entries.has(FAVORITE_IDS_CACHE_KEY), false);
+  assert.ok(weightsCleared >= 2);
+});
+
+test('ensureForegroundLocationForNearby re-prompts, opens settings when blocked, and saves initial fix', async () => {
+  let settingsCalls = 0;
+  let asked = 0;
+  let saved: {lat: number; lng: number} | null = null;
+
+  const declined = await ensureForegroundLocationForNearby({
+    getPermission: async () => ({granted: false, canAskAgain: true}),
+    requestPermission: async () => { asked++; return {granted: false, canAskAgain: true}; },
+    readPosition: async () => HOME,
+    savePosition: async (p) => { saved = p; return true; },
+    hasSavedPosition: async () => false,
+    promptOpenSettings: () => { settingsCalls++; },
+  });
+  assert.deepEqual(declined, {permission: 'denied', hasPosition: false});
+  assert.equal(asked, 1);
+  assert.equal(settingsCalls, 0);
+  assert.equal(saved, null);
+
+  const blocked = await ensureForegroundLocationForNearby({
+    getPermission: async () => ({granted: false, canAskAgain: false}),
+    requestPermission: async () => { asked++; return {granted: false, canAskAgain: false}; },
+    readPosition: async () => HOME,
+    savePosition: async (p) => { saved = p; return true; },
+    hasSavedPosition: async () => false,
+    promptOpenSettings: () => { settingsCalls++; },
+  });
+  assert.deepEqual(blocked, {permission: 'settings', hasPosition: false});
+  assert.equal(asked, 1);
+  assert.equal(settingsCalls, 1);
+
+  const granted = await ensureForegroundLocationForNearby({
+    getPermission: async () => ({granted: false, canAskAgain: true}),
+    requestPermission: async () => { asked++; return {granted: true, canAskAgain: true}; },
+    readPosition: async () => HOME,
+    savePosition: async (p) => { saved = p; return true; },
+    hasSavedPosition: async () => false,
+    promptOpenSettings: () => { settingsCalls++; },
+  });
+  assert.deepEqual(granted, {permission: 'granted', hasPosition: true});
+  assert.equal(asked, 2);
+  assert.deepEqual(saved, HOME);
 });

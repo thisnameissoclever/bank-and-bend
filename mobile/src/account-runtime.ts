@@ -250,6 +250,8 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
     getProfile,
     saveProfile,
     async signOut() {
+      generation++;
+      pending = undefined;
       records = {};
       loaded = false;
       clearCachedFavoriteIds();
@@ -263,6 +265,8 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
       const userId = options.getSession()?.userId;
       await requireProfileClient().deleteAccount();
       if (options.getSession()?.userId === userId || !options.getSession()) {
+        generation++;
+        pending = undefined;
         records = {};
         loaded = false;
         clearCachedFavoriteIds();
@@ -272,6 +276,18 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
         emit();
         await options.clearLocalSession?.();
       }
+    },
+    clearStaleGuestCaches() {
+      if (options.getSession()) return;
+      generation++;
+      pending = undefined;
+      records = {};
+      loaded = false;
+      clearCachedFavoriteIds();
+      clearCachedProfile();
+      options.weightsStore?.clearAccount();
+      options.onClearAccountState?.(null);
+      emit();
     },
     firstLaunchSession,
     accountSession,

@@ -1,4 +1,5 @@
 import * as BackgroundTask from 'expo-background-task';
+import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import * as TaskManager from 'expo-task-manager';
 import Storage from 'expo-sqlite/kv-store';
@@ -44,6 +45,7 @@ export async function evaluateNearbyNotificationsForSharedCatalog(): Promise<voi
   catalogWeights: snapshot.list.weights,
   catalogWeightsRevision: snapshot.list.weightsRevision,
   getPermission: () => Notifications.getPermissionsAsync(),
+  getLocationPermission: () => Location.getForegroundPermissionsAsync(),
   scheduleLocalNotification: async (payload) => {
    await Notifications.scheduleNotificationAsync({
     content: {

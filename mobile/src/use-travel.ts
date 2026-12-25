@@ -11,7 +11,11 @@ import {
 } from '@bank-and-bend/core/route-loader';
 import type {Spot} from '@bank-and-bend/core/model';
 import {createLocationRequest} from './location-request';
-import {clearLastForegroundPosition, saveLastForegroundPosition} from './nearby-notifications';
+import {
+  clearLastForegroundPosition,
+  readLastForegroundPosition,
+  saveLastForegroundPosition,
+} from './nearby-notifications';
 
 export function useTravel(spots: Spot[], offline: boolean) {
   const [origin, setOrigin] = useState<Origin | null>(null);
@@ -63,6 +67,25 @@ export function useTravel(spots: Spot[], offline: boolean) {
     let alive = true;
     mounted.current = true;
     let foregroundEpoch = 0;
+    void Location.getForegroundPermissionsAsync()
+      .then(async (perm) => {
+        if (!alive) return;
+        if (!perm.granted) {
+          await clearLastForegroundPosition(Storage);
+          return;
+        }
+        if (AppState.currentState !== 'active') return;
+        const savedPos = await readLastForegroundPosition(Storage);
+        if (!alive || AppState.currentState !== 'active' || savedPos) return;
+        try {
+          const fix = await Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced});
+          if (!alive || AppState.currentState !== 'active') return;
+          await saveLastForegroundPosition(Storage, {lat: fix.coords.latitude, lng: fix.coords.longitude});
+        } catch {
+          // Wait for the next explicit location request if a passive initial fix fails.
+        }
+      })
+      .catch(() => {});
     const listener = AppState.addEventListener('change', (state) => {
       const epoch = ++foregroundEpoch;
       const foreground = state === 'active';
