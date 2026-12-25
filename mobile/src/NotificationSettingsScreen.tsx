@@ -22,6 +22,7 @@ import {
   clearLastForegroundPosition,
   DEFAULT_NEARBY_NOTIFICATION_SETTINGS,
   ensureForegroundLocationForNearby,
+  LAST_KNOWN_MAX_AGE_MS,
   nearbySettingsEqual,
   readForegroundPositionWithFallback,
   readLastForegroundPosition,
@@ -169,6 +170,8 @@ function NotificationSettingsInner({
   const [refreshError, setRefreshError] = useState('');
 
   const permissionRef = useRef<'checking' | 'granted' | 'denied' | 'settings'>('checking');
+  const refreshEpochRef = useRef(0);
+  const refreshAbortRef = useRef<AbortController | null>(null);
   useEffect(() => {
     permissionRef.current = permission;
   }, [permission]);
@@ -182,9 +185,14 @@ function NotificationSettingsInner({
   }, [onClose]);
 
   const refreshPermissions = useCallback(async (alive: () => boolean) => {
+    const epoch = ++refreshEpochRef.current;
+    refreshAbortRef.current?.abort();
+    const ac = new AbortController();
+    refreshAbortRef.current = ac;
+    const current = () => alive() && refreshEpochRef.current === epoch;
     try {
       const perm = await Notifications.getPermissionsAsync();
-      if (!alive()) return;
+      if (!current()) return;
       const previous = permissionRef.current;
       if (perm.granted) {
         setPermission('granted');
@@ -197,19 +205,19 @@ function NotificationSettingsInner({
         setPermission('denied');
       }
     } catch {
-      if (alive()) setPermission('denied');
+      if (current()) setPermission('denied');
     }
 
     try {
       const locPerm = await Location.getForegroundPermissionsAsync();
-      if (!alive()) return;
+      if (!current()) return;
       if (!locPerm.granted) {
         await clearLastForegroundPosition(Storage);
-        if (alive()) setHasPosition(false);
+        if (current()) setHasPosition(false);
         return;
       }
       const existing = await readLastForegroundPosition(Storage);
-      if (!alive()) return;
+      if (!current()) return;
       if (existing) {
         setHasPosition(true);
         return;
@@ -217,15 +225,17 @@ function NotificationSettingsInner({
       try {
         const point = await readForegroundPositionWithFallback({
           getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
-          getLastKnownPosition: () => Location.getLastKnownPositionAsync(),
+          getLastKnownPosition: () => Location.getLastKnownPositionAsync({maxAge: LAST_KNOWN_MAX_AGE_MS}),
+          signal: ac.signal,
         });
+        if (!current()) return;
         const saved = await saveLastForegroundPosition(Storage, point);
-        if (alive()) setHasPosition(saved);
+        if (current()) setHasPosition(saved);
       } catch {
-        if (alive()) setHasPosition(false);
+        if (current()) setHasPosition(false);
       }
     } catch {
-      if (alive()) setHasPosition(false);
+      if (current()) setHasPosition(false);
     }
   }, [account]);
 
@@ -263,6 +273,8 @@ function NotificationSettingsInner({
     if (!userId) {
       return () => {
         active = false;
+        refreshEpochRef.current++;
+        refreshAbortRef.current?.abort();
         appSub.remove();
       };
     }
@@ -289,6 +301,8 @@ function NotificationSettingsInner({
       });
     return () => {
       active = false;
+      refreshEpochRef.current++;
+      refreshAbortRef.current?.abort();
       appSub.remove();
     };
   }, [account, refreshPermissions, userId]);
@@ -331,6 +345,8 @@ function NotificationSettingsInner({
   };
 
   const ensureLocationForToggle = async () => {
+    refreshEpochRef.current++;
+    refreshAbortRef.current?.abort();
     setLocating(true);
     setNearbyError('');
     try {
@@ -340,7 +356,7 @@ function NotificationSettingsInner({
         hasSavedPosition: async () => (await readLastForegroundPosition(Storage)) !== null,
         readPosition: () => readForegroundPositionWithFallback({
           getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
-          getLastKnownPosition: () => Location.getLastKnownPositionAsync(),
+          getLastKnownPosition: () => Location.getLastKnownPositionAsync({maxAge: LAST_KNOWN_MAX_AGE_MS}),
         }),
         savePosition: (point) => saveLastForegroundPosition(Storage, point),
         promptOpenSettings: () => {

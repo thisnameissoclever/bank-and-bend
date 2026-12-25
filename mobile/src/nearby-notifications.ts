@@ -309,44 +309,70 @@ export async function saveLastForegroundPosition(store: StorageAdapter, point: O
   }
 }
 
+export const LAST_KNOWN_MAX_AGE_MS = 15 * 60 * 1000;
+
 export async function readForegroundPositionWithFallback(deps: {
   getCurrentPosition: () => Promise<{coords: {latitude: number; longitude: number}}>;
   getLastKnownPosition: () => Promise<{coords: {latitude: number; longitude: number}} | null>;
   timeoutMs?: number;
   lastKnownTimeoutMs?: number;
+  signal?: AbortSignal;
 }): Promise<Origin> {
   const timeoutMs = deps.timeoutMs ?? 3500;
   const lastKnownTimeoutMs = deps.lastKnownTimeoutMs ?? 1500;
+  if (deps.signal?.aborted) {
+    throw new Error('Location request cancelled');
+  }
   const withDeadline = async <T>(work: () => Promise<T>, ms: number): Promise<T> => {
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let onAbort: (() => void) | undefined;
     try {
       return await Promise.race([
         work(),
         new Promise<never>((_, reject) => {
           timer = setTimeout(() => reject(new Error('Location request timed out')), ms);
+          if (deps.signal) {
+            onAbort = () => reject(new Error('Location request cancelled'));
+            if (deps.signal.aborted) {
+              onAbort();
+              return;
+            }
+            deps.signal.addEventListener('abort', onAbort, {once: true});
+          }
         }),
       ]);
     } finally {
       if (timer !== undefined) clearTimeout(timer);
+      if (deps.signal && onAbort) deps.signal.removeEventListener('abort', onAbort);
     }
   };
 
   try {
     const fix = await withDeadline(deps.getCurrentPosition, timeoutMs);
-    if (Number.isFinite(fix?.coords?.latitude) && Number.isFinite(fix?.coords?.longitude)) {
-      return {lat: fix.coords.latitude, lng: fix.coords.longitude};
+    if (deps.signal?.aborted) {
+      throw new Error('Location request cancelled');
+    }
+    const candidate = {lat: fix?.coords?.latitude, lng: fix?.coords?.longitude};
+    if (isValidOrigin(candidate)) {
+      return candidate;
     }
   } catch {
+    if (deps.signal?.aborted) {
+      throw new Error('Location request cancelled');
+    }
     // Fall back to the operating system's last known foreground fix when an active GPS fix stalls or fails.
   }
 
+  if (deps.signal?.aborted) {
+    throw new Error('Location request cancelled');
+  }
   const lastKnown = await withDeadline(deps.getLastKnownPosition, lastKnownTimeoutMs).catch(() => null);
-  if (
-    lastKnown &&
-    Number.isFinite(lastKnown.coords?.latitude) &&
-    Number.isFinite(lastKnown.coords?.longitude)
-  ) {
-    return {lat: lastKnown.coords.latitude, lng: lastKnown.coords.longitude};
+  if (deps.signal?.aborted) {
+    throw new Error('Location request cancelled');
+  }
+  const fallback = {lat: lastKnown?.coords?.latitude, lng: lastKnown?.coords?.longitude};
+  if (lastKnown && isValidOrigin(fallback)) {
+    return fallback;
   }
   throw new Error('Current location unavailable');
 }

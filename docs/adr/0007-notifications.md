@@ -18,7 +18,7 @@ sources:
   - code: mobile/src/background-refresh.ts
   - code: mobile/src/refresh-policy.ts
   - code: mobile/src/NotificationSettingsScreen.tsx
-verified_at: a4bd1a7
+verified_at: a8295d0
 ---
 
 # Favorite notifications come from the server, and nearby notifications are decided on the phone

@@ -13,6 +13,7 @@ import type {Spot} from '@bank-and-bend/core/model';
 import {createLocationRequest} from './location-request';
 import {
   clearLastForegroundPosition,
+  LAST_KNOWN_MAX_AGE_MS,
   readForegroundPositionWithFallback,
   readLastForegroundPosition,
   saveLastForegroundPosition,
@@ -25,6 +26,7 @@ export function useTravel(spots: Spot[], offline: boolean) {
   const originKey = origin ? JSON.stringify(origin) : '';
   const routes = useMemo(() => estimatesFor(saved, originKey, spots), [saved, originKey, spots]);
   const priority = useRef<string[]>([]);
+  const posAbortRef = useRef<AbortController | null>(null);
   const request = useRef<ReturnType<typeof createLocationRequest<Origin>> | null>(null);
   if (!request.current) request.current = createLocationRequest<Origin>({
     permission: () => Location.getForegroundPermissionsAsync(),
@@ -35,10 +37,16 @@ export function useTravel(spots: Spot[], offline: boolean) {
     ], {cancelable: true, onDismiss: () => choose(false)}),
     subscribe: (change) => { const listener = AppState.addEventListener('change', change); return () => listener.remove(); },
     openSettings: () => Linking.openSettings(),
-    position: () => readForegroundPositionWithFallback({
-      getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
-      getLastKnownPosition: () => Location.getLastKnownPositionAsync(),
-    }),
+    position: () => {
+      posAbortRef.current?.abort();
+      const ac = new AbortController();
+      posAbortRef.current = ac;
+      return readForegroundPositionWithFallback({
+        getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
+        getLastKnownPosition: () => Location.getLastKnownPositionAsync({maxAge: LAST_KNOWN_MAX_AGE_MS}),
+        signal: ac.signal,
+      });
+    },
     denied: () => {
       setOrigin(null);
       setSaved({origin: '', routes: {}});
@@ -56,6 +64,7 @@ export function useTravel(spots: Spot[], offline: boolean) {
   const mounted = useRef(false);
   const locate = useCallback(async () => {
     setActive(false);
+    posAbortRef.current?.abort();
     const pending = request.current!.locate();
     const generation = request.current!.generation();
     try { return await pending; }
@@ -68,6 +77,7 @@ export function useTravel(spots: Spot[], offline: boolean) {
     let alive = true;
     mounted.current = true;
     let foregroundEpoch = 0;
+    const mountAbort = new AbortController();
     const mountGen = request.current!.generation();
     void Location.getForegroundPermissionsAsync()
       .then(async (perm) => {
@@ -82,7 +92,8 @@ export function useTravel(spots: Spot[], offline: boolean) {
         try {
           const point = await readForegroundPositionWithFallback({
             getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
-            getLastKnownPosition: () => Location.getLastKnownPositionAsync(),
+            getLastKnownPosition: () => Location.getLastKnownPositionAsync({maxAge: LAST_KNOWN_MAX_AGE_MS}),
+            signal: mountAbort.signal,
           });
           if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
           await saveLastForegroundPosition(Storage, point);
@@ -97,6 +108,7 @@ export function useTravel(spots: Spot[], offline: boolean) {
       setActive(false);
       if (!foreground) {
         if (state === 'background') {
+          posAbortRef.current?.abort();
           request.current?.background();
         }
         return;
@@ -120,6 +132,8 @@ export function useTravel(spots: Spot[], offline: boolean) {
     return () => {
       alive = false;
       mounted.current = false;
+      mountAbort.abort();
+      posAbortRef.current?.abort();
       request.current?.cancel();
       listener.remove();
     };

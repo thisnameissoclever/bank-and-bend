@@ -787,4 +787,40 @@ test('readForegroundPositionWithFallback returns fresh fix, falls back on stall,
     promptOpenSettings: () => {},
   });
   assert.deepEqual(unavailable, {permission: 'granted', hasPosition: false});
+
+  const controller = new AbortController();
+  let abortedLastKnownCalls = 0;
+  const abortedPromise = readForegroundPositionWithFallback({
+    getCurrentPosition: () => new Promise(() => {}),
+    getLastKnownPosition: async () => {
+      abortedLastKnownCalls++;
+      return {coords: {latitude: 45.6387, longitude: -122.6765}};
+    },
+    timeoutMs: 200,
+    lastKnownTimeoutMs: 200,
+    signal: controller.signal,
+  });
+  setTimeout(() => controller.abort(), 15);
+  await assert.rejects(() => abortedPromise, /cancelled/i);
+  assert.equal(abortedLastKnownCalls, 0);
+
+  const rejectedFallback = await readForegroundPositionWithFallback({
+    getCurrentPosition: async () => {
+      throw new Error('GPS off');
+    },
+    getLastKnownPosition: async () => ({coords: {latitude: 45.64, longitude: -122.67}}),
+    timeoutMs: 40,
+    lastKnownTimeoutMs: 40,
+  });
+  assert.deepEqual(rejectedFallback, {lat: 45.64, lng: -122.67});
+
+  await assert.rejects(
+    () => readForegroundPositionWithFallback({
+      getCurrentPosition: async () => ({coords: {latitude: 95, longitude: -122.67}}),
+      getLastKnownPosition: () => new Promise(() => {}),
+      timeoutMs: 40,
+      lastKnownTimeoutMs: 30,
+    }),
+    /Current location unavailable/,
+  );
 });
