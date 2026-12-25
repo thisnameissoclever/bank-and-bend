@@ -20,14 +20,17 @@ import {
 import {shareLink} from '@bank-and-bend/core/share-links';
 import {SpotOverview} from './SpotOverview';
 import {ScoreDetails} from './ScoreDetails';
+import {SpotComments} from './SpotComments';
 import {d} from './detail-styles';
 import {Icon} from './ExploreIcons';
 import {useResponsiveLayout} from './use-responsive-layout';
 import {MobileFavorite} from './MobileFavorite';
 import {type MobileFavoriteController} from './account-favorites';
+import type {MobileAccountRuntime} from './mobile-account';
 
 export function SpotDetails({
   spot,
+  account,
   allSpots,
   day,
   weights,
@@ -39,6 +42,7 @@ export function SpotDetails({
   favoriteController,
 }: {
   spot: Spot;
+  account?: MobileAccountRuntime;
   allSpots: Spot[];
   day: string;
   weights: ScoreWeights;
@@ -49,8 +53,8 @@ export function SpotDetails({
   backLabel?: 'Explore' | 'Stocking';
   favoriteController?: MobileFavoriteController;
 }) {
-  const [page, setPage] = useState<'overview' | 'scores'>('overview');
-  const [activeTab, setActiveTab] = useState<'Overview' | 'Stocking' | 'Scores' | 'Sources'>(startAtStocking ? 'Stocking' : 'Overview');
+  const [page, setPage] = useState<'overview' | 'scores' | 'comments'>('overview');
+  const [activeTab, setActiveTab] = useState<'Overview' | 'Stocking' | 'Scores' | 'Comments' | 'Sources'>(startAtStocking ? 'Stocking' : 'Overview');
   type Target = ScoreKey | 'stocking' | 'sources' | 'body';
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const bodyY = useRef<number | null>(null);
@@ -117,7 +121,7 @@ export function SpotDetails({
     fishing = navigationFor(spot, 'fishing');
   return (
     <View style={d.screen}>
-      <ScrollView ref={scroll} contentContainerStyle={d.content} stickyHeaderIndices={[1]}>
+      <ScrollView ref={scroll} contentContainerStyle={d.content} stickyHeaderIndices={[1]} keyboardShouldPersistTaps="handled">
         <View>
           <View style={d.top}>
             <Pressable accessibilityRole="button" onPress={onClose}>
@@ -223,7 +227,7 @@ export function SpotDetails({
           }}
         >
           <View style={[d.tabs, compactTabs && d.compactTabs]}>
-            {(['Overview', 'Stocking', 'Scores', 'Sources'] as const).map((tab) => (
+            {(['Overview', 'Stocking', 'Scores', 'Comments', 'Sources'] as const).map((tab) => (
               <Pressable
                 key={tab}
                 style={[
@@ -234,9 +238,9 @@ export function SpotDetails({
                 accessibilityRole="tab"
                 accessibilityState={{selected: tab === activeTab}}
                 onPress={() => {
-                  if (tab === 'Overview' || tab === 'Scores') {
+                  if (tab === 'Overview' || tab === 'Scores' || tab === 'Comments') {
                     setActiveTab(tab);
-                    const next = tab === 'Overview' ? 'overview' : 'scores';
+                    const next = tab === 'Overview' ? 'overview' : tab === 'Scores' ? 'scores' : 'comments';
                     if (next === 'overview') {
                       pending.current = null;
                       setPage(next);
@@ -251,6 +255,7 @@ export function SpotDetails({
                 }}
               >
                 <Text
+                  numberOfLines={1}
                   style={[d.link, d.tabLabel, tab === activeTab && {color: '#e7efb7'}]}
                 >
                   {tab}
@@ -269,9 +274,11 @@ export function SpotDetails({
         >
           {page === 'overview' ? (
             <SpotOverview spot={spot} allSpots={allSpots} day={day} weights={weights} onScore={move} onSection={position} />
-          ) : (
+          ) : page === 'scores' ? (
             <ScoreDetails spot={spot} weights={weights} onPosition={position} />
-          )}
+          ) : account ? (
+            <SpotComments spotId={spot.id} account={account} offline={offline} />
+          ) : null}
         </View>
       </ScrollView>
     </View>

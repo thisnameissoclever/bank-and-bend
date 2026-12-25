@@ -320,6 +320,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         <SpotDetails
           key={`${selected.id}-${startAtStocking}`}
           spot={selected}
+          account={account}
           favoriteController={favoriteController ?? undefined}
           startAtStocking={startAtStocking}
           backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}

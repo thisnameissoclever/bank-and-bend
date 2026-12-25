@@ -42,6 +42,9 @@ sources:
   - code: app/api/catalog
   - code: mobile/index.ts
   - code: mobile/src
+  - code: mobile/src/SpotComments.tsx
+  - code: mobile/src/comments-client.ts
+  - code: mobile/src/comments-cache.ts
   - code: mobile/app.config.js
   - code: mobile/plugins
   - code: scripts/build-mobile-seed.ts
@@ -101,7 +104,9 @@ Before deploying, apply the migrations in `db/` in sorted order (`scripts/migrat
 
 Spot comments live in PostgreSQL (`db/002-comments.sql`) with photo bytes in the private `comment-photos` Supabase Storage bucket. Every comment photo read goes through `GET /api/comments/photos/[id]` so no direct public storage URL exists; the route enforces visibility, moderation status, and viewer block rules, and responds with `Cache-Control: private, no-store`, `X-Content-Type-Options: nosniff`, and `Content-Security-Policy: default-src 'none'`.
 
-Uploaded JPEG, PNG, and WebP photos pass through `lib/photo-sanitize.ts`, which rejects corrupt or unsupported files and strips EXIF, GPS, XMP, IPTC, ICC, and comment metadata segments before storing the bytes. Only signed-in accounts can upload photos or save private comments. Guests receive an HMAC-signed `HttpOnly` cookie (`bb_guest_commenter`) or pass `X-Guest-Token`, must provide a typed name, and may post public text comments after accepting the public posting terms (`POST /api/comments/terms`).
+Uploaded JPEG, PNG, and WebP photos pass through `lib/photo-sanitize.ts`, which rejects corrupt or unsupported files and strips EXIF, GPS, XMP, IPTC, ICC, and comment metadata segments before storing the bytes. Only signed-in accounts can upload photos or save private comments. Guests receive an HMAC-signed `HttpOnly` cookie (`bb_guest_commenter`) and `X-Guest-Token` header for native clients that omit cookies, must provide a typed name, and may post public text comments after accepting the public posting terms (`POST /api/comments/terms`).
+
+In the Expo app, `mobile/src/comments-client.ts` runs `sanitizeCommentPhoto` from `@bank-and-bend/core/photo-sanitize` on the device before uploading bytes to `POST /api/comments/photos`. `mobile/src/comments-cache.ts` stores loaded comments and authorized photo data URIs in SQLite (`comments.db`) scoped by viewer (`account:<userId>` or `guest`) so comments stay readable offline; signing out, switching accounts, or deleting an account deletes cached account rows while leaving guest entries separate.
 
 Public comment text and attached photos are screened by OpenAI's `omni-moderation-latest` endpoint via `lib/comment-screening.ts` before publication ([[0021-public-comment-screening]](adr/0021-public-comment-screening.md)). If `OPENAI_API_KEY` is missing, the request fails, or any part is flagged, the comment and its photos are saved as `held` so only their author can read them pending owner review. Private comments never invoke OpenAI screening. Editing a public comment re-runs screening.
 

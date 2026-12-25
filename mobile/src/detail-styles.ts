@@ -42,8 +42,8 @@ export const d = StyleSheet.create({
     borderBottomColor: 'transparent',
   },
   compactTabs: {flexWrap: detailTabLayout.compactWrap},
-  compactTab: {flexBasis: detailTabLayout.compactBasis, flexShrink: 0},
-  tabLabel: {textAlign: 'center'},
+  compactTab: {flexBasis: '33.33%', flexShrink: 0},
+  tabLabel: {textAlign: 'center', fontSize: 13},
   activeTab: {borderBottomColor: '#e7efb7'},
   section: {marginTop: 18},
   card: {

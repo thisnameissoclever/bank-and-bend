@@ -1,0 +1,378 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PGlite} from '@electric-sql/pglite';
+import {
+  guardAccountWrite,
+  type AccountDatabase,
+  type AccountIdentity,
+  type Database,
+  type DatabaseResult,
+  type Statement,
+} from '../lib/database.ts';
+import {createMemoryPhotoStorage} from '../lib/comment-photo-storage.ts';
+import {createCommentRoutes} from '../lib/comment-routes.ts';
+import type {CommentScreener} from '../lib/comment-screening.ts';
+import {containsExifOrGpsMetadata} from '../lib/photo-sanitize.ts';
+import {
+  createCommentsCache,
+  type CommentsDatabase,
+  type CommentItem,
+  type CommentViewerState,
+  viewerKeyFor,
+} from '../mobile/src/comments-cache.ts';
+import {
+  base64ToBytes,
+  bytesToBase64,
+  CommentsClientError,
+  createMobileCommentsClient,
+  GUEST_COMMENTER_STORAGE_KEY,
+} from '../mobile/src/comments-client.ts';
+import type {AccountSession} from '../mobile/src/account-favorites.ts';
+import type {StorageAdapter} from '../mobile/src/account-settings-client.ts';
+
+const USER_A = '11111111-1111-4111-8111-111111111111';
+const USER_B = '22222222-2222-4222-8222-222222222222';
+const GUEST_SECRET = 'mobile-test-secret-for-guest-tokens-123456';
+const ORIGIN = 'http://127.0.0.1:46948';
+
+function concat(...arrays: Uint8Array[]): Uint8Array {
+  const total = arrays.reduce((sum, a) => sum + a.byteLength, 0);
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const a of arrays) {
+    out.set(a, offset);
+    offset += a.byteLength;
+  }
+  return out;
+}
+
+function sampleJpegWithGps(): Uint8Array {
+  const exif = new TextEncoder().encode('Exif\0\0GPSInfo45.7341,-122.7123');
+  const app1 = concat(
+    new Uint8Array([0xff, 0xe1, ((exif.byteLength + 2) >>> 8) & 0xff, (exif.byteLength + 2) & 0xff]),
+    exif,
+  );
+  const sof0 = new Uint8Array([0xff, 0xc0, 0x00, 0x0b, 0x08, 0x00, 0x10, 0x00, 0x20, 0x01, 0x01, 0x11, 0x00]);
+  const sos = new Uint8Array([0xff, 0xda, 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00, 0xaa, 0xff, 0x00, 0x55]);
+  return concat(new Uint8Array([0xff, 0xd8]), app1, sof0, sos, new Uint8Array([0xff, 0xd9]));
+}
+
+function createMemoryStorage(): StorageAdapter & {values: Map<string, string>} {
+  const values = new Map<string, string>();
+  return {
+    values,
+    async getItem(key) { return values.get(key) ?? null; },
+    async setItem(key, value) { values.set(key, value); },
+    async removeItem(key) { values.delete(key); },
+  };
+}
+
+function createPgliteCommentsAdapter(pg: PGlite): CommentsDatabase {
+  const toPgSql = (sql: string) => {
+    let idx = 0;
+    return sql.replace(/\?/g, () => `$${++idx}`);
+  };
+  return {
+    async execAsync(sql) { await pg.exec(sql.replace(/\bupdated_at INTEGER\b/g, 'updated_at BIGINT')); },
+    async runAsync(sql, ...params) {
+      const res = await pg.query(toPgSql(sql), params);
+      return {changes: res.affectedRows ?? 0};
+    },
+    async getFirstAsync<T>(sql: string, ...params: (string | number | null)[]) {
+      const res = await pg.query<T>(toPgSql(sql), params);
+      return res.rows[0] ?? null;
+    },
+    async getAllAsync<T>(sql: string, ...params: (string | number | null)[]) {
+      const res = await pg.query<T>(toPgSql(sql), params);
+      return res.rows;
+    },
+  };
+}
+
+async function setupServer() {
+  const pg = new PGlite();
+  await pg.exec('CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);');
+  await pg.exec(readFileSync(new URL('../db/001-initial.sql', import.meta.url), 'utf8'));
+  await pg.exec(readFileSync(new URL('../db/002-comments.sql', import.meta.url), 'utf8'));
+  await pg.query('INSERT INTO auth.users VALUES ($1), ($2)', [USER_A, USER_B]);
+  await pg.query("INSERT INTO account_profiles VALUES ($1, 'Cedar River'), ($2, 'Moss Pine')", [USER_A, USER_B]);
+
+  const bindRunner = (runner: {query: typeof pg.query}): Database => {
+    class Query implements Statement {
+      values: unknown[] = [];
+      sql: string;
+      constructor(sql: string) { this.sql = sql; }
+      bind(...values: unknown[]) { this.values = values; return this; }
+      async run(): Promise<DatabaseResult> {
+        const result = await runner.query<Record<string, unknown>>(this.sql, this.values);
+        return {results: result.rows, meta: {changes: result.affectedRows ?? 0}, success: true};
+      }
+      async all<T>() { return {results: (await this.run()).results as T[]}; }
+      async first<T>() { return (await this.all<T>()).results[0] ?? null; }
+    }
+    return {
+      prepare(sql) { return new Query(sql); },
+      async batch(statements) {
+        return pg.transaction(async tx => {
+          const out: DatabaseResult[] = [];
+          for (const statement of statements) {
+            const q = statement as Query;
+            const res = await tx.query<Record<string, unknown>>(q.sql, q.values);
+            out.push({results: res.rows, meta: {changes: res.affectedRows ?? 0}, success: true});
+          }
+          return out;
+        });
+      },
+    };
+  };
+
+  const baseDb = bindRunner(pg);
+  const db: AccountDatabase = {
+    ...baseDb,
+    async withAccountWrite<T>(identity: AccountIdentity, work: (tx: Database) => Promise<T>) {
+      return pg.transaction(async tx => guardAccountWrite(bindRunner(tx as unknown as typeof pg), identity, work));
+    },
+  };
+  const storage = createMemoryPhotoStorage();
+  const screener: CommentScreener = {
+    async screen() { return {status: 'approved', reason: null}; },
+  };
+  const routes = createCommentRoutes({
+    getDatabase: () => db,
+    getAccountIdentity: async req => {
+      const auth = req.headers.get('authorization');
+      if (auth === 'Bearer token-a') return {authId: USER_A, storageId: USER_A};
+      if (auth === 'Bearer token-b') return {authId: USER_B, storageId: USER_B};
+      return null;
+    },
+    getPhotoStorage: () => storage,
+    getScreener: () => screener,
+    spotIds: new Set(['kress-lake']),
+    guestSecret: GUEST_SECRET,
+  });
+
+  const capturedUploadBodies: Uint8Array[] = [];
+  const serverFetch: typeof fetch = async (input, init) => {
+    const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    const url = new URL(urlStr);
+    const method = (init?.method ?? 'GET').toUpperCase();
+    const body = init?.body;
+    if (url.pathname === '/api/comments/photos' && method === 'POST' && body instanceof ArrayBuffer) {
+      capturedUploadBodies.push(new Uint8Array(body.slice(0)));
+    }
+    const req = new Request(urlStr, init);
+    if (url.pathname === '/api/comments' && method === 'GET') return routes.listComments(req);
+    if (url.pathname === '/api/comments' && method === 'POST') return routes.postComment(req);
+    if (url.pathname === '/api/comments/terms' && method === 'POST') return routes.acceptTerms(req);
+    if (url.pathname === '/api/comments/photos' && method === 'POST') return routes.uploadPhoto(req);
+    if (url.pathname === '/api/comments/blocks' && method === 'POST') return routes.blockAuthor(req);
+    const photoMatch = url.pathname.match(/^\/api\/comments\/photos\/([^/]+)$/);
+    if (photoMatch && method === 'GET') return routes.getPhoto(req, decodeURIComponent(photoMatch[1]));
+    const reportMatch = url.pathname.match(/^\/api\/comments\/([^/]+)\/report$/);
+    if (reportMatch && method === 'POST') return routes.submitReport(req, decodeURIComponent(reportMatch[1]));
+    const commentMatch = url.pathname.match(/^\/api\/comments\/([^/]+)$/);
+    if (commentMatch && method === 'PATCH') return routes.patchComment(req, decodeURIComponent(commentMatch[1]));
+    if (commentMatch && method === 'DELETE') return routes.removeComment(req, decodeURIComponent(commentMatch[1]));
+    return Response.json({error: 'Not found'}, {status: 404});
+  };
+
+  return {pg, storage, routes, serverFetch, capturedUploadBodies};
+}
+
+test('base64 helpers round-trip arbitrary binary payloads without Node Buffer', () => {
+  const bytes = new Uint8Array([0, 1, 2, 127, 128, 254, 255, 42]);
+  const encoded = bytesToBase64(bytes);
+  assert.deepEqual(Array.from(base64ToBytes(encoded)), Array.from(bytes));
+});
+
+test('SQLite comments cache isolates viewers and clears private account entries on switch or sign-out', async () => {
+  const pg = new PGlite();
+  try {
+    const cache = createCommentsCache(createPgliteCommentsAdapter(pg));
+    const userAKey = viewerKeyFor(USER_A);
+    const guestKey = viewerKeyFor(null);
+    const viewerA: CommentViewerState = {kind: 'account', username: 'Cedar River', termsAccepted: true};
+    const privateComment: CommentItem = {
+      id: 'cmt-priv',
+      spotId: 'kress-lake',
+      authorKind: 'account',
+      authorName: 'Cedar River',
+      visibility: 'private',
+      body: 'Secret log bend',
+      moderationStatus: 'private',
+      displayDate: '2026-12-25',
+      createdAt: '2026-12-25T10:00:00.000Z',
+      updatedAt: '2026-12-25T10:00:00.000Z',
+      canEdit: true,
+      canDelete: true,
+      canReport: false,
+      canBlock: false,
+      photos: [{id: 'p-priv', url: '/api/comments/photos/p-priv', width: 32, height: 16}],
+    };
+    const guestViewer: CommentViewerState = {kind: 'guest', username: null, termsAccepted: false};
+    const publicComment: CommentItem = {
+      ...privateComment,
+      id: 'cmt-pub',
+      authorKind: 'guest',
+      authorName: 'Jordan',
+      visibility: 'public',
+      body: 'East bank open',
+      moderationStatus: 'approved',
+      photos: [],
+    };
+    const photoUri = 'data:image/jpeg;base64,/9j/4AAQSkZJRg==';
+    await cache.writeSpot(userAKey, 'kress-lake', {viewer: viewerA, comments: [privateComment]});
+    await cache.writePhoto(userAKey, 'p-priv', photoUri);
+    await cache.writeSpot(guestKey, 'kress-lake', {viewer: guestViewer, comments: [publicComment]});
+
+    const readA = await cache.readSpot(userAKey, 'kress-lake');
+    assert.equal(readA?.comments.length, 1);
+    assert.equal(readA?.photosById['p-priv'], photoUri);
+
+    // Switching to user B removes user A private cache while preserving guest public cache.
+    await cache.clearAccountEntries(USER_B);
+    assert.equal(await cache.readSpot(userAKey, 'kress-lake'), null);
+    assert.equal(await cache.readPhoto(userAKey, 'p-priv'), null);
+    const readGuest = await cache.readSpot(guestKey, 'kress-lake');
+    assert.equal(readGuest?.comments[0]?.body, 'East bank open');
+
+    // Re-add user A entry, then clear all accounts on sign-out.
+    await cache.writeSpot(userAKey, 'kress-lake', {viewer: viewerA, comments: [privateComment]});
+    await cache.writePhoto(userAKey, 'p-priv', photoUri);
+    await cache.clearAccountEntries(null);
+    assert.equal(await cache.readSpot(userAKey, 'kress-lake'), null);
+    assert.equal(await cache.readPhoto(userAKey, 'p-priv'), null);
+  } finally {
+    await pg.close();
+  }
+});
+
+test('mobile comments client strips EXIF and GPS on device before upload and enforces full lifecycle', async () => {
+  const server = await setupServer();
+  try {
+    let session: AccountSession | null = null;
+    const guestStore = createMemoryStorage();
+    const client = createMobileCommentsClient({
+      getSession: () => session,
+      guestStore,
+      fetch: server.serverFetch,
+      origin: ORIGIN,
+    });
+
+    // Reject invalid files locally with zero network requests.
+    session = {userId: USER_A, accessToken: 'token-a'};
+    await assert.rejects(
+      () => client.prepareAndUploadPhoto(new TextEncoder().encode('not-an-image')),
+      (error: unknown) => error instanceof CommentsClientError && error.code === 'invalid-photo',
+    );
+    assert.equal(server.capturedUploadBodies.length, 0);
+
+    // Guest flow: bootstrap X-Guest-Token, persist it, refuse photo upload, accept terms, post public comment.
+    session = null;
+    await assert.rejects(
+      () => client.prepareAndUploadPhoto(sampleJpegWithGps()),
+      (error: unknown) => error instanceof CommentsClientError && error.code === 'sign-in-required',
+    );
+    await client.acceptTerms('kress-lake');
+    const savedToken = guestStore.values.get(GUEST_COMMENTER_STORAGE_KEY);
+    assert.ok(savedToken && savedToken.startsWith('gst_'));
+    const guestPost = await client.postComment({
+      spotId: 'kress-lake',
+      name: 'Taylor',
+      text: 'Gravel parking looked dry.',
+      visibility: 'public',
+    });
+    assert.equal(guestPost.authorKind, 'guest');
+
+    // Signed-in User A: GPS-tagged JPEG is stripped BEFORE leaving the phone and stored clean.
+    session = {userId: USER_A, accessToken: 'token-a'};
+    const rawGpsJpeg = sampleJpegWithGps();
+    assert.equal(containsExifOrGpsMetadata(rawGpsJpeg), true);
+    const uploaded = await client.prepareAndUploadPhoto(rawGpsJpeg);
+    assert.equal(server.capturedUploadBodies.length, 1);
+    assert.equal(containsExifOrGpsMetadata(server.capturedUploadBodies[0]), false);
+    assert.equal(new TextDecoder('latin1').decode(server.capturedUploadBodies[0]).includes('45.7341'), false);
+    assert.ok(uploaded.dataUri.startsWith('data:image/jpeg;base64,'));
+
+    // Photo-only private comment, text + photo public comment, edit, delete, report, and block.
+    const privatePhotoOnly = await client.postComment({
+      spotId: 'kress-lake',
+      text: '',
+      visibility: 'private',
+      photoIds: [uploaded.photo.id],
+    });
+    assert.equal(privatePhotoOnly.visibility, 'private');
+    assert.equal(privatePhotoOnly.photos.length, 1);
+
+    const fetchedOwnPhoto = await client.fetchPhotoDataUri(uploaded.photo.id);
+    assert.ok(fetchedOwnPhoto && fetchedOwnPhoto.startsWith('data:image/jpeg;base64,'));
+
+    await client.acceptTerms('kress-lake');
+    const uploadedPublic = await client.prepareAndUploadPhoto(sampleJpegWithGps());
+    assert.equal(server.capturedUploadBodies.length, 2);
+    assert.equal(containsExifOrGpsMetadata(server.capturedUploadBodies[1]), false);
+    const publicBoth = await client.postComment({
+      spotId: 'kress-lake',
+      text: 'West reeds produced early.',
+      visibility: 'public',
+      photoIds: [uploadedPublic.photo.id],
+    });
+    assert.equal(publicBoth.visibility, 'public');
+
+    const edited = await client.patchComment(publicBoth.id, {
+      spotId: 'kress-lake',
+      text: 'West reeds produced at dawn.',
+      visibility: 'public',
+      photoIds: [uploadedPublic.photo.id],
+    });
+    assert.equal(edited.body, 'West reeds produced at dawn.');
+
+    // User B and guest cannot see User A's private comment or fetch its photo.
+    session = {userId: USER_B, accessToken: 'token-b'};
+    const bList = await client.listComments('kress-lake');
+    assert.equal(bList.comments.some(c => c.id === privatePhotoOnly.id), false);
+    assert.equal(await client.fetchPhotoDataUri(uploaded.photo.id), null);
+
+    // User B reports and blocks User A.
+    await client.reportComment(publicBoth.id, 'Duplicate report', 'kress-lake');
+    await client.blockAuthor(publicBoth.id, 'kress-lake');
+    const bAfterBlock = await client.listComments('kress-lake');
+    assert.equal(bAfterBlock.comments.some(c => c.id === publicBoth.id), false);
+
+    session = null;
+    const guestList = await client.listComments('kress-lake');
+    assert.equal(guestList.comments.some(c => c.id === privatePhotoOnly.id), false);
+    assert.equal(guestList.comments.some(c => c.id === publicBoth.id), true);
+
+    // User A deletes the public comment cleanly.
+    session = {userId: USER_A, accessToken: 'token-a'};
+    await client.deleteComment(publicBoth.id, 'kress-lake');
+    const aAfterDelete = await client.listComments('kress-lake');
+    assert.equal(aAfterDelete.comments.some(c => c.id === publicBoth.id), false);
+  } finally {
+    await server.pg.close();
+  }
+});
+
+test('mobile comments client aborts with stale-session when account switches mid-flight', async () => {
+  let session: AccountSession | null = {userId: USER_A, accessToken: 'token-a'};
+  const guestStore = createMemoryStorage();
+  const switchingFetch: typeof fetch = async () => {
+    session = {userId: USER_B, accessToken: 'token-b'};
+    return Response.json(
+      {viewer: {kind: 'account', username: 'Cedar River', termsAccepted: true}, comments: []},
+      {status: 200, headers: {'X-Confirmed-Account': USER_A}},
+    );
+  };
+  const client = createMobileCommentsClient({
+    getSession: () => session,
+    guestStore,
+    fetch: switchingFetch,
+    origin: ORIGIN,
+  });
+  await assert.rejects(
+    () => client.listComments('kress-lake'),
+    (error: unknown) => error instanceof CommentsClientError && error.code === 'stale-session',
+  );
+});

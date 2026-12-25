@@ -316,3 +316,52 @@ test('enforces terms, screening, guest photo block, content requirement, report,
     await ctx.pg.close();
   }
 });
+
+test('native guest receives X-Guest-Token header without cookies or Origin and completes full lifecycle', async () => {
+  const ctx = await setup();
+  try {
+    const listRes = await ctx.routes.listComments(new Request(`${ORIGIN}/api/comments?spotId=kress-lake`));
+    assert.equal(listRes.status, 200);
+    const token = listRes.headers.get('X-Guest-Token');
+    assert.ok(token && token.startsWith('gst_'), 'Expected X-Guest-Token header on initial guest GET');
+    assert.ok(listRes.headers.get('Set-Cookie'), 'Set-Cookie must still be emitted for browser clients');
+
+    const termsRes = await ctx.routes.acceptTerms(new Request(`${ORIGIN}/api/comments/terms`, {
+      method: 'POST',
+      headers: {[GUEST_COMMENTER_HEADER]: token},
+    }));
+    assert.equal(termsRes.status, 200);
+
+    const postRes = await ctx.routes.postComment(new Request(`${ORIGIN}/api/comments`, {
+      method: 'POST',
+      headers: {[GUEST_COMMENTER_HEADER]: token, 'content-type': 'application/json'},
+      body: JSON.stringify({spotId: 'kress-lake', name: 'Casey', text: 'Shoreline was dry.'}),
+    }));
+    assert.equal(postRes.status, 201);
+    const {comment} = await postRes.json() as {comment: {id: string; canEdit: boolean; canDelete: boolean}};
+    assert.equal(comment.canEdit, true);
+    assert.equal(comment.canDelete, true);
+
+    const patchRes = await ctx.routes.patchComment(new Request(`${ORIGIN}/api/comments/${comment.id}`, {
+      method: 'PATCH',
+      headers: {[GUEST_COMMENTER_HEADER]: token, 'content-type': 'application/json'},
+      body: JSON.stringify({text: 'Shoreline was dry near the west point.'}),
+    }), comment.id);
+    assert.equal(patchRes.status, 200);
+
+    const reportRes = await ctx.routes.submitReport(new Request(`${ORIGIN}/api/comments/${comment.id}/report`, {
+      method: 'POST',
+      headers: {[GUEST_COMMENTER_HEADER]: token, 'content-type': 'application/json'},
+      body: JSON.stringify({reason: 'Testing native guest report'}),
+    }), comment.id);
+    assert.equal(reportRes.status, 201);
+
+    const deleteRes = await ctx.routes.removeComment(new Request(`${ORIGIN}/api/comments/${comment.id}`, {
+      method: 'DELETE',
+      headers: {[GUEST_COMMENTER_HEADER]: token},
+    }), comment.id);
+    assert.equal(deleteRes.status, 200);
+  } finally {
+    await ctx.pg.close();
+  }
+});

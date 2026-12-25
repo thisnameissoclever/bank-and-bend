@@ -22,6 +22,7 @@ export type AccountRuntimeOptions = {
   weightsStore?: ReturnType<typeof createWeightsStore>;
   signOut?: () => Promise<void>;
   clearLocalSession?: () => Promise<void>;
+  onClearAccountState?: (keepUserId: string | null) => void;
 };
 
 // Keep the signal passed to the adapter as the identity of its active operation.
@@ -182,6 +183,7 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
       loaded = false;
       reconcileProfileCache(change.session?.userId ?? null);
       options.weightsStore?.reconcileSession(change.session?.userId ?? null);
+      options.onClearAccountState?.(change.session?.userId ?? null);
       emit();
       void options.weightsStore?.refresh();
       if (change.session && options.profileClient) void getProfile().catch(() => {});
@@ -231,6 +233,7 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
       loaded = false;
       clearCachedProfile();
       options.weightsStore?.clearAccount();
+      options.onClearAccountState?.(null);
       emit();
       await options.signOut?.();
     },
@@ -242,6 +245,7 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
         loaded = false;
         clearCachedProfile();
         options.weightsStore?.clearAccount();
+        options.onClearAccountState?.(null);
         emit();
         await options.clearLocalSession?.();
       }

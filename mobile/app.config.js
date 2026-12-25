@@ -27,6 +27,7 @@ export default {
     blockedPermissions: [
       'android.permission.READ_EXTERNAL_STORAGE',
       'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.RECORD_AUDIO',
     ],
   },
   plugins: [
@@ -49,6 +50,11 @@ export default {
       locationAlwaysAndWhenInUsePermission: false,
       locationAlwaysPermission: false,
       locationWhenInUsePermission: 'Show nearby fishing spots and estimate your drive.',
+    }],
+    ['expo-image-picker', {
+      photosPermission: 'Add fishing spot photos to your comments.',
+      cameraPermission: 'Take fishing spot photos for your comments.',
+      microphonePermission: false,
     }],
   ],
 };

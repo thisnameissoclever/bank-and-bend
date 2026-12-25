@@ -281,3 +281,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: website comments and photos
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) describes comment tables, private photo storage proxying, EXIF and GPS stripping, OpenAI screening, account deletion cleanup, and the legacy notes migration script.
+
+## 2026-12-25: mobile comments and photos
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[0005-comments]](adr/0005-comments.md) cover `X-Guest-Token` header issuance for native guest comments, on-device photo metadata stripping before upload, and viewer-scoped SQLite offline comment caching cleared on sign-out or account switch.

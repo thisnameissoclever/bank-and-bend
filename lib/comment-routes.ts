@@ -106,6 +106,7 @@ async function readJsonBody(req: Request): Promise<{ok: true; value: unknown} | 
 async function authenticateForRead(deps: CommentRouteDeps, req: Request): Promise<{
   viewer: CommentViewer;
   setCookie?: string;
+  guestToken?: string;
 }> {
   const identity = await deps.getAccountIdentity(req);
   if (identity) {
@@ -120,6 +121,7 @@ async function authenticateForRead(deps: CommentRouteDeps, req: Request): Promis
     return {
       viewer: {kind: 'guest', guestId: created.guestId},
       setCookie: guestCookieHeader(created.token, req.url),
+      guestToken: created.token,
     };
   }
   return {viewer: {kind: 'guest', guestId: null}};
@@ -129,6 +131,7 @@ async function authenticateForWrite(deps: CommentRouteDeps, req: Request, issueG
   ok: true;
   viewer: CommentViewer;
   setCookie?: string;
+  guestToken?: string;
 } | {ok: false; response: Response}> {
   const hasBearer = /^Bearer\s+\S+$/i.test(req.headers.get('authorization') ?? '');
   const hasGuestHeader = Boolean(req.headers.get(GUEST_COMMENTER_HEADER));
@@ -159,10 +162,21 @@ async function authenticateForWrite(deps: CommentRouteDeps, req: Request, issueG
         ok: true,
         viewer: {kind: 'guest', guestId: created.guestId},
         setCookie: guestCookieHeader(created.token, req.url),
+        guestToken: created.token,
       };
     }
   }
   return {ok: true, viewer: {kind: 'guest', guestId: null}};
+}
+
+function guestHeaders(auth: {setCookie?: string; guestToken?: string}): Record<string, string> {
+  const headers: Record<string, string> = {};
+  if (auth.setCookie) {
+    headers['Set-Cookie'] = auth.setCookie;
+    // React Native fetch with credentials: 'omit' hides Set-Cookie, so native clients persist this header.
+    if (auth.guestToken) headers['X-Guest-Token'] = auth.guestToken;
+  }
+  return headers;
 }
 
 export function createCommentRoutes(deps: CommentRouteDeps) {
@@ -175,8 +189,7 @@ export function createCommentRoutes(deps: CommentRouteDeps) {
         }
         const auth = await authenticateForRead(deps, req);
         const result = await listSpotComments(deps.getDatabase(), spotId, auth.viewer);
-        const headers: Record<string, string> = {};
-        if (auth.setCookie) headers['Set-Cookie'] = auth.setCookie;
+        const headers = guestHeaders(auth);
         if (auth.viewer.kind === 'account') headers['X-Confirmed-Account'] = auth.viewer.identity.authId;
         return jsonResponse(result, 200, headers);
       } catch {
@@ -212,7 +225,7 @@ export function createCommentRoutes(deps: CommentRouteDeps) {
           deps.spotIds,
           parsed.value,
         );
-        const headers: Record<string, string> = auth.setCookie ? {'Set-Cookie': auth.setCookie} : {};
+        const headers = guestHeaders(auth);
         if (!result.ok) return failureResponse(result, headers);
         return jsonResponse({comment: result.comment}, 201, headers);
       } catch {
@@ -272,7 +285,7 @@ export function createCommentRoutes(deps: CommentRouteDeps) {
         const auth = await authenticateForWrite(deps, req, true);
         if (!auth.ok) return auth.response;
         const result = await acceptPublicPostingTerms(deps.getDatabase(), auth.viewer);
-        const headers: Record<string, string> = auth.setCookie ? {'Set-Cookie': auth.setCookie} : {};
+        const headers = guestHeaders(auth);
         if (!result.ok) return failureResponse(result, headers);
         return jsonResponse(result, 200, headers);
       } catch {
@@ -290,7 +303,7 @@ export function createCommentRoutes(deps: CommentRouteDeps) {
           ? (parsed.value as Record<string, unknown>).reason
           : '';
         const result = await reportComment(deps.getDatabase(), auth.viewer, commentId, reason);
-        const headers: Record<string, string> = auth.setCookie ? {'Set-Cookie': auth.setCookie} : {};
+        const headers = guestHeaders(auth);
         if (!result.ok) return failureResponse(result, headers);
         return jsonResponse(result, 201, headers);
       } catch {
@@ -311,7 +324,7 @@ export function createCommentRoutes(deps: CommentRouteDeps) {
           return jsonResponse({error: 'Invalid comment.'}, 400);
         }
         const result = await blockCommentAuthor(deps.getDatabase(), auth.viewer, commentId);
-        const headers: Record<string, string> = auth.setCookie ? {'Set-Cookie': auth.setCookie} : {};
+        const headers = guestHeaders(auth);
         if (!result.ok) return failureResponse(result, headers);
         return jsonResponse(result, 201, headers);
       } catch {
