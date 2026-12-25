@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import ts from 'typescript';
 import {PGlite} from '@electric-sql/pglite';
 import {
   guardAccountWrite,
@@ -706,73 +707,140 @@ test('createSpotSectionScroller waits for fresh offsets, cancels stale frames, a
   flushNextFrame();
   assert.equal(scrolled.length, countBeforeFresh + 1);
   assert.equal(scrolled[scrolled.length - 1], 300 + 1020 - 44 - 8);
+
+  // StrictMode unmount/remount preserves initialTarget so startAtStocking still scrolls.
+  const strictFrames = new Map<number, () => void>();
+  const strictScrolled: number[] = [];
+  const strictScroller = createSpotSectionScroller({
+    initialPage: 'overview',
+    initialTarget: 'stocking',
+    scheduleFrame: (cb) => {
+      const id = nextId++;
+      strictFrames.set(id, cb);
+      return id;
+    },
+    cancelFrame: (id) => {
+      strictFrames.delete(id);
+    },
+  });
+  strictScroller.setScrollHandler((y) => strictScrolled.push(y));
+  strictScroller.dispose();
+  strictScroller.setScrollHandler((y) => strictScrolled.push(y));
+  strictScroller.syncContext('kress-lake', 'overview', 'ov-strict');
+  strictScroller.setTabsHeight(44);
+  strictScroller.setBodyY(280);
+  strictScroller.setSectionPosition('stocking', 'overview', 'ov-strict', 600);
+  assert.equal(strictFrames.size, 1);
+  const [strictId, strictCb] = strictFrames.entries().next().value!;
+  strictFrames.delete(strictId);
+  strictCb();
+  assert.deepEqual(strictScrolled, [280 + 600 - 44 - 8]);
+
+  // Pre-commit layout updates on overview cannot consume requestBodyScroll('comments').
+  const preCommitFrames = new Map<number, () => void>();
+  const preCommitScrolled: number[] = [];
+  const preCommitScroller = createSpotSectionScroller({
+    initialPage: 'overview',
+    scheduleFrame: (cb) => {
+      const id = nextId++;
+      preCommitFrames.set(id, cb);
+      return id;
+    },
+    cancelFrame: (id) => {
+      preCommitFrames.delete(id);
+    },
+    scrollToY: (y) => preCommitScrolled.push(y),
+  });
+  preCommitScroller.syncContext('kress-lake', 'overview', 'ov-pre');
+  preCommitScroller.setTabsHeight(44);
+  preCommitScroller.setBodyY(300);
+  preCommitScroller.requestBodyScroll('comments');
+  preCommitScroller.setBodyY(310);
+  preCommitScroller.setSectionPosition('stocking', 'overview', 'ov-pre', 550);
+  assert.equal(preCommitFrames.size, 0);
+  preCommitScroller.syncContext('kress-lake', 'comments', 'kress-lake');
+  assert.equal(preCommitFrames.size, 1);
+  const [pcId, pcCb] = preCommitFrames.entries().next().value!;
+  preCommitFrames.delete(pcId);
+  pcCb();
+  assert.deepEqual(preCommitScrolled, [310 - 44 - 8]);
 });
+
+function findKeyedSpotCommentsPath(tsxSource: string): {
+  foundComments: number;
+  insideScrollView: boolean;
+  keyedTags: string[];
+} {
+  const sf = ts.createSourceFile('SpotDetails.tsx', tsxSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const jsxStack: Array<{tag: string; hasKey: boolean}> = [];
+  let foundComments = 0;
+  let insideScrollView = false;
+  const keyedTags: string[] = [];
+
+  const inspectOpening = (opening: ts.JsxOpeningLikeElement) => {
+    const tag = opening.tagName.getText(sf);
+    const hasKey = opening.attributes.properties.some(
+      (prop) => ts.isJsxAttribute(prop) && prop.name.getText(sf) === 'key',
+    );
+    return {tag, hasKey};
+  };
+
+  const recordIfComments = () => {
+    foundComments += 1;
+    const scrollIdx = jsxStack.map((entry) => entry.tag).lastIndexOf('ScrollView');
+    if (scrollIdx >= 0) {
+      insideScrollView = true;
+      for (const entry of jsxStack.slice(scrollIdx)) {
+        if (entry.hasKey) keyedTags.push(entry.tag);
+      }
+    }
+  };
+
+  const visit = (node: ts.Node) => {
+    if (ts.isJsxElement(node)) {
+      const entry = inspectOpening(node.openingElement);
+      jsxStack.push(entry);
+      if (entry.tag === 'SpotComments') recordIfComments();
+      ts.forEachChild(node, visit);
+      jsxStack.pop();
+      return;
+    }
+    if (ts.isJsxSelfClosingElement(node)) {
+      const entry = inspectOpening(node);
+      jsxStack.push(entry);
+      if (entry.tag === 'SpotComments') recordIfComments();
+      ts.forEachChild(node, visit);
+      jsxStack.pop();
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+
+  visit(sf);
+  return {foundComments, insideScrollView, keyedTags};
+}
 
 test('SpotDetails keeps SpotComments and every ancestor inside ScrollView unkeyed', () => {
   const source = readFileSync('mobile/src/SpotDetails.tsx', 'utf8');
-  const scrollStart = source.indexOf('<ScrollView');
-  const commentsIdx = source.indexOf('<SpotComments');
-  assert.ok(scrollStart > 0 && commentsIdx > scrollStart, 'Expected SpotComments inside ScrollView');
+  const real = findKeyedSpotCommentsPath(source);
+  assert.equal(real.foundComments, 1);
+  assert.equal(real.insideScrollView, true);
+  assert.deepEqual(real.keyedTags, []);
 
-  // Parse JSX opening and closing tags using brace/string awareness so arrow functions inside
-  // attributes such as onLayout={(e) => ...} never prematurely terminate a tag.
-  const slice = source.slice(scrollStart, commentsIdx);
-  const stack: Array<{name: string; attrs: string}> = [];
-  let i = 0;
-  while (i < slice.length) {
-    if (slice[i] !== '<') {
-      i++;
-      continue;
-    }
-    const next = slice[i + 1];
-    if (next === '/') {
-      const closeMatch = slice.slice(i + 2).match(/^([A-Za-z][A-Za-z0-9.]*)\s*>/);
-      if (closeMatch) {
-        const idx = stack.map((item) => item.name).lastIndexOf(closeMatch[1]);
-        if (idx >= 0) stack.splice(idx, 1);
-        i += 2 + closeMatch[0].length;
-        continue;
-      }
-    }
-    const openMatch = slice.slice(i + 1).match(/^([A-Za-z][A-Za-z0-9.]*)/);
-    if (!openMatch) {
-      i++;
-      continue;
-    }
-    const name = openMatch[1];
-    let cursor = i + 1 + name.length;
-    let braceDepth = 0;
-    let quote: string | null = null;
-    while (cursor < slice.length) {
-      const ch = slice[cursor];
-      if (quote) {
-        if (ch === '\\') cursor++;
-        else if (ch === quote) quote = null;
-      } else if (ch === '"' || ch === "'" || ch === '`') {
-        quote = ch;
-      } else if (ch === '{') {
-        braceDepth++;
-      } else if (ch === '}') {
-        braceDepth = Math.max(0, braceDepth - 1);
-      } else if (ch === '>' && braceDepth === 0) {
-        break;
-      }
-      cursor++;
-    }
-    const attrs = slice.slice(i + 1 + name.length, cursor);
-    const selfClosing = attrs.trimEnd().endsWith('/');
-    if (!selfClosing) stack.push({name, attrs});
-    i = cursor + 1;
-  }
+  // Comments and string literals must not trigger false failures.
+  const benign = findKeyedSpotCommentsPath(
+    '<ScrollView>{/* <View key="commented"> */}<View testID="key=1"><SpotComments /></View></ScrollView>',
+  );
+  assert.deepEqual(benign.keyedTags, []);
 
-  for (const ancestor of stack) {
-    assert.doesNotMatch(
-      ancestor.attrs,
-      /\bkey\s*=/,
-      `Ancestor <${ancestor.name}> around SpotComments must not carry a React key`,
-    );
-  }
-  const commentsTagEnd = source.indexOf('/>', commentsIdx);
-  assert.ok(commentsTagEnd > commentsIdx, 'Expected self-closing <SpotComments ... />');
-  assert.doesNotMatch(source.slice(commentsIdx, commentsTagEnd), /\bkey\s*=/);
+  // Keyed ancestors and key attributes after JSX props must both be caught.
+  const keyedAncestor = findKeyedSpotCommentsPath(
+    '<ScrollView><View key={epoch}><SpotComments /></View></ScrollView>',
+  );
+  assert.deepEqual(keyedAncestor.keyedTags, ['View']);
+
+  const keyedAfterJsxProp = findKeyedSpotCommentsPath(
+    '<ScrollView><View><SpotComments header={<Text />} key={epoch} /></View></ScrollView>',
+  );
+  assert.deepEqual(keyedAfterJsxProp.keyedTags, ['SpotComments']);
 });

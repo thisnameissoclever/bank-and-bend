@@ -3,6 +3,7 @@ import type {ScoreKey} from '@bank-and-bend/core/model';
 export type SpotPage = 'overview' | 'scores' | 'comments';
 export type SectionKey = ScoreKey | 'stocking' | 'sources';
 export type ScrollTarget = SectionKey | 'body';
+type PendingScroll = {target: ScrollTarget; page: SpotPage};
 
 export function targetPageFor(target: ScrollTarget, currentPage: SpotPage): SpotPage {
   if (target === 'body') return currentPage;
@@ -23,7 +24,9 @@ export function createSpotSectionScroller(options: {
   let bodyY: number | null = null;
   let tabsHeight: number | null = null;
   let positions: Partial<Record<SectionKey, number>> = {};
-  let pending: ScrollTarget | null = options.initialTarget ?? null;
+  let pending: PendingScroll | null = options.initialTarget
+    ? {target: options.initialTarget, page: targetPageFor(options.initialTarget, activePage)}
+    : null;
   let rafId: number | null = null;
 
   const cancelScheduled = () => {
@@ -38,15 +41,15 @@ export function createSpotSectionScroller(options: {
   // instead of blocking the newer target behind a busy flag.
   const flush = () => {
     if (!pending || bodyY === null || tabsHeight === null) return;
-    if (targetPageFor(pending, activePage) !== activePage) return;
-    const offset = pending === 'body' ? 0 : positions[pending];
+    if (pending.page !== activePage) return;
+    const offset = pending.target === 'body' ? 0 : positions[pending.target];
     if (offset === undefined) return;
 
     cancelScheduled();
     const expectedSpot = spotId;
     const expectedPage = activePage;
     const expectedSig = sectionSignature;
-    const expectedTarget = pending;
+    const expectedTarget = pending.target;
 
     rafId = options.scheduleFrame(() => {
       rafId = null;
@@ -54,7 +57,9 @@ export function createSpotSectionScroller(options: {
         spotId !== expectedSpot ||
         activePage !== expectedPage ||
         sectionSignature !== expectedSig ||
-        pending !== expectedTarget ||
+        !pending ||
+        pending.target !== expectedTarget ||
+        pending.page !== expectedPage ||
         bodyY === null ||
         tabsHeight === null
       ) {
@@ -74,7 +79,6 @@ export function createSpotSectionScroller(options: {
       activePage = nextPage;
       sectionSignature = nextSectionSignature;
       bodyY = null;
-      tabsHeight = null;
       positions = {};
       pending = null;
       cancelScheduled();
@@ -123,14 +127,14 @@ export function createSpotSectionScroller(options: {
 
   const requestSectionScroll = (target: SectionKey): SpotPage => {
     const next = targetPageFor(target, activePage);
-    pending = target;
+    pending = {target, page: next};
     cancelScheduled();
     if (next === activePage) flush();
     return next;
   };
 
   const requestBodyScroll = (nextPage: SpotPage) => {
-    pending = 'body';
+    pending = {target: 'body', page: nextPage};
     cancelScheduled();
     if (nextPage === activePage) flush();
   };
@@ -143,11 +147,14 @@ export function createSpotSectionScroller(options: {
 
   const setScrollHandler = (handler: (y: number) => void) => {
     scrollToY = handler;
+    flush();
   };
 
+  // Preserve pending across StrictMode unmount/remount while canceling frames
+  // and detaching the handler so unmounted refs are never invoked.
   const dispose = () => {
-    pending = null;
     cancelScheduled();
+    scrollToY = () => {};
   };
 
   return {
