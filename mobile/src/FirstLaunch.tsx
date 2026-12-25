@@ -26,7 +26,7 @@ export function FirstLaunchChoiceScreen({onChoose, busy = false}: ChoiceProps) {
         <View style={[styles.brand, wide && styles.brandWide]}>
           <Logo size={84} />
           <Text accessibilityRole="header" style={[styles.title, {fontSize: titleSize, lineHeight: titleSize * 1.4}, wide && styles.textWide]}>Bank &amp; Bend</Text>
-          <Text style={[styles.benefit, wide && styles.textWide]}>Explore fishing spots. Sign in to save favorites.</Text>
+          <Text style={[styles.benefit, wide && styles.textWide]}>Explore fishing spots.{'\n'}Sign in to save favorites.</Text>
         </View>
         <View style={[styles.actions, wide && styles.actionsWide]}>
           <View style={styles.accountActions}>

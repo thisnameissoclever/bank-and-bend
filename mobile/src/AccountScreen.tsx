@@ -16,6 +16,12 @@ function ProviderIcon({provider}: {provider: 'google' | 'apple'}) {
   </Svg>;
 }
 
+function BackArrow() {
+  return <Svg width={16} height={16} viewBox="0 0 20 20" accessibilityElementsHidden importantForAccessibility="no">
+    <Path d="M16 10H4M9 5l-5 5 5 5" stroke="#e7efb7" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </Svg>;
+}
+
 export function AccountScreen({session}: {session: AccountFormSession}) {
   const [state, setState] = useState<AccountState>(session.getState());
   const [email, setEmail] = useState('');
@@ -34,15 +40,15 @@ export function AccountScreen({session}: {session: AccountFormSession}) {
   useEffect(() => { setPassword(''); setShow(false); }, [state?.mode]);
   if (!state) return null;
   const signup = state.mode === 'signup';
-  const action = (label: string, onPress: () => void, disabled = false, extra?: object) =>
-    <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress} style={({pressed}) => [styles.textAction, extra, pressed && styles.pressed]}><Text style={styles.actionText}>{label}</Text></Pressable>;
+  const action = (label: string, onPress: () => void, disabled = false, extra?: object, underlined = false) =>
+    <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress} style={({pressed}) => [styles.textAction, extra, pressed && styles.pressed]}><Text style={[styles.actionText, underlined && styles.underlined]}>{label}</Text></Pressable>;
   const provider = (name: 'google' | 'apple') => <Pressable key={name} accessibilityRole="button" accessibilityState={{disabled: state.busy}} disabled={state.busy} onPress={() => { void session.provider(name); }} style={({pressed}) => [styles.button, name === 'apple' ? styles.apple : styles.google, pressed && styles.pressed]}>
     <ProviderIcon provider={name} /><Text style={styles.providerText}>Continue with {name === 'apple' ? 'Apple' : 'Google'}</Text>
   </Pressable>;
   return <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.scroll, {paddingTop: Math.max(short ? 8 : 16, insets.top), paddingBottom: Math.max(22, insets.bottom), paddingLeft: Math.max(availableWidth <= 360 ? 18 : availableWidth >= 700 ? 32 : 22, insets.left), paddingRight: Math.max(availableWidth <= 360 ? 18 : availableWidth >= 700 ? 32 : 22, insets.right)}]}>
       <View style={[styles.frame, landscape && styles.frameWide]}>
-        {action('‹  Back', () => { setPassword(''); session.cancel(); }, false, styles.back)}
+        <Pressable accessibilityRole="button" onPress={() => { setPassword(''); session.cancel(); }} style={({pressed}) => [styles.textAction, styles.back, pressed && styles.pressed]}><BackArrow /><Text style={styles.actionText}>Back</Text></Pressable>
         <View style={[styles.auth, short && styles.shortGap, landscape && styles.authWide]}>
           <View style={[styles.methods, short && styles.shortGap, landscape && styles.methodsWide]}>
             <View style={[styles.brand, short && styles.brandShort, landscape && styles.brandWide]}><Logo size={short ? 36 : 48} /><Text accessibilityRole="header" style={styles.title}>{signup ? 'Sign up' : 'Log in'}</Text></View>
@@ -55,9 +61,9 @@ export function AccountScreen({session}: {session: AccountFormSession}) {
               <View style={styles.field}><Text style={styles.label}>Password</Text><View style={styles.password}><TextInput accessibilityLabel="Password" autoCapitalize="none" autoCorrect={false} autoComplete={signup ? 'new-password' : 'current-password'} secureTextEntry={!show} editable={!state.busy} value={password} onChangeText={setPassword} style={styles.passwordInput} />
                 <Pressable accessibilityRole="button" accessibilityLabel={show ? 'Hide password' : 'Show password'} onPress={() => setShow(!show)} style={styles.show}><Text style={styles.actionText}>{show ? 'Hide' : 'Show'}</Text></Pressable></View></View>
               {!signup && action('Forgot password?', () => { void session.recover(email); }, state.busy, styles.forgot)}
-              <Pressable accessibilityRole="button" accessibilityState={{disabled: state.busy}} disabled={state.busy} onPress={() => { void session.submit(email, password); }} style={({pressed}) => [styles.button, styles.primary, pressed && styles.pressed]}><Text style={styles.primaryText}>{signup ? 'Create account' : 'Log in'}</Text></Pressable>
+              <Pressable accessibilityRole="button" accessibilityState={{disabled: state.busy}} disabled={state.busy} onPress={() => { void session.submit(email, password); }} style={({pressed}) => [styles.button, styles.primary, signup && styles.primarySignup, pressed && styles.pressed]}><Text style={styles.primaryText}>{signup ? 'Create account' : 'Log in'}</Text></Pressable>
             </View>
-            <View style={[styles.switch, landscape && styles.switchWide]}><Text style={styles.muted}>{signup ? 'Already have an account?' : 'New to Bank & Bend?'}</Text>{action(signup ? 'Log in' : 'Sign up', () => session.switchMode(), state.busy)}</View>
+            <View style={[styles.switch, landscape && styles.switchWide]}><Text style={styles.muted}>{signup ? 'Already have an account?' : 'New to Bank & Bend?'}</Text>{action(signup ? 'Log in' : 'Sign up', () => session.switchMode(), state.busy, undefined, true)}</View>
           </View>
         </View>
       </View>
@@ -67,8 +73,8 @@ export function AccountScreen({session}: {session: AccountFormSession}) {
 
 const styles = StyleSheet.create({
   screen: {flex: 1, backgroundColor: '#0c1b16'}, scroll: {flexGrow: 1, alignItems: 'center'}, frame: {width: '100%', maxWidth: 352, flexGrow: 1}, frameWide: {maxWidth: 696},
-  back: {alignSelf: 'flex-start', marginBottom: 14}, textAction: {minHeight: 44, justifyContent: 'center'}, actionText: {color: '#e7efb7', fontSize: 15, fontWeight: '600'}, pressed: {opacity: 0.82},
+  back: {alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 14}, textAction: {minHeight: 44, justifyContent: 'center'}, actionText: {color: '#e7efb7', fontSize: 15, fontWeight: '600'}, underlined: {textDecorationLine: 'underline'}, pressed: {opacity: 0.82},
   auth: {gap: 20, marginVertical: 'auto'}, authWide: {flexDirection: 'row', gap: 40, alignItems: 'flex-start'}, shortGap: {gap: 14}, methods: {gap: 20}, methodsWide: {flex: 1, paddingTop: 54}, brand: {alignItems: 'center', gap: 10}, brandShort: {flexDirection: 'row', justifyContent: 'center'}, brandWide: {justifyContent: 'flex-start'}, title: {color: '#e7efb7', fontSize: 34, lineHeight: 41, letterSpacing: -1.1, fontWeight: '700'},
   providers: {gap: 8}, button: {minHeight: 50, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 10}, google: {backgroundColor: '#131314', borderColor: '#8e918f'}, apple: {backgroundColor: '#000', borderColor: '#8e918f'}, providerText: {color: '#fff', fontSize: 15, fontWeight: '600', textAlign: 'center'},
-  emailMethod: {gap: 12, flexShrink: 1, width: '100%', maxWidth: 352}, emailCompact: {gap: 8}, separator: {flexDirection: 'row', alignItems: 'center', gap: 12}, line: {height: 1, flex: 1, backgroundColor: '#4b6856'}, muted: {color: '#b9cbc0', fontSize: 14, lineHeight: 19}, form: {gap: 12}, field: {gap: 5}, label: {color: '#f1f6f2', fontSize: 15, fontWeight: '600'}, input: {minHeight: 50, borderWidth: 1, borderColor: '#708c78', borderRadius: 12, backgroundColor: '#192c24', color: '#f1f6f2', paddingHorizontal: 12, fontSize: 16}, hint: {color: '#b9cbc0', fontSize: 13, lineHeight: 18}, password: {minHeight: 50, flexDirection: 'row', borderWidth: 1, borderColor: '#708c78', borderRadius: 12, backgroundColor: '#192c24'}, passwordInput: {flex: 1, minWidth: 0, color: '#f1f6f2', paddingHorizontal: 12, fontSize: 16}, show: {minWidth: 54, minHeight: 48, justifyContent: 'center', alignItems: 'center'}, forgot: {alignSelf: 'flex-start', marginVertical: -5}, primary: {minHeight: 54, backgroundColor: '#e7efb7', borderColor: '#e7efb7'}, primaryText: {color: '#142c20', fontSize: 16, fontWeight: '600'}, switch: {flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center', justifyContent: 'center', marginTop: -5}, switchWide: {justifyContent: 'flex-start'},
+  emailMethod: {gap: 12, flexShrink: 1, width: '100%', maxWidth: 352}, emailCompact: {gap: 8}, separator: {flexDirection: 'row', alignItems: 'center', gap: 12}, line: {height: 1, flex: 1, backgroundColor: '#4b6856'}, muted: {color: '#b9cbc0', fontSize: 14, lineHeight: 19}, form: {gap: 12}, field: {gap: 5}, label: {color: '#f1f6f2', fontSize: 15, fontWeight: '600'}, input: {minHeight: 50, borderWidth: 1, borderColor: '#708c78', borderRadius: 12, backgroundColor: '#192c24', color: '#f1f6f2', paddingHorizontal: 12, fontSize: 16}, hint: {color: '#b9cbc0', fontSize: 13, lineHeight: 18}, password: {minHeight: 50, flexDirection: 'row', borderWidth: 1, borderColor: '#708c78', borderRadius: 12, backgroundColor: '#192c24'}, passwordInput: {flex: 1, minWidth: 0, color: '#f1f6f2', paddingHorizontal: 12, fontSize: 16}, show: {minWidth: 54, minHeight: 48, justifyContent: 'center', alignItems: 'center'}, forgot: {alignSelf: 'flex-start', marginVertical: -5}, primary: {minHeight: 54, backgroundColor: '#e7efb7', borderColor: '#e7efb7'}, primarySignup: {marginTop: 6}, primaryText: {color: '#142c20', fontSize: 16, fontWeight: '600'}, switch: {flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center', justifyContent: 'center', marginTop: -5}, switchWide: {justifyContent: 'flex-start'},
 });
