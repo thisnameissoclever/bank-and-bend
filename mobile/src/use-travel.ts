@@ -67,6 +67,7 @@ export function useTravel(spots: Spot[], offline: boolean) {
     let alive = true;
     mounted.current = true;
     let foregroundEpoch = 0;
+    const mountGen = request.current!.generation();
     void Location.getForegroundPermissionsAsync()
       .then(async (perm) => {
         if (!alive) return;
@@ -74,12 +75,12 @@ export function useTravel(spots: Spot[], offline: boolean) {
           await clearLastForegroundPosition(Storage);
           return;
         }
-        if (AppState.currentState !== 'active') return;
+        if (AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
         const savedPos = await readLastForegroundPosition(Storage);
-        if (!alive || AppState.currentState !== 'active' || savedPos) return;
+        if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen || savedPos) return;
         try {
           const fix = await Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced});
-          if (!alive || AppState.currentState !== 'active') return;
+          if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
           await saveLastForegroundPosition(Storage, {lat: fix.coords.latitude, lng: fix.coords.longitude});
         } catch {
           // Wait for the next explicit location request if a passive initial fix fails.

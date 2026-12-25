@@ -408,10 +408,14 @@ function NotificationSettingsInner({
     setFavError('');
     setFavNotice('');
     try {
-      const enablesAnyFavorite =
-        draftFav.enabled &&
-        (draftFav.stocked || draftFav.prospects || draftFav.reopened || draftFav.advisory);
-      if (enablesAnyFavorite) {
+      const enablesNewFavorite =
+        (draftFav.enabled && !savedFav.enabled) ||
+        (draftFav.enabled &&
+          ((draftFav.stocked && !savedFav.stocked) ||
+            (draftFav.prospects && !savedFav.prospects) ||
+            (draftFav.reopened && !savedFav.reopened) ||
+            (draftFav.advisory && !savedFav.advisory)));
+      if (enablesNewFavorite) {
         const currentPerm = await Notifications.getPermissionsAsync().catch(() => ({granted: false, canAskAgain: true}));
         if (!currentPerm.granted) {
           const outcome = await handleEnableNotifications();
@@ -446,8 +450,11 @@ function NotificationSettingsInner({
     setNearbyError('');
     setNearbyNotice('');
     try {
-      const anyOn = draftNearby.stocked || draftNearby.newSpot || draftNearby.goodSpot;
-      if (anyOn) {
+      const enablesNewNearby =
+        (draftNearby.stocked && !savedNearby.stocked) ||
+        (draftNearby.newSpot && !savedNearby.newSpot) ||
+        (draftNearby.goodSpot && !savedNearby.goodSpot);
+      if (enablesNewNearby) {
         const currentNotif = await Notifications.getPermissionsAsync().catch(() => ({granted: false, canAskAgain: true}));
         if (!currentNotif.granted) {
           const outcome = await handleEnableNotifications();

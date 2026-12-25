@@ -470,3 +470,33 @@ test('legacy revision-less cached defaults yield to a positive catalog revision'
   assert.deepEqual(store.getEffectiveWeights(catalogDefaults, 1), catalogDefaults);
   assert.deepEqual(store.getEffectiveWeights(catalogDefaults, 0), serverDefaults);
 });
+
+test('clearAccount during hydrate still loads cached default weights and marks store hydrated', async () => {
+  const storage = memoryStorage();
+  storage.map.set(DEFAULT_WEIGHTS_KEY, JSON.stringify({weights: serverDefaults, revision: 9}));
+  storage.map.set('account-scoring-weights-v1', JSON.stringify({
+    userId: 'expired-user',
+    snapshot: {weights: customWeights, defaults: serverDefaults, defaultsRevision: 9, custom: true, version: 'v1'},
+  }));
+  let releaseRead!: () => void;
+  const readGate = new Promise<void>((resolve) => { releaseRead = resolve; });
+  const slowStorage = {
+    ...storage,
+    getItem: async (key: string) => {
+      await readGate;
+      return storage.getItem(key);
+    },
+  };
+  const store = createWeightsStore({
+    storage: slowStorage,
+    getSession: () => null,
+    client: createMobileWeightsClient({getSession: () => null, fetch: async () => { throw new TypeError('offline'); }}),
+  });
+  const hydratePromise = store.hydrate();
+  store.clearAccount();
+  releaseRead();
+  await hydratePromise;
+  assert.equal(store.isHydrated(), true);
+  assert.deepEqual(store.getEffectiveWeights(catalogDefaults, 5), serverDefaults);
+  assert.equal(store.getSnapshot(), null);
+});
