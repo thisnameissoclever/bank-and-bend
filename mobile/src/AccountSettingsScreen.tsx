@@ -21,6 +21,7 @@ import {
 } from './account-settings-client';
 import {gestureIntent} from './filter-draft';
 import type {MobileAccountRuntime} from './mobile-account';
+import {NotificationSettingsScreen} from './NotificationSettingsScreen';
 
 const ORDERED_KEYS: ScoreKey[] = [
   'seasonalProspects',
@@ -181,6 +182,7 @@ export function AccountSettingsScreen({
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [deleteError, setDeleteError] = useState(false);
   const [sliderDragging, setSliderDragging] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   const baseline = conflict ?? snapshot;
   const userId = account.getFavorites().userId;
@@ -313,6 +315,16 @@ export function AccountSettingsScreen({
     weightsStatus !== 'saving' &&
     (weightsDirty || weightsStatus === 'conflict')
   );
+
+  if (notificationsOpen) {
+    return (
+      <NotificationSettingsScreen
+        account={account}
+        backLabel="Account & settings"
+        onClose={() => setNotificationsOpen(false)}
+      />
+    );
+  }
 
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -457,6 +469,16 @@ export function AccountSettingsScreen({
               style={({pressed}) => [styles.btnSecondary, !canReset && styles.btnSecondaryDisabled, pressed && canReset && styles.pressed]}
             >
               <Text style={[styles.btnSecondaryText, !canReset && styles.btnDisabledText]}>Reset to defaults</Text>
+            </Pressable>
+          </View>
+
+          <View style={styles.card}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => setNotificationsOpen(true)}
+              style={({pressed}) => [styles.btnSecondary, pressed && styles.pressed]}
+            >
+              <Text style={styles.btnSecondaryText}>Notification settings</Text>
             </Pressable>
           </View>
 

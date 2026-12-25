@@ -16,6 +16,7 @@ async function database(){
  await pg.exec('CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);');
  await pg.exec(readFileSync(new URL('../db/001-initial.sql',import.meta.url),'utf8'));
  await pg.exec(readFileSync(new URL('../db/002-comments.sql',import.meta.url),'utf8'));
+ await pg.exec(readFileSync(new URL('../db/003-notifications.sql',import.meta.url),'utf8'));
  class Query implements Statement {
   values:unknown[]=[];
   sql:string; constructor(sql:string){this.sql=sql;}
@@ -218,5 +219,20 @@ test('deleting an account removes its comments, photo metadata, and stored photo
   assert.equal(await storage.get('owner/pho_1.jpg'),null);
   assert.notEqual(await storage.get('other/pho_2.jpg'),null);
   assert.equal((await pg.query("SELECT id FROM spot_comments WHERE author_user_id=$1",[other])).rows.length,1);
+ }finally{await pg.close();}
+});
+
+test('deleting an account removes its notification settings and subscriptions while preserving unbound Expo tokens',async()=>{
+ const {db,pg}=await database();
+ try{
+  await pg.query('INSERT INTO auth.users VALUES($1),($2)',[owner,other]);
+  await pg.query('INSERT INTO notification_settings (user_id, enabled, prospects_threshold) VALUES ($1, true, 8), ($2, false, 9)',[owner,other]);
+  await pg.query("INSERT INTO push_subscriptions (id, channel, user_id, endpoint, p256dh, auth_secret) VALUES ('sub_owner_web', 'web', $1, 'https://fcm.googleapis.com/fcm/send/owner', 'k', 'a'), ('sub_other_web', 'web', $2, 'https://fcm.googleapis.com/fcm/send/other', 'k', 'a'), ('sub_owner_expo', 'expo', $1, 'ExponentPushToken[ownerToken1234]', NULL, NULL), ('sub_guest_expo', 'expo', NULL, 'ExponentPushToken[guestToken1234]', NULL, NULL)",[owner,other]);
+  assert.equal(await deleteAccount(db,owner),true);
+  assert.equal((await pg.query('SELECT user_id FROM notification_settings WHERE user_id=$1',[owner])).rows.length,0);
+  assert.equal((await pg.query('SELECT user_id FROM notification_settings WHERE user_id=$1',[other])).rows.length,1);
+  assert.equal((await pg.query('SELECT id FROM push_subscriptions WHERE user_id=$1',[owner])).rows.length,0);
+  assert.equal((await pg.query('SELECT id FROM push_subscriptions WHERE user_id=$1',[other])).rows.length,1);
+  assert.equal((await pg.query("SELECT id FROM push_subscriptions WHERE id='sub_guest_expo' AND user_id IS NULL")).rows.length,1);
  }finally{await pg.close();}
 });

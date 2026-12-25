@@ -1,6 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {AppState, BackHandler, StatusBar, Text, View} from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
+import * as Notifications from 'expo-notifications';
 import Storage from 'expo-sqlite/kv-store';
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import {pacificDate} from '@bank-and-bend/core/seasonality';
@@ -20,7 +21,22 @@ import {FirstLaunchGate} from './src/FirstLaunch';
 import {useMobileAccount, type MobileAccountRuntime} from './src/mobile-account';
 import {type MobileFavoriteController} from './src/account-favorites';
 import {AccountSettingsScreen} from './src/AccountSettingsScreen';
+import {syncDeviceExpoPushToken} from './src/NotificationSettingsScreen';
+import {refreshCatalogForWake} from './src/background-refresh';
 import {StoreUpdate} from './src/StoreUpdate';
+
+Notifications.setNotificationHandler({
+  handleNotification: async (notification) => {
+    const data = notification.request.content.data as {kind?: unknown} | undefined;
+    const isWake = data?.kind === 'catalog-wake';
+    return {
+      shouldShowBanner: !isWake,
+      shouldShowList: !isWake,
+      shouldPlaySound: !isWake,
+      shouldSetBadge: false,
+    };
+  },
+});
 
 type Cache = Awaited<ReturnType<typeof openCatalog>>;
 type Snapshot = Cache['snapshot'];
@@ -50,6 +66,9 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     });
     return () => { unsubscribe(); unsubscribeWeights(); app.remove(); };
   }, [account]);
+  useEffect(() => {
+    void syncDeviceExpoPushToken(account);
+  }, [account, favorites.userId]);
   const previousUser = useRef(favorites.userId);
   useEffect(() => {
     if (previousUser.current === favorites.userId) return;
@@ -81,6 +100,38 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const cacheRef = useRef<Cache | null>(null);
   const alive = useRef(true);
   const preferenceWrites = useRef<Promise<void>>(Promise.resolve());
+  useEffect(() => {
+    const received = Notifications.addNotificationReceivedListener((notification) => {
+      const data = notification.request.content.data as {catalogWake?: unknown; kind?: unknown} | undefined;
+      if (data?.kind === 'catalog-wake' || data?.catalogWake === true) {
+        void refreshCatalogForWake().then(() => {
+          const cache = cacheRef.current;
+          if (alive.current && cache) setSnapshot(cache.snapshot);
+        });
+      }
+    });
+    const openFromData = (raw: unknown) => {
+      const data = raw as {spotIds?: unknown} | undefined;
+      const spotIds = Array.isArray(data?.spotIds) ? data.spotIds : [];
+      if (spotIds.length === 1 && typeof spotIds[0] === 'string') {
+        setSettingsOpen(false);
+        setStartAtStocking(false);
+        setSelectedId(spotIds[0]);
+      }
+    };
+    const responded = Notifications.addNotificationResponseReceivedListener((response) => {
+      openFromData(response.notification.request.content.data);
+    });
+    void Notifications.getLastNotificationResponseAsync()
+      .then((response) => {
+        if (alive.current && response) openFromData(response.notification.request.content.data);
+      })
+      .catch(() => {});
+    return () => {
+      received.remove();
+      responded.remove();
+    };
+  }, []);
   useEffect(() => {
     alive.current = true;
     let connectionEpoch = 0;

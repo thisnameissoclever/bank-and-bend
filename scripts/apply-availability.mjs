@@ -4,6 +4,11 @@ import {fileURLToPath} from 'node:url';
 import postgres from 'postgres';
 import {SUPABASE_DATABASE_CA} from '../lib/database-ca.ts';
 import {databaseConnectionUrl} from '../lib/database-configuration.ts';
+import {createAvailabilityStore} from '../lib/availability-store.ts';
+import {createDatabase} from '../lib/database.ts';
+import {applyAvailabilityRecords, runNotificationJob} from '../lib/notification-service.ts';
+import {createScoringStore} from '../lib/scoring-settings.ts';
+import {getConfiguredVapidConfig} from '../lib/web-push.ts';
 import {
   AvailabilityMaintenanceError,
   processAvailabilityProposal,
@@ -66,6 +71,25 @@ async function main(args) {
     const results = await sql.begin(apply ? 'read write' : 'isolation level repeatable read read only', tx =>
       processAvailabilityProposal((text, params) => tx.unsafe(text, params), records, apply));
     console.log(JSON.stringify({proposal: path, commit, mode: apply ? 'apply' : 'dry-run', records: results}, null, 2));
+    if (apply && results.some(row => row.status === 'written')) {
+      try {
+        const db = createDatabase(url);
+        const editorId = process.env.AVAILABILITY_EDITOR_ID;
+        const [availability, scoring] = await Promise.all([
+          createAvailabilityStore(db, editorId).get(),
+          createScoringStore(db, editorId).get(),
+        ]);
+        const job = await runNotificationJob({
+          db,
+          effectiveSpots: applyAvailabilityRecords(spots, availability.records),
+          defaultWeights: scoring.weights,
+          vapid: getConfiguredVapidConfig(),
+        });
+        console.log(JSON.stringify({notifications: {status: job.status, sentUsers: job.sentUsers, wokenExpo: job.wokenExpo}}));
+      } catch {
+        console.warn('Availability changes saved, but the notification run failed.');
+      }
+    }
   } finally {
     await sql.end();
   }

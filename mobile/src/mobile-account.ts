@@ -9,10 +9,12 @@ import {createMobileProfileClient, createMobileWeightsClient, createWeightsStore
 import {openDeviceCommentsCache} from './comments-cache';
 import {createMobileCommentsClient} from './comments-client';
 import {createNativeAuth} from './native-auth';
+import {createMobileNotificationsClient} from './notifications-client';
 
 export type MobileAccountRuntime = ReturnType<typeof createAccountRuntime> & {
   commentsClient: ReturnType<typeof createMobileCommentsClient>;
   commentsCache: ReturnType<typeof openDeviceCommentsCache>;
+  notificationsClient: ReturnType<typeof createMobileNotificationsClient>;
 };
 
 // The effect owns each runtime and its subscriptions, including development remounts.
@@ -32,6 +34,7 @@ export function useMobileAccount(): MobileAccountRuntime | null {
       guardWrite: (viewerKey) => !viewerKey.startsWith('account:') || auth.getSession()?.userId === viewerKey.slice('account:'.length),
     });
     const commentsClient = createMobileCommentsClient({getSession: auth.getSession, guestStore: Storage});
+    const notificationsClient = createMobileNotificationsClient({getSession: auth.getSession, store: Storage});
     const account = createAccountRuntime({
       store: Storage,
       foregroundLocation: {
@@ -52,14 +55,18 @@ export function useMobileAccount(): MobileAccountRuntime | null {
       profileStore: Storage,
       weightsClient,
       weightsStore,
-      signOut: auth.signOut,
+      signOut: async () => {
+        await notificationsClient.unbindCurrentAccount();
+        await auth.signOut();
+      },
       clearLocalSession: auth.clearLocalSession,
       onClearAccountState: (keepUserId) => {
         void commentsCache.clearAccountEntries(keepUserId);
+        if (!keepUserId) void notificationsClient.clearAccountSettingsCache();
       },
     });
     void weightsStore.hydrate().then(() => weightsStore.refresh());
-    setRuntime({...account, commentsClient, commentsCache});
+    setRuntime({...account, commentsClient, commentsCache, notificationsClient});
     return () => { account.dispose(); auth.dispose(); };
   }, []);
   return runtime;

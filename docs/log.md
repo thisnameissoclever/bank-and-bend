@@ -285,3 +285,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: mobile comments and photos
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[0005-comments]](adr/0005-comments.md) cover `X-Guest-Token` header issuance for native guest comments, on-device photo metadata stripping before upload, and viewer-scoped SQLite offline comment caching cleared on sign-out or account switch.
+
+## 2026-12-25: favorite notifications and push delivery
+
+- [[ARCHITECTURE]](ARCHITECTURE.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md), and [[0007-notifications]](adr/0007-notifications.md) document `db/003-notifications.sql`, RFC 8291 Web Push encryption, Expo push registration and silent catalog wakes, daily Pacific-day scheduling (`vercel.json`), availability and research triggers, and baseline handling that prevents backlogs.

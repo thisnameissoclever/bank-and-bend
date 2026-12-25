@@ -45,6 +45,16 @@ sources:
   - code: mobile/src/SpotComments.tsx
   - code: mobile/src/comments-client.ts
   - code: mobile/src/comments-cache.ts
+  - code: mobile/src/notifications-client.ts
+  - code: mobile/src/NotificationSettingsScreen.tsx
+  - code: lib/web-push.ts
+  - code: lib/expo-push.ts
+  - code: lib/notification-service.ts
+  - code: lib/notification-routes.ts
+  - code: app/api/notifications
+  - code: app/account/notifications
+  - code: public/sw.js
+  - code: scripts/run-notifications.ts
   - code: mobile/app.config.js
   - code: mobile/plugins
   - code: scripts/build-mobile-seed.ts
@@ -111,6 +121,16 @@ In the Expo app, `mobile/src/comments-client.ts` runs `sanitizeCommentPhoto` fro
 Public comment text and attached photos are screened by OpenAI's `omni-moderation-latest` endpoint via `lib/comment-screening.ts` before publication ([[0021-public-comment-screening]](adr/0021-public-comment-screening.md)). If `OPENAI_API_KEY` is missing, the request fails, or any part is flagged, the comment and its photos are saved as `held` so only their author can read them pending owner review. Private comments never invoke OpenAI screening. Editing a public comment re-runs screening.
 
 `scripts/migrate-legacy-notes.ts` copies `personal_records.notes` into `spot_comments` idempotently without changing `personal_records`, defaulting to `--dry-run`. Non-owner drafts always migrate as `private`; owner drafts migrate as `public` only when their SHA-256 hash matches an entry in the operator-supplied `--approved-hashes-file`.
+
+## Favorite notifications and push delivery
+
+Favorite notification preferences, push subscriptions, and the server run baseline live in `db/003-notifications.sql` with row-level security enabled and direct `anon` and `authenticated` access revoked. None of those tables store coordinates or visitor locations. `push_subscriptions` stores Web Push subscriptions tied to an account (`channel = 'web'`) and Expo push tokens (`channel = 'expo'`), where `user_id` may be null so signed-out phones still receive silent `catalog-wake` pushes.
+
+`lib/web-push.ts` encrypts Web Push payloads per RFC 8291 (`aes128gcm`) and signs VAPID headers per RFC 8292 (`ES256`) using Node's built-in `node:crypto`, and restricts endpoints to known HTTPS push services. `lib/expo-push.ts` sends visible grouped favorite notifications and silent wake messages to Expo's push endpoint and reports `DeviceNotRegistered` tokens for cleanup.
+
+Configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, optional `VAPID_SUBJECT`, and `CRON_SECRET` on the server before turning on push delivery. `GET` or `POST /api/notifications/run` requires `Authorization: Bearer <CRON_SECRET>` and executes once each Pacific day through the `vercel.json` cron entry (`15 14 * * *`). Saving an availability revision through `/api/availability` or `scripts/apply-availability.mjs --apply`, and running `npm run notifications:run` after a research publish, invoke the same serialized job. Account deletion removes `notification_settings` and `push_subscriptions` rows belonging to the deleted account inside the same transaction while leaving unbound Expo tokens untouched.
+
+Website visitors manage browser push and favorite rules at `/account/notifications` using `public/sw.js`. App users reach the same favorite notification rules from `Account & settings`. Each user's first server run records a baseline without sending earlier events, and turning a rule on or changing a threshold intersects the stored baseline flags so no backlog fires.
 
 ### Sign-in maintenance
 

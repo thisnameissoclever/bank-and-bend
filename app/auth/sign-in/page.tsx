@@ -357,6 +357,9 @@ export default function SignIn() {
   {view === 'saved' && !message && <button disabled={busy} className="account-primary" onClick={() => change('login')}>Log in</button>}
   {view === 'saved' && message && <button disabled={busy} onClick={retryRecoverySignOut}>Sign out</button>}
   {view === 'account' && confirmedUserId && <PersonalWeights key={confirmedUserId} account={confirmedUserId}/>}
+  {view === 'account' && <div className="account-actions account-notify-link-row">
+<a className="account-button" href="/account/notifications">Notification settings</a>
+</div>}
   {view === 'account' && <div className="account-actions">
 <button disabled={busy} onClick={signOut}>Sign out</button>
 <a className="account-text account-delete" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>

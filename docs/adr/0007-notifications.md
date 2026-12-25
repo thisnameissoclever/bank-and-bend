@@ -7,6 +7,14 @@ updated: 2026-12-22
 sources:
   - code: app/useTravel.ts
   - code: lib/location-watch.ts
+  - code: lib/web-push.ts
+  - code: lib/expo-push.ts
+  - code: lib/notification-service.ts
+  - code: lib/notification-routes.ts
+  - code: app/account/notifications
+  - code: public/sw.js
+  - code: mobile/src/notifications-client.ts
+  - code: mobile/src/NotificationSettingsScreen.tsx
 verified_at: a8295d0
 ---
 

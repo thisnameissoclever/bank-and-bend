@@ -57,6 +57,10 @@ export async function deleteAccount(
    DELETE FROM comment_reports WHERE reporter_user_id IN (SELECT user_id FROM deleted_ids) RETURNING id
   ), deleted_moderation AS (
    DELETE FROM moderated_accounts WHERE user_id IN (SELECT user_id FROM deleted_ids) RETURNING user_id
+  ), deleted_notification_settings AS (
+   DELETE FROM notification_settings WHERE user_id IN (SELECT user_id FROM deleted_ids) RETURNING user_id
+  ), deleted_push_subscriptions AS (
+   DELETE FROM push_subscriptions WHERE user_id IN (SELECT user_id FROM deleted_ids) RETURNING id
   )
   SELECT
    EXISTS(SELECT 1 FROM deleted_auth) AS deleted,
