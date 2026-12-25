@@ -25,6 +25,7 @@ sources:
   - code: app/api/catalog
   - code: mobile/index.ts
   - code: mobile/src
+  - code: mobile/app.config.js
   - code: mobile/plugins
   - code: scripts/build-mobile-seed.ts
 verified_at: 8c7b4f2
@@ -64,6 +65,12 @@ Within one JavaScript runtime, foreground and background calls use the same cata
 When the app returns to the foreground, it shows the in-memory catalog immediately and checks SQLite for changes before requesting an update. It also checks SQLite after a failed request so a background download remains usable offline. Local reads and writes run in order while network requests can continue independently. If a competing update and the response have different availability revisions, the higher revision wins. If the revisions match and the content tags differ, the app checks the server once more with the competing copy’s tag. Both requests share the original time limit.
 
 ## Mobile development
+
+For mobile sign-in, set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `mobile/.env.local` or in the environment that builds the app. Use the same project URL and publishable key as the website. Expo includes these values in the app, so never use a service key. Check both settings in the built app before distributing it.
+
+Allow the exact redirect `com.bankandbend.app://auth/callback` in Supabase. Google sign-in returns to that address with a one-time code. The app verifies the callback and exchanges the code using the proof key for that attempt. Apple sign-in uses the native iOS dialog. Password reset opens the website at `/auth/sign-in?mode=reset`. Deploy that route and the account-aware favorites API before distributing a build that uses them.
+
+The app keeps the session in the device’s secure store. It can open the map while the session loads. If the network prevents a refresh, the app checks again when connectivity returns or the app comes back to the foreground. A new sign-in takes precedence over a pending restore.
 
 The workspace uses separate lockfiles so the website and React Native can use their own compatible React versions. Install from the repository root with `pnpm install --frozen-lockfile --strict-peer-dependencies`. In deep Windows checkouts, follow that with `pnpm --filter @bank-and-bend/mobile install --frozen-lockfile --strict-peer-dependencies --config.node-linker=hoisted` before building Android. This shortens the paths that Gradle passes to Windows. The phone and tablet use the same Expo project in `mobile`.
 

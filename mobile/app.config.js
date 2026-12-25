@@ -1,6 +1,7 @@
 export default {
   name: 'Bank & Bend',
   slug: 'bank-and-bend',
+  scheme: 'com.bankandbend.app',
   version: '0.1.0',
   platforms: ['android', 'ios'],
   userInterfaceStyle: 'dark',
@@ -12,6 +13,7 @@ export default {
   ios: {
     bundleIdentifier: 'com.bankandbend.app',
     supportsTablet: true,
+    usesAppleSignIn: true,
   },
   android: {
     package: 'com.bankandbend.app',
@@ -27,6 +29,9 @@ export default {
   plugins: [
     './plugins/with-catalog-inputs.cjs',
     'expo-background-task',
+    'expo-apple-authentication',
+    'expo-secure-store',
+    'expo-notifications',
     ['expo-build-properties', {
       android: {
         // Android Room creates this database implementation through reflection.

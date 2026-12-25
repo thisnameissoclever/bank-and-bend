@@ -1,7 +1,7 @@
 import type {Filters, ScoreKey} from '@bank-and-bend/core/model';
 
-export function availableFilters(filters: Filters, hasJournal: boolean): Filters {
-  return hasJournal ? filters : {...filters, visited: [], minRating: 0, favorites: false};
+export function availableFilters(filters: Filters, hasJournal: boolean, hasFavorites = hasJournal): Filters {
+  return hasJournal ? filters : {...filters, visited: [], minRating: 0, favorites: hasFavorites && filters.favorites};
 }
 
 export function setScoreMinimum(filters: Filters, key: ScoreKey, value: number): Filters {

@@ -1,0 +1,21 @@
+export const AUTH_CALLBACK = 'com.bankandbend.app://auth/callback';
+
+export function requireS256Authorization(value: string): void {
+  const query = new URL(value).searchParams;
+  const methods = query.getAll('code_challenge_method');
+  const challenges = query.getAll('code_challenge');
+  if (methods.length !== 1 || methods[0].toLowerCase() !== 's256'
+      || challenges.length !== 1 || !/^[A-Za-z0-9_-]{43}$/.test(challenges[0])) {
+    throw new Error('Secure authentication is unavailable');
+  }
+}
+
+export function callbackCode(value: string): string {
+  const url = new URL(value);
+  if (url.protocol !== 'com.bankandbend.app:' || url.hostname !== 'auth' || url.pathname !== '/callback'
+      || url.username || url.password || url.port || url.hash || url.searchParams.getAll('code').length !== 1
+      || url.searchParams.has('error')) throw new Error('Invalid authentication callback');
+  const code = url.searchParams.get('code');
+  if (!code) throw new Error('Missing authentication code');
+  return code;
+}
