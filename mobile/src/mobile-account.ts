@@ -40,6 +40,7 @@ export function useMobileAccount(): MobileAccountRuntime | null {
       onFirstLaunchError: () => {},
       onFavoriteError: () => Alert.alert('Favorites could not sync', 'Please retry.'),
       profileClient,
+      profileStore: Storage,
       weightsClient,
       weightsStore,
       signOut: auth.signOut,

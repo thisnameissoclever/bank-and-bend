@@ -5,6 +5,7 @@ import {PRODUCTION_API_ORIGIN, resolveMobileApiOrigin} from './api-origin.ts';
 export const DEFAULT_API_ORIGIN = PRODUCTION_API_ORIGIN;
 export const DEFAULT_WEIGHTS_KEY = 'default-scoring-weights-v1';
 export const ACCOUNT_WEIGHTS_KEY = 'account-scoring-weights-v1';
+export const PROFILE_CACHE_KEY = 'account-profile-v1';
 
 export type DefaultWeightsEntry = {
   weights: ScoreWeights;
@@ -45,7 +46,7 @@ export type WeightsSaveResult =
   | {kind: 'failed'}
   | {kind: 'auth'};
 
-type StorageAdapter = {
+export type StorageAdapter = {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
   removeItem(key: string): Promise<void>;
@@ -83,10 +84,10 @@ function requireSession(getSession: () => AccountSession | null): AccountSession
   return {userId: current.userId, accessToken: current.accessToken};
 }
 
-function assertSameSession(getSession: () => AccountSession | null, expected: AccountSession) {
+function assertSameSession(getSession: () => AccountSession | null, expected: AccountSession, userOnly = false) {
   try {
     const current = requireSession(getSession);
-    if (current.userId === expected.userId && current.accessToken === expected.accessToken) return;
+    if (current.userId === expected.userId && (userOnly || current.accessToken === expected.accessToken)) return;
   } catch { /* Treat lost session as stale. */ }
   throw new AccountSettingsError('stale-session');
 }
@@ -154,6 +155,7 @@ export function createMobileProfileClient(options: ClientOptions) {
     parse: (data: unknown) => T,
     body?: string,
     signal?: AbortSignal,
+    userOnly = false,
   ): Promise<T> {
     const initial = requireSession(options.getSession);
     const headers: Record<string, string> = {
@@ -162,7 +164,7 @@ export function createMobileProfileClient(options: ClientOptions) {
       ...(body === undefined ? {} : {'Content-Type': 'application/json'}),
     };
     const response = await fetchWithTimeout(fetcher, url, {method, headers, ...(body === undefined ? {} : {body})}, timeoutMs, signal);
-    assertSameSession(options.getSession, initial);
+    assertSameSession(options.getSession, initial, userOnly);
     if (response.status === 401) throw new AccountSettingsError('auth');
     if (response.status === 412) throw new AccountSettingsError('stale-session');
     if (response.status === 409) throw new AccountSettingsError('taken');
@@ -171,7 +173,7 @@ export function createMobileProfileClient(options: ClientOptions) {
     if (!response.ok || redirected(response, url)) throw new AccountSettingsError('request-failed');
     let data: unknown;
     try { data = await response.json(); } catch { throw new AccountSettingsError('invalid-response'); }
-    assertSameSession(options.getSession, initial);
+    assertSameSession(options.getSession, initial, userOnly);
     return parse(data);
   }
 
@@ -195,10 +197,11 @@ export function createMobileProfileClient(options: ClientOptions) {
       }, JSON.stringify({username: trimmed}), signal);
     },
     deleteAccount(signal?: AbortSignal): Promise<boolean> {
+      // Allow token auto-refresh for the same user while DELETE /api/account is in flight.
       return authedJson(deleteUrl, 'DELETE', (data) => {
         if (!isObject(data) || data.deleted !== true) throw new AccountSettingsError('request-failed');
         return true;
-      }, undefined, signal);
+      }, undefined, signal, true);
     },
   };
 }
@@ -336,7 +339,6 @@ export function createWeightsStore(options: {
 
   async function hydrate() {
     const version = generation;
-    const session = options.getSession();
     try {
       const [rawDefaults, rawAccount] = await Promise.all([
         options.storage.getItem(DEFAULT_WEIGHTS_KEY),
@@ -351,27 +353,34 @@ export function createWeightsStore(options: {
           defaultEntry = {weights: {...parsed}, revision: null};
         }
       }
-      if (rawAccount && session) {
+      if (rawAccount) {
         const parsed = JSON.parse(rawAccount);
         if (
           isObject(parsed) &&
-          parsed.userId === session.userId &&
+          validText(parsed.userId) &&
           isObject(parsed.snapshot) &&
           validWeights(parsed.snapshot.weights) &&
           validWeights(parsed.snapshot.defaults) &&
           typeof parsed.snapshot.custom === 'boolean' &&
           (parsed.snapshot.version === null || typeof parsed.snapshot.version === 'string')
         ) {
-          accountSnapshot = {
-            userId: session.userId,
-            snapshot: {
-              weights: {...parsed.snapshot.weights},
-              defaults: {...parsed.snapshot.defaults},
-              defaultsRevision: parseRevision(parsed.snapshot.defaultsRevision),
-              custom: parsed.snapshot.custom,
-              version: parsed.snapshot.version,
-            },
-          };
+          const currentSession = options.getSession();
+          // During cold-start async restore, retain cached weights under their userId until
+          // reconcileSession confirms or clears the account; getSnapshot still gates access.
+          if (!currentSession || parsed.userId === currentSession.userId) {
+            accountSnapshot = {
+              userId: parsed.userId,
+              snapshot: {
+                weights: {...parsed.snapshot.weights},
+                defaults: {...parsed.snapshot.defaults},
+                defaultsRevision: parseRevision(parsed.snapshot.defaultsRevision),
+                custom: parsed.snapshot.custom,
+                version: parsed.snapshot.version,
+              },
+            };
+          } else {
+            persist(() => options.storage.removeItem(ACCOUNT_WEIGHTS_KEY));
+          }
         }
       }
     } catch { /* Corrupt local entries fall back to catalog defaults until refreshed. */ }
@@ -421,6 +430,14 @@ export function createWeightsStore(options: {
     emit();
   }
 
+  function reconcileSession(nextUserId: string | null) {
+    if (!nextUserId || (accountSnapshot && accountSnapshot.userId !== nextUserId)) {
+      clearAccount();
+      return;
+    }
+    emit();
+  }
+
   function getSnapshotForCurrentUser(): WeightSnapshot | null {
     const session = options.getSession();
     if (!session || !accountSnapshot || accountSnapshot.userId !== session.userId) return null;
@@ -432,7 +449,8 @@ export function createWeightsStore(options: {
     if (userSnapshot?.custom) return userSnapshot.weights;
     let best: {weights: ScoreWeights; revision: number} = {weights: catalogWeights, revision: catalogRevision};
     if (defaultEntry) {
-      if (defaultEntry.revision === null || defaultEntry.revision >= best.revision) {
+      const beats = defaultEntry.revision !== null ? defaultEntry.revision >= best.revision : best.revision <= 0;
+      if (beats) {
         best = {weights: defaultEntry.weights, revision: defaultEntry.revision ?? best.revision};
       }
     }
@@ -453,6 +471,7 @@ export function createWeightsStore(options: {
     refresh,
     storeAccount,
     clearAccount,
+    reconcileSession,
     getSnapshot: getSnapshotForCurrentUser,
     getEffectiveWeights,
     isHydrated: () => hydrated,

@@ -258,18 +258,10 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         <Text style={{color: '#f1f6f2'}}>{error ? 'Unable to load saved spots.' : 'Loading spots…'}</Text>
       </View>
     );
-  if (settingsOpen && favorites.userId) {
-    return (
-      <AccountSettingsScreen
-        account={account}
-        fallbackDefaults={snapshot.list.weights}
-        onClose={() => setSettingsOpen(false)}
-      />
-    );
-  }
+  const showSettings = settingsOpen && !!favorites.userId;
   return (
     <View style={{flex: 1, backgroundColor: '#0c1b16'}}>
-      <View style={{flex: 1, display: selected ? 'none' : 'flex'}}>
+      <View style={{flex: 1, display: selected || showSettings ? 'none' : 'flex'}}>
         <ExploreHeader
           offline={offline}
           tab={tab}
@@ -324,7 +316,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           />}
         </View>
       </View>
-      {selected && (
+      {selected && !showSettings && (
         <SpotDetails
           key={`${selected.id}-${startAtStocking}`}
           spot={selected}
@@ -337,6 +329,14 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           offline={offline}
           onClose={() => setSelectedId(null)}
           travelLabel={travel.origin ? travel.description(selected) : undefined}
+        />
+      )}
+      {showSettings && (
+        <AccountSettingsScreen
+          account={account}
+          fallbackDefaults={snapshot.list.weights}
+          fallbackRevision={snapshot.list.weightsRevision}
+          onClose={() => setSettingsOpen(false)}
         />
       )}
       {sheet === 'stocking' && (

@@ -4,7 +4,13 @@ export const PRODUCTION_API_ORIGIN = 'https://bankandbend.com';
 export function resolveMobileApiOrigin(raw = process.env.EXPO_PUBLIC_API_ORIGIN): string {
   if (!raw || !raw.trim()) return PRODUCTION_API_ORIGIN;
   const parsed = new URL(raw.trim());
-  if ((parsed.pathname !== '/' && parsed.pathname !== '') || parsed.search || parsed.hash) {
+  if (
+    parsed.username ||
+    parsed.password ||
+    (parsed.pathname !== '/' && parsed.pathname !== '') ||
+    parsed.search ||
+    parsed.hash
+  ) {
     throw new RangeError('Unsupported mobile API origin');
   }
   if (parsed.origin === PRODUCTION_API_ORIGIN) return PRODUCTION_API_ORIGIN;

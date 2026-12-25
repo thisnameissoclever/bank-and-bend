@@ -323,7 +323,7 @@ export function ExploreMap({
           <View style={m.legendRow}><Text style={m.flag}>7d</Text><Text style={m.legendText}>Stocked 7 days ago</Text></View>
           <View style={m.legendRow}><Text style={[m.flag, m.flagScheduled]}>  </Text><Text style={m.legendText}>Dashed: scheduled</Text></View>
         </View>
-      ) : <Text style={m.legend}>Overall fit {'\u00b7'} 1{'\u2013'}10</Text>}
+      ) : <Text style={m.legend}>Overall fit {'\u00b7'} 1 to 10</Text>}
       <View style={m.controls}>
         <Pressable
           style={m.button}

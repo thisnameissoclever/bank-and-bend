@@ -65,6 +65,7 @@ test('resolveMobileApiOrigin allows only production HTTPS or explicit loopback p
   assert.throws(() => resolveMobileApiOrigin('http://127.0.0.1:46938/api'), RangeError);
   assert.throws(() => resolveMobileApiOrigin('http://127.0.0.1:46938?x=1'), RangeError);
   assert.throws(() => resolveMobileApiOrigin('http://127.0.0.1:46938#frag'), RangeError);
+  assert.throws(() => resolveMobileApiOrigin('http://user:pass@127.0.0.1:46938'), RangeError);
 });
 
 test('profile client sends bearer token, handles taken username, and deletes account cleanly', async () => {
@@ -337,4 +338,135 @@ test('signing in through the spot favorite prompt still refreshes account weight
   assert.equal(refreshCount, 1);
   assert.deepEqual(runtime.getEffectiveWeights(WEIGHTS, 5), customWeights);
   runtime.dispose();
+});
+
+test('cold-start offline restore keeps cached custom weights and username until a different account signs in', async () => {
+  const storage = memoryStorage();
+  storage.map.set(ACCOUNT_WEIGHTS_KEY, JSON.stringify({
+    userId: sessionA.userId,
+    snapshot: {weights: customWeights, defaults: serverDefaults, defaultsRevision: 4, custom: true, version: 'v2'},
+  }));
+  storage.map.set('account-profile-v1', JSON.stringify({userId: sessionA.userId, username: 'cached-angler'}));
+
+  let current: AccountSession | null = null;
+  let sessionListener: ((change: AccountChange) => void) | undefined;
+  const offlineWeightsClient = createMobileWeightsClient({
+    getSession: () => current,
+    fetch: async () => { throw new TypeError('offline'); },
+  });
+  const weightsStore = createWeightsStore({storage, getSession: () => current, client: offlineWeightsClient});
+  const runtime = createAccountRuntime({
+    store: storage,
+    profileStore: storage,
+    foregroundLocation: {read: async () => ({granted: false, canAskAgain: true}), request: async () => ({granted: false, canAskAgain: true})},
+    notifications: {read: async () => ({granted: false, canAskAgain: true}), request: async () => ({granted: false, canAskAgain: true})},
+    authentication: {email: async () => 'cancelled', provider: async () => 'cancelled', recover: async () => {}, onError: () => {}},
+    getSession: () => current,
+    subscribeSession: (listener) => {
+      sessionListener = listener;
+      return () => { sessionListener = undefined; };
+    },
+    createFavoriteClient: () => ({getFavorites: async () => [], saveFavorite: async (spotId, favorite, revision) => ({spotId, favorite, revision: revision + 1})}),
+    onFirstLaunchError: () => {},
+    onFavoriteError: () => {},
+    weightsClient: offlineWeightsClient,
+    weightsStore,
+  });
+
+  await weightsStore.hydrate();
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  // Async SecureStore restore finishes after hydrate while still offline.
+  current = sessionA;
+  sessionListener?.({session: current});
+  await new Promise((resolve) => setTimeout(resolve, 10));
+
+  assert.deepEqual(runtime.getEffectiveWeights(WEIGHTS, 10), customWeights);
+  assert.equal(runtime.getCachedUsername(), 'cached-angler');
+  assert.ok(storage.map.has(ACCOUNT_WEIGHTS_KEY));
+
+  // Switching to a different account clears user A's cached weights and username.
+  current = sessionB;
+  sessionListener?.({session: current});
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.deepEqual(runtime.getEffectiveWeights(catalogDefaults, 10), catalogDefaults);
+  assert.equal(runtime.getCachedUsername(), null);
+  assert.ok(!storage.map.has(ACCOUNT_WEIGHTS_KEY));
+  runtime.dispose();
+});
+
+test('readWeights and saveWeights conflict sync weightsStore and deleteAccount tolerates same-user token refresh', async () => {
+  const storage = memoryStorage();
+  let current: AccountSession | null = sessionA;
+  const freshWeights: ScoreWeights = {...WEIGHTS, scenery: 91};
+  const conflictWeights: ScoreWeights = {...WEIGHTS, bankQuality: 73};
+  let posts = 0;
+  let reads = 0;
+  const weightsClient = createMobileWeightsClient({
+    getSession: () => current,
+    fetch: async (_input, init) => {
+      if (init?.method === 'POST') {
+        posts++;
+        return Response.json({error: 'conflict'}, {status: 409});
+      }
+      reads++;
+      if (reads === 1) return meResponse(freshWeights, serverDefaults, true, 'v1', 'user-a', 'https://bankandbend.com/api/me', 4);
+      return meResponse(conflictWeights, serverDefaults, true, 'v2', 'user-a', 'https://bankandbend.com/api/me', 4);
+    },
+  });
+  const profileClient = createMobileProfileClient({
+    getSession: () => current,
+    fetch: async (input, init) => {
+      if (String(input).endsWith('/api/account') && init?.method === 'DELETE') {
+        // Simulate auto-refresh rotating accessToken for the same userId mid-request.
+        current = {userId: 'user-a', accessToken: 'token-a-refreshed'};
+        return Response.json({deleted: true});
+      }
+      return Response.json({username: 'steelhead-dawn'});
+    },
+  });
+  const weightsStore = createWeightsStore({storage, getSession: () => current, client: weightsClient});
+  const runtime = createAccountRuntime({
+    store: storage,
+    profileStore: storage,
+    foregroundLocation: {read: async () => ({granted: false, canAskAgain: true}), request: async () => ({granted: false, canAskAgain: true})},
+    notifications: {read: async () => ({granted: false, canAskAgain: true}), request: async () => ({granted: false, canAskAgain: true})},
+    authentication: {email: async () => 'cancelled', provider: async () => 'cancelled', recover: async () => {}, onError: () => {}},
+    getSession: () => current,
+    subscribeSession: () => () => {},
+    createFavoriteClient: () => ({getFavorites: async () => [], saveFavorite: async (spotId, favorite, revision) => ({spotId, favorite, revision: revision + 1})}),
+    onFirstLaunchError: () => {},
+    onFavoriteError: () => {},
+    profileClient,
+    weightsClient,
+    weightsStore,
+  });
+
+  const snap = await runtime.readWeights();
+  assert.deepEqual(runtime.getEffectiveWeights(WEIGHTS, 5), freshWeights);
+
+  const saved = await runtime.saveWeights(snap, customWeights);
+  assert.equal(saved.kind, 'conflict');
+  assert.equal(posts, 0);
+  assert.deepEqual(runtime.getEffectiveWeights(WEIGHTS, 5), conflictWeights);
+
+  assert.equal((await runtime.getProfile()).username, 'steelhead-dawn');
+  assert.equal(runtime.getCachedUsername(), 'steelhead-dawn');
+
+  await runtime.deleteAccount();
+  assert.equal(runtime.getCachedUsername(), null);
+  assert.ok(!storage.map.has('account-profile-v1'));
+  runtime.dispose();
+});
+
+test('legacy revision-less cached defaults yield to a positive catalog revision', async () => {
+  const storage = memoryStorage();
+  storage.map.set(DEFAULT_WEIGHTS_KEY, JSON.stringify(serverDefaults));
+  const store = createWeightsStore({
+    storage,
+    getSession: () => null,
+    client: createMobileWeightsClient({getSession: () => null, fetch: async () => { throw new TypeError('offline'); }}),
+  });
+  await store.hydrate();
+  assert.deepEqual(store.getEffectiveWeights(catalogDefaults, 1), catalogDefaults);
+  assert.deepEqual(store.getEffectiveWeights(catalogDefaults, 0), serverDefaults);
 });
