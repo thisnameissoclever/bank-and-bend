@@ -26,11 +26,15 @@ test('accepts a code only at the app authentication callback', () => {
   ]) assert.throws(() => callbackCode(value));
 });
 
-test('classifies dead refresh tokens and invalid stored sessions as invalid', () => {
-  for (const code of ['refresh_token_not_found', 'refresh_token_already_used', 'session_expired']) {
-    assert.equal(classifyFailedSessionRestore(code, true), 'invalid');
+test('classifies dead refresh tokens, missing sessions, and invalid stored sessions as invalid', () => {
+  for (const code of ['refresh_token_not_found', 'refresh_token_already_used', 'session_expired', 'session_not_found', 'user_not_found', 'user_banned', 'bad_jwt']) {
+    assert.equal(classifyFailedSessionRestore({name: 'AuthApiError', code}), 'invalid');
   }
-  assert.equal(classifyFailedSessionRestore('network_error', true), 'retry');
-  assert.equal(classifyFailedSessionRestore(undefined, true), 'retry');
-  assert.equal(classifyFailedSessionRestore(undefined, false), 'invalid');
+  assert.equal(classifyFailedSessionRestore({name: 'AuthSessionMissingError'}), 'invalid');
+  assert.equal(classifyFailedSessionRestore({name: 'AuthRetryableFetchError'}), 'retry');
+  assert.equal(classifyFailedSessionRestore({name: 'AuthApiError', code: 'over_request_rate_limit'}), 'retry');
+  assert.equal(classifyFailedSessionRestore({name: 'AuthApiError', code: 'network_error'}), 'retry');
+  assert.equal(classifyFailedSessionRestore({name: 'Error'}), 'retry');
+  assert.equal(classifyFailedSessionRestore(null), 'invalid');
+  assert.equal(classifyFailedSessionRestore(undefined), 'invalid');
 });

@@ -156,9 +156,15 @@ export function createNativeAuth(notify: (event: Notice) => void) {
         const initial = await durable.getItem(STORAGE_KEY);
         if (!initial) return {kind: 'empty'};
         const client = makeClient('implicit', initial);
-        const result = await client.auth.getSession();
+        let result: Awaited<ReturnType<typeof client.auth.getSession>>;
+        try {
+          result = await client.auth.getSession();
+        } catch (error) {
+          if ((error as {name?: string} | null)?.name === 'AuthSessionMissingError') return {kind: 'invalid'};
+          return {kind: 'retry'};
+        }
         if (result.error || !result.data.session) {
-          return {kind: classifyFailedSessionRestore(result.error?.code, Boolean(result.error))};
+          return {kind: classifyFailedSessionRestore(result.error)};
         }
         return {kind: 'success', value: {client, session: result.data.session}};
       },

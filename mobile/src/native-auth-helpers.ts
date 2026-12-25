@@ -10,11 +10,23 @@ export function requireS256Authorization(value: string): void {
   }
 }
 
-const INVALID_SESSION_CODES = new Set(['refresh_token_not_found', 'refresh_token_already_used', 'session_expired']);
+const INVALID_SESSION_CODES = new Set([
+  'refresh_token_not_found',
+  'refresh_token_already_used',
+  'session_expired',
+  'session_not_found',
+  'user_not_found',
+  'user_banned',
+  'bad_jwt',
+]);
 
-export function classifyFailedSessionRestore(errorCode: string | undefined, hasError: boolean): 'invalid' | 'retry' {
-  if (hasError) return errorCode && INVALID_SESSION_CODES.has(errorCode) ? 'invalid' : 'retry';
-  return 'invalid';
+export function classifyFailedSessionRestore(
+  error: {name?: string; code?: string} | null | undefined,
+): 'invalid' | 'retry' {
+  if (!error) return 'invalid';
+  if (error.name === 'AuthSessionMissingError') return 'invalid';
+  if (error.code && INVALID_SESSION_CODES.has(error.code)) return 'invalid';
+  return 'retry';
 }
 
 export function callbackCode(value: string): string {
