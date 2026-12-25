@@ -116,3 +116,27 @@ test('save retries a failed read and cancellation invalidates an outstanding loa
   assert.equal(controller.getState().loaded, false);
   assert.equal(writes, 1);
 });
+
+test('cancelling save while its initial refresh is in flight never writes or prompts', async () => {
+  let session: AccountSession | null = {userId: 'a', accessToken: 'token'};
+  let loads = 0;
+  let writes = 0;
+  let resolve!: (value: Favorite[]) => void;
+  const controller = createMobileFavoriteController('lake', {
+    getSession: () => session, async logIn() { return 'cancelled'; }, async signUp() { return 'cancelled'; }, onError() {},
+    client: {
+      getFavorites() { loads++; return loads === 1 ? Promise.reject(new Error('offline')) : new Promise(done => { resolve = done; }); },
+      async saveFavorite(spotId, favorite, revision) { writes++; return {spotId, favorite, revision: revision + 1}; },
+    },
+  });
+  await controller.refresh();
+  assert.equal(controller.getState().loaded, false);
+  const saving = controller.save();
+  controller.cancel();
+  session = null;
+  await controller.refresh();
+  resolve([]);
+  await saving;
+  assert.equal(writes, 0);
+  assert.equal(controller.getState().prompt, false);
+});

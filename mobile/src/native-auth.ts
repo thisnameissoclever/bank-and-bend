@@ -9,7 +9,7 @@ import {createSessionRestorer} from './restore-session.ts';
 import type {AccountCallbacks} from './account-form.ts';
 import type {AccountChange} from './account-runtime.ts';
 import type {AccountSession} from './account-favorites.ts';
-import {AUTH_CALLBACK, callbackCode, requireS256Authorization} from './native-auth-helpers.ts';
+import {AUTH_CALLBACK, callbackCode, classifyFailedSessionRestore, requireS256Authorization} from './native-auth-helpers.ts';
 import {installNativeWebCrypto} from './native-web-crypto.ts';
 import {createSecureSessionStorage} from './secure-session.ts';
 
@@ -157,11 +157,9 @@ export function createNativeAuth(notify: (event: Notice) => void) {
         if (!initial) return {kind: 'empty'};
         const client = makeClient('implicit', initial);
         const result = await client.auth.getSession();
-        if (result.error) {
-          if (result.error.code === 'refresh_token_not_found') return {kind: 'invalid'};
-          return {kind: 'retry'};
+        if (result.error || !result.data.session) {
+          return {kind: classifyFailedSessionRestore(result.error?.code, Boolean(result.error))};
         }
-        if (!result.data.session) return {kind: 'retry'};
         return {kind: 'success', value: {client, session: result.data.session}};
       },
       commit(result) {

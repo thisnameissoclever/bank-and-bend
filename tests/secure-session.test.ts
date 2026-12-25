@@ -97,3 +97,16 @@ test('rejects malformed, incomplete, oversized, and invalid records', async () =
  entries.delete('bbs.4.auth.generation1.0');
  await assert.rejects(storage.getItem('auth'), /Incomplete secure session/);
 });
+
+test('setItem and removeItem recover from corrupt manifest or staging metadata', async () => {
+ for (const corruptKey of ['bbs.4.auth.manifest', 'bbs.4.auth.stage']) {
+  const {entries, storage} = fixture();
+  entries.set(corruptKey, '{corrupt');
+  await assert.rejects(storage.getItem('auth'), corruptKey.endsWith('manifest') ? /Invalid secure session manifest/ : /Invalid secure session staging record/);
+  await storage.setItem('auth', 'fresh-session');
+  assert.equal(await storage.getItem('auth'), 'fresh-session');
+  entries.set(corruptKey, '{corrupt');
+  await storage.removeItem('auth');
+  assert.equal(await storage.getItem('auth'), null);
+ }
+});

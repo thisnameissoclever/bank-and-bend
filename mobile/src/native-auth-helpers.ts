@@ -10,6 +10,13 @@ export function requireS256Authorization(value: string): void {
   }
 }
 
+const INVALID_SESSION_CODES = new Set(['refresh_token_not_found', 'refresh_token_already_used', 'session_expired']);
+
+export function classifyFailedSessionRestore(errorCode: string | undefined, hasError: boolean): 'invalid' | 'retry' {
+  if (hasError) return errorCode && INVALID_SESSION_CODES.has(errorCode) ? 'invalid' : 'retry';
+  return 'invalid';
+}
+
 export function callbackCode(value: string): string {
   const url = new URL(value);
   if (url.protocol !== 'com.bankandbend.app:' || url.hostname !== 'auth' || url.pathname !== '/callback'

@@ -145,8 +145,9 @@ export function createMobileFavoriteController(spotId: string, options: {
   async function save(value: boolean, continuation = false) {
     if (state.busy && !continuation) return;
     if (!state.loaded) {
+      const expected = generation + 1;
       await refresh();
-      if (!state.loaded || state.busy) return;
+      if (generation !== expected || !state.loaded || state.busy) return;
     }
     const current = options.getSession();
     if (!current) { if (value) emit({...state, prompt: true}); return; }

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
-import {callbackCode, requireS256Authorization} from '../mobile/src/native-auth-helpers.ts';
+import {callbackCode, classifyFailedSessionRestore, requireS256Authorization} from '../mobile/src/native-auth-helpers.ts';
 
 test('only opens an authorization URL with a single SHA-256 challenge', () => {
   const challenge = 'A'.repeat(43);
@@ -24,4 +24,13 @@ test('accepts a code only at the app authentication callback', () => {
     'com.bankandbend.app://auth/callback?code=abc#fragment',
     'com.bankandbend.app://auth/callback?code=',
   ]) assert.throws(() => callbackCode(value));
+});
+
+test('classifies dead refresh tokens and invalid stored sessions as invalid', () => {
+  for (const code of ['refresh_token_not_found', 'refresh_token_already_used', 'session_expired']) {
+    assert.equal(classifyFailedSessionRestore(code, true), 'invalid');
+  }
+  assert.equal(classifyFailedSessionRestore('network_error', true), 'retry');
+  assert.equal(classifyFailedSessionRestore(undefined, true), 'retry');
+  assert.equal(classifyFailedSessionRestore(undefined, false), 'invalid');
 });

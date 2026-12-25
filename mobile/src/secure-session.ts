@@ -82,6 +82,17 @@ export function createSecureSessionStorage(backend: SecureSessionBackend, random
   }
   return manifest;
  }
+ async function recoverOrReset(n: ReturnType<typeof names>): Promise<Manifest | null> {
+  try { return await recover(n); }
+  catch (error) {
+   // Strict reads still fail on corrupt metadata, while writes and sign-out clear it so users are never locked out.
+   const message = error instanceof Error ? error.message : '';
+   if (message !== 'Invalid secure session manifest' && message !== 'Invalid secure session staging record') throw error;
+   await backend.deleteItemAsync(n.stage);
+   await backend.deleteItemAsync(n.manifest);
+   return null;
+  }
+ }
  return {
   getItem(key: string): Promise<string | null> {
    return serialize(async () => {
@@ -101,7 +112,7 @@ export function createSecureSessionStorage(backend: SecureSessionBackend, random
    return serialize(async () => {
     const n = names(key);
     const chunks = splitValue(value);
-    const manifest = await recover(n);
+    const manifest = await recoverOrReset(n);
     const generation = {id: randomId(), count: chunks.length};
     if (!validGeneration(generation) || generation.id === manifest?.active?.id) throw new Error('Invalid secure session generation');
     await backend.setItemAsync(n.stage, JSON.stringify(generation));
@@ -113,7 +124,7 @@ export function createSecureSessionStorage(backend: SecureSessionBackend, random
   removeItem(key: string): Promise<void> {
    return serialize(async () => {
     const n = names(key);
-    const manifest = await recover(n);
+    const manifest = await recoverOrReset(n);
     if (!manifest?.active) return;
     await backend.setItemAsync(n.manifest, JSON.stringify({version: 1, active: null, retired: manifest.active} satisfies Manifest));
     await recover(n);
