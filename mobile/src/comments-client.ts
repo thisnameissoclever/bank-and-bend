@@ -212,6 +212,7 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
   const timeoutMs = options.timeoutMs ?? 12000;
   let guestTokenLoaded = false;
   let guestToken: string | null = null;
+  let pendingGuestBootstrap: Promise<void> | null = null;
 
   async function readGuestToken(): Promise<string | null> {
     if (guestTokenLoaded) return guestToken;
@@ -225,9 +226,12 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
     return guestToken;
   }
 
-  async function saveGuestTokenFromResponse(response: Response): Promise<void> {
+  async function saveGuestTokenFromResponse(response: Response, sentGuestToken: string | null): Promise<void> {
+    if (snapshotSession()) return;
     const incoming = response.headers.get('X-Guest-Token')?.trim();
     if (!incoming || !incoming.startsWith('gst_') || incoming === guestToken) return;
+    // Do not clobber a newer guest token saved by another request while this one was in flight.
+    if (guestToken !== sentGuestToken) return;
     guestToken = incoming;
     guestTokenLoaded = true;
     try {
@@ -249,63 +253,98 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
     }
   }
 
-  async function buildAuthHeaders(expected: AccountSession | null, extra: Record<string, string> = {}): Promise<Record<string, string>> {
+  async function buildAuthHeaders(expected: AccountSession | null, extra: Record<string, string> = {}): Promise<{
+    headers: Record<string, string>;
+    sentGuestToken: string | null;
+  }> {
     if (expected) {
       return {
-        Authorization: `Bearer ${expected.accessToken}`,
-        'X-Confirmed-Account': expected.userId,
-        ...extra,
+        headers: {
+          Authorization: `Bearer ${expected.accessToken}`,
+          'X-Confirmed-Account': expected.userId,
+          ...extra,
+        },
+        sentGuestToken: null,
       };
     }
     const token = await readGuestToken();
     return {
-      ...(token ? {'X-Guest-Token': token} : {}),
-      ...extra,
+      headers: {
+        ...(token ? {'X-Guest-Token': token} : {}),
+        ...extra,
+      },
+      sentGuestToken: token,
     };
   }
 
   async function listComments(spotId: string, signal?: AbortSignal): Promise<ListCommentsResult> {
     const expected = snapshotSession();
     const url = `${origin}/api/comments?spotId=${encodeURIComponent(spotId)}`;
-    const headers = await buildAuthHeaders(expected);
-    const response = await fetchWithTimeout(fetcher, url, {method: 'GET', headers}, timeoutMs, signal);
-    assertUnchanged(expected);
-    if (!expected) await saveGuestTokenFromResponse(response);
-    if (response.status === 401) throw new CommentsClientError('auth', 'Sign in again to continue.', 401);
-    if (response.status === 412) throw new CommentsClientError('stale-session', 'Account changed. Please try again.', 412);
-    if (isRedirected(response, url)) throw new CommentsClientError('request-failed', 'Could not load comments right now.');
-    let data: unknown;
-    try {
-      data = await response.json();
-    } catch {
-      throw new CommentsClientError('invalid-response', 'Could not load comments right now.');
-    }
-    assertUnchanged(expected);
-    if (!response.ok) {
-      const parsedError = parseErrorPayload(data, 'Could not load comments right now.');
-      throw new CommentsClientError('request-failed', parsedError.error, response.status);
-    }
-    if (!isObject(data)) throw new CommentsClientError('invalid-response', 'Could not load comments right now.');
-    const viewer = parseViewer(data.viewer);
-    if (!viewer || !Array.isArray(data.comments)) {
-      throw new CommentsClientError('invalid-response', 'Could not load comments right now.');
-    }
-    const comments: CommentItem[] = [];
-    for (const raw of data.comments) {
-      const item = parseCommentItem(raw);
-      if (item) comments.push(item);
-    }
-    return {
-      viewer,
-      comments,
-      confirmedAccountId: response.headers.get('X-Confirmed-Account'),
+    const run = async (): Promise<ListCommentsResult> => {
+      const {headers, sentGuestToken} = await buildAuthHeaders(expected);
+      const response = await fetchWithTimeout(fetcher, url, {method: 'GET', headers}, timeoutMs, signal);
+      assertUnchanged(expected);
+      if (!expected) await saveGuestTokenFromResponse(response, sentGuestToken);
+      if (response.status === 401) throw new CommentsClientError('auth', 'Sign in again to continue.', 401);
+      if (response.status === 412) throw new CommentsClientError('stale-session', 'Account changed. Please try again.', 412);
+      if (isRedirected(response, url)) throw new CommentsClientError('request-failed', 'Could not load comments right now.');
+      let data: unknown;
+      try {
+        data = await response.json();
+      } catch {
+        throw new CommentsClientError('invalid-response', 'Could not load comments right now.');
+      }
+      assertUnchanged(expected);
+      if (!response.ok) {
+        const parsedError = parseErrorPayload(data, 'Could not load comments right now.');
+        throw new CommentsClientError('request-failed', parsedError.error, response.status);
+      }
+      if (!isObject(data)) throw new CommentsClientError('invalid-response', 'Could not load comments right now.');
+      const viewer = parseViewer(data.viewer);
+      if (!viewer || !Array.isArray(data.comments)) {
+        throw new CommentsClientError('invalid-response', 'Could not load comments right now.');
+      }
+      const confirmedAccountId = response.headers.get('X-Confirmed-Account');
+      // Refuse a guest downgrade or mismatched account header so signed-in caches stay intact.
+      if (expected && (confirmedAccountId !== expected.userId || viewer.kind !== 'account')) {
+        throw new CommentsClientError('stale-session', 'Account verification failed. Sign in again.', 412);
+      }
+      const comments: CommentItem[] = [];
+      for (const raw of data.comments) {
+        const item = parseCommentItem(raw);
+        if (item) comments.push(item);
+      }
+      return {
+        viewer,
+        comments,
+        confirmedAccountId,
+      };
     };
+    const promise = run();
+    // Register synchronously before any await so concurrent guest writes coalesce onto this GET.
+    if (!expected && !guestToken && !pendingGuestBootstrap) {
+      pendingGuestBootstrap = promise.then(() => undefined).catch(() => undefined).finally(() => {
+        pendingGuestBootstrap = null;
+      });
+    }
+    return promise;
   }
 
   async function ensureGuestToken(spotId: string, signal?: AbortSignal): Promise<void> {
     if (snapshotSession()) return;
+    if (pendingGuestBootstrap) {
+      await pendingGuestBootstrap;
+      if (snapshotSession() || (await readGuestToken())) return;
+    }
     if (await readGuestToken()) return;
-    await listComments(spotId, signal);
+    if (!pendingGuestBootstrap) {
+      await listComments(spotId, signal);
+      return;
+    }
+    await pendingGuestBootstrap;
+    if (!snapshotSession() && !(await readGuestToken())) {
+      await listComments(spotId, signal);
+    }
   }
 
   async function sendJson(
@@ -316,7 +355,7 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
     fallbackError: string,
     signal?: AbortSignal,
   ): Promise<Record<string, unknown>> {
-    const headers = await buildAuthHeaders(
+    const {headers, sentGuestToken} = await buildAuthHeaders(
       expected,
       payload === undefined ? {} : {'Content-Type': 'application/json'},
     );
@@ -332,7 +371,7 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
       signal,
     );
     assertUnchanged(expected);
-    if (!expected) await saveGuestTokenFromResponse(response);
+    if (!expected) await saveGuestTokenFromResponse(response, sentGuestToken);
     if (isRedirected(response, url)) throw new CommentsClientError('request-failed', fallbackError);
     let data: unknown;
     try {
@@ -496,7 +535,7 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
       throw new CommentsClientError('invalid-photo', 'Could not strip photo metadata.');
     }
     const url = `${origin}/api/comments/photos`;
-    const headers = await buildAuthHeaders(expected, {'Content-Type': sanitized.contentType});
+    const {headers} = await buildAuthHeaders(expected, {'Content-Type': sanitized.contentType});
     const cleanBuffer = sanitized.bytes.slice().buffer;
     const response = await fetchWithTimeout(
       fetcher,
@@ -535,7 +574,7 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
     if (!/^[A-Za-z0-9_-]+$/.test(photoId)) return null;
     const expected = snapshotSession();
     const url = `${origin}/api/comments/photos/${encodeURIComponent(photoId)}`;
-    const headers = await buildAuthHeaders(expected);
+    const {headers} = await buildAuthHeaders(expected);
     const response = await fetchWithTimeout(fetcher, url, {method: 'GET', headers}, Math.max(timeoutMs, 20000), signal);
     assertUnchanged(expected);
     if (!response.ok || isRedirected(response, url)) return null;
@@ -560,6 +599,7 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
     resetGuestToken() {
       guestToken = null;
       guestTokenLoaded = false;
+      pendingGuestBootstrap = null;
     },
   };
 }

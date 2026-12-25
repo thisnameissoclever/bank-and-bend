@@ -104,27 +104,40 @@ async function readJsonBody(req: Request): Promise<{ok: true; value: unknown} | 
 }
 
 async function authenticateForRead(deps: CommentRouteDeps, req: Request): Promise<{
+  ok: true;
   viewer: CommentViewer;
   setCookie?: string;
   guestToken?: string;
-}> {
+} | {ok: false; response: Response}> {
+  const hasBearer = /^Bearer\s+\S+$/i.test(req.headers.get('authorization') ?? '');
+  const confirmed = req.headers.get('x-confirmed-account');
   const identity = await deps.getAccountIdentity(req);
   if (identity) {
-    return {viewer: await resolveCommentViewer(deps.getDatabase(), identity, null)};
+    if (confirmed !== null && confirmed !== identity.authId) {
+      return {ok: false, response: jsonResponse({error: 'Account changed. Please confirm again.', code: 'account-changed'}, 412)};
+    }
+    return {ok: true, viewer: await resolveCommentViewer(deps.getDatabase(), identity, null)};
+  }
+  if (hasBearer) {
+    return {ok: false, response: jsonResponse({error: 'Sign in again to continue.'}, 401)};
+  }
+  if (confirmed !== null) {
+    return {ok: false, response: jsonResponse({error: 'Account changed. Please confirm again.', code: 'account-changed'}, 412)};
   }
   const existingGuestId = readVerifiedGuestId(req, deps.guestSecret);
   if (existingGuestId) {
-    return {viewer: {kind: 'guest', guestId: existingGuestId}};
+    return {ok: true, viewer: {kind: 'guest', guestId: existingGuestId}};
   }
   const created = createSignedGuestToken(deps.guestSecret);
   if (created) {
     return {
+      ok: true,
       viewer: {kind: 'guest', guestId: created.guestId},
       setCookie: guestCookieHeader(created.token, req.url),
       guestToken: created.token,
     };
   }
-  return {viewer: {kind: 'guest', guestId: null}};
+  return {ok: true, viewer: {kind: 'guest', guestId: null}};
 }
 
 async function authenticateForWrite(deps: CommentRouteDeps, req: Request, issueGuestIfMissing: boolean): Promise<{
@@ -188,6 +201,7 @@ export function createCommentRoutes(deps: CommentRouteDeps) {
           return jsonResponse({error: 'Unknown fishing location.'}, 400);
         }
         const auth = await authenticateForRead(deps, req);
+        if (!auth.ok) return auth.response;
         const result = await listSpotComments(deps.getDatabase(), spotId, auth.viewer);
         const headers = guestHeaders(auth);
         if (auth.viewer.kind === 'account') headers['X-Confirmed-Account'] = auth.viewer.identity.authId;
@@ -383,7 +397,18 @@ export function createCommentRoutes(deps: CommentRouteDeps) {
         }
         const storage = deps.getPhotoStorage();
         if (!storage) return jsonResponse({error: 'Photo not found.'}, 404);
+        const hasBearer = /^Bearer\s+\S+$/i.test(req.headers.get('authorization') ?? '');
+        const confirmed = req.headers.get('x-confirmed-account');
         const identity = await deps.getAccountIdentity(req);
+        if (identity && confirmed !== null && confirmed !== identity.authId) {
+          return jsonResponse({error: 'Account changed. Please confirm again.', code: 'account-changed'}, 412);
+        }
+        if (!identity && hasBearer) {
+          return jsonResponse({error: 'Sign in again to continue.'}, 401);
+        }
+        if (!identity && confirmed !== null) {
+          return jsonResponse({error: 'Account changed. Please confirm again.', code: 'account-changed'}, 412);
+        }
         const viewer: CommentViewer = identity
           ? await resolveCommentViewer(deps.getDatabase(), identity, null)
           : {kind: 'guest', guestId: readVerifiedGuestId(req, deps.guestSecret)};

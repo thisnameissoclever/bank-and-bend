@@ -11,6 +11,7 @@ import {
 import * as ImagePicker from 'expo-image-picker';
 import {File} from 'expo-file-system';
 import Svg, {Path} from 'react-native-svg';
+import {MAX_COMMENT_PHOTO_BYTES} from '@bank-and-bend/core/photo-sanitize';
 import type {CommentItem, CommentPhotoItem, CommentViewerState} from './comments-cache';
 import {CommentsClientError} from './comments-client';
 import type {MobileAccountRuntime} from './mobile-account';
@@ -130,6 +131,8 @@ function SpotCommentsInner({
   const [photosById, setPhotosById] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
+  const [offlineUncached, setOfflineUncached] = useState(false);
+  const [failedPhotoIds, setFailedPhotoIds] = useState<Record<string, boolean>>({});
 
   const [guestName, setGuestName] = useState('');
   const [body, setBody] = useState('');
@@ -166,6 +169,11 @@ function SpotCommentsInner({
   const [blockBusy, setBlockBusy] = useState(false);
 
   const loadSeqRef = useRef(0);
+  const editingIdRef = useRef<string | null>(null);
+  const cacheEpochRef = useRef(commentsCache.captureEpoch());
+  useEffect(() => {
+    editingIdRef.current = editingId;
+  }, [editingId]);
   const identityKey = `${viewerKey}\0${spotId}`;
   const activeIdentityRef = useRef(identityKey);
   useEffect(() => {
@@ -178,8 +186,31 @@ function SpotCommentsInner({
   const writesDisabled = offline;
 
   const persistList = useCallback((nextViewer: CommentViewerState, nextComments: CommentItem[]) => {
-    void commentsCache.writeSpot(viewerKey, spotId, {viewer: nextViewer, comments: nextComments});
-  }, [commentsCache, viewerKey, spotId]);
+    if (account.getFavorites().userId !== userId) return;
+    void commentsCache.writeSpot(viewerKey, spotId, {viewer: nextViewer, comments: nextComments}, cacheEpochRef.current);
+  }, [account, userId, commentsCache, viewerKey, spotId]);
+
+  const loadSinglePhoto = useCallback((photoId: string, expectedKey: string, expectedSpotId: string, seq: number) => {
+    setFailedPhotoIds(prev => {
+      if (!prev[photoId]) return prev;
+      const next = {...prev};
+      delete next[photoId];
+      return next;
+    });
+    void commentsClient.fetchPhotoDataUri(photoId).then(dataUri => {
+      if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${expectedKey}\0${expectedSpotId}`) return;
+      if (!dataUri) {
+        setFailedPhotoIds(prev => ({...prev, [photoId]: true}));
+        return;
+      }
+      if (account.getFavorites().userId !== userId) return;
+      setPhotosById(prev => (prev[photoId] === dataUri ? prev : {...prev, [photoId]: dataUri}));
+      void commentsCache.writePhoto(expectedKey, photoId, dataUri, cacheEpochRef.current);
+    }).catch(() => {
+      if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${expectedKey}\0${expectedSpotId}`) return;
+      setFailedPhotoIds(prev => ({...prev, [photoId]: true}));
+    });
+  }, [account, userId, commentsClient, commentsCache]);
 
   const hydratePhotos = useCallback((
     items: CommentItem[],
@@ -196,14 +227,9 @@ function SpotCommentsInner({
       }
     }
     for (const photoId of missing) {
-      void commentsClient.fetchPhotoDataUri(photoId).then(dataUri => {
-        if (!dataUri) return;
-        if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${expectedKey}\0${expectedSpotId}`) return;
-        setPhotosById(prev => (prev[photoId] === dataUri ? prev : {...prev, [photoId]: dataUri}));
-        void commentsCache.writePhoto(expectedKey, photoId, dataUri);
-      }).catch(() => {});
+      loadSinglePhoto(photoId, expectedKey, expectedSpotId, seq);
     }
-  }, [offline, commentsClient, commentsCache]);
+  }, [offline, loadSinglePhoto]);
 
   const fetchOnline = useCallback(async (seq: number, existingPhotos: Record<string, string>) => {
     const keyAtStart = viewerKey;
@@ -211,13 +237,17 @@ function SpotCommentsInner({
     try {
       const result = await commentsClient.listComments(spotId);
       if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${keyAtStart}\0${spotAtStart}`) return;
+      if (account.getFavorites().userId !== userId) return;
       setViewer(result.viewer);
       setComments(result.comments);
+      setOfflineUncached(false);
       setLoadError('');
-      await commentsCache.writeSpot(keyAtStart, spotAtStart, {
-        viewer: result.viewer,
-        comments: result.comments,
-      });
+      await commentsCache.writeSpot(
+        keyAtStart,
+        spotAtStart,
+        {viewer: result.viewer, comments: result.comments},
+        cacheEpochRef.current,
+      );
       hydratePhotos(result.comments, existingPhotos, keyAtStart, spotAtStart, seq);
     } catch (error) {
       if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${keyAtStart}\0${spotAtStart}`) return;
@@ -226,7 +256,7 @@ function SpotCommentsInner({
     } finally {
       if (loadSeqRef.current === seq) setLoading(false);
     }
-  }, [viewerKey, spotId, commentsClient, commentsCache, hydratePhotos]);
+  }, [account, userId, viewerKey, spotId, commentsClient, commentsCache, hydratePhotos]);
 
   useEffect(() => {
     const seq = ++loadSeqRef.current;
@@ -239,8 +269,11 @@ function SpotCommentsInner({
       if (cached) {
         setViewer(cached.viewer);
         setComments(cached.comments);
-        setPhotosById(cachedPhotos);
+        setPhotosById(prev => ({...prev, ...cachedPhotos}));
+        setOfflineUncached(false);
         setLoading(offline);
+      } else if (offline) {
+        setOfflineUncached(true);
       }
       if (offline) {
         setLoading(false);
@@ -250,6 +283,7 @@ function SpotCommentsInner({
     }).catch(() => {
       if (cancelled || loadSeqRef.current !== seq) return;
       if (offline) {
+        setOfflineUncached(true);
         setLoading(false);
         return;
       }
@@ -331,6 +365,7 @@ function SpotCommentsInner({
     if (assets.length === 0) return;
 
     const identityAtStart = activeIdentityRef.current;
+    const editTargetAtStart = target === 'edit' ? editingIdRef.current : null;
     if (target === 'new') {
       setUploading(true);
       setNotice('');
@@ -341,12 +376,19 @@ function SpotCommentsInner({
     }
     try {
       for (const asset of assets) {
+        if (typeof asset.fileSize === 'number' && asset.fileSize > MAX_COMMENT_PHOTO_BYTES) {
+          throw new CommentsClientError('invalid-photo', 'Photos must be 5 MB or smaller.');
+        }
         const file = new File(asset.uri);
-        const rawBuffer = await file.arrayBuffer();
-        const uploaded = await commentsClient.prepareAndUploadPhoto(new Uint8Array(rawBuffer));
-        if (activeIdentityRef.current !== identityAtStart) return;
+        if (typeof file.size === 'number' && file.size > MAX_COMMENT_PHOTO_BYTES) {
+          throw new CommentsClientError('invalid-photo', 'Photos must be 5 MB or smaller.');
+        }
+        const rawBytes = await file.bytes();
+        const uploaded = await commentsClient.prepareAndUploadPhoto(rawBytes);
+        if (activeIdentityRef.current !== identityAtStart || account.getFavorites().userId !== userId) return;
+        if (target === 'edit' && editingIdRef.current !== editTargetAtStart) return;
         setPhotosById(prev => ({...prev, [uploaded.photo.id]: uploaded.dataUri}));
-        void commentsCache.writePhoto(viewerKey, uploaded.photo.id, uploaded.dataUri);
+        void commentsCache.writePhoto(viewerKey, uploaded.photo.id, uploaded.dataUri, cacheEpochRef.current);
         if (target === 'new') {
           setPhotos(prev => [...prev, uploaded.photo]);
         } else {
@@ -355,6 +397,7 @@ function SpotCommentsInner({
       }
     } catch (error) {
       if (activeIdentityRef.current !== identityAtStart) return;
+      if (target === 'edit' && editingIdRef.current !== editTargetAtStart) return;
       if (error instanceof CommentsClientError && error.code === 'sign-in-required') {
         setGuestPhotoPrompt(true);
         return;
@@ -769,6 +812,8 @@ function SpotCommentsInner({
 
       {loading ? (
         <Text style={cs.mutedText}>Loading comments...</Text>
+      ) : offlineUncached && comments.length === 0 ? (
+        <Text style={cs.mutedText}>Comments are unavailable offline until loaded once.</Text>
       ) : loadError && comments.length === 0 ? (
         <View style={cs.inlinePanel}>
           <Text style={cs.errorText}>{loadError}</Text>
@@ -791,6 +836,24 @@ function SpotCommentsInner({
         <Text style={cs.mutedText}>No comments yet.</Text>
       ) : (
         <View style={cs.list}>
+          {loadError ? (
+            <View style={cs.inlinePanel}>
+              <Text style={cs.errorText}>{loadError}</Text>
+              {!offline && (
+                <Pressable
+                  accessibilityRole="button"
+                  style={cs.actionBtn}
+                  onPress={() => {
+                    setLoadError('');
+                    const seq = ++loadSeqRef.current;
+                    void fetchOnline(seq, photosById);
+                  }}
+                >
+                  <Text style={cs.actionBtnText}>Retry</Text>
+                </Pressable>
+              )}
+            </View>
+          ) : null}
           {comments.map(comment => {
             const isEditing = editingId === comment.id;
             const dateLabel = formatCommentDate(comment.displayDate, comment.createdAt);
@@ -853,6 +916,7 @@ function SpotCommentsInner({
                       <View style={cs.tools}>
                         <Pressable
                           accessibilityRole="button"
+                          accessibilityState={{disabled: editBusy || editUploading || writesDisabled || editPhotos.length >= MAX_PHOTOS}}
                           disabled={editBusy || editUploading || writesDisabled || editPhotos.length >= MAX_PHOTOS}
                           style={[cs.photoBtn, (editBusy || editUploading || writesDisabled) && cs.primaryBtnDisabled]}
                           onPress={() => setPhotoSourceTarget('edit')}
@@ -867,12 +931,13 @@ function SpotCommentsInner({
                                 style={cs.thumbImg}
                                 resizeMode="cover"
                                 accessibilityLabel="Attached photo preview"
-                  alt="Attached photo preview"
+                                alt="Attached photo preview"
                               />
                             ) : null}
                             <Pressable
                               accessibilityRole="button"
                               accessibilityLabel="Remove attached photo"
+                              accessibilityState={{disabled: editBusy || writesDisabled}}
                               disabled={editBusy || writesDisabled}
                               hitSlop={10}
                               style={cs.thumbRemove}
@@ -888,6 +953,7 @@ function SpotCommentsInner({
                     <View style={cs.inlineActions}>
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: editBusy || editUploading || writesDisabled}}
                         disabled={editBusy || editUploading || writesDisabled}
                         style={[cs.dialogChoice, cs.dialogChoicePrimary, (editBusy || editUploading || writesDisabled) && cs.primaryBtnDisabled]}
                         onPress={() => handleSaveEditPress(comment.id)}
@@ -896,8 +962,9 @@ function SpotCommentsInner({
                       </Pressable>
                       <Pressable
                         accessibilityRole="button"
-                        disabled={editBusy}
-                        style={cs.dialogChoice}
+                        accessibilityState={{disabled: editBusy || editUploading}}
+                        disabled={editBusy || editUploading}
+                        style={[cs.dialogChoice, (editBusy || editUploading) && cs.primaryBtnDisabled]}
                         onPress={() => {
                           setEditingId(null);
                           setEditError('');
@@ -914,20 +981,31 @@ function SpotCommentsInner({
                       <View style={cs.photoGrid}>
                         {comment.photos.map(photo => {
                           const uri = photosById[photo.id];
+                          const failed = failedPhotoIds[photo.id] === true;
                           return (
                             <Pressable
                               key={photo.id}
                               accessibilityRole="button"
-                              accessibilityLabel="View comment photo"
-                              disabled={!uri}
+                              accessibilityLabel={uri ? 'View comment photo' : failed && !offline ? 'Retry loading photo' : 'Comment photo'}
+                              accessibilityState={{disabled: !uri && (!failed || offline)}}
+                              disabled={!uri && (!failed || offline)}
                               style={cs.photoFrame}
-                              onPress={() => uri && setLightboxPhotoId(photo.id)}
+                              onPress={() => {
+                                if (uri) setLightboxPhotoId(photo.id);
+                                else if (failed && !offline) {
+                                  loadSinglePhoto(photo.id, viewerKey, spotId, loadSeqRef.current);
+                                }
+                              }}
                             >
                               {uri ? (
                                 <Image source={{uri}} style={cs.photoImg} resizeMode="cover" alt="Comment photo" />
                               ) : (
                                 <Text style={cs.mutedText}>
-                                  {offline ? 'Photo unavailable offline.' : 'Loading photo...'}
+                                  {offline
+                                    ? 'Photo unavailable offline.'
+                                    : failed
+                                      ? 'Photo unavailable. Tap to retry.'
+                                      : 'Loading photo...'}
                                 </Text>
                               )}
                             </Pressable>
@@ -943,6 +1021,7 @@ function SpotCommentsInner({
                     {comment.canEdit && (
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: writesDisabled}}
                         disabled={writesDisabled}
                         style={[cs.actionBtn, writesDisabled && cs.primaryBtnDisabled]}
                         onPress={() => {
@@ -960,6 +1039,7 @@ function SpotCommentsInner({
                     {comment.canDelete && (
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: writesDisabled}}
                         disabled={writesDisabled}
                         style={[cs.actionBtn, cs.actionBtnDanger, writesDisabled && cs.primaryBtnDisabled]}
                         onPress={() => {
@@ -974,6 +1054,7 @@ function SpotCommentsInner({
                     {comment.canReport && (
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: writesDisabled || hasReported}}
                         disabled={writesDisabled || hasReported}
                         style={[cs.actionBtn, (writesDisabled || hasReported) && cs.primaryBtnDisabled]}
                         onPress={() => {
@@ -989,6 +1070,7 @@ function SpotCommentsInner({
                     {comment.canBlock && (
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: writesDisabled}}
                         disabled={writesDisabled}
                         style={[cs.actionBtn, writesDisabled && cs.primaryBtnDisabled]}
                         onPress={() => {
@@ -1009,6 +1091,7 @@ function SpotCommentsInner({
                     <View style={cs.inlineActions}>
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: deleteBusyId === comment.id || writesDisabled}}
                         disabled={deleteBusyId === comment.id || writesDisabled}
                         style={[cs.actionBtn, cs.actionBtnDanger]}
                         onPress={() => void handleConfirmDelete(comment.id)}
@@ -1019,6 +1102,7 @@ function SpotCommentsInner({
                       </Pressable>
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: deleteBusyId === comment.id}}
                         disabled={deleteBusyId === comment.id}
                         style={cs.actionBtn}
                         onPress={() => setConfirmDeleteId(null)}
@@ -1044,6 +1128,7 @@ function SpotCommentsInner({
                     <View style={cs.inlineActions}>
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: reportBusy || writesDisabled}}
                         disabled={reportBusy || writesDisabled}
                         style={[cs.dialogChoice, cs.dialogChoicePrimary]}
                         onPress={() => void handleSubmitReport(comment.id)}
@@ -1052,6 +1137,7 @@ function SpotCommentsInner({
                       </Pressable>
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: reportBusy}}
                         disabled={reportBusy}
                         style={cs.dialogChoice}
                         onPress={() => {
@@ -1071,6 +1157,7 @@ function SpotCommentsInner({
                     <View style={cs.inlineActions}>
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: blockBusy || writesDisabled}}
                         disabled={blockBusy || writesDisabled}
                         style={[cs.dialogChoice, cs.dialogChoicePrimary]}
                         onPress={() => void handleConfirmBlock(comment)}
@@ -1079,6 +1166,7 @@ function SpotCommentsInner({
                       </Pressable>
                       <Pressable
                         accessibilityRole="button"
+                        accessibilityState={{disabled: blockBusy}}
                         disabled={blockBusy}
                         style={cs.dialogChoice}
                         onPress={() => setBlockingId(null)}
@@ -1200,6 +1288,7 @@ function SpotCommentsInner({
             <View style={cs.dialogActions}>
               <Pressable
                 accessibilityRole="button"
+                accessibilityState={{disabled: termsBusy}}
                 disabled={termsBusy}
                 style={cs.dialogChoice}
                 onPress={() => setTermsDialog(null)}
@@ -1209,6 +1298,7 @@ function SpotCommentsInner({
               {showTermsAgree && (
                 <Pressable
                   accessibilityRole="button"
+                  accessibilityState={{disabled: termsBusy}}
                   disabled={termsBusy}
                   style={[cs.dialogChoice, cs.dialogChoicePrimary]}
                   onPress={() => void handleAgreeTerms()}

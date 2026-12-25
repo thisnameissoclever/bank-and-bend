@@ -365,3 +365,48 @@ test('native guest receives X-Guest-Token header without cookies or Origin and c
     await ctx.pg.close();
   }
 });
+
+test('expired bearer tokens and mismatched account headers fail closed on read routes', async () => {
+  const ctx = await setup();
+  try {
+    const expiredList = await ctx.routes.listComments(new Request(`${ORIGIN}/api/comments?spotId=kress-lake`, {
+      headers: {authorization: 'Bearer expired-token'},
+    }));
+    assert.equal(expiredList.status, 401);
+    assert.equal(expiredList.headers.get('X-Guest-Token'), null);
+
+    const mismatchedList = await ctx.routes.listComments(new Request(`${ORIGIN}/api/comments?spotId=kress-lake`, {
+      headers: {authorization: 'Bearer user-a', 'x-confirmed-account': USER_B},
+    }));
+    assert.equal(mismatchedList.status, 412);
+
+    const staleList = await ctx.routes.listComments(new Request(`${ORIGIN}/api/comments?spotId=kress-lake`, {
+      headers: {'x-confirmed-account': USER_A},
+    }));
+    assert.equal(staleList.status, 412);
+
+    const uploadRes = await ctx.routes.uploadPhoto(new Request(`${ORIGIN}/api/comments/photos`, {
+      method: 'POST',
+      headers: {authorization: 'Bearer user-a', 'content-type': 'image/jpeg'},
+      body: Buffer.from(sampleJpegWithGps()),
+    }));
+    const {photo} = await uploadRes.json() as {photo: {id: string; url: string}};
+
+    const expiredPhoto = await ctx.routes.getPhoto(new Request(`${ORIGIN}${photo.url}`, {
+      headers: {authorization: 'Bearer expired-token'},
+    }), photo.id);
+    assert.equal(expiredPhoto.status, 401);
+
+    const mismatchedPhoto = await ctx.routes.getPhoto(new Request(`${ORIGIN}${photo.url}`, {
+      headers: {authorization: 'Bearer user-a', 'x-confirmed-account': USER_B},
+    }), photo.id);
+    assert.equal(mismatchedPhoto.status, 412);
+
+    const stalePhoto = await ctx.routes.getPhoto(new Request(`${ORIGIN}${photo.url}`, {
+      headers: {'x-confirmed-account': USER_A},
+    }), photo.id);
+    assert.equal(stalePhoto.status, 412);
+  } finally {
+    await ctx.pg.close();
+  }
+});

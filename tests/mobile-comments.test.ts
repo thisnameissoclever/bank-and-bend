@@ -16,6 +16,8 @@ import type {CommentScreener} from '../lib/comment-screening.ts';
 import {containsExifOrGpsMetadata} from '../lib/photo-sanitize.ts';
 import {
   createCommentsCache,
+  createMemoryCommentsCache,
+  openDeviceCommentsCache,
   type CommentsDatabase,
   type CommentItem,
   type CommentViewerState,
@@ -375,4 +377,192 @@ test('mobile comments client aborts with stale-session when account switches mid
     () => client.listComments('kress-lake'),
     (error: unknown) => error instanceof CommentsClientError && error.code === 'stale-session',
   );
+});
+
+test('mobile comments client refuses guest downgrade and missing account confirmation header', async () => {
+  const session: AccountSession = {userId: USER_A, accessToken: 'token-a'};
+  const guestStore = createMemoryStorage();
+  const downgradeFetch: typeof fetch = async () => Response.json(
+    {viewer: {kind: 'guest', username: null, termsAccepted: false}, comments: []},
+    {status: 200},
+  );
+  const client = createMobileCommentsClient({
+    getSession: () => session,
+    guestStore,
+    fetch: downgradeFetch,
+    origin: ORIGIN,
+  });
+  await assert.rejects(
+    () => client.listComments('kress-lake'),
+    (error: unknown) => error instanceof CommentsClientError && error.code === 'stale-session',
+  );
+});
+
+test('concurrent guest token bootstrap keeps the accepted token when an earlier response lands late', async () => {
+  const guestStore = createMemoryStorage();
+  let callCount = 0;
+  let resolveFirst!: (res: Response) => void;
+  const firstPromise = new Promise<Response>(resolve => { resolveFirst = resolve; });
+  const raceFetch: typeof fetch = async (input) => {
+    const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    if (urlStr.includes('/api/comments/terms')) {
+      return Response.json({termsAccepted: true}, {status: 200});
+    }
+    callCount++;
+    if (callCount === 1) return firstPromise;
+    return Response.json(
+      {viewer: {kind: 'guest', username: null, termsAccepted: false}, comments: []},
+      {status: 200, headers: {'X-Guest-Token': 'gst_222222222222222222222222.sig2'}},
+    );
+  };
+  const client = createMobileCommentsClient({
+    getSession: () => null,
+    guestStore,
+    fetch: raceFetch,
+    origin: ORIGIN,
+  });
+  const listPromise = client.listComments('kress-lake');
+  const termsPromise = client.acceptTerms('kress-lake');
+  await new Promise(resolve => setTimeout(resolve, 10));
+  assert.equal(callCount, 1, 'Concurrent bootstrap must coalesce onto a single GET');
+  resolveFirst(Response.json(
+    {viewer: {kind: 'guest', username: null, termsAccepted: false}, comments: []},
+    {status: 200, headers: {'X-Guest-Token': 'gst_111111111111111111111111.sig1'}},
+  ));
+  await Promise.all([listPromise, termsPromise]);
+  assert.equal(guestStore.values.get(GUEST_COMMENTER_STORAGE_KEY), 'gst_111111111111111111111111.sig1');
+});
+
+test('comments cache enforces 64-photo cap, epoch rejection, corruption handling, and memory fallback', async () => {
+  const pg = new PGlite();
+  try {
+    let liveUser: string | null = USER_A;
+    let tick = 1000;
+    const cache = createCommentsCache(createPgliteCommentsAdapter(pg), () => ++tick, {
+      guardWrite: key => !key.startsWith('account:') || liveUser === key.slice('account:'.length),
+    });
+    const userAKey = viewerKeyFor(USER_A);
+    const validUri = 'data:image/png;base64,iVBORw0KGgo=';
+    for (let i = 0; i < 66; i++) {
+      await cache.writePhoto(userAKey, `p-${i}`, validUri);
+    }
+    assert.equal(await cache.readPhoto(userAKey, 'p-0'), null);
+    assert.equal(await cache.readPhoto(userAKey, 'p-1'), null);
+    assert.equal(await cache.readPhoto(userAKey, 'p-65'), validUri);
+
+    // Invalid data URI and stale epoch writes are rejected.
+    assert.equal(await cache.writePhoto(userAKey, 'p-bad', 'javascript:alert(1)'), false);
+    const staleEpoch = cache.captureEpoch();
+    const clearPromise = cache.clearAccountEntries(null);
+    assert.equal(await cache.writePhoto(userAKey, 'p-stale', validUri, staleEpoch), false);
+    await clearPromise;
+    assert.equal(await cache.readPhoto(userAKey, 'p-stale'), null);
+
+    // Guard blocks write when session already switched.
+    liveUser = USER_B;
+    assert.equal(await cache.writePhoto(userAKey, 'p-wrong-user', validUri), false);
+
+    // Corrupt JSON payload returns null cleanly.
+    await pg.query(
+      'INSERT INTO comments_spot_cache (viewer_key, spot_id, payload, updated_at) VALUES ($1, $2, $3, $4)',
+      ['guest', 'corrupt-spot', '{not-json', 1],
+    );
+    assert.equal(await cache.readSpot('guest', 'corrupt-spot'), null);
+
+    // Memory cache parity for eviction and account isolation.
+    const mem = createMemoryCommentsCache();
+    for (let i = 0; i < 66; i++) await mem.writePhoto(userAKey, `m-${i}`, validUri);
+    assert.equal(await mem.readPhoto(userAKey, 'm-0'), null);
+    assert.equal(await mem.readPhoto(userAKey, 'm-65'), validUri);
+    await mem.clearAccountEntries(null);
+    assert.equal(await mem.readPhoto(userAKey, 'm-65'), null);
+
+    // Device cache swaps cleanly to memory fallback if schema initialization fails.
+    const broken = openDeviceCommentsCache({
+      openDatabase: async () => ({
+        async execAsync() { throw new Error('SQLITE_CORRUPT'); },
+        async runAsync() { throw new Error('SQLITE_CORRUPT'); },
+        async getFirstAsync() { throw new Error('SQLITE_CORRUPT'); },
+        async getAllAsync() { throw new Error('SQLITE_CORRUPT'); },
+      }),
+    });
+    assert.equal(await broken.writePhoto('guest', 'fallback-p', validUri), true);
+    assert.equal(await broken.readPhoto('guest', 'fallback-p'), validUri);
+  } finally {
+    await pg.close();
+  }
+});
+
+test('mobile comments client rejects >5 MB files locally and strips PNG and WebP metadata before upload', async () => {
+  const sent: Uint8Array[] = [];
+  const fakeFetch: typeof fetch = async (_input, init) => {
+    if (init?.body instanceof ArrayBuffer) sent.push(new Uint8Array(init.body.slice(0)));
+    return Response.json({photo: {id: 'pho_ok', url: '/api/comments/photos/pho_ok', width: 1, height: 1}}, {status: 201});
+  };
+  const client = createMobileCommentsClient({
+    getSession: () => ({userId: USER_A, accessToken: 'tok'}),
+    guestStore: createMemoryStorage(),
+    fetch: fakeFetch,
+    origin: ORIGIN,
+  });
+
+  // Oversized upload rejected locally before fetch.
+  await assert.rejects(
+    () => client.prepareAndUploadPhoto(new Uint8Array(5 * 1024 * 1024 + 1)),
+    (error: unknown) => error instanceof CommentsClientError && error.code === 'invalid-photo',
+  );
+  assert.equal(sent.length, 0);
+
+  // PNG with tEXt metadata chunk is stripped cleanly.
+  const crcTable = new Uint32Array(256).map((_, i) => {
+    let c = i;
+    for (let b = 0; b < 8; b++) c = (c & 1) !== 0 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  const pngChunk = (type: string, data: Uint8Array) => {
+    const out = new Uint8Array(12 + data.byteLength);
+    const dv = new DataView(out.buffer);
+    dv.setUint32(0, data.byteLength, false);
+    for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+    out.set(data, 8);
+    let c = 0xffffffff;
+    for (let i = 4; i < 8 + data.byteLength; i++) c = crcTable[(c ^ out[i]) & 0xff] ^ (c >>> 8);
+    dv.setUint32(8 + data.byteLength, (c ^ 0xffffffff) >>> 0, false);
+    return out;
+  };
+  const ihdr = new Uint8Array([0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0, 0, 0]);
+  const textMeta = new TextEncoder().encode('GPS\x0045.7341,-122.7123');
+  const idat = new Uint8Array([0x78, 0x9c, 0x63, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01]);
+  const png = concat(
+    new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    pngChunk('IHDR', ihdr),
+    pngChunk('tEXt', textMeta),
+    pngChunk('IDAT', idat),
+    pngChunk('IEND', new Uint8Array(0)),
+  );
+  assert.equal(containsExifOrGpsMetadata(png), true);
+  await client.prepareAndUploadPhoto(png);
+  assert.equal(containsExifOrGpsMetadata(sent[0]), false);
+
+  // WebP with VP8X EXIF flag and EXIF chunk is stripped cleanly.
+  const webpChunk = (fourcc: string, data: Uint8Array) => {
+    const padded = data.byteLength + (data.byteLength & 1);
+    const out = new Uint8Array(8 + padded);
+    for (let i = 0; i < 4; i++) out[i] = fourcc.charCodeAt(i);
+    new DataView(out.buffer).setUint32(4, data.byteLength, true);
+    out.set(data, 8);
+    return out;
+  };
+  const vp8x = new Uint8Array([0x08, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  const vp8l = new Uint8Array([0x2f, 0, 0, 0, 0]);
+  const exifData = new TextEncoder().encode('GPS45.7341');
+  const body = concat(webpChunk('VP8X', vp8x), webpChunk('EXIF', exifData), webpChunk('VP8L', vp8l));
+  const riff = new Uint8Array(12);
+  riff.set([0x52, 0x49, 0x46, 0x46], 0);
+  new DataView(riff.buffer).setUint32(4, 4 + body.byteLength, true);
+  riff.set([0x57, 0x45, 0x42, 0x50], 8);
+  const webp = concat(riff, body);
+  assert.equal(containsExifOrGpsMetadata(webp), true);
+  await client.prepareAndUploadPhoto(webp);
+  assert.equal(containsExifOrGpsMetadata(sent[1]), false);
 });

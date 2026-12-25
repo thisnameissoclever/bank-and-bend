@@ -28,7 +28,9 @@ export function useMobileAccount(): MobileAccountRuntime | null {
     const weightsClient = createMobileWeightsClient({getSession: auth.getSession});
     const weightsStore = createWeightsStore({storage: Storage, getSession: auth.getSession, client: weightsClient});
     const profileClient = createMobileProfileClient({getSession: auth.getSession});
-    const commentsCache = openDeviceCommentsCache();
+    const commentsCache = openDeviceCommentsCache({
+      guardWrite: (viewerKey) => !viewerKey.startsWith('account:') || auth.getSession()?.userId === viewerKey.slice('account:'.length),
+    });
     const commentsClient = createMobileCommentsClient({getSession: auth.getSession, guestStore: Storage});
     const account = createAccountRuntime({
       store: Storage,
