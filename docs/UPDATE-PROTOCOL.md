@@ -2,7 +2,7 @@
 title: Research updates
 type: guide
 created: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-25
 sources:
   - code: scripts/apply-availability.mjs
   - code: scripts/availability-maintenance.ts
