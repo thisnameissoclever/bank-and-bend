@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Alert, AppState, Linking} from 'react-native';
 import * as Location from 'expo-location';
+import Storage from 'expo-sqlite/kv-store';
 import {comparisonMinutes, destination, directMiles, type Origin} from '@bank-and-bend/core/travel';
 import {
   applyRouteBatch,
@@ -10,6 +11,7 @@ import {
 } from '@bank-and-bend/core/route-loader';
 import type {Spot} from '@bank-and-bend/core/model';
 import {createLocationRequest} from './location-request';
+import {clearLastForegroundPosition, saveLastForegroundPosition} from './nearby-notifications';
 
 export function useTravel(spots: Spot[], offline: boolean) {
   const [origin, setOrigin] = useState<Origin | null>(null);
@@ -32,11 +34,19 @@ export function useTravel(spots: Spot[], offline: boolean) {
       const fix = await Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced});
       return {lat: fix.coords.latitude, lng: fix.coords.longitude};
     },
-    denied: () => { setOrigin(null); setSaved({origin: '', routes: {}}); },
+    denied: () => {
+      setOrigin(null);
+      setSaved({origin: '', routes: {}});
+      void clearLastForegroundPosition(Storage);
+    },
     failed: (settings) => settings
       ? Alert.alert('Settings unavailable', 'Open your device settings to allow location access.')
       : Alert.alert('Location unavailable', 'Your current location could not be found.'),
-    success: (point) => { setSaved({origin: JSON.stringify(point), routes: {}}); setOrigin(point); },
+    success: (point) => {
+      setSaved({origin: JSON.stringify(point), routes: {}});
+      setOrigin(point);
+      void saveLastForegroundPosition(Storage, point);
+    },
   });
   const mounted = useRef(false);
   const locate = useCallback(async () => {
@@ -74,6 +84,7 @@ export function useTravel(spots: Spot[], offline: boolean) {
             request.current?.cancel();
             setOrigin(null);
             setSaved({origin: '', routes: {}});
+            void clearLastForegroundPosition(Storage);
           }
           setActive(true);
         });

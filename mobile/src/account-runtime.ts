@@ -5,6 +5,8 @@ import {PROFILE_CACHE_KEY, type createMobileProfileClient, type createMobileWeig
 import {createFirstLaunchSession, type FirstLaunchStore} from './first-launch.ts';
 import {createOnboardingPermissions, type OnboardingPermissionAdapter} from './onboarding-permissions.ts';
 
+export const FAVORITE_IDS_CACHE_KEY = 'favorite-spot-ids-v1';
+
 export type AccountChange = {session: AccountSession | null; operation?: AbortSignal};
 export type AccountRuntimeOptions = {
   store: FirstLaunchStore;
@@ -40,6 +42,7 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
   let cachedProfile: {userId: string; username: string} | null = null;
   let profileGeneration = 0;
   let profileWrites = Promise.resolve();
+  let favoriteIdsWrites = Promise.resolve();
   const listeners = new Set<() => void>();
   const emit = () => listeners.forEach(listener => listener());
   const source = options.createFavoriteClient(options.getSession);
@@ -50,10 +53,25 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
     if (!options.profileStore) return;
     profileWrites = profileWrites.catch(() => {}).then(action).catch(() => {});
   };
+  const persistFavoriteIds = (action: () => Promise<void>) => {
+    if (!options.profileStore) return;
+    favoriteIdsWrites = favoriteIdsWrites.catch(() => {}).then(action).catch(() => {});
+  };
   const storeCachedProfile = (userId: string, username: string) => {
     cachedProfile = {userId, username};
     const serialized = JSON.stringify(cachedProfile);
     persistProfile(() => options.profileStore!.setItem(PROFILE_CACHE_KEY, serialized));
+  };
+  const storeCachedFavoriteIds = (userId: string, journal: Journal) => {
+    const favoriteIds = Object.entries(journal)
+      .filter(([, entry]) => entry.favorite)
+      .map(([spotId]) => spotId)
+      .sort();
+    const serialized = JSON.stringify({userId, favoriteIds});
+    persistFavoriteIds(() => options.profileStore!.setItem(FAVORITE_IDS_CACHE_KEY, serialized));
+  };
+  const clearCachedFavoriteIds = () => {
+    persistFavoriteIds(() => options.profileStore!.removeItem(FAVORITE_IDS_CACHE_KEY));
   };
   const clearCachedProfile = () => {
     profileGeneration++;
@@ -108,6 +126,7 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
         }
         records = next;
         loaded = true;
+        if (identity) storeCachedFavoriteIds(identity.userId, next);
         emit();
         return Object.entries(next).map(([spotId, record]) => ({spotId, favorite: record.favorite, revision: record.revision}));
       })();
@@ -122,6 +141,7 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
       const row = await source.saveFavorite(spotId, value, revision, signal);
       if (!disposed && version === generation && same(identity, options.getSession()) && (!records[spotId] || records[spotId].revision < row.revision)) {
         records = {...records, [spotId]: asRecord(row)};
+        if (identity) storeCachedFavoriteIds(identity.userId, records);
         emit();
       }
       return row;
@@ -181,6 +201,7 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
     if (previous?.userId !== change.session?.userId) {
       records = {};
       loaded = false;
+      clearCachedFavoriteIds();
       reconcileProfileCache(change.session?.userId ?? null);
       options.weightsStore?.reconcileSession(change.session?.userId ?? null);
       options.onClearAccountState?.(change.session?.userId ?? null);
@@ -231,6 +252,7 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
     async signOut() {
       records = {};
       loaded = false;
+      clearCachedFavoriteIds();
       clearCachedProfile();
       options.weightsStore?.clearAccount();
       options.onClearAccountState?.(null);
@@ -243,6 +265,7 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
       if (options.getSession()?.userId === userId || !options.getSession()) {
         records = {};
         loaded = false;
+        clearCachedFavoriteIds();
         clearCachedProfile();
         options.weightsStore?.clearAccount();
         options.onClearAccountState?.(null);

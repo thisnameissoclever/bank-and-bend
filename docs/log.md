@@ -289,3 +289,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: favorite notifications and push delivery
 
 - [[ARCHITECTURE]](ARCHITECTURE.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md), and [[0007-notifications]](adr/0007-notifications.md) document `db/003-notifications.sql`, RFC 8291 Web Push encryption, Expo push registration and silent catalog wakes, daily Pacific-day scheduling (`vercel.json`), availability and research triggers, and baseline handling that prevents backlogs.
+
+## 2026-12-25: on-device nearby notifications and manual refresh
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[0007-notifications]](adr/0007-notifications.md) cover on-device `nearby-last-position-v1` storage, coordinate-free nearby baselines, silent deduplication against `Favorite stocked`, grouped local notifications on wake, and the `Manual only` background refresh mode (`mobile/src/nearby-notifications.ts`, `mobile/src/refresh-policy.ts`).
