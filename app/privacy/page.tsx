@@ -38,7 +38,7 @@ export default function PrivacyPage() {
         )}
         <h2>Sharing and deletion</h2>
         <p>Vercel hosts the site and services, and map providers receive requests for the areas you view. We do not sell your personal information.</p>
-        <p>You can delete your account and saved data anytime in Account &amp; settings (Your account on the website), at <a href="/account/delete">bankandbend.com/<wbr />account/<wbr />delete</a>, or by emailing <a href="mailto:support@bankandbend.com">support@bankandbend.com</a> for deletion requests or privacy questions.</p>
+        <p>You can delete your account and saved data anytime in Account &amp; settings (Your account on the website), at <Link href="/account/delete">bankandbend.com/<wbr />account/<wbr />delete</Link>, or by emailing <a href="mailto:support@bankandbend.com">support@bankandbend.com</a> for deletion requests or privacy questions.</p>
       </main>
     </div>
   );
