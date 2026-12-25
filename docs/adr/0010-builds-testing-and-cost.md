@@ -3,7 +3,7 @@ title: iPhone builds run on hosted machines, in batches
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 verified_at: a8295d0
 ---
 
@@ -19,6 +19,10 @@ No Mac is available to this project, so iPhone builds and iPhone simulators run 
 - **iPhone checks.** Agents check iPhone screens on Expo's cloud simulators, which are billed by session.
 - **Test devices.** The owner tests on an Android phone, an Android tablet, and an iPhone. Layouts account for tablets.
 - **Accounts.** The owner has an Apple Developer membership and a Google Play developer account that is exempt from the closed-test requirement for new personal accounts.
+
+## First iOS Simulator compile
+
+On 2026-12-24, the owner chose to wait for the [account screens](0006-accounts-sign-in-and-onboarding.md) and compile them in the same first iOS Simulator build. Ask the owner for approval before starting that hosted build or any billed session.
 
 ## Consequences
 
