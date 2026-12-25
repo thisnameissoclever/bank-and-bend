@@ -52,7 +52,7 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 
 ## Custom weights
 
-`GET /api/me` returns the account’s effective weights in `preferences.weights`, the default weights in `defaultWeights`, and a `customWeights` flag. The response also includes `preferenceVersion`, the version of the entire preference row. See [[SCORING]](SCORING.md) for how the server handles historical weights.
+`GET /api/me` returns the account's effective weights in `preferences.weights`, the default weights in `defaultWeights`, the default weights revision in `defaultWeightsRevision`, and a `customWeights` flag. The response also includes `preferenceVersion`, the version of the entire preference row. See [[SCORING]](SCORING.md) for how the server handles historical weights.
 
 To change custom weights, send `POST /api/me` with `kind` set to `scoring`. The `command` object must contain the complete `weights` object and the `expectedPreferenceVersion` from the last read. Use a null version only when the read found no row. A null `weights` value clears the custom weights and their format revision. Other preferences survive the reset. The next read uses the default weights.
 
@@ -118,7 +118,9 @@ For mobile sign-in, set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUB
 
 Allow the exact redirect `com.bankandbend.app://auth/callback` in Supabase. Google sign-in returns to that address with a one-time code. The app verifies the callback and exchanges the code using the proof key for that attempt. Apple sign-in uses the native iOS dialog. Password reset opens the website at `/auth/sign-in?mode=reset`. Deploy that route and the account-aware favorites API before distributing a build that uses them.
 
-The app keeps the session in the device’s secure store. It can open the map while the session loads. If the network prevents a refresh, the app checks again when connectivity returns or the app comes back to the foreground. A new sign-in takes precedence over a pending restore.
+The app keeps the session in the device's secure store. It can open the map while the session loads. If the network prevents a refresh, the app checks again when connectivity returns or the app comes back to the foreground. A new sign-in takes precedence over a pending restore.
+
+Signed-in users open **Account & settings** from the Explore header to change their public username (`GET`/`POST /api/account/profile`), edit custom weights (`GET`/`POST /api/me` with `kind: 'scoring'`, one automatic HTTP 409 retry, and conflict recovery), sign out, delete their account (`DELETE /api/account`), or open the privacy policy. The app stores the current account's custom weights and the latest default weights locally for offline launches, clears account weights when switching accounts or signing out, and compares `/api/scoring` revisions against catalog default revisions so signed-out phones pick up changed default weights on refresh. `EXPO_PUBLIC_API_ORIGIN` defaults to `https://bankandbend.com` and accepts only `https://bankandbend.com` or an explicit `http://127.0.0.1:<port>` loopback origin for local tests.
 
 The workspace uses separate lockfiles so the website and React Native can use their own compatible React versions. Install from the repository root with `pnpm install --frozen-lockfile --strict-peer-dependencies`. In deep Windows checkouts, follow that with `pnpm --filter @bank-and-bend/mobile install --frozen-lockfile --strict-peer-dependencies --config.node-linker=hoisted` before building Android. This shortens the paths that Gradle passes to Windows. The phone and tablet use the same Expo project in `mobile`.
 

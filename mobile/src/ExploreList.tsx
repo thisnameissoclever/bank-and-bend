@@ -18,6 +18,8 @@ type HeaderProps = {
   onFilters?: () => void;
   view: 'list' | 'map';
   onViewChange: (v: 'list' | 'map') => void;
+  onAccount?: () => void;
+  signedIn?: boolean;
 };
 export function ExploreHeader({
   offline,
@@ -31,6 +33,8 @@ export function ExploreHeader({
   onFilters,
   view,
   onViewChange,
+  onAccount,
+  signedIn,
 }: HeaderProps) {
   const {headerControlsInline: inline, compactHeader} = useResponsiveLayout();
   return (
@@ -41,12 +45,25 @@ export function ExploreHeader({
             <Logo />
             <Text style={s.brandText}>Bank & Bend</Text>
           </View>
-          {offline && (
-            <View style={s.offline}>
-              <Icon name="offline" />
-              <Text style={s.muted}>Offline</Text>
-            </View>
-          )}
+          <View style={s.brandRowRight}>
+            {offline && (
+              <View style={s.offline}>
+                <Icon name="offline" />
+                <Text style={s.muted}>Offline</Text>
+              </View>
+            )}
+            {onAccount && (
+              <Pressable
+                onPress={onAccount}
+                accessibilityRole="button"
+                accessibilityLabel={signedIn ? 'Account and settings' : 'Sign in'}
+                style={({pressed}) => [s.accountButton, pressed && {opacity: 0.82}]}
+              >
+                <Icon name="user" size={16} color="#e7efb7" />
+                <Text style={s.accountButtonText}>{signedIn ? 'Account' : 'Sign in'}</Text>
+              </Pressable>
+            )}
+          </View>
         </View>
         <View style={[s.titleRow, compactHeader && s.titleRowWide]}>
           <View style={s.sectionTabs}>

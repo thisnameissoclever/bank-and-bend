@@ -1,3 +1,5 @@
+import {resolveMobileApiOrigin} from './api-origin.ts';
+
 export type AccountSession = { userId: string; accessToken: string };
 export type Favorite = { spotId: string; favorite: boolean; revision: number };
 export type FavoriteErrorCode = 'auth' | 'stale-session' | 'conflict' | 'unavailable' | 'invalid-response' | 'timeout' | 'cancelled' | 'request-failed';
@@ -17,8 +19,8 @@ type Options = {
   getSession(): AccountSession | null;
   fetch?: typeof fetch;
   timeoutMs?: number;
+  origin?: string;
 };
-const endpoint = 'https://bankandbend.com/api/me';
 const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
 const validText = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value.trim() === value && !/[\s\x00-\x1f\x7f]/.test(value);
 const validRevision = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
@@ -31,6 +33,7 @@ function readFavorite(spotId: string, value: unknown): Favorite {
 }
 
 export function createAccountFavoritesClient(options: Options) {
+  const endpoint = `${options.origin ?? resolveMobileApiOrigin()}/api/me`;
   const fetcher = options.fetch ?? globalThis.fetch;
   const timeoutMs = options.timeoutMs ?? 10000;
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || timeoutMs > 2147483647) throw new RangeError('Invalid timeout');

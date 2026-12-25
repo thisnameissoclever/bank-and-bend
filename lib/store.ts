@@ -25,6 +25,7 @@ export async function getPersonal(user:string){
   preferenceVersion:p?.updated_at??null,
   customWeights:personalScoring.custom,
   defaultWeights:{...scoring.weights},
+  defaultWeightsRevision:scoring.revision,
   preferences:{
    ...saved,
    filters:saved?normalizeFilters(saved.filters):DEFAULT_FILTERS,

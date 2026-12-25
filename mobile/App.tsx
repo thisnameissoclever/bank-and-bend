@@ -19,6 +19,7 @@ import {useTravel} from './src/use-travel';
 import {FirstLaunchGate} from './src/FirstLaunch';
 import {useMobileAccount, type MobileAccountRuntime} from './src/mobile-account';
 import {type MobileFavoriteController} from './src/account-favorites';
+import {AccountSettingsScreen} from './src/AccountSettingsScreen';
 import {StoreUpdate} from './src/StoreUpdate';
 
 type Cache = Awaited<ReturnType<typeof openCatalog>>;
@@ -34,17 +35,26 @@ const stockingSorts = [{value: 'recent', label: 'Recent'}, ...sorts] as const;
 function Explore({account}: {account: MobileAccountRuntime}) {
   const [state, setState] = useState(initialExploreState);
   const [favorites, setFavorites] = useState(account.getFavorites);
+  const [weightsVersion, setWeightsVersion] = useState(0);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   useEffect(() => {
     const update = () => setFavorites(account.getFavorites());
     update();
     const unsubscribe = account.subscribeFavorites(update);
-    const app = AppState.addEventListener('change', next => { if (next === 'active') void account.refreshFavorites(); });
-    return () => { unsubscribe(); app.remove(); };
+    const unsubscribeWeights = account.subscribeWeights(() => setWeightsVersion((n) => n + 1));
+    const app = AppState.addEventListener('change', next => {
+      if (next === 'active') {
+        void account.refreshFavorites();
+        void account.refreshWeights();
+      }
+    });
+    return () => { unsubscribe(); unsubscribeWeights(); app.remove(); };
   }, [account]);
   const previousUser = useRef(favorites.userId);
   useEffect(() => {
     if (previousUser.current === favorites.userId) return;
     previousUser.current = favorites.userId;
+    if (!favorites.userId) setSettingsOpen(false);
     const clear = (filters: FilterValues) => ({...filters, favorites: false, visited: [], minRating: 0});
     setState(current => ({...current, filters: clear(current.filters)}));
     setDraftFilters(clear);
@@ -127,6 +137,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         cacheRef.current = cache;
         setSnapshot(cache.snapshot);
         void refresh();
+        if (connection !== false) void account.refreshWeights();
       })
       .catch(() => {
         if (alive.current) setError(true);
@@ -145,6 +156,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       else if (next === true) {
         setOffline(false);
         void refresh();
+        void account.refreshWeights();
       }
     });
     const app = AppState.addEventListener('change', (next) => {
@@ -168,7 +180,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       app.remove();
       clearInterval(timer);
     };
-  }, []);
+  }, [account]);
   useEffect(() => {
     if (!preferencesLoaded || !preferencesWritable) return;
     const {query, favorites: _favorites, visited: _visited, minRating: _minRating, ...filters} = state.filters;
@@ -180,33 +192,41 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       });
   }, [state.filters, state.sort, stocking, preferencesLoaded, preferencesWritable]);
   const allSpots = useMemo(() => snapshot?.effectiveSpots ?? [], [snapshot]);
+  const effectiveWeights = useMemo(
+    () => (snapshot ? account.getEffectiveWeights(snapshot.list.weights, snapshot.list.weightsRevision) : null),
+    [account, snapshot, favorites.userId, weightsVersion],
+  );
   const travel = useTravel(allSpots, offline);
   const explore = useMemo(
     () =>
-      snapshot && tab === 'explore'
+      snapshot && effectiveWeights && tab === 'explore'
         ? exploreResults(
             allSpots,
             state.filters,
             state.sort,
-            snapshot.list.weights,
+            effectiveWeights,
             favorites.journal,
             travel.comparison,
           )
         : [],
-    [snapshot, tab, allSpots, state.filters, state.sort, day, travel.comparison, favorites.journal],
+    [snapshot, effectiveWeights, tab, allSpots, state.filters, state.sort, day, travel.comparison, favorites.journal],
   );
   const stocked = useMemo(
     () =>
-      snapshot && tab === 'stocking'
-        ? stockingResults(allSpots, state.filters, stocking, day, snapshot.list.weights, travel.comparison, favorites.journal)
+      snapshot && effectiveWeights && tab === 'stocking'
+        ? stockingResults(allSpots, state.filters, stocking, day, effectiveWeights, travel.comparison, favorites.journal)
         : [],
-    [snapshot, tab, allSpots, state.filters, stocking, day, travel.comparison, favorites.journal],
+    [snapshot, effectiveWeights, tab, allSpots, state.filters, stocking, day, travel.comparison, favorites.journal],
   );
   const results = tab === 'stocking' ? stocked : explore;
   const species = useMemo(() => sheet === 'stocking' ? stockedSpecies(allSpots) : [], [sheet, allSpots]);
   const selected = allSpots.find((spot) => spot.id === selectedId);
   useEffect(() => {
     const listener = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (settingsOpen) {
+        setSettingsOpen(false);
+        return true;
+      }
       if (sheet) {
         setSheet(sheet === 'shared' && tab === 'stocking' ? 'stocking' : null);
         return true;
@@ -218,7 +238,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       return false;
     });
     return () => listener.remove();
-  }, [sheet, tab, selectedId]);
+  }, [settingsOpen, sheet, tab, selectedId]);
   travel.priority.current = [
     ...(selected ? [selected.id] : []),
     ...results.slice(0, 15).map((spot) => spot.id),
@@ -231,13 +251,22 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const sortValue = tab === 'stocking' ? stocking.sort : state.sort;
   const sortIndex = choices.findIndex((item) => item.value === sortValue);
   const view = tab === 'stocking' ? stockingView : state.view;
-  const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, snapshot!.list.weights, travel.comparison, favorites.journal).length;
-  if (!snapshot || !preferencesLoaded)
+  const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, effectiveWeights ?? snapshot!.list.weights, travel.comparison, favorites.journal).length;
+  if (!snapshot || !effectiveWeights || !preferencesLoaded)
     return (
       <View style={{flex: 1, backgroundColor: '#0c1b16', justifyContent: 'center', alignItems: 'center'}}>
         <Text style={{color: '#f1f6f2'}}>{error ? 'Unable to load saved spots.' : 'Loading spots…'}</Text>
       </View>
     );
+  if (settingsOpen && favorites.userId) {
+    return (
+      <AccountSettingsScreen
+        account={account}
+        fallbackDefaults={snapshot.list.weights}
+        onClose={() => setSettingsOpen(false)}
+      />
+    );
+  }
   return (
     <View style={{flex: 1, backgroundColor: '#0c1b16'}}>
       <View style={{flex: 1, display: selected ? 'none' : 'flex'}}>
@@ -266,12 +295,17 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             if (tab === 'stocking') setStockingView(next);
             else setState((current) => ({...current, view: next}));
           }}
+          signedIn={!!favorites.userId}
+          onAccount={() => {
+            if (favorites.userId) setSettingsOpen(true);
+            else void account.accountSession.present('login');
+          }}
         />
         <View style={{flex: 1, display: view === 'map' ? 'flex' : 'none'}}>
           <ExploreMap
             spots={results}
             searchQuery={state.filters.query}
-            weights={snapshot.list.weights}
+            weights={effectiveWeights}
             offline={offline}
             onSpot={onSpot}
             onLocation={travel.locate}
@@ -281,11 +315,11 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         </View>
         <View style={{flex: 1, display: view === 'list' ? 'flex' : 'none'}}>
           {tab === 'stocking' ? <StockingList
-            spots={results} weights={snapshot.list.weights} day={day} options={stocking}
+            spots={results} weights={effectiveWeights} day={day} options={stocking}
             onSpot={onSpot} onHistory={(spot) => onSpot(spot, true)}
             travelLabel={travel.origin ? travel.description : undefined}
           /> : <ExploreList
-            spots={results} weights={snapshot.list.weights} onSpot={onSpot}
+            spots={results} weights={effectiveWeights} onSpot={onSpot}
             travelLabel={travel.origin ? travel.description : undefined}
           />}
         </View>
@@ -299,7 +333,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}
           allSpots={allSpots}
           day={day}
-          weights={snapshot.list.weights}
+          weights={effectiveWeights}
           offline={offline}
           onClose={() => setSelectedId(null)}
           travelLabel={travel.origin ? travel.description(selected) : undefined}
@@ -317,7 +351,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           key={favorites.userId ?? 'guest'}
           filters={tab === 'stocking' ? draftFilters : state.filters}
           spots={allSpots}
-          weights={snapshot.list.weights}
+          weights={effectiveWeights}
           favoritesJournal={favorites.available ? favorites.journal : undefined}
           drive={travel.comparison}
           hasLocation={!!travel.origin}

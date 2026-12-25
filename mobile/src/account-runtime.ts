@@ -1,6 +1,7 @@
-import type {Journal} from '@bank-and-bend/core/model';
+import type {Journal, ScoreWeights} from '@bank-and-bend/core/model';
 import {createAccountFormSession, type AccountCallbacks} from './account-form.ts';
 import {createAccountFavoritesClient, createMobileFavoriteController, type AccountSession, type Favorite, type FavoriteErrorCode, type MobileFavoriteController} from './account-favorites.ts';
+import type {createMobileProfileClient, createMobileWeightsClient, createWeightsStore, WeightSnapshot} from './account-settings-client.ts';
 import {createFirstLaunchSession, type FirstLaunchStore} from './first-launch.ts';
 import {createOnboardingPermissions, type OnboardingPermissionAdapter} from './onboarding-permissions.ts';
 
@@ -15,6 +16,11 @@ export type AccountRuntimeOptions = {
   createFavoriteClient(getSession: () => AccountSession | null): ReturnType<typeof createAccountFavoritesClient>;
   onFirstLaunchError(error: unknown): void;
   onFavoriteError(code: FavoriteErrorCode): void;
+  profileClient?: ReturnType<typeof createMobileProfileClient>;
+  weightsClient?: ReturnType<typeof createMobileWeightsClient>;
+  weightsStore?: ReturnType<typeof createWeightsStore>;
+  signOut?: () => Promise<void>;
+  clearLocalSession?: () => Promise<void>;
 };
 
 // Keep the signal passed to the adapter as the identity of its active operation.
@@ -107,7 +113,9 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
     if (previous?.userId !== change.session?.userId) {
       records = {};
       loaded = false;
+      options.weightsStore?.clearAccount();
       emit();
+      void options.weightsStore?.refresh();
     }
     if (favoriteForm && !previous && change.session && activeOperation && !activeOperation.aborted && change.operation === activeOperation) return;
     if (change.session) void refreshFavorites();
@@ -116,10 +124,51 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
     if (favorite) void favorite.refresh();
   });
   if (observed) void refreshFavorites();
+  const requireProfileClient = () => {
+    if (!options.profileClient) throw new Error('Profile client is not configured');
+    return options.profileClient;
+  };
+  const requireWeightsClient = () => {
+    if (!options.weightsClient) throw new Error('Weights client is not configured');
+    return options.weightsClient;
+  };
   return {
     getFavorites: () => ({journal: records, available: loaded && !!options.getSession(), userId: options.getSession()?.userId ?? null}),
     subscribeFavorites(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     refreshFavorites,
+    getEffectiveWeights: (fallback: ScoreWeights, fallbackRevision = 0) => options.weightsStore?.getEffectiveWeights(fallback, fallbackRevision) ?? fallback,
+    getWeightSnapshot: () => options.weightsStore?.getSnapshot() ?? null,
+    subscribeWeights(listener: () => void) { return options.weightsStore?.subscribe(listener) ?? (() => {}); },
+    refreshWeights: () => options.weightsStore?.refresh() ?? Promise.resolve(),
+    readWeights: () => requireWeightsClient().readWeights(),
+    async saveWeights(initial: WeightSnapshot, weights: ScoreWeights | null) {
+      const userId = options.getSession()?.userId;
+      const result = await requireWeightsClient().saveWeights(initial, weights);
+      if (result.kind === 'saved' && userId && options.getSession()?.userId === userId) {
+        options.weightsStore?.storeAccount(userId, result.snapshot);
+      }
+      return result;
+    },
+    getProfile: () => requireProfileClient().getProfile(),
+    saveProfile: (username: string) => requireProfileClient().saveProfile(username),
+    async signOut() {
+      records = {};
+      loaded = false;
+      options.weightsStore?.clearAccount();
+      emit();
+      await options.signOut?.();
+    },
+    async deleteAccount() {
+      const userId = options.getSession()?.userId;
+      await requireProfileClient().deleteAccount();
+      if (options.getSession()?.userId === userId || !options.getSession()) {
+        records = {};
+        loaded = false;
+        options.weightsStore?.clearAccount();
+        emit();
+        await options.clearLocalSession?.();
+      }
+    },
     firstLaunchSession,
     accountSession,
     selectSpot(spotId: string | null) {

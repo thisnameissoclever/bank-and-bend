@@ -36,6 +36,7 @@ const paths = {
   chevron: 'M7 4l5 6-5 6',
   down: 'M4 7l6 6 6-6',
   offline: 'M2 2l16 16M3 7c3-3 9-4 14 0M6 10c2-2 5-2 7-1M9 14l1 1',
+  user: 'M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 17.5a6.5 6.5 0 0 1 13 0',
 } as const;
 export function Icon({
   name,
