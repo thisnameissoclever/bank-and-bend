@@ -184,7 +184,7 @@ function SpotCommentsInner({
     };
   }, [identityKey]);
   const isSignedIn = viewer.kind === 'account';
-  const writesDisabled = offline;
+  const writesDisabled = offline || Boolean(loadError);
 
   const persistList = useCallback((nextViewer: CommentViewerState, nextComments: CommentItem[]) => {
     if (account.getFavorites().userId !== userId) return;
@@ -480,11 +480,7 @@ function SpotCommentsInner({
       setBody('');
       setPhotos([]);
       setNoticeIsError(false);
-      setNotice(
-        created.moderationStatus === 'held'
-          ? 'Saved and awaiting review before appearing publicly.'
-          : '',
-      );
+      setNotice('');
     } catch (error) {
       if (activeIdentityRef.current !== identityAtStart) return;
       if (error instanceof CommentsClientError && error.code === 'sign-in-required') {
@@ -548,11 +544,7 @@ function SpotCommentsInner({
       });
       setEditingId(null);
       setNoticeIsError(false);
-      setNotice(
-        updated.moderationStatus === 'held'
-          ? 'Changes saved and awaiting review before appearing publicly.'
-          : 'Comment updated.',
-      );
+      setNotice(updated.moderationStatus === 'held' ? '' : 'Comment updated.');
     } catch (error) {
       if (activeIdentityRef.current !== identityAtStart) return;
       if (error instanceof CommentsClientError && error.code === 'terms-required') {
@@ -794,9 +786,15 @@ function SpotCommentsInner({
           ))}
         </View>
 
-        {isSignedIn && visibility === 'public' && displayUsername ? (
+        {isSignedIn && (visibility === 'private' || displayUsername) ? (
           <Text style={cs.postingAs}>
-            Posting as <Text style={cs.postingAsStrong}>{displayUsername}</Text>
+            {visibility === 'private' ? (
+              'Visible only to you'
+            ) : (
+              <>
+                Posting as <Text style={cs.postingAsStrong}>{displayUsername}</Text>
+              </>
+            )}
           </Text>
         ) : null}
 
@@ -888,7 +886,7 @@ function SpotCommentsInner({
         <View style={cs.list}>
           {loadError ? (
             <View style={cs.inlinePanel}>
-              <Text style={cs.errorText}>{`${loadError} Showing saved comments below.`}</Text>
+              <Text style={cs.mutedText}>{`${loadError} Showing saved comments below.`}</Text>
               {!offline && (
                 <Pressable
                   accessibilityRole="button"
