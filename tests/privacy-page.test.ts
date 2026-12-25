@@ -62,3 +62,17 @@ test('privacy page renders approved ad measurement section when enabled', () => 
   assert.match(html, /TikTok/);
   assert.match(html, /ad click ID/);
 });
+
+test('homepage and sign-in screen link directly to /privacy', () => {
+  const finder = readFileSync(resolve(root, 'app/FishingFinder.tsx'), 'utf8');
+  assert.match(finder, /className="header-privacy-link" href="\/privacy">Privacy policy<\/a>/);
+  assert.match(finder, /className="sidebar-footer-links"><a className="sidebar-privacy-link" href="\/privacy">Privacy policy<\/a>/);
+  assert.match(finder, /className="settings-privacy-row"><a className="text-link" href="\/privacy">Bank &amp; Bend privacy policy<\/a><\/p>/);
+  const externalLinks = finder.match(/className="settings-external-links">([\s\S]*?)<\/div>/)?.[1] ?? '';
+  assert.ok(externalLinks.includes('FOSSGIS routing &amp; privacy'));
+  assert.ok(!externalLinks.includes('·'), 'settings-external-links should use flex gap instead of middle dots');
+
+  const signIn = readFileSync(resolve(root, 'app/auth/sign-in/page.tsx'), 'utf8');
+  assert.match(signIn, /className="auth-footer-links"/);
+  assert.match(signIn, /href="\/privacy" className="auth-back">Privacy policy<\/a>/);
+});
