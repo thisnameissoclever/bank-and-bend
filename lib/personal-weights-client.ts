@@ -16,6 +16,7 @@ async function parseWeights(response:Response, account:string):Promise<WeightSna
  if (response.status === 401 || response.status === 412 || (response.ok && response.headers.get('X-Confirmed-Account') !== account)) throw new AccountChanged();
  if (!response.ok) throw new Error('read');
  const data = await response.json();
+ if (!data || typeof data !== 'object') throw new Error('response');
  const valid = (weights: unknown): weights is ScoreWeights => !!weights && typeof weights === 'object' && FIT_KEYS.every(key => Number.isInteger((weights as ScoreWeights)[key]) && (weights as ScoreWeights)[key] >= 0 && (weights as ScoreWeights)[key] <= 100);
  if (!valid(data.preferences?.weights) || !valid(data.defaultWeights) || typeof data.customWeights !== 'boolean' || !(data.preferenceVersion === null || typeof data.preferenceVersion === 'string')) throw new Error('response');
  return {weights:data.preferences.weights, defaults:data.defaultWeights, custom:data.customWeights, version:data.preferenceVersion};

@@ -79,3 +79,17 @@ test('user error never repeats a write',async()=>{
  globalThis.fetch=async(_url,init)=>{if(init?.method==='POST'){posts++;return new Response(null,{status:400});}return read();};
  try{assert.equal((await saveWeights('account-a',base,changed)).kind,'failed');assert.equal(posts,1);}finally{globalThis.fetch=original;}
 });
+test('two consecutive 409 responses stop after one retry and return conflict',async()=>{
+ const original=globalThis.fetch;let posts=0,reads=0;
+ globalThis.fetch=async(_url,init)=>{
+  if(init?.method==='POST'){posts++;return Response.json({error:'conflict'},{status:409});}
+  reads++;
+  return read({...base,version:`v${reads}`});
+ };
+ try{
+  const result=await saveWeights('account-a',base,changed);
+  assert.equal(posts,2);
+  assert.equal(result.kind,'conflict');
+  if(result.kind==='conflict')assert.equal(result.snapshot.version,'v3');
+ }finally{globalThis.fetch=original;}
+});

@@ -262,9 +262,9 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 ## 2026-12-24: custom weights
 
-- [[SCORING]](SCORING.md) describes how personal weights inherit defaults. [[ARCHITECTURE]](ARCHITECTURE.md) covers account reads, saves, resets, and conflicting edits.
+- [[SCORING]](SCORING.md) describes how custom weights inherit default weights. [[ARCHITECTURE]](ARCHITECTURE.md) covers account reads, saves, resets, and conflicting edits.
 - [[lessons-learned]](lessons-learned.md) records how to check old scoring choices after preference cleanup.
-- [[SCORING]](SCORING.md) explains how the website applies account weights. [[lessons-learned]](lessons-learned.md) covers slider spacing and button alignment on the built page.
+- [[SCORING]](SCORING.md) explains how the website applies custom weights. [[lessons-learned]](lessons-learned.md) covers slider spacing and button alignment on the built page.
 
 ## 2026-12-25: store listing copy
 
