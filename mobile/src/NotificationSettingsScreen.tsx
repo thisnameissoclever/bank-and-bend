@@ -451,9 +451,9 @@ const styles = StyleSheet.create({
   indent: {paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: '#294437', gap: 12},
   cardActions: {gap: 10, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#24392f'},
   subGroup: {gap: 8},
-  inlineSetting: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8},
+  inlineSetting: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap'},
   inlineLabel: {fontSize: 13, color: '#a9bfb2'},
-  chipRow: {flexDirection: 'row', gap: 6},
+  chipRow: {flexDirection: 'row', gap: 6, flexWrap: 'wrap'},
   chip: {
     minWidth: 38,
     minHeight: 36,
