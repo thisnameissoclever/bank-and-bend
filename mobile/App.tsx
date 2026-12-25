@@ -19,6 +19,7 @@ import {useTravel} from './src/use-travel';
 import {FirstLaunchGate} from './src/FirstLaunch';
 import {useMobileAccount, type MobileAccountRuntime} from './src/mobile-account';
 import {type MobileFavoriteController} from './src/account-favorites';
+import {StoreUpdate} from './src/StoreUpdate';
 
 type Cache = Awaited<ReturnType<typeof openCatalog>>;
 type Snapshot = Cache['snapshot'];
@@ -340,9 +341,9 @@ export default function App() {
     <SafeAreaProvider>
       <SafeAreaView style={{flex: 1, backgroundColor: '#0c1b16'}}>
         <StatusBar barStyle="light-content" />
-        {account && <FirstLaunchGate session={account.firstLaunchSession} accountSession={account.accountSession}>
+        {account && <StoreUpdate><FirstLaunchGate session={account.firstLaunchSession} accountSession={account.accountSession}>
           <Explore account={account} />
-        </FirstLaunchGate>}
+        </FirstLaunchGate></StoreUpdate>}
       </SafeAreaView>
     </SafeAreaProvider>
   );

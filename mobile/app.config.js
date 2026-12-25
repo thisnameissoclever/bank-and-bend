@@ -1,8 +1,11 @@
+const VERSION = '0.1.0';
+
 export default {
   name: 'Bank & Bend',
   slug: 'bank-and-bend',
   scheme: 'com.bankandbend.app',
-  version: '0.1.0',
+  version: VERSION,
+  runtimeVersion: VERSION,
   platforms: ['android', 'ios'],
   userInterfaceStyle: 'dark',
   icon: './assets/icon.png',
