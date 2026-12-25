@@ -2,14 +2,19 @@
 title: Scoring definitions and settings
 type: reference
 created: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - code: lib/model.ts
+  - code: lib/personal-scoring.ts
+  - code: lib/scoring-settings.ts
   - code: lib/seasonality.ts
   - code: lib/score-definitions.ts
   - code: lib/travel.ts
   - code: lib/corpus.ts
   - code: app/FishingFinder.tsx
+  - code: app/PersonalWeights.tsx
+  - code: lib/effective-personal-weights.ts
+  - code: lib/personal-weights-client.ts
   - code: app/ScoringSettingsPanel.tsx
 verified_at: c5b0006
 ---
@@ -33,7 +38,13 @@ Scores describe the specified bank or shore access under ordinary conditions. A 
 
 ## Independent importance settings
 
-The owner can set each factor from 0 to 100. These are independent importance values. Two factors at 80 have equal influence. For each location, multiply each available score by its importance, add the results, and divide by the sum of those available factors’ importances. A missing score contributes to neither sum. All-zero settings are rejected; if no weighted factor has a rating, overall fit is unknown. Changes immediately update the map, list, ranking, score filters and details. Shared server settings persist across browsers and apply to public corpus exports and research tools. Only the configured, signed-in owner can edit them. Saves use revision checks; a conflicting browser must load the current settings before editing again. Other open pages refresh on focus and every 30 seconds. Personal filters, journals and ratings remain separate.
+Each factor has an independent importance from 0 to 100. Two factors at 80 have equal influence. For each location, multiply each available score by its importance, add the results, and divide by the sum of those available factors’ importances. A missing score contributes to neither sum. Saving a custom set requires at least one positive weight. If no weighted factor has a rating, overall fit is unknown.
+
+Guests, research tools, and `/api/corpus` use the default weights. Only the signed-in administrator can change the default weights. In **Your account**, each person can adjust **Custom weights** or select **Restore default weights** to review the default weights before saving.
+
+The website uses the verified account’s custom weights for overall fit in Explore, Stocking, map markers, and spot details. The same values determine which spots meet an overall fit filter and how they rank. The map checks the account when it opens, regains focus, or reconnects, and every five minutes while visible. Until it confirms custom weights, it uses the default weights. See [[0008-personal-scoring-weights]](adr/0008-personal-scoring-weights.md).
+
+The server keeps each account’s saved custom weights, including explicit zeros. If an older record contains only some factors, the missing factors take their values from the default weights. If this leaves every weight at zero, the account keeps its custom weights and overall fit is unknown. An old record that matches a previous set of default weights follows the current default weights. Resetting custom weights also restores the link to the default weights, including later changes. [[ARCHITECTURE]](ARCHITECTURE.md) describes the account checks and conflict handling.
 
 ## Starting baseline
 

@@ -6,7 +6,9 @@ import { clearDeletedAccountPending, signalAccountDeleted, personalStorage, tabS
 import { safeReturnPath } from '../../../lib/auth/return-path';
 import { clearFavoriteIntentForOwner, confirmFavoritePassword, discardFavoriteIntent, discardPendingFavoriteIntent, enterFavoriteSignIn, favoriteDestination, prepareFavoriteCallback } from '../../../lib/favorite-intent';
 import { clearFavoriteMigration } from '../../../lib/favorites';
+import PersonalWeights from '../../PersonalWeights';
 import './signin.css';
+import './weights.css';
 type View = 'loading' | 'login' | 'signup' | 'reset' | 'check' | 'recovery' | 'saved' | 'account' | 'delete' | 'deleted';
 export default function SignIn() {
     const [view, setView] = useState<View>('loading');
@@ -311,10 +313,10 @@ export default function SignIn() {
 <a className="account-brand" href="/" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>
 <img src="/favicon.svg" alt=""/>Bank <i>&amp;</i> Bend</a>{(view === 'account' || view === 'delete') && <a href="/" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>← Back to map</a>}</header>
 <div className="account-stage">
-<section className="account-view">
+<section className={view === 'account' ? "account-view account-view-settings" : "account-view"}>
 <div className="account-card">
   <div className="account-intro">
-<h1>{title[view]}</h1>{view === 'account' && notice && <p role="status">{notice}</p>}{(view === 'login' || view === 'signup') && <p>Keep favorites and visits in sync across devices.</p>}{view === 'reset' && <p>Enter the email address you use to log in.</p>}{view === 'check' && <p>{notice}</p>}{view === 'delete' && <p>This permanently deletes your account and all its data, including favorites and visits.</p>}</div>
+<h1>{title[view]}</h1>{(view === 'login' || view === 'signup') && <p>Keep favorites and visits in sync across devices.</p>}{view === 'reset' && <p>Enter the email address you use to log in.</p>}{view === 'check' && <p>{notice}</p>}{view === 'delete' && <p>This permanently deletes your account and all its data, including favorites and visits.</p>}</div>
   {(view === 'login' || view === 'signup') && <>
 <div className="account-providers">
 <button disabled={busy} onClick={() => oauth('google')}>
@@ -332,7 +334,7 @@ export default function SignIn() {
 <div className="account-separator">or use email</div>
 </>}
   {view === 'account' && !profileLoaded && <><p className="account-error" role="alert">{message}</p><button disabled={!confirmedUserId} onClick={() => { setMessage(''); if (confirmedUserId) void loadProfile(confirmedUserId).catch(() => setMessage('Could not load your account. Please try again.')); }}>Try again</button></>}
-  {(['login', 'signup', 'reset', 'recovery', 'account'] as View[]).includes(view) && (view !== 'account' || profileLoaded) && <form onSubmit={submit}>
+  {(['login', 'signup', 'reset', 'recovery', 'account'] as View[]).includes(view) && (view !== 'account' || profileLoaded) && <form onSubmit={submit} className={view === 'account' ? "username-form" : undefined}>
    {(view === 'login' || view === 'signup' || view === 'reset') && <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}/>
 </label>}
    {(view === 'login' || view === 'signup' || view === 'recovery') && <label>{view === 'recovery' ? 'New password' : 'Password'}<span className="account-password">
@@ -340,12 +342,13 @@ export default function SignIn() {
 <button type="button" disabled={busy} className="account-text" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? 'Hide' : 'Show'}</button>
 </span>
 </label>}
-   {view === 'account' && <label>Public username<input required maxLength={32} value={username} onChange={e => { setUsername(e.target.value); setMessage(''); setNotice(''); }}/>
-</label>}
+   {view === 'account' && <label htmlFor="account-username">Public username</label>}
+   {view === 'account' && <div className="username-controls"><input id="account-username" required maxLength={32} value={username} onChange={e => { setUsername(e.target.value); setMessage(''); setNotice(''); }}/><button disabled={busy || !username.trim() || username === saved}>Save username</button></div>}
    {view === 'login' && <button type="button" disabled={busy} className="account-text account-forgot" onClick={() => change('reset')}>Forgot password?</button>}
    {view === 'recovery' && message && <button type="button" disabled={busy} className="account-text" onClick={() => change('reset')}>Request a new reset link</button>}
    {message && <p className="account-error" role="alert">{message}</p>}
-   <button className="account-primary" disabled={busy || (view === 'account' && (!username.trim() || username === saved))}>{view === 'login' ? 'Log in' : view === 'signup' ? 'Create account' : view === 'reset' ? 'Send reset link' : view === 'recovery' ? 'Save password' : 'Save username'}</button>
+   {view === 'account' && notice && <p role="status">{notice}</p>}
+   {view !== 'account' && <button className="account-primary" disabled={busy}>{view === 'login' ? 'Log in' : view === 'signup' ? 'Create account' : view === 'reset' ? 'Send reset link' : 'Save password'}</button>}
   </form>}
   {!['login', 'signup', 'reset', 'recovery', 'account'].includes(view) && message && <p className="account-error" role="alert">{message}</p>}
   {(view === 'login' || view === 'signup') && <p className="account-switch">{view === 'login' ? 'New to Bank & Bend?' : 'Already have an account?'} <button disabled={busy} className="account-text" onClick={() => change(view === 'login' ? 'signup' : 'login')}>{view === 'login' ? 'Sign up' : 'Log in'}</button>
@@ -353,6 +356,7 @@ export default function SignIn() {
   {(view === 'reset' || view === 'check') && <button disabled={busy} className="account-text" onClick={() => change('login')}>Back to log in</button>}
   {view === 'saved' && !message && <button disabled={busy} className="account-primary" onClick={() => change('login')}>Log in</button>}
   {view === 'saved' && message && <button disabled={busy} onClick={retryRecoverySignOut}>Sign out</button>}
+  {view === 'account' && confirmedUserId && <PersonalWeights key={confirmedUserId} account={confirmedUserId}/>}
   {view === 'account' && <div className="account-actions">
 <button disabled={busy} onClick={signOut}>Sign out</button>
 <a className="account-text account-delete" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>

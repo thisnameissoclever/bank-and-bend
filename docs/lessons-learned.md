@@ -8,6 +8,14 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Check the controls on the built account page
+
+The account sliders inherited the default-weights editor’s row spacing and stretched across the number fields. The standalone design did not load those rules. Give each editor its own row class. On the built page, check the gap between each slider and its number field, then compare each visible button label’s center with the center of its button. Include the saving, saved, and retry states. A hidden label that reserves width can move the visible label if the two occupy different grid rows.
+
+## Check scoring choices after preference cleanup
+
+The database removes the retired species weight before the account loader checks for historical default weights. Requiring that key prevented a match and made old default weights look like custom weights. Test both historical sets before and after cleanup, plus a one-factor edit that should survive. Also test a partial record that turns off the only factor with a positive default weight. Keep the saved zero even when there is no weight left to calculate a score.
+
 ## Retry a failed signup without refilling the form
 
 The signup test used to type the password again after a failed submission. That masked a form reset that prevented a direct retry. Keep the password masked in the open form until the visitor succeeds or leaves signup. Test a failed submission with the password visible, check that it becomes hidden, and retry without entering it again.

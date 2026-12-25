@@ -160,6 +160,15 @@ test('saved default weights upgrade while custom and revisioned choices remain i
  const {travelFit,fishProspects,quietness,speciesFit,...withoutTravel}=legacy;assert.deepEqual(normalizeSavedWeights({...legacy,scenery:25}),{...withoutTravel,scenery:25});
  assert.deepEqual(normalizeSavedWeights(legacy,WEIGHTS_REVISION),withoutTravel);
  assert.deepEqual(normalizeSavedWeights(undefined),WEIGHTS);
+ const previous={fishProspects:20,seclusion:12,quietness:7,bankQuantity:16,bankQuality:1,accessEase:2,waterManageability:10,scenery:7,evidence:0,seasonalProspects:20,travelFit:3,speciesFit:2};
+ for(const historical of [legacy,previous]){
+  const {speciesFit:retired,...cleaned}=historical;
+  assert.equal(retired,2);
+  assert.deepEqual(normalizeSavedWeights(cleaned,1),WEIGHTS);
+  const active=Object.fromEntries(FIT_KEYS.map(key=>[key,cleaned[key]]));
+  assert.deepEqual(normalizeSavedWeights({...cleaned,scenery:99},1),{...active,scenery:99});
+  assert.deepEqual(normalizeSavedWeights(cleaned,WEIGHTS_REVISION),active);
+ }
 });
 test('usable bank outweighs casting and casting no longer imposes a separate cap',()=>{
  const casting={...sample,scores:{...sample.scores,bankQuality:1}};

@@ -260,6 +260,12 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[lessons-learned]](lessons-learned.md) covers the website compiler’s checks on mobile tests and how to catch long native paths in a fresh checkout.
 
+## 2026-12-24: custom weights
+
+- [[SCORING]](SCORING.md) describes how custom weights inherit default weights. [[ARCHITECTURE]](ARCHITECTURE.md) covers account reads, saves, resets, and conflicting edits.
+- [[lessons-learned]](lessons-learned.md) records how to check old scoring choices after preference cleanup.
+- [[SCORING]](SCORING.md) explains how the website applies custom weights. [[lessons-learned]](lessons-learned.md) covers slider spacing and button alignment on the built page.
+
 ## 2026-12-25: store listing copy
 
 - Added [[store-listing]](store-listing.md) with the Apple App Store and Google Play titles, descriptions, promotional text, and Oregon and Washington city coverage list.

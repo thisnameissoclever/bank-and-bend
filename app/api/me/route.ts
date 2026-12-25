@@ -3,6 +3,7 @@ import {spots} from '../../../lib/corpus';
 import {getDatabase} from '../../../lib/database';
 import {getAccountIdentity} from '../../../lib/auth/server';
 import {saveFavorite} from '../../../lib/favorite-store';
+import {savePersonalScoring} from '../../../lib/personal-scoring';
 const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(req:Request){try{const identity=await getAccountIdentity(req);if(!identity)return response({error:'Sign in to sync your journal and preferences.'},401);return Response.json(await getPersonal(identity.storageId),{headers:{'Cache-Control':'private, no-store','X-Confirmed-Account':identity.authId}});}catch{return response({error:'Sync is unavailable. Your unsaved changes are still on this screen.'},503);}}
 export async function POST(req:Request){
@@ -21,6 +22,10 @@ export async function POST(req:Request){
    const spot=spots.find(s=>s.id===b.spotId);if(!spot)return response({error:'Unknown fishing location.'},400);
    const visited=(await getPersonal(user)).records[spot.id]?.visited??false;
    return response(await getDatabase().withAccountWrite(identity,db=>saveFavorite(db,user,spot.id,b.favorite,visited,b.expectedRevision)));
+  }
+  if(b.kind==='scoring'){
+   const result=await getDatabase().withAccountWrite(identity,db=>savePersonalScoring(db,user,b.command));
+   return 'conflict' in result?response({error:'Preference conflict'},409):response(result);
   }
   if(b.kind==='preferences'){
    if(b.expectedPreferenceVersion!==undefined&&b.expectedPreferenceVersion!==null&&(typeof b.expectedPreferenceVersion!=='string'||b.expectedPreferenceVersion.length===0||b.expectedPreferenceVersion.length>128))return response({error:'Invalid request'},400);
