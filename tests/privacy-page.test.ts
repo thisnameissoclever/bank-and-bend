@@ -44,14 +44,34 @@ test('privacy page hides ad measurement by default and keeps required disclosure
   const PrivacyPage = loadPrivacyPage();
   const html = renderToStaticMarkup(PrivacyPage());
   assert.match(html, /Bank &amp; Bend Privacy Policy/);
-  assert.match(html, /Google sign-in/);
-  assert.match(html, /Location/);
-  assert.match(html, /Sharing and deletion/);
+  assert.match(html, /<h2>Accounts and sign-in<\/h2>/);
+  assert.match(html, /Google, Apple, or an email address and password/);
+  assert.match(html, /<h2>Comments and photos<\/h2>/);
+  assert.match(html, /moderation API/);
+  assert.match(html, /strip camera and GPS metadata/);
+  assert.match(html, /<h2>Location and notifications<\/h2>/);
+  assert.match(html, /FOSSGIS/);
+  assert.match(html, /never enter our database/);
+  assert.match(html, /<h2>Sharing and deletion<\/h2>/);
+  assert.match(html, /href="\/account\/delete"/);
+  assert.match(html, /bankandbend\.com\/account\/delete/);
   assert.match(html, /href="mailto:support@bankandbend\.com"/);
   assert.match(html, /href="\/"/);
   assert.doesNotMatch(html, /Measuring ads/);
-  assert.doesNotMatch(html, /OpenAI/);
+  assert.doesNotMatch(html, /ad click ID/);
   assert.doesNotMatch(html, /TikTok/);
+});
+
+test('eas.json pins all iOS builds to the minimum-cost medium resource class', () => {
+  const eas = JSON.parse(readFileSync(resolve(root, 'mobile/eas.json'), 'utf8')) as {
+    build: Record<string, { ios?: { resourceClass?: string } }>;
+  };
+  const profiles = Object.entries(eas.build);
+  assert.ok(profiles.length >= 3, 'Expected development, preview, and production profiles');
+  for (const [name, profile] of profiles) {
+    assert.equal(profile.ios?.resourceClass, 'medium', `Profile ${name} must use ios.resourceClass "medium"`);
+  }
+  assert.doesNotMatch(JSON.stringify(eas), /"large"/i);
 });
 
 test('privacy page renders approved ad measurement section when enabled', () => {

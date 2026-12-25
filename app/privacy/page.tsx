@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import styles from './privacy.module.css';
 
 export const metadata: Metadata = {
@@ -17,16 +18,18 @@ export default function PrivacyPage() {
             <img className={styles.brandMark} src="/favicon.svg" alt="" width={35} height={35} />
             Bank &amp; Bend
           </span>
-          <a className={styles.home} href="/">← Back to map</a>
+          <Link className={styles.home} href="/">← Back to map</Link>
         </nav>
       </header>
       <main className={styles.main}>
         <h1>Bank &amp; Bend Privacy Policy</h1>
-        <p>You can browse fishing spots without an account. Your browser stores map settings and, if you sign in, a session cookie.</p>
-        <h2>Google sign-in</h2>
-        <p>Google shares your account ID, email address, and basic profile information, such as your name and profile photo. We use this information to sign you in and connect you to your saved data. Supabase handles sign-in and stores your account information, favorites, visits, private comments, and preferences so you can use them across devices.</p>
-        <h2>Location</h2>
-        <p>If you allow location access, we use your position to find nearby spots. Your browser sends your coordinates and fishing destinations to FOSSGIS to estimate drive times. We don’t save your GPS position or movement history in our database.</p>
+        <p>You can browse fishing spots without an account. The website and mobile apps store local map settings and offline spot data on your device and, if you sign in, your session.</p>
+        <h2>Accounts and sign-in</h2>
+        <p>You can sign in with Google, Apple, or an email address and password. Sign-in providers share your account ID, email address, and basic profile details to sign you in. Supabase handles authentication and stores your account, public username, favorites, visits, comments, photos, notification settings, and scoring preferences across devices.</p>
+        <h2>Comments and photos</h2>
+        <p>Signed-in users can save private comments and photos or post public comments and photos under their public username. Guests can post public text comments with a display name. We strip camera and GPS metadata from uploaded photos before storing them. Only public comments and public photos are sent to OpenAI&apos;s moderation API to screen for unsafe content before publication.</p>
+        <h2>Location and notifications</h2>
+        <p>If you allow location access, your device sends your coordinates and fishing destinations to FOSSGIS to estimate drive times. In the mobile apps, your phone keeps its last foreground position on the device only to check nearby notifications. Your GPS position and movement history never enter our database. If you enable notifications, we store your browser or device push token to send the updates you select.</p>
         {showAdMeasurement && (
           <>
             <h2>Measuring ads</h2>
@@ -34,8 +37,8 @@ export default function PrivacyPage() {
           </>
         )}
         <h2>Sharing and deletion</h2>
-        <p>Vercel hosts the site. Map providers receive requests for the areas you view. We don’t sell your personal information.</p>
-        <p>We keep your account data until you delete it or ask us to remove it. For privacy questions or deletion requests, email <a href="mailto:support@bankandbend.com">support@bankandbend.com</a>.</p>
+        <p>Vercel hosts the site and APIs, and map providers receive requests for the areas you view. We do not sell your personal information.</p>
+        <p>You can delete your account and saved data anytime in Account &amp; settings, at <a href="/account/delete">bankandbend.com/account/delete</a>, or by emailing <a href="mailto:support@bankandbend.com">support@bankandbend.com</a>.</p>
       </main>
     </div>
   );
