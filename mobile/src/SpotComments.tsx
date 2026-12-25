@@ -232,31 +232,43 @@ function SpotCommentsInner({
     }
   }, [offline, loadSinglePhoto]);
 
-  const fetchOnline = useCallback(async (seq: number, existingPhotos: Record<string, string>) => {
+  const fetchOnline = useCallback(async (seq: number, existingPhotos: Record<string, string>): Promise<boolean> => {
     const keyAtStart = viewerKey;
     const spotAtStart = spotId;
-    try {
-      const result = await commentsClient.listComments(spotId);
-      if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${keyAtStart}\0${spotAtStart}`) return;
-      if (account.getFavorites().userId !== userId) return;
-      setViewer(result.viewer);
-      setComments(result.comments);
-      setOfflineUncached(false);
-      setLoadError('');
-      await commentsCache.writeSpot(
-        keyAtStart,
-        spotAtStart,
-        {viewer: result.viewer, comments: result.comments},
-        cacheEpochRef.current,
-      );
-      hydratePhotos(result.comments, existingPhotos, keyAtStart, spotAtStart, seq);
-    } catch (error) {
-      if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${keyAtStart}\0${spotAtStart}`) return;
-      if (error instanceof CommentsClientError && error.code === 'stale-session') return;
-      setLoadError(prev => prev || 'Could not load comments. Check your connection and try again.');
-    } finally {
-      if (loadSeqRef.current === seq) setLoading(false);
-    }
+    const attempt = async (retried: boolean): Promise<boolean> => {
+      try {
+        const result = await commentsClient.listComments(spotId);
+        if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${keyAtStart}\0${spotAtStart}`) return false;
+        if (account.getFavorites().userId !== userId) return false;
+        setViewer(result.viewer);
+        setComments(result.comments);
+        setOfflineUncached(false);
+        setLoadError('');
+        await commentsCache.writeSpot(
+          keyAtStart,
+          spotAtStart,
+          {viewer: result.viewer, comments: result.comments},
+          cacheEpochRef.current,
+        );
+        hydratePhotos(result.comments, existingPhotos, keyAtStart, spotAtStart, seq);
+        return true;
+      } catch (error) {
+        if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${keyAtStart}\0${spotAtStart}`) return false;
+        if (error instanceof CommentsClientError && error.code === 'stale-session') {
+          if (account.getFavorites().userId !== userId) return false;
+          if (!retried) return attempt(true);
+        }
+        const msg =
+          error instanceof CommentsClientError && error.message
+            ? error.message
+            : 'Could not load comments. Check your connection and try again.';
+        setLoadError(prev => prev || msg);
+        return false;
+      } finally {
+        if (loadSeqRef.current === seq) setLoading(false);
+      }
+    };
+    return attempt(false);
   }, [account, userId, viewerKey, spotId, commentsClient, commentsCache, hydratePhotos]);
 
   useEffect(() => {
@@ -264,6 +276,9 @@ function SpotCommentsInner({
     const keyAtStart = viewerKey;
     const spotAtStart = spotId;
     let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled && loadSeqRef.current === seq) setLoadError('');
+    });
     void commentsCache.readSpot(keyAtStart, spotAtStart).then(cached => {
       if (cancelled || loadSeqRef.current !== seq) return;
       const cachedPhotos = cached?.photosById ?? {};
@@ -280,6 +295,7 @@ function SpotCommentsInner({
         setLoading(true);
       }
       if (offline) {
+        setLoadError('');
         setLoading(false);
         return;
       }
@@ -287,6 +303,7 @@ function SpotCommentsInner({
     }).catch(() => {
       if (cancelled || loadSeqRef.current !== seq) return;
       if (offline) {
+        setLoadError('');
         setOfflineUncached(true);
         setLoading(false);
         return;
@@ -659,8 +676,15 @@ function SpotCommentsInner({
       if (activeIdentityRef.current !== identityAtStart) return;
       setBlockingId(null);
       const seq = ++loadSeqRef.current;
-      await fetchOnline(seq, photosById);
+      const refreshed = await fetchOnline(seq, photosById);
       if (activeIdentityRef.current !== identityAtStart) return;
+      if (!refreshed) {
+        setComments(prev => {
+          const next = prev.filter(c => !(c.authorKind === 'account' && c.authorName === comment.authorName));
+          persistList(viewer, next);
+          return next;
+        });
+      }
       setNoticeIsError(false);
       setNotice(`Comments from ${comment.authorName} are hidden.`);
     } catch (error) {
@@ -744,15 +768,17 @@ function SpotCommentsInner({
 
           {photos.map(photo => (
             <View key={photo.id} style={cs.thumb}>
-              {photosById[photo.id] ? (
-                <Image
-                  source={{uri: photosById[photo.id]}}
-                  style={cs.thumbImg}
-                  resizeMode="cover"
-                  accessibilityLabel="Attached photo preview"
-                  alt="Attached photo preview"
-                />
-              ) : null}
+              <View style={cs.thumbFrame}>
+                {photosById[photo.id] ? (
+                  <Image
+                    source={{uri: photosById[photo.id]}}
+                    style={cs.thumbImg}
+                    resizeMode="cover"
+                    accessibilityLabel="Attached photo preview"
+                    alt="Attached photo preview"
+                  />
+                ) : null}
+              </View>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Remove attached photo"
@@ -793,7 +819,6 @@ function SpotCommentsInner({
             <View style={cs.footerRow}>
               <Pressable
                 accessibilityRole="button"
-                hitSlop={{top: 10, bottom: 10, left: 8, right: 8}}
                 style={cs.inlineLinkBtn}
                 onPress={() => {
                   setTermsError('');
@@ -809,7 +834,6 @@ function SpotCommentsInner({
           <View style={cs.footerRow}>
             <Pressable
               accessibilityRole="button"
-              hitSlop={{top: 10, bottom: 10, left: 8, right: 8}}
               style={cs.inlineLinkBtn}
               onPress={() => openSignIn('login')}
             >
@@ -817,7 +841,6 @@ function SpotCommentsInner({
             </Pressable>
             <Pressable
               accessibilityRole="button"
-              hitSlop={{top: 10, bottom: 10, left: 8, right: 8}}
               style={cs.inlineLinkBtn}
               onPress={() => {
                 setTermsError('');
@@ -843,7 +866,7 @@ function SpotCommentsInner({
         <Text style={cs.mutedText}>Comments are unavailable offline until loaded once.</Text>
       ) : loadError && comments.length === 0 ? (
         <View style={cs.inlinePanel}>
-          <Text style={cs.errorText}>Could not load comments. Check your connection and try again.</Text>
+          <Text style={cs.errorText}>{loadError}</Text>
           {!offline && (
             <Pressable
               accessibilityRole="button"
@@ -865,7 +888,7 @@ function SpotCommentsInner({
         <View style={cs.list}>
           {loadError ? (
             <View style={cs.inlinePanel}>
-              <Text style={cs.errorText}>Could not refresh comments. Check your connection and try again. Showing saved comments below.</Text>
+              <Text style={cs.errorText}>{`${loadError} Showing saved comments below.`}</Text>
               {!offline && (
                 <Pressable
                   accessibilityRole="button"
@@ -952,15 +975,17 @@ function SpotCommentsInner({
                         </Pressable>
                         {editPhotos.map(photo => (
                           <View key={photo.id} style={cs.thumb}>
-                            {photosById[photo.id] ? (
-                              <Image
-                                source={{uri: photosById[photo.id]}}
-                                style={cs.thumbImg}
-                                resizeMode="cover"
-                                accessibilityLabel="Attached photo preview"
-                                alt="Attached photo preview"
-                              />
-                            ) : null}
+                            <View style={cs.thumbFrame}>
+                              {photosById[photo.id] ? (
+                                <Image
+                                  source={{uri: photosById[photo.id]}}
+                                  style={cs.thumbImg}
+                                  resizeMode="cover"
+                                  accessibilityLabel="Attached photo preview"
+                                  alt="Attached photo preview"
+                                />
+                              ) : null}
+                            </View>
                             <Pressable
                               accessibilityRole="button"
                               accessibilityLabel="Remove attached photo"
@@ -1303,9 +1328,12 @@ function SpotCommentsInner({
             </View>
             <Pressable
               accessibilityRole="link"
-              hitSlop={{top: 10, bottom: 10, left: 8, right: 8}}
               style={cs.contactLink}
-              onPress={() => void Linking.openURL('mailto:support@bankandbend.com')}
+              onPress={() => {
+                void Linking.openURL('mailto:support@bankandbend.com').catch(() => {
+                  Alert.alert('Email unavailable', 'Email support@bankandbend.com from your mail app.');
+                });
+              }}
             >
               <Text style={cs.mutedText}>
                 Report issues or request removal at{' '}

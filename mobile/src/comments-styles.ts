@@ -119,12 +119,16 @@ export const cs = StyleSheet.create({
   thumb: {
     width: 68,
     height: 44,
+    position: 'relative',
+  },
+  thumbFrame: {
+    width: '100%',
+    height: '100%',
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#3c5d4e',
     overflow: 'hidden',
     backgroundColor: '#172720',
-    position: 'relative',
   },
   thumbImg: {
     width: '100%',
@@ -173,10 +177,13 @@ export const cs = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     columnGap: 14,
-    rowGap: 6,
+    rowGap: 0,
+    marginTop: -6,
+    marginBottom: -4,
   },
   inlineLinkBtn: {
-    paddingVertical: 4,
+    minHeight: 44,
+    justifyContent: 'center',
     paddingHorizontal: 4,
   },
   inlineLinkText: {
@@ -367,7 +374,9 @@ export const cs = StyleSheet.create({
     lineHeight: 20,
   },
   contactLink: {
-    paddingVertical: 4,
+    minHeight: 44,
+    justifyContent: 'center',
+    marginVertical: -6,
   },
   dialogActions: {
     flexDirection: 'row',
