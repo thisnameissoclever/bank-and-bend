@@ -55,9 +55,9 @@ function Explore() {
       const cache = cacheRef.current;
       if (!cache) return;
       try {
-        const next = await cache.refresh();
+        await cache.refresh();
         if (!alive.current) return;
-        setSnapshot(next);
+        setSnapshot(cache.snapshot);
         if (epoch !== connectionEpoch) return;
         const failure = cache.lastError;
         if (
@@ -124,7 +124,15 @@ function Explore() {
     const app = AppState.addEventListener('change', (next) => {
       if (next === 'active') {
         setDay(pacificDate());
-        void refresh();
+        const cache = cacheRef.current;
+        if (cache) {
+          setSnapshot(cache.snapshot);
+          void cache.reconcile().then(() => {
+            if (!alive.current) return;
+            setSnapshot(cache.snapshot);
+            void refresh();
+          });
+        }
       }
     });
     const timer = setInterval(() => setDay(pacificDate()), 60000);

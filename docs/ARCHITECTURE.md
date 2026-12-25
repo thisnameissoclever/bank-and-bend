@@ -23,6 +23,7 @@ sources:
   - code: lib/package.json
   - code: lib/catalog.ts
   - code: app/api/catalog
+  - code: mobile/index.ts
   - code: mobile/src
   - code: mobile/plugins
   - code: scripts/build-mobile-seed.ts
@@ -55,6 +56,12 @@ For local development, `node --experimental-strip-types scripts/build-mobile-see
 The server reads the current access records and their audit revision in one SQL statement. The mobile catalog uses the count of committed rows in the append-only availability audit. Two transactions can commit in the opposite order from their assigned IDs. Counting the rows advances the revision on either commit. The website and research export keep the highest audit ID as their revision.
 
 When both local copies are valid, the app uses the one with the newer availability revision. The research date breaks ties, followed by the default weights revision. If all three match, the app keeps the saved copy. Content tags can distinguish same-day edits but cannot establish their order, so the next successful refresh resolves those ties. This lets a new app release bring a closure to a phone that has no signal. A download with an older availability revision cannot replace the current copy. At the same availability revision, the server can restore earlier research or default weights to correct a bad release.
+
+The mobile entry point loads the background catalog task definition. On foreground launch, the app restores its schedule when the platform allows it, with a default minimum interval of 360 minutes (six hours). Android and iOS decide when the task runs. Registration runs separately from opening the local catalog. [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md)
+
+Within one JavaScript runtime, foreground and background calls use the same catalog opener and join any refresh already in progress. When separate runtimes refresh, each SQLite write checks that the stored snapshot still matches the one it read, or that the row is still absent on a first save. If the row has changed, the cache validates the competing snapshot before adopting it. A 304 response with a clean cache and no competing write leaves the stored snapshot untouched.
+
+When the app returns to the foreground, it shows the in-memory catalog immediately and checks SQLite for changes before requesting an update. It also checks SQLite after a failed request so a background download remains usable offline. Local reads and writes run in order while network requests can continue independently. If a competing update and the response have different availability revisions, the higher revision wins. If the revisions match and the content tags differ, the app checks the server once more with the competing copy’s tag. Both requests share the original time limit.
 
 ## Mobile development
 

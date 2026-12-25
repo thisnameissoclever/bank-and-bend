@@ -26,6 +26,7 @@ export default {
   },
   plugins: [
     './plugins/with-catalog-inputs.cjs',
+    'expo-background-task',
     ['expo-build-properties', {
       android: {
         // Android Room creates this database implementation through reflection.
