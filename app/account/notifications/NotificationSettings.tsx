@@ -190,6 +190,7 @@ export default function NotificationSettings() {
       const reg = await navigator.serviceWorker.register('/sw.js');
       const existing = await reg.pushManager.getSubscription();
       if (pushState === 'on') {
+        let serverDeleteFailed = false;
         if (existing) {
           const endpoint = existing.endpoint;
           const res = await fetch('/api/notifications/subscriptions', {
@@ -204,10 +205,12 @@ export default function NotificationSettings() {
             window.location.replace('/auth/sign-in');
             return;
           }
+          if (!res.ok && res.status !== 404) serverDeleteFailed = true;
           await existing.unsubscribe();
         }
         setPushState('off');
-        setPushNotice('Browser notifications turned off.');
+        if (serverDeleteFailed) setPushError('Could not update browser notifications. Please try again.');
+        else setPushNotice('Browser notifications turned off.');
         return;
       }
 
@@ -304,7 +307,7 @@ export default function NotificationSettings() {
     checking: 'Checking this browser',
     unsupported: 'This browser cannot receive notifications',
     'ios-home-screen': 'Add Bank & Bend to your Home Screen to enable notifications on iPhone',
-    denied: 'Blocked in browser settings',
+    denied: 'Blocked in browser settings. Allow notifications for this site in your browser settings, then reload.',
     off: 'Turned off for this browser',
     on: 'Turned on for this browser',
     unavailable: 'Not available right now',
@@ -363,22 +366,20 @@ export default function NotificationSettings() {
         {phase === 'ready' && (
           <>
             <section className="notify-card">
-              <div className="notify-status-row">
-                <div>
+              <div className="notify-toggle-row">
+                <div className="notify-row-text">
                   <div className="notify-status-title">Browser notifications</div>
                   <div className="notify-status-sub">{pushSummary[pushState]}</div>
                 </div>
                 {(pushState === 'on' || pushState === 'off') && (
-                  <button
-                    type="button"
-                    className="notify-btn-secondary"
+                  <SwitchControl
+                    checked={pushState === 'on'}
                     disabled={pushBusy}
-                    onClick={() => {
+                    label="Browser notifications"
+                    onToggle={() => {
                       void toggleBrowserPush();
                     }}
-                  >
-                    {pushBusy ? 'Updating…' : pushState === 'on' ? 'Disable' : 'Enable'}
-                  </button>
+                  />
                 )}
               </div>
               {pushError && (
@@ -414,13 +415,13 @@ export default function NotificationSettings() {
                 <div className="notify-indent">
                   <div className="notify-toggle-row">
                     <div className="notify-row-text">
-                      <span className="notify-row-label">Favorite stocked</span>
+                      <span className="notify-row-label">Stocked</span>
                       <span className="notify-row-desc">Confirmed fish deliveries</span>
                     </div>
                     <SwitchControl
                       checked={draft.stocked}
                       disabled={saveBusy}
-                      label="Favorite stocked"
+                      label="Stocked"
                       onToggle={() => {
                         setSaveNotice('');
                         setDraft((current) => ({...current, stocked: !current.stocked}));
@@ -428,19 +429,30 @@ export default function NotificationSettings() {
                     />
                   </div>
 
-                  <div className="notify-toggle-row notify-toggle-row-wrap">
-                    <div className="notify-row-text">
-                      <span className="notify-row-label">Current-season prospects</span>
-                      <span className="notify-row-desc">
-                        {draft.prospects ? 'At or above minimum score' : 'Off for favorite spots'}
-                      </span>
+                  <div className="notify-subgroup">
+                    <div className="notify-toggle-row">
+                      <div className="notify-row-text">
+                        <span className="notify-row-label">Current-season prospects</span>
+                        <span className="notify-row-desc">At or above minimum score</span>
+                      </div>
+                      <SwitchControl
+                        checked={draft.prospects}
+                        disabled={saveBusy}
+                        label="Current-season prospects"
+                        onToggle={() => {
+                          setSaveNotice('');
+                          setDraft((current) => ({...current, prospects: !current.prospects}));
+                        }}
+                      />
                     </div>
-                    <div className="notify-prospects-controls">
-                      {draft.prospects && (
+                    {draft.prospects && (
+                      <div className="notify-inline-setting">
+                        <label htmlFor="favorite-prospects-threshold" className="notify-inline-label">
+                          Minimum score
+                        </label>
                         <select
                           id="favorite-prospects-threshold"
                           className="notify-select"
-                          aria-label="Minimum score"
                           disabled={saveBusy}
                           value={draft.prospectsThreshold}
                           onChange={(event) => {
@@ -456,28 +468,19 @@ export default function NotificationSettings() {
                           <option value={9}>9 / 10</option>
                           <option value={10}>10 / 10</option>
                         </select>
-                      )}
-                      <SwitchControl
-                        checked={draft.prospects}
-                        disabled={saveBusy}
-                        label="Current-season prospects"
-                        onToggle={() => {
-                          setSaveNotice('');
-                          setDraft((current) => ({...current, prospects: !current.prospects}));
-                        }}
-                      />
-                    </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="notify-toggle-row">
                     <div className="notify-row-text">
-                      <span className="notify-row-label">Favorite reopens</span>
+                      <span className="notify-row-label">Reopens</span>
                       <span className="notify-row-desc">Spot changes from closed to open</span>
                     </div>
                     <SwitchControl
                       checked={draft.reopened}
                       disabled={saveBusy}
-                      label="Favorite reopens"
+                      label="Reopens"
                       onToggle={() => {
                         setSaveNotice('');
                         setDraft((current) => ({...current, reopened: !current.reopened}));
@@ -487,13 +490,13 @@ export default function NotificationSettings() {
 
                   <div className="notify-toggle-row">
                     <div className="notify-row-text">
-                      <span className="notify-row-label">Favorite water-quality advisory</span>
+                      <span className="notify-row-label">Water-quality advisory</span>
                       <span className="notify-row-desc">New caution or health advisory</span>
                     </div>
                     <SwitchControl
                       checked={draft.advisory}
                       disabled={saveBusy}
-                      label="Favorite water-quality advisory"
+                      label="Water-quality advisory"
                       onToggle={() => {
                         setSaveNotice('');
                         setDraft((current) => ({...current, advisory: !current.advisory}));
@@ -522,7 +525,7 @@ export default function NotificationSettings() {
                     void saveSettings();
                   }}
                 >
-                  {saveBusy ? 'Saving…' : 'Save favorite settings'}
+                  {saveBusy ? 'Saving…' : 'Save changes'}
                 </button>
               </div>
             </section>

@@ -806,6 +806,67 @@ test('notification job lease prevents overlapping runs, preserves catch-and-rele
     }));
     const tokenRow = await pg.query<{user_id: string | null}>('SELECT user_id FROM push_subscriptions WHERE endpoint = $1', [token]);
     assert.equal(tokenRow.rows[0].user_id, USER_A);
+
+    // Stale run whose lease expired while waiting on sendWeb must not overwrite Run B's state or user baselines.
+    const spotsC = spotsAfter.map((s, idx) =>
+      idx === 0
+        ? {
+            ...s,
+            stocking: {
+              ...s.stocking!,
+              events: [
+                {
+                  date: '2026-03-04',
+                  species: 'rainbow trout',
+                  quantity: 500,
+                  size: 'catchable',
+                  status: 'confirmed' as const,
+                  sourceIds: [],
+                  deliveryId: 'stale-run-delivery-1',
+                },
+              ],
+            },
+          }
+        : s,
+    );
+    const stateBeforeStale = await pg.query<{run_version: string; spots_json: string}>("SELECT run_version, spots_json FROM notification_run_state WHERE id = 'singleton'");
+    let releaseRunA!: () => void;
+    let enteredRunA!: () => void;
+    const runAEntered = new Promise<void>((resolve) => { enteredRunA = resolve; });
+    const runAGate = new Promise<void>((resolve) => { releaseRunA = resolve; });
+    const runAPromise = runNotificationJob({
+      db,
+      effectiveSpots: spotsC,
+      defaultWeights: WEIGHTS,
+      day: '2026-03-04',
+      sendWeb: async () => {
+        enteredRunA();
+        await runAGate;
+        return {status: 'sent', httpStatus: 201};
+      },
+    });
+    await runAEntered;
+    await pg.query("UPDATE notification_job_lock SET locked_until = now() - interval '1 minute' WHERE id = 'singleton'");
+    const runB = await runNotificationJob({
+      db,
+      effectiveSpots: spotsAfter,
+      defaultWeights: WEIGHTS,
+      day: '2026-03-05',
+      sendWeb,
+    });
+    assert.equal(runB.status, 'completed');
+    const stateAfterB = await pg.query<{run_version: string; pacific_day: string}>("SELECT run_version, pacific_day FROM notification_run_state WHERE id = 'singleton'");
+    const userAAfterB = await pg.query<{baseline_json: string}>('SELECT baseline_json FROM notification_settings WHERE user_id = $1', [USER_A]);
+    assert.equal(Number(stateAfterB.rows[0].run_version), Number(stateBeforeStale.rows[0].run_version) + 1);
+    assert.equal(stateAfterB.rows[0].pacific_day, '2026-03-05');
+
+    releaseRunA();
+    const runA = await runAPromise;
+    assert.equal(runA.status, 'busy');
+    const stateAfterA = await pg.query<{run_version: string; pacific_day: string}>("SELECT run_version, pacific_day FROM notification_run_state WHERE id = 'singleton'");
+    const userAAfterA = await pg.query<{baseline_json: string}>('SELECT baseline_json FROM notification_settings WHERE user_id = $1', [USER_A]);
+    assert.deepEqual(stateAfterA.rows[0], stateAfterB.rows[0]);
+    assert.equal(userAAfterA.rows[0].baseline_json, userAAfterB.rows[0].baseline_json);
   } finally {
     await pg.close();
   }

@@ -21,6 +21,7 @@
 
 .notify-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -158,6 +159,8 @@
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
+  opacity: 1;
+  transition: none;
 }
 
 .notify-btn-primary:hover:not(:disabled) {
@@ -169,6 +172,8 @@
   border: 1px solid #385245;
   color: #9bb1a5;
   cursor: default;
+  opacity: 1;
+  transition: none;
 }
 
 .notify-toggle-row {
@@ -248,11 +253,22 @@
   gap: 14px;
 }
 
-.notify-prospects-controls {
+.notify-subgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notify-inline-setting {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notify-inline-label {
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .notify-select {
@@ -331,10 +347,5 @@
 
   .notify-main h1 {
     font-size: 24px;
-  }
-
-  .notify-toggle-row-wrap {
-    flex-wrap: wrap;
-    row-gap: 10px;
   }
 }

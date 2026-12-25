@@ -60,7 +60,11 @@ self.addEventListener('notificationclick', (event) => {
     self.clients.matchAll({type: 'window', includeUncontrolled: true}).then((windowClients) => {
       for (const client of windowClients) {
         if (client.url.startsWith(self.location.origin) && 'focus' in client) {
-          void client.navigate(targetUrl);
+          if (typeof client.navigate === 'function') {
+            return Promise.resolve(client.navigate(targetUrl))
+              .catch(() => {})
+              .then(() => client.focus());
+          }
           return client.focus();
         }
       }

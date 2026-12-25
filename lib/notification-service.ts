@@ -701,7 +701,7 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
   }
 
   try {
-    return await executeLockedNotificationJob(deps, day);
+    return await executeLockedNotificationJob(deps, day, lockToken);
   } finally {
     await deps.db
       .prepare("DELETE FROM notification_job_lock WHERE id = 'singleton' AND lock_token = $1")
@@ -714,6 +714,7 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
 async function executeLockedNotificationJob(
   deps: RunNotificationJobDeps,
   day: string,
+  lockToken: string,
 ): Promise<NotificationJobResult> {
   const projected = projectSpotsForNotifications(deps.effectiveSpots);
   const currentSpotsJson = JSON.stringify(projected);
@@ -755,11 +756,22 @@ async function executeLockedNotificationJob(
     const statements = [
       deps.db
         .prepare(`
-          INSERT INTO notification_run_state (id, pacific_day, run_version, spots_json, seen_json, updated_at)
-          VALUES ('singleton', $1, 1, $2, $3, now())
+          UPDATE notification_job_lock
+          SET locked_until = now() + interval '1 minute'
+          WHERE id = 'singleton' AND lock_token = $1 AND locked_until >= now()
+        `)
+        .bind(lockToken),
+      deps.db
+        .prepare(`
+          INSERT INTO notification_run_state (id, pacific_day, run_version, last_lock_token, spots_json, seen_json, updated_at)
+          SELECT 'singleton', $1, 1, $4, $2, $3, now()
+          WHERE EXISTS (
+            SELECT 1 FROM notification_job_lock
+            WHERE id = 'singleton' AND lock_token = $4 AND locked_until >= now()
+          )
           ON CONFLICT (id) DO NOTHING
         `)
-        .bind(day, currentSpotsJson, JSON.stringify(seen)),
+        .bind(day, currentSpotsJson, JSON.stringify(seen), lockToken),
     ];
     for (const userId of candidateUsers) {
       const records = await deps.db
@@ -772,19 +784,23 @@ async function executeLockedNotificationJob(
         favoriteIds: favoriteIdsFromRows(records.results),
         settings,
       };
-      // Only create or update rows for accounts that still exist, avoiding resurrection after deletion.
+      // Only create or update rows when this run won the singleton state write and the account still exists.
       statements.push(
         deps.db
           .prepare(`
             INSERT INTO notification_settings (user_id, enabled, stocked, prospects, reopened, advisory, prospects_threshold, baseline_json, updated_at)
             SELECT $1, $2, $3, $4, $5, $6, $7, $8, now()
             WHERE EXISTS (
+              SELECT 1 FROM notification_run_state
+              WHERE id = 'singleton' AND last_lock_token = $9
+            )
+            AND EXISTS (
               SELECT 1 FROM auth.users u
               LEFT JOIN account_links l ON l.auth_user_id = u.id::text
               WHERE COALESCE(l.legacy_user_id, u.id::text) = $1
             )
             ON CONFLICT (user_id) DO UPDATE SET
-              baseline_json = EXCLUDED.baseline_json,
+              baseline_json = COALESCE(notification_settings.baseline_json, EXCLUDED.baseline_json),
               updated_at = now()
           `)
           .bind(
@@ -796,10 +812,24 @@ async function executeLockedNotificationJob(
             settings.advisory,
             settings.prospectsThreshold,
             JSON.stringify(baseline),
+            lockToken,
           ),
       );
     }
-    await deps.db.batch(statements);
+    const initResults = await deps.db.batch(statements);
+    if ((initResults[1]?.meta.changes ?? 0) === 0) {
+      return {
+        status: 'busy',
+        day,
+        catalogChanged: false,
+        sentUsers: 0,
+        sentWeb: 0,
+        sentExpo: 0,
+        wokenExpo: 0,
+        prunedSubscriptions: 0,
+        messages: [],
+      };
+    }
     return {
       status: 'initialized',
       day,
@@ -999,18 +1029,38 @@ async function executeLockedNotificationJob(
   const statements = [
     deps.db
       .prepare(`
-        UPDATE notification_run_state
-        SET pacific_day = $1, run_version = run_version + 1, spots_json = $2, seen_json = $3, updated_at = now()
-        WHERE id = 'singleton' AND run_version = $4
+        UPDATE notification_job_lock
+        SET locked_until = now() + interval '1 minute'
+        WHERE id = 'singleton' AND lock_token = $1 AND locked_until >= now()
       `)
-      .bind(day, currentSpotsJson, JSON.stringify(nextSeen), prevVersion),
+      .bind(lockToken),
+    deps.db
+      .prepare(`
+        UPDATE notification_run_state
+        SET pacific_day = $1, run_version = run_version + 1, last_lock_token = $5, spots_json = $2, seen_json = $3, updated_at = now()
+        WHERE id = 'singleton'
+          AND run_version = $4
+          AND EXISTS (
+            SELECT 1 FROM notification_job_lock
+            WHERE id = 'singleton' AND lock_token = $5 AND locked_until >= now()
+          )
+      `)
+      .bind(day, currentSpotsJson, JSON.stringify(nextSeen), prevVersion, lockToken),
   ];
   for (const update of baselineUpdates) {
     if (update.hadRow) {
       statements.push(
         deps.db
-          .prepare('UPDATE notification_settings SET baseline_json = $2, updated_at = now() WHERE user_id = $1')
-          .bind(update.userId, JSON.stringify(update.baseline)),
+          .prepare(`
+            UPDATE notification_settings
+            SET baseline_json = $2, updated_at = now()
+            WHERE user_id = $1
+              AND EXISTS (
+                SELECT 1 FROM notification_run_state
+                WHERE id = 'singleton' AND last_lock_token = $3
+              )
+          `)
+          .bind(update.userId, JSON.stringify(update.baseline), lockToken),
       );
     } else {
       statements.push(
@@ -1019,6 +1069,10 @@ async function executeLockedNotificationJob(
             INSERT INTO notification_settings (user_id, enabled, stocked, prospects, reopened, advisory, prospects_threshold, baseline_json, updated_at)
             SELECT $1, $2, $3, $4, $5, $6, $7, $8, now()
             WHERE EXISTS (
+              SELECT 1 FROM notification_run_state
+              WHERE id = 'singleton' AND last_lock_token = $9
+            )
+            AND EXISTS (
               SELECT 1 FROM auth.users u
               LEFT JOIN account_links l ON l.auth_user_id = u.id::text
               WHERE COALESCE(l.legacy_user_id, u.id::text) = $1
@@ -1034,14 +1088,39 @@ async function executeLockedNotificationJob(
             update.settings.advisory,
             update.settings.prospectsThreshold,
             JSON.stringify(update.baseline),
+            lockToken,
           ),
       );
     }
   }
   for (const endpoint of goneEndpoints) {
-    statements.push(deps.db.prepare('DELETE FROM push_subscriptions WHERE endpoint = $1').bind(endpoint));
+    statements.push(
+      deps.db
+        .prepare(`
+          DELETE FROM push_subscriptions
+          WHERE endpoint = $1
+            AND EXISTS (
+              SELECT 1 FROM notification_run_state
+              WHERE id = 'singleton' AND last_lock_token = $2
+            )
+        `)
+        .bind(endpoint, lockToken),
+    );
   }
-  await deps.db.batch(statements);
+  const batchResults = await deps.db.batch(statements);
+  if ((batchResults[1]?.meta.changes ?? 0) === 0) {
+    return {
+      status: 'busy',
+      day,
+      catalogChanged: false,
+      sentUsers: 0,
+      sentWeb: 0,
+      sentExpo: 0,
+      wokenExpo: 0,
+      prunedSubscriptions: 0,
+      messages: [],
+    };
+  }
 
   return {
     status: 'completed',

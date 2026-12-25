@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS notification_run_state (
  id text PRIMARY KEY CHECK (id = 'singleton'),
  pacific_day text NOT NULL CHECK (pacific_day ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'),
  run_version bigint NOT NULL DEFAULT 1,
+ last_lock_token text NOT NULL DEFAULT '',
  spots_json text NOT NULL,
  seen_json text NOT NULL,
  updated_at timestamptz NOT NULL DEFAULT now()

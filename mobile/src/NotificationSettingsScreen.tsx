@@ -108,7 +108,7 @@ function NotificationSettingsInner({
 
   useEffect(() => {
     let active = true;
-    let networkSettled = false;
+    let networkLoaded = false;
     void Notifications.getPermissionsAsync()
       .then((perm) => {
         if (!active) return;
@@ -123,21 +123,20 @@ function NotificationSettingsInner({
     if (!userId) return () => { active = false; };
 
     void account.notificationsClient.readCachedSettings(userId).then((cached) => {
-      if (!active || networkSettled || editedRef.current || !cached) return;
+      if (!active || networkLoaded || editedRef.current || !cached) return;
       setSaved(cached);
       setDraft(cached);
     });
     void account.notificationsClient
       .getSettings()
       .then((fresh) => {
-        networkSettled = true;
+        networkLoaded = true;
         if (!active) return;
         setSaved(fresh);
         if (!editedRef.current) setDraft(fresh);
         setError('');
       })
       .catch(() => {
-        networkSettled = true;
         if (active) setError('Offline or unavailable. Showing saved notification settings.');
       })
       .finally(() => {
@@ -272,11 +271,11 @@ function NotificationSettingsInner({
                 <View style={styles.indent}>
                   <View style={styles.toggleRow}>
                     <View style={styles.rowText}>
-                      <Text style={styles.rowLabel}>Favorite stocked</Text>
+                      <Text style={styles.rowLabel}>Stocked</Text>
                       <Text style={styles.rowDesc}>Confirmed fish deliveries</Text>
                     </View>
                     <Switch
-                      accessibilityLabel="Favorite stocked"
+                      accessibilityLabel="Stocked"
                       value={draft.stocked}
                       disabled={loading || saving}
                       trackColor={{false: '#263c32', true: '#e7efb7'}}
@@ -293,9 +292,7 @@ function NotificationSettingsInner({
                     <View style={styles.toggleRow}>
                       <View style={styles.rowText}>
                         <Text style={styles.rowLabel}>Current-season prospects</Text>
-                        <Text style={styles.rowDesc}>
-                          {draft.prospects ? 'At or above minimum score' : 'Off for favorite spots'}
-                        </Text>
+                        <Text style={styles.rowDesc}>At or above minimum score</Text>
                       </View>
                       <Switch
                         accessibilityLabel="Current-season prospects"
@@ -344,11 +341,11 @@ function NotificationSettingsInner({
 
                   <View style={styles.toggleRow}>
                     <View style={styles.rowText}>
-                      <Text style={styles.rowLabel}>Favorite reopens</Text>
+                      <Text style={styles.rowLabel}>Reopens</Text>
                       <Text style={styles.rowDesc}>Spot changes from closed to open</Text>
                     </View>
                     <Switch
-                      accessibilityLabel="Favorite reopens"
+                      accessibilityLabel="Reopens"
                       value={draft.reopened}
                       disabled={loading || saving}
                       trackColor={{false: '#263c32', true: '#e7efb7'}}
@@ -363,11 +360,11 @@ function NotificationSettingsInner({
 
                   <View style={styles.toggleRow}>
                     <View style={styles.rowText}>
-                      <Text style={styles.rowLabel}>Favorite water-quality advisory</Text>
+                      <Text style={styles.rowLabel}>Water-quality advisory</Text>
                       <Text style={styles.rowDesc}>New caution or health advisory</Text>
                     </View>
                     <Switch
-                      accessibilityLabel="Favorite water-quality advisory"
+                      accessibilityLabel="Water-quality advisory"
                       value={draft.advisory}
                       disabled={loading || saving}
                       trackColor={{false: '#263c32', true: '#e7efb7'}}
@@ -396,7 +393,7 @@ function NotificationSettingsInner({
                   ]}
                 >
                   <Text style={[styles.btnPrimaryText, (!dirty || saving) && styles.btnPrimaryDisabledText]}>
-                    {saving ? 'Saving…' : 'Save favorite settings'}
+                    {saving ? 'Saving…' : 'Save changes'}
                   </Text>
                 </Pressable>
               </View>
