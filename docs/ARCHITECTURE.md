@@ -31,6 +31,7 @@ sources:
   - code: app/api/account
   - code: lib/account-profile.ts
   - code: lib/account-deletion.ts
+  - code: lib/browser-push-cleanup.ts
   - code: lib/preferences.ts
   - code: lib/personal-scoring.ts
   - code: lib/preference-storage.ts
