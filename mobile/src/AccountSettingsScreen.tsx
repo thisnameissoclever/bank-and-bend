@@ -477,7 +477,7 @@ export function AccountSettingsScreen({
             onPress={() => setNotificationsOpen(true)}
             style={({pressed}) => [styles.card, styles.navCardRow, pressed && styles.pressed]}
           >
-            <Text style={styles.cardTitle}>Notification settings</Text>
+            <Text style={[styles.cardTitle, {flex: 1}]}>Notification settings</Text>
             <Text style={styles.navChevron} accessibilityElementsHidden importantForAccessibility="no">›</Text>
           </Pressable>
 

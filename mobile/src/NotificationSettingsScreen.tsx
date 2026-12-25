@@ -51,7 +51,7 @@ function ToggleSwitch({
       accessibilityState={{checked: value, disabled}}
       accessibilityLabel={label}
       disabled={disabled}
-      hitSlop={8}
+      hitSlop={{top: 11, bottom: 11, left: 8, right: 8}}
       onPress={() => onValueChange(!value)}
       style={[styles.switchTrack, value && styles.switchTrackOn, disabled && styles.switchDisabled]}
     >
