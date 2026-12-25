@@ -145,6 +145,7 @@ function NotificationSettingsInner({
   onClose: () => void;
 }) {
   const [permission, setPermission] = useState<'checking' | 'granted' | 'denied' | 'settings'>('checking');
+  const [permissionError, setPermissionError] = useState('');
   const [hasPosition, setHasPosition] = useState<boolean | null>(null);
   const [locating, setLocating] = useState(false);
 
@@ -311,6 +312,7 @@ function NotificationSettingsInner({
   }, [account, refreshPermissions, userId]);
 
   const handleEnableNotifications = async () => {
+    setPermissionError('');
     setFavError('');
     setNearbyError('');
     try {
@@ -342,7 +344,7 @@ function NotificationSettingsInner({
       }
       return outcome;
     } catch {
-      setNearbyError('Could not update notification permission.');
+      setPermissionError('Could not update notification permission.');
       return 'denied' as const;
     }
   };
@@ -439,14 +441,9 @@ function NotificationSettingsInner({
         if (!currentPerm.granted) {
           const outcome = await handleEnableNotifications();
           if (outcome !== 'granted') {
-            setDraftFav((current) => ({
-              ...current,
-              enabled: current.enabled && savedFav.enabled,
-              stocked: current.stocked && savedFav.stocked,
-              prospects: current.prospects && savedFav.prospects,
-              reopened: current.reopened && savedFav.reopened,
-              advisory: current.advisory && savedFav.advisory,
-            }));
+            favEditedRef.current = false;
+            setDraftFav(savedFav);
+            setFavError('Allow notifications to enable favorite spot updates.');
             return false;
           }
         }
@@ -465,7 +462,8 @@ function NotificationSettingsInner({
   };
 
   const handleSaveNearby = async (): Promise<boolean> => {
-    if (nearbySaving || locating || nearbySettingsEqual(draftNearby, savedNearby)) return true;
+    if (nearbySettingsEqual(draftNearby, savedNearby)) return true;
+    if (nearbySaving || locating) return false;
     setNearbySaving(true);
     setNearbyError('');
     try {
@@ -478,23 +476,17 @@ function NotificationSettingsInner({
         if (!currentNotif.granted) {
           const outcome = await handleEnableNotifications();
           if (outcome !== 'granted') {
-            setDraftNearby((current) => ({
-              ...current,
-              stocked: current.stocked && savedNearby.stocked,
-              newSpot: current.newSpot && savedNearby.newSpot,
-              goodSpot: current.goodSpot && savedNearby.goodSpot,
-            }));
+            nearbyEditedRef.current = false;
+            setDraftNearby(savedNearby);
+            setNearbyError('Allow notifications to enable nearby updates.');
             return false;
           }
         }
         const locOutcome = await ensureLocationForToggle();
         if (locOutcome.permission !== 'granted') {
-          setDraftNearby((current) => ({
-            ...current,
-            stocked: current.stocked && savedNearby.stocked,
-            newSpot: current.newSpot && savedNearby.newSpot,
-            goodSpot: current.goodSpot && savedNearby.goodSpot,
-          }));
+          nearbyEditedRef.current = false;
+          setDraftNearby(savedNearby);
+          setNearbyError('Allow location access to enable nearby updates.');
           return false;
         }
       }
@@ -600,6 +592,7 @@ function NotificationSettingsInner({
                 </Pressable>
               )}
             </View>
+            {permissionError ? <Text style={styles.error}>{permissionError}</Text> : null}
           </View>
 
           {userId ? (
@@ -732,9 +725,13 @@ function NotificationSettingsInner({
                   </Text>
                   <Pressable
                     accessibilityRole="button"
-                    disabled={locating}
+                    disabled={locating || anySaving}
                     onPress={() => { void ensureLocationForToggle(); }}
-                    style={({pressed}) => [styles.btnSecondary, pressed && styles.pressed]}
+                    style={({pressed}) => [
+                      styles.btnSecondary,
+                      (locating || anySaving) && styles.switchDisabled,
+                      pressed && !locating && !anySaving && styles.pressed,
+                    ]}
                   >
                     <Text style={styles.btnSecondaryText}>
                       {locating ? 'Locating…' : 'Use my location'}

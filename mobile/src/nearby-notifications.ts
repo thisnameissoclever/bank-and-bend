@@ -618,7 +618,7 @@ function readBaseline(raw: string | null): NearbyBaseline | null {
 const REASON_LABELS: Record<NearbyType, string> = {
   stocked: 'confirmed fish delivery nearby',
   newSpot: 'new fishing spot nearby',
-  goodSpot: 'overall score reached your minimum',
+  goodSpot: 'overall fit reached your minimum',
 };
 
 export function formatNearbyNotification(
