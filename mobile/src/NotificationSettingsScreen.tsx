@@ -152,7 +152,6 @@ function NotificationSettingsInner({
   const [draftFav, setDraftFav] = useState<FavoriteNotificationSettings>(DEFAULT_FAVORITE_NOTIFICATION_SETTINGS);
   const [favLoading, setFavLoading] = useState(!!userId);
   const [favSaving, setFavSaving] = useState(false);
-  const [favNotice, setFavNotice] = useState('');
   const [favError, setFavError] = useState('');
   const favEditedRef = useRef(false);
 
@@ -160,14 +159,16 @@ function NotificationSettingsInner({
   const [draftNearby, setDraftNearby] = useState<NearbyNotificationSettings>(DEFAULT_NEARBY_NOTIFICATION_SETTINGS);
   const [nearbyLoading, setNearbyLoading] = useState(true);
   const [nearbySaving, setNearbySaving] = useState(false);
-  const [nearbyNotice, setNearbyNotice] = useState('');
   const [nearbyError, setNearbyError] = useState('');
   const nearbyEditedRef = useRef(false);
 
-  const [refreshMode, setRefreshMode] = useState<RefreshMode>(DEFAULT_REFRESH_MINUTES);
+  const [savedRefreshMode, setSavedRefreshMode] = useState<RefreshMode>(DEFAULT_REFRESH_MINUTES);
+  const [draftRefreshMode, setDraftRefreshMode] = useState<RefreshMode>(DEFAULT_REFRESH_MINUTES);
   const [refreshSaving, setRefreshSaving] = useState(false);
-  const [refreshNotice, setRefreshNotice] = useState('');
   const [refreshError, setRefreshError] = useState('');
+  const refreshEditedRef = useRef(false);
+
+  const [saveNotice, setSaveNotice] = useState('');
 
   const permissionRef = useRef<'checking' | 'granted' | 'denied' | 'settings'>('checking');
   const refreshEpochRef = useRef(0);
@@ -266,7 +267,9 @@ function NotificationSettingsInner({
 
     void getBackgroundRefreshMode()
       .then((mode) => {
-        if (active) setRefreshMode(mode);
+        if (!active) return;
+        setSavedRefreshMode(mode);
+        if (!refreshEditedRef.current) setDraftRefreshMode(mode);
       })
       .catch(() => {});
 
@@ -392,8 +395,8 @@ function NotificationSettingsInner({
     field: 'enabled' | 'stocked' | 'prospects' | 'reopened' | 'advisory',
     nextValue: boolean,
   ) => {
-    if (favLoading || favSaving) return;
-    setFavNotice('');
+    if (favLoading || favSaving || refreshSaving || nearbySaving) return;
+    setSaveNotice('');
     if (nextValue) {
       const outcome = permission === 'granted' ? 'granted' : await handleEnableNotifications();
       if (outcome !== 'granted') return;
@@ -406,8 +409,8 @@ function NotificationSettingsInner({
     field: 'stocked' | 'newSpot' | 'goodSpot',
     nextValue: boolean,
   ) => {
-    if (nearbyLoading || nearbySaving || locating) return;
-    setNearbyNotice('');
+    if (nearbyLoading || nearbySaving || favSaving || refreshSaving || locating) return;
+    setSaveNotice('');
     setNearbyError('');
     if (nextValue) {
       const notifOutcome = permission === 'granted' ? 'granted' : await handleEnableNotifications();
@@ -419,11 +422,10 @@ function NotificationSettingsInner({
     setDraftNearby((current) => ({...current, [field]: nextValue}));
   };
 
-  const handleSaveFavorites = async () => {
-    if (!userId || favSaving || favoriteNotificationSettingsEqual(draftFav, savedFav)) return;
+  const handleSaveFavorites = async (): Promise<boolean> => {
+    if (!userId || favSaving || favoriteNotificationSettingsEqual(draftFav, savedFav)) return true;
     setFavSaving(true);
     setFavError('');
-    setFavNotice('');
     try {
       const enablesNewFavorite =
         (draftFav.enabled && !savedFav.enabled) ||
@@ -445,7 +447,7 @@ function NotificationSettingsInner({
               reopened: current.reopened && savedFav.reopened,
               advisory: current.advisory && savedFav.advisory,
             }));
-            return;
+            return false;
           }
         }
       }
@@ -453,19 +455,19 @@ function NotificationSettingsInner({
       favEditedRef.current = false;
       setSavedFav(next);
       setDraftFav(next);
-      setFavNotice('Settings saved.');
+      return true;
     } catch {
       setFavError('Could not save your favorite notification settings. Please try again.');
+      return false;
     } finally {
       setFavSaving(false);
     }
   };
 
-  const handleSaveNearby = async () => {
-    if (nearbySaving || locating || nearbySettingsEqual(draftNearby, savedNearby)) return;
+  const handleSaveNearby = async (): Promise<boolean> => {
+    if (nearbySaving || locating || nearbySettingsEqual(draftNearby, savedNearby)) return true;
     setNearbySaving(true);
     setNearbyError('');
-    setNearbyNotice('');
     try {
       const enablesNewNearby =
         (draftNearby.stocked && !savedNearby.stocked) ||
@@ -482,7 +484,7 @@ function NotificationSettingsInner({
               newSpot: current.newSpot && savedNearby.newSpot,
               goodSpot: current.goodSpot && savedNearby.goodSpot,
             }));
-            return;
+            return false;
           }
         }
         const locOutcome = await ensureLocationForToggle();
@@ -493,36 +495,38 @@ function NotificationSettingsInner({
             newSpot: current.newSpot && savedNearby.newSpot,
             goodSpot: current.goodSpot && savedNearby.goodSpot,
           }));
-          return;
+          return false;
         }
       }
       const next = await saveNearbyNotificationSettings(Storage, draftNearby);
       nearbyEditedRef.current = false;
       setSavedNearby(next);
       setDraftNearby(next);
-      setNearbyNotice('Settings saved.');
+      return true;
     } catch {
       setNearbyError('Could not save nearby notification settings. Please try again.');
+      return false;
     } finally {
       setNearbySaving(false);
     }
   };
 
-  const handleRefreshMode = async (mode: RefreshMode) => {
-    if (refreshSaving || mode === refreshMode) return;
+  const handleSaveRefresh = async (): Promise<boolean> => {
+    if (refreshSaving || draftRefreshMode === savedRefreshMode) return true;
     setRefreshSaving(true);
-    setRefreshNotice('');
     setRefreshError('');
     try {
-      const result = await setBackgroundRefreshMode(mode);
+      const result = await setBackgroundRefreshMode(draftRefreshMode);
       if (result.status === 'error') {
         setRefreshError('Could not update background refresh schedule.');
-      } else {
-        setRefreshMode(mode);
-        setRefreshNotice('Refresh schedule updated.');
+        return false;
       }
+      refreshEditedRef.current = false;
+      setSavedRefreshMode(draftRefreshMode);
+      return true;
     } catch {
       setRefreshError('Could not update background refresh schedule.');
+      return false;
     } finally {
       setRefreshSaving(false);
     }
@@ -530,7 +534,28 @@ function NotificationSettingsInner({
 
   const favDirty = !!userId && !favoriteNotificationSettingsEqual(draftFav, savedFav);
   const nearbyDirty = !nearbySettingsEqual(draftNearby, savedNearby);
+  const refreshDirty = draftRefreshMode !== savedRefreshMode;
+  const anyDirty = favDirty || nearbyDirty || refreshDirty;
+  const anySaving = favSaving || nearbySaving || refreshSaving;
   const anyNearbyDraftOn = draftNearby.stocked || draftNearby.newSpot || draftNearby.goodSpot;
+
+  const handleSaveAll = async () => {
+    if (!anyDirty || anySaving || locating) return;
+    setSaveNotice('');
+    let allOk = true;
+    if (favDirty) {
+      allOk = (await handleSaveFavorites()) && allOk;
+    }
+    if (nearbyDirty) {
+      allOk = (await handleSaveNearby()) && allOk;
+    }
+    if (refreshDirty) {
+      allOk = (await handleSaveRefresh()) && allOk;
+    }
+    if (allOk) {
+      setSaveNotice('Settings saved.');
+    }
+  };
 
   return (
     <View style={styles.screen}>
@@ -587,7 +612,7 @@ function NotificationSettingsInner({
                 <ToggleSwitch
                   label="Favorite notifications"
                   value={draftFav.enabled}
-                  disabled={favLoading || favSaving}
+                  disabled={favLoading || anySaving}
                   onValueChange={(value) => { void toggleFavoriteField('enabled', value); }}
                 />
               </View>
@@ -602,7 +627,7 @@ function NotificationSettingsInner({
                     <ToggleSwitch
                       label="Stocked"
                       value={draftFav.stocked}
-                      disabled={favLoading || favSaving}
+                      disabled={favLoading || anySaving}
                       onValueChange={(value) => { void toggleFavoriteField('stocked', value); }}
                     />
                   </View>
@@ -616,7 +641,7 @@ function NotificationSettingsInner({
                       <ToggleSwitch
                         label="Current-season prospects"
                         value={draftFav.prospects}
-                        disabled={favLoading || favSaving}
+                        disabled={favLoading || anySaving}
                         onValueChange={(value) => { void toggleFavoriteField('prospects', value); }}
                       />
                     </View>
@@ -626,7 +651,7 @@ function NotificationSettingsInner({
                         <View style={styles.chipRow}>
                           {THRESHOLD_OPTIONS.map((value) => {
                             const selected = draftFav.prospectsThreshold === value;
-                            const disabled = favLoading || favSaving;
+                            const disabled = favLoading || anySaving;
                             return (
                               <Pressable
                                 key={value}
@@ -636,7 +661,7 @@ function NotificationSettingsInner({
                                 disabled={disabled}
                                 onPress={() => {
                                   favEditedRef.current = true;
-                                  setFavNotice('');
+                                  setSaveNotice('');
                                   setDraftFav((current) => ({...current, prospectsThreshold: value}));
                                 }}
                                 style={[styles.chip, selected && styles.chipSelected]}
@@ -660,7 +685,7 @@ function NotificationSettingsInner({
                     <ToggleSwitch
                       label="Reopens"
                       value={draftFav.reopened}
-                      disabled={favLoading || favSaving}
+                      disabled={favLoading || anySaving}
                       onValueChange={(value) => { void toggleFavoriteField('reopened', value); }}
                     />
                   </View>
@@ -673,31 +698,14 @@ function NotificationSettingsInner({
                     <ToggleSwitch
                       label="Water-quality advisory"
                       value={draftFav.advisory}
-                      disabled={favLoading || favSaving}
+                      disabled={favLoading || anySaving}
                       onValueChange={(value) => { void toggleFavoriteField('advisory', value); }}
                     />
                   </View>
                 </View>
               )}
 
-              <View style={styles.cardActions}>
-                {favError ? <Text style={styles.error}>{favError}</Text> : null}
-                {favNotice ? <Text accessibilityLiveRegion="polite" style={styles.savedNote}>{favNotice}</Text> : null}
-                <Pressable
-                  accessibilityRole="button"
-                  disabled={!favDirty || favSaving}
-                  onPress={() => { void handleSaveFavorites(); }}
-                  style={({pressed}) => [
-                    styles.btnPrimary,
-                    (!favDirty || favSaving) && styles.btnPrimaryDisabled,
-                    pressed && favDirty && !favSaving && styles.pressed,
-                  ]}
-                >
-                  <Text style={[styles.btnPrimaryText, (!favDirty || favSaving) && styles.btnPrimaryDisabledText]}>
-                    {favSaving ? 'Saving…' : 'Save changes'}
-                  </Text>
-                </Pressable>
-              </View>
+              {favError ? <Text style={styles.error}>{favError}</Text> : null}
             </View>
           ) : (
             <View style={styles.card}>
@@ -717,9 +725,11 @@ function NotificationSettingsInner({
             <View style={styles.rowText}>
               <Text style={styles.sectionTitle}>Nearby notifications</Text>
               <Text style={styles.rowDesc}>Checked on this phone using your last location seen while open.</Text>
-              {anyNearbyDraftOn && hasPosition === false && (
+              {anyNearbyDraftOn && (hasPosition === false || locating) && (
                 <View style={styles.locationRow}>
-                  <Text style={styles.warningText}>Current location could not be read yet.</Text>
+                  <Text style={styles.rowDesc}>
+                    {locating ? 'Reading current location…' : 'No location saved on this phone yet.'}
+                  </Text>
                   <Pressable
                     accessibilityRole="button"
                     disabled={locating}
@@ -743,7 +753,7 @@ function NotificationSettingsInner({
                 <ToggleSwitch
                   label="Stocking nearby"
                   value={draftNearby.stocked}
-                  disabled={nearbyLoading || nearbySaving || locating}
+                  disabled={nearbyLoading || anySaving || locating}
                   onValueChange={(value) => { void toggleNearbyField('stocked', value); }}
                 />
               </View>
@@ -753,7 +763,7 @@ function NotificationSettingsInner({
                   <View style={styles.chipRow}>
                     {STOCKING_DISTANCE_OPTIONS.map((miles) => {
                       const selected = draftNearby.stockedMiles === miles;
-                      const disabled = nearbyLoading || nearbySaving;
+                      const disabled = nearbyLoading || anySaving || locating;
                       return (
                         <Pressable
                           key={miles}
@@ -763,7 +773,7 @@ function NotificationSettingsInner({
                           disabled={disabled}
                           onPress={() => {
                             nearbyEditedRef.current = true;
-                            setNearbyNotice('');
+                            setSaveNotice('');
                             setDraftNearby((current) => ({...current, stockedMiles: miles}));
                           }}
                           style={[styles.chip, selected && styles.chipSelected]}
@@ -788,7 +798,7 @@ function NotificationSettingsInner({
                 <ToggleSwitch
                   label="New spot nearby"
                   value={draftNearby.newSpot}
-                  disabled={nearbyLoading || nearbySaving || locating}
+                  disabled={nearbyLoading || anySaving || locating}
                   onValueChange={(value) => { void toggleNearbyField('newSpot', value); }}
                 />
               </View>
@@ -798,7 +808,7 @@ function NotificationSettingsInner({
                   <View style={styles.chipRow}>
                     {NEW_SPOT_DISTANCE_OPTIONS.map((miles) => {
                       const selected = draftNearby.newSpotMiles === miles;
-                      const disabled = nearbyLoading || nearbySaving;
+                      const disabled = nearbyLoading || anySaving || locating;
                       return (
                         <Pressable
                           key={miles}
@@ -808,7 +818,7 @@ function NotificationSettingsInner({
                           disabled={disabled}
                           onPress={() => {
                             nearbyEditedRef.current = true;
-                            setNearbyNotice('');
+                            setSaveNotice('');
                             setDraftNearby((current) => ({...current, newSpotMiles: miles}));
                           }}
                           style={[styles.chip, selected && styles.chipSelected]}
@@ -828,12 +838,12 @@ function NotificationSettingsInner({
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
                   <Text style={styles.rowLabel}>Good spot nearby</Text>
-                  <Text style={styles.rowDesc}>Overall score reaches minimum</Text>
+                  <Text style={styles.rowDesc}>Overall fit reaches minimum</Text>
                 </View>
                 <ToggleSwitch
                   label="Good spot nearby"
                   value={draftNearby.goodSpot}
-                  disabled={nearbyLoading || nearbySaving || locating}
+                  disabled={nearbyLoading || anySaving || locating}
                   onValueChange={(value) => { void toggleNearbyField('goodSpot', value); }}
                 />
               </View>
@@ -844,7 +854,7 @@ function NotificationSettingsInner({
                     <View style={styles.chipRow}>
                       {GOOD_SPOT_DISTANCE_OPTIONS.map((miles) => {
                         const selected = draftNearby.goodSpotMiles === miles;
-                        const disabled = nearbyLoading || nearbySaving;
+                        const disabled = nearbyLoading || anySaving || locating;
                         return (
                           <Pressable
                             key={miles}
@@ -854,7 +864,7 @@ function NotificationSettingsInner({
                             disabled={disabled}
                             onPress={() => {
                               nearbyEditedRef.current = true;
-                              setNearbyNotice('');
+                              setSaveNotice('');
                               setDraftNearby((current) => ({...current, goodSpotMiles: miles}));
                             }}
                             style={[styles.chip, selected && styles.chipSelected]}
@@ -870,7 +880,7 @@ function NotificationSettingsInner({
                     <View style={styles.chipRow}>
                       {THRESHOLD_OPTIONS.map((value) => {
                         const selected = draftNearby.goodSpotThreshold === value;
-                        const disabled = nearbyLoading || nearbySaving;
+                        const disabled = nearbyLoading || anySaving || locating;
                         return (
                           <Pressable
                             key={value}
@@ -880,7 +890,7 @@ function NotificationSettingsInner({
                             disabled={disabled}
                             onPress={() => {
                               nearbyEditedRef.current = true;
-                              setNearbyNotice('');
+                              setSaveNotice('');
                               setDraftNearby((current) => ({...current, goodSpotThreshold: value}));
                             }}
                             style={[styles.chip, selected && styles.chipSelected]}
@@ -897,24 +907,7 @@ function NotificationSettingsInner({
               )}
             </View>
 
-            <View style={styles.cardActions}>
-              {nearbyError ? <Text style={styles.error}>{nearbyError}</Text> : null}
-              {nearbyNotice ? <Text accessibilityLiveRegion="polite" style={styles.savedNote}>{nearbyNotice}</Text> : null}
-              <Pressable
-                accessibilityRole="button"
-                disabled={!nearbyDirty || nearbySaving || locating}
-                onPress={() => { void handleSaveNearby(); }}
-                style={({pressed}) => [
-                  styles.btnPrimary,
-                  (!nearbyDirty || nearbySaving || locating) && styles.btnPrimaryDisabled,
-                  pressed && nearbyDirty && !nearbySaving && !locating && styles.pressed,
-                ]}
-              >
-                <Text style={[styles.btnPrimaryText, (!nearbyDirty || nearbySaving || locating) && styles.btnPrimaryDisabledText]}>
-                  {nearbySaving ? 'Saving…' : 'Save changes'}
-                </Text>
-              </Pressable>
-            </View>
+            {nearbyError ? <Text style={styles.error}>{nearbyError}</Text> : null}
           </View>
 
           <View style={styles.card}>
@@ -924,14 +917,19 @@ function NotificationSettingsInner({
             </View>
             <View style={styles.chipRowWrap}>
               {REFRESH_CHOICES.map((choice) => {
-                const selected = refreshMode === choice.value;
+                const selected = draftRefreshMode === choice.value;
                 return (
                   <Pressable
                     key={String(choice.value)}
                     accessibilityRole="radio"
-                    accessibilityState={{checked: selected, disabled: refreshSaving}}
-                    disabled={refreshSaving}
-                    onPress={() => { void handleRefreshMode(choice.value); }}
+                    accessibilityState={{checked: selected, disabled: anySaving}}
+                    disabled={anySaving}
+                    onPress={() => {
+                      refreshEditedRef.current = true;
+                      setSaveNotice('');
+                      setRefreshError('');
+                      setDraftRefreshMode(choice.value);
+                    }}
                     style={[styles.chip, selected && styles.chipSelected]}
                   >
                     <Text style={[styles.chipText, selected && styles.chipTextSelected]}>{choice.label}</Text>
@@ -940,8 +938,29 @@ function NotificationSettingsInner({
               })}
             </View>
             {refreshError ? <Text style={styles.error}>{refreshError}</Text> : null}
-            {refreshNotice ? <Text accessibilityLiveRegion="polite" style={styles.savedNote}>{refreshNotice}</Text> : null}
           </View>
+
+          {saveNotice ? <Text accessibilityLiveRegion="polite" style={styles.savedNote}>{saveNotice}</Text> : null}
+          <Pressable
+            accessibilityRole="button"
+            disabled={!anyDirty || anySaving || locating}
+            onPress={() => { void handleSaveAll(); }}
+            style={({pressed}) => [
+              styles.btnPrimary,
+              (!anyDirty || anySaving || locating) && styles.btnPrimaryDisabled,
+              pressed && anyDirty && !anySaving && !locating && styles.pressed,
+            ]}
+          >
+            <Text
+              style={[
+                styles.btnPrimaryText,
+                (!anyDirty || anySaving || locating) && styles.btnPrimaryDisabledText,
+                anySaving && styles.btnSavingText,
+              ]}
+            >
+              {anySaving ? 'Saving…' : 'Save changes'}
+            </Text>
+          </Pressable>
         </View>
       </ScrollView>
     </View>
@@ -1047,6 +1066,7 @@ const styles = StyleSheet.create({
   btnPrimaryDisabled: {backgroundColor: '#15241e', borderWidth: 1, borderColor: '#243a30'},
   btnPrimaryText: {color: '#142c20', fontSize: 15, fontWeight: '700'},
   btnPrimaryDisabledText: {color: '#6e8778', fontSize: 14, fontWeight: '600'},
+  btnSavingText: {color: '#c6d8ce'},
   savedNote: {color: '#bfe8bb', fontSize: 13},
   error: {color: '#f6b6ae', fontSize: 13},
   pressed: {opacity: 0.82},
