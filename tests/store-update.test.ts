@@ -1,12 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createStoreUpdateController} from '../mobile/src/store-update.ts';
-import type {ReleaseDecision} from '../lib/mobile-release.ts';
+import {createMobileReleaseClient, type ReleaseDecision, type ReleaseOutcome} from '../lib/mobile-release.ts';
 
 const none: ReleaseDecision = {action: 'none'};
 const ios: ReleaseDecision = {action: 'optional', target: {kind: 'app-store', url: 'https://apps.apple.com/app/id123'}};
 const required: ReleaseDecision = {action: 'required', target: {kind: 'app-store', url: 'https://apps.apple.com/app/id123'}};
 const play: ReleaseDecision = {action: 'optional', target: {kind: 'play', packageName: 'com.bankandbend.app'}};
+const ok = (decision: ReleaseDecision): ReleaseOutcome => ({status: 'ok', decision});
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -15,16 +16,16 @@ function deferred<T>() {
 }
 
 test('coalesces concurrent checks and prompts only once per session', async () => {
-  const first = deferred<ReleaseDecision>();
+  const first = deferred<ReleaseOutcome>();
   let calls = 0;
   let prompts = 0;
   const decisions: ReleaseDecision[] = [];
-  const controller = createStoreUpdateController({check: () => ++calls === 1 ? first.promise : Promise.resolve(ios), dispose() {}}, {
+  const controller = createStoreUpdateController({checkOutcome: () => ++calls === 1 ? first.promise : Promise.resolve(ok(ios)), dispose() {}}, {
     onDecision: (decision) => decisions.push(decision), onOptionalIos: () => { prompts++; },
   });
   const one = controller.check();
   assert.equal(controller.check(), one);
-  first.resolve(ios);
+  first.resolve(ok(ios));
   await one;
   await controller.check();
   assert.equal(calls, 2);
@@ -36,7 +37,7 @@ test('coalesces concurrent checks and prompts only once per session', async () =
 test('a required update can be withdrawn and stale optional actions are rejected', async () => {
   const sequence = [ios, required, none];
   const decisions: ReleaseDecision[] = [];
-  const controller = createStoreUpdateController({check: async () => sequence.shift()!, dispose() {}}, {
+  const controller = createStoreUpdateController({checkOutcome: async () => ok(sequence.shift()!), dispose() {}}, {
     onDecision: (decision) => decisions.push(decision), onOptionalIos() {},
   });
   await controller.check();
@@ -48,15 +49,15 @@ test('a required update can be withdrawn and stale optional actions are rejected
 });
 
 test('disposal prevents late results and disposes the release client', async () => {
-  const response = deferred<ReleaseDecision>();
+  const response = deferred<ReleaseOutcome>();
   let changes = 0;
   let disposals = 0;
-  const controller = createStoreUpdateController({check: () => response.promise, dispose: () => { disposals++; }}, {
+  const controller = createStoreUpdateController({checkOutcome: () => response.promise, dispose: () => { disposals++; }}, {
     onDecision: () => { changes++; }, onOptionalIos: () => { changes++; },
   });
   const pending = controller.check();
   controller.dispose();
-  response.resolve(required);
+  response.resolve(ok(required));
   await pending;
   await controller.check();
   assert.equal(changes, 0);
@@ -65,27 +66,56 @@ test('disposal prevents late results and disposes the release client', async () 
 
 test('optional Play flow runs only when injected and only once', async () => {
   let launches = 0;
-  const controller = createStoreUpdateController({check: async () => play, dispose() {}}, {
+  const controller = createStoreUpdateController({checkOutcome: async () => ok(play), dispose() {}}, {
     onDecision() {}, onOptionalIos() {}, onOptionalPlay: () => { launches++; },
   });
   await controller.check();
   await controller.check();
   assert.equal(launches, 1);
-  const withoutNativeFlow = createStoreUpdateController({check: async () => play, dispose() {}}, {
+  const withoutNativeFlow = createStoreUpdateController({checkOutcome: async () => ok(play), dispose() {}}, {
     onDecision() {}, onOptionalIos: () => { throw new Error('unexpected iOS prompt'); },
   });
   await withoutNativeFlow.check();
 });
 
-test('rejected checks leave the last decision intact and permit another check', async () => {
+test('rejected or unavailable checks leave the last decision intact and permit another check', async () => {
   let count = 0;
   const decisions: ReleaseDecision[] = [];
-  const controller = createStoreUpdateController({check: async () => {
-    if (++count === 2) throw new Error('offline');
-    return count === 1 ? required : none;
+  const controller = createStoreUpdateController({checkOutcome: async () => {
+    count++;
+    if (count === 2) throw new Error('offline');
+    if (count === 3) return {status: 'unavailable'};
+    return ok(count === 1 ? required : none);
   }, dispose() {}}, {onDecision: (decision) => decisions.push(decision), onOptionalIos() {}});
   await controller.check();
   await controller.check();
   await controller.check();
+  await controller.check();
   assert.deepEqual(decisions, [required, none]);
+});
+
+test('real release client keeps required gate active across offline, HTTP error, redirect, and invalid policy responses', async () => {
+  const policyUrl = 'https://policy.example/api/mobile/v1/releases';
+  const requiredBody = {schemaVersion: 1, platforms: {android: {latest: '0.2.0', minimum: '0.2.0'}}};
+  const withdrawnBody = {schemaVersion: 1, platforms: {android: {latest: '0.1.0', minimum: null}}};
+  const responses: Array<() => Promise<{ok: boolean; redirected?: boolean; url?: string; json: () => Promise<unknown>}>> = [
+    async () => ({ok: true, url: policyUrl, json: async () => requiredBody}),
+    async () => { throw new TypeError('network down'); },
+    async () => ({ok: false, url: policyUrl, json: async () => withdrawnBody}),
+    async () => ({ok: true, redirected: true, url: policyUrl, json: async () => withdrawnBody}),
+    async () => ({ok: true, url: 'https://captive.example/login', json: async () => withdrawnBody}),
+    async () => ({ok: true, url: policyUrl, json: async () => ({schemaVersion: 99})}),
+    async () => ({ok: true, url: policyUrl, json: async () => withdrawnBody}),
+  ];
+  const client = createMobileReleaseClient('android', '0.1.0', true, async () => responses.shift()!(), 5000, policyUrl);
+  const decisions: ReleaseDecision[] = [];
+  const controller = createStoreUpdateController(client, {
+    onDecision: (decision) => decisions.push(decision),
+    onOptionalIos() {},
+  });
+  for (let i = 0; i < 7; i++) await controller.check();
+  assert.deepEqual(decisions, [
+    {action: 'required', target: {kind: 'play', packageName: 'com.bankandbend.app'}},
+    {action: 'none'},
+  ]);
 });

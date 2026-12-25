@@ -2,6 +2,9 @@ export type ReleasePlatform = 'android' | 'ios';
 export type ReleaseDecision =
   | { action: 'none' }
   | { action: 'optional' | 'required'; target: { kind: 'play'; packageName: 'com.bankandbend.app' } | { kind: 'app-store'; url: string } };
+export type ReleaseOutcome =
+  | { status: 'ok'; decision: ReleaseDecision }
+  | { status: 'unavailable' };
 
 type Version = [number, number, number];
 
@@ -23,37 +26,42 @@ function record(value: unknown): Record<string, unknown> | null {
   return value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
 }
 
-// Treat an unavailable or invalid policy as no gate so the app can keep working offline.
-export function mobileReleaseDecision(policy: unknown, platform: ReleasePlatform, installedVersion: unknown, isStoreBuild: boolean): ReleaseDecision {
-  const none: ReleaseDecision = { action: 'none' };
-  if (!isStoreBuild || (platform !== 'android' && platform !== 'ios')) return none;
+function parseReleasePolicy(policy: unknown, platform: ReleasePlatform, installedVersion: unknown, isStoreBuild: boolean): ReleaseOutcome {
+  if (!isStoreBuild || (platform !== 'android' && platform !== 'ios')) return { status: 'ok', decision: { action: 'none' } };
   const root = record(policy);
   const platforms = record(root?.platforms);
   const release = record(platforms?.[platform]);
   const installed = version(installedVersion);
   const latest = version(release?.latest);
-  if (root?.schemaVersion !== 1 || !release || !installed || !latest) return none;
+  if (root?.schemaVersion !== 1 || !release || !installed || !latest) return { status: 'unavailable' };
 
-  if (!Object.prototype.hasOwnProperty.call(release, 'minimum')) return none;
+  if (!Object.prototype.hasOwnProperty.call(release, 'minimum')) return { status: 'unavailable' };
   const minimum = release.minimum === null ? null : version(release.minimum);
-  if ((release.minimum !== null && !minimum) || (minimum && compare(minimum, latest) > 0)) return none;
+  if ((release.minimum !== null && !minimum) || (minimum && compare(minimum, latest) > 0)) return { status: 'unavailable' };
   let target: Exclude<ReleaseDecision, { action: 'none' }>['target'];
   if (platform === 'android') {
     target = { kind: 'play', packageName: 'com.bankandbend.app' };
   } else {
     const id = release.appStoreId;
-    if (typeof id !== 'string' || !/^[1-9]\d*$/.test(id)) return none;
+    if (typeof id !== 'string' || !/^[1-9]\d*$/.test(id)) return { status: 'unavailable' };
     target = { kind: 'app-store', url: `https://apps.apple.com/app/id${id}` };
   }
-  if (minimum && compare(installed, minimum) < 0) return { action: 'required', target };
-  if (compare(installed, latest) < 0) return { action: 'optional', target };
-  return none;
+  if (minimum && compare(installed, minimum) < 0) return { status: 'ok', decision: { action: 'required', target } };
+  if (compare(installed, latest) < 0) return { status: 'ok', decision: { action: 'optional', target } };
+  return { status: 'ok', decision: { action: 'none' } };
+}
+
+// Treat an unavailable or invalid policy as no gate so cold offline launches keep working.
+export function mobileReleaseDecision(policy: unknown, platform: ReleasePlatform, installedVersion: unknown, isStoreBuild: boolean): ReleaseDecision {
+  const outcome = parseReleasePolicy(policy, platform, installedVersion, isStoreBuild);
+  return outcome.status === 'ok' ? outcome.decision : { action: 'none' };
 }
 
 const RELEASE_URL = 'https://bankandbend.com/api/mobile/v1/releases';
 const RELEASE_TIMEOUT_MS = 5000;
 
-type ReleaseFetch = (url: string, init: RequestInit) => Promise<Pick<Response, 'ok' | 'json'>>;
+type ReleaseResponse = Pick<Response, 'ok' | 'json'> & { redirected?: boolean; url?: string };
+type ReleaseFetch = (url: string, init: RequestInit) => Promise<ReleaseResponse>;
 
 // Each instance represents one installed build. Invalidating it discards any pending result.
 export function createMobileReleaseClient(
@@ -64,58 +72,79 @@ export function createMobileReleaseClient(
   timeoutMs = RELEASE_TIMEOUT_MS,
   releaseUrl: string = RELEASE_URL,
 ) {
-  let pending: Promise<ReleaseDecision> | null = null;
+  let pending: Promise<ReleaseOutcome> | null = null;
+  let pendingDecision: Promise<ReleaseDecision> | null = null;
   let controller: AbortController | null = null;
+  let activeTimer: ReturnType<typeof setTimeout> | undefined;
   let generation = 0;
   let disposed = false;
-  const none: ReleaseDecision = { action: 'none' };
+  const unavailable: ReleaseOutcome = { status: 'unavailable' };
+
+  function clearActiveTimer() {
+    if (activeTimer !== undefined) {
+      clearTimeout(activeTimer);
+      activeTimer = undefined;
+    }
+  }
 
   function invalidate() {
     generation++;
+    clearActiveTimer();
     controller?.abort();
     controller = null;
     pending = null;
+    pendingDecision = null;
   }
 
-  function check(): Promise<ReleaseDecision> {
+  function checkOutcome(): Promise<ReleaseOutcome> {
     if (disposed || !isStoreBuild || !version(installedVersion) || (platform !== 'android' && platform !== 'ios')) {
-      return Promise.resolve(none);
+      return Promise.resolve({ status: 'ok', decision: { action: 'none' } });
     }
     if (pending) return pending;
     const current = generation;
     const requestController = new AbortController();
     controller = requestController;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const timeout = new Promise<ReleaseDecision>(resolve => {
-      timer = setTimeout(() => {
+    const timeout = new Promise<ReleaseOutcome>(resolve => {
+      activeTimer = setTimeout(() => {
         requestController.abort();
-        resolve(none);
+        resolve(unavailable);
       }, Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : RELEASE_TIMEOUT_MS);
     });
-    const request = (async (): Promise<ReleaseDecision> => {
+    const request = (async (): Promise<ReleaseOutcome> => {
       try {
         const response = await fetchRelease(releaseUrl, {
           method: 'GET', credentials: 'omit', redirect: 'error', cache: 'no-store', signal: requestController.signal,
         });
-        if (!response.ok) return none;
+        // React Native's whatwg-fetch ignores redirect: 'error', so check response flags directly.
+        if (!response.ok || response.redirected === true) return unavailable;
+        if (typeof response.url === 'string' && response.url.length > 0 && response.url !== releaseUrl) return unavailable;
         const data: unknown = await response.json();
-        return mobileReleaseDecision(data, platform, installedVersion, isStoreBuild);
+        return parseReleasePolicy(data, platform, installedVersion, isStoreBuild);
       } catch {
-        return none;
+        return unavailable;
       }
     })();
-    const result = Promise.race([request, timeout]).then(decision =>
-      current === generation && !disposed ? decision : none,
+    const result = Promise.race([request, timeout]).then(outcome =>
+      current === generation && !disposed ? outcome : unavailable,
     ).finally(() => {
-      clearTimeout(timer);
       if (current === generation) {
+        clearActiveTimer();
         controller = null;
         pending = null;
+        pendingDecision = null;
       }
     });
     pending = result;
     return result;
   }
 
-  return { check, invalidate, dispose: () => { disposed = true; invalidate(); } };
+  function check(): Promise<ReleaseDecision> {
+    if (pendingDecision) return pendingDecision;
+    const outcomePromise = checkOutcome();
+    const decisionPromise = outcomePromise.then((outcome): ReleaseDecision => outcome.status === 'ok' ? outcome.decision : { action: 'none' });
+    if (pending === outcomePromise) pendingDecision = decisionPromise;
+    return decisionPromise;
+  }
+
+  return { check, checkOutcome, invalidate, dispose: () => { disposed = true; invalidate(); } };
 }

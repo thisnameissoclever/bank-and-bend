@@ -7,7 +7,12 @@ updated: 2026-12-23
 sources:
   - code: app/api/mobile/v1/releases/route.ts
   - code: lib/mobile-release.ts
+  - code: mobile/App.tsx
+  - code: mobile/app.config.js
+  - code: mobile/src/StoreUpdate.tsx
+  - code: mobile/src/store-update.ts
   - code: tests/mobile-release.test.ts
+  - code: tests/store-update.test.ts
 verified_at: 5ae2e8b
 ---
 

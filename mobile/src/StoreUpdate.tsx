@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Alert, AppState, Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import Constants from 'expo-constants';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {createMobileReleaseClient, type ReleaseDecision} from '@bank-and-bend/core/mobile-release';
@@ -18,6 +18,10 @@ function openStore(decision: RequiredDecision) {
 export function StoreUpdate({children, onOptionalPlayUpdate}: Props) {
   const [decision, setDecision] = useState<ReleaseDecision>({action: 'none'});
   const controllerRef = useRef<ReturnType<typeof createStoreUpdateController> | null>(null);
+  const optionalPlayRef = useRef(onOptionalPlayUpdate);
+  optionalPlayRef.current = onOptionalPlayUpdate;
+
+  const hasOptionalPlay = Boolean(onOptionalPlayUpdate);
   useEffect(() => {
     if (Platform.OS !== 'ios' && Platform.OS !== 'android') return;
     const client = createMobileReleaseClient(
@@ -36,7 +40,7 @@ export function StoreUpdate({children, onOptionalPlayUpdate}: Props) {
           {text: 'Update', onPress: () => { if (controller.isCurrent(update)) openStore(update); }},
         ]);
       },
-      onOptionalPlay: onOptionalPlayUpdate,
+      onOptionalPlay: hasOptionalPlay ? () => optionalPlayRef.current?.() : undefined,
     });
     controllerRef.current = controller;
     void controller.check();
@@ -50,20 +54,20 @@ export function StoreUpdate({children, onOptionalPlayUpdate}: Props) {
       controller.dispose();
       if (controllerRef.current === controller) controllerRef.current = null;
     };
-  }, [onOptionalPlayUpdate]);
+  }, [hasOptionalPlay]);
 
   const required = decision.action === 'required' ? decision : null;
-  return <>
-    {children}
-    <Modal visible={!!required} animationType="none" onRequestClose={() => {}}>
+  // Render in place of children so iOS never tries to present a second Modal over an open sheet.
+  if (required) {
+    return (
       <SafeAreaView style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.panel}>
             <Text accessibilityRole="header" style={styles.title}>Update required</Text>
             <Text style={styles.message}>Update Bank &amp; Bend to keep using the app.</Text>
             <View style={styles.actions}>
-              <Pressable accessibilityRole="button" style={styles.store} onPress={() => { if (required) openStore(required); }}>
-                <Text style={styles.storeText}>{required?.target.kind === 'play' ? 'Open Google Play' : 'Open App Store'}</Text>
+              <Pressable accessibilityRole="button" style={styles.store} onPress={() => { openStore(required); }}>
+                <Text style={styles.storeText}>{required.target.kind === 'play' ? 'Open Google Play' : 'Open App Store'}</Text>
               </Pressable>
               <Pressable accessibilityRole="button" style={styles.recheck} onPress={() => { void controllerRef.current?.check(); }}>
                 <Text style={styles.recheckText}>Check again</Text>
@@ -72,8 +76,9 @@ export function StoreUpdate({children, onOptionalPlayUpdate}: Props) {
           </View>
         </ScrollView>
       </SafeAreaView>
-    </Modal>
-  </>;
+    );
+  }
+  return <>{children}</>;
 }
 
 const styles = StyleSheet.create({

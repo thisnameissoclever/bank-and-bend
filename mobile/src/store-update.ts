@@ -1,7 +1,7 @@
-import type {ReleaseDecision} from '../../lib/mobile-release.ts';
+import type {ReleaseDecision, ReleaseOutcome} from '@bank-and-bend/core/mobile-release';
 
 type UpdateDecision = Exclude<ReleaseDecision, {action: 'none'}>;
-type Client = {check(): Promise<ReleaseDecision>; dispose(): void};
+type Client = {checkOutcome(): Promise<ReleaseOutcome>; dispose(): void};
 type Handlers = {
   onDecision(decision: ReleaseDecision): void;
   onOptionalIos(decision: UpdateDecision): void;
@@ -9,6 +9,8 @@ type Handlers = {
 };
 
 // A controller is scoped to one mounted app and coalesces foreground checks.
+// Unavailable checks leave the last authoritative server decision intact so an
+// offline retry never dismisses an active required update screen.
 export function createStoreUpdateController(client: Client, handlers: Handlers) {
   let disposed = false;
   let pending: Promise<void> | null = null;
@@ -20,8 +22,9 @@ export function createStoreUpdateController(client: Client, handlers: Handlers) 
     if (disposed) return Promise.resolve();
     if (pending) return pending;
     const epoch = generation;
-    const request = client.check().then((decision) => {
-      if (disposed || epoch !== generation) return;
+    const request = client.checkOutcome().then((outcome) => {
+      if (disposed || epoch !== generation || outcome.status !== 'ok') return;
+      const {decision} = outcome;
       current = decision;
       handlers.onDecision(decision);
       if (decision.action !== 'optional' || optionalShown) return;
