@@ -605,4 +605,24 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
   };
 }
 
+export type CameraPermissionState = {granted: boolean; canAskAgain: boolean};
+export type CameraPermissionResult = 'granted' | 'denied' | 'settings';
+
+export async function ensureCameraPermission(deps: {
+  getPermission: () => Promise<CameraPermissionState>;
+  requestPermission: () => Promise<CameraPermissionState>;
+  promptOpenSettings: () => void;
+}): Promise<CameraPermissionResult> {
+  let perm = await deps.getPermission();
+  if (!perm.granted && perm.canAskAgain) {
+    perm = await deps.requestPermission();
+  }
+  if (perm.granted) return 'granted';
+  if (!perm.canAskAgain) {
+    deps.promptOpenSettings();
+    return 'settings';
+  }
+  return 'denied';
+}
+
 export type MobileCommentsClient = ReturnType<typeof createMobileCommentsClient>;

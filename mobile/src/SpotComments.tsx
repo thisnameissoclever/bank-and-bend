@@ -1,5 +1,6 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {
+  Alert,
   Image,
   Linking,
   Modal,
@@ -13,7 +14,7 @@ import {File} from 'expo-file-system';
 import Svg, {Path} from 'react-native-svg';
 import {MAX_COMMENT_PHOTO_BYTES} from '@bank-and-bend/core/photo-sanitize';
 import type {CommentItem, CommentPhotoItem, CommentViewerState} from './comments-cache';
-import {CommentsClientError} from './comments-client';
+import {CommentsClientError, ensureCameraPermission} from './comments-client';
 import type {MobileAccountRuntime} from './mobile-account';
 import {cs} from './comments-styles';
 
@@ -326,8 +327,29 @@ function SpotCommentsInner({
     let assets: ImagePicker.ImagePickerAsset[] = [];
     try {
       if (source === 'camera') {
-        const perm = await ImagePicker.requestCameraPermissionsAsync();
-        if (!perm.granted) {
+        const permission = await ensureCameraPermission({
+          getPermission: () => ImagePicker.getCameraPermissionsAsync(),
+          requestPermission: () => ImagePicker.requestCameraPermissionsAsync(),
+          promptOpenSettings: () => {
+            Alert.alert(
+              'Camera unavailable',
+              'Allow camera access in Settings.',
+              [
+                {text: 'Cancel', style: 'cancel'},
+                {
+                  text: 'Open Settings',
+                  onPress: () => {
+                    void Linking.openSettings().catch(() => {
+                      Alert.alert('Settings unavailable', 'Open your device settings to allow camera access.');
+                    });
+                  },
+                },
+              ],
+              {cancelable: true},
+            );
+          },
+        });
+        if (permission !== 'granted') {
           const msg = 'Allow camera access to take a comment photo.';
           if (target === 'new') {
             setNoticeIsError(true);

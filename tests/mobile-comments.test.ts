@@ -28,6 +28,7 @@ import {
   bytesToBase64,
   CommentsClientError,
   createMobileCommentsClient,
+  ensureCameraPermission,
   GUEST_COMMENTER_STORAGE_KEY,
 } from '../mobile/src/comments-client.ts';
 import type {AccountSession} from '../mobile/src/account-favorites.ts';
@@ -565,4 +566,44 @@ test('mobile comments client rejects >5 MB files locally and strips PNG and WebP
   assert.equal(containsExifOrGpsMetadata(webp), true);
   await client.prepareAndUploadPhoto(webp);
   assert.equal(containsExifOrGpsMetadata(sent[1]), false);
+});
+
+test('camera permission checks current state and opens settings when permanently denied', async () => {
+  let asked = 0;
+  let prompted = 0;
+  const alreadyGranted = await ensureCameraPermission({
+    getPermission: async () => ({granted: true, canAskAgain: true}),
+    requestPermission: async () => { asked++; return {granted: true, canAskAgain: true}; },
+    promptOpenSettings: () => { prompted++; },
+  });
+  assert.equal(alreadyGranted, 'granted');
+  assert.equal(asked, 0);
+  assert.equal(prompted, 0);
+
+  const deniedRetryable = await ensureCameraPermission({
+    getPermission: async () => ({granted: false, canAskAgain: true}),
+    requestPermission: async () => { asked++; return {granted: false, canAskAgain: true}; },
+    promptOpenSettings: () => { prompted++; },
+  });
+  assert.equal(deniedRetryable, 'denied');
+  assert.equal(asked, 1);
+  assert.equal(prompted, 0);
+
+  const becameBlocked = await ensureCameraPermission({
+    getPermission: async () => ({granted: false, canAskAgain: true}),
+    requestPermission: async () => { asked++; return {granted: false, canAskAgain: false}; },
+    promptOpenSettings: () => { prompted++; },
+  });
+  assert.equal(becameBlocked, 'settings');
+  assert.equal(asked, 2);
+  assert.equal(prompted, 1);
+
+  const blockedInitially = await ensureCameraPermission({
+    getPermission: async () => ({granted: false, canAskAgain: false}),
+    requestPermission: async () => { asked++; return {granted: true, canAskAgain: true}; },
+    promptOpenSettings: () => { prompted++; },
+  });
+  assert.equal(blockedInitially, 'settings');
+  assert.equal(asked, 2);
+  assert.equal(prompted, 2);
 });
