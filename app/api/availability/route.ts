@@ -27,7 +27,7 @@ export async function POST(req:Request){
   if(command.availability.active&&!accessIsSupported(spot))return response({error:'The parking-to-bank access review must be corrected before this location can become active.'},400);
   const result=await createAvailabilityStore(env.DB,env.AVAILABILITY_EDITOR_ID).save(user,command.spotId,command.availability,command.expectedRevision);
   if(result.conflict)return response({error:'Availability changed. Reload the location before saving again.',conflict:true},409);
-  try{await notificationRoutes().executeJob();}catch{console.warn('Notification run after availability save failed.');}
+  try{const job=await notificationRoutes().executeJob();if(job.status==='busy')console.warn('Notification run busy after availability save; next run will deliver pending updates.');}catch{console.warn('Notification run after availability save failed.');}
   return response(result);
  }catch(error){
   if(error instanceof AvailabilityPermissionError)return response({error:error.message},403);

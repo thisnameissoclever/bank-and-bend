@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
   Alert,
+  AppState,
   BackHandler,
   Linking,
   Platform,
@@ -90,6 +91,10 @@ function NotificationSettingsInner({
   onClose: () => void;
 }) {
   const [permission, setPermission] = useState<'checking' | 'granted' | 'denied' | 'settings'>('checking');
+  const permissionRef = useRef<'checking' | 'granted' | 'denied' | 'settings'>('checking');
+  useEffect(() => {
+    permissionRef.current = permission;
+  }, [permission]);
   const [saved, setSaved] = useState<FavoriteNotificationSettings>(DEFAULT_FAVORITE_NOTIFICATION_SETTINGS);
   const [draft, setDraft] = useState<FavoriteNotificationSettings>(DEFAULT_FAVORITE_NOTIFICATION_SETTINGS);
   const [loading, setLoading] = useState(!!userId);
@@ -109,18 +114,35 @@ function NotificationSettingsInner({
   useEffect(() => {
     let active = true;
     let networkLoaded = false;
-    void Notifications.getPermissionsAsync()
-      .then((perm) => {
-        if (!active) return;
-        if (perm.granted) setPermission('granted');
-        else if (!perm.canAskAgain) setPermission('settings');
-        else setPermission('denied');
-      })
-      .catch(() => {
-        if (active) setPermission('denied');
-      });
+    const checkPermission = () => {
+      void Notifications.getPermissionsAsync()
+        .then((perm) => {
+          if (!active) return;
+          const previous = permissionRef.current;
+          if (perm.granted) {
+            setPermission('granted');
+            if (previous !== 'granted') void syncDeviceExpoPushToken(account);
+          } else if (!perm.canAskAgain) {
+            setPermission('settings');
+          } else {
+            setPermission('denied');
+          }
+        })
+        .catch(() => {
+          if (active) setPermission('denied');
+        });
+    };
+    checkPermission();
+    const appSub = AppState.addEventListener('change', (next) => {
+      if (next === 'active') checkPermission();
+    });
 
-    if (!userId) return () => { active = false; };
+    if (!userId) {
+      return () => {
+        active = false;
+        appSub.remove();
+      };
+    }
 
     void account.notificationsClient.readCachedSettings(userId).then((cached) => {
       if (!active || networkLoaded || editedRef.current || !cached) return;
@@ -142,7 +164,10 @@ function NotificationSettingsInner({
       .finally(() => {
         if (active) setLoading(false);
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+      appSub.remove();
+    };
   }, [account, userId]);
 
   const handleEnableNotifications = async () => {
@@ -453,7 +478,7 @@ const styles = StyleSheet.create({
   subGroup: {gap: 8},
   inlineSetting: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap'},
   inlineLabel: {fontSize: 13, color: '#a9bfb2'},
-  chipRow: {flexDirection: 'row', gap: 6, flexWrap: 'wrap'},
+  chipRow: {flexDirection: 'row', gap: 6, flexWrap: 'wrap', maxWidth: '100%', flexShrink: 1},
   chip: {
     minWidth: 38,
     minHeight: 36,
