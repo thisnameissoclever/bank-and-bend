@@ -209,3 +209,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-24: project credentials
 
 - [[0022-credential-storage]](adr/0022-credential-storage.md) records credential permissions, lifetimes, and encrypted synchronization. [[ARCHITECTURE]](ARCHITECTURE.md) links to the decision from the environment reference.
+
+## 2026-12-25: store listing copy
+
+- Added [[store-listing]](store-listing.md) with the Apple App Store and Google Play titles, descriptions, promotional text, and Oregon and Washington city coverage list.

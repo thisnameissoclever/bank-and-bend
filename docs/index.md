@@ -24,6 +24,7 @@
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): how the Stocking tab labels, filters, and sorts
 - [[ARCHITECTURE]](ARCHITECTURE.md): hosting, storage, authentication, and environment variables
 - [[IMAGERY]](IMAGERY.md): satellite layers and their fallback
+- [[store-listing]](store-listing.md): Apple App Store and Google Play listing copy
 
 ## Decisions
 
