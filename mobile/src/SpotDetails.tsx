@@ -23,6 +23,8 @@ import {ScoreDetails} from './ScoreDetails';
 import {d} from './detail-styles';
 import {Icon} from './ExploreIcons';
 import {useResponsiveLayout} from './use-responsive-layout';
+import {MobileFavorite} from './MobileFavorite';
+import {type MobileFavoriteController} from './account-favorites';
 
 export function SpotDetails({
   spot,
@@ -34,6 +36,7 @@ export function SpotDetails({
   travelLabel,
   startAtStocking = false,
   backLabel = 'Explore',
+  favoriteController,
 }: {
   spot: Spot;
   allSpots: Spot[];
@@ -44,6 +47,7 @@ export function SpotDetails({
   travelLabel?: string;
   startAtStocking?: boolean;
   backLabel?: 'Explore' | 'Stocking';
+  favoriteController?: MobileFavoriteController;
 }) {
   const [page, setPage] = useState<'overview' | 'scores'>('overview');
   const [activeTab, setActiveTab] = useState<'Overview' | 'Stocking' | 'Scores' | 'Sources'>(startAtStocking ? 'Stocking' : 'Overview');
@@ -158,6 +162,7 @@ export function SpotDetails({
               <Icon name="share" color="#d9edc3" />
               <Text style={d.link}>Share spot</Text>
             </Pressable>
+            {favoriteController?.spotId === spot.id && <MobileFavorite controller={favoriteController} name={spot.name} />}
           </View>
           <Text style={d.small}>Map & directions</Text>
           <View style={d.directions}>
@@ -217,7 +222,7 @@ export function SpotDetails({
             flush();
           }}
         >
-          <View style={d.tabs}>
+          <View style={[d.tabs, compactTabs && d.compactTabs]}>
             {(['Overview', 'Stocking', 'Scores', 'Sources'] as const).map((tab) => (
               <Pressable
                 key={tab}
