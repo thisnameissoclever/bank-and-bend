@@ -568,12 +568,19 @@ test('a recorded catchable delivery on or after a passed plan window starts take
  }
 });
 
-test('a passed month window counts as delivered: Lake Sacajawea reads November 2026, last month, scheduled',()=>{
+test('Lake Sacajawea keeps the November plan and shows the December 18 confirmed delivery',()=>{
  const spot=spots.find(s=>s.id==='lake-sacajawea-longview')!;
- const w=head(stockingDisplay(spot.stocking!,'2026-12-21',contextOf(spot)));
- assert.equal(w.dateText,'November 2026');
- assert.equal(w.ageText,'last month');
- assert.equal(w.assumed,true);
+ const before=head(stockingDisplay(spot.stocking!,'2026-12-17',contextOf(spot)));
+ assert.equal(before.dateText,'November 2026');
+ assert.equal(before.ageText,'last month');
+ assert.equal(before.assumed,true);
+ for(const id of ['lake-sacajawea-longview','lake-sacajawea-south-hemlock-bank']){
+  const access=spots.find(s=>s.id===id)!;
+  const after=head(stockingDisplay(access.stocking!,'2026-12-24',contextOf(access)));
+  assert.equal(after.dateText,'Dec 18, 2026',id);
+  assert.equal(after.assumed,false,id);
+  assert.deepEqual(after.rows.map(row=>row.label),['2,500 rainbow trout'],id);
+ }
 });
 
 test('plan sources name a plan, a schedule, planned stocking, or a weekly listing; a management plan or method page does not count',()=>{

@@ -1,0 +1,105 @@
+.page {
+  min-height: 100vh;
+  background: #101a17;
+  color: #e0e9e4;
+  font: 1rem/1.58 "Segoe UI", system-ui, sans-serif;
+}
+
+.header {
+  background: #173f35;
+  border-bottom: 1px solid #38584d;
+}
+
+.nav,
+.main {
+  width: min(100% - clamp(36px, 9vw, 88px), 43rem);
+  margin-inline: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  padding-block: 11px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.14rem;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+
+.brandMark {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #678675;
+  border-radius: 11px;
+  background: #0e2125;
+  display: block;
+  flex-shrink: 0;
+}
+
+.page a {
+  color: #dceaaf;
+  text-underline-offset: .22em;
+  overflow-wrap: anywhere;
+}
+
+.page a:focus-visible {
+  outline: 2px solid #e7efb7;
+  outline-offset: 4px;
+}
+
+.page a:hover {
+  text-decoration: underline;
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .91rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.main {
+  padding-block: clamp(24px, 4vw, 40px) 44px;
+}
+
+.main h1,
+.main h2,
+.main p {
+  margin: 0;
+}
+
+.main h1 {
+  font-size: clamp(1.85rem, 5vw, 2.5rem);
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  color: #e7efb7;
+  text-wrap: balance;
+}
+
+.main h2 {
+  margin-top: 1.4rem;
+  font-size: 1.22rem;
+  letter-spacing: -.018em;
+  line-height: 1.25;
+  color: #f2f6ef;
+}
+
+.main p {
+  margin-top: .48rem;
+  text-wrap: pretty;
+}
+
+.main h1 + p,
+.main p + p {
+  margin-top: .9rem;
+}
