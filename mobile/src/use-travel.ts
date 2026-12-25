@@ -13,6 +13,7 @@ import type {Spot} from '@bank-and-bend/core/model';
 import {createLocationRequest} from './location-request';
 import {
   clearLastForegroundPosition,
+  readForegroundPositionWithFallback,
   readLastForegroundPosition,
   saveLastForegroundPosition,
 } from './nearby-notifications';
@@ -34,10 +35,10 @@ export function useTravel(spots: Spot[], offline: boolean) {
     ], {cancelable: true, onDismiss: () => choose(false)}),
     subscribe: (change) => { const listener = AppState.addEventListener('change', change); return () => listener.remove(); },
     openSettings: () => Linking.openSettings(),
-    position: async () => {
-      const fix = await Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced});
-      return {lat: fix.coords.latitude, lng: fix.coords.longitude};
-    },
+    position: () => readForegroundPositionWithFallback({
+      getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
+      getLastKnownPosition: () => Location.getLastKnownPositionAsync(),
+    }),
     denied: () => {
       setOrigin(null);
       setSaved({origin: '', routes: {}});
@@ -79,9 +80,12 @@ export function useTravel(spots: Spot[], offline: boolean) {
         const savedPos = await readLastForegroundPosition(Storage);
         if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen || savedPos) return;
         try {
-          const fix = await Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced});
+          const point = await readForegroundPositionWithFallback({
+            getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
+            getLastKnownPosition: () => Location.getLastKnownPositionAsync(),
+          });
           if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
-          await saveLastForegroundPosition(Storage, {lat: fix.coords.latitude, lng: fix.coords.longitude});
+          await saveLastForegroundPosition(Storage, point);
         } catch {
           // Wait for the next explicit location request if a passive initial fix fails.
         }

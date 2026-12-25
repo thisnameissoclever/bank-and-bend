@@ -9,6 +9,7 @@ import {
   evaluateNearbyNotifications,
   intersectNearbyFavoriteBaseline,
   NEARBY_LAST_POSITION_KEY,
+  readForegroundPositionWithFallback,
   readLastForegroundPosition,
   readNearbyNotificationSettings,
   saveLastForegroundPosition,
@@ -744,4 +745,46 @@ test('ensureForegroundLocationForNearby re-prompts, opens settings when blocked,
   assert.deepEqual(granted, {permission: 'granted', hasPosition: true});
   assert.equal(asked, 2);
   assert.deepEqual(saved, HOME);
+});
+
+test('readForegroundPositionWithFallback returns fresh fix, falls back on stall, and settles when unavailable', async () => {
+  let lastKnownCalls = 0;
+  const fresh = await readForegroundPositionWithFallback({
+    getCurrentPosition: async () => ({coords: {latitude: 45.64, longitude: -122.68}}),
+    getLastKnownPosition: async () => {
+      lastKnownCalls++;
+      return {coords: {latitude: 45.0, longitude: -122.0}};
+    },
+    timeoutMs: 40,
+    lastKnownTimeoutMs: 40,
+  });
+  assert.deepEqual(fresh, {lat: 45.64, lng: -122.68});
+  assert.equal(lastKnownCalls, 0);
+
+  const fallback = await readForegroundPositionWithFallback({
+    getCurrentPosition: () => new Promise(() => {}),
+    getLastKnownPosition: async () => {
+      lastKnownCalls++;
+      return {coords: {latitude: 45.6387, longitude: -122.6765}};
+    },
+    timeoutMs: 30,
+    lastKnownTimeoutMs: 40,
+  });
+  assert.deepEqual(fallback, {lat: 45.6387, lng: -122.6765});
+  assert.equal(lastKnownCalls, 1);
+
+  const unavailable = await ensureForegroundLocationForNearby({
+    getPermission: async () => ({granted: true, canAskAgain: true}),
+    requestPermission: async () => ({granted: true, canAskAgain: true}),
+    hasSavedPosition: async () => false,
+    readPosition: () => readForegroundPositionWithFallback({
+      getCurrentPosition: () => new Promise(() => {}),
+      getLastKnownPosition: async () => null,
+      timeoutMs: 30,
+      lastKnownTimeoutMs: 30,
+    }),
+    savePosition: async () => true,
+    promptOpenSettings: () => {},
+  });
+  assert.deepEqual(unavailable, {permission: 'granted', hasPosition: false});
 });

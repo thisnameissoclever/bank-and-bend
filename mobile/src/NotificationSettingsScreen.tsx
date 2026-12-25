@@ -23,6 +23,7 @@ import {
   DEFAULT_NEARBY_NOTIFICATION_SETTINGS,
   ensureForegroundLocationForNearby,
   nearbySettingsEqual,
+  readForegroundPositionWithFallback,
   readLastForegroundPosition,
   readNearbyNotificationSettings,
   saveLastForegroundPosition,
@@ -214,11 +215,11 @@ function NotificationSettingsInner({
         return;
       }
       try {
-        const fix = await Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced});
-        const saved = await saveLastForegroundPosition(Storage, {
-          lat: fix.coords.latitude,
-          lng: fix.coords.longitude,
+        const point = await readForegroundPositionWithFallback({
+          getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
+          getLastKnownPosition: () => Location.getLastKnownPositionAsync(),
         });
+        const saved = await saveLastForegroundPosition(Storage, point);
         if (alive()) setHasPosition(saved);
       } catch {
         if (alive()) setHasPosition(false);
@@ -337,10 +338,10 @@ function NotificationSettingsInner({
         getPermission: () => Location.getForegroundPermissionsAsync(),
         requestPermission: () => Location.requestForegroundPermissionsAsync(),
         hasSavedPosition: async () => (await readLastForegroundPosition(Storage)) !== null,
-        readPosition: async () => {
-          const fix = await Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced});
-          return {lat: fix.coords.latitude, lng: fix.coords.longitude};
-        },
+        readPosition: () => readForegroundPositionWithFallback({
+          getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
+          getLastKnownPosition: () => Location.getLastKnownPositionAsync(),
+        }),
         savePosition: (point) => saveLastForegroundPosition(Storage, point),
         promptOpenSettings: () => {
           Alert.alert(

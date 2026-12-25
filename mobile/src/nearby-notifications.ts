@@ -309,6 +309,48 @@ export async function saveLastForegroundPosition(store: StorageAdapter, point: O
   }
 }
 
+export async function readForegroundPositionWithFallback(deps: {
+  getCurrentPosition: () => Promise<{coords: {latitude: number; longitude: number}}>;
+  getLastKnownPosition: () => Promise<{coords: {latitude: number; longitude: number}} | null>;
+  timeoutMs?: number;
+  lastKnownTimeoutMs?: number;
+}): Promise<Origin> {
+  const timeoutMs = deps.timeoutMs ?? 3500;
+  const lastKnownTimeoutMs = deps.lastKnownTimeoutMs ?? 1500;
+  const withDeadline = async <T>(work: () => Promise<T>, ms: number): Promise<T> => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        work(),
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(() => reject(new Error('Location request timed out')), ms);
+        }),
+      ]);
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
+    }
+  };
+
+  try {
+    const fix = await withDeadline(deps.getCurrentPosition, timeoutMs);
+    if (Number.isFinite(fix?.coords?.latitude) && Number.isFinite(fix?.coords?.longitude)) {
+      return {lat: fix.coords.latitude, lng: fix.coords.longitude};
+    }
+  } catch {
+    // Fall back to the operating system's last known foreground fix when an active GPS fix stalls or fails.
+  }
+
+  const lastKnown = await withDeadline(deps.getLastKnownPosition, lastKnownTimeoutMs).catch(() => null);
+  if (
+    lastKnown &&
+    Number.isFinite(lastKnown.coords?.latitude) &&
+    Number.isFinite(lastKnown.coords?.longitude)
+  ) {
+    return {lat: lastKnown.coords.latitude, lng: lastKnown.coords.longitude};
+  }
+  throw new Error('Current location unavailable');
+}
+
 export async function clearLastForegroundPosition(store: StorageAdapter): Promise<void> {
   await store.removeItem(NEARBY_LAST_POSITION_KEY).catch(() => {});
 }
