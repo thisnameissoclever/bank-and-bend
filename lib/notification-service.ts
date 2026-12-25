@@ -77,6 +77,7 @@ type SettingsRow = {
 
 type RunStateRow = {
   pacific_day: string;
+  run_version: number | string;
   spots_json: string;
   seen_json: string;
 };
@@ -92,7 +93,7 @@ export type PushPayload = {
 };
 
 export type NotificationJobResult = {
-  status: 'initialized' | 'completed';
+  status: 'initialized' | 'completed' | 'busy';
   day: string;
   catalogChanged: boolean;
   sentUsers: number;
@@ -118,12 +119,13 @@ export type ProjectedSpot = Pick<
   | 'scheduledClosures'
   | 'seasonality'
   | 'seasonalOverride'
+  | 'seasonalCheckedAt'
   | 'waterQuality'
   | 'currentStatus'
 > & {
   lat: 0;
   lng: 0;
-  sources: [];
+  sources: Array<{id: string; title: ''; url: ''; checkedAt: ''; kind: ''; supports: ''}>;
   parking: null;
   fishing: null;
   visualVerification: {status: ''; method: ''; notes: ''; sourceIds: []};
@@ -157,100 +159,117 @@ export type ProjectedSpot = Pick<
   };
 };
 
-// Keep only the non-geographic fields required by snapshot evaluation and message labels.
+// Keep only the non-geographic fields required by snapshot evaluation, advisories, and message labels.
 export function projectSpotsForNotifications(spots: readonly Spot[]): ProjectedSpot[] {
-  return spots.map((spot) => ({
-    id: spot.id,
-    name: spot.name,
-    state: spot.state,
-    waterType: spot.waterType,
-    waterSpeed: [],
-    region: spot.region,
-    lat: 0,
-    lng: 0,
-    driveMinutes: null,
-    species: [],
-    description: '',
-    scores: {...spot.scores},
-    scoreReasons: {
-      seclusion: '',
-      bankQuantity: '',
-      bankQuality: '',
-      accessEase: '',
-      waterManageability: '',
-      scenery: '',
-      seasonalProspects: '',
-      evidence: '',
-    },
-    sources: [],
-    parking: null,
-    fishing: null,
-    visualVerification: {status: '', method: '', notes: '', sourceIds: []},
-    walk: {minutes: null, description: ''},
-    accessNotes: '',
-    currentStatus: {label: '', summary: '', checkedAt: spot.currentStatus.checkedAt},
-    retentionNotes: '',
-    seasonNotes: '',
-    crowdNotes: '',
-    history: {visited: false, notes: ''},
-    unknowns: [],
-    researchLog: [],
-    availability: spot.availability ? {...spot.availability, sourceUrls: []} : undefined,
-    scheduledClosures: spot.scheduledClosures?.map((period) => ({...period, sourceIds: []})),
-    seasonality: spot.seasonality,
-    seasonalOverride: spot.seasonalOverride,
-    waterQuality: spot.waterQuality
-      ? {
-          advisoryId: spot.waterQuality.advisoryId,
-          category: spot.waterQuality.category,
-          status: spot.waterQuality.status,
-          mealAdvice: spot.waterQuality.mealAdvice,
-          summary: '',
-          checkedAt: spot.waterQuality.checkedAt,
-          nextReviewAt: spot.waterQuality.nextReviewAt,
-          nextReviewAction: '',
-          sourceIds: [],
-        }
-      : undefined,
-    stocking: spot.stocking?.events?.length
-      ? {
-          events: spot.stocking.events
-            .filter((event) => event.status === 'confirmed')
-            .map((event) => ({
-              deliveryId: event.deliveryId,
-              date: event.date,
-              through: event.through,
-              datePrecision: event.datePrecision,
-              species: event.species,
-              status: event.status,
-              quantity: null,
-              size: null,
-              sourceIds: [],
-            })),
-        }
-      : undefined,
-    accessAudit: spot.accessAudit
-      ? {
-          status: spot.accessAudit.status,
-          checkedAt: spot.accessAudit.checkedAt,
-          summary: spot.accessAudit.summary,
-          parkingVerified: spot.accessAudit.parkingVerified,
-          fishingVerified: spot.accessAudit.fishingVerified,
-          routeVerified: spot.accessAudit.routeVerified,
-          sourceIds: [],
-          findings: [],
-        }
-      : undefined,
-    privacyReview: spot.privacyReview
-      ? {
-          checkedAt: spot.privacyReview.checkedAt,
-          sourceIds: [],
-          limitations: [],
-          physicalSpaceScore: spot.privacyReview.physicalSpaceScore,
-          physicalSpaceReason: '',
-        }
-      : undefined,
-  }));
+  return spots.map((spot) => {
+    const waterSourceIds = new Set(spot.waterQuality?.sourceIds ?? []);
+    const minimalSources =
+      waterSourceIds.size > 0
+        ? spot.sources
+            .filter((source) => waterSourceIds.has(source.id))
+            .map((source) => ({
+              id: source.id,
+              title: '' as const,
+              url: '' as const,
+              checkedAt: '' as const,
+              kind: '' as const,
+              supports: '' as const,
+            }))
+        : [];
+    return {
+      id: spot.id,
+      name: spot.name,
+      state: spot.state,
+      waterType: spot.waterType,
+      waterSpeed: [],
+      region: spot.region,
+      lat: 0,
+      lng: 0,
+      driveMinutes: null,
+      species: [],
+      description: '',
+      scores: {...spot.scores},
+      scoreReasons: {
+        seclusion: '',
+        bankQuantity: '',
+        bankQuality: '',
+        accessEase: '',
+        waterManageability: '',
+        scenery: '',
+        seasonalProspects: '',
+        evidence: '',
+      },
+      sources: minimalSources,
+      parking: null,
+      fishing: null,
+      visualVerification: {status: '', method: '', notes: '', sourceIds: []},
+      walk: {minutes: null, description: ''},
+      accessNotes: '',
+      currentStatus: {label: '', summary: '', checkedAt: spot.currentStatus.checkedAt},
+      retentionNotes: '',
+      seasonNotes: '',
+      crowdNotes: '',
+      history: {visited: false, notes: ''},
+      unknowns: [],
+      researchLog: [],
+      availability: spot.availability ? {...spot.availability, sourceUrls: []} : undefined,
+      scheduledClosures: spot.scheduledClosures?.map((period) => ({...period, sourceIds: []})),
+      seasonality: spot.seasonality,
+      seasonalOverride: spot.seasonalOverride,
+      seasonalCheckedAt: spot.seasonalCheckedAt,
+      waterQuality: spot.waterQuality
+        ? {
+            advisoryId: spot.waterQuality.advisoryId,
+            category: spot.waterQuality.category,
+            status: spot.waterQuality.status,
+            mealAdvice: spot.waterQuality.mealAdvice,
+            summary: '',
+            checkedAt: spot.waterQuality.checkedAt,
+            nextReviewAt: spot.waterQuality.nextReviewAt,
+            nextReviewAction: '',
+            sourceIds: [...spot.waterQuality.sourceIds],
+          }
+        : undefined,
+      stocking: spot.stocking?.events?.length
+        ? {
+            events: spot.stocking.events
+              .filter((event) => event.status === 'confirmed')
+              .map((event) => ({
+                deliveryId: event.deliveryId,
+                date: event.date,
+                through: event.through,
+                datePrecision: event.datePrecision,
+                species: event.species,
+                status: event.status,
+                quantity: null,
+                size: null,
+                sourceIds: [],
+              })),
+          }
+        : undefined,
+      accessAudit: spot.accessAudit
+        ? {
+            status: spot.accessAudit.status,
+            checkedAt: spot.accessAudit.checkedAt,
+            summary: spot.accessAudit.summary,
+            parkingVerified: spot.accessAudit.parkingVerified,
+            fishingVerified: spot.accessAudit.fishingVerified,
+            routeVerified: spot.accessAudit.routeVerified,
+            sourceIds: [],
+            findings: [],
+          }
+        : undefined,
+      privacyReview: spot.privacyReview
+        ? {
+            checkedAt: spot.privacyReview.checkedAt,
+            sourceIds: [],
+            limitations: [],
+            physicalSpaceScore: spot.privacyReview.physicalSpaceScore,
+            physicalSpaceReason: '',
+          }
+        : undefined,
+    };
+  });
 }
 
 export function applyAvailabilityRecords(
@@ -562,22 +581,45 @@ export async function savePushSubscription(
   }
   const token = input.endpoint.trim();
   const id = createSubscriptionId();
-  const row = await db
-    .prepare(`
-      INSERT INTO push_subscriptions (id, channel, user_id, endpoint, p256dh, auth_secret, updated_at)
-      VALUES ($1, 'expo', $2, $3, NULL, NULL, now())
-      ON CONFLICT (endpoint) DO UPDATE SET
-        channel = 'expo',
-        user_id = EXCLUDED.user_id,
-        p256dh = NULL,
-        auth_secret = NULL,
-        updated_at = now()
-      RETURNING id
-    `)
-    .bind(id, input.userId, token)
-    .first<{id: string}>();
+  const row = input.userId
+    ? await db
+        .prepare(`
+          INSERT INTO push_subscriptions (id, channel, user_id, endpoint, p256dh, auth_secret, updated_at)
+          VALUES ($1, 'expo', $2, $3, NULL, NULL, now())
+          ON CONFLICT (endpoint) DO UPDATE SET
+            channel = 'expo',
+            user_id = EXCLUDED.user_id,
+            p256dh = NULL,
+            auth_secret = NULL,
+            updated_at = now()
+          RETURNING id
+        `)
+        .bind(id, input.userId, token)
+        .first<{id: string}>()
+    : await db
+        .prepare(`
+          INSERT INTO push_subscriptions (id, channel, user_id, endpoint, p256dh, auth_secret, updated_at)
+          VALUES ($1, 'expo', NULL, $2, NULL, NULL, now())
+          ON CONFLICT (endpoint) DO UPDATE SET
+            updated_at = now()
+          WHERE push_subscriptions.channel = 'expo' AND push_subscriptions.user_id IS NULL
+          RETURNING id
+        `)
+        .bind(id, token)
+        .first<{id: string}>();
   if (input.userId) await ensureUserNotificationBaseline(db, input.userId);
   return {id: row?.id ?? id, channel: 'expo'};
+}
+
+export async function getUserWebPushEndpoints(
+  db: Database,
+  userId: string,
+): Promise<string[]> {
+  const result = await db
+    .prepare("SELECT endpoint FROM push_subscriptions WHERE user_id = $1 AND channel = 'web'")
+    .bind(userId)
+    .all<{endpoint: string}>();
+  return result.results.map((row) => row.endpoint);
 }
 
 export async function removePushSubscription(
@@ -626,17 +668,59 @@ export type RunNotificationJobDeps = {
   captureMessages?: boolean;
 };
 
-// Serialize runs so concurrent publish, availability, and daily cron triggers cannot double-send.
+// Serialize runs across processes with a leased DB lock and monotonic run_version check.
 export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<NotificationJobResult> {
   const day = deps.day ?? pacificDate();
   if (!validSeasonDate(day)) throw new Error('Invalid Pacific calendar day');
 
+  const lockToken = randomBytes(16).toString('base64url');
+  const lease = await deps.db
+    .prepare(`
+      INSERT INTO notification_job_lock (id, lock_token, locked_until)
+      VALUES ('singleton', $1, now() + interval '5 minutes')
+      ON CONFLICT (id) DO UPDATE SET
+        lock_token = EXCLUDED.lock_token,
+        locked_until = EXCLUDED.locked_until
+      WHERE notification_job_lock.locked_until < now()
+      RETURNING lock_token
+    `)
+    .bind(lockToken)
+    .first<{lock_token: string}>();
+  if (!lease || lease.lock_token !== lockToken) {
+    return {
+      status: 'busy',
+      day,
+      catalogChanged: false,
+      sentUsers: 0,
+      sentWeb: 0,
+      sentExpo: 0,
+      wokenExpo: 0,
+      prunedSubscriptions: 0,
+      messages: [],
+    };
+  }
+
+  try {
+    return await executeLockedNotificationJob(deps, day);
+  } finally {
+    await deps.db
+      .prepare("DELETE FROM notification_job_lock WHERE id = 'singleton' AND lock_token = $1")
+      .bind(lockToken)
+      .run()
+      .catch(() => {});
+  }
+}
+
+async function executeLockedNotificationJob(
+  deps: RunNotificationJobDeps,
+  day: string,
+): Promise<NotificationJobResult> {
   const projected = projectSpotsForNotifications(deps.effectiveSpots);
   const currentSpotsJson = JSON.stringify(projected);
   const spotNames = new Map(projected.map((spot) => [spot.id, spot.name]));
 
   const runState = await deps.db
-    .prepare("SELECT pacific_day, spots_json, seen_json FROM notification_run_state WHERE id = 'singleton'")
+    .prepare("SELECT pacific_day, run_version, spots_json, seen_json FROM notification_run_state WHERE id = 'singleton'")
     .first<RunStateRow>();
 
   const [subsResult, settingsResult] = await Promise.all([
@@ -671,13 +755,9 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
     const statements = [
       deps.db
         .prepare(`
-          INSERT INTO notification_run_state (id, pacific_day, spots_json, seen_json, updated_at)
-          VALUES ('singleton', $1, $2, $3, now())
-          ON CONFLICT (id) DO UPDATE SET
-            pacific_day = EXCLUDED.pacific_day,
-            spots_json = EXCLUDED.spots_json,
-            seen_json = EXCLUDED.seen_json,
-            updated_at = now()
+          INSERT INTO notification_run_state (id, pacific_day, run_version, spots_json, seen_json, updated_at)
+          VALUES ('singleton', $1, 1, $2, $3, now())
+          ON CONFLICT (id) DO NOTHING
         `)
         .bind(day, currentSpotsJson, JSON.stringify(seen)),
     ];
@@ -692,11 +772,17 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
         favoriteIds: favoriteIdsFromRows(records.results),
         settings,
       };
+      // Only create or update rows for accounts that still exist, avoiding resurrection after deletion.
       statements.push(
         deps.db
           .prepare(`
             INSERT INTO notification_settings (user_id, enabled, stocked, prospects, reopened, advisory, prospects_threshold, baseline_json, updated_at)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, now())
+            SELECT $1, $2, $3, $4, $5, $6, $7, $8, now()
+            WHERE EXISTS (
+              SELECT 1 FROM auth.users u
+              LEFT JOIN account_links l ON l.auth_user_id = u.id::text
+              WHERE COALESCE(l.legacy_user_id, u.id::text) = $1
+            )
             ON CONFLICT (user_id) DO UPDATE SET
               baseline_json = EXCLUDED.baseline_json,
               updated_at = now()
@@ -730,6 +816,7 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
   const prevSpots = JSON.parse(runState.spots_json) as ProjectedSpot[];
   const prevSeen = JSON.parse(runState.seen_json) as NotificationSnapshot;
   const prevDay = runState.pacific_day;
+  const prevVersion = Number(runState.run_version);
   const catalogChanged =
     catalogSignature(prevSpots, prevDay, deps.defaultWeights) !==
       catalogSignature(projected, day, deps.defaultWeights) ||
@@ -748,7 +835,7 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
   let sentExpo = 0;
   const goneEndpoints = new Set<string>();
   const notifiedExpoEndpoints = new Set<string>();
-  const baselineUpdates: Array<{userId: string; settings: NotificationSettingsRecord; baseline: UserBaseline}> = [];
+  const baselineUpdates: Array<{userId: string; settings: NotificationSettingsRecord; baseline: UserBaseline; hadRow: boolean}> = [];
   let nextSeen: NotificationSnapshot = prevSeen;
 
   const basePair = notificationSnapshotPair(
@@ -778,7 +865,7 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
       favoriteIds: currentFavorites,
       settings: currentSettings,
     };
-    baselineUpdates.push({userId, settings: currentSettings, baseline: nextBaseline});
+    baselineUpdates.push({userId, settings: currentSettings, baseline: nextBaseline, hadRow: !!settingsRow});
 
     // A user with no baseline (new sign-in or first subscription) receives zero earlier events.
     if (!previousBaseline) continue;
@@ -817,7 +904,13 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
     if (userSubs.length === 0) continue;
 
     const payload = formatFavoriteNotification(envelope, spotNames, day);
-    const payloadJson = JSON.stringify(payload);
+    // Keep Web Push payload compact so grouped updates across hundreds of spots stay under 4079 bytes.
+    const webPayloadJson = JSON.stringify({
+      title: payload.title,
+      body: payload.body,
+      url: payload.url,
+      tag: payload.tag,
+    });
     let deliveredToUser = false;
 
     const expoMessages: ExpoPushMessage[] = [];
@@ -828,16 +921,20 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
           goneEndpoints.add(sub.endpoint);
           continue;
         }
-        const outcome = await webSender(
-          {endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth_secret},
-          payloadJson,
-        );
-        if (outcome.status === 'sent') {
-          sentWeb++;
-          deliveredToUser = true;
-          if (deps.captureMessages) captured.push({userId, channel: 'web', payload});
-        } else if (outcome.status === 'gone') {
-          goneEndpoints.add(sub.endpoint);
+        try {
+          const outcome = await webSender(
+            {endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth_secret},
+            webPayloadJson,
+          );
+          if (outcome.status === 'sent') {
+            sentWeb++;
+            deliveredToUser = true;
+            if (deps.captureMessages) captured.push({userId, channel: 'web', payload});
+          } else if (outcome.status === 'gone') {
+            goneEndpoints.add(sub.endpoint);
+          }
+        } catch {
+          // Skip a single failing subscription without stalling other users or baseline commits.
         }
       } else if (sub.channel === 'expo') {
         notifiedExpoEndpoints.add(sub.endpoint);
@@ -860,14 +957,18 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
     }
 
     if (expoMessages.length > 0) {
-      const outcome = await expoSender(expoMessages);
-      sentExpo += outcome.sent;
-      for (const token of outcome.goneTokens) goneEndpoints.add(token);
-      if (outcome.sent > 0) {
-        deliveredToUser = true;
-        if (deps.captureMessages) {
-          for (let i = 0; i < outcome.sent; i++) captured.push({userId, channel: 'expo', payload});
+      try {
+        const outcome = await expoSender(expoMessages);
+        sentExpo += outcome.sent;
+        for (const token of outcome.goneTokens) goneEndpoints.add(token);
+        if (outcome.sent > 0) {
+          deliveredToUser = true;
+          if (deps.captureMessages) {
+            for (let i = 0; i < outcome.sent; i++) captured.push({userId, channel: 'expo', payload});
+          }
         }
+      } catch {
+        // Isolate Expo push transport errors from the rest of the notification run.
       }
     }
 
@@ -885,9 +986,13 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
         data: {kind: 'catalog-wake', day},
       }));
     if (wakeMessages.length > 0) {
-      const wakeOutcome = await expoSender(wakeMessages);
-      wokenExpo = wakeOutcome.sent;
-      for (const token of wakeOutcome.goneTokens) goneEndpoints.add(token);
+      try {
+        const wakeOutcome = await expoSender(wakeMessages);
+        wokenExpo = wakeOutcome.sent;
+        for (const token of wakeOutcome.goneTokens) goneEndpoints.add(token);
+      } catch {
+        // Do not roll back favorite notification commits on silent wake transport failures.
+      }
     }
   }
 
@@ -895,32 +1000,43 @@ export async function runNotificationJob(deps: RunNotificationJobDeps): Promise<
     deps.db
       .prepare(`
         UPDATE notification_run_state
-        SET pacific_day = $1, spots_json = $2, seen_json = $3, updated_at = now()
-        WHERE id = 'singleton'
+        SET pacific_day = $1, run_version = run_version + 1, spots_json = $2, seen_json = $3, updated_at = now()
+        WHERE id = 'singleton' AND run_version = $4
       `)
-      .bind(day, currentSpotsJson, JSON.stringify(nextSeen)),
+      .bind(day, currentSpotsJson, JSON.stringify(nextSeen), prevVersion),
   ];
   for (const update of baselineUpdates) {
-    statements.push(
-      deps.db
-        .prepare(`
-          INSERT INTO notification_settings (user_id, enabled, stocked, prospects, reopened, advisory, prospects_threshold, baseline_json, updated_at)
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, now())
-          ON CONFLICT (user_id) DO UPDATE SET
-            baseline_json = EXCLUDED.baseline_json,
-            updated_at = now()
-        `)
-        .bind(
-          update.userId,
-          update.settings.enabled,
-          update.settings.stocked,
-          update.settings.prospects,
-          update.settings.reopened,
-          update.settings.advisory,
-          update.settings.prospectsThreshold,
-          JSON.stringify(update.baseline),
-        ),
-    );
+    if (update.hadRow) {
+      statements.push(
+        deps.db
+          .prepare('UPDATE notification_settings SET baseline_json = $2, updated_at = now() WHERE user_id = $1')
+          .bind(update.userId, JSON.stringify(update.baseline)),
+      );
+    } else {
+      statements.push(
+        deps.db
+          .prepare(`
+            INSERT INTO notification_settings (user_id, enabled, stocked, prospects, reopened, advisory, prospects_threshold, baseline_json, updated_at)
+            SELECT $1, $2, $3, $4, $5, $6, $7, $8, now()
+            WHERE EXISTS (
+              SELECT 1 FROM auth.users u
+              LEFT JOIN account_links l ON l.auth_user_id = u.id::text
+              WHERE COALESCE(l.legacy_user_id, u.id::text) = $1
+            )
+            ON CONFLICT (user_id) DO NOTHING
+          `)
+          .bind(
+            update.userId,
+            update.settings.enabled,
+            update.settings.stocked,
+            update.settings.prospects,
+            update.settings.reopened,
+            update.settings.advisory,
+            update.settings.prospectsThreshold,
+            JSON.stringify(update.baseline),
+          ),
+      );
+    }
   }
   for (const endpoint of goneEndpoints) {
     statements.push(deps.db.prepare('DELETE FROM push_subscriptions WHERE endpoint = $1').bind(endpoint));

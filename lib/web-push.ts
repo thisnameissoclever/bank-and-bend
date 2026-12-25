@@ -99,6 +99,13 @@ export function validateWebPushSubscription(
   if (p256dh.byteLength !== 65 || p256dh[0] !== 0x04) {
     throw new RangeError('Invalid push encryption key.');
   }
+  const curveCheck = createECDH('prime256v1');
+  curveCheck.generateKeys();
+  try {
+    curveCheck.computeSecret(p256dh);
+  } catch {
+    throw new RangeError('Invalid push encryption key.');
+  }
   const auth = fromBase64Url(input.auth);
   if (auth.byteLength !== 16) {
     throw new RangeError('Invalid push auth secret.');
@@ -270,12 +277,12 @@ export async function sendWebPush(
   if (!isAllowedWebPushEndpoint(subscription.endpoint, options?.allowedOrigins)) {
     return {status: 'failed'};
   }
-  const encrypted = encryptWebPushPayload(subscription, payloadJson);
-  const {authorization} = createVapidAuthorization(subscription.endpoint, vapid);
   const fetcher = options?.fetcher ?? globalThis.fetch;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options?.timeoutMs ?? 10000);
   try {
+    const encrypted = encryptWebPushPayload(subscription, payloadJson);
+    const {authorization} = createVapidAuthorization(subscription.endpoint, vapid);
     const response = await fetcher(subscription.endpoint, {
       method: 'POST',
       headers: {

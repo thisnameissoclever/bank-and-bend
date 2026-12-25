@@ -1,6 +1,7 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   Alert,
+  BackHandler,
   Linking,
   Platform,
   Pressable,
@@ -95,9 +96,19 @@ function NotificationSettingsInner({
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
+  const editedRef = useRef(false);
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      onClose();
+      return true;
+    });
+    return () => subscription.remove();
+  }, [onClose]);
 
   useEffect(() => {
     let active = true;
+    let networkSettled = false;
     void Notifications.getPermissionsAsync()
       .then((perm) => {
         if (!active) return;
@@ -112,19 +123,21 @@ function NotificationSettingsInner({
     if (!userId) return () => { active = false; };
 
     void account.notificationsClient.readCachedSettings(userId).then((cached) => {
-      if (!active || !cached) return;
+      if (!active || networkSettled || editedRef.current || !cached) return;
       setSaved(cached);
       setDraft(cached);
     });
     void account.notificationsClient
       .getSettings()
       .then((fresh) => {
+        networkSettled = true;
         if (!active) return;
         setSaved(fresh);
-        setDraft(fresh);
+        if (!editedRef.current) setDraft(fresh);
         setError('');
       })
       .catch(() => {
+        networkSettled = true;
         if (active) setError('Offline or unavailable. Showing saved notification settings.');
       })
       .finally(() => {
@@ -176,11 +189,12 @@ function NotificationSettingsInner({
     setNotice('');
     try {
       const next = await account.notificationsClient.saveSettings(draft);
+      editedRef.current = false;
       setSaved(next);
       setDraft(next);
       setNotice('Settings saved.');
     } catch {
-      setError('Could not save notification settings. Please try again.');
+      setError('Could not save your favorite notification settings. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -236,7 +250,10 @@ function NotificationSettingsInner({
           {userId ? (
             <View style={styles.card}>
               <View style={styles.toggleRow}>
-                <Text style={styles.sectionTitle}>Favorite spots</Text>
+                <View style={styles.rowText}>
+                  <Text style={styles.sectionTitle}>Favorite spots</Text>
+                  <Text style={styles.rowDesc}>Applies to your account across devices</Text>
+                </View>
                 <Switch
                   accessibilityLabel="Favorite notifications"
                   value={draft.enabled}
@@ -244,119 +261,150 @@ function NotificationSettingsInner({
                   trackColor={{false: '#263c32', true: '#e7efb7'}}
                   thumbColor={draft.enabled ? '#142c20' : '#eef5f0'}
                   onValueChange={(value) => {
+                    editedRef.current = true;
                     setNotice('');
                     setDraft((current) => ({...current, enabled: value}));
                   }}
                 />
               </View>
 
-              <View style={[styles.indent, !draft.enabled && styles.indentDisabled]}>
-                <View style={styles.toggleRow}>
-                  <View style={styles.rowText}>
-                    <Text style={styles.rowLabel}>Favorite stocked</Text>
-                    <Text style={styles.rowDesc}>Confirmed fish deliveries</Text>
-                  </View>
-                  <Switch
-                    accessibilityLabel="Favorite stocked"
-                    value={draft.stocked}
-                    disabled={loading || saving || !draft.enabled}
-                    trackColor={{false: '#263c32', true: '#e7efb7'}}
-                    thumbColor={draft.stocked ? '#142c20' : '#eef5f0'}
-                    onValueChange={(value) => {
-                      setNotice('');
-                      setDraft((current) => ({...current, stocked: value}));
-                    }}
-                  />
-                </View>
-
-                <View style={styles.subGroup}>
+              {draft.enabled && (
+                <View style={styles.indent}>
                   <View style={styles.toggleRow}>
                     <View style={styles.rowText}>
-                      <Text style={styles.rowLabel}>Current-season prospects</Text>
-                      <Text style={styles.rowDesc}>Notify when a favorite reaches this score</Text>
+                      <Text style={styles.rowLabel}>Favorite stocked</Text>
+                      <Text style={styles.rowDesc}>Confirmed fish deliveries</Text>
                     </View>
                     <Switch
-                      accessibilityLabel="Current-season prospects"
-                      value={draft.prospects}
-                      disabled={loading || saving || !draft.enabled}
+                      accessibilityLabel="Favorite stocked"
+                      value={draft.stocked}
+                      disabled={loading || saving}
                       trackColor={{false: '#263c32', true: '#e7efb7'}}
-                      thumbColor={draft.prospects ? '#142c20' : '#eef5f0'}
+                      thumbColor={draft.stocked ? '#142c20' : '#eef5f0'}
                       onValueChange={(value) => {
+                        editedRef.current = true;
                         setNotice('');
-                        setDraft((current) => ({...current, prospects: value}));
+                        setDraft((current) => ({...current, stocked: value}));
                       }}
                     />
                   </View>
-                  <View style={styles.inlineSetting}>
-                    <Text style={styles.inlineLabel}>Threshold</Text>
-                    <View style={styles.chipRow}>
-                      {THRESHOLD_OPTIONS.map((value) => {
-                        const selected = draft.prospectsThreshold === value;
-                        const disabled = loading || saving || !draft.enabled || !draft.prospects;
-                        return (
-                          <Pressable
-                            key={value}
-                            accessibilityRole="radio"
-                            accessibilityState={{checked: selected, disabled}}
-                            accessibilityLabel={`Threshold ${value} out of 10`}
-                            disabled={disabled}
-                            onPress={() => {
-                              setNotice('');
-                              setDraft((current) => ({...current, prospectsThreshold: value}));
-                            }}
-                            style={[styles.chip, selected && styles.chipSelected]}
-                          >
-                            <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-                              {value} / 10
-                            </Text>
-                          </Pressable>
-                        );
-                      })}
+
+                  <View style={styles.subGroup}>
+                    <View style={styles.toggleRow}>
+                      <View style={styles.rowText}>
+                        <Text style={styles.rowLabel}>Current-season prospects</Text>
+                        <Text style={styles.rowDesc}>
+                          {draft.prospects ? 'At or above minimum score' : 'Off for favorite spots'}
+                        </Text>
+                      </View>
+                      <Switch
+                        accessibilityLabel="Current-season prospects"
+                        value={draft.prospects}
+                        disabled={loading || saving}
+                        trackColor={{false: '#263c32', true: '#e7efb7'}}
+                        thumbColor={draft.prospects ? '#142c20' : '#eef5f0'}
+                        onValueChange={(value) => {
+                          editedRef.current = true;
+                          setNotice('');
+                          setDraft((current) => ({...current, prospects: value}));
+                        }}
+                      />
                     </View>
+                    {draft.prospects && (
+                      <View style={styles.inlineSetting}>
+                        <Text style={styles.inlineLabel}>Minimum score</Text>
+                        <View style={styles.chipRow}>
+                          {THRESHOLD_OPTIONS.map((value) => {
+                            const selected = draft.prospectsThreshold === value;
+                            const disabled = loading || saving;
+                            return (
+                              <Pressable
+                                key={value}
+                                accessibilityRole="radio"
+                                accessibilityState={{checked: selected, disabled}}
+                                accessibilityLabel={`Minimum score ${value} out of 10`}
+                                disabled={disabled}
+                                onPress={() => {
+                                  editedRef.current = true;
+                                  setNotice('');
+                                  setDraft((current) => ({...current, prospectsThreshold: value}));
+                                }}
+                                style={[styles.chip, selected && styles.chipSelected]}
+                              >
+                                <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
+                                  {value} / 10
+                                </Text>
+                              </Pressable>
+                            );
+                          })}
+                        </View>
+                      </View>
+                    )}
                   </View>
-                </View>
 
-                <View style={styles.toggleRow}>
-                  <View style={styles.rowText}>
-                    <Text style={styles.rowLabel}>Favorite reopens</Text>
-                    <Text style={styles.rowDesc}>Changes from inactive to active</Text>
+                  <View style={styles.toggleRow}>
+                    <View style={styles.rowText}>
+                      <Text style={styles.rowLabel}>Favorite reopens</Text>
+                      <Text style={styles.rowDesc}>Spot changes from closed to open</Text>
+                    </View>
+                    <Switch
+                      accessibilityLabel="Favorite reopens"
+                      value={draft.reopened}
+                      disabled={loading || saving}
+                      trackColor={{false: '#263c32', true: '#e7efb7'}}
+                      thumbColor={draft.reopened ? '#142c20' : '#eef5f0'}
+                      onValueChange={(value) => {
+                        editedRef.current = true;
+                        setNotice('');
+                        setDraft((current) => ({...current, reopened: value}));
+                      }}
+                    />
                   </View>
-                  <Switch
-                    accessibilityLabel="Favorite reopens"
-                    value={draft.reopened}
-                    disabled={loading || saving || !draft.enabled}
-                    trackColor={{false: '#263c32', true: '#e7efb7'}}
-                    thumbColor={draft.reopened ? '#142c20' : '#eef5f0'}
-                    onValueChange={(value) => {
-                      setNotice('');
-                      setDraft((current) => ({...current, reopened: value}));
-                    }}
-                  />
-                </View>
 
-                <View style={styles.toggleRow}>
-                  <View style={styles.rowText}>
-                    <Text style={styles.rowLabel}>Water-quality advisory</Text>
-                    <Text style={styles.rowDesc}>New caution or active advisory</Text>
+                  <View style={styles.toggleRow}>
+                    <View style={styles.rowText}>
+                      <Text style={styles.rowLabel}>Favorite water-quality advisory</Text>
+                      <Text style={styles.rowDesc}>New caution or health advisory</Text>
+                    </View>
+                    <Switch
+                      accessibilityLabel="Favorite water-quality advisory"
+                      value={draft.advisory}
+                      disabled={loading || saving}
+                      trackColor={{false: '#263c32', true: '#e7efb7'}}
+                      thumbColor={draft.advisory ? '#142c20' : '#eef5f0'}
+                      onValueChange={(value) => {
+                        editedRef.current = true;
+                        setNotice('');
+                        setDraft((current) => ({...current, advisory: value}));
+                      }}
+                    />
                   </View>
-                  <Switch
-                    accessibilityLabel="Water-quality advisory"
-                    value={draft.advisory}
-                    disabled={loading || saving || !draft.enabled}
-                    trackColor={{false: '#263c32', true: '#e7efb7'}}
-                    thumbColor={draft.advisory ? '#142c20' : '#eef5f0'}
-                    onValueChange={(value) => {
-                      setNotice('');
-                      setDraft((current) => ({...current, advisory: value}));
-                    }}
-                  />
                 </View>
+              )}
+
+              <View style={styles.cardActions}>
+                {error ? <Text style={styles.error}>{error}</Text> : null}
+                {notice ? <Text accessibilityLiveRegion="polite" style={styles.savedNote}>{notice}</Text> : null}
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={!dirty || saving}
+                  onPress={() => { void handleSave(); }}
+                  style={({pressed}) => [
+                    styles.btnPrimary,
+                    (!dirty || saving) && styles.btnPrimaryDisabled,
+                    pressed && dirty && !saving && styles.pressed,
+                  ]}
+                >
+                  <Text style={[styles.btnPrimaryText, (!dirty || saving) && styles.btnPrimaryDisabledText]}>
+                    {saving ? 'Saving…' : 'Save favorite settings'}
+                  </Text>
+                </Pressable>
               </View>
             </View>
           ) : (
             <View style={styles.card}>
               <Text style={styles.cardTitle}>Favorite spots</Text>
-              <Text style={styles.rowDesc}>Sign in to receive updates when a favorite spot changes.</Text>
+              <Text style={styles.rowDesc}>Log in to receive updates when a favorite spot changes.</Text>
               <Pressable
                 accessibilityRole="button"
                 onPress={() => { void account.accountSession.present('login'); }}
@@ -365,26 +413,6 @@ function NotificationSettingsInner({
                 <Text style={styles.btnSecondaryText}>Log in</Text>
               </Pressable>
             </View>
-          )}
-
-          {error ? <Text style={styles.error}>{error}</Text> : null}
-          {notice ? <Text accessibilityLiveRegion="polite" style={styles.savedNote}>{notice}</Text> : null}
-
-          {userId && (
-            <Pressable
-              accessibilityRole="button"
-              disabled={!dirty || saving}
-              onPress={() => { void handleSave(); }}
-              style={({pressed}) => [
-                styles.btnPrimary,
-                (!dirty || saving) && styles.btnPrimaryDisabled,
-                pressed && dirty && !saving && styles.pressed,
-              ]}
-            >
-              <Text style={[styles.btnPrimaryText, (!dirty || saving) && styles.btnPrimaryDisabledText]}>
-                {saving ? 'Saving…' : 'Save settings'}
-              </Text>
-            </Pressable>
           )}
         </View>
       </ScrollView>
@@ -424,7 +452,7 @@ const styles = StyleSheet.create({
   rowLabel: {fontSize: 14, fontWeight: '600', color: '#eef5f0'},
   rowDesc: {fontSize: 12, color: '#a9bfb2', lineHeight: 17},
   indent: {paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: '#294437', gap: 12},
-  indentDisabled: {opacity: 0.55},
+  cardActions: {gap: 10, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#24392f'},
   subGroup: {gap: 8},
   inlineSetting: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8},
   inlineLabel: {fontSize: 13, color: '#a9bfb2'},

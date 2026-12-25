@@ -129,6 +129,13 @@ export function createMobileNotificationsClient(options: MobileNotificationsClie
   const timeoutMs = options.timeoutMs ?? 10000;
   let lastRegisteredToken: string | null = null;
   const cachedSettings = new Map<string, FavoriteNotificationSettings>();
+  let pushQueue: Promise<unknown> = Promise.resolve();
+
+  const serializePush = <T,>(run: () => Promise<T>): Promise<T> => {
+    const next = pushQueue.then(run, run);
+    pushQueue = next.then(() => undefined, () => undefined);
+    return next;
+  };
 
   const cacheKeyFor = (userId: string) => `${SETTINGS_CACHE_PREFIX}${userId}`;
 
@@ -249,12 +256,7 @@ export function createMobileNotificationsClient(options: MobileNotificationsClie
     return parsed;
   }
 
-  async function registerPushToken(token: string): Promise<void> {
-    const trimmed = token.trim();
-    if (!trimmed) return;
-    lastRegisteredToken = trimmed;
-    await options.store.setItem(PUSH_TOKEN_STORAGE_KEY, trimmed).catch(() => {});
-    const session = snapshotSession();
+  async function postPushTokenOnce(trimmed: string, session: AccountSession | null): Promise<void> {
     const headers: Record<string, string> = {'Content-Type': 'application/json'};
     if (session) {
       headers.Authorization = `Bearer ${session.accessToken}`;
@@ -275,29 +277,47 @@ export function createMobileNotificationsClient(options: MobileNotificationsClie
     }
   }
 
-  async function unbindCurrentAccount(): Promise<void> {
-    const session = snapshotSession();
-    if (!session) return;
-    const token = lastRegisteredToken ?? (await options.store.getItem(PUSH_TOKEN_STORAGE_KEY).catch(() => null));
-    if (!token) return;
-    try {
-      await fetchWithTimeout(
-        fetcher,
-        `${origin}/api/notifications/subscriptions`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${session.accessToken}`,
-            'X-Confirmed-Account': session.userId,
+  function registerPushToken(token: string): Promise<void> {
+    const trimmed = token.trim();
+    if (!trimmed) return Promise.resolve();
+    return serializePush(async () => {
+      lastRegisteredToken = trimmed;
+      await options.store.setItem(PUSH_TOKEN_STORAGE_KEY, trimmed).catch(() => {});
+      const initial = snapshotSession();
+      await postPushTokenOnce(trimmed, initial);
+      // Re-sync once if authentication completed or switched while registration was in flight.
+      const latest = snapshotSession();
+      if (latest?.userId !== initial?.userId || latest?.accessToken !== initial?.accessToken) {
+        await postPushTokenOnce(trimmed, latest);
+      }
+    });
+  }
+
+  function unbindCurrentAccount(): Promise<void> {
+    return serializePush(async () => {
+      const session = snapshotSession();
+      if (!session) return;
+      const token = lastRegisteredToken ?? (await options.store.getItem(PUSH_TOKEN_STORAGE_KEY).catch(() => null));
+      if (!token) return;
+      try {
+        await fetchWithTimeout(
+          fetcher,
+          `${origin}/api/notifications/subscriptions`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${session.accessToken}`,
+              'X-Confirmed-Account': session.userId,
+            },
+            body: JSON.stringify({channel: 'expo', token, unbindAccount: true}),
           },
-          body: JSON.stringify({channel: 'expo', token, unbindAccount: true}),
-        },
-        5000,
-      );
-    } catch {
-      // Sign-out proceeds even when offline; the next sign-in or token refresh reconciles ownership.
-    }
+          5000,
+        );
+      } catch {
+        // Sign-out proceeds even when offline; the next sign-in or token refresh reconciles ownership.
+      }
+    });
   }
 
   return {

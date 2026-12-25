@@ -33,30 +33,34 @@ async function main() {
   }
 
   const db = createDatabase(dbUrl);
-  const baseSpots = JSON.parse(readFileSync(spotsPath, 'utf8')) as Spot[];
-  const editorId = process.env.AVAILABILITY_EDITOR_ID;
-  const [availability, scoring] = await Promise.all([
-    createAvailabilityStore(db, editorId).get(),
-    createScoringStore(db, editorId).get(),
-  ]);
-  const result = await runNotificationJob({
-    db,
-    effectiveSpots: applyAvailabilityRecords(baseSpots, availability.records),
-    defaultWeights: scoring.weights,
-    vapid: getConfiguredVapidConfig(),
-  });
-  console.log(
-    JSON.stringify({
-      status: result.status,
-      day: result.day,
-      catalogChanged: result.catalogChanged,
-      sentUsers: result.sentUsers,
-      sentWeb: result.sentWeb,
-      sentExpo: result.sentExpo,
-      wokenExpo: result.wokenExpo,
-      prunedSubscriptions: result.prunedSubscriptions,
-    }),
-  );
+  try {
+    const baseSpots = JSON.parse(readFileSync(spotsPath, 'utf8')) as Spot[];
+    const editorId = process.env.AVAILABILITY_EDITOR_ID;
+    const [availability, scoring] = await Promise.all([
+      createAvailabilityStore(db, editorId).get(),
+      createScoringStore(db, editorId).get(),
+    ]);
+    const result = await runNotificationJob({
+      db,
+      effectiveSpots: applyAvailabilityRecords(baseSpots, availability.records),
+      defaultWeights: scoring.weights,
+      vapid: getConfiguredVapidConfig(),
+    });
+    console.log(
+      JSON.stringify({
+        status: result.status,
+        day: result.day,
+        catalogChanged: result.catalogChanged,
+        sentUsers: result.sentUsers,
+        sentWeb: result.sentWeb,
+        sentExpo: result.sentExpo,
+        wokenExpo: result.wokenExpo,
+        prunedSubscriptions: result.prunedSubscriptions,
+      }),
+    );
+  } finally {
+    await db.close?.();
+  }
 }
 
 main().catch((error: unknown) => {

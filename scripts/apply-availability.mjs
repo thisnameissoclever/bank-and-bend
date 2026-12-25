@@ -72,8 +72,8 @@ async function main(args) {
       processAvailabilityProposal((text, params) => tx.unsafe(text, params), records, apply));
     console.log(JSON.stringify({proposal: path, commit, mode: apply ? 'apply' : 'dry-run', records: results}, null, 2));
     if (apply && results.some(row => row.status === 'written')) {
+      const db = createDatabase(url);
       try {
-        const db = createDatabase(url);
         const editorId = process.env.AVAILABILITY_EDITOR_ID;
         const [availability, scoring] = await Promise.all([
           createAvailabilityStore(db, editorId).get(),
@@ -88,6 +88,8 @@ async function main(args) {
         console.log(JSON.stringify({notifications: {status: job.status, sentUsers: job.sentUsers, wokenExpo: job.wokenExpo}}));
       } catch {
         console.warn('Availability changes saved, but the notification run failed.');
+      } finally {
+        await db.close?.();
       }
     }
   } finally {

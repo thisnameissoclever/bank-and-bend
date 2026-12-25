@@ -11,9 +11,9 @@ import {
   type DatabaseResult,
   type Statement,
 } from '../lib/database.ts';
-import {WEIGHTS, type Spot} from '../lib/model.ts';
+import {WEIGHTS, availabilityFor, fitAssessmentForDay, scoresForDay, type Spot} from '../lib/model.ts';
 import {createNotificationRoutes, verifyCronSecret} from '../lib/notification-routes.ts';
-import {runNotificationJob} from '../lib/notification-service.ts';
+import {projectSpotsForNotifications, runNotificationJob} from '../lib/notification-service.ts';
 import {createAvailabilityStore} from '../lib/availability-store.ts';
 import {
   decryptWebPushPayload,
@@ -21,6 +21,7 @@ import {
   generateVapidKeys,
   isAllowedWebPushEndpoint,
   sendWebPush,
+  validateWebPushSubscription,
 } from '../lib/web-push.ts';
 import {sendExpoPushMessages, type ExpoPushMessage} from '../lib/expo-push.ts';
 
@@ -245,9 +246,10 @@ test('threshold crossings fire once, re-arm after dropping below, and group mult
     assert.equal(r2.sentUsers, 1);
     assert.equal(r2.sentWeb, 1);
     assert.equal(sent.length, 1);
-    const grouped = JSON.parse(sent[0]) as {title: string; body: string; spotIds: string[]};
+    const grouped = JSON.parse(sent[0]) as {title: string; body: string; url: string; tag: string};
     assert.equal(grouped.title, '2 favorite spots updated');
-    assert.deepEqual(grouped.spotIds, ['battle-ground', 'kress-lake']);
+    assert.deepEqual(Object.keys(grouped).sort(), ['body', 'tag', 'title', 'url']);
+    assert.deepEqual(r2.messages[0].payload.spotIds, ['battle-ground', 'kress-lake']);
 
     // Run 3 stays above threshold (8 -> 9): silent.
     const r3 = await runNotificationJob({
@@ -440,7 +442,7 @@ test('scheduled stocking and high water stay silent; confirmed delivery, reopen,
       .bind(USER_A, subKeys.publicKey, subKeys.auth)
       .run();
 
-    const payloads: Array<{reasons: Array<{type: string; spotIds: string[]}>}> = [];
+    const payloads: Array<{title: string; body: string; url: string; tag: string}> = [];
     const sendWeb = async (_sub: {endpoint: string; p256dh: string; auth: string}, payloadJson: string) => {
       payloads.push(JSON.parse(payloadJson));
       return {status: 'sent' as const, httpStatus: 201};
@@ -473,9 +475,9 @@ test('scheduled stocking and high water stay silent; confirmed delivery, reopen,
     const reopened = createSampleSpot('kress-lake', 'Kress Lake', {
       availability: {active: true, reason: 'Reopened.', checkedAt: '2026-03-03', sourceUrls: []},
     });
-    await runNotificationJob({db, effectiveSpots: [reopened], defaultWeights: WEIGHTS, day: '2026-03-03', sendWeb});
+    const reopenRun = await runNotificationJob({db, effectiveSpots: [reopened], defaultWeights: WEIGHTS, day: '2026-03-03', sendWeb, captureMessages: true});
     assert.equal(payloads.length, 1);
-    assert.deepEqual(payloads[0].reasons, [{type: 'reopened', spotIds: ['kress-lake']}]);
+    assert.deepEqual(reopenRun.messages[0].payload.reasons, [{type: 'reopened', spotIds: ['kress-lake']}]);
 
     // New water-quality caution sends one advisory notification.
     const advisory = createSampleSpot('kress-lake', 'Kress Lake', {
@@ -490,9 +492,9 @@ test('scheduled stocking and high water stay silent; confirmed delivery, reopen,
         sourceIds: [],
       },
     });
-    await runNotificationJob({db, effectiveSpots: [advisory], defaultWeights: WEIGHTS, day: '2026-03-04', sendWeb});
+    const advisoryRun = await runNotificationJob({db, effectiveSpots: [advisory], defaultWeights: WEIGHTS, day: '2026-03-04', sendWeb, captureMessages: true});
     assert.equal(payloads.length, 2);
-    assert.deepEqual(payloads[1].reasons, [{type: 'advisory', spotIds: ['kress-lake']}]);
+    assert.deepEqual(advisoryRun.messages[0].payload.reasons, [{type: 'advisory', spotIds: ['kress-lake']}]);
 
     // Confirmed delivery sends one stocked notification.
     const confirmed = createSampleSpot('kress-lake', 'Kress Lake', {
@@ -508,9 +510,9 @@ test('scheduled stocking and high water stay silent; confirmed delivery, reopen,
         events: [{date: '2026-03-05', status: 'confirmed', species: 'trout', quantity: 400, size: null, sourceIds: []}],
       },
     });
-    await runNotificationJob({db, effectiveSpots: [confirmed], defaultWeights: WEIGHTS, day: '2026-03-05', sendWeb});
+    const stockedRun = await runNotificationJob({db, effectiveSpots: [confirmed], defaultWeights: WEIGHTS, day: '2026-03-05', sendWeb, captureMessages: true});
     assert.equal(payloads.length, 3);
-    assert.deepEqual(payloads[2].reasons, [{type: 'stocked', spotIds: ['kress-lake']}]);
+    assert.deepEqual(stockedRun.messages[0].payload.reasons, [{type: 'stocked', spotIds: ['kress-lake']}]);
   } finally {
     await pg.close();
   }
@@ -701,4 +703,110 @@ test('Web Push encrypts RFC 8291 payloads, validates endpoints, and prunes HTTP 
   );
   assert.equal(expoResult.sent, 1);
   assert.deepEqual(expoResult.goneTokens, ['ExponentPushToken[deadToken123456]']);
+});
+
+test('notification job lease prevents overlapping runs, preserves catch-and-release advisories across all real spots, and isolates bad Web Push keys', async () => {
+  // 1. Parity check across all real spots in data/spots.json (including catch-and-release advisory spots like offut-lake-resort).
+  const allSpots = JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[];
+  const projected = projectSpotsForNotifications(allSpots) as unknown as Spot[];
+  for (let i = 0; i < allSpots.length; i++) {
+    const real = allSpots[i];
+    const proj = projected[i];
+    assert.deepEqual(scoresForDay(proj, '2026-12-25'), scoresForDay(real, '2026-12-25'), `scoresForDay mismatch on ${real.id}`);
+    assert.deepEqual(fitAssessmentForDay(proj, WEIGHTS, '2026-12-25').score, fitAssessmentForDay(real, WEIGHTS, '2026-12-25').score, `fit mismatch on ${real.id}`);
+    assert.equal(availabilityFor(proj, '2026-12-25').active, availabilityFor(real, '2026-12-25').active, `availability mismatch on ${real.id}`);
+  }
+  const offut = projected.find((spot) => spot.id === 'offut-lake-resort');
+  assert.ok(offut);
+  assert.equal(scoresForDay(offut, '2026-12-25').seasonalProspects, null);
+
+  // 2. Off-curve 65-byte p256dh key is rejected on validate and fails safely inside sendWebPush.
+  const badKey = Buffer.alloc(65, 0x01);
+  badKey[0] = 0x04;
+  const auth = randomBytes(16).toString('base64url');
+  assert.throws(() =>
+    validateWebPushSubscription({
+      endpoint: 'https://fcm.googleapis.com/fcm/send/bad',
+      p256dh: badKey.toString('base64url'),
+      auth,
+    }),
+  );
+  const badSend = await sendWebPush(
+    {endpoint: 'https://fcm.googleapis.com/fcm/send/bad', p256dh: badKey.toString('base64url'), auth},
+    JSON.stringify({title: 'Test', body: 'Body', url: '/', tag: 't'}),
+    generateVapidKeys(),
+    {fetcher: async () => new Response(null, {status: 201})},
+  );
+  assert.equal(badSend.status, 'failed');
+
+  // 3. Concurrent job lease returns busy, 200-spot grouped Web Push stays under 4079 bytes, deleted account is not resurrected, and unauthenticated Expo POST cannot clear user_id.
+  const {pg, db, addFavorite, getIdentity} = await setupDb();
+  try {
+    await pg.query("INSERT INTO notification_job_lock (id, lock_token, locked_until) VALUES ('singleton', 'other', now() + interval '5 minutes')");
+    const busyRun = await runNotificationJob({
+      db,
+      effectiveSpots: [createSampleSpot('kress-lake', 'Kress Lake')],
+      defaultWeights: WEIGHTS,
+      day: '2026-03-01',
+    });
+    assert.equal(busyRun.status, 'busy');
+    await pg.query("DELETE FROM notification_job_lock WHERE id = 'singleton'");
+
+    const spotsBefore = Array.from({length: 200}, (_, idx) =>
+      createSampleSpot(`sample-spot-${String(idx).padStart(3, '0')}-river-bank`, `Spot ${idx}`, {
+        seasonality: {monthlyScores: Array(12).fill(7), rationale: 'Test.', sourceIds: [], reviewedAt: '2026-03-01'},
+      }),
+    );
+    const spotsAfter = spotsBefore.map((s) => ({
+      ...s,
+      seasonality: {monthlyScores: Array(12).fill(8), rationale: 'Test.', sourceIds: [], reviewedAt: '2026-03-02'},
+    }));
+    for (const spot of spotsBefore) await addFavorite(USER_A, spot.id);
+    const subKeys = makeWebSubKeys();
+    await db
+      .prepare("INSERT INTO push_subscriptions (id, channel, user_id, endpoint, p256dh, auth_secret) VALUES ('sub_a', 'web', $1, 'https://fcm.googleapis.com/fcm/send/a', $2, $3)")
+      .bind(USER_A, subKeys.publicKey, subKeys.auth)
+      .run();
+    const sentWebPayloads: string[] = [];
+    const sendWeb = async (_sub: {endpoint: string; p256dh: string; auth: string}, payloadJson: string) => {
+      sentWebPayloads.push(payloadJson);
+      return {status: 'sent' as const, httpStatus: 201};
+    };
+    await runNotificationJob({db, effectiveSpots: spotsBefore, defaultWeights: WEIGHTS, day: '2026-03-01', sendWeb});
+    const run2 = await runNotificationJob({db, effectiveSpots: spotsAfter, defaultWeights: WEIGHTS, day: '2026-03-02', sendWeb});
+    assert.equal(run2.sentWeb, 1);
+    assert.ok(Buffer.byteLength(sentWebPayloads[0], 'utf8') < 4079);
+    const parsedWeb = JSON.parse(sentWebPayloads[0]) as Record<string, unknown>;
+    assert.deepEqual(Object.keys(parsedWeb).sort(), ['body', 'tag', 'title', 'url']);
+
+    // Deleted account with a stale in-memory row is not resurrected by baselineUpdates.
+    await pg.query('DELETE FROM notification_settings WHERE user_id = $1', [USER_B]);
+    await pg.query('DELETE FROM auth.users WHERE id = $1', [USER_B]);
+    await pg.query("INSERT INTO push_subscriptions (id, channel, user_id, endpoint, p256dh, auth_secret) VALUES ('sub_deleted', 'expo', $1, 'ExponentPushToken[deletedUser12345]', NULL, NULL)", [USER_B]);
+    await runNotificationJob({db, effectiveSpots: spotsAfter, defaultWeights: WEIGHTS, day: '2026-03-03', sendWeb, sendExpo: async (m) => ({sent: m.length, goneTokens: [], failed: 0})});
+    assert.equal((await pg.query('SELECT user_id FROM notification_settings WHERE user_id = $1', [USER_B])).rows.length, 0);
+
+    // Unauthenticated Expo POST cannot clear user_id on a bound token.
+    const routes = createNotificationRoutes({
+      getDatabase: () => db,
+      getAccountIdentity: getIdentity,
+      spots: spotsAfter,
+      day: () => '2026-03-03',
+    });
+    const token = 'ExponentPushToken[boundUserToken1234]';
+    await routes.postSubscription(new Request(`${ORIGIN}/api/notifications/subscriptions`, {
+      method: 'POST',
+      headers: {authorization: 'Bearer user-a', 'content-type': 'application/json'},
+      body: JSON.stringify({channel: 'expo', token}),
+    }));
+    await routes.postSubscription(new Request(`${ORIGIN}/api/notifications/subscriptions`, {
+      method: 'POST',
+      headers: {'content-type': 'application/json'},
+      body: JSON.stringify({channel: 'expo', token}),
+    }));
+    const tokenRow = await pg.query<{user_id: string | null}>('SELECT user_id FROM push_subscriptions WHERE endpoint = $1', [token]);
+    assert.equal(tokenRow.rows[0].user_id, USER_A);
+  } finally {
+    await pg.close();
+  }
 });

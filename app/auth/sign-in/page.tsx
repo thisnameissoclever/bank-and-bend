@@ -6,6 +6,7 @@ import { clearDeletedAccountPending, signalAccountDeleted, personalStorage, tabS
 import { safeReturnPath } from '../../../lib/auth/return-path';
 import { clearFavoriteIntentForOwner, confirmFavoritePassword, discardFavoriteIntent, discardPendingFavoriteIntent, enterFavoriteSignIn, favoriteDestination, prepareFavoriteCallback } from '../../../lib/favorite-intent';
 import { clearFavoriteMigration } from '../../../lib/favorites';
+import { cleanupBrowserPushOnAccountExit } from '../../../lib/browser-push-cleanup';
 import PersonalWeights from '../../PersonalWeights';
 import './signin.css';
 import './weights.css';
@@ -248,6 +249,7 @@ export default function SignIn() {
         setBusy(true);
         setMessage('');
         try {
+            await cleanupBrowserPushOnAccountExit(confirmedUserId);
             if (!signOutSession.current) signOutSession.current = await captureConfirmedSession(confirmedUserId);
             await clearCapturedSession(signOutSession.current, document, 'global');
             clearTabRecoveredPreferences(tabStorage(), confirmedUserId);
@@ -280,6 +282,7 @@ export default function SignIn() {
             try { clearFavoriteIntentForOwner(confirmedUserId); } catch {}
             try { clearFavoriteMigration(personalStorage(), confirmedUserId); } catch {}
             try { signalAccountDeleted(personalStorage(), confirmedUserId); } catch {}
+            await cleanupBrowserPushOnAccountExit(null);
         }
         catch {
             setMessage('We couldn’t complete the deletion. Try again.');

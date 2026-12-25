@@ -7,6 +7,7 @@ import {createScoringStore} from './scoring-settings.ts';
 import {
   applyAvailabilityRecords,
   getNotificationSettings,
+  getUserWebPushEndpoints,
   removePushSubscription,
   runNotificationJob,
   saveNotificationSettings,
@@ -127,9 +128,12 @@ export function createNotificationRoutes(deps: NotificationRoutesDeps) {
         if (confirmed !== null && confirmed !== identity.authId) {
           return response({error: 'Account changed. Please reload and try again.'}, 412);
         }
-        const settings = await getNotificationSettings(deps.getDatabase(), identity.storageId);
+        const [settings, webEndpoints] = await Promise.all([
+          getNotificationSettings(deps.getDatabase(), identity.storageId),
+          getUserWebPushEndpoints(deps.getDatabase(), identity.storageId),
+        ]);
         return response(
-          {settings, vapidPublicKey: vapidFor()?.publicKey ?? null},
+          {settings, webEndpoints, vapidPublicKey: vapidFor()?.publicKey ?? null},
           200,
           {'X-Confirmed-Account': identity.authId},
         );
