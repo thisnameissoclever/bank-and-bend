@@ -23,13 +23,13 @@ export default function PrivacyPage() {
       </header>
       <main className={styles.main}>
         <h1>Bank &amp; Bend Privacy Policy</h1>
-        <p>You can browse fishing spots without an account. The website and mobile apps store local map settings and offline spot data on your device and, if you sign in, your session.</p>
+        <p>You can browse fishing spots without an account. The website stores local map settings on your device, the mobile apps also store offline spot data, and if you sign in, your device stores your session.</p>
         <h2>Accounts and sign-in</h2>
-        <p>You can sign in with Google, Apple, or an email address and password. Sign-in providers share your account ID, email address, and basic profile details to sign you in. Supabase handles authentication and stores your account, public username, favorites, visits, comments, photos, notification settings, and scoring preferences across devices.</p>
+        <p>You can sign in with Google, Apple, or an email address and password. Google and Apple share your account ID, email address, and basic profile details to sign you in. Supabase handles authentication and stores your account, public username, favorites, visit logs, comments, photos, notification settings, custom weights, and saved map preferences across devices.</p>
         <h2>Comments and photos</h2>
-        <p>Signed-in users can save private comments and photos or post public comments and photos under their public username. Guests can post public text comments with a display name. We strip camera and GPS metadata from uploaded photos before storing them. Only public comments and public photos are sent to OpenAI&apos;s moderation API to screen for unsafe content before publication.</p>
+        <p>Signed-in users can save private comments and photos or post public comments and photos under their public username. Guests can post public text comments with a typed name. We strip camera and GPS metadata from uploaded photos before storing them. Only public comments and public photos are sent to OpenAI&apos;s moderation API to screen for unsafe content before publication.</p>
         <h2>Location and notifications</h2>
-        <p>If you allow location access, your device sends your coordinates and fishing destinations to FOSSGIS to estimate drive times. In the mobile apps, your phone keeps its last foreground position on the device only to check nearby notifications. Your GPS position and movement history never enter our database. If you enable notifications, we store your browser or device push token to send the updates you select.</p>
+        <p>If you allow location access, your device sends your coordinates and fishing destinations to the FOSSGIS routing service to estimate drive times. In the mobile apps, your phone keeps its last position while the app is open on the device only to check nearby notifications. Your GPS position and movement history never enter our database. If you enable notifications, we store your browser or device push token to send the updates you select and, in the mobile apps, silent catalog refresh wakes.</p>
         {showAdMeasurement && (
           <>
             <h2>Measuring ads</h2>
@@ -37,8 +37,8 @@ export default function PrivacyPage() {
           </>
         )}
         <h2>Sharing and deletion</h2>
-        <p>Vercel hosts the site and APIs, and map providers receive requests for the areas you view. We do not sell your personal information.</p>
-        <p>You can delete your account and saved data anytime in Account &amp; settings, at <a href="/account/delete">bankandbend.com/account/delete</a>, or by emailing <a href="mailto:support@bankandbend.com">support@bankandbend.com</a>.</p>
+        <p>Vercel hosts the site and services, and map providers receive requests for the areas you view. We do not sell your personal information.</p>
+        <p>You can delete your account and saved data anytime in Account &amp; settings (Your account on the website), at <a href="/account/delete">bankandbend.com/<wbr />account/<wbr />delete</a>, or by emailing <a href="mailto:support@bankandbend.com">support@bankandbend.com</a> for deletion requests or privacy questions.</p>
       </main>
     </div>
   );
