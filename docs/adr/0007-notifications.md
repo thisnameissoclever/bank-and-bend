@@ -3,7 +3,7 @@ title: Favorite notifications come from the server, and nearby notifications are
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-25
 sources:
   - code: app/useTravel.ts
   - code: lib/location-watch.ts
