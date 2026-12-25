@@ -307,7 +307,7 @@ export default function NotificationSettings() {
     checking: 'Checking this browser',
     unsupported: 'This browser cannot receive notifications',
     'ios-home-screen': 'Add Bank & Bend to your Home Screen to enable notifications on iPhone',
-    denied: 'Blocked in browser settings. Allow notifications for this site in your browser settings, then reload.',
+    denied: 'Blocked in browser settings. Allow notifications for this site, then reload.',
     off: 'Turned off for this browser',
     on: 'Turned on for this browser',
     unavailable: 'Not available right now',
@@ -369,7 +369,15 @@ export default function NotificationSettings() {
               <div className="notify-toggle-row">
                 <div className="notify-row-text">
                   <div className="notify-status-title">Browser notifications</div>
-                  <div className="notify-status-sub">{pushSummary[pushState]}</div>
+                  <div
+                    className={
+                      pushState === 'denied'
+                        ? 'notify-status-sub notify-status-sub-blocked'
+                        : 'notify-status-sub'
+                    }
+                  >
+                    {pushSummary[pushState]}
+                  </div>
                 </div>
                 {(pushState === 'on' || pushState === 'off') && (
                   <SwitchControl
@@ -433,7 +441,7 @@ export default function NotificationSettings() {
                     <div className="notify-toggle-row">
                       <div className="notify-row-text">
                         <span className="notify-row-label">Current-season prospects</span>
-                        <span className="notify-row-desc">At or above minimum score</span>
+                        <span className="notify-row-desc">Score reaches minimum</span>
                       </div>
                       <SwitchControl
                         checked={draft.prospects}
