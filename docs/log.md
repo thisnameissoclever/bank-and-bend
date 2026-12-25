@@ -273,3 +273,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: mobile store updates
 
 - [[0003-app-updates-and-version-compatibility]](adr/0003-app-updates-and-version-compatibility.md) covers staggered store releases, minimum versions, and how to withdraw an update.
+
+## 2026-12-25: website comments and photos
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) describes comment tables, private photo storage proxying, EXIF and GPS stripping, OpenAI screening, account deletion cleanup, and the legacy notes migration script.
