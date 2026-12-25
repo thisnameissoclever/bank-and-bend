@@ -323,9 +323,10 @@ export function createMobileCommentsClient(options: MobileCommentsClientOptions)
     const promise = run();
     // Register synchronously before any await so concurrent guest writes coalesce onto this GET.
     if (!expected && !guestToken && !pendingGuestBootstrap) {
-      pendingGuestBootstrap = promise.then(() => undefined).catch(() => undefined).finally(() => {
-        pendingGuestBootstrap = null;
+      const bootstrap = promise.then(() => undefined).catch(() => undefined).finally(() => {
+        if (pendingGuestBootstrap === bootstrap) pendingGuestBootstrap = null;
       });
+      pendingGuestBootstrap = bootstrap;
     }
     return promise;
   }

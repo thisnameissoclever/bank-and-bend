@@ -274,6 +274,9 @@ function SpotCommentsInner({
         setLoading(offline);
       } else if (offline) {
         setOfflineUncached(true);
+      } else {
+        setOfflineUncached(false);
+        setLoading(true);
       }
       if (offline) {
         setLoading(false);
@@ -733,6 +736,7 @@ function SpotCommentsInner({
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Remove attached photo"
+                accessibilityState={{disabled: posting || writesDisabled}}
                 disabled={posting || writesDisabled}
                 hitSlop={10}
                 style={cs.thumbRemove}
@@ -812,7 +816,7 @@ function SpotCommentsInner({
 
       {loading ? (
         <Text style={cs.mutedText}>Loading comments...</Text>
-      ) : offlineUncached && comments.length === 0 ? (
+      ) : offline && offlineUncached && comments.length === 0 ? (
         <Text style={cs.mutedText}>Comments are unavailable offline until loaded once.</Text>
       ) : loadError && comments.length === 0 ? (
         <View style={cs.inlinePanel}>
