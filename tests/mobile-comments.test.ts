@@ -31,6 +31,7 @@ import {
   ensureCameraPermission,
   GUEST_COMMENTER_STORAGE_KEY,
 } from '../mobile/src/comments-client.ts';
+import {createSpotSectionScroller} from '../mobile/src/spot-detail-scroll.ts';
 import type {AccountSession} from '../mobile/src/account-favorites.ts';
 import type {StorageAdapter} from '../mobile/src/account-settings-client.ts';
 
@@ -608,15 +609,170 @@ test('camera permission checks current state and opens settings when permanently
   assert.equal(prompted, 2);
 });
 
-test('SpotDetails does not remount SpotComments when catalog or weight references refresh', () => {
+test('createSpotSectionScroller waits for fresh offsets, cancels stale frames, and clears buckets across tabs', () => {
+  const frames = new Map<number, () => void>();
+  const canceled: number[] = [];
+  const scrolled: number[] = [];
+  let nextId = 1;
+  const scroller = createSpotSectionScroller({
+    initialPage: 'overview',
+    initialTarget: 'stocking',
+    scheduleFrame: (cb) => {
+      const id = nextId++;
+      frames.set(id, cb);
+      return id;
+    },
+    cancelFrame: (id) => {
+      canceled.push(id);
+      frames.delete(id);
+    },
+    scrollToY: (y) => scrolled.push(y),
+  });
+  const flushNextFrame = () => {
+    const first = frames.entries().next();
+    assert.equal(first.done, false, 'Expected a queued animation frame');
+    const [id, cb] = first.value;
+    frames.delete(id);
+    cb();
+  };
+
+  // startAtStocking waits for bodyY, tabsHeight, and stocking offset before scrolling.
+  scroller.syncContext('kress-lake', 'overview', 'kress-lake|day1|false|1');
+  scroller.setTabsHeight(44);
+  scroller.setSectionPosition('stocking', 'overview', 'kress-lake|day1|false|1', 620);
+  assert.equal(frames.size, 0);
+  scroller.setBodyY(300);
+  assert.equal(frames.size, 1);
+  flushNextFrame();
+  assert.deepEqual(scrolled, [300 + 620 - 44 - 8]);
+
+  // Fast tab switch cancels the old pending frame and delivers the new tab scroll without dropping it.
+  assert.equal(scroller.requestSectionScroll('stocking'), 'overview');
+  assert.equal(frames.size, 1);
+  const staleFrameId = [...frames.keys()][0];
+  scroller.requestBodyScroll('comments');
+  assert.ok(canceled.includes(staleFrameId));
+  assert.equal(frames.size, 0);
+  scroller.syncContext('kress-lake', 'comments', 'kress-lake');
+  assert.equal(frames.size, 1);
+  flushNextFrame();
+  assert.deepEqual(scrolled, [868, 300 - 44 - 8]);
+
+  // Even when a stale frame runs anyway, it reschedules for the active target instead of stranding pending.
+  const staleCallbacks: (() => void)[] = [];
+  const stubbornScrolled: number[] = [];
+  const stubbornScroller = createSpotSectionScroller({
+    initialPage: 'overview',
+    scheduleFrame: (cb) => {
+      const id = nextId++;
+      staleCallbacks.push(cb);
+      return id;
+    },
+    cancelFrame: () => {},
+    scrollToY: (y) => stubbornScrolled.push(y),
+  });
+  stubbornScroller.syncContext('kress-lake', 'overview', 'ov1');
+  stubbornScroller.setTabsHeight(40);
+  stubbornScroller.setBodyY(200);
+  stubbornScroller.setSectionPosition('stocking', 'overview', 'ov1', 500);
+  stubbornScroller.requestSectionScroll('stocking');
+  const firstOverviewFrame = staleCallbacks.shift()!;
+  stubbornScroller.requestBodyScroll('comments');
+  stubbornScroller.syncContext('kress-lake', 'comments', 'kress-lake');
+  assert.equal(stubbornScrolled.length, 0);
+  firstOverviewFrame();
+  assert.equal(stubbornScrolled.length, 0);
+  const rescheduledCommentsFrame = staleCallbacks.pop()!;
+  rescheduledCommentsFrame();
+  assert.deepEqual(stubbornScrolled, [200 - 40 - 8]);
+
+  // Stale offsets from previous tab visits and previous layout signatures are cleared and ignored.
+  assert.equal(scroller.requestSectionScroll('scenery'), 'scores');
+  scroller.syncContext('kress-lake', 'scores', 'scores-uncapped');
+  scroller.setSectionPosition('scenery', 'scores', 'scores-uncapped', 900);
+  flushNextFrame();
+  assert.equal(scrolled[scrolled.length - 1], 300 + 900 - 44 - 8);
+
+  // Switch back to overview, then return to scores with a capped layout signature.
+  scroller.syncContext('kress-lake', 'overview', 'kress-lake|day1|false|1');
+  assert.equal(scroller.requestSectionScroll('scenery'), 'scores');
+  scroller.syncContext('kress-lake', 'scores', 'scores-capped');
+  const countBeforeFresh = scrolled.length;
+  // A late callback from the old signature must be ignored.
+  scroller.setSectionPosition('scenery', 'scores', 'scores-uncapped', 900);
+  assert.equal(frames.size, 0);
+  // Fresh layout reports the shifted offset and scrolls accurately.
+  scroller.setSectionPosition('scenery', 'scores', 'scores-capped', 1020);
+  flushNextFrame();
+  assert.equal(scrolled.length, countBeforeFresh + 1);
+  assert.equal(scrolled[scrolled.length - 1], 300 + 1020 - 44 - 8);
+});
+
+test('SpotDetails keeps SpotComments and every ancestor inside ScrollView unkeyed', () => {
   const source = readFileSync('mobile/src/SpotDetails.tsx', 'utf8');
-  // Returning from Android's photo picker or camera emits AppState "active", which refreshes
-  // catalog and weight object references in App.tsx. Any React key or memo reset tied to those
-  // references tears down SpotComments mid-upload and wipes the draft text and Private toggle.
-  assert.doesNotMatch(source, /key=\{(?:`tabs-\$\{layoutKey\}`|layoutKey|pageGeneration|pageKey)\}/);
-  assert.match(source, /const\s+pageKey\s*=\s*`\$\{spot\.id\}\\0\$\{page\}`;/);
-  const bodyIdx = source.indexOf('<SpotComments');
-  assert.ok(bodyIdx > 0, 'Expected SpotComments mount inside SpotDetails.tsx');
-  const wrapperSlice = source.slice(Math.max(0, bodyIdx - 420), bodyIdx);
-  assert.doesNotMatch(wrapperSlice, /<View\s+[^>]*\bkey=/);
+  const scrollStart = source.indexOf('<ScrollView');
+  const commentsIdx = source.indexOf('<SpotComments');
+  assert.ok(scrollStart > 0 && commentsIdx > scrollStart, 'Expected SpotComments inside ScrollView');
+
+  // Parse JSX opening and closing tags using brace/string awareness so arrow functions inside
+  // attributes such as onLayout={(e) => ...} never prematurely terminate a tag.
+  const slice = source.slice(scrollStart, commentsIdx);
+  const stack: Array<{name: string; attrs: string}> = [];
+  let i = 0;
+  while (i < slice.length) {
+    if (slice[i] !== '<') {
+      i++;
+      continue;
+    }
+    const next = slice[i + 1];
+    if (next === '/') {
+      const closeMatch = slice.slice(i + 2).match(/^([A-Za-z][A-Za-z0-9.]*)\s*>/);
+      if (closeMatch) {
+        const idx = stack.map((item) => item.name).lastIndexOf(closeMatch[1]);
+        if (idx >= 0) stack.splice(idx, 1);
+        i += 2 + closeMatch[0].length;
+        continue;
+      }
+    }
+    const openMatch = slice.slice(i + 1).match(/^([A-Za-z][A-Za-z0-9.]*)/);
+    if (!openMatch) {
+      i++;
+      continue;
+    }
+    const name = openMatch[1];
+    let cursor = i + 1 + name.length;
+    let braceDepth = 0;
+    let quote: string | null = null;
+    while (cursor < slice.length) {
+      const ch = slice[cursor];
+      if (quote) {
+        if (ch === '\\') cursor++;
+        else if (ch === quote) quote = null;
+      } else if (ch === '"' || ch === "'" || ch === '`') {
+        quote = ch;
+      } else if (ch === '{') {
+        braceDepth++;
+      } else if (ch === '}') {
+        braceDepth = Math.max(0, braceDepth - 1);
+      } else if (ch === '>' && braceDepth === 0) {
+        break;
+      }
+      cursor++;
+    }
+    const attrs = slice.slice(i + 1 + name.length, cursor);
+    const selfClosing = attrs.trimEnd().endsWith('/');
+    if (!selfClosing) stack.push({name, attrs});
+    i = cursor + 1;
+  }
+
+  for (const ancestor of stack) {
+    assert.doesNotMatch(
+      ancestor.attrs,
+      /\bkey\s*=/,
+      `Ancestor <${ancestor.name}> around SpotComments must not carry a React key`,
+    );
+  }
+  const commentsTagEnd = source.indexOf('/>', commentsIdx);
+  assert.ok(commentsTagEnd > commentsIdx, 'Expected self-closing <SpotComments ... />');
+  assert.doesNotMatch(source.slice(commentsIdx, commentsTagEnd), /\bkey\s*=/);
 });

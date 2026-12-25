@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useCallback, useLayoutEffect, useRef, useState} from 'react';
 import {
   Alert,
   Linking,
@@ -6,6 +6,7 @@ import {
   ScrollView,
   Share,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import {
@@ -21,6 +22,7 @@ import {shareLink} from '@bank-and-bend/core/share-links';
 import {SpotOverview} from './SpotOverview';
 import {ScoreDetails} from './ScoreDetails';
 import {SpotComments} from './SpotComments';
+import {createSpotSectionScroller, type SectionKey, type SpotPage} from './spot-detail-scroll';
 import {d} from './detail-styles';
 import {Icon} from './ExploreIcons';
 import {useResponsiveLayout} from './use-responsive-layout';
@@ -53,69 +55,59 @@ export function SpotDetails({
   backLabel?: 'Explore' | 'Stocking';
   favoriteController?: MobileFavoriteController;
 }) {
-  const [page, setPage] = useState<'overview' | 'scores' | 'comments'>('overview');
+  const [page, setPage] = useState<SpotPage>('overview');
   const [activeTab, setActiveTab] = useState<'Overview' | 'Stocking' | 'Scores' | 'Comments' | 'Sources'>(startAtStocking ? 'Stocking' : 'Overview');
-  type Target = ScoreKey | 'stocking' | 'sources' | 'body';
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const bodyY = useRef<number | null>(null);
-  const tabsHeight = useRef<number | null>(null);
-  const pageKey = `${spot.id}\0${page}`;
-  const activePageKey = useRef(pageKey);
-  const positions = useRef<Record<string, Partial<Record<Target, number>>>>({});
-  const pending = useRef<Target | null>(startAtStocking ? 'stocking' : null);
-  const scheduled = useRef(false);
   const {columns: wide, compactTabs} = useResponsiveLayout();
-  // Scope section offsets to spot.id and page instead of keying the body container on
-  // catalog, date, or weight references. Returning from the photo picker or camera emits
-  // AppState "active", which refreshes those references and previously unmounted SpotComments,
-  // wiping draft text, visibility, and in-flight uploads.
-  useEffect(() => {
-    activePageKey.current = pageKey;
-  }, [pageKey]);
+  const {fontScale} = useWindowDimensions();
   const availability = availabilityFor(spot),
     fit = fitAssessment(spot, weights);
-  const flush = (targetPageKey = pageKey) => {
-    const target = pending.current;
-    if (!target || bodyY.current === null || tabsHeight.current === null) return;
-    const offset = target === 'body' ? 0 : positions.current[targetPageKey]?.[target];
-    if (offset === undefined) return;
-    if (scheduled.current) return;
-    scheduled.current = true;
-    requestAnimationFrame(() => {
-      scheduled.current = false;
-      if (
-        activePageKey.current !== targetPageKey ||
-        target !== pending.current ||
-        bodyY.current === null ||
-        tabsHeight.current === null
-      ) {
-        return;
-      }
-      const currentOffset = target === 'body' ? 0 : positions.current[targetPageKey]?.[target];
-      if (currentOffset === undefined) return;
-      pending.current = null;
-      scroll.current?.scrollTo({
-        y: Math.max(0, bodyY.current + currentOffset - tabsHeight.current - 8),
-        animated: true,
-      });
+  const fitCapKey = fit.raw !== null && fit.raw > fit.cap ? `${fit.cap}:${fit.limitingFactor ?? ''}` : 'uncapped';
+  const overviewSig = `${spot.id}\0${day}\0${wide}\0${fontScale}`;
+  const scoresSig = `${spot.id}\0${wide}\0${fontScale}\0${fitCapKey}`;
+  const activeSig = page === 'overview' ? overviewSig : page === 'scores' ? scoresSig : spot.id;
+  // Never key the tabs or body wrapper on catalog, date, or weight object references.
+  // Returning from the photo picker or camera emits AppState "active", which refreshes those
+  // references and previously unmounted SpotComments, wiping draft text and uploads.
+  const [scroller] = useState(() =>
+    createSpotSectionScroller({
+      initialPage: 'overview',
+      initialTarget: startAtStocking ? 'stocking' : null,
+      scheduleFrame: (cb) => requestAnimationFrame(cb),
+      cancelFrame: (id) => cancelAnimationFrame(id),
+    }),
+  );
+  useLayoutEffect(() => {
+    scroller.setScrollHandler((y) => {
+      scroll.current?.scrollTo({y, animated: true});
     });
-  };
-  const move = (target: ScoreKey | 'stocking' | 'sources') => {
-    const next = target === 'stocking' || target === 'sources' ? 'overview' : 'scores';
-    pending.current = target;
-    setActiveTab(target === 'stocking' ? 'Stocking' : target === 'sources' ? 'Sources' : 'Scores');
-    if (next === page) flush(pageKey);
-    else setPage(next);
-  };
-  const position = (key: ScoreKey | 'stocking' | 'sources', y: number | null) => {
-    const bucket = (positions.current[pageKey] ??= {});
-    if (y === null) {
-      delete bucket[key];
-      return;
-    }
-    bucket[key] = y;
-    flush(pageKey);
-  };
+    return () => {
+      scroller.dispose();
+    };
+  }, [scroller]);
+  useLayoutEffect(() => {
+    scroller.syncContext(spot.id, page, activeSig);
+  }, [scroller, spot.id, page, activeSig]);
+  const move = useCallback(
+    (target: SectionKey) => {
+      setActiveTab(target === 'stocking' ? 'Stocking' : target === 'sources' ? 'Sources' : 'Scores');
+      const next = scroller.requestSectionScroll(target);
+      setPage((current) => (current === next ? current : next));
+    },
+    [scroller],
+  );
+  const onOverviewSection = useCallback(
+    (section: 'stocking' | 'sources', y: number | null) => {
+      scroller.setSectionPosition(section, 'overview', overviewSig, y);
+    },
+    [scroller, overviewSig],
+  );
+  const onScorePosition = useCallback(
+    (key: ScoreKey, y: number) => {
+      scroller.setSectionPosition(key, 'scores', scoresSig, y);
+    },
+    [scroller, scoresSig],
+  );
   const parking = navigationFor(spot, 'parking'),
     fishing = navigationFor(spot, 'fishing');
   return (
@@ -220,8 +212,7 @@ export function SpotDetails({
         <View
           style={{backgroundColor: '#0c1914'}}
           onLayout={(e) => {
-            tabsHeight.current = e.nativeEvent.layout.height;
-            flush();
+            scroller.setTabsHeight(e.nativeEvent.layout.height);
           }}
         >
           <View style={[d.tabs, compactTabs && d.compactTabs]}>
@@ -240,13 +231,11 @@ export function SpotDetails({
                     setActiveTab(tab);
                     const next = tab === 'Overview' ? 'overview' : tab === 'Scores' ? 'scores' : 'comments';
                     if (next === 'overview') {
-                      pending.current = null;
+                      scroller.requestTopScroll();
                       setPage(next);
-                      scroll.current?.scrollTo({y: 0, animated: true});
                     } else {
-                      pending.current = 'body';
-                      if (page === next) flush();
-                      else setPage(next);
+                      scroller.requestBodyScroll(next);
+                      setPage((current) => (current === next ? current : next));
                     }
                   } else if (tab === 'Stocking' || tab === 'Sources')
                     move(tab.toLowerCase() as 'stocking' | 'sources');
@@ -264,14 +253,26 @@ export function SpotDetails({
         </View>
         <View
           onLayout={(e) => {
-            bodyY.current = e.nativeEvent.layout.y;
-            flush();
+            scroller.setBodyY(e.nativeEvent.layout.y);
           }}
         >
           {page === 'overview' ? (
-            <SpotOverview spot={spot} allSpots={allSpots} day={day} weights={weights} onScore={move} onSection={position} />
+            <SpotOverview
+              key={overviewSig}
+              spot={spot}
+              allSpots={allSpots}
+              day={day}
+              weights={weights}
+              onScore={move}
+              onSection={onOverviewSection}
+            />
           ) : page === 'scores' ? (
-            <ScoreDetails spot={spot} weights={weights} onPosition={position} />
+            <ScoreDetails
+              key={scoresSig}
+              spot={spot}
+              weights={weights}
+              onPosition={onScorePosition}
+            />
           ) : account ? (
             <SpotComments spotId={spot.id} account={account} offline={offline} />
           ) : null}
