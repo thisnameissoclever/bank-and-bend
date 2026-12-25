@@ -260,7 +260,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[lessons-learned]](lessons-learned.md) covers the website compiler’s checks on mobile tests and how to catch long native paths in a fresh checkout.
 
-## 2026-12-24: private scoring preferences
+## 2026-12-24: custom weights
 
 - [[SCORING]](SCORING.md) describes how personal weights inherit defaults. [[ARCHITECTURE]](ARCHITECTURE.md) covers account reads, saves, resets, and conflicting edits.
 - [[lessons-learned]](lessons-learned.md) records how to check old scoring choices after preference cleanup.

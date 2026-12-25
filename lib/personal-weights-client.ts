@@ -42,7 +42,7 @@ export async function saveWeights(account: string, initial: WeightSnapshot, weig
    if (matches(snapshot)) return {kind:'saved', snapshot};
    if (!unchanged(snapshot)) return {kind:'conflict', snapshot};
    if (snapshot.version !== expected || response?.status === 409) {
-    if (response?.status === 409 && !response.headers.has('Retry-After')) { expected=snapshot.version; continue; }
+    if (attempt === 0 && response?.status === 409 && !response.headers.has('Retry-After')) { expected=snapshot.version; continue; }
     return {kind:'conflict', snapshot};
    }
    if (response?.ok) return {kind:'conflict', snapshot};

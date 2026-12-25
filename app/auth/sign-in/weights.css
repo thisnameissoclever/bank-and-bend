@@ -4,8 +4,8 @@
 .account-view-settings .username-form{gap:6px}
 .username-controls,.weight-actions,.account-view-settings .account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .username-controls input{flex:1 1 12rem;width:auto}
-.account-view-settings .account-actions{justify-content:space-between;margin-top:20px;padding-top:16px}
-.account-view-settings .account-actions a{color:#f1b0a7;text-decoration:none}
+.account-view-settings .account-actions{justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid #3b5447}
+.account-view-settings .account-actions .account-delete{margin-inline-end:-12px}
 #custom-weights{margin-top:20px;padding-top:16px;border-top:1px solid #3b5447}
 #custom-weights h2{margin:0;color:var(--sage);font:750 1.25rem/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.02em}
 #weights-help{margin-top:6px}
@@ -21,13 +21,13 @@
 .weight-slider::-moz-range-track{height:5px;border-radius:10px;background:var(--track)}
 .weight-slider::-webkit-slider-thumb{appearance:none;width:17px;height:17px;margin-top:-6px;border:1px solid #101e17;border-radius:50%;background:var(--primary)}
 .weight-slider::-moz-range-thumb{width:17px;height:17px;border:1px solid #101e17;border-radius:50%;background:var(--primary)}
-.weight-actions{justify-content:space-between;align-items:flex-start}
+.weight-actions{justify-content:space-between;align-items:center}
 .account-shell .weight-save-error{width:100%;margin-top:8px;text-align:end}
-.account-shell .weight-restore{min-height:44px;padding:0;border:0;background:none;color:var(--sage)}
+.account-shell .weight-restore{min-height:44px;padding:0;border:0;background:none;color:var(--sage);text-decoration:underline;text-underline-offset:3px}
 .account-shell #save-weights{display:inline-grid;place-items:center;margin-inline-start:auto;text-align:center}
 #save-weights::before,#save-weights span{grid-area:1 / 1}
 #save-weights::before{content:attr(data-reserved-label);visibility:hidden}
-.account-shell #save-weights[data-saved]{opacity:1;color:var(--sage);background:#101e17;border-color:#678375}
+.account-shell #save-weights[data-saved]{opacity:1;color:var(--sage);background:#101e17;border-color:#3b5447}
 #weights-form>.account-error,#weights-form>[role=alert]{margin-top:8px}
 .weights-status{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(forced-colors:active){.account-shell .weight-slider{appearance:auto}}

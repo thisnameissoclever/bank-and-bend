@@ -46,11 +46,11 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 - `data/spots.json`, access audits, coverage audits and research documents are public. Keep observations anonymous and personal visit flags empty.
 - `personal_records` and `preferences` are scoped to the verified account. Every query includes the resolved user ID.
 - `account_links` maps a verified new account to its migrated identity. Only an operator may create a link after verifying account ownership. Never assign old records to the first signup or accept a client-supplied legacy identity.
-- Web and MCP writes to shared scoring defaults and availability require the configured owner identity. Authorized deployment operators can apply a checked-in [availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) through the trusted PostgreSQL connection. Availability changes and audit records commit in one transaction after revision checks. Operator writes use `operator:availability-maintenance` as the audit actor.
+- Web and MCP writes to shared scoring defaults and availability require the configured administrator. Authorized deployment operators can apply a checked-in [availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) through the trusted PostgreSQL connection. Availability changes and audit records commit in one transaction after revision checks. Operator writes use `operator:availability-maintenance` as the audit actor.
 - Row-level security is enabled with no public policies. The trusted server connection owns the tables. Never expose its URL or grant browser roles direct table access.
 - The map view, panel dimensions, detail presentation, and map key’s fold choice stay on the device. Cloud preferences contain filters, sorting, map layer, stocking options, and personal scoring weights. GPS positions remain in memory.
 
-## Private scoring settings
+## Custom weights
 
 `GET /api/me` returns the account’s effective weights in `preferences.weights`, the shared values in `defaultWeights`, and a `customWeights` flag. The response also includes `preferenceVersion`, the version of the entire preference row. See [[SCORING]](SCORING.md) for how the server handles historical weights.
 

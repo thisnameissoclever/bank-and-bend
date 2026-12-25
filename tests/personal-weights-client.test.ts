@@ -36,9 +36,9 @@ test('transient server errors are retried once after reconciliation',async()=>{
  try{assert.equal((await saveWeights('account-a',base,changed)).kind,'failed');assert.equal(posts,2);}finally{globalThis.fetch=original;}
 });
 test('a non-weight preference change advances the save version',async()=>{
- const original=globalThis.fetch;let command:any;
+ const original=globalThis.fetch;let command:{command?:{expectedPreferenceVersion?:string}}|undefined;
  globalThis.fetch=async(_url,init)=>{if(init?.method==='POST'){command=JSON.parse(String(init.body));return Response.json({ok:true});}return command?read({...base,weights:changed,custom:true,version:'v3'}):read({...base,version:'v2'});};
- try{assert.equal((await saveWeights('account-a',base,changed)).kind,'saved');assert.equal(command.command.expectedPreferenceVersion,'v2');}finally{globalThis.fetch=original;}
+ try{assert.equal((await saveWeights('account-a',base,changed)).kind,'saved');assert.equal(command?.command?.expectedPreferenceVersion,'v2');}finally{globalThis.fetch=original;}
 });
 test('explicit resubmit guards a second weights change',async()=>{
  const original=globalThis.fetch;let posts=0;
