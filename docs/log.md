@@ -206,9 +206,21 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
 
+## 2026-12-23: first launch
+
+- [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) records the approved account choices and the return to Explore Map on later launches.
+
+## 2026-12-23: first-launch recovery
+
+- Added the permission order and storage recovery behavior to [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) and the failed-read test case to [[lessons-learned]](lessons-learned.md).
+
 ## 2026-12-24: project credentials
 
 - [[0022-credential-storage]](adr/0022-credential-storage.md) records credential permissions, lifetimes, and encrypted synchronization. [[ARCHITECTURE]](ARCHITECTURE.md) links to the decision from the environment reference.
+
+## 2026-12-24: mobile account configuration
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) lists the public build settings, sign-in callback, website dependencies, and session recovery behavior.
 
 ## 2026-12-24: mobile background catalog refresh
 

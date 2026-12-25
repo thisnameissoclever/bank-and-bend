@@ -8,6 +8,12 @@ verified_at: 959e291
 
 # Lessons learned
 
+## Keep the map available when the first-launch record is unreadable
+
+The first-launch controller treated a failed read as a fresh install. A returning angler could see the account choices and permission prompts again. If the read fails, open the map for that session and leave the record alone. When saving completion fails, check whether the write reached storage before trying again. Test both a lost response and unavailable storage, then reopen the app after storage recovers and check that no prompt repeats.
+
+The original screen owned the controller, so replacing the screen could restart sign-in or a permission request before the save began. Keep the [first-launch session](adr/0020-first-launch-choice.md) alive across screen changes. Test by replacing the screen during each prompt and counting requests.
+
 ## Read the source notes on the spot screen
 
 The Spearfish Lake history screen displayed an HTTP error from the research log. The app had copied the source note into the spot details. Keep the original note in the catalog. Check the text anglers see for useful access information, dates, and any uncertainty that affects a visit. Test the display against every source note, including notes with a mix of fishing facts and retrieval errors.
