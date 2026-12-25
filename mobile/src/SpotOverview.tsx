@@ -36,7 +36,7 @@ function SourceLink({source}: {source: Source}) {
           accessibilityRole="link"
           onPress={() => void Linking.openURL(url).catch(() => Alert.alert('Unable to open source', url))}
         >
-          <Text style={d.link}>{source.title} ↗</Text>
+          <Text style={d.link}>{source.title}{'\u00a0↗'}</Text>
         </Pressable>
       ) : (
         <Text style={d.text}>{source.title}</Text>
@@ -335,7 +335,7 @@ export function SpotOverview({
           <Disclosure label="Stocking sources" onToggle={() => remeasure(['sources'])}>
             {stockingSourceLinks(spot.stocking, spot.sources).map((source) => {
               const url = externalSourceUrl(source.url);
-              return url ? <Pressable key={source.url} accessibilityRole="link" onPress={() => void Linking.openURL(url).catch(() => Alert.alert('Unable to open source', url))}><Text style={d.link}>{source.title} ↗</Text></Pressable> : <Text key={source.url} style={d.text}>{source.title}</Text>;
+              return url ? <Pressable key={source.url} accessibilityRole="link" onPress={() => void Linking.openURL(url).catch(() => Alert.alert('Unable to open source', url))}><Text style={d.link}>{source.title}{'\u00a0↗'}</Text></Pressable> : <Text key={source.url} style={d.text}>{source.title}</Text>;
             })}
           </Disclosure>
         </>

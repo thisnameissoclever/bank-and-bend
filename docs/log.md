@@ -206,7 +206,39 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) describes how to reserve the Android emulator and verify ownership in both projects.
 
-## 2026-12-24
+## 2026-12-23: first launch
+
+- [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) records the approved account choices and the return to Explore Map on later launches.
+
+## 2026-12-23: first-launch recovery
+
+- Added the permission order and storage recovery behavior to [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) and the failed-read test case to [[lessons-learned]](lessons-learned.md).
+
+## 2026-12-24: comment screening and first iOS build
 
 - Recorded the public comment screening decision in [[0021-public-comment-screening]](adr/0021-public-comment-screening.md) and linked it from [[0005-comments]](adr/0005-comments.md).
 - [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) records the decision to wait for the account screens before the first iOS Simulator compile.
+
+## 2026-12-24: project credentials
+
+- [[0022-credential-storage]](adr/0022-credential-storage.md) records credential permissions, lifetimes, and encrypted synchronization. [[ARCHITECTURE]](ARCHITECTURE.md) links to the decision from the environment reference.
+
+## 2026-12-24: mobile account configuration
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) lists the public build settings, sign-in callback, website dependencies, and session recovery behavior.
+
+## 2026-12-24: mobile background catalog refresh
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) describes how the app schedules background catalog refresh and coordinates writes from separate runtimes. [[lessons-learned]](lessons-learned.md) records the checks for competing reads, unchanged responses, and older server revisions.
+
+## 2026-12-24: resume offline
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how a running app picks up background downloads when the connection stalls or fails.
+
+## 2026-12-24: mobile build checks
+
+- [[lessons-learned]](lessons-learned.md) covers the website compiler’s checks on mobile tests and how to catch long native paths in a fresh checkout.
+
+## 2026-12-25: store listing copy
+
+- Added [[store-listing]](store-listing.md) with the Apple App Store and Google Play titles, descriptions, promotional text, and Oregon and Washington city coverage list.

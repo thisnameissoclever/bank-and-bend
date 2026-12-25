@@ -36,6 +36,7 @@ type Props = {
   spots: Spot[];
   weights: ScoreWeights;
   journal?: Journal;
+  favoritesJournal?: Journal;
   drive?: DriveLookup;
   hasLocation: boolean;
   onLocation: () => void;
@@ -49,6 +50,7 @@ export function Filters({
   spots,
   weights,
   journal,
+  favoritesJournal,
   drive,
   hasLocation,
   onLocation,
@@ -62,11 +64,11 @@ export function Filters({
     minScores: {...filters.minScores},
   }));
   const change = (patch: Partial<FilterValues>) => setDraft((current) => ({...current, ...patch}));
-  const effective = availableFilters(draft, journal !== undefined);
+  const effective = availableFilters(draft, journal !== undefined, journal !== undefined || favoritesJournal !== undefined);
   const count = countFor ? countFor(effective) : filterSpots(
     spots,
     effective,
-    journal ?? {},
+    journal ?? favoritesJournal ?? {},
     weights,
     hasLocation && drive ? drive : () => null,
   ).length;
@@ -187,7 +189,7 @@ export function Filters({
       onChange={(minRating) => change({minRating: Number(minRating)})}
     />
   );
-  const favorites = journal !== undefined && (
+  const favorites = (journal !== undefined || favoritesJournal !== undefined) && (
     <Choices
       label="Favorites"
       options={[{value: 'favorite', label: 'Favorites only'}]}
