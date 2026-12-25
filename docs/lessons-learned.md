@@ -2,7 +2,7 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 verified_at: 959e291
 ---
 
@@ -46,6 +46,12 @@ When the initial account check failed, reconnecting could replace filters chosen
 
 A save can pass authentication before the user deletes the account, then write after deletion. Lock the same Auth row in both transactions. Test both orders for newly created and migrated accounts. After deletion, a delayed save must leave the journal, preferences, and profile empty.
 
+## Keep the map available when the first-launch record is unreadable
+
+The first-launch controller treated a failed read as a fresh install. A returning angler could see the account choices and permission prompts again. If the read fails, open the map for that session and leave the record alone. When saving completion fails, check whether the write reached storage before trying again. Test both a lost response and unavailable storage, then reopen the app after storage recovers and check that no prompt repeats.
+
+The original screen owned the controller, so replacing the screen could restart sign-in or a permission request before the save began. Keep the [first-launch session](adr/0020-first-launch-choice.md) alive across screen changes. Test by replacing the screen during each prompt and counting requests.
+
 ## Read the source notes on the spot screen
 
 The Spearfish Lake history screen displayed an HTTP error from the research log. The app had copied the source note into the spot details. Keep the original note in the catalog. Check the text anglers see for useful access information, dates, and any uncertainty that affects a visit. Test the display against every source note, including notes with a mix of fishing facts and retrieval errors.
@@ -70,6 +76,18 @@ The Vercel preview served a Brotli-compressed detail file with a weak ETag. The 
 
 Two queries in one transaction could return the old access records and the next audit revision if a closure took effect between queries. PostgreSQL uses a new snapshot for each statement at its default isolation level. Read both in one statement. Test an empty set of overrides with an existing audit history as well as several accesses with different revisions.
 
+## Check mobile tests with the website compiler
+
+The mobile type check and refresh tests passed while the website preview failed on an untyped setter in a test fixture. The website compiler includes the root `tests` directory. The mobile compiler checks the app, and the Node test runner strips TypeScript annotations before execution. When a mobile change touches root tests, run both type checks and the production website build before publishing it.
+
+## Check catalog refreshes with separate readers
+
+A foreground refresh and a background task can each read the same saved snapshot before either writes. Match each write against the SQLite row it read. In tests, let one cache save a newer availability revision while the other still holds its old read. Verify that the second cache keeps the newer revision, a clean HTTP 304 (unchanged) response makes no snapshot write, and a server response with an older availability revision leaves the current snapshot intact. Also test that the server can restore earlier research or weights at the same availability revision. [[ARCHITECTURE]](ARCHITECTURE.md)
+
+A running app could keep showing old data after a background task saved a newer catalog. It checked for another writer only after a successful network request. Check SQLite when the app resumes. Test with two readers, hold the first request open, and let the second reader save a closure. Verify that the first reader displays the closure before the request completes and keeps it if the request fails.
+
+Two copies with the same availability revision can have different research. Ignoring the server response whenever the saved copy changed could discard a correction. In a test, change the saved copy during a request. Verify that the app asks the server once with the new tag and handles both an unchanged response and a correction.
+
 ## Check the offline catalog inside the Android package
 
 After the catalog grew to 584 spots, Gradle reused an older package. React Native watched source files inside the app folder and missed both the generated JSON and the shared code outside that folder. Declare both as inputs to the Android bundle task. After a catalog change, build again without cleaning and verify that the packaged bundle contains the new list tag and all 32 detail tags.
@@ -84,7 +102,7 @@ The first mobile detail design showed overall fit and seasonal prospects alone. 
 
 ## Keep Windows native build paths short
 
-Gradle could not start an Expo script that existed at a 260-character path. A shorter drive alias still resolved to the long path. The hoisted mobile install in [[ARCHITECTURE]](ARCHITECTURE.md) shortens the actual path. Verify the Android build completes the native configuration step and produces the expected APK.
+Gradle could not start an Expo script that existed at a 260-character path. A shorter drive alias still resolved to the long path. The hoisted mobile install in [[ARCHITECTURE]](ARCHITECTURE.md) shortens the actual path. A fresh checkout brought the problem back when its isolated install put the script at 269 characters. Before starting Gradle, verify the mobile installation uses the hoisted layout and any cached native module paths still match it. Verify the Android build completes native configuration and produces the expected APK.
 
 ## Check the deliverable before closing a build
 

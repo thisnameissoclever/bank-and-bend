@@ -363,7 +363,7 @@ export default function SignIn() {
 </div>}
   {view === 'deleted' && <>{message && <button disabled={busy} onClick={retryDeletedSignOut}>Sign out</button>}<a className="account-button" href="/">Back to map</a>
 </>}
- </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest} aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); else { discardFavoriteIntent(favoriteEntry.current); favoriteEntry.current = null; } }}>Continue as guest</a>}</section>
+ </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest} aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); else { discardFavoriteIntent(favoriteEntry.current); favoriteEntry.current = null; } }}>Continue as guest</a>}<a className="account-privacy" href="/privacy">Privacy policy</a></section>
 </div>
 </main>;
 }

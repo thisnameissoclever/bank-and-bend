@@ -2,12 +2,13 @@
 title: Spot records and research files
 type: reference
 created: 2026-12-19
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - code: lib/model.ts
   - code: lib/availability.ts
   - code: lib/seasonality.ts
   - code: lib/stocking.ts
+  - code: lib/notification-snapshot.ts
   - code: lib/stocking-view.ts
   - code: lib/stocking-display.ts
   - code: lib/corpus.ts
@@ -233,6 +234,7 @@ Each event:
 
 | Field | Rule |
 | --- | --- |
+| `deliveryId` | Optional stable string that identifies one delivery. Keep the same value as evidence improves. |
 | `date` | The delivery day, or the first day of a reported range or planned week. |
 | `through` | The last day of the range. Must be on or after `date` (tested). The Stocking view measures recency from this day. |
 | `datePrecision` | `"month"` when a bulletin confirms a month without a day. Then `date` is the month's first day and `through` is the earliest confirmed upper bound. |
@@ -242,6 +244,8 @@ Each event:
 | `size` | Text or `null`. See the wording rule below. |
 | `fishPerPound`, `lifeStage`, `notes` | Optional detail from the source. |
 | `sourceIds` | At least one, all resolving (tested). |
+
+Without `deliveryId`, [`deliveryIdentity(event)`](../lib/notification-snapshot.ts) uses `date`, `through`, `datePrecision`, and the species name after normalizing its case and spaces. Before correcting any of those fields on an existing delivery with no ID, save the function's exact result from the original event as its `deliveryId`. Give a separate, documented delivery its own stable ID if it would otherwise share that identity. Changes to count, size, notes, or sources keep the same delivery identity. Confirmation can make the delivery eligible for notification, so retain its ID when changing a plan to `confirmed`.
 
 `stockingSize` in `lib/stocking-view.ts` sorts each event into a size class by searching `lifeStage` and `size` together, applying these rules in order:
 
@@ -265,12 +269,15 @@ Give every access on one water the same events. Quantities describe the waterbod
 | Field | Rule |
 | --- | --- |
 | `status` | `none-reported`: the authority reports no advisory. `none-found`: the checked notices list none. `caution`: a precaution or limit is in effect. `active`: an advisory is in effect. `unavailable`: a material source failed (tested values). |
+| `advisoryId` | Optional stable string for the current advisory. Use a distinct ID for a new or replacement advisory, even when its category, status, and meal advice match the previous one. |
 | `category` | `fish-consumption`, `cyanobacteria`, `bacteria`, or `combined`. Optional. |
 | `mealAdvice` | `"catch-and-release"` only when the issuing authority advises it. With `status: "active"`, this makes the current-season score unknown. |
 | `summary`, `limitation` | The finding and its limits. |
 | `checkedAt`, `nextReviewAt`, `nextReviewAction` | `nextReviewAt` must be on or after `checkedAt` (tested). |
 | `lastSampleDate`, `sourceUpdatedAt` | Optional. Neither may be later than `checkedAt` (tested). |
 | `sourceIds` | At least one, each resolving to a source with a URL (tested). |
+
+For an edit to the same advisory, keep its ID or leave it absent if it had none. The [notification comparison](../lib/notification-snapshot.ts) identifies a `caution` or `active` advisory by its category, status, meal advice, and ID. Edits to the summary, dates, or sources alone leave that identity unchanged.
 
 ## Adding a spot
 

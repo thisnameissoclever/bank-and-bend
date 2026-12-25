@@ -1,4 +1,5 @@
 export type StockingEvent={
+ deliveryId?:string;
  date:string;
  through?:string;
  datePrecision?:'month';

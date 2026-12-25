@@ -24,6 +24,7 @@
 - [[STOCKING-VIEW]](STOCKING-VIEW.md): how the Stocking tab labels, filters, and sorts
 - [[ARCHITECTURE]](ARCHITECTURE.md): hosting, storage, authentication, and environment variables
 - [[IMAGERY]](IMAGERY.md): satellite layers and their fallback
+- [[store-listing]](store-listing.md): Apple App Store and Google Play listing copy
 
 ## Decisions
 
@@ -49,6 +50,8 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) records what happens when a guest tries to save a favorite.
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) explains how Bank & Bend and STFUAI share the Android emulator.
+- [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) explains guest access and when the app opens straight to Explore Map.
+- [[0022-credential-storage]](adr/0022-credential-storage.md) records how to issue and synchronize project credentials.
 
 ## History
 

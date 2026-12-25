@@ -2,7 +2,7 @@
 title: Research methodology
 type: guide
 created: 2026-12-19
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
@@ -126,7 +126,7 @@ Goal: every saved stocking event matches what the agency or operator reports now
 1. List the waters. Run `python3 scripts/research-sources.py stocking --state WA`, then `--state OR`, to print the saved stocking sources. Include every lake, pond, and reservoir, inactive accesses, and any river or canal record that already has a `stocking` field.
 2. Group accesses by the actual waterbody. Match on name, county, and agency district before sharing facts, because several waters share a name.
 3. For each water, read completed releases and current plans from the [stocking sources](SOURCES.md#stocking).
-4. Compare them with the saved `stocking.events`: `date`, `through`, `species`, `quantity`, `size`, and `status`. Correct mismatches and keep the historical events.
+4. Compare them with the saved `stocking.events`: `date`, `through`, `species`, `quantity`, `size`, and `status`. Correct mismatches, keep the historical events, and preserve each [delivery's identity](DATA-MODEL.md#stocking) before editing its identifying fields.
 5. Change `scheduled` to `confirmed` only when a source reports the delivery. A passed scheduled window keeps its stored `scheduled` status; unless a source shows it was canceled or diverted, or a confirmed delivery of the same species already covers it, display and scoring treat it as delivered on its last day and mark it "scheduled".
 6. Update `status`, `summary`, `limitation`, `checkedAt`, and `nextReviewAt`. Apply the same events to every access on that water.
 7. When a confirmed delivery or a passed, uncanceled scheduled window changes likely bank prospects, pass it to the prospects review. A short `seasonalOverride` carries the change. See [Scoring](SCORING.md#current-season-prospects-calculation).
