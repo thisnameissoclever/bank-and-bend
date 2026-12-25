@@ -2,7 +2,7 @@
 title: Application architecture
 type: reference
 created: 2026-11-02
-updated: 2026-12-24
+updated: 2026-12-25
 sources:
   - code: lib/auth
   - code: lib/database.ts
@@ -11,10 +11,21 @@ sources:
   - code: lib/runtime.ts
   - code: lib/store.ts
   - code: lib/availability-store.ts
+  - code: lib/photo-sanitize.ts
+  - code: lib/comment-photo-storage.ts
+  - code: lib/comment-screening.ts
+  - code: lib/guest-commenter.ts
+  - code: lib/comment-store.ts
+  - code: lib/comment-routes.ts
+  - code: lib/legacy-notes-migration.ts
   - code: db
   - code: app/mcp
   - code: app/auth
+  - code: app/api/comments
+  - code: app/SpotComments.tsx
+  - code: app/PostingTermsDialog.tsx
   - code: scripts/migrate.mjs
+  - code: scripts/migrate-legacy-notes.ts
   - code: app/api/scoring
   - code: app/api/me
   - code: app/api/account
@@ -82,9 +93,19 @@ Older unsent preferences had no owner. The browser recovers those settings on th
 
 When saving a journal entry, favorite, preference, or username, the server takes a shared lock on the Auth user and verifies the migration link inside the same transaction. Deletion takes an exclusive lock on that row first. This lets an earlier save finish before deletion reads the records, and prevents a later save from recreating them.
 
-The server uses the verified Auth ID to check the migration link and remove the Auth user, the link, and the personal records, preferences, and profile in one transaction. A conflicting identity blocks deletion. Shared availability, scoring defaults, and the audit trail remain.
+The server uses the verified Auth ID to check the migration link and remove the Auth user, the link, personal records, preferences, profile, comments, comment photos metadata, terms acceptance records, report rows filed by the account, block rows involving the account, and moderation status in one transaction. Stored comment photo objects are removed immediately after commit, with one retry on failure. A conflicting identity blocks deletion. Shared availability, scoring defaults, and the audit trail remain.
 
-Before deploying, apply the profile schema, confirm the server database role has the required access, and test deletion with synthetic accounts in an isolated database. When comment or photo storage is added, include it in the deletion process and verify cleanup before publishing those features.
+Before deploying, apply the migrations in `db/` in sorted order (`scripts/migrate.mjs`), confirm the server database role has the required access, configure `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`), `OPENAI_API_KEY`, and `COMMENT_GUEST_SECRET` in server configuration only, and test deletion with synthetic accounts in an isolated database.
+
+## Comments and photos
+
+Spot comments live in PostgreSQL (`db/002-comments.sql`) with photo bytes in the private `comment-photos` Supabase Storage bucket. Every comment photo read goes through `GET /api/comments/photos/[id]` so no direct public storage URL exists; the route enforces visibility, moderation status, and viewer block rules, and responds with `Cache-Control: private, no-store`, `X-Content-Type-Options: nosniff`, and `Content-Security-Policy: default-src 'none'`.
+
+Uploaded JPEG, PNG, and WebP photos pass through `lib/photo-sanitize.ts`, which rejects corrupt or unsupported files and strips EXIF, GPS, XMP, IPTC, ICC, and comment metadata segments before storing the bytes. Only signed-in accounts can upload photos or save private comments. Guests receive an HMAC-signed `HttpOnly` cookie (`bb_guest_commenter`) or pass `X-Guest-Token`, must provide a typed name, and may post public text comments after accepting the public posting terms (`POST /api/comments/terms`).
+
+Public comment text and attached photos are screened by OpenAI's `omni-moderation-latest` endpoint via `lib/comment-screening.ts` before publication ([[0021-public-comment-screening]](adr/0021-public-comment-screening.md)). If `OPENAI_API_KEY` is missing, the request fails, or any part is flagged, the comment and its photos are saved as `held` so only their author can read them pending owner review. Private comments never invoke OpenAI screening. Editing a public comment re-runs screening.
+
+`scripts/migrate-legacy-notes.ts` copies `personal_records.notes` into `spot_comments` idempotently without changing `personal_records`, defaulting to `--dry-run`. Non-owner drafts always migrate as `private`; owner drafts migrate as `public` only when their SHA-256 hash matches an entry in the operator-supplied `--approved-hashes-file`.
 
 ### Sign-in maintenance
 

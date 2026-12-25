@@ -1,0 +1,18 @@
+import {getAccountIdentity} from '../../../lib/auth/server';
+import {getConfiguredPhotoStorage} from '../../../lib/comment-photo-storage';
+import {createCommentRoutes} from '../../../lib/comment-routes';
+import {getConfiguredCommentScreener} from '../../../lib/comment-screening';
+import {spots} from '../../../lib/corpus';
+import {getDatabase} from '../../../lib/database';
+
+const spotIds = new Set(spots.map(spot => spot.id));
+
+export function commentRoutes() {
+  return createCommentRoutes({
+    getDatabase,
+    getAccountIdentity,
+    getPhotoStorage: getConfiguredPhotoStorage,
+    getScreener: getConfiguredCommentScreener,
+    spotIds,
+  });
+}
