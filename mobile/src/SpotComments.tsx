@@ -253,7 +253,7 @@ function SpotCommentsInner({
     } catch (error) {
       if (loadSeqRef.current !== seq || activeIdentityRef.current !== `${keyAtStart}\0${spotAtStart}`) return;
       if (error instanceof CommentsClientError && error.code === 'stale-session') return;
-      setLoadError(prev => prev || 'Could not load comments right now.');
+      setLoadError(prev => prev || 'Could not load comments. Check your connection and try again.');
     } finally {
       if (loadSeqRef.current === seq) setLoading(false);
     }
@@ -466,9 +466,7 @@ function SpotCommentsInner({
       setNotice(
         created.moderationStatus === 'held'
           ? 'Saved and awaiting review before appearing publicly.'
-          : created.visibility === 'private'
-            ? 'Private comment saved.'
-            : 'Comment posted.',
+          : '',
       );
     } catch (error) {
       if (activeIdentityRef.current !== identityAtStart) return;
@@ -795,6 +793,7 @@ function SpotCommentsInner({
             <View style={cs.footerRow}>
               <Pressable
                 accessibilityRole="button"
+                hitSlop={{top: 10, bottom: 10, left: 8, right: 8}}
                 style={cs.inlineLinkBtn}
                 onPress={() => {
                   setTermsError('');
@@ -810,6 +809,7 @@ function SpotCommentsInner({
           <View style={cs.footerRow}>
             <Pressable
               accessibilityRole="button"
+              hitSlop={{top: 10, bottom: 10, left: 8, right: 8}}
               style={cs.inlineLinkBtn}
               onPress={() => openSignIn('login')}
             >
@@ -817,6 +817,7 @@ function SpotCommentsInner({
             </Pressable>
             <Pressable
               accessibilityRole="button"
+              hitSlop={{top: 10, bottom: 10, left: 8, right: 8}}
               style={cs.inlineLinkBtn}
               onPress={() => {
                 setTermsError('');
@@ -842,7 +843,7 @@ function SpotCommentsInner({
         <Text style={cs.mutedText}>Comments are unavailable offline until loaded once.</Text>
       ) : loadError && comments.length === 0 ? (
         <View style={cs.inlinePanel}>
-          <Text style={cs.errorText}>{loadError}</Text>
+          <Text style={cs.errorText}>Could not load comments. Check your connection and try again.</Text>
           {!offline && (
             <Pressable
               accessibilityRole="button"
@@ -854,7 +855,7 @@ function SpotCommentsInner({
                 void fetchOnline(seq, photosById);
               }}
             >
-              <Text style={cs.actionBtnText}>Retry</Text>
+              <Text style={cs.retryBtnText}>Retry</Text>
             </Pressable>
           )}
         </View>
@@ -864,7 +865,7 @@ function SpotCommentsInner({
         <View style={cs.list}>
           {loadError ? (
             <View style={cs.inlinePanel}>
-              <Text style={cs.errorText}>{loadError}</Text>
+              <Text style={cs.errorText}>Could not refresh comments. Check your connection and try again. Showing saved comments below.</Text>
               {!offline && (
                 <Pressable
                   accessibilityRole="button"
@@ -875,7 +876,7 @@ function SpotCommentsInner({
                     void fetchOnline(seq, photosById);
                   }}
                 >
-                  <Text style={cs.actionBtnText}>Retry</Text>
+                  <Text style={cs.retryBtnText}>Retry</Text>
                 </Pressable>
               )}
             </View>
@@ -1042,7 +1043,7 @@ function SpotCommentsInner({
                   </>
                 )}
 
-                {!isEditing && (
+                {!isEditing && confirmDeleteId !== comment.id && reportingId !== comment.id && blockingId !== comment.id && (
                   <View style={cs.actions}>
                     {comment.canEdit && (
                       <Pressable
@@ -1300,16 +1301,17 @@ function SpotCommentsInner({
               <Text style={cs.bulletItem}>{'\u2022'} No spam, ads, or someone else&apos;s private information.</Text>
               <Text style={cs.bulletItem}>{'\u2022'} Only add photos you have permission to share.</Text>
             </View>
-            <View style={cs.contactRow}>
-              <Text style={cs.mutedText}>Report issues or request removal at </Text>
-              <Pressable
-                accessibilityRole="link"
-                style={{minHeight: 44, justifyContent: 'center'}}
-                onPress={() => void Linking.openURL('mailto:support@bankandbend.com')}
-              >
-                <Text style={cs.inlineLinkText}>support@bankandbend.com</Text>
-              </Pressable>
-            </View>
+            <Pressable
+              accessibilityRole="link"
+              hitSlop={{top: 10, bottom: 10, left: 8, right: 8}}
+              style={cs.contactLink}
+              onPress={() => void Linking.openURL('mailto:support@bankandbend.com')}
+            >
+              <Text style={cs.mutedText}>
+                Report issues or request removal at{' '}
+                <Text style={cs.inlineLinkText}>support@bankandbend.com</Text>.
+              </Text>
+            </Pressable>
             {termsError ? <Text style={cs.errorText}>{termsError}</Text> : null}
             <View style={cs.dialogActions}>
               <Pressable

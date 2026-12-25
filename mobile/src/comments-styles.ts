@@ -172,11 +172,11 @@ export const cs = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 14,
+    columnGap: 14,
+    rowGap: 6,
   },
   inlineLinkBtn: {
-    minHeight: 44,
-    justifyContent: 'center',
+    paddingVertical: 4,
     paddingHorizontal: 4,
   },
   inlineLinkText: {
@@ -308,6 +308,11 @@ export const cs = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
   },
+  retryBtnText: {
+    color: '#eef5f0',
+    fontSize: 13,
+    fontWeight: '600',
+  },
   actionBtnTextDanger: {
     color: '#f6b6ae',
   },
@@ -361,10 +366,8 @@ export const cs = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
   },
-  contactRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
+  contactLink: {
+    paddingVertical: 4,
   },
   dialogActions: {
     flexDirection: 'row',
