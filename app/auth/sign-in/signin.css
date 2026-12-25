@@ -18,7 +18,6 @@
 .account-shell .account-primary{background:var(--primary);border-color:var(--primary);color:#152118}
 .account-shell .account-primary:not(:disabled):hover{background:#d5e7aa;border-color:#d5e7aa}
 .account-shell .account-primary:disabled{background:#22352c;border-color:#446053;color:#b9cdbe;opacity:1}
-.account-shell .account-delete{color:#f1b0a7!important;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 12px}
 .account-shell .account-danger{background:#f1b0a7;border-color:#f1b0a7;color:#321b18}
 .account-shell .account-danger:not(:disabled):hover{background:#ffd0c8;border-color:#ffd0c8}
 .account-providers,.account-shell form,.account-actions{display:grid;gap:14px}
@@ -28,6 +27,7 @@
 .account-shell input{min-width:0;width:100%;min-height:46px;padding:10px 12px;border:1px solid #678375;border-radius:8px;background:#101e17;color:var(--ink)}
 .account-password{position:relative;display:flex}.account-password input{padding-right:64px}
 .account-shell .account-text{min-height:0;padding:0;border:0;background:none;color:var(--sage);font-weight:650;text-decoration:underline}
+.account-shell .account-text.account-delete{color:#f1b0a7;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 12px}
 .account-password .account-text{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
 .account-shell .account-forgot{justify-self:end}.account-shell .account-error{color:#f1b0a7}
 .account-switch{text-align:center}.account-actions{border-top:1px solid #3b5447;padding-top:20px}.account-actions a{justify-self:center}
