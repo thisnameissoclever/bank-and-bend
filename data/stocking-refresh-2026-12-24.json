@@ -1,0 +1,3701 @@
+{
+  "checkedAt": "2026-12-24",
+  "nextReviewAt": "2026-12-31",
+  "baselineCommit": "d06df01192ef315a093e22260d9d1fe48f591e61",
+  "comparisonAudit": {
+    "previous": "data/stocking-refresh-2026-12-21.json",
+    "dueAtStart": [
+      "cape-meares-lake-bayocean-fishing-dock",
+      "cape-meares-lake-bayocean-roadside-bank",
+      "clear-lake-hood-day-bank",
+      "hornings-hideout-trout",
+      "kingsley-reservoir-day-bank",
+      "lake-lytle-12th-avenue-north-shore",
+      "lake-lytle-highway-fishing-deck",
+      "lorens-pond-east-fishing-pad",
+      "lost-lake-clatsop-east-inlet-bank",
+      "lower-twin-lake-shore",
+      "mayfield-lake-park-bank",
+      "merwin-cresap-bay-bank",
+      "merwin-park-reservoir-bank",
+      "merwin-speelyai-bay-bank",
+      "mirror-lake-loop-bank",
+      "north-fork-reservoir-lower-bank",
+      "or-promontory-bank",
+      "swift-eagle-cliff-bridge-bank",
+      "swift-forest-camp-day-use-bank",
+      "swift-power-canal-pier-bank",
+      "town-lake-tillamook-fishing-dock",
+      "trillium-lake-dam-bank",
+      "yale-beaver-bay-day-use-bank",
+      "yale-cougar-park-peninsula-bank",
+      "yale-park-south-bank",
+      "yale-saddle-dam-bank"
+    ]
+  },
+  "sourceRetrievalHistory": {
+    "originalEvidencePreserved": true
+  },
+  "liveReadback": {
+    "corpusSpots": 628,
+    "availabilityRevision": 600,
+    "canEdit": false
+  },
+  "inventory": {
+    "scope": "All mapped stillwaters and all other stocking-tracked records",
+    "waterGroupsReviewed": 170,
+    "accessesReviewed": 237,
+    "stillwaterAccesses": 221,
+    "otherStockingTrackedAccesses": 16,
+    "inactiveStockingAccesses": 161
+  },
+  "confirmedPlantsAdded": [
+    {
+      "date": "2026-12-18",
+      "status": "confirmed",
+      "species": "rainbow trout",
+      "quantity": 2500,
+      "size": "2.8 fish per pound, about 0.36 lb each",
+      "fishPerPound": 2.8,
+      "lifeStage": "Legals",
+      "notes": "Goldendale Hatchery. WDFW records 893 pounds for the batch.",
+      "sourceIds": [
+        "sacajawea-plant-20261224"
+      ],
+      "waterbody": "Lake Sacajawea",
+      "county": "Cowlitz",
+      "hatchery": "Goldendale Hatchery",
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LK+SACAJAWEA+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=10000"
+    }
+  ],
+  "agencyDatasetFreshness": {
+    "wdfwRowsUpdatedAt": "2026-12-24T11:12:10Z",
+    "wdfwStatewideRowsSinceDecember15": 11,
+    "wdfwRegionalAndBlankCountyRows2026": 1019,
+    "wdfwAnnualPlan": "2026, publication 02693",
+    "odfw2026ScheduleRows": 958,
+    "odfw2027ScheduleRows": 1019
+  },
+  "result": {
+    "plannedRowsAdded": {
+      "Junction City Pond": 24,
+      "Alton Baker Canal": 62,
+      "Dexter Reservoir": 7,
+      "Fall Creek Reservoir": 2
+    },
+    "seasonalOverrides": [
+      "lake-sacajawea-longview",
+      "lake-sacajawea-south-hemlock-bank"
+    ],
+    "availabilityProposals": []
+  },
+  "reachAndIdentityChecks": [
+    "North and south Rowland Lake remain separate.",
+    "The main and east Klineline ponds remain separate.",
+    "The public and club Turner Lakes remain separate.",
+    "Fern Ridge Coyote Creek is a reservoir access, and Swift Power Canal and Alton Baker Canal were included."
+  ],
+  "waterGroupsReviewed": [
+    {
+      "state": "WA",
+      "waterbody": "Horseshoe Lake (Cowlitz County)",
+      "accessIds": [
+        "horseshoe-lake-woodland"
+      ],
+      "priorChecks": {
+        "horseshoe-lake-woodland": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake Sacajawea",
+      "accessIds": [
+        "lake-sacajawea-longview",
+        "lake-sacajawea-south-hemlock-bank"
+      ],
+      "priorChecks": {
+        "lake-sacajawea-longview": "2026-12-21",
+        "lake-sacajawea-south-hemlock-bank": "2026-12-22"
+      },
+      "outcome": "Added the December 18 confirmed WDFW delivery of 2,500 legal-size rainbow trout at 2.8 fish per pound. A short bank-prospects override runs through December 31.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Silver Lake (Cowlitz County)",
+      "accessIds": [
+        "silver-lake-resort-docks",
+        "silver-lake-kerr-road-bank",
+        "silver-lake-streeters-docks",
+        "silver-cove-resort"
+      ],
+      "priorChecks": {
+        "silver-lake-resort-docks": "2026-12-21",
+        "silver-lake-kerr-road-bank": "2026-12-21",
+        "silver-lake-streeters-docks": "2026-12-21",
+        "silver-cove-resort": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Wallace Pond / South Lewis County Park Pond",
+      "accessIds": [
+        "wallace-pond-toledo",
+        "wallace-pond-ray-road-north-pier"
+      ],
+      "priorChecks": {
+        "wallace-pond-toledo": "2026-12-21",
+        "wallace-pond-ray-road-north-pier": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Mayfield Reservoir",
+      "accessIds": [
+        "mayfield-ike-kinswa",
+        "mayfield-lake-park-bank",
+        "mayfield-mossyrock-hatchery-bank",
+        "mayfield-lake-resort-guest-bank"
+      ],
+      "priorChecks": {
+        "mayfield-ike-kinswa": "2026-12-21",
+        "mayfield-lake-park-bank": "2026-12-16",
+        "mayfield-mossyrock-hatchery-bank": "2026-12-21",
+        "mayfield-lake-resort-guest-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Henry Hagg Lake",
+      "accessIds": [
+        "hagg-lake-sain-creek",
+        "hagg-a-bank",
+        "hagg-c-bank",
+        "hagg-dam-bank",
+        "hagg-elks-bank"
+      ],
+      "priorChecks": {
+        "hagg-lake-sain-creek": "2026-12-22",
+        "hagg-a-bank": "2026-12-22",
+        "hagg-c-bank": "2026-12-22",
+        "hagg-dam-bank": "2026-12-22",
+        "hagg-elks-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Vernonia Lake",
+      "accessIds": [
+        "vernonia-lake"
+      ],
+      "priorChecks": {
+        "vernonia-lake": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Trojan Pond",
+      "accessIds": [
+        "trojan-pond"
+      ],
+      "priorChecks": {
+        "trojan-pond": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "St. Louis Ponds",
+      "accessIds": [
+        "st-louis-ponds"
+      ],
+      "priorChecks": {
+        "st-louis-ponds": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Commonwealth Lake",
+      "accessIds": [
+        "commonwealth-lake"
+      ],
+      "priorChecks": {
+        "commonwealth-lake": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Blue Lake",
+      "accessIds": [
+        "blue-lake-regional-park"
+      ],
+      "priorChecks": {
+        "blue-lake-regional-park": "2026-12-21"
+      },
+      "outcome": "Checked the ODFW schedule and regional reports. The December weekly table adds no dated delivery confirmation.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Kress Lake",
+      "accessIds": [
+        "kress-lake"
+      ],
+      "priorChecks": {
+        "kress-lake": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Battle Ground Lake",
+      "accessIds": [
+        "battle-ground-lake"
+      ],
+      "priorChecks": {
+        "battle-ground-lake": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Klineline Pond (main pond)",
+      "accessIds": [
+        "klineline-pond"
+      ],
+      "priorChecks": {
+        "klineline-pond": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Rowland Lake",
+      "accessIds": [
+        "rowland-lake-north-bank"
+      ],
+      "priorChecks": {
+        "rowland-lake-north-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Horsethief Lake",
+      "accessIds": [
+        "horsethief-lake-day-use-bank"
+      ],
+      "priorChecks": {
+        "horsethief-lake-day-use-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Icehouse Lake",
+      "accessIds": [
+        "icehouse-lake-roadside-bank"
+      ],
+      "priorChecks": {
+        "icehouse-lake-roadside-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lacamas Lake",
+      "accessIds": [
+        "lacamas-lake-heritage-park",
+        "lacamas-leadbetter-launch-bank"
+      ],
+      "priorChecks": {
+        "lacamas-lake-heritage-park": "2026-12-21",
+        "lacamas-leadbetter-launch-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Carlisle Lake",
+      "accessIds": [
+        "carlisle-lake-onalaska"
+      ],
+      "priorChecks": {
+        "carlisle-lake-onalaska": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Fort Borst Pond",
+      "accessIds": [
+        "fort-borst-pond"
+      ],
+      "priorChecks": {
+        "fort-borst-pond": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Dorman Pond",
+      "accessIds": [
+        "dorman-pond"
+      ],
+      "priorChecks": {
+        "dorman-pond": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Bethany Lake",
+      "accessIds": [
+        "bethany-lake"
+      ],
+      "priorChecks": {
+        "bethany-lake": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Progress Lake",
+      "accessIds": [
+        "progress-lake"
+      ],
+      "priorChecks": {
+        "progress-lake": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Faraday Lake",
+      "accessIds": [
+        "faraday-lake-north-shore"
+      ],
+      "priorChecks": {
+        "faraday-lake-north-shore": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "North Fork Reservoir",
+      "accessIds": [
+        "north-fork-reservoir-lower-bank",
+        "or-promontory-bank",
+        "or-culvert-bank"
+      ],
+      "priorChecks": {
+        "north-fork-reservoir-lower-bank": "2026-12-16",
+        "or-promontory-bank": "2026-12-16",
+        "or-culvert-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Benson Lake",
+      "accessIds": [
+        "benson-lake-west-bank"
+      ],
+      "priorChecks": {
+        "benson-lake-west-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Hartman Pond (Wahkeena Lake)",
+      "accessIds": [
+        "hartman-pond-east-dock"
+      ],
+      "priorChecks": {
+        "hartman-pond-east-dock": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Trillium Lake",
+      "accessIds": [
+        "trillium-lake-dam-bank"
+      ],
+      "priorChecks": {
+        "trillium-lake-dam-bank": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Spearfish Lake",
+      "accessIds": [
+        "spearfish-lake-southwest-bank"
+      ],
+      "priorChecks": {
+        "spearfish-lake-southwest-bank": "2026-12-21"
+      },
+      "outcome": "Rechecked the two December 16 Goldendale Hatchery batches already recorded. The separate December allocation stays scheduled.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Drano Lake",
+      "accessIds": [
+        "drano-lake-hatchery-road-bank",
+        "drano-county-launch-shore"
+      ],
+      "priorChecks": {
+        "drano-lake-hatchery-road-bank": "2026-12-21",
+        "drano-county-launch-shore": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Riffe Lake",
+      "accessIds": [
+        "riffe-lake-north-shore",
+        "riffe-mossyrock-park-bank",
+        "riffe-lake-taidnapam-fishing-bridge",
+        "riffe-lake-taidnapam-north-fishing-trail"
+      ],
+      "priorChecks": {
+        "riffe-lake-north-shore": "2026-12-21",
+        "riffe-mossyrock-park-bank": "2026-12-21",
+        "riffe-lake-taidnapam-fishing-bridge": "2026-12-21",
+        "riffe-lake-taidnapam-north-fishing-trail": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Swofford Pond",
+      "accessIds": [
+        "swofford-pond-northeast-bank"
+      ],
+      "priorChecks": {
+        "swofford-pond-northeast-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Deep Lake (Thurston County)",
+      "accessIds": [
+        "deep-lake-millersylvania-bank"
+      ],
+      "priorChecks": {
+        "deep-lake-millersylvania-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "West Salish Pond",
+      "accessIds": [
+        "west-salish-pond-northwest-platform"
+      ],
+      "priorChecks": {
+        "west-salish-pond-northwest-platform": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Sheridan Pond",
+      "accessIds": [
+        "sheridan-pond-south-bank"
+      ],
+      "priorChecks": {
+        "sheridan-pond-south-bank": "2026-12-21"
+      },
+      "outcome": "Checked the ODFW schedule and regional reports. The December weekly table adds no dated delivery confirmation.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Haldeman Pond",
+      "accessIds": [
+        "haldeman-pond-south-bank"
+      ],
+      "priorChecks": {
+        "haldeman-pond-south-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mirror Pond, Columbia Gorge",
+      "accessIds": [
+        "mirror-pond-north-entry"
+      ],
+      "priorChecks": {
+        "mirror-pond-north-entry": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Sturgeon Lake, Sauvie Island",
+      "accessIds": [
+        "sturgeon-lake-oak-island-bank"
+      ],
+      "priorChecks": {
+        "sturgeon-lake-oak-island-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Round Lake (Camas)",
+      "accessIds": [
+        "round-lake-west-bank"
+      ],
+      "priorChecks": {
+        "round-lake-west-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Rock Cove",
+      "accessIds": [
+        "rock-cove-fairgrounds-bank"
+      ],
+      "priorChecks": {
+        "rock-cove-fairgrounds-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Vancouver Lake",
+      "accessIds": [
+        "vancouver-lake-regional-park-bank",
+        "vancouver-lake-wdfw-south-bank",
+        "vancouver-lake-flushing-channel-shore"
+      ],
+      "priorChecks": {
+        "vancouver-lake-regional-park-bank": "2026-12-21",
+        "vancouver-lake-wdfw-south-bank": "2026-12-21",
+        "vancouver-lake-flushing-channel-shore": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake Merwin",
+      "accessIds": [
+        "merwin-park-reservoir-bank",
+        "merwin-speelyai-bay-bank",
+        "merwin-cresap-bay-bank",
+        "merwin-yale-bridge-stairs-bank"
+      ],
+      "priorChecks": {
+        "merwin-park-reservoir-bank": "2026-12-16",
+        "merwin-speelyai-bay-bank": "2026-12-16",
+        "merwin-cresap-bay-bank": "2026-12-16",
+        "merwin-yale-bridge-stairs-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Yale Reservoir",
+      "accessIds": [
+        "yale-saddle-dam-bank",
+        "yale-park-south-bank",
+        "yale-cougar-park-peninsula-bank",
+        "yale-beaver-bay-day-use-bank"
+      ],
+      "priorChecks": {
+        "yale-saddle-dam-bank": "2026-12-16",
+        "yale-park-south-bank": "2026-12-16",
+        "yale-cougar-park-peninsula-bank": "2026-12-16",
+        "yale-beaver-bay-day-use-bank": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Swift Reservoir",
+      "accessIds": [
+        "swift-forest-camp-day-use-bank",
+        "swift-eagle-cliff-bridge-bank"
+      ],
+      "priorChecks": {
+        "swift-forest-camp-day-use-bank": "2026-12-16",
+        "swift-eagle-cliff-bridge-bank": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Swift Power Canal",
+      "accessIds": [
+        "swift-power-canal-pier-bank"
+      ],
+      "priorChecks": {
+        "swift-power-canal-pier-bank": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Plummer Lake",
+      "accessIds": [
+        "plummer-brick-wagner-bank",
+        "plummer-lake-lewis-street-bank"
+      ],
+      "priorChecks": {
+        "plummer-brick-wagner-bank": "2026-12-21",
+        "plummer-lake-lewis-street-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Little Ash Lake",
+      "accessIds": [
+        "little-ash-lake-shore"
+      ],
+      "priorChecks": {
+        "little-ash-lake-shore": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Ashes Lake",
+      "accessIds": [
+        "ashes-lake-culvert-bank"
+      ],
+      "priorChecks": {
+        "ashes-lake-culvert-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Tunnel Lake",
+      "accessIds": [
+        "tunnel-lake-west-bank"
+      ],
+      "priorChecks": {
+        "tunnel-lake-west-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Greenleaf Lake / Slough",
+      "accessIds": [
+        "greenleaf-lake-city-launch"
+      ],
+      "priorChecks": {
+        "greenleaf-lake-city-launch": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Gillette Lake (Skamania County)",
+      "accessIds": [
+        "gillette-lake-pct-bank"
+      ],
+      "priorChecks": {
+        "gillette-lake-pct-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Smith and Bybee lakes",
+      "accessIds": [
+        "smith-bybee-bank"
+      ],
+      "priorChecks": {
+        "smith-bybee-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Fairview Lake",
+      "accessIds": [
+        "fairview-lakeshore-platform"
+      ],
+      "priorChecks": {
+        "fairview-lakeshore-platform": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Little McNary Lake, Sauvie Island",
+      "accessIds": [
+        "sauvie-little-mcnary"
+      ],
+      "priorChecks": {
+        "sauvie-little-mcnary": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Steelman Lake",
+      "accessIds": [
+        "sauvie-steelman-west"
+      ],
+      "priorChecks": {
+        "sauvie-steelman-west": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Horning's Hideout trout lake",
+      "accessIds": [
+        "hornings-hideout-trout"
+      ],
+      "priorChecks": {
+        "hornings-hideout-trout": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mud Lake, Sauvie Island",
+      "accessIds": [
+        "sauvie-mud-lake-trail-bank"
+      ],
+      "priorChecks": {
+        "sauvie-mud-lake-trail-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Estacada Lake",
+      "accessIds": [
+        "or-timber-bank",
+        "or-estacada-mciver-bank"
+      ],
+      "priorChecks": {
+        "or-timber-bank": "2026-12-21",
+        "or-estacada-mciver-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Clackamette Cove",
+      "accessIds": [
+        "or-cove-bank"
+      ],
+      "priorChecks": {
+        "or-cove-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Wilsonville Pond",
+      "accessIds": [
+        "or-wilsonville-pond-bank"
+      ],
+      "priorChecks": {
+        "or-wilsonville-pond-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Woodburn Pond",
+      "accessIds": [
+        "or-woodburn-bank"
+      ],
+      "priorChecks": {
+        "or-woodburn-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mission Lake",
+      "accessIds": [
+        "or-mission-lake-bank"
+      ],
+      "priorChecks": {
+        "or-mission-lake-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Walter Wirth Lake",
+      "accessIds": [
+        "or-walter-bank"
+      ],
+      "priorChecks": {
+        "or-walter-bank": "2026-12-21"
+      },
+      "outcome": "Checked the ODFW schedule and regional reports. The December weekly table adds no dated delivery confirmation.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Walling Pond",
+      "accessIds": [
+        "or-walling-bank"
+      ],
+      "priorChecks": {
+        "or-walling-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Silverton Reservoir",
+      "accessIds": [
+        "or-silverton-bank"
+      ],
+      "priorChecks": {
+        "or-silverton-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Turner Lake",
+      "accessIds": [
+        "or-turner-bank"
+      ],
+      "priorChecks": {
+        "or-turner-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Minto-Brown sloughs",
+      "accessIds": [
+        "or-minto-bank"
+      ],
+      "priorChecks": {
+        "or-minto-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Oswego Lake",
+      "accessIds": [
+        "or-oswego-bank"
+      ],
+      "priorChecks": {
+        "or-oswego-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mt. Hood Community College Pond",
+      "accessIds": [
+        "mt-hood-pond-north-bank"
+      ],
+      "priorChecks": {
+        "mt-hood-pond-north-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "East Salish Pond",
+      "accessIds": [
+        "east-salish-pond-north-bank"
+      ],
+      "priorChecks": {
+        "east-salish-pond-north-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Rainbow Trout Farm (Sandy)",
+      "accessIds": [
+        "rainbow-trout-farm-sandy"
+      ],
+      "priorChecks": {
+        "rainbow-trout-farm-sandy": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Kingsley Reservoir",
+      "accessIds": [
+        "kingsley-reservoir-day-bank"
+      ],
+      "priorChecks": {
+        "kingsley-reservoir-day-bank": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Frog Lake",
+      "accessIds": [
+        "frog-lake-west-bank"
+      ],
+      "priorChecks": {
+        "frog-lake-west-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mirror Lake (Mt. Hood)",
+      "accessIds": [
+        "mirror-lake-loop-bank"
+      ],
+      "priorChecks": {
+        "mirror-lake-loop-bank": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lower Twin Lake (Mt. Hood)",
+      "accessIds": [
+        "lower-twin-lake-shore"
+      ],
+      "priorChecks": {
+        "lower-twin-lake-shore": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Clear Lake (Mt. Hood)",
+      "accessIds": [
+        "clear-lake-hood-day-bank"
+      ],
+      "priorChecks": {
+        "clear-lake-hood-day-bank": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "East Pond at Klineline",
+      "accessIds": [
+        "east-pond-klineline"
+      ],
+      "priorChecks": {
+        "east-pond-klineline": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Howell Ponds",
+      "accessIds": [
+        "ofc-howell-ponds"
+      ],
+      "priorChecks": {
+        "ofc-howell-ponds": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Erickson Lakes & Pond",
+      "accessIds": [
+        "ofc-rainier-lakes-pond"
+      ],
+      "priorChecks": {
+        "ofc-rainier-lakes-pond": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Big Little Tree Lakes",
+      "accessIds": [
+        "ofc-big-little-tree-lakes"
+      ],
+      "priorChecks": {
+        "ofc-big-little-tree-lakes": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Hartland Lake",
+      "accessIds": [
+        "ofc-hartland-lake"
+      ],
+      "priorChecks": {
+        "ofc-hartland-lake": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Turner Lake (Oregon Fishing Club, near Dallas)",
+      "accessIds": [
+        "ofc-turner-lake"
+      ],
+      "priorChecks": {
+        "ofc-turner-lake": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Schmadeke Pond",
+      "accessIds": [
+        "ofc-schmadeke-pond"
+      ],
+      "priorChecks": {
+        "ofc-schmadeke-pond": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Highland Ponds",
+      "accessIds": [
+        "ofc-highland-ponds"
+      ],
+      "priorChecks": {
+        "ofc-highland-ponds": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Blue Den Lake & Ponds",
+      "accessIds": [
+        "ofc-blue-den-lake-pond"
+      ],
+      "priorChecks": {
+        "ofc-blue-den-lake-pond": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Twin Oaks Pond",
+      "accessIds": [
+        "ofc-twin-oaks-pond"
+      ],
+      "priorChecks": {
+        "ofc-twin-oaks-pond": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Summerlin Ponds",
+      "accessIds": [
+        "ofc-summerlin-ponds"
+      ],
+      "priorChecks": {
+        "ofc-summerlin-ponds": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Brookside Inn Pond",
+      "accessIds": [
+        "ofc-brookside-inn-pond"
+      ],
+      "priorChecks": {
+        "ofc-brookside-inn-pond": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Crabtree Creek & Pond",
+      "accessIds": [
+        "ofc-crabtree-creek-pond"
+      ],
+      "priorChecks": {
+        "ofc-crabtree-creek-pond": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Burdick Pond / Trask River #3",
+      "accessIds": [
+        "ofc-burdick-pond"
+      ],
+      "priorChecks": {
+        "ofc-burdick-pond": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "North Santiam Pond",
+      "accessIds": [
+        "ofc-north-santiam-pond"
+      ],
+      "priorChecks": {
+        "ofc-north-santiam-pond": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Tom & Molly Ponds",
+      "accessIds": [
+        "ofc-tom-molly-ponds"
+      ],
+      "priorChecks": {
+        "ofc-tom-molly-ponds": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Indian Springs Trout Farm",
+      "accessIds": [
+        "indian-springs-trout-farm"
+      ],
+      "priorChecks": {
+        "indian-springs-trout-farm": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Zeek Creek",
+      "accessIds": [
+        "zeek-creek"
+      ],
+      "priorChecks": {
+        "zeek-creek": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Offutt Lake (Thurston)",
+      "accessIds": [
+        "offut-lake-resort",
+        "offutt-lake-wdfw-public-ramp-bank"
+      ],
+      "priorChecks": {
+        "offut-lake-resort": "2026-12-21",
+        "offutt-lake-wdfw-public-ramp-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Black Lake (Thurston)",
+      "accessIds": [
+        "columbus-park",
+        "salmon-shores",
+        "black-lake-grocery",
+        "black-lake-thurston-wdfw-bank",
+        "black-lake-kenneydell-park-bank"
+      ],
+      "priorChecks": {
+        "columbus-park": "2026-12-21",
+        "salmon-shores": "2026-12-21",
+        "black-lake-grocery": "2026-12-21",
+        "black-lake-thurston-wdfw-bank": "2026-12-21",
+        "black-lake-kenneydell-park-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Hicks Lake",
+      "accessIds": [
+        "hicks-lake-wanschers-bank",
+        "hicks-lake-wdfw-bank"
+      ],
+      "priorChecks": {
+        "hicks-lake-wanschers-bank": "2026-12-21",
+        "hicks-lake-wdfw-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Ward Lake",
+      "accessIds": [
+        "ward-lake-wdfw-bank"
+      ],
+      "priorChecks": {
+        "ward-lake-wdfw-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Long’s Pond",
+      "accessIds": [
+        "longs-pond-woodland-fishing-dock"
+      ],
+      "priorChecks": {
+        "longs-pond-woodland-fishing-dock": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Long Lake",
+      "accessIds": [
+        "long-lake-thurston-wdfw-bank"
+      ],
+      "priorChecks": {
+        "long-lake-thurston-wdfw-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake St. Clair",
+      "accessIds": [
+        "saint-clair-lake-wdfw-bank",
+        "saint-clair-lake-wdfw-east-bank"
+      ],
+      "priorChecks": {
+        "saint-clair-lake-wdfw-bank": "2026-12-21",
+        "saint-clair-lake-wdfw-east-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Pattison Lake",
+      "accessIds": [
+        "pattison-lake-wdfw-bank"
+      ],
+      "priorChecks": {
+        "pattison-lake-wdfw-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Devils Lake",
+      "accessIds": [
+        "devils-lake-regatta-bank",
+        "devils-lake-holmes-road-bank",
+        "devils-lake-east-day-use-bank",
+        "devils-lake-west-campground-dock",
+        "devils-lake-sandpoint-park-bank",
+        "devils-lake-d-river-paddle-bank"
+      ],
+      "priorChecks": {
+        "devils-lake-regatta-bank": "2026-12-21",
+        "devils-lake-holmes-road-bank": "2026-12-21",
+        "devils-lake-east-day-use-bank": "2026-12-21",
+        "devils-lake-west-campground-dock": "2026-12-21",
+        "devils-lake-sandpoint-park-bank": "2026-12-21",
+        "devils-lake-d-river-paddle-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Foster Reservoir",
+      "accessIds": [
+        "foster-reservoir-sunnyside-bank",
+        "foster-reservoir-lewis-creek-bank",
+        "foster-reservoir-calkins-park-bank",
+        "foster-reservoir-gedney-creek-bank"
+      ],
+      "priorChecks": {
+        "foster-reservoir-sunnyside-bank": "2026-12-21",
+        "foster-reservoir-lewis-creek-bank": "2026-12-21",
+        "foster-reservoir-calkins-park-bank": "2026-12-21",
+        "foster-reservoir-gedney-creek-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Waverly Lake",
+      "accessIds": [
+        "waverly-lake-park-bank"
+      ],
+      "priorChecks": {
+        "waverly-lake-park-bank": "2026-12-21"
+      },
+      "outcome": "Checked the ODFW schedule and regional reports. The December weekly table adds no dated delivery confirmation.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Freeway Lakes",
+      "accessIds": [
+        "freeway-lakes-east-park-bank"
+      ],
+      "priorChecks": {
+        "freeway-lakes-east-park-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Summit Lake (Thurston County)",
+      "accessIds": [
+        "summit-lake-thurston-wdfw-bank"
+      ],
+      "priorChecks": {
+        "summit-lake-thurston-wdfw-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Loren's Pond",
+      "accessIds": [
+        "lorens-pond-east-fishing-pad"
+      ],
+      "priorChecks": {
+        "lorens-pond-east-fishing-pad": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Gilbert River",
+      "accessIds": [
+        "gilbert-river-big-eddy-fishing-pier"
+      ],
+      "priorChecks": {
+        "gilbert-river-big-eddy-fishing-pier": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lake Lytle",
+      "accessIds": [
+        "lake-lytle-highway-fishing-deck",
+        "lake-lytle-12th-avenue-north-shore"
+      ],
+      "priorChecks": {
+        "lake-lytle-highway-fishing-deck": "2026-12-16",
+        "lake-lytle-12th-avenue-north-shore": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lewis and Clark River",
+      "accessIds": [
+        "lewis-clark-river-north-netul-bank"
+      ],
+      "priorChecks": {
+        "lewis-clark-river-north-netul-bank": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Little Nestucca River",
+      "accessIds": [
+        "little-nestucca-refuge-highway-130-bank"
+      ],
+      "priorChecks": {
+        "little-nestucca-refuge-highway-130-bank": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lost Lake (Clatsop)",
+      "accessIds": [
+        "lost-lake-clatsop-east-inlet-bank"
+      ],
+      "priorChecks": {
+        "lost-lake-clatsop-east-inlet-bank": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Necanicum River",
+      "accessIds": [
+        "necanicum-klootchy-creek-park-bank",
+        "necanicum-quatat-fishing-dock"
+      ],
+      "priorChecks": {
+        "necanicum-klootchy-creek-park-bank": "2026-12-12",
+        "necanicum-quatat-fishing-dock": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Nestucca Bay",
+      "accessIds": [
+        "nestucca-bay-two-rivers-refuge-bank"
+      ],
+      "priorChecks": {
+        "nestucca-bay-two-rivers-refuge-bank": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Nestucca River",
+      "accessIds": [
+        "nestucca-raines-resort-fishing-dock"
+      ],
+      "priorChecks": {
+        "nestucca-raines-resort-fishing-dock": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "North Santiam River",
+      "accessIds": [
+        "north-santiam-stayton-riverfront-bank"
+      ],
+      "priorChecks": {
+        "north-santiam-stayton-riverfront-bank": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Tillamook River",
+      "accessIds": [
+        "tillamook-brad-dawson-tidewater-fishing-platform"
+      ],
+      "priorChecks": {
+        "tillamook-brad-dawson-tidewater-fishing-platform": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Timothy Lake",
+      "accessIds": [
+        "timothy-lake-cove-day-use-bank",
+        "timothy-lake-pine-point-fishing-deck",
+        "timothy-lake-west-shore-day-use-bank"
+      ],
+      "priorChecks": {
+        "timothy-lake-cove-day-use-bank": "2026-12-12",
+        "timothy-lake-pine-point-fishing-deck": "2026-12-12",
+        "timothy-lake-west-shore-day-use-bank": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Town Lake, Tillamook County",
+      "accessIds": [
+        "town-lake-tillamook-fishing-dock"
+      ],
+      "priorChecks": {
+        "town-lake-tillamook-fishing-dock": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Willamette River at Buena Vista",
+      "accessIds": [
+        "willamette-buena-vista-park-bank"
+      ],
+      "priorChecks": {
+        "willamette-buena-vista-park-bank": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Willamette River",
+      "accessIds": [
+        "willamette-social-security-hole-bank"
+      ],
+      "priorChecks": {
+        "willamette-social-security-hole-bank": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Wilson River",
+      "accessIds": [
+        "wilson-mills-bridge-gravel-bank"
+      ],
+      "priorChecks": {
+        "wilson-mills-bridge-gravel-bank": "2026-12-12"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Goose Lake (Skamania)",
+      "accessIds": [
+        "goose-lake-skamania-day-use-bank"
+      ],
+      "priorChecks": {
+        "goose-lake-skamania-day-use-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake Lawrence (Thurston)",
+      "accessIds": [
+        "lake-lawrence-wdfw-west-ramp-bank",
+        "lake-lawrence-county-shore"
+      ],
+      "priorChecks": {
+        "lake-lawrence-wdfw-west-ramp-bank": "2026-12-21",
+        "lake-lawrence-county-shore": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Skookumchuck River at Schaefer County Park",
+      "accessIds": [
+        "skookumchuck-schaefer-county-park-bank"
+      ],
+      "priorChecks": {
+        "skookumchuck-schaefer-county-park-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Cape Meares Lake",
+      "accessIds": [
+        "cape-meares-lake-bayocean-fishing-dock",
+        "cape-meares-lake-bayocean-roadside-bank"
+      ],
+      "priorChecks": {
+        "cape-meares-lake-bayocean-fishing-dock": "2026-12-16",
+        "cape-meares-lake-bayocean-roadside-bank": "2026-12-16"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Small Fry Lake",
+      "accessIds": [
+        "small-fry-lake-promontory-youth-bank"
+      ],
+      "priorChecks": {
+        "small-fry-lake-promontory-youth-bank": "2026-12-13"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Chambers Lake (Thurston)",
+      "accessIds": [
+        "chambers-lake-chehalis-western-bank"
+      ],
+      "priorChecks": {
+        "chambers-lake-chehalis-western-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Timber Linn Lake",
+      "accessIds": [
+        "timber-linn-lake-north-bank"
+      ],
+      "priorChecks": {
+        "timber-linn-lake-north-bank": "2026-12-21"
+      },
+      "outcome": "Checked the ODFW schedule and regional reports. The December weekly table adds no dated delivery confirmation.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Coldwater Lake",
+      "accessIds": [
+        "coldwater-lake-designated-shore"
+      ],
+      "priorChecks": {
+        "coldwater-lake-designated-shore": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Rowland Lake south basin",
+      "accessIds": [
+        "rowland-lake-south-highway-bank"
+      ],
+      "priorChecks": {
+        "rowland-lake-south-highway-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Cheadle Lake",
+      "accessIds": [
+        "cheadle-lake-main-park-fishing-access"
+      ],
+      "priorChecks": {
+        "cheadle-lake-main-park-fishing-access": "2026-12-14"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Nedonna Pond",
+      "accessIds": [
+        "nedonna-pond-west-side-bank"
+      ],
+      "priorChecks": {
+        "nedonna-pond-west-side-bank": "2026-12-14"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Bikini Pond",
+      "accessIds": [
+        "bikini-pond-mayer-state-park-bank"
+      ],
+      "priorChecks": {
+        "bikini-pond-mayer-state-park-bank": "2026-12-14"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Brooks Slough refuge pumping-station pond",
+      "accessIds": [
+        "brooks-slough-refuge-pump-pond"
+      ],
+      "priorChecks": {
+        "brooks-slough-refuge-pump-pond": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "American Lake",
+      "accessIds": [
+        "american-lake-wdfw-south-bank",
+        "american-lake-park-north-bank",
+        "american-lake-harry-todd-pier"
+      ],
+      "priorChecks": {
+        "american-lake-wdfw-south-bank": "2026-12-21",
+        "american-lake-park-north-bank": "2026-12-21",
+        "american-lake-harry-todd-pier": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake Louise",
+      "accessIds": [
+        "lake-louise-104th-street-bank"
+      ],
+      "priorChecks": {
+        "lake-louise-104th-street-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Alder Lake",
+      "accessIds": [
+        "alder-lake-rocky-point-bank",
+        "alder-lake-sunny-beach-point-bank"
+      ],
+      "priorChecks": {
+        "alder-lake-rocky-point-bank": "2026-12-21",
+        "alder-lake-sunny-beach-point-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Isabella Lake",
+      "accessIds": [
+        "isabella-lake-wdfw-bank"
+      ],
+      "priorChecks": {
+        "isabella-lake-wdfw-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Vance Creek Pond 2 (Lake Inez)",
+      "accessIds": [
+        "vance-creek-inez-lake-park-bank"
+      ],
+      "priorChecks": {
+        "vance-creek-inez-lake-park-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Vance Creek Pond 1 (Bowers Lake)",
+      "accessIds": [
+        "vance-creek-bowers-lake-park-bank"
+      ],
+      "priorChecks": {
+        "vance-creek-bowers-lake-park-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Mineral Lake",
+      "accessIds": [
+        "mineral-lake-wdfw-public-dock",
+        "mineral-lake-lions-den-docks",
+        "mineral-lake-resort-docks"
+      ],
+      "priorChecks": {
+        "mineral-lake-wdfw-public-dock": "2026-12-21",
+        "mineral-lake-lions-den-docks": "2026-12-21",
+        "mineral-lake-resort-docks": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Maryhill Pond",
+      "accessIds": [
+        "maryhill-pond-state-park-bank"
+      ],
+      "priorChecks": {
+        "maryhill-pond-state-park-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Coffenbury Lake",
+      "accessIds": [
+        "coffenbury-lake-north-ramp-bank",
+        "coffenbury-lake-south-picnic-bank"
+      ],
+      "priorChecks": {
+        "coffenbury-lake-north-ramp-bank": "2026-12-21",
+        "coffenbury-lake-south-picnic-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Crabapple Lake",
+      "accessIds": [
+        "crabapple-lake-fort-stevens-bank"
+      ],
+      "priorChecks": {
+        "crabapple-lake-fort-stevens-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Cullaby Lake",
+      "accessIds": [
+        "cullaby-lake-county-park-bank",
+        "cullaby-lake-carnahan-park-bank"
+      ],
+      "priorChecks": {
+        "cullaby-lake-county-park-bank": "2026-12-21",
+        "cullaby-lake-carnahan-park-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Sunset Lake (North Coast Range)",
+      "accessIds": [
+        "sunset-lake-clatsop-park-bank"
+      ],
+      "priorChecks": {
+        "sunset-lake-clatsop-park-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Smith Lake (Clatsop)",
+      "accessIds": [
+        "smith-lake-clatsop-access-bank"
+      ],
+      "priorChecks": {
+        "smith-lake-clatsop-access-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Detroit Reservoir",
+      "accessIds": [
+        "detroit-lake-mongold-day-use-bank",
+        "detroit-lake-state-park-dock",
+        "detroit-lake-flats-day-use-bank",
+        "detroit-lake-hoover-campground-pier"
+      ],
+      "priorChecks": {
+        "detroit-lake-mongold-day-use-bank": "2026-12-21",
+        "detroit-lake-state-park-dock": "2026-12-21",
+        "detroit-lake-flats-day-use-bank": "2026-12-21",
+        "detroit-lake-hoover-campground-pier": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Rock Creek Reservoir (Wasco)",
+      "accessIds": [
+        "rock-creek-reservoir-wasco-bank"
+      ],
+      "priorChecks": {
+        "rock-creek-reservoir-wasco-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Huddleston Pond (formerly Hampton Pond)",
+      "accessIds": [
+        "huddleston-pond-willamina-bank"
+      ],
+      "priorChecks": {
+        "huddleston-pond-willamina-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Taylor Lake (Wasco)",
+      "accessIds": [
+        "taylor-lake-wasco-bank"
+      ],
+      "priorChecks": {
+        "taylor-lake-wasco-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Laurance Lake",
+      "accessIds": [
+        "laurance-lake-kinnikinnick-bank"
+      ],
+      "priorChecks": {
+        "laurance-lake-kinnikinnick-bank": "2026-12-21"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "McIntosh Lake (MCINTOSH LK (THUR))",
+      "accessIds": [
+        "mcintosh-lake-wdfw-north-bank",
+        "mcintosh-lake-yelm-tenino-south-bank"
+      ],
+      "priorChecks": {
+        "mcintosh-lake-wdfw-north-bank": "2026-12-22",
+        "mcintosh-lake-yelm-tenino-south-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Skookumchuck Reservoir",
+      "accessIds": [
+        "skookumchuck-reservoir-vail-hike-bank"
+      ],
+      "priorChecks": {
+        "skookumchuck-reservoir-vail-hike-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "HARRIET LK",
+      "accessIds": [
+        "lake-harriet-day-use-bank"
+      ],
+      "priorChecks": {
+        "lake-harriet-day-use-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "ROARING RVR PARK PD",
+      "accessIds": [
+        "roaring-river-county-park-pond-bank"
+      ],
+      "priorChecks": {
+        "roaring-river-county-park-pond-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "LOST LK (Hood River)",
+      "accessIds": [
+        "lost-lake-hood-river-usfs-shore"
+      ],
+      "priorChecks": {
+        "lost-lake-hood-river-usfs-shore": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Wahtum Lake",
+      "accessIds": [
+        "wahtum-lake-usfs-campground-shore"
+      ],
+      "priorChecks": {
+        "wahtum-lake-usfs-campground-shore": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "SALMONBERRY LK",
+      "accessIds": [
+        "salmonberry-reservoir-st-helens-bank"
+      ],
+      "priorChecks": {
+        "salmonberry-reservoir-st-helens-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "MIDDLE FK PD (HOOD R)",
+      "accessIds": [
+        "middle-fork-pond-hood-river-bank"
+      ],
+      "priorChecks": {
+        "middle-fork-pond-hood-river-bank": "2026-12-22"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Junction City Pond",
+      "accessIds": [
+        "or-junction-city-pond-bank"
+      ],
+      "priorChecks": {
+        "or-junction-city-pond-bank": "2026-12-23"
+      },
+      "outcome": "Added 24 planned weeks from the 2026 and 2027 water-specific schedule. The December 7 row is scheduled. The weekly table gives no delivery confirmation.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Alton Baker Canal",
+      "accessIds": [
+        "or-alton-baker-canal-day-island-bank"
+      ],
+      "priorChecks": {
+        "or-alton-baker-canal-day-island-bank": "2026-12-23"
+      },
+      "outcome": "Added 62 planned weeks from the 2026 and 2027 water-specific schedule.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Delta Ponds",
+      "accessIds": [
+        "or-delta-ponds-bank"
+      ],
+      "priorChecks": {
+        "or-delta-ponds-bank": "2026-12-23"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Fern Ridge Lake",
+      "accessIds": [
+        "fern-ridge-coyote-creek-access",
+        "fern-ridge-perkins-peninsula-pier",
+        "fern-ridge-orchard-point-bank",
+        "fern-ridge-zumwalt-park-bank"
+      ],
+      "priorChecks": {
+        "fern-ridge-coyote-creek-access": "2026-12-23",
+        "fern-ridge-perkins-peninsula-pier": "2026-12-23",
+        "fern-ridge-orchard-point-bank": "2026-12-23",
+        "fern-ridge-zumwalt-park-bank": "2026-12-23"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Dexter Reservoir",
+      "accessIds": [
+        "dexter-reservoir-state-park-bank",
+        "dexter-reservoir-lowell-park-bank"
+      ],
+      "priorChecks": {
+        "dexter-reservoir-state-park-bank": "2026-12-23",
+        "dexter-reservoir-lowell-park-bank": "2026-12-23"
+      },
+      "outcome": "Added 7 planned weeks from the 2026 and 2027 water-specific schedule. The December 7 row is scheduled. The weekly table gives no delivery confirmation.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Fall Creek Reservoir",
+      "accessIds": [
+        "fall-creek-north-shore-bank",
+        "fall-creek-winberry-bank"
+      ],
+      "priorChecks": {
+        "fall-creek-north-shore-bank": "2026-12-23",
+        "fall-creek-winberry-bank": "2026-12-23"
+      },
+      "outcome": "Added 2 planned weeks from the 2026 and 2027 water-specific schedule.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lookout Point Reservoir",
+      "accessIds": [
+        "lookout-point-meridian-park-bank"
+      ],
+      "priorChecks": {
+        "lookout-point-meridian-park-bank": "2026-12-23"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Bond Butte Pond",
+      "accessIds": [
+        "bond-butte-pond-bank"
+      ],
+      "priorChecks": {
+        "bond-butte-pond-bank": "2026-12-23"
+      },
+      "outcome": "Reviewed. Existing events retained.",
+      "updatedCheckedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    }
+  ],
+  "claimReview": {
+    "reclassifiedEvents": [
+      {
+        "spotId": "or-junction-city-pond-bank",
+        "previous": {
+          "date": "2026-12-07",
+          "through": "2026-12-11",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2000,
+          "size": "legal",
+          "sourceIds": [
+            "odfw-report-20261223"
+          ]
+        },
+        "reason": "The cited ODFW weekly table gives a planned batch and has no separate completion statement for this water."
+      },
+      {
+        "spotId": "dexter-reservoir-state-park-bank",
+        "previous": {
+          "date": "2026-12-07",
+          "through": "2026-12-13",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 3000,
+          "size": "legal",
+          "sourceIds": [
+            "odfw-report-20261223"
+          ]
+        },
+        "reason": "The cited ODFW weekly table gives a planned batch and has no separate completion statement for this water."
+      },
+      {
+        "spotId": "dexter-reservoir-lowell-park-bank",
+        "previous": {
+          "date": "2026-12-07",
+          "through": "2026-12-13",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 3000,
+          "size": "legal",
+          "sourceIds": [
+            "odfw-report-20261223"
+          ]
+        },
+        "reason": "The cited ODFW weekly table gives a planned batch and has no separate completion statement for this water."
+      }
+    ]
+  },
+  "sourceRequestScope": "Public sources retrieved December 24, 2026.",
+  "sourceRequests": {
+    "https://cdn3.creativecirclemedia.com/lafromboise/files/20201209-145103-2016-10-15.pdf": {
+      "url": "https://cdn3.creativecirclemedia.com/lafromboise/files/20201209-145103-2016-10-15.pdf",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?$where=county%20like%20%27Skamania%25%27%20AND%20release_start_date%20>=%20%272026-01-01T00:00:00%27&$order=release_start_date%20DESC&$limit=5000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?$where=county%20like%20%27Skamania%25%27%20AND%20release_start_date%20>=%20%272026-01-01T00:00:00%27&$order=release_start_date%20DESC&$limit=5000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%20like%20%27VANCOUVER%20L%25%27&$select=release_location,release_start_date,species,number_released,lifestage&$order=release_start_date%20DESC&$limit=100": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%20like%20%27VANCOUVER%20L%25%27&$select=release_location,release_start_date,species,number_released,lifestage&$order=release_start_date%20DESC&$limit=100",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24select=release_location%2Ccount%28*%29+as+deliveries&%24where=upper%28release_location%29+like+%27%25COLDWATER%25%27+AND+release_end_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24group=release_location": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24select=release_location%2Ccount%28*%29+as+deliveries&%24where=upper%28release_location%29+like+%27%25COLDWATER%25%27+AND+release_end_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24group=release_location",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=%28county+like+%27Clark%25%27+OR+county+like+%27Cowlitz%25%27+OR+county+like+%27Lewis%25%27+OR+county+like+%27Skamania%25%27+OR+county+like+%27Klickitat%25%27+OR+county+like+%27Thurston%25%27%29&%24select=release_location%2Ccounty%2Cmax%28release_start_date%29+as+latest%2Ccount%28%2A%29+as+records&%24group=release_location%2Ccounty&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=%28county+like+%27Clark%25%27+OR+county+like+%27Cowlitz%25%27+OR+county+like+%27Lewis%25%27+OR+county+like+%27Skamania%25%27+OR+county+like+%27Klickitat%25%27+OR+county+like+%27Thurston%25%27%29&%24select=release_location%2Ccounty%2Cmax%28release_start_date%29+as+latest%2Ccount%28%2A%29+as+records&%24group=release_location%2Ccounty&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=%28release_location+like+%27RIFFE%25%27+OR+release_location+like+%27RIFFLE%25%27%29+AND+county+like+%27Lewis%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=%28release_location+like+%27RIFFE%25%27+OR+release_location+like+%27RIFFLE%25%27%29+AND+county+like+%27Lewis%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=%28upper%28release_location%29+LIKE+%27%25CHEHALIS+RIV%25%27+OR+upper%28release_location%29+LIKE+%27%25SKOOKUMCHUCK%25%27+OR+upper%28release_location%29+LIKE+%27%25NEW+AUKUM%25%27+OR+upper%28release_location%29+LIKE+%27%25NEWAUKUM%25%27+OR+upper%28release_location%29+LIKE+%27%25WHITE+SALMON%25%27+OR+upper%28release_location%29+LIKE+%27%25COLDWATER%25%27+OR+upper%28release_location%29+LIKE+%27%25VANCOUVER+LK%25%27+OR+upper%28release_location%29+LIKE+%27%25VANCOUVER+LAKE%25%27+OR+upper%28release_location%29+LIKE+%27%25ROWLAND%25%27+OR+upper%28release_location%29+LIKE+%27%25SILVER+LK%25%27%29+AND+release_start_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24select=release_location%2Ccounty%2Cmax%28release_start_date%29+as+latest%2Ccount%28*%29+as+count&%24group=release_location%2Ccounty&%24order=release_location%2Ccounty&%24limit=300": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=%28upper%28release_location%29+LIKE+%27%25CHEHALIS+RIV%25%27+OR+upper%28release_location%29+LIKE+%27%25SKOOKUMCHUCK%25%27+OR+upper%28release_location%29+LIKE+%27%25NEW+AUKUM%25%27+OR+upper%28release_location%29+LIKE+%27%25NEWAUKUM%25%27+OR+upper%28release_location%29+LIKE+%27%25WHITE+SALMON%25%27+OR+upper%28release_location%29+LIKE+%27%25COLDWATER%25%27+OR+upper%28release_location%29+LIKE+%27%25VANCOUVER+LK%25%27+OR+upper%28release_location%29+LIKE+%27%25VANCOUVER+LAKE%25%27+OR+upper%28release_location%29+LIKE+%27%25ROWLAND%25%27+OR+upper%28release_location%29+LIKE+%27%25SILVER+LK%25%27%29+AND+release_start_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24select=release_location%2Ccounty%2Cmax%28release_start_date%29+as+latest%2Ccount%28*%29+as+count&%24group=release_location%2Ccounty&%24order=release_location%2Ccounty&%24limit=300",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=geo_code%3D%27L38454%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=geo_code%3D%27L38454%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%20like%20%27%25SUMMIT%25%27%20AND%20county%20like%20%27Thurston%25%27%20AND%20release_start_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27&%24order=release_start_date%20DESC%2C%3Aid&%24limit=10000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%20like%20%27%25SUMMIT%25%27%20AND%20county%20like%20%27Thurston%25%27%20AND%20release_start_date%20%3E%3D%20%272026-01-01T00%3A00%3A00%27&%24order=release_start_date%20DESC%2C%3Aid&%24limit=10000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27ASHES+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27ASHES+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27BATTLE+GROUND+LK+%28CLAR%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27BATTLE+GROUND+LK+%28CLAR%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27CARLISLE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27CARLISLE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27CHAMBERS+LK+%28THUR%29%27+AND+species%3D%27Channel+Catfish%27&%24order=release_end_date%2Cnumber_released": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27CHAMBERS+LK+%28THUR%29%27+AND+species%3D%27Channel+Catfish%27&%24order=release_end_date%2Cnumber_released",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27DEEP+LK+%28THUR%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27DEEP+LK+%28THUR%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27DRANO+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27DRANO+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27FORT+BORST+PRK+LK+%28LEWI%29%27&%24order=release_start_date+DESC": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27FORT+BORST+PRK+LK+%28LEWI%29%27&%24order=release_start_date+DESC",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27FORT+BORST+PRK+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27FORT+BORST+PRK+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27GILLETTE+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27GILLETTE+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27HORSESHOE+LK+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27HORSESHOE+LK+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27HORSETHIEF+LK+%28KLIC%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27HORSETHIEF+LK+%28KLIC%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27ICE+HOUSE+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27ICE+HOUSE+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27KLINELINE+PD+%28CLAR%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27KLINELINE+PD+%28CLAR%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27KRESS+LK+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27KRESS+LK+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LACAMAS+LK+%28CLAR%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LACAMAS+LK+%28CLAR%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LEWIS+CO+PRK+PD-S+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LEWIS+CO+PRK+PD-S+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LEWIS+CO+PRK+PD-S+%28LEWI%29%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LEWIS+CO+PRK+PD-S+%28LEWI%29%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LK+MERWIN+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LK+MERWIN+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LK+SACAJAWEA+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LK+SACAJAWEA+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LTL+ASH+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27LTL+ASH+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27MAYFIELD+RES+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27MAYFIELD+RES+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27PLUMMER+LK+%28LEWI%29%27&%24order=release_start_date+DESC": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27PLUMMER+LK+%28LEWI%29%27&%24order=release_start_date+DESC",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27PLUMMER+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27PLUMMER+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RIFFE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RIFFE+LK+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27ROUND+LK+%28CLAR%29+T03%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27ROUND+LK+%28CLAR%29+T03%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27ROWLAND+LK+%28KLIC%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27ROWLAND+LK+%28KLIC%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SILVER+LK+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SILVER+LK+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SPEARFISH+LK+%28KLIC%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SPEARFISH+LK+%28KLIC%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SWIFT+POWER+CANAL+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SWIFT+POWER+CANAL+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SWIFT+RES+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SWIFT+RES+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SWOFFORD+PD+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27SWOFFORD+PD+%28LEWI%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27TUNNEL+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27TUNNEL+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27YALE+LK+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27YALE+LK+%28COWL%29%27&%24order=release_start_date+DESC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+in+%28%27TUNNEL+LK+%28SKAM%29%27%2C%27YALE+LK+%28COWL%29%27%2C%27DRANO+LK+%28SKAM%29%27%2C%27ASHES+LK+%28SKAM%29%27%2C%27KLINELINE+PD+E+%28CLAR%29%27%2C%27GILLETTE+LK+%28SKAM%29%27%2C%27ROUND+LK+%28CLAR%29+T03%27%29&%24limit=50000&%24order=release_start_date+DESC": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+in+%28%27TUNNEL+LK+%28SKAM%29%27%2C%27YALE+LK+%28COWL%29%27%2C%27DRANO+LK+%28SKAM%29%27%2C%27ASHES+LK+%28SKAM%29%27%2C%27KLINELINE+PD+E+%28CLAR%29%27%2C%27GILLETTE+LK+%28SKAM%29%27%2C%27ROUND+LK+%28CLAR%29+T03%27%29&%24limit=50000&%24order=release_start_date+DESC",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25BLACK%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25CLAIR%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25CLAIR%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25GOOSE%25%27+AND+county+like+%27Skamania%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25GOOSE%25%27+AND+county+like+%27Skamania%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25HICKS%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25HICKS%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25LAWRENCE%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25LAWRENCE%25%27+AND+county+like+%27Thurston%25%27+AND+release_start_date+%3E%3D+%272026-01-01T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25LONG%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25LONG%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25OFFUTT%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25OFFUTT%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25PATTISON%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25PATTISON%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25WARD%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location+like+%27%25WARD%25%27+AND+release_start_date+%3E%3D+%272026-01-01%27&%24order=release_start_date+DESC&%24limit=1000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-18T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-18T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-24T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date%20%3E%3D%20%272026-11-24T00%3A00%3A00.000%27%20AND%20%28county%20like%20%27Clark%25%27%20OR%20county%20like%20%27Cowlitz%25%27%20OR%20county%20like%20%27Lewis%25%27%20OR%20county%20like%20%27Skamania%25%27%20OR%20county%20like%20%27Klickitat%25%27%20OR%20county%20like%20%27Thurston%25%27%29&%24order=release_start_date%20ASC&%24limit=50000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272026-11-25T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272026-11-25T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272026-11-25T00%3A00%3A00%27+AND+release_start_date+%3C+%272026-12-13T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272026-11-25T00%3A00%3A00%27+AND+release_start_date+%3C+%272026-12-13T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272026-11-25T00%3A00%3A00%27+AND+release_start_date+%3C+%272026-12-15T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272026-11-25T00%3A00%3A00%27+AND+release_start_date+%3C+%272026-12-15T00%3A00%3A00%27&%24order=release_start_date+DESC%2C%3Aid&%24limit=10000",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://data.wa.gov/resource/6fex-3r7d.json?%24where=upper%28release_location%29+like+%27%25BROOKS%25SLOUGH%25%27+AND+release_end_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24select=release_location%2Crelease_end_date%2Cnumber_released%2Cspecies": {
+      "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=upper%28release_location%29+like+%27%25BROOKS%25SLOUGH%25%27+AND+release_end_date+%3E%3D+%272024-01-01T00%3A00%3A00%27&%24select=release_location%2Crelease_end_date%2Cnumber_released%2Cspecies",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://lakecorp.com/wp-content/uploads/documents/loc-invasive-species-management-plan-final.pdf": {
+      "url": "https://lakecorp.com/wp-content/uploads/documents/loc-invasive-species-management-plan-final.pdf",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://multco.us/file/t2-2024-0109_/download": {
+      "url": "https://multco.us/file/t2-2024-0109_/download",
+      "status": 404,
+      "retrievedAt": "2026-12-24",
+      "alternative": "ODFW named schedule and lake identity review covered current stocking."
+    },
+    "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland": {
+      "url": "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/articles/easy-angling-central-zone": {
+      "url": "https://myodfw.com/articles/easy-angling-central-zone",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/articles/easy-angling-northwest-zone": {
+      "url": "https://myodfw.com/articles/easy-angling-northwest-zone",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/articles/easy-angling-willamette-zone": {
+      "url": "https://myodfw.com/articles/easy-angling-willamette-zone",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/articles/fishing-opportunities-youth-and-disabled-anglers": {
+      "url": "https://myodfw.com/articles/fishing-opportunities-youth-and-disabled-anglers",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/articles/high-lakes-stocking-schedule-mid-columbia-district": {
+      "url": "https://myodfw.com/articles/high-lakes-stocking-schedule-mid-columbia-district",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/articles/high-lakes-stocking-schedule-north-willamette-district": {
+      "url": "https://myodfw.com/articles/high-lakes-stocking-schedule-north-willamette-district",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2026-12-31&field_waterbody_name_value_1=BOND&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2026-12-31&field_waterbody_name_value_1=BOND&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=BETHANY+PD&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=BETHANY+PD&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=COMMONWEALTH+LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=COMMONWEALTH+LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=DORMAN+PD&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=DORMAN+PD&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=HAGG+LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=HAGG+LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=HALDEMAN&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=HALDEMAN&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MCNARY&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MCNARY&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MINTO&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MINTO&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MIRROR+PD&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MIRROR+PD&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MISSION&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MISSION&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MUD+LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=MUD+LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=OSWEGO&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=OSWEGO&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=PROGRESS+LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=PROGRESS+LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=SHERIDAN+PD&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=SHERIDAN+PD&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=SILVER+CR+RES&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=SILVER+CR+RES&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=ST+LOUIS+PD&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=ST+LOUIS+PD&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=STEELMAN&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=STEELMAN&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=STURGEON&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=STURGEON&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=TROJAN+RECREATION+LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=TROJAN+RECREATION+LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=TURNER+LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=TURNER+LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=VERNONIA+LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=VERNONIA+LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=WALLING+PD&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=WALLING+PD&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=WALTER+WIRTH+LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=WALTER+WIRTH+LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=WILSONVILLE&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=WILSONVILLE&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=WOODBURN&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=WOODBURN&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-12-01&field_planned_stocking_date_end_value=2027-03-31&field_waterbody_name_value_1=&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-12-01&field_planned_stocking_date_end_value=2027-03-31&field_waterbody_name_value_1=&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=BOND&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=BOND&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=BENSON+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=BENSON+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=BLUE+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=BLUE+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CAPE+MEARES+LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CAPE+MEARES+LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CHEADLE&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CHEADLE&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CLACKAMETTE&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CLACKAMETTE&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CLEAR+LK&field_zone_value=1&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CLEAR+LK&field_zone_value=1&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=DEVIL&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=DEVIL&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=ESTACADA&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=ESTACADA&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FAIRVIEW&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FAIRVIEW&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FARADAY+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FARADAY+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FOSTER+RES&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FOSTER+RES&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FREEWAY&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FREEWAY&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FROG+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=FROG+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=HARTMAN&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=HARTMAN&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=KINGSLEY+RES&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=KINGSLEY+RES&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=LOST+LK&field_zone_value=3": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=LOST+LK&field_zone_value=3",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=LYTLE%20LK&field_zone_value=3": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=LYTLE%20LK&field_zone_value=3",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=Loren&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=Loren&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=MIRROR&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=MIRROR&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=MT+HOOD+PD&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=MT+HOOD+PD&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=NEDONNA%20PD&field_zone_value=3": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=NEDONNA%20PD&field_zone_value=3",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=NORTH+FORK+RES&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=NORTH+FORK+RES&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=SALISH&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=SALISH&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=SMALL%20FRY%20LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=SMALL%20FRY%20LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TIMBER+LINN&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TIMBER+LINN&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TIMOTHY%20LK&field_zone_value=All": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TIMOTHY%20LK&field_zone_value=All",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TOWN%20LK&field_zone_value=3": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TOWN%20LK&field_zone_value=3",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TRILLIUM+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TRILLIUM+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TWIN&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TWIN&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=WAVERLY+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=WAVERLY+LK&field_zone_value=All&field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule?field_zone_value=1&page=0": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule?field_zone_value=1&page=0",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/fishing/species/trout/stocking-schedule?field_zone_value=1&page=2": {
+      "url": "https://myodfw.com/fishing/species/trout/stocking-schedule?field_zone_value=1&page=2",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/recreation-report": {
+      "url": "https://myodfw.com/recreation-report",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/recreation-report/fishing-report/northwest-zone": {
+      "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/recreation-report/fishing-report/willamette-zone": {
+      "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/sites/default/files/2023-07/2023%20High%20Lake%20Stocking%20Mid-Colimbia.pdf": {
+      "url": "https://myodfw.com/sites/default/files/2023-07/2023%20High%20Lake%20Stocking%20Mid-Colimbia.pdf",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/sites/default/files/2023-07/2023%20High%20Lake%20Stocking%20No%20Willamette.pdf": {
+      "url": "https://myodfw.com/sites/default/files/2023-07/2023%20High%20Lake%20Stocking%20No%20Willamette.pdf",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://myodfw.com/willamette-falls-fish-counts": {
+      "url": "https://myodfw.com/willamette-falls-fish-counts",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://nara-media.s3.amazonaws.com/dc-metro/rg-022/6102316/CMB_1987_NARRATIVEREPORT_Second/CMB_1987_NARRATIVEREPORT_Second.pdf": {
+      "url": "https://nara-media.s3.amazonaws.com/dc-metro/rg-022/6102316/CMB_1987_NARRATIVEREPORT_Second/CMB_1987_NARRATIVEREPORT_Second.pdf",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "WDFW checked Brooks Slough aliases directly. This archived document is historical."
+    },
+    "https://oregonfishingclub.com/faqs/": {
+      "url": "https://oregonfishingclub.com/faqs/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator FAQ retrieved using the www hostname. The FAQ describes recurring stocking without dated batch records.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/big-little-tree-lakes/": {
+      "url": "https://oregonfishingclub.com/property/big-little-tree-lakes/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/blue-den-lake-pond/": {
+      "url": "https://oregonfishingclub.com/property/blue-den-lake-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/brookside-inn-pond/": {
+      "url": "https://oregonfishingclub.com/property/brookside-inn-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/burdick-pond/": {
+      "url": "https://oregonfishingclub.com/property/burdick-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/crabtree-creek-pond/": {
+      "url": "https://oregonfishingclub.com/property/crabtree-creek-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/hartland-lake/": {
+      "url": "https://oregonfishingclub.com/property/hartland-lake/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/highland-ponds/": {
+      "url": "https://oregonfishingclub.com/property/highland-ponds/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/howell-ponds/": {
+      "url": "https://oregonfishingclub.com/property/howell-ponds/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/north-santiam-pond/": {
+      "url": "https://oregonfishingclub.com/property/north-santiam-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/rainier-lakes-pond/": {
+      "url": "https://oregonfishingclub.com/property/rainier-lakes-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/schmadeke-pond/": {
+      "url": "https://oregonfishingclub.com/property/schmadeke-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/summerlin-ponds/": {
+      "url": "https://oregonfishingclub.com/property/summerlin-ponds/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/tom-molly-ponds/": {
+      "url": "https://oregonfishingclub.com/property/tom-molly-ponds/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/turner-lake/": {
+      "url": "https://oregonfishingclub.com/property/turner-lake/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://oregonfishingclub.com/property/twin-oaks-pond/": {
+      "url": "https://oregonfishingclub.com/property/twin-oaks-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    "https://portlandgeneral.com/about/parks-campgrounds/promontory-park": {
+      "url": "https://portlandgeneral.com/about/parks-campgrounds/promontory-park",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://rainbowtroutfarm.com/contact/": {
+      "url": "https://rainbowtroutfarm.com/contact/",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://rainbowtroutfarm.com/plan-your-visit/": {
+      "url": "https://rainbowtroutfarm.com/plan-your-visit/",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://stockingrecord.com/oregon/central-zone/bikini-pond/": {
+      "url": "https://stockingrecord.com/oregon/central-zone/bikini-pond/",
+      "status": 503,
+      "retrievedAt": "2026-12-24",
+      "alternative": "The official ODFW Bikini Pond schedule supplies the plan rows."
+    },
+    "https://traveloregon.com/things-to-do/destinations/parks-forests-wildlife-areas/rainbow-trout-farm/": {
+      "url": "https://traveloregon.com/things-to-do/destinations/parks-forests-wildlife-areas/rainbow-trout-farm/",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://troutstockingreport.com/waters/or/henry-hagg-lk/": {
+      "url": "https://troutstockingreport.com/waters/or/henry-hagg-lk/",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/alder-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/alder-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/american-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/ashes-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/ashes-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/coldwater-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/coldwater-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/drano-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/drano-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/isabella-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lacamas-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lacamas-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-louise": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-louise",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/mcintosh-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/mcintosh-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/mineral-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/mineral-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/rowland-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/rowland-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/skookumchuck-reservoir": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/skookumchuck-reservoir",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/tunnel-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/tunnel-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/vance-creek-pond-1-bowers-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/vance-creek-pond-1-bowers-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/vance-creek-pond-2-inez-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/vance-creek-pond-2-inez-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/vancouver-lake": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/vancouver-lake",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/locations/lowland-lakes/yale-reservoir": {
+      "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/yale-reservoir",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/reports/stocking/steelhead": {
+      "url": "https://wdfw.wa.gov/fishing/reports/stocking/steelhead",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants": {
+      "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all": {
+      "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all?lake_stocked=FORT+BORST+PRK+LK+%28LEWI%29&items_per_page=100": {
+      "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all?lake_stocked=FORT+BORST+PRK+LK+%28LEWI%29&items_per_page=100",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all?lake_stocked=KLINELINE+PD+%28CLAR%29&items_per_page=100": {
+      "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all?lake_stocked=KLINELINE+PD+%28CLAR%29&items_per_page=100",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all?lake_stocked=LK+MERWIN+%28COWL%29&items_per_page=100": {
+      "url": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all?lake_stocked=LK+MERWIN+%28COWL%29&items_per_page=100",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/publications/02693": {
+      "url": "https://wdfw.wa.gov/publications/02693",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/sites/default/files/2026-11/swwa-fishing-reports-nov-9-15-2026.pdf": {
+      "url": "https://wdfw.wa.gov/sites/default/files/2026-11/swwa-fishing-reports-nov-9-15-2026.pdf",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/sites/default/files/publications/00317/wdfw00317.pdf": {
+      "url": "https://wdfw.wa.gov/sites/default/files/publications/00317/wdfw00317.pdf",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf": {
+      "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.dfw.state.or.us/fish/license_permits_apps/docs/licensed_operators_who_have_fish_for_sale.pdf": {
+      "url": "https://www.dfw.state.or.us/fish/license_permits_apps/docs/licensed_operators_who_have_fish_for_sale.pdf",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.dfw.state.or.us/fish/license_permits_apps/fish_propagation.asp": {
+      "url": "https://www.dfw.state.or.us/fish/license_permits_apps/fish_propagation.asp",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.dfw.state.or.us/fish/license_permits_apps/index.asp": {
+      "url": "https://www.dfw.state.or.us/fish/license_permits_apps/index.asp",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.dfw.state.or.us/news/2012/June/062612.asp": {
+      "url": "https://www.dfw.state.or.us/news/2012/June/062612.asp",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.horningshideout.com/fishing": {
+      "url": "https://www.horningshideout.com/fishing",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregon.gov/osmb/boater-info/Documents/OA%20Reports/OAR4.3.25.pdf": {
+      "url": "https://www.oregon.gov/osmb/boater-info/Documents/OA%20Reports/OAR4.3.25.pdf",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonaquaculture.org/producers.html": {
+      "url": "https://www.oregonaquaculture.org/producers.html",
+      "status": 404,
+      "retrievedAt": "2026-12-24",
+      "alternative": "ODFW licensed propagator directory identifies private operators."
+    },
+    "https://www.oregonfishreports.com/fish_reports/221381/odfw-will-no-longer-be-stocking-walling-pond.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/221381/odfw-will-no-longer-be-stocking-walling-pond.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/222486/stocked-recently.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/222486/stocked-recently.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/223826/bikini-pond-has-been-stocked-a-few-times-already-this-spring.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/223826/bikini-pond-has-been-stocked-a-few-times-already-this-spring.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/225436/bikini-pond-updates.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/225436/bikini-pond-updates.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/238967/anglers-report-good-success%21.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/238967/anglers-report-good-success%21.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/238986/walter-wirth-updates.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/238986/walter-wirth-updates.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/239347/regular-trout-stockings.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/239347/regular-trout-stockings.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/239349/turner-lake-updates.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/239349/turner-lake-updates.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/239473/odfw-recreation-report.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/239473/odfw-recreation-report.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/242304/odfw-recreation-report.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/242304/odfw-recreation-report.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "https://www.oregonfishreports.com/fish_reports/244029/odfw-recreation-report.php": {
+      "url": "https://www.oregonfishreports.com/fish_reports/244029/odfw-recreation-report.php",
+      "status": 200,
+      "retrievedAt": "2026-12-24"
+    },
+    "agency": {
+      "wdfw": "https://data.wa.gov/resource/6fex-3r7d.json",
+      "catchable": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+      "wdfwPlan": "https://wdfw.wa.gov/fishing/reports/stocking/statewide",
+      "odfwSchedule": "https://myodfw.com/fishing/species/trout/stocking-schedule",
+      "odfwReport": "https://myodfw.com/recreation-report/fishing-report/willamette-zone"
+    }
+  },
+  "failedSourceAttempts": [
+    {
+      "url": "https://multco.us/file/t2-2024-0109_/download",
+      "status": 404,
+      "retrievedAt": "2026-12-24",
+      "alternative": "ODFW named schedule and lake identity review covered current stocking."
+    },
+    {
+      "url": "https://nara-media.s3.amazonaws.com/dc-metro/rg-022/6102316/CMB_1987_NARRATIVEREPORT_Second/CMB_1987_NARRATIVEREPORT_Second.pdf",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "WDFW checked Brooks Slough aliases directly. This archived document is historical."
+    },
+    {
+      "url": "https://oregonfishingclub.com/faqs/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator FAQ retrieved using the www hostname. The FAQ describes recurring stocking without dated batch records.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/big-little-tree-lakes/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/blue-den-lake-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/brookside-inn-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/burdick-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/crabtree-creek-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/hartland-lake/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/highland-ponds/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/howell-ponds/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/north-santiam-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/rainier-lakes-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/schmadeke-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/summerlin-ponds/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/tom-molly-ponds/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/turner-lake/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://oregonfishingclub.com/property/twin-oaks-pond/",
+      "status": 403,
+      "retrievedAt": "2026-12-24",
+      "alternative": "Operator page retrieved using the www hostname.",
+      "retryStatus": 200
+    },
+    {
+      "url": "https://stockingrecord.com/oregon/central-zone/bikini-pond/",
+      "status": 503,
+      "retrievedAt": "2026-12-24",
+      "alternative": "The official ODFW Bikini Pond schedule supplies the plan rows."
+    },
+    {
+      "url": "https://www.oregonaquaculture.org/producers.html",
+      "status": 404,
+      "retrievedAt": "2026-12-24",
+      "alternative": "ODFW licensed propagator directory identifies private operators."
+    }
+  ],
+  "limitations": [
+    "A schedule or weekly listing alone gives no confirmed delivery.",
+    "Club and private hatchery publications generally give no dated delivery record."
+  ]
+}

@@ -71,6 +71,10 @@ export default function SignIn() {
             clearReturn();
             setMessage('This sign-in or reset link could not be used. Please try again.');
         }
+        if (!deletion && !params.has('recovery') && !params.has('error') && params.get('mode') === 'reset') {
+            change('reset');
+            return;
+        }
         if (favoriteEntry.current) {
             setView(params.get('mode') === 'signup' ? 'signup' : 'login');
             return;
@@ -355,7 +359,7 @@ export default function SignIn() {
   {view === 'account' && confirmedUserId && <PersonalWeights key={confirmedUserId} account={confirmedUserId}/>}
   {view === 'account' && <div className="account-actions">
 <button disabled={busy} onClick={signOut}>Sign out</button>
-<a className="account-text" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>
+<a className="account-text account-delete" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>
 </div>}
   {view === 'delete' && <div className="account-decision">
 <button disabled={busy || !confirmedUserId} onClick={() => { window.history.replaceState(null, '', '/auth/sign-in'); if (confirmedUserId) void loadProfile(confirmedUserId).then(() => change('account')).catch(() => { setMessage('Could not load your account.'); setView('account'); }); }}>Cancel</button>
@@ -363,7 +367,7 @@ export default function SignIn() {
 </div>}
   {view === 'deleted' && <>{message && <button disabled={busy} onClick={retryDeletedSignOut}>Sign out</button>}<a className="account-button" href="/">Back to map</a>
 </>}
- </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest} aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); else { discardFavoriteIntent(favoriteEntry.current); favoriteEntry.current = null; } }}>Continue as guest</a>}</section>
+ </div>{(view === 'login' || view === 'signup') && <a className="account-guest" href={guest} aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); else { discardFavoriteIntent(favoriteEntry.current); favoriteEntry.current = null; } }}>Continue as guest</a>}<a className="account-privacy" href="/privacy">Privacy policy</a></section>
 </div>
 </main>;
 }

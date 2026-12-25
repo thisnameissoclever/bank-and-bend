@@ -6,7 +6,7 @@
 .account-shell button:focus-visible,.account-shell input:focus-visible,.account-shell a:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 .account-top{min-height:76px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 25px;background:#173f35;border-bottom:1px solid #416358}
 .account-brand{display:inline-flex;flex:0 0 auto;align-items:center;gap:11px;color:var(--ink)!important;font:750 1.4rem/1.2 Manrope,system-ui,sans-serif;text-decoration:none}
-.account-brand img{width:38px;height:38px;border:1px solid #668274;border-radius:11px}
+.account-brand img{width:38px;height:38px;border:1px solid #668274;border-radius:11px;background:#0e2125}
 .account-brand i{color:var(--sage);font-family:Georgia,serif;font-weight:400}
 .account-stage{display:grid;align-content:center;justify-items:center;min-height:calc(100dvh - 76px);padding:28px 24px 48px}
 .account-view{display:grid;gap:14px;width:min(100%,474px);min-width:0}
@@ -17,6 +17,7 @@
 .account-shell button:not(.account-primary):not(.account-danger):not(.account-text):not(:disabled):hover,.account-guest:hover{background:#263f33}.account-shell button:disabled{opacity:.6;cursor:default}
 .account-shell .account-primary{background:var(--primary);border-color:var(--primary);color:#152118}
 .account-shell .account-primary:not(:disabled):hover{background:#d5e7aa;border-color:#d5e7aa}
+.account-shell .account-primary:disabled{background:#22352c;border-color:#446053;color:#b9cdbe;opacity:1}
 .account-shell .account-danger{background:#f1b0a7;border-color:#f1b0a7;color:#321b18}
 .account-shell .account-danger:not(:disabled):hover{background:#ffd0c8;border-color:#ffd0c8}
 .account-providers,.account-shell form,.account-actions{display:grid;gap:14px}
@@ -26,10 +27,13 @@
 .account-shell input{min-width:0;width:100%;min-height:46px;padding:10px 12px;border:1px solid #678375;border-radius:8px;background:#101e17;color:var(--ink)}
 .account-password{position:relative;display:flex}.account-password input{padding-right:64px}
 .account-shell .account-text{min-height:0;padding:0;border:0;background:none;color:var(--sage);font-weight:650;text-decoration:underline}
+.account-shell .account-text.account-delete{color:#f1b0a7;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 12px}
 .account-password .account-text{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
 .account-shell .account-forgot{justify-self:end}.account-shell .account-error{color:#f1b0a7}
 .account-switch{text-align:center}.account-actions{border-top:1px solid #3b5447;padding-top:20px}.account-actions a{justify-self:center}
 .account-decision{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .account-guest{min-height:50px;border-color:#3b5447;background:#192b22;color:var(--ink)!important}
+.account-privacy{justify-self:center;font-size:.8125rem;color:var(--muted)!important;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:500px){.account-top{gap:8px;padding:10px 16px}.account-brand{gap:clamp(6px,2vw,11px);font-size:clamp(1.2rem,5.2vw,1.4rem)}.account-top>a:last-child{flex:0 0 auto;white-space:nowrap}.account-stage{padding:24px 16px 40px}.account-card{padding:24px}.account-decision{grid-template-columns:1fr}}
 .auth-page{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#121e19;color:#e0e8e0}.auth-card{width:min(100%,420px);padding:28px;border:1px solid #40594a;border-radius:20px;background:#192b22}.auth-card a{color:#d9e6bf}
+.auth-footer-links{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}.auth-footer-links .auth-back{margin-top:0;font-size:13px;text-decoration:underline;text-underline-offset:3px}

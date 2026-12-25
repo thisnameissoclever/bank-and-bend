@@ -29,7 +29,9 @@ sources:
   - code: lib/package.json
   - code: lib/catalog.ts
   - code: app/api/catalog
+  - code: mobile/index.ts
   - code: mobile/src
+  - code: mobile/app.config.js
   - code: mobile/plugins
   - code: scripts/build-mobile-seed.ts
 verified_at: 8c7b4f2
@@ -104,7 +106,19 @@ The server reads the current access records and their audit revision in one SQL 
 
 When both local copies are valid, the app uses the one with the newer availability revision. The research date breaks ties, followed by the default weights revision. If all three match, the app keeps the saved copy. Content tags can distinguish same-day edits but cannot establish their order, so the next successful refresh resolves those ties. This lets a new app release bring a closure to a phone that has no signal. A download with an older availability revision cannot replace the current copy. At the same availability revision, the server can restore earlier research or default weights to correct a bad release.
 
+The mobile entry point loads the background catalog task definition. On foreground launch, the app restores its schedule when the platform allows it, with a default minimum interval of 360 minutes (six hours). Android and iOS decide when the task runs. Registration runs separately from opening the local catalog. [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md)
+
+Within one JavaScript runtime, foreground and background calls use the same catalog opener and join any refresh already in progress. When separate runtimes refresh, each SQLite write checks that the stored snapshot still matches the one it read, or that the row is still absent on a first save. If the row has changed, the cache validates the competing snapshot before adopting it. A 304 response with a clean cache and no competing write leaves the stored snapshot untouched.
+
+When the app returns to the foreground, it shows the in-memory catalog immediately and checks SQLite for changes before requesting an update. It also checks SQLite after a failed request so a background download remains usable offline. Local reads and writes run in order while network requests can continue independently. If a competing update and the response have different availability revisions, the higher revision wins. If the revisions match and the content tags differ, the app checks the server once more with the competing copy’s tag. Both requests share the original time limit.
+
 ## Mobile development
+
+For mobile sign-in, set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `mobile/.env.local` or in the environment that builds the app. Use the same project URL and publishable key as the website. Expo includes these values in the app, so never use a service key. Check both settings in the built app before distributing it.
+
+Allow the exact redirect `com.bankandbend.app://auth/callback` in Supabase. Google sign-in returns to that address with a one-time code. The app verifies the callback and exchanges the code using the proof key for that attempt. Apple sign-in uses the native iOS dialog. Password reset opens the website at `/auth/sign-in?mode=reset`. Deploy that route and the account-aware favorites API before distributing a build that uses them.
+
+The app keeps the session in the device’s secure store. It can open the map while the session loads. If the network prevents a refresh, the app checks again when connectivity returns or the app comes back to the foreground. A new sign-in takes precedence over a pending restore.
 
 The workspace uses separate lockfiles so the website and React Native can use their own compatible React versions. Install from the repository root with `pnpm install --frozen-lockfile --strict-peer-dependencies`. In deep Windows checkouts, follow that with `pnpm --filter @bank-and-bend/mobile install --frozen-lockfile --strict-peer-dependencies --config.node-linker=hoisted` before building Android. This shortens the paths that Gradle passes to Windows. The phone and tablet use the same Expo project in `mobile`.
 
@@ -117,6 +131,8 @@ After changing Expo plugins, run `pnpm exec expo prebuild --platform android --n
 Set `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY` in the private mobile build environment. Each key must be restricted to its platform, SDK, and [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md). Android also needs the signing certificate fingerprint. Rebuild the native app after changing keys. A development build without a key uses the local pins without imagery. Check map imagery with a configured build before release.
 
 ## Environment
+
+[[0022-credential-storage]](adr/0022-credential-storage.md) specifies how to issue project credentials, save them in the primary checkout's ignored `.env`, and distribute them through the existing encrypted vault.
 
 `SUPABASE_DATABASE_URL` connects the server to PostgreSQL. `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are intentionally public client configuration. Never put a secret or service-role key in either variable. Use the transaction pooler with prepared statements disabled and verified TLS for server PostgreSQL connections. The public Supabase CA in lib/database-ca.ts is scoped to this client, with certificate-chain and hostname validation enabled. `AVAILABILITY_EDITOR_ID` selects the resolved owner identity. `GOOGLE_MAPS_BROWSER_KEY` is a domain-restricted browser API key served at runtime.
 

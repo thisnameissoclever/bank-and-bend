@@ -62,3 +62,11 @@ test('slider gesture intent distinguishes taps, horizontal drags, and vertical s
   assert.equal(gestureIntent(2, -12), 'vertical');
   assert.equal(gestureIntent(9, 9), 'vertical');
 });
+
+
+test('favorite-only access keeps favorites without exposing other journal filters', () => {
+  const draft = {...DEFAULT_FILTERS, visited: ['visited'], minRating: 8, favorites: true};
+  assert.deepEqual(availableFilters(draft, false, true), {...draft, visited: [], minRating: 0});
+  assert.deepEqual(availableFilters(draft, false, false), {...draft, visited: [], minRating: 0, favorites: false});
+  assert.deepEqual(availableFilters(draft, true, true), draft);
+});
