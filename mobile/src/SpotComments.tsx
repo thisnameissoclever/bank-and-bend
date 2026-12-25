@@ -68,7 +68,7 @@ function RadioPill({
       accessibilityState={{checked, disabled}}
       disabled={disabled}
       onPress={onPress}
-      style={[cs.radioPill, checked && cs.radioPillChecked]}
+      style={[cs.radioPill, checked && cs.radioPillChecked, disabled && cs.primaryBtnDisabled]}
     >
       <View style={[cs.radioDot, checked && cs.radioDotChecked]}>
         {checked && <View style={cs.radioDotInner} />}
@@ -131,6 +131,7 @@ function SpotCommentsInner({
   const [comments, setComments] = useState<CommentItem[]>([]);
   const [photosById, setPhotosById] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
+  const [retrying, setRetrying] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [offlineUncached, setOfflineUncached] = useState(false);
   const [failedPhotoIds, setFailedPhotoIds] = useState<Record<string, boolean>>({});
@@ -184,7 +185,7 @@ function SpotCommentsInner({
     };
   }, [identityKey]);
   const isSignedIn = viewer.kind === 'account';
-  const writesDisabled = offline || Boolean(loadError);
+  const writesDisabled = offline || Boolean(loadError) || retrying;
 
   const persistList = useCallback((nextViewer: CommentViewerState, nextComments: CommentItem[]) => {
     if (account.getFavorites().userId !== userId) return;
@@ -262,10 +263,13 @@ function SpotCommentsInner({
           error instanceof CommentsClientError && error.message
             ? error.message
             : 'Could not load comments. Check your connection and try again.';
-        setLoadError(prev => prev || msg);
+        setLoadError(msg);
         return false;
       } finally {
-        if (loadSeqRef.current === seq) setLoading(false);
+        if (loadSeqRef.current === seq) {
+          setLoading(false);
+          setRetrying(false);
+        }
       }
     };
     return attempt(false);
@@ -277,7 +281,10 @@ function SpotCommentsInner({
     const spotAtStart = spotId;
     let cancelled = false;
     queueMicrotask(() => {
-      if (!cancelled && loadSeqRef.current === seq) setLoadError('');
+      if (!cancelled && loadSeqRef.current === seq) {
+        setLoadError('');
+        setRetrying(false);
+      }
     });
     void commentsCache.readSpot(keyAtStart, spotAtStart).then(cached => {
       if (cancelled || loadSeqRef.current !== seq) return;
@@ -297,6 +304,7 @@ function SpotCommentsInner({
       if (offline) {
         setLoadError('');
         setLoading(false);
+        setRetrying(false);
         return;
       }
       void fetchOnline(seq, cachedPhotos);
@@ -306,6 +314,7 @@ function SpotCommentsInner({
         setLoadError('');
         setOfflineUncached(true);
         setLoading(false);
+        setRetrying(false);
         return;
       }
       void fetchOnline(seq, {});
@@ -695,8 +704,10 @@ function SpotCommentsInner({
   return (
     <View style={cs.section}>
       <View style={cs.card}>
-        {offline && (
-          <Text style={cs.mutedText}>Reconnect to post or edit comments.</Text>
+        {writesDisabled && (
+          <Text style={cs.mutedText}>
+            {offline ? 'Reconnect to post or edit comments.' : 'Retry loading comments below to post or edit.'}
+          </Text>
         )}
 
         {!isSignedIn && (
@@ -704,7 +715,7 @@ function SpotCommentsInner({
             <Text style={cs.label}>Name</Text>
             <TextInput
               accessibilityLabel="Name"
-              style={cs.input}
+              style={[cs.input, (posting || writesDisabled) && cs.primaryBtnDisabled]}
               maxLength={MAX_NAME}
               value={guestName}
               editable={!posting && !writesDisabled}
@@ -717,7 +728,7 @@ function SpotCommentsInner({
 
         <TextInput
           accessibilityLabel="Comment"
-          style={cs.textarea}
+          style={[cs.textarea, (posting || writesDisabled) && cs.primaryBtnDisabled]}
           multiline
           maxLength={MAX_BODY}
           value={body}
@@ -890,14 +901,17 @@ function SpotCommentsInner({
               {!offline && (
                 <Pressable
                   accessibilityRole="button"
-                  style={cs.actionBtn}
+                  accessibilityState={{disabled: retrying}}
+                  disabled={retrying}
+                  style={[cs.actionBtn, retrying && cs.primaryBtnDisabled]}
                   onPress={() => {
-                    setLoadError('');
+                    if (retrying) return;
+                    setRetrying(true);
                     const seq = ++loadSeqRef.current;
                     void fetchOnline(seq, photosById);
                   }}
                 >
-                  <Text style={cs.retryBtnText}>Retry</Text>
+                  <Text style={cs.retryBtnText}>{retrying ? 'Retrying...' : 'Retry'}</Text>
                 </Pressable>
               )}
             </View>
