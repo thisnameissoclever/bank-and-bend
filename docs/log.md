@@ -313,3 +313,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: favorites stored as JSON strings
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) warns against casting a bound parameter straight to `jsonb` and lists `lib/favorite-store.ts` and `lib/preference-storage.ts` as sources. [[lessons-learned]](lessons-learned.md) records the favorite that was saved as a string. `db/004-repair-string-favorites.sql` converts the affected records back to booleans.
+
+## 2026-12-26: mobile Offline retry
+
+- The mobile app now retries while it is marked offline because a refresh could not reach the server. The logic lives in `mobile/src/offline-tracker.ts`.
