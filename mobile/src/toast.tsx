@@ -2,8 +2,9 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Animated, StyleSheet, Text, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-// 'bottom' floats over the foot of the screen. 'backBar' sits in the empty middle of a screen's
-// back bar, for a screen whose own controls reach the bottom.
+// 'bottom' floats over the foot of the screen. 'backBar' sits at the right end of a screen's back
+// bar, for a screen whose own controls reach the bottom. The back label fills the left end and can
+// reach the middle ("Account & settings" on a narrow phone), so the right end is the free part.
 export type ToastPlace = 'bottom' | 'backBar';
 
 let present: ((message: string, place: ToastPlace) => void) | null = null;
@@ -39,7 +40,7 @@ export function ToastHost() {
 
   // The live region stays mounted so Android announces text that appears in it.
   return (
-    <View pointerEvents="none" accessibilityLiveRegion="polite" style={[styles.host, toast?.place === 'backBar' ? {top: insets.top + 10} : {bottom: insets.bottom + 24}]}>
+    <View pointerEvents="none" accessibilityLiveRegion="polite" style={[styles.host, toast?.place === 'backBar' ? {top: insets.top + 10, alignItems: 'flex-end'} : {bottom: insets.bottom + 24}]}>
       {toast && (
         <Animated.View style={[styles.pill, {opacity}]}>
           <Text style={styles.text}>{toast.message}</Text>
