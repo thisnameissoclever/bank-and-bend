@@ -3,8 +3,8 @@ title: iPhone builds run on hosted machines, in batches
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-24
-verified_at: a8295d0
+updated: 2026-12-25
+verified_at: 705a357
 ---
 
 # iPhone builds run on hosted machines, in batches
@@ -17,7 +17,7 @@ No Mac is available to this project, so iPhone builds and iPhone simulators run 
 - **GitHub's Mac runner.** Standard GitHub-hosted runners are free for public repositories, and this repository is public. A build there takes more setup, including signing credentials stored as repository secrets. Use it when the Expo credit runs out or proves more expensive.
 - **Android.** Android builds and the Android emulator run on the local Windows machine at no cost.
 - **iPhone checks.** Agents check iPhone screens on Expo's cloud simulators, which are billed by session.
-- **Test devices.** The owner tests on an Android phone, an Android tablet, and an iPhone. Layouts account for tablets.
+- **Test devices.** The owner's Android phone, Android tablet, and iPhone are the acceptance devices. Agents test each release build on the Android ones that are attached and unlocked before handing it to the owner, following the [physical device steps](0019-shared-android-emulator.md#physical-android-devices). The owner expects this and, on 2026-12-25, questioned a release handoff that had skipped it. Installing on the iPhone needs a signed build from one of the hosted routes above. Layouts account for phones, foldables, and tablets.
 - **Accounts.** The owner has an Apple Developer membership and a Google Play developer account that is exempt from the closed-test requirement for new personal accounts.
 
 ## First iOS Simulator compile

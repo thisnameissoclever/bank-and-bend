@@ -1,18 +1,18 @@
 ---
-title: Share Android emulator reservations with STFUAI
+title: Share Android emulator and device reservations with STFUAI
 type: reference
 status: accepted
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-25
 sources:
   - code: scripts/android-emulator.mjs
   - code: tests/android-emulator.test.mjs
-verified_at: 5ae2e8b
+verified_at: 705a357
 ---
 
-# Share Android emulator reservations with STFUAI
+# Share Android emulator and device reservations with STFUAI
 
-Bank & Bend and STFUAI use the same local Android emulator. The build queue limits machine load. The device registry tells both projects which session owns the emulator. A Bank & Bend test once held the queue while STFUAI showed the running emulator as unclaimed. The owner asked for both projects to register emulator use in the same place.
+Bank & Bend and STFUAI use the same local Android emulator and the same attached Android devices. The build queue limits machine load. The device registry tells both projects which session owns the emulator and which owns the devices. A Bank & Bend test once held the queue while STFUAI showed the running emulator as unclaimed. The owner asked for both projects to register emulator use in the same place.
 
 ## Reserve and release
 
@@ -26,6 +26,17 @@ Use a trusted local checkout of `STFUAI-Podcasts-Mobile` beside the main Bank & 
 4. Restore any settings you changed and shut down the emulator. Run `npm run devices -- stop phone-01`, wait for the holder to exit, and confirm with `npm run devices` that the emulator is off and unclaimed.
 
 An early stop request keeps the queue slot until the emulator is off or the 22-minute limit expires. At the limit the queue slot expires even if the device is still running. The registry retains the device claim if it cannot confirm shutdown. After confirming shutdown, run `npm run devices -- release` from the original session and worktree to clear a remaining claim. If the owner or device state is uncertain, leave the claim intact and check with the holder.
+
+## Physical Android devices
+
+> ⚠️ Leave a locked phone alone. Never uninstall an app from a physical device without asking the owner, because that erases the app's data on it. Never pass `shutdown: true` when closing a physical device in T3 Code's Device panel.
+
+The registry tracks every attached Android device as one resource, `physical-device`.
+
+1. Run `npm run devices` and `adb devices -l`. If another session holds `physical-device`, coordinate with it first.
+2. Run `npm run devices -- claim-physical` from the active worktree. The reservation lasts up to two hours, the registry's limit for one command. Run the command again to renew it during a longer check.
+3. Open each attached, unlocked device in turn with `device_open`. Exercise the build with the bound `agent-device` command and `device_screenshot`. Close the device with `device_close`.
+4. Run `npm run devices -- release-physical` from the same session and worktree. Confirm with `npm run devices` that `physical-device` is unclaimed.
 
 ## Verify interoperability
 
