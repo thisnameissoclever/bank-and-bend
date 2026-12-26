@@ -2,26 +2,25 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Animated, StyleSheet, Text, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-// Distance below the status bar. A screen with a back bar has room in the middle of that bar.
-// Explore and Stocking fill their top row, so there the toast sits on the tab row beneath it.
-export const TOAST_IN_BACK_BAR = 10;
-export const TOAST_ON_TAB_ROW = 68;
+// 'bottom' floats over the foot of the screen. 'backBar' sits in the empty middle of a screen's
+// back bar, for a screen whose own controls reach the bottom.
+export type ToastPlace = 'bottom' | 'backBar';
 
-let present: ((message: string, top: number) => void) | null = null;
+let present: ((message: string, place: ToastPlace) => void) | null = null;
 
-export function showToast(message: string, top: number = TOAST_ON_TAB_ROW) {
-  present?.(message, top);
+export function showToast(message: string, place: ToastPlace = 'bottom') {
+  present?.(message, place);
 }
 
 // Mounted once at the app root, so a message outlives the screen that raised it.
 export function ToastHost() {
   const insets = useSafeAreaInsets();
   // A new object for every call restarts the timing, even when the words repeat.
-  const [toast, setToast] = useState<{message: string; top: number} | null>(null);
+  const [toast, setToast] = useState<{message: string; place: ToastPlace} | null>(null);
   const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    present = (message, top) => setToast({message, top});
+    present = (message, place) => setToast({message, place});
     return () => { present = null; };
   }, []);
 
@@ -39,10 +38,8 @@ export function ToastHost() {
   }, [toast, opacity]);
 
   // The live region stays mounted so Android announces text that appears in it.
-  // It shows near the top. At the bottom it landed on the Save changes button that raised it,
-  // and keeping that button clear cost the screen a permanent empty band.
   return (
-    <View pointerEvents="none" accessibilityLiveRegion="polite" style={[styles.host, {top: insets.top + (toast?.top ?? TOAST_ON_TAB_ROW)}]}>
+    <View pointerEvents="none" accessibilityLiveRegion="polite" style={[styles.host, toast?.place === 'backBar' ? {top: insets.top + 10} : {bottom: insets.bottom + 24}]}>
       {toast && (
         <Animated.View style={[styles.pill, {opacity}]}>
           <Text style={styles.text}>{toast.message}</Text>
