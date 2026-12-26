@@ -331,3 +331,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-26: match the store listing page to Google Play
 
 - [[store-listing]](store-listing.md) now gives the Google Play name, short description, and feature graphic text the owner chose, and the rule to say "fishing", never "shore fishing".
+
+## 2026-12-26: allow every Google Play signing certificate on the Maps key
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) now says which certificate fingerprints the Android Maps key needs, and [[lessons-learned]](lessons-learned.md) records the blank map in the first Google Play install.

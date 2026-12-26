@@ -177,3 +177,7 @@ Signing in on a tablet showed "Favorites could not sync" for the owner's account
 ## An unlocked phone is not a free phone
 
 A device check tapped and scrolled on the owner's phone while the owner was using it. One tap opened another app and one scroll landed in a different app. The worker had checked only that the phone was attached and unlocked, and the device rules said nothing about a phone in use. Follow the [physical device steps](adr/0019-shared-android-emulator.md#physical-android-devices), which now include an idle check and require the owner's yes for the owner's own phone. The check reads `dumpsys` output only. It cannot see someone watching a video or holding the phone without touching it, which is why the owner's phone also needs a yes. To verify, run `npm run devices -- device-idle <serial>` against a phone in someone's hand and confirm it exits nonzero with "in use".
+
+## Allow every Google Play signing certificate on the Maps key
+
+The first copy installed from Google Play showed markers on a blank map. Play Console listed three signing certificates for the app: a classical key, a post-quantum key, and a previous key. The Android Maps key allowed only one of them. Adding the other two fixed the map on the same phone without a new build. Follow the [mobile build configuration](ARCHITECTURE.md#mobile-development) when adding fingerprints, and check the App signing page again after a signing key changes. To verify, install the app from Google Play and confirm that map imagery loads; a locally signed build cannot show this fault.
