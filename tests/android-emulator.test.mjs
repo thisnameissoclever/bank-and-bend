@@ -307,7 +307,7 @@ test('claimPhysical and releasePhysical validate attachment, conflicts, and owne
 
   await assert.rejects(
     () => claimPhysical({ root, env: sessionEnv, owner: fakeOwner, probe, log: noLog }),
-    /No physical Android device is attached/,
+    /No usable physical Android device found/,
   );
   assert.equal(calls.length, 0);
 

@@ -190,7 +190,7 @@ export async function claimPhysical({ root, env = process.env, owner, probe,
   const resource = owner.RESOURCES.PHYSICAL;
   const reality = await probe({ env });
   if (!owner.resourceIsRunning(reality, resource)) {
-    throw new Error('No physical Android device is attached.');
+    throw new Error('No usable physical Android device found. Check `adb devices -l`.');
   }
   const state = reality[resource] || {};
   const observed = state.serials?.length ? { serials: state.serials, adbPort: state.adbPort } : undefined;

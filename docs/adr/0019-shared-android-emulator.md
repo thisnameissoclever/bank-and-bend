@@ -29,14 +29,14 @@ An early stop request keeps the queue slot until the emulator is off or the 22-m
 
 ## Physical Android devices
 
-> ⚠️ Leave a locked phone alone, and never pass `shutdown: true` when closing a physical device in T3 Code's Device panel.
+> ⚠️ Leave a locked phone alone. Never uninstall an app from a physical device without asking the owner, because that erases the app's data on it. Never pass `shutdown: true` when closing a physical device in T3 Code's Device panel.
 
 The registry tracks every attached Android device as one resource, `physical-device`.
 
 1. Run `npm run devices` and `adb devices -l`. If another session holds `physical-device`, coordinate with it first.
 2. Run `npm run devices -- claim-physical` from the active worktree. The reservation lasts up to two hours, the registry's limit for one command. Run the command again to renew it during a longer check.
-3. Open an attached, unlocked device with `device_open`, exercise the build with the bound `agent-device` command and `device_screenshot`, and close it with `device_close`.
-4. Run `npm run devices -- release-physical` from the same session and worktree, then confirm with `npm run devices` that `physical-device` is unclaimed.
+3. Open an attached, unlocked device with `device_open`. Exercise the build with the bound `agent-device` command and `device_screenshot`. Close the device with `device_close`.
+4. Run `npm run devices -- release-physical` from the same session and worktree. Confirm with `npm run devices` that `physical-device` is unclaimed.
 
 ## Verify interoperability
 
