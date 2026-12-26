@@ -308,4 +308,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 ## 2026-12-25: physical Android device checks
 
-- [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) and [[lessons-learned]](lessons-learned.md) require agents to reserve `physical-device` and test release builds on attached unlocked physical Android hardware through T3 Code's Device panel before handoff, leaving locked personal phones undisturbed.
+- [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md), [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md), and [[lessons-learned]](lessons-learned.md) add `npm run devices -- claim-physical` and `npm run devices -- release-physical` in `scripts/android-emulator.mjs` and require agents to test release builds on attached unlocked physical Android hardware through T3 Code's Device panel before handoff, leaving locked personal phones undisturbed.

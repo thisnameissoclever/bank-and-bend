@@ -17,7 +17,7 @@ No Mac is available to this project, so iPhone builds and iPhone simulators run 
 - **GitHub's Mac runner.** Standard GitHub-hosted runners are free for public repositories, and this repository is public. A build there takes more setup, including signing credentials stored as repository secrets. Use it when the Expo credit runs out or proves more expensive.
 - **Android.** Android builds and the Android emulator run on the local Windows machine at no cost.
 - **iPhone checks.** Agents check iPhone screens on Expo's cloud simulators, which are billed by session.
-- **Test devices.** Agents reserve `physical-device` through the shared device registry and test release builds on attached unlocked physical Android hardware through T3 Code's Device panel before handoff, leaving locked personal phones undisturbed. Physical iPhone installation from Windows requires a hosted Expo build and TestFlight once Apple signing is provisioned. Layouts account for phones, foldables, and tablets.
+- **Test devices.** Agents reserve `physical-device` with `npm run devices -- claim-physical` ([shared device registry](0019-shared-android-emulator.md)), test release builds on attached unlocked physical Android hardware through T3 Code's Device panel before handoff, and release the claim with `npm run devices -- release-physical`, leaving locked personal phones undisturbed. Physical iPhone installation from Windows requires a hosted Expo build and TestFlight once Apple signing is provisioned. Layouts account for phones, foldables, and tablets.
 - **Accounts.** The owner has an Apple Developer membership and a Google Play developer account that is exempt from the closed-test requirement for new personal accounts.
 
 ## First iOS Simulator compile

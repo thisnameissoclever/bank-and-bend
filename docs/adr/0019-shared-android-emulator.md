@@ -3,11 +3,11 @@ title: Share Android emulator reservations with STFUAI
 type: reference
 status: accepted
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-25
 sources:
   - code: scripts/android-emulator.mjs
   - code: tests/android-emulator.test.mjs
-verified_at: 5ae2e8b
+verified_at: 705a357
 ---
 
 # Share Android emulator reservations with STFUAI
@@ -26,6 +26,15 @@ Use a trusted local checkout of `STFUAI-Podcasts-Mobile` beside the main Bank & 
 4. Restore any settings you changed and shut down the emulator. Run `npm run devices -- stop phone-01`, wait for the holder to exit, and confirm with `npm run devices` that the emulator is off and unclaimed.
 
 An early stop request keeps the queue slot until the emulator is off or the 22-minute limit expires. At the limit the queue slot expires even if the device is still running. The registry retains the device claim if it cannot confirm shutdown. After confirming shutdown, run `npm run devices -- release` from the original session and worktree to clear a remaining claim. If the owner or device state is uncertain, leave the claim intact and check with the holder.
+
+## Physical Android devices
+
+> ⚠️ Leave locked personal phones undisturbed and never pass `shutdown: true` when closing a physical device in T3 Code's Device panel.
+
+1. Run `npm run devices` and `adb devices -l` to check attached Android hardware and verify `physical-device` is unclaimed. If another session holds it, coordinate first.
+2. Run `npm run devices -- claim-physical` from the active worktree to record `physical-device` ownership for the current conversation.
+3. Open an attached unlocked Android device through T3 Code's Device panel (`device_open`), exercise the build with its bound `agent-device` CLI and `device_screenshot`, and close the panel with `device_close` (`shutdown: false`).
+4. Run `npm run devices -- release-physical` from the same session and worktree, then confirm with `npm run devices` that `physical-device` is unclaimed.
 
 ## Verify interoperability
 

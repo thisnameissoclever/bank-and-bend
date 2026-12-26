@@ -12,7 +12,7 @@ const HOLD_MS = 22 * 60 * 1000;
 function identity(env) {
   const session = [env.CODEX_THREAD_ID, env.T3CODE_THREAD_ID, env.CLAUDE_CODE_SESSION_ID]
     .map(value => String(value || '').trim()).find(Boolean);
-  if (!session) throw new Error('A conversation session ID is required to own the emulator.');
+  if (!session) throw new Error('A conversation session ID is required to own the emulator or physical device.');
   return { ...env, CODEX_THREAD_ID: session };
 }
 
@@ -40,7 +40,7 @@ async function libraries(root, env) {
   const queue = await import(pathToFileURL(path.join(mobile, 'scripts', 'heavy-run-queue.mjs')).href);
   const guard = require(path.join(mobile, 'scripts', 'device-launch-ownership.js'));
   const owner = require(path.join(mobile, 'scripts', 'dev-device-owner.js'));
-  return { withHeavyRunSlot: queue.withHeavyRunSlot, guardLaunchOwnership: guard.guardLaunchOwnership, probe: owner.probeReality,
+  return { withHeavyRunSlot: queue.withHeavyRunSlot, guardLaunchOwnership: guard.guardLaunchOwnership, probe: owner.probeReality, owner,
     hasExistingClaim: async ({ root, env }) => {
       const entry = owner.readRecord({ env, strict: true }).resources.emulator;
       if (!owner.isSameConversation(entry, { sessionId: env.CODEX_THREAD_ID })) return false;
@@ -178,11 +178,76 @@ export async function holdEmulator({ id, root, env = process.env, withHeavyRunSl
   });
 }
 
+export async function claimPhysical({ root, env = process.env, owner, probe,
+  doing = 'Bank & Bend physical Android device check', log = console.log }) {
+  env = identity(env);
+  const checkout = fs.realpathSync(root);
+  if (!owner || !probe) {
+    const defaults = await libraries(checkout, env);
+    owner ||= defaults.owner;
+    probe ||= defaults.probe;
+  }
+  const resource = owner.RESOURCES.PHYSICAL;
+  const reality = await probe({ env });
+  if (!owner.resourceIsRunning(reality, resource)) {
+    throw new Error('No physical Android device is attached.');
+  }
+  const state = reality[resource] || {};
+  const observed = state.serials?.length ? { serials: state.serials, adbPort: state.adbPort } : undefined;
+  const who = { sessionId: env.CODEX_THREAD_ID, worktree: checkout };
+  const result = owner.claim([resource], who, {
+    env,
+    doing,
+    commandInFlight: true,
+    running: new Set([resource]),
+    provedFree: new Set(owner.resourceProvedFree(reality, resource) ? [resource] : []),
+    requireMatchingWorktree: true,
+    observed,
+  });
+  if (!result?.acquired) throw new Error('Could not acquire the shared device ownership lock.');
+  if (result.lost?.length) {
+    const conflict = result.lost[0];
+    const holder = conflict.entry?.sessionId ? ` held by session ${conflict.entry.sessionId}` : '';
+    throw new Error(`Refusing physical-device claim (${conflict.reason})${holder}.`);
+  }
+  // Clear commandInFlight right away so the idle clock can expire an abandoned claim instead of locking it indefinitely.
+  const refreshed = owner.refresh([resource], who, {
+    env,
+    strict: true,
+    running: new Set([resource]),
+    observed,
+  });
+  if (!refreshed?.acquired) throw new Error('Could not finalize the shared device ownership record.');
+  log(`Physical Android device reservation active: ${(state.serials || []).join(', ') || resource}`);
+}
+
+export async function releasePhysical({ root, env = process.env, owner, log = console.log }) {
+  env = identity(env);
+  const checkout = fs.realpathSync(root);
+  if (!owner) {
+    const defaults = await libraries(checkout, env);
+    owner = defaults.owner;
+  }
+  const resource = owner.RESOURCES.PHYSICAL;
+  const result = owner.release([resource], { sessionId: env.CODEX_THREAD_ID, worktree: checkout },
+    { env, requireMatchingWorktree: true, strict: true });
+  if (!result?.acquired) throw new Error('Could not acquire the shared device ownership lock.');
+  const remaining = result.record?.resources?.[resource];
+  if (remaining) {
+    throw new Error(`Refusing physical-device release: held by session ${remaining.sessionId || 'unknown'}.`);
+  }
+  log('Physical Android device reservation released.');
+}
+
 export async function main(args = process.argv.slice(2), root = process.cwd(), env = process.env) {
   const [command = 'status', id, ...extra] = args;
-  if (extra.length || !['hold', 'stop', 'status', 'release'].includes(command) ||
-      (['hold', 'stop'].includes(command) ? !id : id !== undefined)) throw new Error('Usage: android-emulator.mjs hold <id> | stop <id> | status | release');
+  if (extra.length || !['hold', 'stop', 'status', 'release', 'claim-physical', 'release-physical'].includes(command) ||
+      (['hold', 'stop'].includes(command) ? !id : id !== undefined)) {
+    throw new Error('Usage: android-emulator.mjs hold <id> | stop <id> | status | release | claim-physical | release-physical');
+  }
   if (command === 'hold') return holdEmulator({ id, root, env });
+  if (command === 'claim-physical') return claimPhysical({ root, env });
+  if (command === 'release-physical') return releasePhysical({ root, env });
   if (command === 'status') {
     const mobile = mobileRoot(root, env);
     const child = spawnSync(process.execPath, [path.join(mobile, 'scripts', 'dev-devices.mjs'), 'status'],
