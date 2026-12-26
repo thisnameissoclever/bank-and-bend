@@ -76,7 +76,7 @@ export function useMobileAccount(): MobileAccountRuntime | null {
       clearLocalSession: auth.clearLocalSession,
       onClearAccountState: (keepUserId) => {
         void commentsCache.clearAccountEntries(keepUserId);
-        if (!keepUserId) void notificationsClient.clearAccountSettingsCache();
+        void notificationsClient.clearAccountSettingsCache(keepUserId);
       },
     });
     accountRef = account;

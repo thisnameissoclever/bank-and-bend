@@ -824,3 +824,63 @@ test('readForegroundPositionWithFallback returns fresh fix, falls back on stall,
     /Current location unavailable/,
   );
 });
+
+test('clearAccountSettingsCache clears persisted settings across restarts and account switches', async () => {
+  const store = memoryStore();
+  let session: {userId: string; accessToken: string} | null = {userId: 'user-a', accessToken: 'tok-a'};
+  const makeSettingsResponse = (userId: string) =>
+    Response.json(
+      {settings: {enabled: true, stocked: true, prospects: true, reopened: true, advisory: true, prospectsThreshold: 8}},
+      {headers: {'X-Confirmed-Account': userId}},
+    );
+
+  const client1 = createMobileNotificationsClient({
+    origin: 'https://bankandbend.com',
+    getSession: () => session,
+    store,
+    fetch: async () => makeSettingsResponse(session!.userId),
+  });
+  await client1.getSettings();
+  assert.ok(await store.getItem('favorite-notification-settings-v1:user-a'));
+  assert.ok(await store.getItem('favorite-notification-settings-users-v1'));
+
+  // Simulate cold restart with empty in-memory cachedSettings map.
+  const restarted = createMobileNotificationsClient({
+    origin: 'https://bankandbend.com',
+    getSession: () => session,
+    store,
+    fetch: async () => makeSettingsResponse(session!.userId),
+  });
+  await restarted.clearAccountSettingsCache(null);
+  assert.equal(await store.getItem('favorite-notification-settings-v1:user-a'), null);
+  assert.equal(await store.getItem('favorite-notification-settings-users-v1'), null);
+
+  // Persist user-a and user-b, then switch directly to user-b keeping only user-b.
+  session = {userId: 'user-a', accessToken: 'tok-a'};
+  await restarted.getSettings();
+  session = {userId: 'user-b', accessToken: 'tok-b'};
+  await restarted.getSettings();
+  assert.ok(await store.getItem('favorite-notification-settings-v1:user-a'));
+  assert.ok(await store.getItem('favorite-notification-settings-v1:user-b'));
+
+  await restarted.clearAccountSettingsCache('user-b');
+  assert.equal(await store.getItem('favorite-notification-settings-v1:user-a'), null);
+  assert.ok(await store.getItem('favorite-notification-settings-v1:user-b'));
+  assert.equal(await store.getItem('favorite-notification-settings-users-v1'), JSON.stringify(['user-b']));
+
+  // In-flight response arriving after sign-out must not repopulate storage.
+  session = null;
+  let resolveSlowFetch!: (value: Response) => void;
+  const slowClient = createMobileNotificationsClient({
+    origin: 'https://bankandbend.com',
+    getSession: () => session,
+    store,
+    fetch: () => new Promise<Response>((resolve) => { resolveSlowFetch = resolve; }),
+  });
+  session = {userId: 'user-c', accessToken: 'tok-c'};
+  const pending = slowClient.getSettings();
+  session = null;
+  resolveSlowFetch(makeSettingsResponse('user-c'));
+  await assert.rejects(() => pending, /account changed/i);
+  assert.equal(await store.getItem('favorite-notification-settings-v1:user-c'), null);
+});
