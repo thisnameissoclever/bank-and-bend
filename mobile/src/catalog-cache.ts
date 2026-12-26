@@ -1,11 +1,11 @@
 import {CATALOG_SHARDS, parseCatalogETag, reconstructCatalog} from '@bank-and-bend/core/catalog';
 import type {CatalogFiles, CatalogList} from '@bank-and-bend/core/catalog';
+import {resolveMobileApiOrigin} from './api-origin.ts';
 
 export type Hash = (body: string) => string | Promise<string>;
 type Snapshot = {files: CatalogFiles; list: CatalogList; spots: Awaited<ReturnType<typeof reconstructCatalog>>['spots']; effectiveSpots: Awaited<ReturnType<typeof reconstructCatalog>>['effectiveSpots']};
 type SaveConflict = {winner: string | null; accept: () => void};
-export type Options = {seed: CatalogFiles; saved?: CatalogFiles | null; hash: Hash; fetch: typeof fetch; save: (files: CatalogFiles) => Promise<void | SaveConflict>; checkStorage?: () => Promise<void | SaveConflict>; timeoutMs?: number; concurrency?: number; initialStorageError?: unknown; repair?: boolean};
-const base = 'https://bankandbend.com/api/catalog/v1';
+export type Options = {seed: CatalogFiles; saved?: CatalogFiles | null; hash: Hash; fetch: typeof fetch; save: (files: CatalogFiles) => Promise<void | SaveConflict>; checkStorage?: () => Promise<void | SaveConflict>; timeoutMs?: number; concurrency?: number; initialStorageError?: unknown; repair?: boolean; origin?: string};
 const tagPattern = /^[a-f0-9]{64}$/;
 
 // Availability carries live closures; research and weights break ties in that order.
@@ -25,6 +25,7 @@ async function validate(files: CatalogFiles, hash: Hash): Promise<Snapshot> {
 }
 
 export async function createCatalogCache(options: Options) {
+ const base = `${options.origin ?? resolveMobileApiOrigin()}/api/catalog/v1`;
  let current: Snapshot;
  let repair = !!options.repair;
  let preferredSeed = false;

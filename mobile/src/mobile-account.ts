@@ -5,6 +5,7 @@ import * as Notifications from 'expo-notifications';
 import Storage from 'expo-sqlite/kv-store';
 import {createAccountRuntime} from './account-runtime';
 import {createAccountFavoritesClient} from './account-favorites';
+import {createMobileProfileClient, createMobileWeightsClient, createWeightsStore} from './account-settings-client';
 import {createNativeAuth} from './native-auth';
 
 export type MobileAccountRuntime = ReturnType<typeof createAccountRuntime>;
@@ -19,6 +20,9 @@ export function useMobileAccount(): MobileAccountRuntime | null {
       else if (event === 'signup') Alert.alert("Couldn't sign up", "We couldn't create your account.");
       else if (event === 'error') Alert.alert("Couldn't sign in", 'Please try again.');
     });
+    const weightsClient = createMobileWeightsClient({getSession: auth.getSession});
+    const weightsStore = createWeightsStore({storage: Storage, getSession: auth.getSession, client: weightsClient});
+    const profileClient = createMobileProfileClient({getSession: auth.getSession});
     const account = createAccountRuntime({
       store: Storage,
       foregroundLocation: {
@@ -35,7 +39,14 @@ export function useMobileAccount(): MobileAccountRuntime | null {
       createFavoriteClient: (getSession) => createAccountFavoritesClient({getSession}),
       onFirstLaunchError: () => {},
       onFavoriteError: () => Alert.alert('Favorites could not sync', 'Please retry.'),
+      profileClient,
+      profileStore: Storage,
+      weightsClient,
+      weightsStore,
+      signOut: auth.signOut,
+      clearLocalSession: auth.clearLocalSession,
     });
+    void weightsStore.hydrate().then(() => weightsStore.refresh());
     setRuntime(account);
     return () => { account.dispose(); auth.dispose(); };
   }, []);

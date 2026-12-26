@@ -1,6 +1,7 @@
-import type {Journal} from '@bank-and-bend/core/model';
+import type {Journal, ScoreWeights} from '@bank-and-bend/core/model';
 import {createAccountFormSession, type AccountCallbacks} from './account-form.ts';
 import {createAccountFavoritesClient, createMobileFavoriteController, type AccountSession, type Favorite, type FavoriteErrorCode, type MobileFavoriteController} from './account-favorites.ts';
+import {PROFILE_CACHE_KEY, type createMobileProfileClient, type createMobileWeightsClient, type createWeightsStore, type StorageAdapter, type WeightSnapshot} from './account-settings-client.ts';
 import {createFirstLaunchSession, type FirstLaunchStore} from './first-launch.ts';
 import {createOnboardingPermissions, type OnboardingPermissionAdapter} from './onboarding-permissions.ts';
 
@@ -15,6 +16,12 @@ export type AccountRuntimeOptions = {
   createFavoriteClient(getSession: () => AccountSession | null): ReturnType<typeof createAccountFavoritesClient>;
   onFirstLaunchError(error: unknown): void;
   onFavoriteError(code: FavoriteErrorCode): void;
+  profileClient?: ReturnType<typeof createMobileProfileClient>;
+  profileStore?: StorageAdapter;
+  weightsClient?: ReturnType<typeof createMobileWeightsClient>;
+  weightsStore?: ReturnType<typeof createWeightsStore>;
+  signOut?: () => Promise<void>;
+  clearLocalSession?: () => Promise<void>;
 };
 
 // Keep the signal passed to the adapter as the identity of its active operation.
@@ -29,11 +36,57 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
   let records: Journal = {};
   let loaded = false;
   let generation = 0;
+  let cachedProfile: {userId: string; username: string} | null = null;
+  let profileGeneration = 0;
+  let profileWrites = Promise.resolve();
   const listeners = new Set<() => void>();
   const emit = () => listeners.forEach(listener => listener());
   const source = options.createFavoriteClient(options.getSession);
   let pending: {identity: AccountSession | null; promise: Promise<Favorite[]>} | undefined;
   const asRecord = (row: Favorite) => ({visited: false, rating: null, notes: '', lastVisited: '', favorite: row.favorite, revision: row.revision});
+
+  const persistProfile = (action: () => Promise<void>) => {
+    if (!options.profileStore) return;
+    profileWrites = profileWrites.catch(() => {}).then(action).catch(() => {});
+  };
+  const storeCachedProfile = (userId: string, username: string) => {
+    cachedProfile = {userId, username};
+    const serialized = JSON.stringify(cachedProfile);
+    persistProfile(() => options.profileStore!.setItem(PROFILE_CACHE_KEY, serialized));
+  };
+  const clearCachedProfile = () => {
+    profileGeneration++;
+    cachedProfile = null;
+    persistProfile(() => options.profileStore!.removeItem(PROFILE_CACHE_KEY));
+  };
+  const reconcileProfileCache = (nextUserId: string | null) => {
+    if (!nextUserId || (cachedProfile && cachedProfile.userId !== nextUserId)) clearCachedProfile();
+  };
+  if (options.profileStore) {
+    const version = profileGeneration;
+    void options.profileStore.getItem(PROFILE_CACHE_KEY).then((raw) => {
+      if (disposed || version !== profileGeneration || !raw) return;
+      try {
+        const parsed = JSON.parse(raw) as unknown;
+        if (
+          parsed &&
+          typeof parsed === 'object' &&
+          typeof (parsed as {userId?: unknown}).userId === 'string' &&
+          typeof (parsed as {username?: unknown}).username === 'string' &&
+          (parsed as {username: string}).username.trim().length > 0
+        ) {
+          const entry = {
+            userId: (parsed as {userId: string}).userId,
+            username: (parsed as {username: string}).username.trim(),
+          };
+          const currentUser = options.getSession()?.userId ?? null;
+          if (!currentUser || entry.userId === currentUser) cachedProfile = entry;
+          else persistProfile(() => options.profileStore!.removeItem(PROFILE_CACHE_KEY));
+        }
+      } catch { /* Ignore corrupt cached username; next online read replaces it. */ }
+    }).catch(() => {});
+  }
+
   const client = {
     getFavorites(): Promise<Favorite[]> {
       const identity = options.getSession();
@@ -77,6 +130,26 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
     if (!options.getSession()) return;
     try { await client.getFavorites(); } catch { /* A later foreground refresh can try again. */ }
   };
+  const requireProfileClient = () => {
+    if (!options.profileClient) throw new Error('Profile client is not configured');
+    return options.profileClient;
+  };
+  const requireWeightsClient = () => {
+    if (!options.weightsClient) throw new Error('Weights client is not configured');
+    return options.weightsClient;
+  };
+  const getProfile = async () => {
+    const userId = options.getSession()?.userId;
+    const result = await requireProfileClient().getProfile();
+    if (!disposed && userId && options.getSession()?.userId === userId) storeCachedProfile(userId, result.username);
+    return result;
+  };
+  const saveProfile = async (username: string) => {
+    const userId = options.getSession()?.userId;
+    const result = await requireProfileClient().saveProfile(username);
+    if (!disposed && userId && options.getSession()?.userId === userId) storeCachedProfile(userId, result.username);
+    return result;
+  };
   const withOperation = async <T>(signal: AbortSignal, action: () => Promise<T>) => {
     activeOperation = signal;
     try { return await action(); }
@@ -107,7 +180,11 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
     if (previous?.userId !== change.session?.userId) {
       records = {};
       loaded = false;
+      reconcileProfileCache(change.session?.userId ?? null);
+      options.weightsStore?.reconcileSession(change.session?.userId ?? null);
       emit();
+      void options.weightsStore?.refresh();
+      if (change.session && options.profileClient) void getProfile().catch(() => {});
     }
     if (favoriteForm && !previous && change.session && activeOperation && !activeOperation.aborted && change.operation === activeOperation) return;
     if (change.session) void refreshFavorites();
@@ -115,11 +192,60 @@ export function createAccountRuntime(options: AccountRuntimeOptions) {
     if (favoriteForm) accountSession.cancel();
     if (favorite) void favorite.refresh();
   });
-  if (observed) void refreshFavorites();
+  if (observed) {
+    void refreshFavorites();
+    if (options.profileClient) void getProfile().catch(() => {});
+  }
   return {
     getFavorites: () => ({journal: records, available: loaded && !!options.getSession(), userId: options.getSession()?.userId ?? null}),
     subscribeFavorites(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     refreshFavorites,
+    getEffectiveWeights: (fallback: ScoreWeights, fallbackRevision = 0) => options.weightsStore?.getEffectiveWeights(fallback, fallbackRevision) ?? fallback,
+    getWeightSnapshot: () => options.weightsStore?.getSnapshot() ?? null,
+    subscribeWeights(listener: () => void) { return options.weightsStore?.subscribe(listener) ?? (() => {}); },
+    refreshWeights: () => options.weightsStore?.refresh() ?? Promise.resolve(),
+    async readWeights() {
+      const userId = options.getSession()?.userId;
+      const snapshot = await requireWeightsClient().readWeights();
+      if (!disposed && userId && options.getSession()?.userId === userId) {
+        options.weightsStore?.storeAccount(userId, snapshot);
+      }
+      return snapshot;
+    },
+    async saveWeights(initial: WeightSnapshot, weights: ScoreWeights | null) {
+      const userId = options.getSession()?.userId;
+      const result = await requireWeightsClient().saveWeights(initial, weights);
+      if (!disposed && (result.kind === 'saved' || result.kind === 'conflict') && userId && options.getSession()?.userId === userId) {
+        options.weightsStore?.storeAccount(userId, result.snapshot);
+      }
+      return result;
+    },
+    getCachedUsername: () => {
+      const userId = options.getSession()?.userId;
+      return userId && cachedProfile?.userId === userId ? cachedProfile.username : null;
+    },
+    getProfile,
+    saveProfile,
+    async signOut() {
+      records = {};
+      loaded = false;
+      clearCachedProfile();
+      options.weightsStore?.clearAccount();
+      emit();
+      await options.signOut?.();
+    },
+    async deleteAccount() {
+      const userId = options.getSession()?.userId;
+      await requireProfileClient().deleteAccount();
+      if (options.getSession()?.userId === userId || !options.getSession()) {
+        records = {};
+        loaded = false;
+        clearCachedProfile();
+        options.weightsStore?.clearAccount();
+        emit();
+        await options.clearLocalSession?.();
+      }
+    },
     firstLaunchSession,
     accountSession,
     selectSpot(spotId: string | null) {

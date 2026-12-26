@@ -274,6 +274,10 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[0003-app-updates-and-version-compatibility]](adr/0003-app-updates-and-version-compatibility.md) covers staggered store releases, minimum versions, and how to withdraw an update.
 
+## 2026-12-25: mobile account settings and custom weights
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[SCORING]](SCORING.md) document `defaultWeightsRevision` in `/api/me`, mobile **Account & settings** (username, custom weights, sign-out, account deletion, and privacy link), offline weight storage, and revision-ordered default weights for signed-out refreshes.
+
 ## 2026-12-25: website comments and photos
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) describes comment tables, private photo storage proxying, EXIF and GPS stripping, OpenAI screening, account deletion cleanup, and the legacy notes migration script.

@@ -204,8 +204,29 @@ export function createNativeAuth(notify: (event: Notice) => void) {
     };
   }
 
+  const clearLocalSession = async () => {
+    const client = active;
+    active = undefined;
+    client?.auth.stopAutoRefresh();
+    activeSubscription?.unsubscribe();
+    activeSubscription = undefined;
+    publish(null);
+    const version = ++revision;
+    writes = writes.catch(() => {}).then(async () => {
+      if (version === revision) await durable.removeItem(STORAGE_KEY);
+    });
+    await writes;
+  };
+  const signOut = async () => {
+    const client = active;
+    await clearLocalSession();
+    try { await client?.auth.signOut({scope: 'global'}); } catch { /* Local credentials are already cleared. */ }
+  };
+
   return {
     authentication,
+    signOut,
+    clearLocalSession,
     getSession: () => current,
     subscribeSession(listener: (change: AccountChange) => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     dispose() { disposed = true; restorer?.stop(); removeReconnectListeners(); active?.auth.stopAutoRefresh(); activeSubscription?.unsubscribe(); listeners.clear(); },
