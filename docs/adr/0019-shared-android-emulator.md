@@ -7,7 +7,7 @@ updated: 2026-12-26
 sources:
   - code: scripts/android-emulator.mjs
   - code: tests/android-emulator.test.mjs
-verified_at: 705a357
+verified_at: 4709dee
 ---
 
 # Share Android emulator and device reservations with STFUAI

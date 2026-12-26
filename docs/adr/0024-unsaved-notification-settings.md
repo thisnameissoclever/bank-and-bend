@@ -8,7 +8,7 @@ sources:
   - code: mobile/src/NotificationSettingsScreen.tsx
   - code: mobile/src/unsaved-guard.ts
   - code: mobile/src/toast.tsx
-verified_at: 3892b72
+verified_at: 4709dee
 ---
 
 # Ask before leaving unsaved notification settings

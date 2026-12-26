@@ -6,7 +6,7 @@ created: 2026-12-26
 updated: 2026-12-26
 sources:
   - code: mobile/src/use-travel.ts
-verified_at: 3892b72
+verified_at: 4709dee
 ---
 
 # Read the position when the app opens

@@ -6,7 +6,7 @@ created: 2026-12-22
 updated: 2026-12-26
 sources:
   - code: scripts/android-release-build.mjs
-verified_at: 705a357
+verified_at: 4709dee
 ---
 
 # iPhone builds run on hosted machines, in batches
