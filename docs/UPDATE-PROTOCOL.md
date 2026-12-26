@@ -2,7 +2,7 @@
 title: Research updates
 type: guide
 created: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-25
 sources:
   - code: scripts/apply-availability.mjs
   - code: scripts/availability-maintenance.ts
@@ -28,7 +28,7 @@ The public corpus lives in `data/spots.json`; related coverage and access audits
 8. Reopen an inactive access only when dated evidence supports usable legal bank access and addresses the original obstacle. Clear obsolete inactiveFrom dates, preserve applicable future closures, and give the next review a sensible date. Otherwise state the exact obstacle. Shared writes require the current expected revision and readback verification. Reconcile newer data after a conflict.
 9. Save new dates on every record whose sources this run swept, as the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) describe: in `data/spots.json`, and also in this run's proposal when the spot has a saved shared record. Append concise source and reasoning notes; preserve historical facts and anonymous firsthand observations.
 10. Set `CORPUS_DATE` in `lib/corpus-date.ts` to the research date. Run `pnpm test`, `pnpm typecheck`, and `pnpm build`, and work through the [checks before opening a pull request](METHODOLOGY.md#checks-before-opening-a-pull-request). Review the changed data, commit to the existing repository with `[skip ci]` at the end of the subject once the local checks pass, and verify Vercel's saved deployment. Reread changed research from the deployed corpus before reporting it live.
-11. Apply this run's availability proposal, resolve each open earlier proposal as the [review backlog check](#review-backlog-check) describes, and run the check again. The update is finished only when it exits 0. Otherwise report the update as unfinished and give each remaining item with its exact blocker.
+11. Apply this run's availability proposal, resolve each open earlier proposal as the [review backlog check](#review-backlog-check) describes, and run the check again. After research publication or availability application changes live spot data, run `npm run notifications:run` against the target database (or call `POST /api/notifications/run` with `CRON_SECRET`) so favorite notifications and silent phone catalog wakes fire for the published update. The update is finished only when the check exits 0. Otherwise report the update as unfinished and give each remaining item with its exact blocker.
 
 Score definitions and anchors are in lib/score-definitions.ts and docs/SCORING.md. Availability is independent of a suitability score. Privacy concerns observer sightlines and likely traffic at the specific fishing position, with physical spacing secondary. Never use traffic noise as a personal-space penalty.
 

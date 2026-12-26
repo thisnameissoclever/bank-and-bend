@@ -6,6 +6,7 @@ import { clearDeletedAccountPending, signalAccountDeleted, personalStorage, tabS
 import { safeReturnPath } from '../../../lib/auth/return-path';
 import { clearFavoriteIntentForOwner, confirmFavoritePassword, discardFavoriteIntent, discardPendingFavoriteIntent, enterFavoriteSignIn, favoriteDestination, prepareFavoriteCallback } from '../../../lib/favorite-intent';
 import { clearFavoriteMigration } from '../../../lib/favorites';
+import { cleanupBrowserPushOnAccountExit } from '../../../lib/browser-push-cleanup';
 import PersonalWeights from '../../PersonalWeights';
 import './signin.css';
 import './weights.css';
@@ -248,6 +249,7 @@ export default function SignIn() {
         setBusy(true);
         setMessage('');
         try {
+            await cleanupBrowserPushOnAccountExit(confirmedUserId);
             if (!signOutSession.current) signOutSession.current = await captureConfirmedSession(confirmedUserId);
             await clearCapturedSession(signOutSession.current, document, 'global');
             clearTabRecoveredPreferences(tabStorage(), confirmedUserId);
@@ -280,6 +282,7 @@ export default function SignIn() {
             try { clearFavoriteIntentForOwner(confirmedUserId); } catch {}
             try { clearFavoriteMigration(personalStorage(), confirmedUserId); } catch {}
             try { signalAccountDeleted(personalStorage(), confirmedUserId); } catch {}
+            await cleanupBrowserPushOnAccountExit(null);
         }
         catch {
             setMessage('We couldn’t complete the deletion. Try again.');
@@ -357,6 +360,9 @@ export default function SignIn() {
   {view === 'saved' && !message && <button disabled={busy} className="account-primary" onClick={() => change('login')}>Log in</button>}
   {view === 'saved' && message && <button disabled={busy} onClick={retryRecoverySignOut}>Sign out</button>}
   {view === 'account' && confirmedUserId && <PersonalWeights key={confirmedUserId} account={confirmedUserId}/>}
+  {view === 'account' && <div className="account-actions account-notify-link-row">
+<a className="account-button" href="/account/notifications">Notification settings</a>
+</div>}
   {view === 'account' && <div className="account-actions">
 <button disabled={busy} onClick={signOut}>Sign out</button>
 <a className="account-text account-delete" href="/account/delete" aria-disabled={busy} onClick={e => { if (busy) e.preventDefault(); }}>Delete account</a>

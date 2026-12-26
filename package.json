@@ -13,7 +13,8 @@
     "start": "next start --hostname 0.0.0.0",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . --ignore-pattern .next"
+    "lint": "eslint . --ignore-pattern .next",
+    "notifications:run": "node --experimental-strip-types scripts/run-notifications.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

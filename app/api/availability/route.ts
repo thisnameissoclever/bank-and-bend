@@ -4,6 +4,7 @@ import {accessIsSupported} from '../../../lib/model';
 import {spots} from '../../../lib/corpus';
 import {availabilityWriteSchema,canEditAvailability,AvailabilityPermissionError} from '../../../lib/availability';
 import {createAvailabilityStore} from '../../../lib/availability-store';
+import {notificationRoutes} from '../notifications/deps';
 const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(req:Request){
  try{
@@ -28,7 +29,9 @@ export async function POST(req:Request){
   if(!spot)return response({error:'Unknown fishing location.'},400);
   if(command.availability.active&&!accessIsSupported(spot))return response({error:'The parking-to-bank access review must be corrected before this location can become active.'},400);
   const result=await createAvailabilityStore(env.DB,env.AVAILABILITY_EDITOR_ID).save(user,command.spotId,command.availability,command.expectedRevision);
-  return result.conflict?response({error:'Availability changed. Reload the location before saving again.',conflict:true},409):response(result);
+  if(result.conflict)return response({error:'Availability changed. Reload the location before saving again.',conflict:true},409);
+  try{const job=await notificationRoutes().executeJob();if(job.status==='busy')console.warn('Notification run busy after availability save; next run will deliver pending updates.');}catch{console.warn('Notification run after availability save failed.');}
+  return response(result);
  }catch(error){
   if(error instanceof AvailabilityPermissionError)return response({error:error.message},403);
   if(error instanceof SyntaxError||(error as {name?:string}).name==='ZodError')return response({error:'Check the reason, dates and source links.'},400);

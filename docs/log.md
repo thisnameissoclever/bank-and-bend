@@ -289,3 +289,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: administrator panel
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[0009-administrator-and-admin-panel]](adr/0009-administrator-and-admin-panel.md) document `/admin`, `/api/admin/*`, administrator photo access scoped to public comments only, and blocking enforcement.
+
+## 2026-12-25: favorite notifications and push delivery
+
+- [[ARCHITECTURE]](ARCHITECTURE.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md), and [[0007-notifications]](adr/0007-notifications.md) document `db/003-notifications.sql`, RFC 8291 Web Push encryption, Expo push registration and silent catalog wakes, daily Pacific-day scheduling (`vercel.json`), availability and research triggers, and baseline handling that prevents backlogs.

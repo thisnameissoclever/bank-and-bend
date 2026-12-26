@@ -35,6 +35,7 @@ sources:
   - code: app/api/account
   - code: lib/account-profile.ts
   - code: lib/account-deletion.ts
+  - code: lib/browser-push-cleanup.ts
   - code: lib/preferences.ts
   - code: lib/personal-scoring.ts
   - code: lib/preference-storage.ts
@@ -49,6 +50,16 @@ sources:
   - code: mobile/src/SpotComments.tsx
   - code: mobile/src/comments-client.ts
   - code: mobile/src/comments-cache.ts
+  - code: mobile/src/notifications-client.ts
+  - code: mobile/src/NotificationSettingsScreen.tsx
+  - code: lib/web-push.ts
+  - code: lib/expo-push.ts
+  - code: lib/notification-service.ts
+  - code: lib/notification-routes.ts
+  - code: app/api/notifications
+  - code: app/account/notifications
+  - code: public/sw.js
+  - code: scripts/run-notifications.ts
   - code: mobile/app.config.js
   - code: mobile/plugins
   - code: scripts/build-mobile-seed.ts
@@ -119,6 +130,16 @@ Public comment text and attached photos are screened by OpenAI's `omni-moderatio
 ## Administrator panel
 
 The site-only administrator panel lives at `/admin` and calls `/api/admin`, `/api/admin/moderation`, `/api/admin/accounts`, `/api/scoring`, and `/api/availability`. Every `/api/admin*` handler and every `POST` to `/api/scoring` or `/api/availability` verifies the caller via Supabase Auth and checks `AVAILABILITY_EDITOR_ID` against the resolved storage ID, returning HTTP 401 when signed out and HTTP 403 for non-admin accounts or an empty configuration. `GET /api/scoring` and `GET /api/availability` remain public reads returning `canEdit: false` for non-administrators. The administrator can inspect photos attached to `public` comments held by screening, while `private` comments, private photos, and private comment counts remain inaccessible to the administrator. `/api/admin*` writes require same-origin checks and `X-Confirmed-Account` on cookie requests (`412` on missing or mismatched); `POST /api/scoring` and `POST /api/availability` reject mismatched `X-Confirmed-Account` headers with `412`.
+
+## Favorite notifications and push delivery
+
+Favorite notification preferences, push subscriptions, and the server run baseline live in `db/003-notifications.sql` with row-level security enabled and direct `anon` and `authenticated` access revoked. None of those tables store coordinates or visitor locations. `push_subscriptions` stores Web Push subscriptions tied to an account (`channel = 'web'`) and Expo push tokens (`channel = 'expo'`), where `user_id` may be null so signed-out phones still receive silent `catalog-wake` pushes.
+
+`lib/web-push.ts` encrypts Web Push payloads per RFC 8291 (`aes128gcm`) and signs VAPID headers per RFC 8292 (`ES256`) using Node's built-in `node:crypto`, and restricts endpoints to known HTTPS push services. `lib/expo-push.ts` sends visible grouped favorite notifications and silent wake messages to Expo's push endpoint and reports `DeviceNotRegistered` tokens for cleanup.
+
+Configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, optional `VAPID_SUBJECT`, and `CRON_SECRET` on the server before turning on push delivery. `GET` or `POST /api/notifications/run` requires `Authorization: Bearer <CRON_SECRET>` and executes once each Pacific day through the `vercel.json` cron entry (`15 14 * * *`). Saving an availability revision through `/api/availability` or `scripts/apply-availability.mjs --apply`, and running `npm run notifications:run` after a research publish, invoke the same job, which acquires a leased row in `notification_job_lock` and guards `notification_run_state` with `run_version` so concurrent triggers do not overlap or overwrite newer state. Account deletion removes `notification_settings` and `push_subscriptions` rows belonging to the deleted account inside the same transaction while leaving unbound Expo tokens untouched; baseline updates during a job run never re-insert a deleted account's row.
+
+Website visitors manage browser push and favorite rules at `/account/notifications` using `public/sw.js` and verify endpoint ownership against `webEndpoints` returned for the signed-in account. Web sign-out and account deletion clean up and unsubscribe the active browser push endpoint (`lib/browser-push-cleanup.ts`). App users reach the same favorite notification rules from `Account & settings`. Each user's first server run records a baseline without sending earlier events, and turning a rule on or changing a threshold intersects the stored baseline flags so no backlog fires.
 
 ### Sign-in maintenance
 

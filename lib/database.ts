@@ -16,6 +16,7 @@ export interface Database {
 export type AccountIdentity={authId:string;storageId:string};
 export interface AccountDatabase extends Database {
  withAccountWrite<T>(identity:AccountIdentity,work:(db:Database)=>Promise<T>):Promise<T>;
+ close?():Promise<void>;
 }
 
 /** Called inside a transaction to serialize account writes with account deletion. */
@@ -53,7 +54,7 @@ export function createDatabase(url:string):AccountDatabase {
  const db=bindConnection(client,false);
  return {...db,async withAccountWrite<T>(identity:AccountIdentity,work:(db:Database)=>Promise<T>){
   return client.begin(async tx=>guardAccountWrite(bindConnection(tx as unknown as typeof client,true),identity,work)) as unknown as Promise<T>;
- }};
+ },async close(){await client.end({timeout:5});}};
 }
 let database:AccountDatabase|undefined;
 export function getDatabase():AccountDatabase {

@@ -7,5 +7,11 @@
       "migrate-supabase": false,
       "twt3/stocking-display": false
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/notifications/run",
+      "schedule": "15 14 * * *"
+    }
+  ]
 }
