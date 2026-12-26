@@ -1,5 +1,5 @@
 import {env} from '../../../lib/runtime';
-import {getUserId} from '../../../lib/auth/server';
+import {getAccountIdentity,getUserId} from '../../../lib/auth/server';
 import {canEditScoring,createScoringStore,ScoringPermissionError} from '../../../lib/scoring-settings';
 const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(req:Request){
@@ -7,9 +7,12 @@ export async function GET(req:Request){
  catch{return response({error:'Saved scoring settings could not load.'},503);}
 }
 export async function POST(req:Request){
- const user=await getUserId(req);
- if(!user)return response({error:'Sign in to change scoring settings.'},401);
+ const identity=await getAccountIdentity(req);
+ if(!identity)return response({error:'Sign in to change scoring settings.'},401);
+ const user=identity.storageId;
  if(!canEditScoring(user,env.AVAILABILITY_EDITOR_ID))return response({error:'Only the site owner can change scoring settings.'},403);
+ const confirmed=req.headers.get('x-confirmed-account');
+ if(confirmed!==null&&confirmed!==identity.authId)return response({error:'Account changed. Reload the page to continue.',code:'account-changed'},412);
  const origin=req.headers.get('origin');
  if(origin&&origin!==new URL(req.url).origin)return response({error:'Origin not allowed.'},403);
  try{
