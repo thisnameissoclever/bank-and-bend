@@ -22,9 +22,10 @@ import {FirstLaunchGate} from './src/FirstLaunch';
 import {useMobileAccount, type MobileAccountRuntime} from './src/mobile-account';
 import {type MobileFavoriteController} from './src/account-favorites';
 import {AccountSettingsScreen} from './src/AccountSettingsScreen';
-import {NotificationSettingsScreen, syncDeviceExpoPushToken} from './src/NotificationSettingsScreen';
+import {NotificationSettingsScreen, syncDeviceExpoPushToken, type LeaveGuard} from './src/NotificationSettingsScreen';
 import {refreshCatalogForWake} from './src/background-refresh';
 import {StoreUpdate} from './src/StoreUpdate';
+import {ToastHost} from './src/toast';
 
 Notifications.setNotificationHandler({
   handleNotification: async (notification) => {
@@ -55,6 +56,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const [weightsVersion, setWeightsVersion] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  // Set while the Notifications & refresh screen is mounted, from either place that opens it.
+  const leaveGuardRef = useRef<LeaveGuard | null>(null);
   useEffect(() => {
     const update = () => setFavorites(account.getFavorites());
     update();
@@ -118,10 +121,15 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       const data = raw as {spotIds?: unknown} | undefined;
       const spotIds = Array.isArray(data?.spotIds) ? data.spotIds : [];
       if (spotIds.length === 1 && typeof spotIds[0] === 'string') {
-        setSettingsOpen(false);
-        setNotificationsOpen(false);
-        setStartAtStocking(false);
-        setSelectedId(spotIds[0]);
+        const spotId = spotIds[0];
+        const openSpot = () => {
+          setSettingsOpen(false);
+          setNotificationsOpen(false);
+          setStartAtStocking(false);
+          setSelectedId(spotId);
+        };
+        if (leaveGuardRef.current) leaveGuardRef.current(openSpot);
+        else openSpot();
       }
     };
     const responded = Notifications.addNotificationResponseReceivedListener((response) => {
@@ -271,10 +279,9 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const selected = allSpots.find((spot) => spot.id === selectedId);
   useEffect(() => {
     const listener = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (notificationsOpen) {
-        setNotificationsOpen(false);
-        return true;
-      }
+      // The notifications screen answers back itself, so it can ask about unsaved changes.
+      // Returning false passes the press to its listener, whichever of the two was added last.
+      if (notificationsOpen || leaveGuardRef.current) return false;
       if (settingsOpen) {
         setSettingsOpen(false);
         return true;
@@ -392,6 +399,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           fallbackDefaults={snapshot.list.weights}
           fallbackRevision={snapshot.list.weightsRevision}
           onClose={() => setSettingsOpen(false)}
+          leaveGuardRef={leaveGuardRef}
         />
       )}
       {showNotifications && (
@@ -399,6 +407,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           account={account}
           backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}
           onClose={() => setNotificationsOpen(false)}
+          leaveGuardRef={leaveGuardRef}
         />
       )}
       {sheet === 'stocking' && (
@@ -441,6 +450,7 @@ export default function App() {
           <Explore account={account} />
         </FirstLaunchGate></StoreUpdate>}
       </SafeAreaView>
+      <ToastHost />
     </SafeAreaProvider>
   );
 }

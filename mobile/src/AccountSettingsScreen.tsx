@@ -21,7 +21,7 @@ import {
 } from './account-settings-client';
 import {gestureIntent} from './filter-draft';
 import type {MobileAccountRuntime} from './mobile-account';
-import {NotificationSettingsScreen} from './NotificationSettingsScreen';
+import {NotificationSettingsScreen, type LeaveGuard} from './NotificationSettingsScreen';
 
 const ORDERED_KEYS: ScoreKey[] = [
   'seasonalProspects',
@@ -151,11 +151,13 @@ export function AccountSettingsScreen({
   fallbackDefaults,
   fallbackRevision = 0,
   onClose,
+  leaveGuardRef,
 }: {
   account: MobileAccountRuntime;
   fallbackDefaults: ScoreWeights;
   fallbackRevision?: number;
   onClose: () => void;
+  leaveGuardRef?: React.MutableRefObject<LeaveGuard | null>;
 }) {
   const initialUsername = account.getCachedUsername() ?? '';
   const initialSnapshot = account.getWeightSnapshot() ?? {
@@ -322,6 +324,7 @@ export function AccountSettingsScreen({
         account={account}
         backLabel="Account & settings"
         onClose={() => setNotificationsOpen(false)}
+        leaveGuardRef={leaveGuardRef}
       />
     );
   }

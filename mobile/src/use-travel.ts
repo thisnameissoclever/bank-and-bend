@@ -15,7 +15,6 @@ import {
   clearLastForegroundPosition,
   LAST_KNOWN_MAX_AGE_MS,
   readForegroundPositionWithFallback,
-  readLastForegroundPosition,
   saveLastForegroundPosition,
 } from './nearby-notifications';
 
@@ -87,8 +86,6 @@ export function useTravel(spots: Spot[], offline: boolean) {
           return;
         }
         if (AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
-        const savedPos = await readLastForegroundPosition(Storage);
-        if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen || savedPos) return;
         try {
           const point = await readForegroundPositionWithFallback({
             getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
@@ -96,6 +93,8 @@ export function useTravel(spots: Spot[], offline: boolean) {
             signal: mountAbort.signal,
           });
           if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
+          setSaved({origin: JSON.stringify(point), routes: {}});
+          setOrigin(point);
           await saveLastForegroundPosition(Storage, point);
         } catch {
           // Wait for the next explicit location request if a passive initial fix fails.

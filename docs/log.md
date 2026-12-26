@@ -317,3 +317,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-26: mobile Offline retry
 
 - The mobile app now retries while it is marked offline because a refresh could not reach the server. The logic lives in `mobile/src/offline-tracker.ts`.
+
+## 2026-12-26: mobile unsaved settings prompt, Saved toast, and position at launch
+
+- Leaving Notifications & refresh with unsaved changes now asks whether to save, discard, or keep editing. The decision logic is in `mobile/src/unsaved-guard.ts`. A toast from `mobile/src/toast.tsx` replaces the inline saved note. With location already allowed, `mobile/src/use-travel.ts` reads the current position when the app opens.
