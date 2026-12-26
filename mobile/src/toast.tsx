@@ -2,6 +2,9 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Animated, StyleSheet, Text, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
+// Clears the tallest header bar in the app, which is about 60 high below the status bar.
+const TOAST_TOP = 68;
+
 let present: ((message: string) => void) | null = null;
 
 export function showToast(message: string) {
@@ -34,8 +37,10 @@ export function ToastHost() {
   }, [toast, opacity]);
 
   // The live region stays mounted so Android announces text that appears in it.
+  // It sits just under a screen's header bar. At the bottom it landed on the Save changes button
+  // that raised it, and keeping that button clear cost the screen a permanent empty band.
   return (
-    <View pointerEvents="none" accessibilityLiveRegion="polite" style={[styles.host, {bottom: insets.bottom + 24}]}>
+    <View pointerEvents="none" accessibilityLiveRegion="polite" style={[styles.host, {top: insets.top + TOAST_TOP}]}>
       {toast && (
         <Animated.View style={[styles.pill, {opacity}]}>
           <Text style={styles.text}>{toast.message}</Text>
