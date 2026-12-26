@@ -276,7 +276,7 @@ export function idleVerdict({ wakefulness, locked, lastUserActivityMs, topPackag
 }
 
 // Read-only check to run before driving a physical phone: unlocked does not mean free.
-export function deviceIdle({ serial, env = process.env, run, now = Date.now, log = console.log, idleMinutes = 5 }) {
+export function deviceIdle({ serial, env = process.env, run, log = console.log, idleMinutes = 5 }) {
   if (typeof serial !== 'string' || !/^[A-Za-z0-9._:-]+$/.test(serial)) throw new Error('Invalid device serial.');
   run ||= args => execFileSync('adb', ['-s', serial, 'shell', ...args], {
     encoding: 'utf8', timeout: 10000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],

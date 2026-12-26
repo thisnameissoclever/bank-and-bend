@@ -55,7 +55,7 @@ function capture(command, args, options) {
 }
 
 // A regenerated mobile/android signs release builds with the debug key and still builds cleanly.
-function assertUploadSigned(apk, keystoreFile, env) {
+function assertUploadSigned(apk, bundle, keystoreFile, env) {
   const sdk = env.ANDROID_HOME || env.ANDROID_SDK_ROOT;
   if (!sdk) throw new Error('ANDROID_HOME is not set, so the signing certificate cannot be checked.');
   const tools = path.join(sdk, 'build-tools');
@@ -64,8 +64,13 @@ function assertUploadSigned(apk, keystoreFile, env) {
   const signed = sha256Fingerprint(capture(apksigner, ['verify', '--print-certs', apk], { env, shell: process.platform === 'win32' }));
   const expected = sha256Fingerprint(capture('keytool', ['-list', '-v', '-keystore', keystoreFile,
     '-alias', env.ANDROID_UPLOAD_KEY_ALIAS, '-storepass:env', 'ANDROID_UPLOAD_KEYSTORE_PASSWORD'], { env }));
+  // apksigner cannot read a bundle, which is signed as a plain jar, so keytool reads that one.
+  const bundleSigned = sha256Fingerprint(capture('keytool', ['-printcert', '-jarfile', bundle], { env }));
   if (!signed || !expected || signed !== expected) {
     throw new Error('The built APK is not signed with the upload key. Restore the upload signing block in mobile/android/app/build.gradle.');
+  }
+  if (bundleSigned !== expected) {
+    throw new Error('The built bundle is not signed with the upload key. Restore the upload signing block in mobile/android/app/build.gradle.');
   }
 }
 
@@ -104,7 +109,8 @@ async function main() {
   });
   fs.closeSync(log);
   const outputs = path.join(android, 'app', 'build', 'outputs');
-  assertUploadSigned(path.join(outputs, 'apk', 'release', 'app-release.apk'), keystoreFile, env);
+  assertUploadSigned(path.join(outputs, 'apk', 'release', 'app-release.apk'),
+    path.join(outputs, 'bundle', 'release', 'app-release.aab'), keystoreFile, env);
   const copies = [
     [path.join(outputs, 'apk', 'release', 'app-release.apk'), path.join(out, 'bank-and-bend-release.apk')],
     [path.join(outputs, 'bundle', 'release', 'app-release.aab'), path.join(out, 'bank-and-bend-release.aab')],
