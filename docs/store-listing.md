@@ -6,6 +6,8 @@ updated: 2026-12-26
 sources:
   - code: mobile/app.config.js
   - code: mobile/src/ExploreMap.tsx
+  - code: mobile/src/FirstLaunch.tsx
+  - code: mobile/src/ExploreList.tsx
   - code: app/privacy/page.tsx
 verified_at: d0cac69
 ---
@@ -71,4 +73,4 @@ Before submitting the iPhone build, check the [Google Maps privacy manifest](htt
 
 ## Google Play reviewer access
 
-Use the dedicated, confirmed account in `PLAY_REVIEWER_EMAIL` and `PLAY_REVIEWER_PASSWORD` from the [encrypted project environment](adr/0022-credential-storage.md). Test email and password sign-in before submitting. Enter the credentials only in the corresponding fields under **App content → Sign in details**. Reviewers can choose **Log in** on first launch or tap **Sign in** at the top of Explore.
+Use the dedicated, confirmed account in `PLAY_REVIEWER_EMAIL` and `PLAY_REVIEWER_PASSWORD` in the primary checkout’s ignored `.env` file. [Agent Kit Sync](adr/0022-credential-storage.md) keeps an encrypted copy in the default vault. Test email and password sign-in before submitting. Enter the credentials only in the corresponding fields under **App content → Sign in details**. Reviewers can choose **Log in** on first launch or tap **Sign in** at the top of Explore.
