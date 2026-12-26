@@ -269,6 +269,7 @@ input::placeholder,textarea::placeholder{color:#8da497;opacity:1}
 .map-area:has(.map-filter-reset) .map-tile-status{top:112px}
 .detail-tabs{overflow-x:auto}.detail-tabs button{flex-shrink:0}
 @media(max-width:760px){
+ .detail-panel .detail-tabs{gap:10px;justify-content:space-between}
  .map-tile-status{top:57px;right:12px}
  .map-area:has(.map-filter-reset):not(:has(.detail-panel)) .map-tile-status{top:126px}
  .map-area:has(.detail-panel) .map-tile-status{top:57px}

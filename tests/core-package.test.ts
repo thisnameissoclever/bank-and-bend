@@ -9,7 +9,7 @@ import ts from 'typescript';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const lib=resolve(root,'lib');
 const manifest=JSON.parse(readFileSync(resolve(lib,'package.json'),'utf8')) as {exports:Record<string,string>};
-const names=['model','seasonality','stocking','notification-decisions','notification-snapshot','stocking-display','stocking-view','travel','route-loader','share-links','availability','score-definitions','scoring-schema','favorites','comments','comment-policy','comment-import','preferences','corpus-date','catalog','mobile-release'];
+const names=['model','seasonality','stocking','notification-decisions','notification-snapshot','stocking-display','stocking-view','travel','route-loader','share-links','availability','score-definitions','scoring-schema','favorites','comments','comment-policy','comment-import','photo-sanitize','preferences','corpus-date','catalog','mobile-release'];
 const allowed=new Set([...names.map(name=>resolve(lib,`${name}.ts`)),resolve(lib,'catalog-validation.ts')]);
 
 function importsFrom(source:string,filename:string):string[]{

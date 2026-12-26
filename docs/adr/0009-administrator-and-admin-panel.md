@@ -3,10 +3,14 @@ title: The owner's account is the administrator and the only one that reaches th
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-25
 sources:
   - code: app/AvailabilityPanel.tsx
   - code: lib/availability-store.ts
+  - code: app/admin
+  - code: app/api/admin
+  - code: lib/admin-store.ts
+  - code: lib/admin-routes.ts
 verified_at: a8295d0
 ---
 

@@ -1,5 +1,5 @@
 import {env} from '../../../lib/runtime';
-import {getUserId} from '../../../lib/auth/server';
+import {getAccountIdentity,getUserId} from '../../../lib/auth/server';
 import {accessIsSupported} from '../../../lib/model';
 import {spots} from '../../../lib/corpus';
 import {availabilityWriteSchema,canEditAvailability,AvailabilityPermissionError} from '../../../lib/availability';
@@ -12,9 +12,12 @@ export async function GET(req:Request){
  }catch{return response({error:'Location availability could not be loaded.'},503);}
 }
 export async function POST(req:Request){
- const user=await getUserId(req);
- if(!user)return response({error:'Sign in to change location availability.'},401);
+ const identity=await getAccountIdentity(req);
+ if(!identity)return response({error:'Sign in to change location availability.'},401);
+ const user=identity.storageId;
  if(!canEditAvailability(user,env.AVAILABILITY_EDITOR_ID))return response({error:'Only the site owner can change location availability.'},403);
+ const confirmed=req.headers.get('x-confirmed-account');
+ if(confirmed!==null&&confirmed!==identity.authId)return response({error:'Account changed. Reload the page to continue.',code:'account-changed'},412);
  const origin=req.headers.get('origin');
  if(origin&&origin!==new URL(req.url).origin)return response({error:'Origin not allowed.'},403);
  try{
