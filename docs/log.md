@@ -321,8 +321,9 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-26: mobile unsaved settings prompt, Saved toast, and position at launch
 
 - Leaving Notifications & refresh with unsaved changes now asks whether to save, discard, or keep editing. The decision logic is in `mobile/src/unsaved-guard.ts`. A toast from `mobile/src/toast.tsx` replaces the inline saved note. With location already allowed, `mobile/src/use-travel.ts` reads the current position when the app opens.
-- [[0023-mobile-position-at-launch-and-unsaved-settings]](adr/0023-mobile-position-at-launch-and-unsaved-settings.md) records the owner's two decisions. [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) now names `npm run android:release`.
+- [[0023-mobile-position-at-launch]](adr/0023-mobile-position-at-launch.md) and [[0024-unsaved-notification-settings]](adr/0024-unsaved-notification-settings.md) record the owner's two decisions. [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) now names `npm run android:release`.
 
 ## 2026-12-26: check that a physical device is idle before driving it
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) adds the `device-idle` step and the rule against driving a device someone is using. `AGENTS.md` carries the same rule, and [[lessons-learned]](lessons-learned.md) records what prompted it.
+- [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md) now says when the Offline label shows and lists `mobile/src/offline-tracker.ts`. [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) lists the release build script as its source.
