@@ -31,6 +31,15 @@ export async function createCatalogCache(options: Options) {
  let preferredSeed = false;
  let status: 'idle'|'refreshing'|'updated'|'unchanged'|'refresh-error'|'storage-error' = options.initialStorageError ? 'storage-error' : 'idle';
  let lastError: unknown = options.initialStorageError ?? null;
+ // Whether the last refresh failed because the server could not be talked to, which is what "Offline" means.
+ let unreachable = false;
+ // Expo's fetch rejects with a plain Error subclass, so neither the class nor the message identifies a transport failure.
+ // Remember the exact objects the request and body reads rejected with instead, and pass them along untouched.
+ const transportFailures = new WeakSet<object>();
+ const transport = async <T>(request: Promise<T>): Promise<T> => {
+  try { return await request; }
+  catch (error) { if (typeof error === 'object' && error !== null) transportFailures.add(error); throw error; }
+ };
  if (options.saved) {
   try { current = await validate(options.saved, options.hash); }
   catch (error) { current = await validate(options.seed, options.hash); repair = true; status = 'storage-error'; lastError = error; }
@@ -74,16 +83,17 @@ export async function createCatalogCache(options: Options) {
  });
  const refresh = (): Promise<Snapshot> => {
   if (pending) return pending;
-  status = 'refreshing'; lastError = null;
+  status = 'refreshing'; lastError = null; unreachable = false;
   const run = async (): Promise<Snapshot> => {
    const controller = new AbortController();
    let timer: ReturnType<typeof setTimeout> | undefined;
-   const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('Catalog refresh timed out')); }, options.timeoutMs ?? 15000); });
+   const timedOut = new Error('Catalog refresh timed out');
+   const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(timedOut); }, options.timeoutMs ?? 15000); });
    const work = async (started: Snapshot) => {
-    const response = await options.fetch(`${base}/list`, {headers: {'If-None-Match': `"${started.files.list.tag}"`}, signal: controller.signal});
+    const response = await transport(options.fetch(`${base}/list`, {headers: {'If-None-Match': `"${started.files.list.tag}"`}, signal: controller.signal}));
     if (response.status === 304) return started;
     if (response.status !== 200) throw new Error('Catalog list request failed');
-    const body = await response.text();
+    const body = await transport(response.text());
     const tag = parseCatalogETag(response.headers.get('etag'));
     if (!tag) throw new Error('Invalid catalog ETag');
     if (await options.hash(body) !== tag) throw new Error('Catalog list tag mismatch');
@@ -96,16 +106,16 @@ export async function createCatalogCache(options: Options) {
       if (controller.signal.aborted) throw new Error('Catalog refresh aborted');
       const index = next++;
       if (shards[index].tag === list.detailTags[index]) continue;
-      const part = await options.fetch(`${base}/${index}`, {signal: controller.signal});
+      const part = await transport(options.fetch(`${base}/${index}`, {signal: controller.signal}));
       if (part.status !== 200 || parseCatalogETag(part.headers.get('etag')) !== list.detailTags[index]) throw new Error('Invalid part response');
-      const partBody = await part.text();
+      const partBody = await transport(part.text());
       if (await options.hash(partBody) !== list.detailTags[index]) throw new Error('Catalog part tag mismatch');
       shards[index] = {body: partBody, tag: list.detailTags[index]};
      }
     };
     await Promise.all(Array.from({length: Math.max(1, Math.min(8, Math.floor(options.concurrency ?? 4) || 1))}, worker));
     const candidate = await validate({list: {body, tag}, shards}, options.hash);
-    if (controller.signal.aborted) throw new Error('Catalog refresh timed out');
+    if (controller.signal.aborted) throw timedOut;
     // Compare against the baseline used for this request so concurrent reconciliation wins cleanly instead of tripping a false regression error.
     if (candidate.list.availabilityRevision < started.list.availabilityRevision) throw new Error('Catalog availability revision regressed');
     return candidate;
@@ -116,7 +126,7 @@ export async function createCatalogCache(options: Options) {
     let rechecked = false;
     while (true) {
      const outcome = await withStorage(async (): Promise<{snapshot: Snapshot; recheck: boolean}> => {
-      if (controller.signal.aborted) throw new Error('Catalog refresh timed out');
+      if (controller.signal.aborted) throw timedOut;
       if (!rechecked && current !== started && result.list.availabilityRevision === current.list.availabilityRevision && result.files.list.tag !== current.files.list.tag) return {snapshot: current, recheck: true};
       // Preserve a concurrent reconciliation unless the response has newer availability.
       const candidate = current === started || result.list.availabilityRevision > current.list.availabilityRevision ? result : current;
@@ -153,18 +163,20 @@ export async function createCatalogCache(options: Options) {
      });
      if (!outcome.recheck) return outcome.snapshot;
      started = outcome.snapshot; rechecked = true;
-     if (controller.signal.aborted) throw new Error('Catalog refresh timed out');
+     if (controller.signal.aborted) throw timedOut;
      result = await Promise.race([work(started), timeout]);
     }
    } catch (error) {
     controller.abort();
     await reconcile();
     status = 'refresh-error'; lastError = error;
+    // Judged by the error that ended this refresh: the abort above also fails sibling requests after, say, a bad response.
+    unreachable = error === timedOut || transportFailures.has(error as object);
     return current;
    } finally { if (timer) clearTimeout(timer); }
   };
   pending = run().finally(() => { pending = undefined; });
   return pending;
  };
- return {get snapshot() { return current; }, get status() { return status; }, get lastError() { return lastError; }, get reconciliationError() { return reconciliationError; }, reconcile, refresh};
+ return {get snapshot() { return current; }, get status() { return status; }, get lastError() { return lastError; }, get unreachable() { return unreachable; }, get reconciliationError() { return reconciliationError; }, reconcile, refresh};
 }

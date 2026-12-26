@@ -149,13 +149,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         if (!alive.current) return;
         setSnapshot(cache.snapshot);
         if (epoch !== connectionEpoch) return;
-        const failure = cache.lastError;
-        if (
-          cache.status === 'refresh-error' &&
-          (failure instanceof TypeError ||
-            (failure instanceof Error && failure.message === 'Catalog refresh timed out'))
-        )
-          setOffline(true);
+        if (cache.status === 'refresh-error' && cache.unreachable) setOffline(true);
         else if (
           connection !== false &&
           (cache.status === 'updated' || cache.status === 'unchanged' || cache.status === 'storage-error')
