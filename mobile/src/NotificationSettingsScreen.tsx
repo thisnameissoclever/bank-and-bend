@@ -185,7 +185,7 @@ function NotificationSettingsInner({
   const pendingLeaveRef = useRef<(() => void) | null>(null);
   // Spans all three saves; the per-group flags drop between one save and the next.
   const savingAllRef = useRef(false);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const innerYRef = useRef(0);
   const cardYRef = useRef<Record<SettingsCard, number>>({favorites: 0, nearby: 0, refresh: 0});
 
