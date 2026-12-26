@@ -292,8 +292,8 @@ test('claimPhysical and releasePhysical validate attachment, conflicts, and owne
       calls.push({ kind: 'claim', resources, who, options });
       return { acquired: true, lost };
     },
-    refresh: (resources, who, options) => {
-      calls.push({ kind: 'refresh', resources, who, options });
+    refresh: () => {
+      calls.push({ kind: 'refresh' });
       return { acquired: true };
     },
     release: (resources, who, options) => {
@@ -313,11 +313,12 @@ test('claimPhysical and releasePhysical validate attachment, conflicts, and owne
 
   attached = true;
   await claimPhysical({ root, env: sessionEnv, owner: fakeOwner, probe, log: noLog });
-  assert.deepEqual(calls.map((c) => c.kind), ['claim', 'refresh']);
+  assert.deepEqual(calls.map((c) => c.kind), ['claim'], 'the in-flight mark must not be cleared by a refresh');
+  assert.equal(calls[0].who.purpose, 'Bank & Bend physical Android device check');
+  assert.equal('doing' in calls[0].options, false);
   assert.deepEqual(calls[0].resources, ['physical-device']);
   assert.deepEqual(calls[0].options.observed, { serials: ['adb-tablet'], adbPort: 5037 });
   assert.equal(calls[0].options.commandInFlight, true);
-  assert.equal(calls[1].options.strict, true);
 
   lost = [{ reason: 'held-by-another-conversation', entry: { sessionId: 'other-session' } }];
   await assert.rejects(
@@ -351,7 +352,36 @@ test('physical-device reservation interoperates with the actual STFUAI ownership
     await claimPhysical({ root, env, owner, probe: attachedProbe, log: noLog });
     const entry = owner.readRecord({ env, strict: true }).resources['physical-device'];
     assert.equal(entry.sessionId, env.CODEX_THREAD_ID);
-    assert.equal(entry.commandStartedAt, null);
+    assert.equal(entry.purpose, 'Bank & Bend physical Android device check');
+    assert.ok(Number.isFinite(Date.parse(entry.commandStartedAt)));
+
+    await claimPhysical({ root, env, owner, probe: attachedProbe, log: noLog });
+    const renewed = owner.readRecord({ env, strict: true }).resources['physical-device'];
+    assert.ok(Number.isFinite(Date.parse(renewed.commandStartedAt)));
+
+    // Simulated future claims write future timestamps, so they run against a copy of the record.
+    const holdEnv = { ...env, STFUAI_DEVICE_OWNER_FILE: path.join(root, 'hold-duration-owner.json') };
+    await writeFile(holdEnv.STFUAI_DEVICE_OWNER_FILE, await readFile(env.STFUAI_DEVICE_OWNER_FILE));
+    const foreignClaimAfter = (minutes) => owner.claim(['physical-device'],
+      { sessionId: foreignEnv.CODEX_THREAD_ID, worktree: otherRoot }, {
+        env: holdEnv,
+        now: new Date(Date.parse(renewed.commandStartedAt) + minutes * 60000).toISOString(),
+        commandInFlight: true,
+        running: new Set(['physical-device']),
+        provedFree: new Set(),
+        requireMatchingWorktree: true,
+        observed: { serials: ['adb-test-device'], adbPort: 5037 },
+      });
+    const holder = () => owner.readRecord({ env: holdEnv, strict: true }).resources['physical-device'].sessionId;
+    for (const minutes of [31, 119]) {
+      const refused = foreignClaimAfter(minutes);
+      assert.deepEqual(refused.lost.map((l) => l.reason), ['held-by-another-conversation'], `at +${minutes} minutes`);
+      assert.equal(holder(), env.CODEX_THREAD_ID);
+    }
+    const takeover = foreignClaimAfter(121);
+    assert.equal(takeover.acquired, true);
+    assert.deepEqual(takeover.lost, []);
+    assert.equal(holder(), foreignEnv.CODEX_THREAD_ID);
 
     await assert.rejects(
       () => claimPhysical({ root, env: foreignEnv, owner, probe: attachedProbe, log: noLog }),

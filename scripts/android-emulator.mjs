@@ -179,7 +179,7 @@ export async function holdEmulator({ id, root, env = process.env, withHeavyRunSl
 }
 
 export async function claimPhysical({ root, env = process.env, owner, probe,
-  doing = 'Bank & Bend physical Android device check', log = console.log }) {
+  purpose = 'Bank & Bend physical Android device check', log = console.log }) {
   env = identity(env);
   const checkout = fs.realpathSync(root);
   if (!owner || !probe) {
@@ -194,10 +194,9 @@ export async function claimPhysical({ root, env = process.env, owner, probe,
   }
   const state = reality[resource] || {};
   const observed = state.serials?.length ? { serials: state.serials, adbPort: state.adbPort } : undefined;
-  const who = { sessionId: env.CODEX_THREAD_ID, worktree: checkout };
+  const who = { sessionId: env.CODEX_THREAD_ID, worktree: checkout, purpose };
   const result = owner.claim([resource], who, {
     env,
-    doing,
     commandInFlight: true,
     running: new Set([resource]),
     provedFree: new Set(owner.resourceProvedFree(reality, resource) ? [resource] : []),
@@ -210,15 +209,10 @@ export async function claimPhysical({ root, env = process.env, owner, probe,
     const holder = conflict.entry?.sessionId ? ` held by session ${conflict.entry.sessionId}` : '';
     throw new Error(`Refusing physical-device claim (${conflict.reason})${holder}.`);
   }
-  // Clear commandInFlight right away so the idle clock can expire an abandoned claim instead of locking it indefinitely.
-  const refreshed = owner.refresh([resource], who, {
-    env,
-    strict: true,
-    running: new Set([resource]),
-    observed,
-  });
-  if (!refreshed?.acquired) throw new Error('Could not finalize the shared device ownership record.');
-  log(`Physical Android device reservation active: ${(state.serials || []).join(', ') || resource}`);
+  // Keep the in-flight mark from the claim. Bank & Bend has no turn-end hook renewing the registry's
+  // 30-minute liveness clock, so this mark is what holds the reservation for the registry's command
+  // window (two hours by default). Running claim-physical again renews it; release-physical ends it.
+  log(`Physical Android device reservation active for up to two hours (run claim-physical again to renew): ${(state.serials || []).join(', ') || resource}`);
 }
 
 export async function releasePhysical({ root, env = process.env, owner, log = console.log }) {

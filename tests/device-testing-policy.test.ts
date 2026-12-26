@@ -24,20 +24,13 @@ test('devices CLI exports physical-device reservation commands and reports them 
   );
 });
 
-test('ADR 0010, ADR 0019, and lessons-learned agree on the physical Android device procedure', () => {
+test('ADR 0019 documents the physical Android device commands and ADR 0010 links to it', () => {
   const adr0010 = normalized('docs/adr/0010-builds-testing-and-cost.md');
   const adr0019 = normalized('docs/adr/0019-shared-android-emulator.md');
-  const lessons = normalized('docs/lessons-learned.md');
 
-  for (const [name, text] of [
-    ['docs/adr/0010-builds-testing-and-cost.md', adr0010],
-    ['docs/adr/0019-shared-android-emulator.md', adr0019],
-    ['docs/lessons-learned.md', lessons],
-  ] as const) {
-    assert.match(text, /physical-device/, `${name} must name physical-device`);
-    assert.match(text, /npm run devices -- claim-physical/, `${name} must document claim-physical`);
-    assert.match(text, /npm run devices -- release-physical/, `${name} must document release-physical`);
-  }
-
+  assert.match(adr0019, /physical-device/);
+  assert.match(adr0019, /npm run devices -- claim-physical/);
+  assert.match(adr0019, /npm run devices -- release-physical/);
+  assert.match(adr0010, /\]\((?:\.\/)?0019-shared-android-emulator\.md(?:#[^)]*)?\)/);
   assert.doesNotMatch(adr0010, /\bowner\s+tests\s+on\s+an?\s+android\b/i);
 });

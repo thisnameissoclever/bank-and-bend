@@ -49,7 +49,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0017-tablets-and-foldables]](adr/0017-tablets-and-foldables.md) describes how the app adapts to tablet, split-screen, and unfolded phone windows.
 - [[0018-website-favorite-sign-in]](adr/0018-website-favorite-sign-in.md) records what happens when a guest tries to save a favorite.
 
-- [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) explains how Bank & Bend and STFUAI share the Android emulator.
+- [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) explains how Bank & Bend and STFUAI share the Android emulator and the attached Android devices.
 - [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) explains guest access and when the app opens straight to Explore Map.
 - [[0021-public-comment-screening]](adr/0021-public-comment-screening.md) records how public comments are checked before publication.
 - [[0022-credential-storage]](adr/0022-credential-storage.md) records how to issue and synchronize project credentials.

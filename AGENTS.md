@@ -1,6 +1,6 @@
 # Bank & Bend maintenance
 
-Before starting an Android emulator, reserve it through the shared STFUAI device registry and build queue as described in docs/adr/0019-shared-android-emulator.md. Run `npm run devices` to check ownership. Wait for the reservation before opening the emulator, then shut it down before releasing it. Never take over a running emulator that has no recorded owner.
+Before starting an Android emulator, reserve it through the shared STFUAI device registry and build queue as described in docs/adr/0019-shared-android-emulator.md. Run `npm run devices` to check ownership. Wait for the reservation before opening the emulator, then shut it down before releasing it. Never take over a running emulator that has no recorded owner. Before handing a release build to the owner, test it on the attached, unlocked Android devices, reserved as the same record describes. Leave a locked phone alone.
 
 Read docs/METHODOLOGY.md and docs/UPDATE-PROTOCOL.md before editing research and docs/ARCHITECTURE.md before changing storage or authentication. docs/METHODOLOGY.md gives the steps for each kind of research update and links to the source, data, and scoring references. docs/index.md lists every page, and docs/CLAUDE.md explains how to keep the pages current. Follow any newer owner instructions. Preserve stable location IDs, journals, favorites, filter preferences, custom weights, availability revisions, and source publication, sample, event, and original retrieval dates.
 
