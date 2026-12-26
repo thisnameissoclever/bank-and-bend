@@ -6,9 +6,14 @@ import Storage from 'expo-sqlite/kv-store';
 import {createAccountRuntime} from './account-runtime';
 import {createAccountFavoritesClient} from './account-favorites';
 import {createMobileProfileClient, createMobileWeightsClient, createWeightsStore} from './account-settings-client';
+import {openDeviceCommentsCache} from './comments-cache';
+import {createMobileCommentsClient} from './comments-client';
 import {createNativeAuth} from './native-auth';
 
-export type MobileAccountRuntime = ReturnType<typeof createAccountRuntime>;
+export type MobileAccountRuntime = ReturnType<typeof createAccountRuntime> & {
+  commentsClient: ReturnType<typeof createMobileCommentsClient>;
+  commentsCache: ReturnType<typeof openDeviceCommentsCache>;
+};
 
 // The effect owns each runtime and its subscriptions, including development remounts.
 export function useMobileAccount(): MobileAccountRuntime | null {
@@ -23,6 +28,10 @@ export function useMobileAccount(): MobileAccountRuntime | null {
     const weightsClient = createMobileWeightsClient({getSession: auth.getSession});
     const weightsStore = createWeightsStore({storage: Storage, getSession: auth.getSession, client: weightsClient});
     const profileClient = createMobileProfileClient({getSession: auth.getSession});
+    const commentsCache = openDeviceCommentsCache({
+      guardWrite: (viewerKey) => !viewerKey.startsWith('account:') || auth.getSession()?.userId === viewerKey.slice('account:'.length),
+    });
+    const commentsClient = createMobileCommentsClient({getSession: auth.getSession, guestStore: Storage});
     const account = createAccountRuntime({
       store: Storage,
       foregroundLocation: {
@@ -45,9 +54,12 @@ export function useMobileAccount(): MobileAccountRuntime | null {
       weightsStore,
       signOut: auth.signOut,
       clearLocalSession: auth.clearLocalSession,
+      onClearAccountState: (keepUserId) => {
+        void commentsCache.clearAccountEntries(keepUserId);
+      },
     });
     void weightsStore.hydrate().then(() => weightsStore.refresh());
-    setRuntime(account);
+    setRuntime({...account, commentsClient, commentsCache});
     return () => { account.dispose(); auth.dispose(); };
   }, []);
   return runtime;

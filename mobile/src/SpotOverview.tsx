@@ -124,24 +124,54 @@ export function SpotOverview({
     calendar: 'Monthly baseline',
     unknown: 'Assessment needed',
   } as const;
-  const [bodyY, setBodyY] = useState(0),
+  const [bodyY, setBodyY] = useState<number | null>(null),
     [stockingY, setStockingY] = useState<number | null>(null),
     [sourcesY, setSourcesY] = useState<number | null>(null);
+  const bodyYRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
+  const sectionGenRef = useRef<{stocking: number; sources: number}>({stocking: 0, sources: 0});
   const bodyRef = useRef<React.ComponentRef<typeof View>>(null);
   const stockingRef = useRef<React.ComponentRef<typeof View>>(null);
   const sourcesRef = useRef<React.ComponentRef<typeof View>>(null);
+  useEffect(() => {
+    mountedRef.current = true;
+    const gens = sectionGenRef.current;
+    return () => {
+      mountedRef.current = false;
+      gens.stocking += 1;
+      gens.sources += 1;
+    };
+  }, []);
   const remeasure = (sections: ('stocking' | 'sources')[]) => {
-    sections.forEach((section) => onSection(section, null));
+    const expectedGen = {} as Record<'stocking' | 'sources', number>;
+    sections.forEach((section) => {
+      sectionGenRef.current[section] += 1;
+      expectedGen[section] = sectionGenRef.current[section];
+      onSection(section, null);
+    });
     requestAnimationFrame(() => {
+      if (!mountedRef.current) return;
       const body = bodyRef.current;
-      if (!body) return;
+      const base = bodyYRef.current;
+      if (!body || base === null) return;
       sections.forEach((section) => {
+        if (sectionGenRef.current[section] !== expectedGen[section]) return;
         const ref = section === 'stocking' ? stockingRef : sourcesRef;
-        ref.current?.measureLayout(body, (_x, y) => onSection(section, bodyY + y), () => {});
+        ref.current?.measureLayout(
+          body,
+          (_x, y) => {
+            if (!mountedRef.current || sectionGenRef.current[section] !== expectedGen[section]) return;
+            const latestBase = bodyYRef.current;
+            if (latestBase === null) return;
+            onSection(section, latestBase + y);
+          },
+          () => {},
+        );
       });
     });
   };
   useEffect(() => {
+    if (bodyY === null) return;
     if (stockingY !== null) onSection('stocking', bodyY + stockingY);
     if (sourcesY !== null) onSection('sources', bodyY + sourcesY);
   }, [bodyY, stockingY, sourcesY, onSection]);
@@ -346,7 +376,7 @@ export function SpotOverview({
   );
   const unknowns = spot.unknowns.length > 0 && (
     <View style={d.section}>
-      <Text style={d.heading}>What we don't know</Text>
+      <Text style={d.heading}>What we don&apos;t know</Text>
       {spot.unknowns.map((x, i) => (
         <Text key={i} style={d.paragraph}>
           {sourceEvidence(x)}
@@ -397,7 +427,14 @@ export function SpotOverview({
           ))}
         </View>
       </View>
-      <View ref={bodyRef} onLayout={(e) => setBodyY(e.nativeEvent.layout.y)}>
+      <View
+        ref={bodyRef}
+        onLayout={(e) => {
+          const y = e.nativeEvent.layout.y;
+          bodyYRef.current = y;
+          setBodyY(y);
+        }}
+      >
         {wide ? (
           <View style={{flexDirection: 'row', gap: 20}}>
             <View style={{flex: 1}}>

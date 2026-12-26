@@ -7,6 +7,9 @@ updated: 2026-12-24
 sources:
   - code: lib/comments.ts
   - code: lib/store.ts
+  - code: mobile/src/SpotComments.tsx
+  - code: mobile/src/comments-client.ts
+  - code: mobile/src/comments-cache.ts
 verified_at: a8295d0
 ---
 
