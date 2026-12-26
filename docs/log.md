@@ -305,3 +305,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: OpenRouter free multimodal comment screening
 
 - [[0021-public-comment-screening]](adr/0021-public-comment-screening.md), [[ARCHITECTURE]](ARCHITECTURE.md), and [[store-listing]](store-listing.md) switch public comment and photo screening from OpenAI to OpenRouter zero-cost `:free` models (`google/gemma-4-31b-it:free` with `openrouter/free` fallback) via `OPENROUTER_API_KEY`, matching `app/privacy/page.tsx`.
+
+## 2026-12-25: physical Android device checks
+
+- [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) and [[lessons-learned]](lessons-learned.md) require agents to reserve `physical-device` and test release builds on attached unlocked physical Android hardware through T3 Code's Device panel before handoff, leaving locked personal phones undisturbed.

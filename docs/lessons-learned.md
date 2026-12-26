@@ -2,8 +2,8 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-24
-verified_at: 959e291
+updated: 2026-12-25
+verified_at: 705a357
 ---
 
 # Lessons learned
@@ -165,3 +165,7 @@ The Jefferson Boat Ramp exclusion cited the Santiam Rest Area ramp as open while
 The Gust Backstrom Park review verified dry gravel and estimated high water before checking its position against the posted fish release closure. When a rule closes waters within posted boundaries, use the release-site records and a source that locates the signs to confirm a legal place to cast. Withhold the pin while the boundary and casting position need confirmation. For a reservoir, compare the dock with the markers that separate lake rules from tributary exceptions.
 
 The Lyons-Mehama listing moved to the Linn County approach while both ledgers still named the old Marion County region. After moving a marker across a jurisdiction boundary, check that the spot, paired decisions, and additions summary all name the jurisdiction of the new point.
+
+## Test release builds on attached physical Android hardware before handoff
+
+An earlier release handoff tested only on the Android emulator after inheriting a sentence in [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) that assigned physical-device testing to the owner. Testing the upload-signed release APK on the attached Pixel Tablet caught a Google Maps SDK authorization error for the new upload certificate fingerprint while verifying the tablet layouts and live production endpoints. Check `npm run devices` and `adb devices -l` before handoff, reserve `physical-device`, and exercise the release APK on attached unlocked Android hardware through T3 Code's Device panel while leaving locked personal phones undisturbed.
