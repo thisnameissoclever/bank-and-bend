@@ -1090,7 +1090,8 @@ const styles = StyleSheet.create({
   },
   back: {minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, paddingRight: 8},
   backText: {color: '#e7efb7', fontSize: 14, fontWeight: '600'},
-  scroll: {padding: 16, paddingBottom: 48, alignItems: 'center'},
+  // The bottom space keeps the Save changes button clear of the "Saved!" toast.
+  scroll: {padding: 16, paddingBottom: 112, alignItems: 'center'},
   inner: {width: '100%', maxWidth: 480, gap: 14},
   title: {fontSize: 24, lineHeight: 29, fontWeight: '700', color: '#e7efb7'},
   card: {
