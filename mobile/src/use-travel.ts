@@ -88,7 +88,8 @@ export function useTravel(spots: Spot[], offline: boolean) {
         if (AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
         try {
           const point = await readForegroundPositionWithFallback({
-            getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
+            // Opening the app must stay silent, so Android's location-accuracy dialog is left to an explicit request.
+            getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced, mayShowUserSettingsDialog: false}),
             getLastKnownPosition: () => Location.getLastKnownPositionAsync({maxAge: LAST_KNOWN_MAX_AGE_MS}),
             signal: mountAbort.signal,
           });

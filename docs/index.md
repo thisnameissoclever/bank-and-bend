@@ -53,6 +53,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0020-first-launch-choice]](adr/0020-first-launch-choice.md) explains guest access and when the app opens straight to Explore Map.
 - [[0021-public-comment-screening]](adr/0021-public-comment-screening.md) records how public comments are checked before publication.
 - [[0022-credential-storage]](adr/0022-credential-storage.md) records how to issue and synchronize project credentials.
+- [[0023-mobile-position-at-launch-and-unsaved-settings]](adr/0023-mobile-position-at-launch-and-unsaved-settings.md) records reading the position when the app opens and the prompt before leaving unsaved notification settings.
 
 ## History
 
