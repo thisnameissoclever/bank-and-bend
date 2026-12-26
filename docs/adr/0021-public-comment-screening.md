@@ -6,7 +6,7 @@ created: 2026-12-24
 updated: 2026-12-25
 sources:
   - code: lib/comment-screening.ts
-verified_at: 184b51f
+verified_at: bb4827c
 ---
 
 # Screen public comments before publication
