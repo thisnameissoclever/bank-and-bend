@@ -10,6 +10,8 @@ sources:
   - code: lib/database-configuration.ts
   - code: lib/runtime.ts
   - code: lib/store.ts
+  - code: lib/favorite-store.ts
+  - code: lib/preference-storage.ts
   - code: lib/availability-store.ts
   - code: lib/photo-sanitize.ts
   - code: lib/comment-photo-storage.ts
@@ -198,6 +200,8 @@ Set `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY` in the private mobile bu
 `SUPABASE_DATABASE_URL` connects the server to PostgreSQL. `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are intentionally public client configuration. Never put a secret or service-role key in either variable. Use the transaction pooler with prepared statements disabled and verified TLS for server PostgreSQL connections. The public Supabase CA in lib/database-ca.ts is scoped to this client, with certificate-chain and hostname validation enabled. `AVAILABILITY_EDITOR_ID` selects the resolved owner identity. `GOOGLE_MAPS_BROWSER_KEY` is a domain-restricted browser API key served at runtime.
 
 > ⚠️ Never disable certificate validation to fix a connection failure. Get the updated certificate from the project Database Settings page.
+
+> ⚠️ Never cast a bound parameter straight to `json` or `jsonb`. The server's database driver encodes every value bound to such a parameter as JSON, so text that is already JSON arrives as a JSON string: a favorite was saved as `"true"` in place of `true`, and a preference update would append a string to an array instead of merging an object. Bind the JSON text and cast it through text, as in `$3::text::jsonb`. The PGlite tests pass either way unless they apply the driver's encoding first, as the favorite and preference tests in `tests/postgres.test.ts` do.
 
 Optional private research-redaction values can remove an old name or travel origin from migrated shared records. Do not store those values in source. Historical private data and database connection snippets must never enter the public repository, build output or logs.
 

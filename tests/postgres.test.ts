@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PGlite} from '@electric-sql/pglite';
+import postgres from 'postgres';
 import type {Database,Statement,DatabaseResult} from '../lib/database.ts';
 import {saveFavorite} from '../lib/favorite-store.ts';
 import {createScoringStore} from '../lib/scoring-settings.ts';
@@ -36,6 +37,30 @@ async function database(){
  }
  const db:Database={prepare(sql){return new Query(sql);},async batch(statements){return pg.transaction(async tx=>{const results:DatabaseResult[]=[];for(const s of statements){const q=s as Query;if(rejectAudit&&q.sql.startsWith('INSERT INTO availability_audit'))throw new Error('Audit unavailable');const r=await tx.query<Record<string,unknown>>(q.sql,q.values);results.push({results:r.rows,meta:{changes:r.affectedRows??0},success:true});}return results;});}};
  return {db,pg,rejectAudit(){rejectAudit=true;}};
+}
+/** PGlite's client passes a string bound to jsonb through unchanged, but the production driver JSON-encodes it.
+ This database applies postgres.js's serializer for each server-reported parameter type before PGlite sees the value. */
+async function driverDatabase(){
+ const {db,pg}=await database();
+ // postgres.js connects only when a query runs, so reading its serializers opens no socket.
+ const client=postgres({host:'127.0.0.1',max:1});
+ const {serializers}=client.options;
+ await client.end();
+ class Query implements Statement {
+  values:unknown[]=[];sql:string;
+  constructor(sql:string){this.sql=sql;}
+  bind(...values:unknown[]){this.values=values;return this;}
+  async encoded(){
+   const {queryParams}=await pg.describeQuery(this.sql);
+   return db.prepare(this.sql).bind(...this.values.map((value,i)=>value===null?null:serializers[queryParams[i].dataTypeID](value)));
+  }
+  async run(){return (await this.encoded()).run();}
+  async all<T>(){return (await this.encoded()).all<T>();}
+  async first<T>(){return (await this.encoded()).first<T>();}
+ }
+ // Describe every statement before the transaction opens: describing inside it would wait on PGlite's own lock.
+ const driver:Database={prepare(sql){return new Query(sql);},async batch(statements){const encoded:Statement[]=[];for(const s of statements)encoded.push(await (s as Query).encoded());return db.batch(encoded);}};
+ return {db:driver,pg};
 }
 test('mobile refresh receives live database availability through the catalog handler',async()=>{
  const {db,pg}=await database();
@@ -86,6 +111,40 @@ test('PostgreSQL favorites preserve comments and visits and isolate accounts',as
  await assert.rejects(saveFavorite(db,'','lake',true),/Sign in/);
  }finally{await pg.close();}
 });
+test('favorite writes store booleans under the production driver encoding',async()=>{
+ const {db,pg}=await driverDatabase();
+ try{
+ const initial={visited:true,rating:9,notes:'An existing comment',lastVisited:'2026-10-24',favorite:false};
+ await db.prepare('INSERT INTO personal_records VALUES($1,$2,$3,3,$4)').bind('owner','lake',JSON.stringify(initial),'2026-10-24').run();
+ const storedType=async(spot:string)=>(await pg.query<{type:string}>("SELECT jsonb_typeof(payload::jsonb->'favorite') AS type FROM personal_records WHERE user_id='owner' AND spot_id=$1",[spot])).rows[0].type;
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true,false,3)).record,{...initial,favorite:true,revision:4});
+ assert.equal(await storedType('lake'),'boolean');
+ assert.deepEqual((await saveFavorite(db,'owner','lake',false,false,4)).record,{...initial,favorite:false,revision:5});
+ assert.equal(await storedType('lake'),'boolean');
+ assert.deepEqual((await saveFavorite(db,'owner','lake',false,false,5)).record,{...initial,favorite:false,revision:5});
+ assert.deepEqual((await saveFavorite(db,'owner','lake',true)).record,{...initial,favorite:true,revision:6});
+ assert.equal(await storedType('lake'),'boolean');
+ const added={visited:false,rating:null,notes:'',lastVisited:''};
+ assert.deepEqual((await saveFavorite(db,'owner','unversioned',true)).record,{...added,favorite:true,revision:1});
+ assert.equal(await storedType('unversioned'),'boolean');
+ assert.deepEqual((await saveFavorite(db,'owner','new',false,false,0)).record,{...added,favorite:false,revision:1});
+ assert.equal(await storedType('new'),'boolean');
+ }finally{await pg.close();}
+});
+test('the string favorite repair restores booleans without changing revisions',async()=>{
+ const {db,pg}=await database();
+ try{
+ const repair=readFileSync(new URL('../db/004-repair-string-favorites.sql',import.meta.url),'utf8');
+ for(const [spot,favorite] of [['string-true','true'],['string-false','false'],['boolean-true',true],['boolean-false',false]] as const)
+  await db.prepare('INSERT INTO personal_records VALUES($1,$2,$3,3,$4)').bind('owner',spot,JSON.stringify({notes:spot,favorite}),'2026-10-24').run();
+ const read=async()=>(await pg.query<{spot_id:string;payload:string;revision:number;updated_at:string}>('SELECT spot_id,payload,revision,updated_at FROM personal_records ORDER BY spot_id')).rows;
+ await pg.exec(repair);
+ const repaired=await read();
+ assert.deepEqual(repaired.map(row=>({...row,payload:JSON.parse(row.payload)})),[['boolean-false',false],['boolean-true',true],['string-false',false],['string-true',true]].map(([spot,favorite])=>({spot_id:spot,payload:{notes:spot,favorite},revision:3,updated_at:'2026-10-24'})));
+ await pg.exec(repair);
+ assert.deepEqual(await read(),repaired);
+ }finally{await pg.close();}
+});
 test('PostgreSQL preference patches replace nested filters and retain other settings',async()=>{
  const {db,pg}=await database();try{
  const write=(user:string,patch:object)=>db.prepare(preferenceWriteSql(Object.keys(patch))).bind(user,JSON.stringify(patch)).run();
@@ -109,6 +168,20 @@ test('PostgreSQL guarded preference writes reject stale snapshots',async()=>{
  assert.deepEqual(JSON.parse((await read())!.payload),{sort:'name',mapLayer:'satellite'});
  assert.equal((await guarded({sort:'drive'},newer!.updated_at)).meta.changes,1);
  assert.notEqual((await read())!.updated_at,newer!.updated_at);
+ }finally{await pg.close();}
+});
+test('guarded preference updates merge objects under the production driver encoding',async()=>{
+ const {db,pg}=await driverDatabase();try{
+ const read=()=>db.prepare('SELECT payload,updated_at FROM preferences WHERE user_id=$1').bind('owner').first<{payload:string;updated_at:string}>();
+ await db.prepare(guardedPreferenceWriteSql(null)).bind('owner',JSON.stringify({sort:'name'})).run();
+ const original=(await read())!.updated_at;
+ assert.equal((await db.prepare(guardedPreferenceWriteSql(original)).bind('owner',JSON.stringify({mapLayer:'satellite'}),original).run()).meta.changes,1);
+ assert.deepEqual(JSON.parse((await read())!.payload),{sort:'name',mapLayer:'satellite'});
+ // Saving and resetting personal weights use both forms of the guarded update.
+ assert.deepEqual(await savePersonalScoring(db,'owner',{weights:WEIGHTS,expectedPreferenceVersion:(await read())!.updated_at}),{ok:true});
+ assert.deepEqual(JSON.parse((await read())!.payload),{sort:'name',mapLayer:'satellite',weights:WEIGHTS,weightsRevision:WEIGHTS_REVISION});
+ assert.deepEqual(await savePersonalScoring(db,'owner',{weights:null,expectedPreferenceVersion:(await read())!.updated_at}),{ok:true});
+ assert.deepEqual(JSON.parse((await read())!.payload),{sort:'name',mapLayer:'satellite'});
  }finally{await pg.close();}
 });
 test('personal scoring isolates accounts and preserves defaults and other preferences',async()=>{
