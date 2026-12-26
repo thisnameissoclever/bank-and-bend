@@ -9,6 +9,7 @@ import {createMobileProfileClient, createMobileWeightsClient, createWeightsStore
 import {openDeviceCommentsCache} from './comments-cache';
 import {createMobileCommentsClient} from './comments-client';
 import {createNativeAuth} from './native-auth';
+import {intersectNearbyFavoriteBaseline} from './nearby-notifications';
 import {createMobileNotificationsClient} from './notifications-client';
 
 export type MobileAccountRuntime = ReturnType<typeof createAccountRuntime> & {
@@ -21,12 +22,19 @@ export type MobileAccountRuntime = ReturnType<typeof createAccountRuntime> & {
 export function useMobileAccount(): MobileAccountRuntime | null {
   const [runtime, setRuntime] = useState<MobileAccountRuntime | null>(null);
   useEffect(() => {
-    const auth = createNativeAuth((event) => {
-      if (event === 'confirmation') Alert.alert('Check your email', "If you can sign up with that email address, you'll receive a confirmation link.");
-      else if (event === 'credentials') Alert.alert("Couldn't sign in", 'Check your email and password and try again.');
-      else if (event === 'signup') Alert.alert("Couldn't sign up", "We couldn't create your account.");
-      else if (event === 'error') Alert.alert("Couldn't sign in", 'Please try again.');
-    });
+    let accountRef: ReturnType<typeof createAccountRuntime> | null = null;
+    const auth = createNativeAuth(
+      (event) => {
+        if (event === 'confirmation') Alert.alert('Check your email', "If you can sign up with that email address, you'll receive a confirmation link.");
+        else if (event === 'credentials') Alert.alert("Couldn't sign in", 'Check your email and password and try again.');
+        else if (event === 'signup') Alert.alert("Couldn't sign up", "We couldn't create your account.");
+        else if (event === 'error') Alert.alert("Couldn't sign in", 'Please try again.');
+      },
+      () => {
+        if (accountRef) accountRef.clearStaleGuestCaches();
+        else queueMicrotask(() => { accountRef?.clearStaleGuestCaches(); });
+      },
+    );
     const weightsClient = createMobileWeightsClient({getSession: auth.getSession});
     const weightsStore = createWeightsStore({storage: Storage, getSession: auth.getSession, client: weightsClient});
     const profileClient = createMobileProfileClient({getSession: auth.getSession});
@@ -34,7 +42,13 @@ export function useMobileAccount(): MobileAccountRuntime | null {
       guardWrite: (viewerKey) => !viewerKey.startsWith('account:') || auth.getSession()?.userId === viewerKey.slice('account:'.length),
     });
     const commentsClient = createMobileCommentsClient({getSession: auth.getSession, guestStore: Storage});
-    const notificationsClient = createMobileNotificationsClient({getSession: auth.getSession, store: Storage});
+    const notificationsClient = createMobileNotificationsClient({
+      getSession: auth.getSession,
+      store: Storage,
+      onSettingsCached: (userId, settings) => {
+        void intersectNearbyFavoriteBaseline(Storage, userId, settings);
+      },
+    });
     const account = createAccountRuntime({
       store: Storage,
       foregroundLocation: {
@@ -62,9 +76,10 @@ export function useMobileAccount(): MobileAccountRuntime | null {
       clearLocalSession: auth.clearLocalSession,
       onClearAccountState: (keepUserId) => {
         void commentsCache.clearAccountEntries(keepUserId);
-        if (!keepUserId) void notificationsClient.clearAccountSettingsCache();
+        void notificationsClient.clearAccountSettingsCache(keepUserId);
       },
     });
+    accountRef = account;
     void weightsStore.hydrate().then(() => weightsStore.refresh());
     setRuntime({...account, commentsClient, commentsCache, notificationsClient});
     return () => { account.dispose(); auth.dispose(); };

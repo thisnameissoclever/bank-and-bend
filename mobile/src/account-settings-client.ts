@@ -328,7 +328,7 @@ export function createWeightsStore(options: {
   let defaultEntry: DefaultWeightsEntry | null = null;
   let accountSnapshot: {userId: string; snapshot: WeightSnapshot} | null = null;
   let hydrated = false;
-  let generation = 0;
+  let accountGeneration = 0;
   let writes = Promise.resolve();
   const listeners = new Set<() => void>();
   const emit = () => listeners.forEach((listener) => listener());
@@ -338,13 +338,12 @@ export function createWeightsStore(options: {
   };
 
   async function hydrate() {
-    const version = generation;
+    const version = accountGeneration;
     try {
       const [rawDefaults, rawAccount] = await Promise.all([
         options.storage.getItem(DEFAULT_WEIGHTS_KEY),
         options.storage.getItem(ACCOUNT_WEIGHTS_KEY),
       ]);
-      if (version !== generation) return;
       if (rawDefaults) {
         const parsed = JSON.parse(rawDefaults);
         if (isObject(parsed) && validWeights(parsed.weights)) {
@@ -353,7 +352,7 @@ export function createWeightsStore(options: {
           defaultEntry = {weights: {...parsed}, revision: null};
         }
       }
-      if (rawAccount) {
+      if (version === accountGeneration && rawAccount) {
         const parsed = JSON.parse(rawAccount);
         if (
           isObject(parsed) &&
@@ -406,16 +405,16 @@ export function createWeightsStore(options: {
   }
 
   async function refresh() {
-    const version = generation;
+    const version = accountGeneration;
     const session = options.getSession();
     try {
       if (session) {
         const snapshot = await options.client.readWeights();
-        if (version !== generation || options.getSession()?.userId !== session.userId) return;
+        if (version !== accountGeneration || options.getSession()?.userId !== session.userId) return;
         storeAccount(session.userId, snapshot);
       } else {
         const defaults = await options.client.getDefaultWeights();
-        if (version !== generation || options.getSession() !== null) return;
+        if (version !== accountGeneration || options.getSession() !== null) return;
         storeDefaults(defaults.weights, defaults.revision);
         emit();
       }
@@ -424,7 +423,7 @@ export function createWeightsStore(options: {
   }
 
   function clearAccount() {
-    generation++;
+    accountGeneration++;
     accountSnapshot = null;
     persist(() => options.storage.removeItem(ACCOUNT_WEIGHTS_KEY));
     emit();

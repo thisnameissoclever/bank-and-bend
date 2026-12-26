@@ -92,3 +92,29 @@ test('shares opens, retries rejections and storage failures, and shares a live c
  assert.equal(await retry(), cache);
  assert.equal(attempts, 3);
 });
+
+test('supports manual-only mode by unregistering and restoring without re-registering', async () => {
+ let saved: string | null = null;
+ let registered: number | null = 360;
+ let unregisters = 0;
+ let registers = 0;
+ const policy = createRefreshPolicy({
+  read: async () => saved,
+  write: async (value) => { saved = value; },
+  available: async () => true,
+  registeredInterval: async () => registered,
+  register: async (value) => { registers++; registered = value; },
+  unregister: async () => { unregisters++; registered = null; },
+ });
+ assert.equal(await policy.readMode(), 360);
+ assert.deepEqual(await policy.setMode('manual'), {status: 'unregistered', mode: 'manual'});
+ assert.equal(saved, 'manual');
+ assert.equal(unregisters, 1);
+ assert.equal(await policy.readMode(), 'manual');
+ assert.deepEqual(await policy.restore(), {status: 'unchanged', mode: 'manual'});
+ assert.equal(registers, 0);
+ assert.deepEqual(await policy.setMode(720), {status: 'registered', interval: 720});
+ assert.equal(registered, 720);
+ assert.equal(await policy.readMode(), 720);
+ assert.equal((await policy.setMode(10)).status, 'error');
+});

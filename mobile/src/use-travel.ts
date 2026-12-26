@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Alert, AppState, Linking} from 'react-native';
 import * as Location from 'expo-location';
+import Storage from 'expo-sqlite/kv-store';
 import {comparisonMinutes, destination, directMiles, type Origin} from '@bank-and-bend/core/travel';
 import {
   applyRouteBatch,
@@ -10,6 +11,13 @@ import {
 } from '@bank-and-bend/core/route-loader';
 import type {Spot} from '@bank-and-bend/core/model';
 import {createLocationRequest} from './location-request';
+import {
+  clearLastForegroundPosition,
+  LAST_KNOWN_MAX_AGE_MS,
+  readForegroundPositionWithFallback,
+  readLastForegroundPosition,
+  saveLastForegroundPosition,
+} from './nearby-notifications';
 
 export function useTravel(spots: Spot[], offline: boolean) {
   const [origin, setOrigin] = useState<Origin | null>(null);
@@ -18,6 +26,7 @@ export function useTravel(spots: Spot[], offline: boolean) {
   const originKey = origin ? JSON.stringify(origin) : '';
   const routes = useMemo(() => estimatesFor(saved, originKey, spots), [saved, originKey, spots]);
   const priority = useRef<string[]>([]);
+  const posAbortRef = useRef<AbortController | null>(null);
   const request = useRef<ReturnType<typeof createLocationRequest<Origin>> | null>(null);
   if (!request.current) request.current = createLocationRequest<Origin>({
     permission: () => Location.getForegroundPermissionsAsync(),
@@ -28,19 +37,34 @@ export function useTravel(spots: Spot[], offline: boolean) {
     ], {cancelable: true, onDismiss: () => choose(false)}),
     subscribe: (change) => { const listener = AppState.addEventListener('change', change); return () => listener.remove(); },
     openSettings: () => Linking.openSettings(),
-    position: async () => {
-      const fix = await Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced});
-      return {lat: fix.coords.latitude, lng: fix.coords.longitude};
+    position: () => {
+      posAbortRef.current?.abort();
+      const ac = new AbortController();
+      posAbortRef.current = ac;
+      return readForegroundPositionWithFallback({
+        getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
+        getLastKnownPosition: () => Location.getLastKnownPositionAsync({maxAge: LAST_KNOWN_MAX_AGE_MS}),
+        signal: ac.signal,
+      });
     },
-    denied: () => { setOrigin(null); setSaved({origin: '', routes: {}}); },
+    denied: () => {
+      setOrigin(null);
+      setSaved({origin: '', routes: {}});
+      void clearLastForegroundPosition(Storage);
+    },
     failed: (settings) => settings
       ? Alert.alert('Settings unavailable', 'Open your device settings to allow location access.')
       : Alert.alert('Location unavailable', 'Your current location could not be found.'),
-    success: (point) => { setSaved({origin: JSON.stringify(point), routes: {}}); setOrigin(point); },
+    success: (point) => {
+      setSaved({origin: JSON.stringify(point), routes: {}});
+      setOrigin(point);
+      void saveLastForegroundPosition(Storage, point);
+    },
   });
   const mounted = useRef(false);
   const locate = useCallback(async () => {
     setActive(false);
+    posAbortRef.current?.abort();
     const pending = request.current!.locate();
     const generation = request.current!.generation();
     try { return await pending; }
@@ -53,12 +77,38 @@ export function useTravel(spots: Spot[], offline: boolean) {
     let alive = true;
     mounted.current = true;
     let foregroundEpoch = 0;
+    const mountAbort = new AbortController();
+    const mountGen = request.current!.generation();
+    void Location.getForegroundPermissionsAsync()
+      .then(async (perm) => {
+        if (!alive) return;
+        if (!perm.granted) {
+          await clearLastForegroundPosition(Storage);
+          return;
+        }
+        if (AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
+        const savedPos = await readLastForegroundPosition(Storage);
+        if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen || savedPos) return;
+        try {
+          const point = await readForegroundPositionWithFallback({
+            getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
+            getLastKnownPosition: () => Location.getLastKnownPositionAsync({maxAge: LAST_KNOWN_MAX_AGE_MS}),
+            signal: mountAbort.signal,
+          });
+          if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
+          await saveLastForegroundPosition(Storage, point);
+        } catch {
+          // Wait for the next explicit location request if a passive initial fix fails.
+        }
+      })
+      .catch(() => {});
     const listener = AppState.addEventListener('change', (state) => {
       const epoch = ++foregroundEpoch;
       const foreground = state === 'active';
       setActive(false);
       if (!foreground) {
         if (state === 'background') {
+          posAbortRef.current?.abort();
           request.current?.background();
         }
         return;
@@ -74,6 +124,7 @@ export function useTravel(spots: Spot[], offline: boolean) {
             request.current?.cancel();
             setOrigin(null);
             setSaved({origin: '', routes: {}});
+            void clearLastForegroundPosition(Storage);
           }
           setActive(true);
         });
@@ -81,6 +132,8 @@ export function useTravel(spots: Spot[], offline: boolean) {
     return () => {
       alive = false;
       mounted.current = false;
+      mountAbort.abort();
+      posAbortRef.current?.abort();
       request.current?.cancel();
       listener.remove();
     };

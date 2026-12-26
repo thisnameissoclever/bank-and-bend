@@ -1,8 +1,11 @@
 import * as BackgroundTask from 'expo-background-task';
+import * as Location from 'expo-location';
+import * as Notifications from 'expo-notifications';
 import * as TaskManager from 'expo-task-manager';
 import Storage from 'expo-sqlite/kv-store';
+import {evaluateNearbyNotifications} from './nearby-notifications.ts';
 import {openSharedCatalog} from './open-catalog.ts';
-import {createRefreshPolicy, refreshForWake} from './refresh-policy.ts';
+import {createRefreshPolicy, refreshForWake, type RefreshMode} from './refresh-policy.ts';
 
 const TASK_NAME = 'catalog-background-refresh';
 const INTERVAL_KEY = 'catalog-refresh-interval-minutes';
@@ -27,8 +30,48 @@ const policy = createRefreshPolicy({
   const options = await TaskManager.getTaskOptionsAsync<BackgroundTask.BackgroundTaskOptions | null>(TASK_NAME);
   if (options?.minimumInterval !== minimumInterval) throw new Error('Background refresh registration did not take effect');
  },
+ unregister: async () => {
+  if (await TaskManager.isTaskRegisteredAsync(TASK_NAME)) await BackgroundTask.unregisterTaskAsync(TASK_NAME);
+ },
 });
 
+export async function evaluateNearbyNotificationsForSharedCatalog(): Promise<void> {
+ const cache = await openSharedCatalog();
+ const snapshot = cache.snapshot;
+ if (!snapshot?.effectiveSpots?.length) return;
+ await evaluateNearbyNotifications({
+  store: Storage,
+  effectiveSpots: snapshot.effectiveSpots,
+  catalogWeights: snapshot.list.weights,
+  catalogWeightsRevision: snapshot.list.weightsRevision,
+  getPermission: () => Notifications.getPermissionsAsync(),
+  getLocationPermission: () => Location.getForegroundPermissionsAsync(),
+  scheduleLocalNotification: async (payload) => {
+   await Notifications.scheduleNotificationAsync({
+    content: {
+     title: payload.title,
+     body: payload.body,
+     sound: 'default',
+     data: payload.data,
+    },
+    trigger: null,
+   });
+  },
+ });
+}
+
 export const startBackgroundRefresh = () => policy.restore();
+export const getBackgroundRefreshMode = () => policy.readMode();
 export const setBackgroundRefreshInterval = (minutes: number) => policy.setInterval(minutes);
-export const refreshCatalogForWake = () => refreshForWake(openSharedCatalog);
+export const setBackgroundRefreshMode = (mode: RefreshMode) => policy.setMode(mode);
+export async function refreshCatalogForWake(): Promise<boolean> {
+ const ok = await refreshForWake(openSharedCatalog);
+ if (ok) {
+  try {
+   await evaluateNearbyNotificationsForSharedCatalog();
+  } catch {
+   // Keep catalog refresh status green if local notification evaluation fails.
+  }
+ }
+ return ok;
+}

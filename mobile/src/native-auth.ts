@@ -17,7 +17,7 @@ const STORAGE_KEY = 'bank-and-bend-auth';
 const RESET_URL = 'https://bankandbend.com/auth/sign-in?mode=reset';
 type Notice = 'confirmation' | 'recovery' | 'error' | 'credentials' | 'signup';
 
-export function createNativeAuth(notify: (event: Notice) => void) {
+export function createNativeAuth(notify: (event: Notice) => void, onNoStoredSession?: () => void) {
   const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
   const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const durable = createSecureSessionStorage(SecureStore, Crypto.randomUUID);
@@ -171,6 +171,7 @@ export function createNativeAuth(notify: (event: Notice) => void) {
       commit(result) {
         if (disposed || active) return;
         if (result.kind === 'invalid') save(null);
+        if (result.kind === 'invalid' || result.kind === 'empty') onNoStoredSession?.();
         if (result.kind === 'success') adopt(result.value.client, result.value.session);
       },
     });

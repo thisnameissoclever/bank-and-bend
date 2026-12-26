@@ -21,7 +21,7 @@ import {FirstLaunchGate} from './src/FirstLaunch';
 import {useMobileAccount, type MobileAccountRuntime} from './src/mobile-account';
 import {type MobileFavoriteController} from './src/account-favorites';
 import {AccountSettingsScreen} from './src/AccountSettingsScreen';
-import {syncDeviceExpoPushToken} from './src/NotificationSettingsScreen';
+import {NotificationSettingsScreen, syncDeviceExpoPushToken} from './src/NotificationSettingsScreen';
 import {refreshCatalogForWake} from './src/background-refresh';
 import {StoreUpdate} from './src/StoreUpdate';
 
@@ -53,6 +53,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const [favorites, setFavorites] = useState(account.getFavorites);
   const [weightsVersion, setWeightsVersion] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   useEffect(() => {
     const update = () => setFavorites(account.getFavorites());
     update();
@@ -62,12 +63,14 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       if (next === 'active') {
         void account.refreshFavorites();
         void account.refreshWeights();
+        if (account.getFavorites().userId) void account.notificationsClient.getSettings().catch(() => {});
       }
     });
     return () => { unsubscribe(); unsubscribeWeights(); app.remove(); };
   }, [account]);
   useEffect(() => {
     void syncDeviceExpoPushToken(account);
+    if (favorites.userId) void account.notificationsClient.getSettings().catch(() => {});
   }, [account, favorites.userId]);
   const previousUser = useRef(favorites.userId);
   useEffect(() => {
@@ -115,6 +118,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       const spotIds = Array.isArray(data?.spotIds) ? data.spotIds : [];
       if (spotIds.length === 1 && typeof spotIds[0] === 'string') {
         setSettingsOpen(false);
+        setNotificationsOpen(false);
         setStartAtStocking(false);
         setSelectedId(spotIds[0]);
       }
@@ -274,6 +278,10 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const selected = allSpots.find((spot) => spot.id === selectedId);
   useEffect(() => {
     const listener = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (notificationsOpen) {
+        setNotificationsOpen(false);
+        return true;
+      }
       if (settingsOpen) {
         setSettingsOpen(false);
         return true;
@@ -289,7 +297,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       return false;
     });
     return () => listener.remove();
-  }, [settingsOpen, sheet, tab, selectedId]);
+  }, [notificationsOpen, settingsOpen, sheet, tab, selectedId]);
   travel.priority.current = [
     ...(selected ? [selected.id] : []),
     ...results.slice(0, 15).map((spot) => spot.id),
@@ -309,10 +317,11 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         <Text style={{color: '#f1f6f2'}}>{error ? 'Unable to load saved spots.' : 'Loading spots…'}</Text>
       </View>
     );
-  const showSettings = settingsOpen && !!favorites.userId;
+  const showSettings = settingsOpen && !!favorites.userId && !notificationsOpen;
+  const showNotifications = notificationsOpen;
   return (
     <View style={{flex: 1, backgroundColor: '#0c1b16'}}>
-      <View style={{flex: 1, display: selected || showSettings ? 'none' : 'flex'}}>
+      <View style={{flex: 1, display: selected || showSettings || showNotifications ? 'none' : 'flex'}}>
         <ExploreHeader
           offline={offline}
           tab={tab}
@@ -339,6 +348,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             else setState((current) => ({...current, view: next}));
           }}
           signedIn={!!favorites.userId}
+          onNotifications={() => setNotificationsOpen(true)}
           onAccount={() => {
             if (favorites.userId) setSettingsOpen(true);
             else void account.accountSession.present('login');
@@ -367,7 +377,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           />}
         </View>
       </View>
-      {selected && !showSettings && (
+      {selected && !showSettings && !showNotifications && (
         <SpotDetails
           key={`${selected.id}-${startAtStocking}`}
           spot={selected}
@@ -389,6 +399,13 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           fallbackDefaults={snapshot.list.weights}
           fallbackRevision={snapshot.list.weightsRevision}
           onClose={() => setSettingsOpen(false)}
+        />
+      )}
+      {showNotifications && (
+        <NotificationSettingsScreen
+          account={account}
+          backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}
+          onClose={() => setNotificationsOpen(false)}
         />
       )}
       {sheet === 'stocking' && (

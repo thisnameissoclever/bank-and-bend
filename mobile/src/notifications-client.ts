@@ -22,6 +22,7 @@ export const DEFAULT_FAVORITE_NOTIFICATION_SETTINGS: FavoriteNotificationSetting
 
 export const PUSH_TOKEN_STORAGE_KEY = 'expo-push-token-v1';
 const SETTINGS_CACHE_PREFIX = 'favorite-notification-settings-v1:';
+const SETTINGS_INDEX_KEY = 'favorite-notification-settings-users-v1';
 
 export class NotificationsClientError extends Error {
   readonly code: 'auth' | 'stale-session' | 'request-failed' | 'timeout' | 'invalid-response';
@@ -121,6 +122,7 @@ export type MobileNotificationsClientOptions = {
   fetch?: typeof fetch;
   origin?: string;
   timeoutMs?: number;
+  onSettingsCached?: (userId: string, settings: FavoriteNotificationSettings) => void;
 };
 
 export function createMobileNotificationsClient(options: MobileNotificationsClientOptions) {
@@ -129,7 +131,14 @@ export function createMobileNotificationsClient(options: MobileNotificationsClie
   const timeoutMs = options.timeoutMs ?? 10000;
   let lastRegisteredToken: string | null = null;
   const cachedSettings = new Map<string, FavoriteNotificationSettings>();
+  let cacheQueue: Promise<unknown> = Promise.resolve();
   let pushQueue: Promise<unknown> = Promise.resolve();
+
+  const serializeCache = <T,>(run: () => Promise<T>): Promise<T> => {
+    const next = cacheQueue.then(run, run);
+    cacheQueue = next.then(() => undefined, () => undefined);
+    return next;
+  };
 
   const serializePush = <T,>(run: () => Promise<T>): Promise<T> => {
     const next = pushQueue.then(run, run);
@@ -156,6 +165,27 @@ export function createMobileNotificationsClient(options: MobileNotificationsClie
     }
   };
 
+  async function readIndexedUsers(): Promise<string[]> {
+    try {
+      const raw = await options.store.getItem(SETTINGS_INDEX_KEY);
+      if (!raw) return [];
+      const parsed: unknown = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter((item): item is string => typeof item === 'string' && item.length > 0);
+    } catch {
+      return [];
+    }
+  }
+
+  async function writeIndexedUsers(users: string[]): Promise<void> {
+    const unique = [...new Set(users)];
+    if (unique.length === 0) {
+      await options.store.removeItem(SETTINGS_INDEX_KEY).catch(() => {});
+      return;
+    }
+    await options.store.setItem(SETTINGS_INDEX_KEY, JSON.stringify(unique)).catch(() => {});
+  }
+
   async function readCachedSettings(userId: string): Promise<FavoriteNotificationSettings | null> {
     const mem = cachedSettings.get(userId);
     if (mem) return mem;
@@ -171,25 +201,35 @@ export function createMobileNotificationsClient(options: MobileNotificationsClie
   }
 
   async function writeCachedSettings(userId: string, settings: FavoriteNotificationSettings): Promise<void> {
-    cachedSettings.set(userId, settings);
-    try {
-      await options.store.setItem(cacheKeyFor(userId), JSON.stringify(settings));
-    } catch {
-      // Keep the in-memory copy if local storage is unavailable.
-    }
+    await serializeCache(async () => {
+      if (snapshotSession()?.userId !== userId) return;
+      cachedSettings.set(userId, settings);
+      try {
+        await options.store.setItem(cacheKeyFor(userId), JSON.stringify(settings));
+      } catch {
+        // Keep the in-memory copy if local storage is unavailable.
+      }
+      const indexed = await readIndexedUsers();
+      await writeIndexedUsers([...indexed, userId]);
+      options.onSettingsCached?.(userId, settings);
+    });
   }
 
-  async function clearAccountSettingsCache(userId?: string | null): Promise<void> {
-    if (userId) {
-      cachedSettings.delete(userId);
-      await options.store.removeItem(cacheKeyFor(userId)).catch(() => {});
-      return;
-    }
-    const keys = [...cachedSettings.keys()];
-    cachedSettings.clear();
-    for (const key of keys) {
-      await options.store.removeItem(cacheKeyFor(key)).catch(() => {});
-    }
+  async function clearAccountSettingsCache(keepUserId?: string | null): Promise<void> {
+    await serializeCache(async () => {
+      const indexed = await readIndexedUsers();
+      const users = new Set<string>([...cachedSettings.keys(), ...indexed]);
+      let keepPresent = false;
+      for (const id of users) {
+        if (keepUserId && id === keepUserId) {
+          keepPresent = true;
+          continue;
+        }
+        cachedSettings.delete(id);
+        await options.store.removeItem(cacheKeyFor(id)).catch(() => {});
+      }
+      await writeIndexedUsers(keepUserId && keepPresent ? [keepUserId] : []);
+    });
   }
 
   async function getSettings(): Promise<FavoriteNotificationSettings> {

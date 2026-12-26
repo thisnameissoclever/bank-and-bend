@@ -19,6 +19,7 @@ type HeaderProps = {
   view: 'list' | 'map';
   onViewChange: (v: 'list' | 'map') => void;
   onAccount?: () => void;
+  onNotifications?: () => void;
   signedIn?: boolean;
 };
 export function ExploreHeader({
@@ -34,6 +35,7 @@ export function ExploreHeader({
   view,
   onViewChange,
   onAccount,
+  onNotifications,
   signedIn,
 }: HeaderProps) {
   const {headerControlsInline: inline, compactHeader} = useResponsiveLayout();
@@ -51,6 +53,16 @@ export function ExploreHeader({
                 <Icon name="offline" />
                 <Text style={s.muted}>Offline</Text>
               </View>
+            )}
+            {onNotifications && (
+              <Pressable
+                onPress={onNotifications}
+                accessibilityRole="button"
+                accessibilityLabel="Notifications and refresh"
+                style={({pressed}) => [s.iconButton, pressed && {opacity: 0.82}]}
+              >
+                <Icon name="bell" size={17} color="#e7efb7" />
+              </Pressable>
             )}
             {onAccount && (
               <Pressable

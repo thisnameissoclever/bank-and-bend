@@ -3,7 +3,7 @@ title: Favorite notifications come from the server, and nearby notifications are
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-25
 sources:
   - code: app/useTravel.ts
   - code: lib/location-watch.ts
@@ -14,6 +14,9 @@ sources:
   - code: app/account/notifications
   - code: public/sw.js
   - code: mobile/src/notifications-client.ts
+  - code: mobile/src/nearby-notifications.ts
+  - code: mobile/src/background-refresh.ts
+  - code: mobile/src/refresh-policy.ts
   - code: mobile/src/NotificationSettingsScreen.tsx
 verified_at: a8295d0
 ---
@@ -51,7 +54,7 @@ The project rule is that a person's location never reaches the database. The own
 
 - The phone uses the last position it saw while the app was open, and keeps it only on the phone.
 - The apps do not ask for background location, which would bring extra store review.
-- AGENTS.md limits visitor location to browser memory for road estimates. This decision relaxes that limit for the apps: the last position is stored on the phone, for nearby notifications only. AGENTS.md carries the exception. [[ARCHITECTURE]](../ARCHITECTURE.md) says positions stay in memory; update it when this is built.
+- AGENTS.md limits visitor location to browser memory for road estimates. This decision relaxes that limit for the apps: the last position is stored on the phone, for nearby notifications only. AGENTS.md carries the exception. [[ARCHITECTURE]](../ARCHITECTURE.md) records this phone-only exception.
 
 ## Consequences
 
