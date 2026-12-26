@@ -11,6 +11,7 @@ import {ExploreHeader, ExploreList} from './src/ExploreList';
 import {ExploreMap} from './src/ExploreMap';
 import {exploreResults, initialExploreState} from './src/explore-model';
 import {openCatalog} from './src/open-catalog';
+import {createOfflineTracker} from './src/offline-tracker';
 import {SpotDetails} from './src/SpotDetails';
 import {Filters} from './src/Filters';
 import {StockingFilters} from './src/StockingFilters';
@@ -138,33 +139,30 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   }, []);
   useEffect(() => {
     alive.current = true;
-    let connectionEpoch = 0;
-    let connection: boolean | null = null;
-    const refresh = async () => {
-      const epoch = connectionEpoch;
-      const cache = cacheRef.current;
-      if (!cache) return;
-      try {
-        await cache.refresh();
-        if (!alive.current) return;
-        setSnapshot(cache.snapshot);
-        if (epoch !== connectionEpoch) return;
-        const failure = cache.lastError;
-        if (
-          cache.status === 'refresh-error' &&
-          (failure instanceof TypeError ||
-            (failure instanceof Error && failure.message === 'Catalog refresh timed out'))
-        )
-          setOffline(true);
-        else if (
-          connection !== false &&
-          (cache.status === 'updated' || cache.status === 'unchanged' || cache.status === 'storage-error')
-        )
-          setOffline(false);
-      } catch {
-        if (alive.current) console.warn('Catalog refresh failed unexpectedly.');
-      }
-    };
+    const tracker = createOfflineTracker({
+      refresh: async () => {
+        const cache = cacheRef.current;
+        // NetInfo can report a network before the catalog has opened.
+        if (!cache) return {status: 'idle', unreachable: false};
+        try {
+          await cache.refresh();
+        } catch (error) {
+          if (alive.current) console.warn('Catalog refresh failed unexpectedly.');
+          throw error;
+        }
+        return {status: cache.status, unreachable: cache.unreachable};
+      },
+      onRefreshed: () => {
+        const cache = cacheRef.current;
+        if (alive.current && cache) setSnapshot(cache.snapshot);
+      },
+      setOffline,
+      isActive: () => AppState.currentState === 'active',
+      setTimer: (run, ms) => setTimeout(run, ms),
+      clearTimer: (handle) => clearTimeout(handle as ReturnType<typeof setTimeout>),
+    });
+    // The warning is logged above, where the tracker's own retries pass through it too.
+    const refresh = () => tracker.refresh().catch(() => {});
     void Storage.getItem('explore-preferences')
       .then((raw) => {
         if (!alive.current) return;
@@ -192,7 +190,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         cacheRef.current = cache;
         setSnapshot(cache.snapshot);
         void refresh();
-        if (connection !== false) void account.refreshWeights();
+        if (tracker.connection() !== false) void account.refreshWeights();
       })
       .catch(() => {
         if (alive.current) setError(true);
@@ -204,15 +202,9 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           : net.isConnected === true && net.isInternetReachable === true
             ? true
             : null;
-      if (next === connection) return;
-      connection = next;
-      connectionEpoch++;
-      if (next === false) setOffline(true);
-      else if (next === true) {
-        setOffline(false);
-        void refresh();
-        void account.refreshWeights();
-      }
+      const changed = next !== tracker.connection();
+      tracker.connectionChanged(next);
+      if (changed && next === true) void account.refreshWeights();
     });
     const app = AppState.addEventListener('change', (next) => {
       if (next === 'active') {
@@ -231,6 +223,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     const timer = setInterval(() => setDay(pacificDate()), 60000);
     return () => {
       alive.current = false;
+      tracker.dispose();
       unsubscribe();
       app.remove();
       clearInterval(timer);

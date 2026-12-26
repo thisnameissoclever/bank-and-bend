@@ -717,11 +717,11 @@ function NotificationSettingsInner({
           <View style={styles.card}>
             <View style={styles.rowText}>
               <Text style={styles.sectionTitle}>Nearby notifications</Text>
-              <Text style={styles.rowDesc}>Checked on this phone using your last location seen while open.</Text>
+              <Text style={styles.rowDesc}>Checked on this device using your last location seen while open.</Text>
               {anyNearbyDraftOn && (hasPosition === false || locating) && (
                 <View style={styles.locationRow}>
                   <Text style={styles.rowDesc}>
-                    {locating ? 'Reading current location…' : 'No location saved on this phone yet.'}
+                    {locating ? 'Reading current location…' : 'No location saved on this device yet.'}
                   </Text>
                   <Pressable
                     accessibilityRole="button"
