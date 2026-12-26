@@ -49,7 +49,8 @@ test('privacy page hides ad measurement by default and keeps required disclosure
   assert.match(html, /custom weights/);
   assert.match(html, /<h2>Comments and photos<\/h2>/);
   assert.match(html, /typed name/);
-  assert.match(html, /moderation API/);
+  assert.match(html, /sent to OpenRouter to screen for unsafe content/);
+  assert.doesNotMatch(html, /OpenAI/);
   assert.match(html, /strip camera and GPS metadata/);
   assert.match(html, /<h2>Location and notifications<\/h2>/);
   assert.match(html, /FOSSGIS/);

@@ -297,3 +297,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: privacy policy disclosures and store data forms
 
 - [[store-listing]](store-listing.md) adds the Apple App Store App Privacy and Google Play Data Safety answers matching the updated `/privacy` disclosures (`app/privacy/page.tsx`) for accounts, comments and photos, FOSSGIS drive-time routing, on-device nearby location, push tokens, and account deletion.
+
+## 2026-12-25: OpenRouter free multimodal comment screening
+
+- [[0021-public-comment-screening]](adr/0021-public-comment-screening.md), [[ARCHITECTURE]](ARCHITECTURE.md), and [[store-listing]](store-listing.md) switch public comment and photo screening from OpenAI to OpenRouter zero-cost `:free` models (`google/gemma-4-31b-it:free` with `openrouter/free` fallback) via `OPENROUTER_API_KEY`, matching `app/privacy/page.tsx`.

@@ -140,7 +140,7 @@ test('private comments and photos stay hidden from other accounts and guests, an
     const {comment} = await postRes.json() as {comment: {id: string; visibility: string; moderationStatus: string}};
     assert.equal(comment.visibility, 'private');
     assert.equal(comment.moderationStatus, 'private');
-    // Private comments must never touch OpenAI screening.
+    // Private comments must never touch OpenRouter screening.
     assert.equal(ctx.screenCalls.length, 0);
 
     // Author reads stripped photo cleanly.
