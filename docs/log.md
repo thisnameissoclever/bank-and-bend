@@ -327,3 +327,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) adds the `device-idle` step and the rule against driving a device someone is using. `AGENTS.md` carries the same rule, and [[lessons-learned]](lessons-learned.md) records what prompted it.
 - [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md) now says when the Offline label shows and lists `mobile/src/offline-tracker.ts`. [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) lists the release build script as its source.
+
+## 2026-12-26: match the store listing page to Google Play
+
+- [[store-listing]](store-listing.md) now gives the Google Play name, short description, and feature graphic text the owner chose, and the rule to say "fishing", never "shore fishing".

@@ -2,7 +2,7 @@
 title: Store listing copy and privacy disclosures
 type: reference
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - code: mobile/app.config.js
   - code: app/privacy/page.tsx
@@ -11,14 +11,22 @@ verified_at: 79a3f03
 
 # Bank & Bend store listing
 
-**Name** (11 / 30 characters)
+In store text and graphics, say "fishing", never "shore fishing". The owner set this rule on 2026-12-26.
+
+**Google Play feature graphic text**
+Bank & Bend: Oregon and Washington fishing spot finder
+
+**Apple App Store name** (11 / 30 characters)
 Bank & Bend
+
+**Google Play name** (30 / 30 characters)
+Bank & Bend: PNW Fishing Spots
 
 **Apple App Store subtitle** (27 / 30 characters)
 Oregon & Washington Fishing
 
-**Google Play short description** (72 / 80 characters)
-Oregon & Washington fishing spots, stocking, scores, and access details.
+**Google Play short description** (43 / 80 characters)
+Fishing spot finder for Oregon & Washington
 
 **Apple App Store promotional text** (148 / 170 characters)
 Oregon & Washington fishing spots, stocking reports, scores, and access details. Free to use, with no account required, no ads, and no subscription.
