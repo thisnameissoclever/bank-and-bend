@@ -113,7 +113,7 @@ When saving a journal entry, favorite, preference, or username, the server takes
 
 The server uses the verified Auth ID to check the migration link and remove the Auth user, the link, personal records, preferences, profile, comments, comment photos metadata, terms acceptance records, report rows filed by the account, block rows involving the account, and moderation status in one transaction. Stored comment photo objects are removed immediately after commit, with one retry on failure. A conflicting identity blocks deletion. Shared availability, scoring defaults, and the audit trail remain.
 
-Before deploying, apply the migrations in `db/` in sorted order (`scripts/migrate.mjs`), confirm the server database role has the required access, configure `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`), `OPENAI_API_KEY`, and `COMMENT_GUEST_SECRET` in server configuration only, and test deletion with synthetic accounts in an isolated database.
+Before deploying, apply the migrations in `db/` in sorted order (`scripts/migrate.mjs`), confirm the server database role has the required access, configure `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`), `OPENROUTER_API_KEY`, and `COMMENT_GUEST_SECRET` in server configuration only, and test deletion with synthetic accounts in an isolated database.
 
 ## Comments and photos
 
@@ -123,7 +123,7 @@ Uploaded JPEG, PNG, and WebP photos pass through `lib/photo-sanitize.ts`, which 
 
 In the Expo app, `mobile/src/comments-client.ts` runs `sanitizeCommentPhoto` from `@bank-and-bend/core/photo-sanitize` on the device before uploading bytes to `POST /api/comments/photos`. `mobile/src/comments-cache.ts` stores loaded comments and authorized photo data URIs in SQLite (`comments.db`) scoped by viewer (`account:<userId>` or `guest`) so comments stay readable offline; signing out, switching accounts, or deleting an account deletes cached account rows while leaving guest entries separate.
 
-Public comment text and attached photos are screened by OpenAI's `omni-moderation-latest` endpoint via `lib/comment-screening.ts` before publication ([[0021-public-comment-screening]](adr/0021-public-comment-screening.md)). If `OPENAI_API_KEY` is missing, the request fails, or any part is flagged, the comment and its photos are saved as `held` so only their author can read them pending owner review. Private comments never invoke OpenAI screening. Editing a public comment re-runs screening.
+Public comment text and attached photos are screened by OpenRouter zero-cost multimodal `:free` models (`google/gemma-4-31b-it:free` with `openrouter/free` fallback) via `lib/comment-screening.ts` before publication ([[0021-public-comment-screening]](adr/0021-public-comment-screening.md)). Non-free model IDs are rejected without issuing a request. If `OPENROUTER_API_KEY` is missing, all free routes fail, or any part is flagged, the comment and its photos are saved as `held` so only their author can read them pending owner review; a flagged response never retries on the fallback model. Private comments never invoke OpenRouter screening. Editing a public comment re-runs screening.
 
 `scripts/migrate-legacy-notes.ts` copies `personal_records.notes` into `spot_comments` idempotently without changing `personal_records`, defaulting to `--dry-run`. Non-owner drafts always migrate as `private`; owner drafts migrate as `public` only when their SHA-256 hash matches an entry in the operator-supplied `--approved-hashes-file`.
 

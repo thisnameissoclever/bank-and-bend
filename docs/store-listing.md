@@ -1,10 +1,11 @@
 ---
-title: Store listing copy
+title: Store listing copy and privacy disclosures
 type: reference
 created: 2026-12-25
 updated: 2026-12-25
 sources:
   - code: mobile/app.config.js
+  - code: app/privacy/page.tsx
 verified_at: 79a3f03
 ---
 
@@ -34,3 +35,24 @@ Current coverage area in Oregon and Washington (expanding often):
 Oregon: Portland, Beaverton, Hillsboro, Tigard, Tualatin, Lake Oswego, Oregon City, Gresham, Troutdale, Sandy, Estacada, Canby, Wilsonville, Newberg, McMinnville, Vernonia, St. Helens, Scappoose, Clatskanie, Astoria, Warrenton, Seaside, Tillamook, Pacific City, Lincoln City, Salem, Keizer, Woodburn, Silverton, Dallas, Independence, Albany, Corvallis, Lebanon, Sweet Home, Detroit, Harrisburg, Junction City, Eugene, Springfield, Cascade Locks, Hood River, and The Dalles.
 
 Washington: Vancouver, Camas, Washougal, Battle Ground, Ridgefield, La Center, Woodland, Kalama, Longview, Kelso, Castle Rock, Cathlamet, Toledo, Centralia, Chehalis, Mossyrock, Morton, Elma, Tenino, Tumwater, Olympia, Lacey, Yelm, Eatonville, Lakewood, North Bonneville, Stevenson, Bingen, and White Salmon.
+
+## Apple App Store App Privacy
+
+- **Privacy policy URL:** `https://bankandbend.com/privacy`
+- **Account deletion URL:** `https://bankandbend.com/account/delete`
+- **Tracking across apps and websites owned by other companies:** No.
+- **Third-party advertising or data sale:** None.
+- **Contact Info (Email Address, Name):** Optional; email address and profile name are collected for App Functionality when a user signs in with Google, Apple, or an email address and password through Supabase Auth and linked to the user's identity. A typed name is also collected without an account when a guest posts a public text comment.
+- **Identifiers (User ID, Device ID / Push Token):** Optional; the account ID is collected for App Functionality when signed in and linked to the user's identity. Expo push tokens are collected when notifications are enabled to deliver selected favorite notifications and silent catalog refresh wakes.
+- **User Content (Photos or Videos, Other User Content):** Optional; public and private spot comments, uploaded comment photos (with camera and GPS metadata stripped before storage), favorites, visit logs, notification settings, custom weights, and saved map preferences are collected for App Functionality. Signed-in content is linked to the user's identity, and guest text comments use a typed name. Public comments and public photos are screened through OpenRouter before publication.
+- **Location (Precise Location):** Optional; used for App Functionality when the user grants foreground location permission. The device sends coordinates and selected fishing destinations directly to the FOSSGIS routing service to estimate drive times. No GPS coordinates are stored in the Bank & Bend database. On the phone, the last position while the app is open stays in local device storage for nearby notifications.
+
+## Google Play Data Safety
+
+- **Data encrypted in transit:** Yes (HTTPS and TLS across all endpoints).
+- **Account and data deletion:** Available in-app under **Account & settings**, on the web at `https://bankandbend.com/account/delete`, and by email at `support@bankandbend.com`.
+- **Personal info (Name, Email address, User IDs):** Optional, collected for App functionality and Account management when signing in; a typed name is also collected for App functionality when a guest posts a public text comment.
+- **Photos and videos (Photos):** Optional, collected for App functionality when a signed-in user attaches a photo to a public or private comment. Camera and GPS metadata are stripped before storage, and public photos are screened through OpenRouter before publication.
+- **App activity (Other user-generated content: comments, favorites, visit logs, custom weights, and saved map preferences):** Optional, collected for App functionality.
+- **Location (Precise location):** Optional, shared ephemerally from the device with the FOSSGIS routing service for App functionality to estimate drive times when foreground location permission is granted. No GPS coordinates are stored in the Bank & Bend database. On the phone, the last position while the app is open stays in local device storage for nearby notifications.
+- **Device or other IDs (Push notification token):** Optional, collected for App functionality when notifications are enabled, including silent catalog refresh wakes in the mobile apps.

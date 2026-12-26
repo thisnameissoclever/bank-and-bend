@@ -3,6 +3,7 @@ const VERSION = '0.1.0';
 export default {
   name: 'Bank & Bend',
   slug: 'bank-and-bend',
+  ...(process.env.EXPO_OWNER ? {owner: process.env.EXPO_OWNER} : {}),
   scheme: 'com.bankandbend.app',
   version: VERSION,
   runtimeVersion: VERSION,
@@ -12,6 +13,9 @@ export default {
   extra: {
     androidMapsConfigured: Boolean(process.env.GOOGLE_MAPS_ANDROID_KEY),
     iosMapsConfigured: Boolean(process.env.GOOGLE_MAPS_IOS_KEY),
+    eas: {
+      projectId: 'aea61967-eacc-4c74-919c-b6b2211fc1f1',
+    },
   },
   ios: {
     bundleIdentifier: 'com.bankandbend.app',
