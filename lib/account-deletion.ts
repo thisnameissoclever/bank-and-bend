@@ -1,7 +1,12 @@
 import type {Database} from './database';
+import type {CommentPhotoStorage} from './comment-photo-storage';
 
-/** Delete Auth and personal rows in one PostgreSQL statement. */
-export async function deleteAccount(db:Database,authUserId:string):Promise<boolean>{
+/** Delete Auth, personal rows, comments, and comment photo metadata in one PostgreSQL transaction, then delete stored photo objects. */
+export async function deleteAccount(
+ db:Database,
+ authUserId:string,
+ photoStorage?:CommentPhotoStorage|null,
+):Promise<boolean>{
  const statements=[
  db.prepare('SELECT id FROM auth.users WHERE id=$1::uuid FOR UPDATE').bind(authUserId),
  db.prepare(`
@@ -34,11 +39,42 @@ export async function deleteAccount(db:Database,authUserId:string):Promise<boole
    DELETE FROM preferences WHERE user_id IN (SELECT user_id FROM deleted_ids) RETURNING user_id
   ), deleted_profiles AS (
    DELETE FROM account_profiles WHERE user_id IN (SELECT user_id FROM deleted_ids) RETURNING user_id
+  ), deleted_photos AS (
+   DELETE FROM comment_photos
+   WHERE uploader_user_id IN (SELECT user_id FROM deleted_ids)
+    OR comment_id IN (SELECT id FROM spot_comments WHERE author_user_id IN (SELECT user_id FROM deleted_ids))
+   RETURNING storage_key
+  ), deleted_comments AS (
+   DELETE FROM spot_comments WHERE author_user_id IN (SELECT user_id FROM deleted_ids) RETURNING id
+  ), deleted_terms AS (
+   DELETE FROM comment_terms_acceptances WHERE user_id IN (SELECT user_id FROM deleted_ids) RETURNING principal_key
+  ), deleted_blocks AS (
+   DELETE FROM comment_user_blocks
+   WHERE blocker_user_id IN (SELECT user_id FROM deleted_ids)
+    OR blocked_user_id IN (SELECT user_id FROM deleted_ids)
+   RETURNING blocked_user_id
+  ), deleted_reports AS (
+   DELETE FROM comment_reports WHERE reporter_user_id IN (SELECT user_id FROM deleted_ids) RETURNING id
+  ), deleted_moderation AS (
+   DELETE FROM moderated_accounts WHERE user_id IN (SELECT user_id FROM deleted_ids) RETURNING user_id
   )
-  SELECT EXISTS(SELECT 1 FROM deleted_auth) AS deleted
+  SELECT
+   EXISTS(SELECT 1 FROM deleted_auth) AS deleted,
+   ARRAY(SELECT storage_key FROM deleted_photos) AS photo_keys
  `).bind(authUserId)];
  const result=await db.batch(statements);
- return result[1]?.results[0]?.deleted===true;
+ const row=result[1]?.results[0];
+ const deleted=row?.deleted===true;
+ const photoKeys=Array.isArray(row?.photo_keys)?row.photo_keys.filter((key):key is string=>typeof key==='string'&&key.length>0):[];
+ if(deleted&&photoStorage&&photoKeys.length>0){
+  try{
+   await photoStorage.remove(photoKeys);
+  }catch{
+   // Retry once after DB commit so transient storage errors do not strand objects unnecessarily.
+   await photoStorage.remove(photoKeys).catch(()=>{});
+  }
+ }
+ return deleted;
 }
 
 

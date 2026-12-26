@@ -5,6 +5,7 @@ import {PGlite} from '@electric-sql/pglite';
 import {guardAccountWrite} from '../lib/database.ts';
 import type {Database,Statement,DatabaseResult} from '../lib/database.ts';
 import {accountDeletionHandler,deleteAccount} from '../lib/account-deletion.ts';
+import {createMemoryPhotoStorage} from '../lib/comment-photo-storage.ts';
 
 const owner='11111111-1111-4111-8111-111111111111';
 const other='22222222-2222-4222-8222-222222222222';
@@ -14,6 +15,7 @@ async function database(){
  const pg=new PGlite();
  await pg.exec('CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);');
  await pg.exec(readFileSync(new URL('../db/001-initial.sql',import.meta.url),'utf8'));
+ await pg.exec(readFileSync(new URL('../db/002-comments.sql',import.meta.url),'utf8'));
  class Query implements Statement {
   values:unknown[]=[];
   sql:string; constructor(sql:string){this.sql=sql;}
@@ -192,4 +194,29 @@ test('deletion rejects nonempty and failed body streams before authentication',a
   assert.equal((await handler(request)).status,400);
  }
  assert.equal(cancelled,true);assert.equal(verified,0);
+});
+
+test('deleting an account removes its comments, photo metadata, and stored photo objects',async()=>{
+ const {db,pg}=await database();
+ const storage=createMemoryPhotoStorage();
+ try{
+  await pg.query('INSERT INTO auth.users VALUES($1),($2)',[owner,other]);
+  await pg.query("INSERT INTO account_profiles VALUES($1,'Owner Angler'),($2,'Other Angler')",[owner,other]);
+  await pg.query("INSERT INTO spot_comments (id,spot_id,author_kind,author_user_id,author_name,visibility,body,moderation_status) VALUES ('cmt_owner','kress-lake','account',$1,'Owner Angler','public','Nice shore','approved'),('cmt_other','kress-lake','account',$2,'Other Angler','public','Still here','approved')",[owner,other]);
+  await storage.put('owner/pho_1.jpg',new Uint8Array([1,2,3]),'image/jpeg');
+  await storage.put('other/pho_2.jpg',new Uint8Array([4,5,6]),'image/jpeg');
+  await pg.query("INSERT INTO comment_photos (id,comment_id,uploader_user_id,storage_key,content_type,byte_length,width,height,position) VALUES ('pho_1','cmt_owner',$1,'owner/pho_1.jpg','image/jpeg',3,10,10,0),('pho_2','cmt_other',$2,'other/pho_2.jpg','image/jpeg',3,10,10,0)",[owner,other]);
+  await pg.query("INSERT INTO comment_terms_acceptances (principal_key,principal_kind,user_id,terms_version) VALUES ($1,'account',$2,'2026-12-25')",[`account:${owner}`,owner]);
+  await pg.query("INSERT INTO comment_user_blocks (blocker_key,blocker_user_id,blocked_user_id) VALUES ($1,$2,$3)",[`account:${owner}`,owner,other]);
+  await pg.query("INSERT INTO comment_reports (comment_id,reporter_key,reporter_kind,reporter_user_id,reason) VALUES ('cmt_other',$1,'account',$2,'test')",[`account:${owner}`,owner]);
+  assert.equal(await deleteAccount(db,owner,storage),true);
+  assert.equal((await pg.query("SELECT id FROM spot_comments WHERE author_user_id=$1",[owner])).rows.length,0);
+  assert.equal((await pg.query("SELECT id FROM comment_photos WHERE uploader_user_id=$1",[owner])).rows.length,0);
+  assert.equal((await pg.query("SELECT principal_key FROM comment_terms_acceptances WHERE user_id=$1",[owner])).rows.length,0);
+  assert.equal((await pg.query("SELECT blocked_user_id FROM comment_user_blocks WHERE blocker_user_id=$1 OR blocked_user_id=$1",[owner])).rows.length,0);
+  assert.equal((await pg.query("SELECT id FROM comment_reports WHERE reporter_user_id=$1",[owner])).rows.length,0);
+  assert.equal(await storage.get('owner/pho_1.jpg'),null);
+  assert.notEqual(await storage.get('other/pho_2.jpg'),null);
+  assert.equal((await pg.query("SELECT id FROM spot_comments WHERE author_user_id=$1",[other])).rows.length,1);
+ }finally{await pg.close();}
 });
