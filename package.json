@@ -8,6 +8,7 @@
   "scripts": {
     "devices": "node scripts/android-emulator.mjs",
     "test:devices": "node --test --test-concurrency=1 tests/android-emulator.test.mjs",
+    "android:release": "node scripts/android-release-build.mjs",
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build --webpack",
     "start": "next start --hostname 0.0.0.0",

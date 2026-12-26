@@ -233,12 +233,73 @@ export async function releasePhysical({ root, env = process.env, owner, log = co
   log('Physical Android device reservation released.');
 }
 
+// Anything dumpsys leaves out stays null, and null never counts as permission to take the screen.
+// Line formats observed 2026-12-26 on Android 17 (Pixel Tablet and Pixel Pro Fold phones):
+//   dumpsys power:  "  mWakefulness=Awake" (plus a numeric "mWakefulness=1" per power group) and
+//                   "lastUserActivityTime=754125711 (219634 ms ago)". The similarly named
+//                   "mLastUserActivityTime(excludingAttention)=754125711" carries no age.
+//   dumpsys trust:  'User "..." (id=0, flags=0x4c13) (current): trustState=..., deviceLocked=0, ...'
+function readPhoneState({ power, windows, trust, activities }) {
+  const wakefulness = [...power.matchAll(/\bmWakefulness=(Awake|Asleep|Dozing|Dreaming)\b/g)].map(match => match[1]);
+  // A foldable can report more than one power group, so the most recent touch wins.
+  // One line we cannot read could be the latest touch, so it makes the whole age unknown.
+  const ages = [...power.matchAll(/(?<![A-Za-z])lastUserActivityTime=(.*)/g)].map(match => {
+    const age = /^\d+ \((?:(\d+) ms ago|now)\)/.exec(match[1]);
+    return age ? Number(age[1] ?? 0) : null;
+  });
+  // deviceLocked says whether the owner's PIN or fingerprint is needed. A docked tablet on its screen
+  // saver shows a keyguard that a tap dismisses, so the keyguard only decides when trust says nothing.
+  const deviceLocked = /\(current\):.*\bdeviceLocked=([01])\b/.exec(trust)?.[1];
+  const keyguard = /\b(?:isKeyguardShowing|mDreamingLockscreen)=true\b/.test(windows) ? true
+    : /\bisKeyguardShowing=false\b/.test(windows) ? false : null;
+  return {
+    wakefulness: wakefulness.includes('Awake') ? 'Awake' : wakefulness[0] ?? null,
+    locked: deviceLocked ? deviceLocked === '1' : keyguard,
+    lastUserActivityMs: ages.length && !ages.includes(null) ? Math.min(...ages) : null,
+    topPackage: /\btopResumedActivity=ActivityRecord\{\S+ u\d+ ([A-Za-z0-9._]+)\//.exec(activities)?.[1] ?? null,
+  };
+}
+
+export function idleVerdict({ wakefulness, locked, lastUserActivityMs, topPackage, idleMinutes }) {
+  const top = `top ${topPackage || 'unknown'}`;
+  const refuse = reason => ({ usable: false, reason });
+  if (locked === true) return refuse('locked');
+  if (locked !== false) return refuse('lock state unknown');
+  if (!['Awake', 'Asleep', 'Dozing', 'Dreaming'].includes(wakefulness)) return refuse('wakefulness unknown');
+  if (wakefulness !== 'Awake') return { usable: true, reason: `${wakefulness.toLowerCase()}, ${top}` };
+  if (!Number.isFinite(lastUserActivityMs)) return refuse('activity unknown');
+  if (!(Number.isFinite(idleMinutes) && idleMinutes > 0)) return refuse('invalid idle limit');
+  if (lastUserActivityMs < idleMinutes * 60000) {
+    return refuse(`in use (${top}, last touch ${Math.floor(lastUserActivityMs / 1000)} s ago)`);
+  }
+  return { usable: true, reason: `idle ${Math.floor(lastUserActivityMs / 60000)} min, ${top}` };
+}
+
+// Read-only check to run before driving a physical phone: unlocked does not mean free.
+export function deviceIdle({ serial, env = process.env, run, log = console.log, idleMinutes = 5 }) {
+  if (typeof serial !== 'string' || !/^[A-Za-z0-9._:-]+$/.test(serial)) throw new Error('Invalid device serial.');
+  run ||= args => execFileSync('adb', ['-s', serial, 'shell', ...args], {
+    encoding: 'utf8', timeout: 10000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
+    env, maxBuffer: 16 * 1024 * 1024,
+  });
+  const state = readPhoneState({
+    power: run(['dumpsys', 'power']),
+    windows: run(['dumpsys', 'window']),
+    trust: run(['dumpsys', 'trust']),
+    activities: run(['dumpsys', 'activity', 'activities']),
+  });
+  const { usable, reason } = idleVerdict({ ...state, idleMinutes });
+  if (!usable) throw new Error(`${serial}: NOT usable: ${reason}`);
+  log(`${serial}: usable (${reason})`);
+}
+
 export async function main(args = process.argv.slice(2), root = process.cwd(), env = process.env) {
   const [command = 'status', id, ...extra] = args;
-  if (extra.length || !['hold', 'stop', 'status', 'release', 'claim-physical', 'release-physical'].includes(command) ||
-      (['hold', 'stop'].includes(command) ? !id : id !== undefined)) {
-    throw new Error('Usage: android-emulator.mjs hold <id> | stop <id> | status | release | claim-physical | release-physical');
+  if (extra.length || !['hold', 'stop', 'status', 'release', 'claim-physical', 'release-physical', 'device-idle'].includes(command) ||
+      (['hold', 'stop', 'device-idle'].includes(command) ? !id : id !== undefined)) {
+    throw new Error('Usage: android-emulator.mjs hold <id> | stop <id> | status | release | claim-physical | release-physical | device-idle <serial>');
   }
+  if (command === 'device-idle') return deviceIdle({ serial: id, env });
   if (command === 'hold') return holdEmulator({ id, root, env });
   if (command === 'claim-physical') return claimPhysical({ root, env });
   if (command === 'release-physical') return releasePhysical({ root, env });

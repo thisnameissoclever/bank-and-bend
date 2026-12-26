@@ -15,7 +15,6 @@ import {
   clearLastForegroundPosition,
   LAST_KNOWN_MAX_AGE_MS,
   readForegroundPositionWithFallback,
-  readLastForegroundPosition,
   saveLastForegroundPosition,
 } from './nearby-notifications';
 
@@ -87,15 +86,16 @@ export function useTravel(spots: Spot[], offline: boolean) {
           return;
         }
         if (AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
-        const savedPos = await readLastForegroundPosition(Storage);
-        if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen || savedPos) return;
         try {
           const point = await readForegroundPositionWithFallback({
-            getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced}),
+            // Opening the app must stay silent, so Android's location-accuracy dialog is left to an explicit request.
+            getCurrentPosition: () => Location.getCurrentPositionAsync({accuracy: Location.Accuracy.Balanced, mayShowUserSettingsDialog: false}),
             getLastKnownPosition: () => Location.getLastKnownPositionAsync({maxAge: LAST_KNOWN_MAX_AGE_MS}),
             signal: mountAbort.signal,
           });
           if (!alive || AppState.currentState !== 'active' || request.current?.generation() !== mountGen) return;
+          setSaved({origin: JSON.stringify(point), routes: {}});
+          setOrigin(point);
           await saveLastForegroundPosition(Storage, point);
         } catch {
           // Wait for the next explicit location request if a passive initial fix fails.

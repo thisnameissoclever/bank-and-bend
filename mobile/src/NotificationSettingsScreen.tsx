@@ -4,6 +4,7 @@ import {
   AppState,
   BackHandler,
   Linking,
+  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -38,6 +39,8 @@ import {
   type FavoriteNotificationSettings,
 } from './notifications-client';
 import {DEFAULT_REFRESH_MINUTES, type RefreshMode} from './refresh-policy';
+import {showToast} from './toast';
+import {firstFailedCard, leaveDecision, type SaveResults, type SettingsCard} from './unsaved-guard';
 
 const THRESHOLD_OPTIONS = [7, 8, 9, 10] as const;
 const STOCKING_DISTANCE_OPTIONS = [10, 25, 50] as const;
@@ -112,14 +115,19 @@ export async function syncDeviceExpoPushToken(
   }
 }
 
+// Runs `proceed` once any unsaved drafts have been saved or discarded.
+export type LeaveGuard = (proceed: () => void) => void;
+
 export function NotificationSettingsScreen({
   account,
   backLabel = 'Account & settings',
   onClose,
+  leaveGuardRef,
 }: {
   account: MobileAccountRuntime;
   backLabel?: string;
   onClose: () => void;
+  leaveGuardRef?: React.MutableRefObject<LeaveGuard | null>;
 }) {
   const userId = account.getFavorites().userId;
   return (
@@ -129,6 +137,7 @@ export function NotificationSettingsScreen({
       userId={userId}
       backLabel={backLabel}
       onClose={onClose}
+      leaveGuardRef={leaveGuardRef}
     />
   );
 }
@@ -138,11 +147,13 @@ function NotificationSettingsInner({
   userId,
   backLabel,
   onClose,
+  leaveGuardRef,
 }: {
   account: MobileAccountRuntime;
   userId: string | null;
   backLabel: string;
   onClose: () => void;
+  leaveGuardRef?: React.MutableRefObject<LeaveGuard | null>;
 }) {
   const [permission, setPermission] = useState<'checking' | 'granted' | 'denied' | 'settings'>('checking');
   const [permissionError, setPermissionError] = useState('');
@@ -169,7 +180,14 @@ function NotificationSettingsInner({
   const [refreshError, setRefreshError] = useState('');
   const refreshEditedRef = useRef(false);
 
-  const [saveNotice, setSaveNotice] = useState('');
+  const [promptOpen, setPromptOpen] = useState(false);
+  const [promptSaving, setPromptSaving] = useState(false);
+  const pendingLeaveRef = useRef<(() => void) | null>(null);
+  // Spans all three saves; the per-group flags drop between one save and the next.
+  const savingAllRef = useRef(false);
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const innerYRef = useRef(0);
+  const cardYRef = useRef<Record<SettingsCard, number>>({favorites: 0, nearby: 0, refresh: 0});
 
   const permissionRef = useRef<'checking' | 'granted' | 'denied' | 'settings'>('checking');
   const refreshEpochRef = useRef(0);
@@ -177,14 +195,6 @@ function NotificationSettingsInner({
   useEffect(() => {
     permissionRef.current = permission;
   }, [permission]);
-
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      onClose();
-      return true;
-    });
-    return () => subscription.remove();
-  }, [onClose]);
 
   const refreshPermissions = useCallback(async (alive: () => boolean) => {
     const epoch = ++refreshEpochRef.current;
@@ -398,7 +408,6 @@ function NotificationSettingsInner({
     nextValue: boolean,
   ) => {
     if (favLoading || favSaving || refreshSaving || nearbySaving) return;
-    setSaveNotice('');
     if (nextValue) {
       const outcome = permission === 'granted' ? 'granted' : await handleEnableNotifications();
       if (outcome !== 'granted') return;
@@ -412,7 +421,6 @@ function NotificationSettingsInner({
     nextValue: boolean,
   ) => {
     if (nearbyLoading || nearbySaving || favSaving || refreshSaving || locating) return;
-    setSaveNotice('');
     setNearbyError('');
     if (nextValue) {
       const notifOutcome = permission === 'granted' ? 'granted' : await handleEnableNotifications();
@@ -531,22 +539,97 @@ function NotificationSettingsInner({
   const anySaving = favSaving || nearbySaving || refreshSaving;
   const anyNearbyDraftOn = draftNearby.stocked || draftNearby.newSpot || draftNearby.goodSpot;
 
+  const saveDirty = async (): Promise<SettingsCard | null> => {
+    savingAllRef.current = true;
+    try {
+      const results: SaveResults = {};
+      if (favDirty) results.favorites = await handleSaveFavorites();
+      if (nearbyDirty) results.nearby = await handleSaveNearby();
+      if (refreshDirty) results.refresh = await handleSaveRefresh();
+      return firstFailedCard(results);
+    } finally {
+      savingAllRef.current = false;
+    }
+  };
+
   const handleSaveAll = async () => {
     if (!anyDirty || anySaving || locating) return;
-    setSaveNotice('');
-    let allOk = true;
-    if (favDirty) {
-      allOk = (await handleSaveFavorites()) && allOk;
+    // At the bottom the toast would land on the Save changes button that raised it.
+    if ((await saveDirty()) === null) showToast('Saved!', 'backBar');
+  };
+
+  const requestLeave: LeaveGuard = (proceed) => {
+    const decision = leaveDecision({dirty: anyDirty, busy: anySaving || locating || savingAllRef.current});
+    if (decision === 'proceed') {
+      proceed();
+    } else if (decision === 'prompt') {
+      pendingLeaveRef.current = proceed;
+      setPromptOpen(true);
     }
-    if (nearbyDirty) {
-      allOk = (await handleSaveNearby()) && allOk;
+  };
+
+  // Listeners outlive a render, so they reach the current drafts through this ref.
+  const requestLeaveRef = useRef(requestLeave);
+  useEffect(() => {
+    requestLeaveRef.current = requestLeave;
+  });
+  const guardLeave = useCallback<LeaveGuard>((proceed) => requestLeaveRef.current(proceed), []);
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      guardLeave(onClose);
+      return true;
+    });
+    return () => subscription.remove();
+  }, [guardLeave, onClose]);
+
+  useEffect(() => {
+    if (!leaveGuardRef) return;
+    leaveGuardRef.current = guardLeave;
+    return () => {
+      if (leaveGuardRef.current === guardLeave) leaveGuardRef.current = null;
+    };
+  }, [guardLeave, leaveGuardRef]);
+
+  const closePrompt = () => {
+    pendingLeaveRef.current = null;
+    setPromptOpen(false);
+  };
+
+  const keepEditing = () => {
+    if (!savingAllRef.current) closePrompt();
+  };
+
+  const discardAndLeave = () => {
+    if (savingAllRef.current) return;
+    const proceed = pendingLeaveRef.current;
+    closePrompt();
+    // Signing in keeps this screen mounted, so the discarded edits must not stay on it.
+    favEditedRef.current = false;
+    nearbyEditedRef.current = false;
+    refreshEditedRef.current = false;
+    setDraftFav(savedFav);
+    setDraftNearby(savedNearby);
+    setDraftRefreshMode(savedRefreshMode);
+    proceed?.();
+  };
+
+  const saveAndLeave = async () => {
+    if (savingAllRef.current) return;
+    setPromptSaving(true);
+    const failed = await saveDirty();
+    const proceed = pendingLeaveRef.current;
+    closePrompt();
+    setPromptSaving(false);
+    if (failed) {
+      // A reverted draft can move the card, so wait for the new layout.
+      setTimeout(() => {
+        scrollRef.current?.scrollTo({y: innerYRef.current + cardYRef.current[failed], animated: true});
+      }, 100);
+      return;
     }
-    if (refreshDirty) {
-      allOk = (await handleSaveRefresh()) && allOk;
-    }
-    if (allOk) {
-      setSaveNotice('Settings saved.');
-    }
+    showToast('Saved!');
+    proceed?.();
   };
 
   return (
@@ -554,7 +637,7 @@ function NotificationSettingsInner({
       <View style={styles.header}>
         <Pressable
           accessibilityRole="button"
-          onPress={onClose}
+          onPress={() => guardLeave(onClose)}
           style={({pressed}) => [styles.back, pressed && styles.pressed]}
         >
           <BackArrow />
@@ -562,8 +645,8 @@ function NotificationSettingsInner({
         </Pressable>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.inner}>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll}>
+        <View style={styles.inner} onLayout={(event) => { innerYRef.current = event.nativeEvent.layout.y; }}>
           <Text accessibilityRole="header" style={styles.title}>Notifications &amp; refresh</Text>
 
           <View style={styles.card}>
@@ -596,7 +679,7 @@ function NotificationSettingsInner({
           </View>
 
           {userId ? (
-            <View style={styles.card}>
+            <View style={styles.card} onLayout={(event) => { cardYRef.current.favorites = event.nativeEvent.layout.y; }}>
               <View style={styles.toggleRow}>
                 <View style={styles.rowText}>
                   <Text style={styles.sectionTitle}>Favorite spots</Text>
@@ -654,7 +737,6 @@ function NotificationSettingsInner({
                                 disabled={disabled}
                                 onPress={() => {
                                   favEditedRef.current = true;
-                                  setSaveNotice('');
                                   setDraftFav((current) => ({...current, prospectsThreshold: value}));
                                 }}
                                 style={[styles.chip, selected && styles.chipSelected]}
@@ -706,7 +788,7 @@ function NotificationSettingsInner({
               <Text style={styles.rowDesc}>Sign in to receive updates when a favorite spot changes.</Text>
               <Pressable
                 accessibilityRole="button"
-                onPress={() => { void account.accountSession.present('login'); }}
+                onPress={() => guardLeave(() => { void account.accountSession.present('login'); })}
                 style={({pressed}) => [styles.btnSecondary, pressed && styles.pressed]}
               >
                 <Text style={styles.btnSecondaryText}>Sign in</Text>
@@ -714,14 +796,14 @@ function NotificationSettingsInner({
             </View>
           )}
 
-          <View style={styles.card}>
+          <View style={styles.card} onLayout={(event) => { cardYRef.current.nearby = event.nativeEvent.layout.y; }}>
             <View style={styles.rowText}>
               <Text style={styles.sectionTitle}>Nearby notifications</Text>
-              <Text style={styles.rowDesc}>Checked on this phone using your last location seen while open.</Text>
+              <Text style={styles.rowDesc}>Checked on this device using your last location seen while open.</Text>
               {anyNearbyDraftOn && (hasPosition === false || locating) && (
                 <View style={styles.locationRow}>
                   <Text style={styles.rowDesc}>
-                    {locating ? 'Reading current location…' : 'No location saved on this phone yet.'}
+                    {locating ? 'Reading current location…' : 'No location saved on this device yet.'}
                   </Text>
                   <Pressable
                     accessibilityRole="button"
@@ -770,7 +852,6 @@ function NotificationSettingsInner({
                           disabled={disabled}
                           onPress={() => {
                             nearbyEditedRef.current = true;
-                            setSaveNotice('');
                             setDraftNearby((current) => ({...current, stockedMiles: miles}));
                           }}
                           style={[styles.chip, selected && styles.chipSelected]}
@@ -815,7 +896,6 @@ function NotificationSettingsInner({
                           disabled={disabled}
                           onPress={() => {
                             nearbyEditedRef.current = true;
-                            setSaveNotice('');
                             setDraftNearby((current) => ({...current, newSpotMiles: miles}));
                           }}
                           style={[styles.chip, selected && styles.chipSelected]}
@@ -861,7 +941,6 @@ function NotificationSettingsInner({
                             disabled={disabled}
                             onPress={() => {
                               nearbyEditedRef.current = true;
-                              setSaveNotice('');
                               setDraftNearby((current) => ({...current, goodSpotMiles: miles}));
                             }}
                             style={[styles.chip, selected && styles.chipSelected]}
@@ -887,7 +966,6 @@ function NotificationSettingsInner({
                             disabled={disabled}
                             onPress={() => {
                               nearbyEditedRef.current = true;
-                              setSaveNotice('');
                               setDraftNearby((current) => ({...current, goodSpotThreshold: value}));
                             }}
                             style={[styles.chip, selected && styles.chipSelected]}
@@ -907,7 +985,7 @@ function NotificationSettingsInner({
             {nearbyError ? <Text style={styles.error}>{nearbyError}</Text> : null}
           </View>
 
-          <View style={styles.card}>
+          <View style={styles.card} onLayout={(event) => { cardYRef.current.refresh = event.nativeEvent.layout.y; }}>
             <View style={styles.rowText}>
               <Text style={styles.sectionTitle}>Background refresh</Text>
               <Text style={styles.rowDesc}>Minimum interval for offline data and nearby checks</Text>
@@ -923,7 +1001,6 @@ function NotificationSettingsInner({
                     disabled={anySaving}
                     onPress={() => {
                       refreshEditedRef.current = true;
-                      setSaveNotice('');
                       setRefreshError('');
                       setDraftRefreshMode(choice.value);
                     }}
@@ -937,7 +1014,6 @@ function NotificationSettingsInner({
             {refreshError ? <Text style={styles.error}>{refreshError}</Text> : null}
           </View>
 
-          {saveNotice ? <Text accessibilityLiveRegion="polite" style={styles.savedNote}>{saveNotice}</Text> : null}
           <Pressable
             accessibilityRole="button"
             disabled={!anyDirty || anySaving || locating}
@@ -960,6 +1036,44 @@ function NotificationSettingsInner({
           </Pressable>
         </View>
       </ScrollView>
+
+      <Modal visible={promptOpen} transparent animationType="fade" onRequestClose={keepEditing}>
+        <View style={styles.overlay}>
+          <Pressable accessible={false} onPress={keepEditing} style={StyleSheet.absoluteFill} />
+          <View accessibilityViewIsModal style={styles.dialog}>
+            <Text accessibilityRole="header" style={styles.dialogTitle}>Save changes before leaving?</Text>
+            <View style={styles.dialogActions}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{disabled: promptSaving}}
+                disabled={promptSaving}
+                onPress={() => { void saveAndLeave(); }}
+                style={({pressed}) => [styles.dialogChoice, styles.dialogPrimary, promptSaving && styles.switchDisabled, pressed && styles.pressed]}
+              >
+                <Text style={styles.dialogPrimaryText}>{promptSaving ? 'Saving…' : 'Save changes'}</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{disabled: promptSaving}}
+                disabled={promptSaving}
+                onPress={discardAndLeave}
+                style={({pressed}) => [styles.dialogChoice, promptSaving && styles.switchDisabled, pressed && styles.pressed]}
+              >
+                <Text style={styles.dialogChoiceText}>Discard</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{disabled: promptSaving}}
+                disabled={promptSaving}
+                onPress={keepEditing}
+                style={({pressed}) => [styles.dialogKeep, promptSaving && styles.switchDisabled, pressed && styles.pressed]}
+              >
+                <Text style={styles.dialogChoiceText}>Keep editing</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -1064,7 +1178,35 @@ const styles = StyleSheet.create({
   btnPrimaryText: {color: '#142c20', fontSize: 15, fontWeight: '700'},
   btnPrimaryDisabledText: {color: '#6e8778', fontSize: 14, fontWeight: '600'},
   btnSavingText: {color: '#c6d8ce'},
-  savedNote: {color: '#bfe8bb', fontSize: 13},
   error: {color: '#f6b6ae', fontSize: 13},
   pressed: {opacity: 0.82},
+  overlay: {flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16, backgroundColor: 'rgba(5,13,9,0.86)'},
+  dialog: {
+    width: '100%',
+    maxWidth: 380,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#466953',
+    backgroundColor: '#172720',
+    paddingTop: 20,
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+    gap: 12,
+  },
+  dialogTitle: {color: '#eef5f0', fontSize: 19, lineHeight: 24, fontWeight: '700'},
+  dialogActions: {gap: 8, marginTop: 4},
+  dialogChoice: {
+    minHeight: 46,
+    borderRadius: 9,
+    borderWidth: 1,
+    borderColor: '#466953',
+    backgroundColor: '#121e19',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
+  dialogPrimary: {backgroundColor: '#e7efb7', borderColor: '#e7efb7'},
+  dialogPrimaryText: {color: '#142c20', fontSize: 14, fontWeight: '700'},
+  dialogChoiceText: {color: '#d9edc3', fontSize: 14, fontWeight: '600'},
+  dialogKeep: {minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12},
 });

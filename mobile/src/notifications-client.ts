@@ -313,7 +313,7 @@ export function createMobileNotificationsClient(options: MobileNotificationsClie
       timeoutMs,
     );
     if (!response.ok) {
-      throw new NotificationsClientError('request-failed', 'Could not register this phone for notifications.');
+      throw new NotificationsClientError('request-failed', 'Could not register this device for notifications.');
     }
   }
 

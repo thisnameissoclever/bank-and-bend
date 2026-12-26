@@ -205,3 +205,82 @@ test('refresh rejects malformed, mismatched, and tampered weak tags without savi
   }
  }
 });
+
+// `unreachable` is what puts the Offline label on screen, so it has to mean "could not talk to the server" and nothing else.
+// Expo's fetch rejects with a plain Error subclass, which is why these stubs do not throw TypeError.
+test('marks a rejected list request unreachable and keeps the thrown error', async () => {
+ const failure = new Error('fetch failed: test');
+ const cache = await createCatalogCache({seed, hash: sha256, save: async () => {}, fetch: async () => {throw failure;}});
+ await cache.refresh();
+ assert.equal(cache.status, 'refresh-error'); assert.equal(cache.unreachable, true); assert.equal(cache.lastError, failure);
+});
+
+test('marks a rejected part request unreachable', async () => {
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'new'}]});
+ const failure = new Error('fetch failed: test');
+ const cache = await createCatalogCache({seed, hash: sha256, save: async () => {}, fetch: async url => {
+  if (String(url).endsWith('/list')) return reply(updated.list.body, updated.list.tag);
+  throw failure;
+ }});
+ await cache.refresh();
+ assert.equal(cache.status, 'refresh-error'); assert.equal(cache.unreachable, true); assert.equal(cache.lastError, failure);
+});
+
+test('marks a rejected list or part body read unreachable', async () => {
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'new'}]});
+ for (const target of ['list', 'part']) {
+  const failure = new Error('fetch failed: test');
+  const broken = (tag: string) => ({status: 200, headers: new Headers({etag: `"${tag}"`}), text: async (): Promise<string> => {throw failure;}}) as Response;
+  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {}, fetch: async url => {
+   const path = String(url).split('/').at(-1)!;
+   if (path === 'list') return target === 'list' ? broken(updated.list.tag) : reply(updated.list.body, updated.list.tag);
+   return broken(updated.shards[Number(path)].tag);
+  }});
+  await cache.refresh();
+  assert.equal(cache.status, 'refresh-error', target); assert.equal(cache.unreachable, true, target); assert.equal(cache.lastError, failure, target);
+ }
+});
+
+test('marks a timed out request unreachable', async () => {
+ const cache = await createCatalogCache({seed, hash: sha256, timeoutMs: 20, save: async () => {}, fetch: async () => new Promise<Response>(() => {})});
+ await cache.refresh();
+ assert.equal(cache.status, 'refresh-error'); assert.equal(cache.unreachable, true); assert.match(String(cache.lastError), /Catalog refresh timed out/);
+});
+
+test('marks a timeout that expires while waiting for storage unreachable', async () => {
+ let release!: () => void;
+ const blocked = new Promise<void>(resolve => {release = resolve;});
+ let checks = 0;
+ const cache = await createCatalogCache({seed, hash: sha256, timeoutMs: 20, save: async () => {}, checkStorage: async () => {if (++checks === 1) await blocked;}, fetch: async () => new Response(null, {status: 304})});
+ const reconciling = cache.reconcile();
+ const refreshing = cache.refresh();
+ setTimeout(release, 60);
+ await Promise.all([reconciling, refreshing]);
+ assert.equal(cache.status, 'refresh-error'); assert.equal(cache.unreachable, true); assert.match(String(cache.lastError), /Catalog refresh timed out/);
+});
+
+test('does not mark a server or validation failure unreachable', async () => {
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'new'}]});
+ const older = createCatalogFiles({...input, availabilityRevision: -1});
+ const cases: [string, typeof fetch][] = [
+  ['list status 500', async () => new Response(null, {status: 500})],
+  ['list tag mismatch', async () => reply(changed.list.body, seed.list.tag)],
+  ['part status 500', async url => String(url).endsWith('/list') ? reply(updated.list.body, updated.list.tag) : new Response(null, {status: 500})],
+  ['regressed availability', async () => reply(older.list.body, older.list.tag)],
+ ];
+ for (const [name, fetcher] of cases) {
+  const cache = await createCatalogCache({seed, hash: sha256, save: async () => {}, fetch: fetcher});
+  await cache.refresh();
+  assert.equal(cache.status, 'refresh-error', name); assert.equal(cache.unreachable, false, name);
+ }
+});
+
+test('clears unreachable after a later successful refresh', async () => {
+ let requests = 0;
+ const cache = await createCatalogCache({seed, hash: sha256, save: async () => {}, fetch: async () => {
+  if (++requests === 1) throw new Error('fetch failed: test');
+  return new Response(null, {status: 304});
+ }});
+ await cache.refresh(); assert.equal(cache.unreachable, true);
+ await cache.refresh(); assert.equal(cache.status, 'unchanged'); assert.equal(cache.unreachable, false);
+});
