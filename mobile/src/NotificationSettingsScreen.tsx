@@ -39,7 +39,7 @@ import {
   type FavoriteNotificationSettings,
 } from './notifications-client';
 import {DEFAULT_REFRESH_MINUTES, type RefreshMode} from './refresh-policy';
-import {showToast} from './toast';
+import {showToast, TOAST_IN_BACK_BAR} from './toast';
 import {firstFailedCard, leaveDecision, type SaveResults, type SettingsCard} from './unsaved-guard';
 
 const THRESHOLD_OPTIONS = [7, 8, 9, 10] as const;
@@ -554,7 +554,7 @@ function NotificationSettingsInner({
 
   const handleSaveAll = async () => {
     if (!anyDirty || anySaving || locating) return;
-    if ((await saveDirty()) === null) showToast('Saved!');
+    if ((await saveDirty()) === null) showToast('Saved!', TOAST_IN_BACK_BAR);
   };
 
   const requestLeave: LeaveGuard = (proceed) => {
@@ -627,6 +627,7 @@ function NotificationSettingsInner({
       }, 100);
       return;
     }
+    // Leaving lands on a screen without this back bar.
     showToast('Saved!');
     proceed?.();
   };
