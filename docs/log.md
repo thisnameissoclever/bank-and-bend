@@ -309,3 +309,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: physical Android device checks
 
 - `scripts/android-emulator.mjs` adds `claim-physical` and `release-physical`, and [[0019-shared-android-emulator]](adr/0019-shared-android-emulator.md) documents them. [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) and `AGENTS.md` require agents to test release builds on attached, unlocked Android devices before handoff. [[lessons-learned]](lessons-learned.md) records the handoff that skipped it.
+
+## 2026-12-25: favorites stored as JSON strings
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) warns against casting a bound parameter straight to `jsonb` and lists `lib/favorite-store.ts` and `lib/preference-storage.ts` as sources. [[lessons-learned]](lessons-learned.md) records the favorite that was saved as a string. `db/004-repair-string-favorites.sql` converts the affected records back to booleans.
