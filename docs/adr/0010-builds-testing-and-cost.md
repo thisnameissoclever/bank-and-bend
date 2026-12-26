@@ -3,7 +3,7 @@ title: iPhone builds run on hosted machines, in batches
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-25
+updated: 2026-12-26
 verified_at: 705a357
 ---
 
@@ -15,7 +15,7 @@ No Mac is available to this project, so iPhone builds and iPhone simulators run 
 
 - **Expo's build service.** On 2026-12-22 an iPhone build cost USD 2 on a medium machine and USD 4 on a large one, and an Android build USD 1 or 2, drawn from the monthly credit in the owner's paid plan. It manages signing and sends builds to TestFlight.
 - **GitHub's Mac runner.** Standard GitHub-hosted runners are free for public repositories, and this repository is public. A build there takes more setup, including signing credentials stored as repository secrets. Use it when the Expo credit runs out or proves more expensive.
-- **Android.** Android builds and the Android emulator run on the local Windows machine at no cost.
+- **Android.** Android builds and the Android emulator run on the local Windows machine at no cost. `npm run android:release` builds the upload-signed Play bundle and a matching APK into `.local-build/`, taking its turn in the shared build queue. It reads the signing settings from the main checkout as [[0022-credential-storage]](0022-credential-storage.md) describes and needs `mobile/android` to exist already.
 - **iPhone checks.** Agents check iPhone screens on Expo's cloud simulators, which are billed by session.
 - **Test devices.** The owner's Android phone, Android tablet, and iPhone are the acceptance devices. Agents test each release build on the Android ones that are attached and unlocked before handing it to the owner, following the [physical device steps](0019-shared-android-emulator.md#physical-android-devices). The owner expects this and, on 2026-12-25, questioned a release handoff that had skipped it. Installing on the iPhone needs a signed build from one of the hosted routes above. Layouts account for phones, foldables, and tablets.
 - **Accounts.** The owner has an Apple Developer membership and a Google Play developer account that is exempt from the closed-test requirement for new personal accounts.
