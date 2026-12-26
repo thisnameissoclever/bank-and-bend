@@ -285,3 +285,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-25: mobile comments and photos
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[0005-comments]](adr/0005-comments.md) cover `X-Guest-Token` header issuance for native guest comments, on-device photo metadata stripping before upload, and viewer-scoped SQLite offline comment caching cleared on sign-out or account switch.
+
+## 2026-12-25: administrator panel
+
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[0009-administrator-and-admin-panel]](adr/0009-administrator-and-admin-panel.md) document `/admin`, `/api/admin/*`, administrator photo access scoped to public comments only, and blocking enforcement.
