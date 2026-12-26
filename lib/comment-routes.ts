@@ -32,6 +32,7 @@ export type CommentRouteDeps = {
   getScreener: () => CommentScreener;
   spotIds: ReadonlySet<string>;
   guestSecret?: string;
+  adminUserId?: string;
 };
 
 function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
@@ -374,7 +375,7 @@ export function createCommentRoutes(deps: CommentRouteDeps) {
         const viewer: CommentViewer = identity
           ? await resolveCommentViewer(deps.getDatabase(), identity, null)
           : {kind: 'guest', guestId: readVerifiedGuestId(req, deps.guestSecret)};
-        const result = await readAuthorizedCommentPhoto(deps.getDatabase(), storage, viewer, photoId);
+        const result = await readAuthorizedCommentPhoto(deps.getDatabase(), storage, viewer, photoId, deps.adminUserId);
         if (!result.ok) return failureResponse(result);
         return new Response(Buffer.from(result.bytes), {
           status: 200,

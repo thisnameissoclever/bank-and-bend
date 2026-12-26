@@ -1,5 +1,6 @@
 import {randomBytes} from 'node:crypto';
 import type {AccountDatabase, AccountIdentity, Database} from './database.ts';
+import {canEditAvailability} from './availability.ts';
 import {canEditComment, canReadComment, canReadCommentPhoto, canRemoveComment, normalizeCommentDraft, type CommentAccess, type CommentPrincipal} from './comment-policy.ts';
 import type {CommentPhotoStorage} from './comment-photo-storage.ts';
 import type {CommentScreener, ScreeningPhoto} from './comment-screening.ts';
@@ -753,6 +754,7 @@ export async function readAuthorizedCommentPhoto(
   photoStorage: CommentPhotoStorage,
   viewer: CommentViewer,
   photoId: string,
+  adminUserId?: string | null,
 ): Promise<{ok: true; bytes: Uint8Array; contentType: CommentPhotoContentType} | StoreFailure> {
   const row = await db.prepare(`
     SELECT p.id, p.comment_id, p.uploader_user_id, p.storage_key, p.content_type,
@@ -790,13 +792,18 @@ export async function readAuthorizedCommentPhoto(
       author_user_id: row.author_user_id,
       author_guest_id: row.author_guest_id,
     });
+    // Allow the site administrator to inspect photos on public comments during moderation, never private comments.
+    const isAdminReadingPublic =
+      row.visibility === 'public' &&
+      viewer.kind === 'account' &&
+      canEditAvailability(viewer.identity.storageId, adminUserId);
     if (!canReadCommentPhoto(access, principal)) {
       return {ok: false, status: 404, code: 'not-found', error: 'Photo not found.'};
     }
-    if (row.moderation_status === 'held' && !canEditComment(access, principal)) {
+    if (row.moderation_status === 'held' && !canEditComment(access, principal) && !isAdminReadingPublic) {
       return {ok: false, status: 404, code: 'not-found', error: 'Photo not found.'};
     }
-    if (row.author_kind === 'account' && row.author_user_id && !canEditComment(access, principal)) {
+    if (row.author_kind === 'account' && row.author_user_id && !canEditComment(access, principal) && !isAdminReadingPublic) {
       const blocked = await blockedAuthorIdsFor(db, viewer);
       if (blocked.has(row.author_user_id)) {
         return {ok: false, status: 404, code: 'not-found', error: 'Photo not found.'};
