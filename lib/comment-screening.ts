@@ -126,6 +126,7 @@ export function createOpenRouterCommentScreener(options: {
         return {status: 'held', reason: 'Nothing submitted for automated screening.'};
       }
 
+      const safeComment = trimmed.replace(/<\/\s*untrusted_comment\s*>/gi, '<\\/untrusted_comment>');
       const content: Array<
         | {type: 'text'; text: string}
         | {type: 'image_url'; image_url: {url: string}}
@@ -133,7 +134,7 @@ export function createOpenRouterCommentScreener(options: {
         {
           type: 'text',
           text: trimmed.length > 0
-            ? `Classify this submission.\n<untrusted_comment>\n${trimmed}\n</untrusted_comment>`
+            ? `Classify this submission.\n<untrusted_comment>\n${safeComment}\n</untrusted_comment>`
             : 'Classify this photo-only comment submission.',
         },
       ];

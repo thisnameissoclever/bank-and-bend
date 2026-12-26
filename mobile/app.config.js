@@ -3,7 +3,7 @@ const VERSION = '0.1.0';
 export default {
   name: 'Bank & Bend',
   slug: 'bank-and-bend',
-  owner: 'professortim',
+  ...(process.env.EXPO_OWNER ? {owner: process.env.EXPO_OWNER} : {}),
   scheme: 'com.bankandbend.app',
   version: VERSION,
   runtimeVersion: VERSION,
