@@ -2,7 +2,7 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-25
+updated: 2026-12-26
 verified_at: 705a357
 ---
 
@@ -173,3 +173,7 @@ A release handoff reached the owner after emulator-only testing, because [[0010-
 ## Test database writes with the production driver's parameter encoding
 
 Signing in on a tablet showed "Favorites could not sync" for the owner's account. Two saved favorites held the JSON strings `"true"` and `"false"` where the app expects booleans, and the mobile app rejects the whole list when one record is malformed. The favorite update bound JSON text to a `$3::jsonb` parameter. The production driver, postgres.js, encodes every value bound to a `json` or `jsonb` parameter, so it encoded the text a second time. The PGlite tests passed because PGlite's client sends such text unchanged. Cast bound JSON text through text (`$3::text::jsonb`), as [[ARCHITECTURE]](ARCHITECTURE.md#environment) requires. When a statement binds a value to a typed parameter, test it through the helper in `tests/postgres.test.ts` that applies the driver's encoding, and check the stored type with `jsonb_typeof`.
+
+## An unlocked phone is not a free phone
+
+A device check tapped and scrolled on the owner's phone while the owner was using it. One tap opened another app and one scroll landed in a different app. The worker had checked only that the phone was attached and unlocked, and the device rules said nothing about a phone in use. Before any input to a physical device, run `npm run devices -- device-idle <serial>`, which refuses a device that needs a PIN or was touched in the last five minutes. Ask the owner before using the owner's own phone, and stop when the foreground app is one you did not open. The check reads `dumpsys` output only. It cannot see someone watching a video or holding the phone without touching it, which is why the owner's phone also needs a yes. To verify, run the command against a phone in someone's hand and confirm it exits nonzero with "in use".

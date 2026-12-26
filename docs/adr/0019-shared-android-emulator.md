@@ -3,7 +3,7 @@ title: Share Android emulator and device reservations with STFUAI
 type: reference
 status: accepted
 created: 2026-12-23
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - code: scripts/android-emulator.mjs
   - code: tests/android-emulator.test.mjs
@@ -29,14 +29,15 @@ An early stop request keeps the queue slot until the emulator is off or the 22-m
 
 ## Physical Android devices
 
-> ⚠️ Leave a locked phone alone. Never uninstall an app from a physical device without asking the owner, because that erases the app's data on it. Never pass `shutdown: true` when closing a physical device in T3 Code's Device panel.
+> ⚠️ Leave a locked phone alone. Never uninstall an app from a physical device without asking the owner, because that erases the app's data on it. Never pass `shutdown: true` when closing a physical device in T3 Code's Device panel. Never drive a device someone is using: an unlocked screen is not an idle one. Ask the owner before using the owner's own phone, even when the check below passes.
 
 The registry tracks every attached Android device as one resource, `physical-device`.
 
 1. Run `npm run devices` and `adb devices -l`. If another session holds `physical-device`, coordinate with it first.
 2. Run `npm run devices -- claim-physical` from the active worktree. The reservation lasts up to two hours, the registry's limit for one command. Run the command again to renew it during a longer check.
-3. Open each attached, unlocked device in turn with `device_open`. Exercise the build with the bound `agent-device` command and `device_screenshot`. Close the device with `device_close`.
-4. Run `npm run devices -- release-physical` from the same session and worktree. Confirm with `npm run devices` that `physical-device` is unclaimed.
+3. For each attached device, run `npm run devices -- device-idle <serial>`. It only reads the device. It exits nonzero when the device needs a PIN or fingerprint, was touched in the last five minutes, or reports a state the command cannot read. Skip a refused device and name it in the handoff.
+4. Open each device that passed with `device_open`. Exercise the build with the bound `agent-device` command and `device_screenshot`. Run `device-idle` again after any pause, and stop at the first sign that someone picked the device up: an app you did not open, a screen that changed between your steps, or a refusal from the check. Close the device with `device_close`.
+5. Run `npm run devices -- release-physical` from the same session and worktree. Confirm with `npm run devices` that `physical-device` is unclaimed.
 
 ## Verify interoperability
 

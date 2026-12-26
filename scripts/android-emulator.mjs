@@ -234,28 +234,37 @@ export async function releasePhysical({ root, env = process.env, owner, log = co
 }
 
 // Anything dumpsys leaves out stays null, and null never counts as permission to take the screen.
-function readPhoneState({ power, windows, activities }) {
+// Line formats observed 2026-12-26 on Android 17 (Pixel Tablet and Pixel Pro Fold phones):
+//   dumpsys power:  "  mWakefulness=Awake" (plus a numeric "mWakefulness=1" per power group) and
+//                   "lastUserActivityTime=754125711 (219634 ms ago)". The similarly named
+//                   "mLastUserActivityTime(excludingAttention)=754125711" carries no age.
+//   dumpsys trust:  'User "..." (id=0, flags=0x4c13) (current): trustState=..., deviceLocked=0, ...'
+function readPhoneState({ power, windows, trust, activities }) {
   const wakefulness = [...power.matchAll(/\bmWakefulness=(Awake|Asleep|Dozing|Dreaming)\b/g)].map(match => match[1]);
   // A foldable can report more than one power group, so the most recent touch wins.
   // One line we cannot read could be the latest touch, so it makes the whole age unknown.
-  const ages = [...power.matchAll(/\bmLastUserActivityTime=(.*)/g)].map(match => {
+  const ages = [...power.matchAll(/(?<![A-Za-z])lastUserActivityTime=(.*)/g)].map(match => {
     const age = /^\d+ \((?:(\d+) ms ago|now)\)/.exec(match[1]);
     return age ? Number(age[1] ?? 0) : null;
   });
-  const locked = /\b(?:isKeyguardShowing|mDreamingLockscreen)=true\b/.test(windows);
+  // deviceLocked says whether the owner's PIN or fingerprint is needed. A docked tablet on its screen
+  // saver shows a keyguard that a tap dismisses, so the keyguard only decides when trust says nothing.
+  const deviceLocked = /\(current\):.*\bdeviceLocked=([01])\b/.exec(trust)?.[1];
+  const keyguard = /\b(?:isKeyguardShowing|mDreamingLockscreen)=true\b/.test(windows) ? true
+    : /\bisKeyguardShowing=false\b/.test(windows) ? false : null;
   return {
     wakefulness: wakefulness.includes('Awake') ? 'Awake' : wakefulness[0] ?? null,
-    keyguardShowing: locked ? true : /\bisKeyguardShowing=false\b/.test(windows) ? false : null,
+    locked: deviceLocked ? deviceLocked === '1' : keyguard,
     lastUserActivityMs: ages.length && !ages.includes(null) ? Math.min(...ages) : null,
     topPackage: /\btopResumedActivity=ActivityRecord\{\S+ u\d+ ([A-Za-z0-9._]+)\//.exec(activities)?.[1] ?? null,
   };
 }
 
-export function idleVerdict({ wakefulness, keyguardShowing, lastUserActivityMs, topPackage, idleMinutes }) {
+export function idleVerdict({ wakefulness, locked, lastUserActivityMs, topPackage, idleMinutes }) {
   const top = `top ${topPackage || 'unknown'}`;
   const refuse = reason => ({ usable: false, reason });
-  if (keyguardShowing === true) return refuse('locked');
-  if (keyguardShowing !== false) return refuse('lock state unknown');
+  if (locked === true) return refuse('locked');
+  if (locked !== false) return refuse('lock state unknown');
   if (!['Awake', 'Asleep', 'Dozing', 'Dreaming'].includes(wakefulness)) return refuse('wakefulness unknown');
   if (wakefulness !== 'Awake') return { usable: true, reason: `${wakefulness.toLowerCase()}, ${top}` };
   if (!Number.isFinite(lastUserActivityMs)) return refuse('activity unknown');
@@ -276,6 +285,7 @@ export function deviceIdle({ serial, env = process.env, run, now = Date.now, log
   const state = readPhoneState({
     power: run(['dumpsys', 'power']),
     windows: run(['dumpsys', 'window']),
+    trust: run(['dumpsys', 'trust']),
     activities: run(['dumpsys', 'activity', 'activities']),
   });
   const { usable, reason } = idleVerdict({ ...state, idleMinutes });

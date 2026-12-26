@@ -402,18 +402,22 @@ test('physical-device reservation interoperates with the actual STFUAI ownership
 
 const idleMs = 12 * 60000;
 
-function fakePhone({ wakefulness = 'Awake', locked = false, activityMs = idleMs, extraPower = [], calls = [] } = {}) {
+function fakePhone({ wakefulness = 'Awake', locked = false, deviceLocked = locked, activityMs = idleMs, extraPower = [], calls = [] } = {}) {
   const power = [
     'POWER MANAGER (dumpsys power)',
     ...(wakefulness === null ? [] : [`  mWakefulness=${wakefulness}`]),
     '  mWakefulnessChanging=false',
-    ...(activityMs === null ? [] : [`  mLastUserActivityTime=123456 (${activityMs} ms ago)`]),
-    '  mLastUserActivityTimeNoChangeLights=1000 (99999999 ms ago)',
+    ' mLastUserActivityTime(excludingAttention)=123456',
+    'mWakefulness=1',
+    ...(activityMs === null ? [] : [`lastUserActivityTime=123456 (${activityMs} ms ago)`]),
+    'lastUserActivityTimeNoChangeLights=1000 (99999999 ms ago)',
     ...extraPower,
   ].join('\n');
   const output = {
     'dumpsys power': power,
     'dumpsys window': `  KeyguardServiceDelegate\n${locked === null ? '' : `    isKeyguardShowing=${locked}\n`}`,
+    'dumpsys trust': deviceLocked === null ? 'Trust manager state:\n'
+      : ` User "someone" (id=0, flags=0x4c13) (current): trustState=UNTRUSTED, trustManaged=1, deviceLocked=${deviceLocked ? 1 : 0}, isActiveUnlockRunning=0\n`,
     'dumpsys activity activities': '  topResumedActivity=ActivityRecord{1a2b3c u0 com.example/.Main t12}\n',
   };
   return args => {
@@ -428,11 +432,11 @@ test('a locked phone is refused even when it has been idle', () => {
   assert.throws(() => checkPhone({ locked: true }), { message: 'adb-xyz: NOT usable: locked' });
 });
 
-test('a recently touched phone is refused after only the three reads', () => {
+test('a recently touched phone is refused after only the four reads', () => {
   const calls = [];
   assert.throws(() => checkPhone({ activityMs: 8000, calls }),
     { message: 'adb-xyz: NOT usable: in use (top com.example, last touch 8 s ago)' });
-  assert.deepEqual(calls, ['dumpsys power', 'dumpsys window', 'dumpsys activity activities']);
+  assert.deepEqual(calls, ['dumpsys power', 'dumpsys window', 'dumpsys trust', 'dumpsys activity activities']);
 });
 
 test('an awake phone idle past the limit is usable', () => {
@@ -452,11 +456,12 @@ test('an awake phone without an activity line is refused as unknown', () => {
 });
 
 test('a missing lock state or wakefulness never counts as free', () => {
-  const state = { wakefulness: 'Awake', keyguardShowing: false, lastUserActivityMs: idleMs, topPackage: null, idleMinutes: 5 };
+  const state = { wakefulness: 'Awake', locked: false, lastUserActivityMs: idleMs, topPackage: null, idleMinutes: 5 };
   assert.equal(idleVerdict(state).usable, true);
-  assert.deepEqual(idleVerdict({ ...state, keyguardShowing: null }), { usable: false, reason: 'lock state unknown' });
+  assert.deepEqual(idleVerdict({ ...state, locked: null }), { usable: false, reason: 'lock state unknown' });
   assert.deepEqual(idleVerdict({ ...state, wakefulness: null }), { usable: false, reason: 'wakefulness unknown' });
   assert.throws(() => checkPhone({ locked: null }), { message: 'adb-xyz: NOT usable: lock state unknown' });
+  assert.throws(() => checkPhone({ locked: true, deviceLocked: null }), { message: 'adb-xyz: NOT usable: locked' });
   assert.throws(() => checkPhone({ wakefulness: null }), { message: 'adb-xyz: NOT usable: wakefulness unknown' });
   for (const idleMinutes of [null, NaN, 0]) {
     assert.equal(idleVerdict({ ...state, lastUserActivityMs: 8000, idleMinutes }).usable, false);
@@ -464,9 +469,15 @@ test('a missing lock state or wakefulness never counts as free', () => {
 });
 
 test('every activity line must be readable, and a touch reported as now counts', () => {
-  assert.throws(() => checkPhone({ extraPower: ['  mLastUserActivityTime=123456 (now)'] }), /last touch 0 s ago/);
-  assert.throws(() => checkPhone({ extraPower: ['  mLastUserActivityTime=123456'] }), /activity unknown/);
-  assert.throws(() => checkPhone({ extraPower: ['  mLastUserActivityTime=123456 (9000 ms ago)'] }), /last touch 9 s ago/);
+  assert.throws(() => checkPhone({ extraPower: ['lastUserActivityTime=123456 (now)'] }), /last touch 0 s ago/);
+  assert.throws(() => checkPhone({ extraPower: ['lastUserActivityTime=123456'] }), /activity unknown/);
+  assert.throws(() => checkPhone({ extraPower: ['lastUserActivityTime=123456 (9000 ms ago)'] }), /last touch 9 s ago/);
+});
+
+test('a docked tablet on its screen saver is usable when no PIN is needed', () => {
+  const lines = [];
+  checkPhone({ wakefulness: 'Dreaming', locked: true, deviceLocked: false }, lines);
+  assert.deepEqual(lines, ['adb-xyz: usable (dreaming, top com.example)']);
 });
 
 test('an unsafe serial is refused before any command runs', () => {
