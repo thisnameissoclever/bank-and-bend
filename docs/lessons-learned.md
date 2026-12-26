@@ -8,6 +8,10 @@ verified_at: 705a357
 
 # Lessons learned
 
+## Include SDK data in Google Play disclosures
+
+The first Data safety draft covered the app's own features but missed automatic reports from Google Maps. Check each SDK's disclosure against the features the app uses. In the expanded Play preview, verify the collection and sharing purposes against the [store listing](store-listing.md#google-play-data-safety). An optional push token and an automatic Maps identifier fall under the same device ID question.
+
 ## Check the controls on the built account page
 
 The account sliders inherited the default-weights editor’s row spacing and stretched across the number fields. The standalone design did not load those rules. Give each editor its own row class. On the built page, check the gap between each slider and its number field, then compare each visible button label’s center with the center of its button. Include the saving, saved, and retry states. A hidden label that reserves width can move the visible label if the two occupy different grid rows.
