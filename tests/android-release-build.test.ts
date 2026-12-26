@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-// @ts-expect-error The build script is plain JavaScript without type declarations.
-import {buildEnvironment, parseEnvFile} from '../scripts/android-release-build.mjs';
+import {buildEnvironment, parseEnvFile, sha256Fingerprint} from '../scripts/android-release-build.mjs';
 
 const complete = {
   EXPO_PUBLIC_SUPABASE_URL: 'u', EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'k', GOOGLE_MAPS_ANDROID_KEY: 'm',
@@ -18,10 +17,19 @@ test('the build environment takes settings from the file, prefers the shell, and
   assert.equal(env.ANDROID_UPLOAD_KEY_ALIAS, 'a');
   assert.equal(env.ANDROID_UPLOAD_KEYSTORE_FILE, 'K');
   assert.equal(env.NODE_ENV, 'production');
+  assert.equal(env.EXPO_PUBLIC_STORE_BUILD, 'true');
   assert.equal(env.PATH, 'p');
 });
 
 test('a missing setting stops the build and names only the setting', () => {
   const {ANDROID_UPLOAD_KEY_PASSWORD: _omitted, ...partial} = complete;
   assert.throws(() => buildEnvironment({base: {}, fileValues: partial, keystoreFile: 'K'}), /Missing build settings: ANDROID_UPLOAD_KEY_PASSWORD$/);
+});
+
+test('certificate fingerprints from apksigner and keytool compare equal', () => {
+  const hex = 'ab'.repeat(32);
+  const colons = hex.toUpperCase().match(/../g)!.join(':');
+  assert.equal(sha256Fingerprint(`Signer #1 certificate SHA-256 digest: ${hex}\n`), hex);
+  assert.equal(sha256Fingerprint(`Certificate fingerprints:\n\t SHA1: 00:11\n\t SHA256: ${colons}\n`), hex);
+  assert.equal(sha256Fingerprint('no certificate here'), null);
 });

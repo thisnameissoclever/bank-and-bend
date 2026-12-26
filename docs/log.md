@@ -321,3 +321,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-26: mobile unsaved settings prompt, Saved toast, and position at launch
 
 - Leaving Notifications & refresh with unsaved changes now asks whether to save, discard, or keep editing. The decision logic is in `mobile/src/unsaved-guard.ts`. A toast from `mobile/src/toast.tsx` replaces the inline saved note. With location already allowed, `mobile/src/use-travel.ts` reads the current position when the app opens.
+- [[0023-mobile-position-at-launch-and-unsaved-settings]](adr/0023-mobile-position-at-launch-and-unsaved-settings.md) records the owner's two decisions. [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md) now names `npm run android:release`.

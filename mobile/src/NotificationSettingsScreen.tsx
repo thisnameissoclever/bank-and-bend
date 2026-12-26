@@ -603,6 +603,13 @@ function NotificationSettingsInner({
     if (savingAllRef.current) return;
     const proceed = pendingLeaveRef.current;
     closePrompt();
+    // Signing in keeps this screen mounted, so the discarded edits must not stay on it.
+    favEditedRef.current = false;
+    nearbyEditedRef.current = false;
+    refreshEditedRef.current = false;
+    setDraftFav(savedFav);
+    setDraftNearby(savedNearby);
+    setDraftRefreshMode(savedRefreshMode);
     proceed?.();
   };
 
