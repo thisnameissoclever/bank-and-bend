@@ -35,7 +35,7 @@ The registry tracks every attached Android device as one resource, `physical-dev
 
 1. Run `npm run devices` and `adb devices -l`. If another session holds `physical-device`, coordinate with it first.
 2. Run `npm run devices -- claim-physical` from the active worktree. The reservation lasts up to two hours, the registry's limit for one command. Run the command again to renew it during a longer check.
-3. Open an attached, unlocked device with `device_open`. Exercise the build with the bound `agent-device` command and `device_screenshot`. Close the device with `device_close`.
+3. Open each attached, unlocked device in turn with `device_open`. Exercise the build with the bound `agent-device` command and `device_screenshot`. Close the device with `device_close`.
 4. Run `npm run devices -- release-physical` from the same session and worktree. Confirm with `npm run devices` that `physical-device` is unclaimed.
 
 ## Verify interoperability
