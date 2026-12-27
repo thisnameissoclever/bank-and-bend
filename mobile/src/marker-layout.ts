@@ -16,6 +16,17 @@ const touchesDot = (rect: Rect, point: LayoutPoint) => {
   return Math.hypot(point.x - x, point.y - y) < DOT_RADIUS + 1;
 };
 
+const markerBounds = (point: LayoutPoint, ...rects: (Rect | undefined)[]): Rect => {
+  const parts: Rect[] = [{x: point.x - DOT_RADIUS, y: point.y - DOT_RADIUS, width: 14, height: 14}, ...rects.filter((rect): rect is Rect => rect !== undefined)];
+  const left = Math.min(...parts.map(rect => rect.x));
+  const top = Math.min(...parts.map(rect => rect.y));
+  const right = Math.max(...parts.map(rect => rect.x + rect.width));
+  const bottom = Math.max(...parts.map(rect => rect.y + rect.height));
+  return {x: left, y: top, width: right - left, height: bottom - top};
+};
+const containsPoint = (rect: Rect, point: LayoutPoint) =>
+  point.x >= rect.x && point.x <= rect.x + rect.width && point.y >= rect.y && point.y <= rect.y + rect.height;
+
 /** All positions are in map coordinates; returned rectangles are local to each marker. */
 export function layoutMarkers(points: LayoutPoint[], width: number, height: number, spacing: MapScoreSpacing, stocking: boolean, fontScale: number): MarkerLayout[] {
   const scale = Number.isFinite(fontScale) ? Math.max(1, fontScale) : 1;
@@ -30,9 +41,9 @@ export function layoutMarkers(points: LayoutPoint[], width: number, height: numb
   const inside = (r: Rect) => r.x >= 4 && r.y >= 4 && r.x + r.width <= width - 4 && r.y + r.height <= height - 4;
   const clearFixed = (r: Rect) => controls.every(control => !overlaps(r, control, 3));
   const ranked = points.map((point, index) => ({point, index})).filter(({point}) =>
-    Number.isFinite(point.x) && Number.isFinite(point.y) && point.score !== null && Number.isFinite(point.score) &&
+    Number.isFinite(point.x) && Number.isFinite(point.y) && (point.score === null || Number.isFinite(point.score)) &&
     point.x >= DOT_RADIUS && point.x <= width - DOT_RADIUS && point.y >= DOT_RADIUS && point.y <= height - DOT_RADIUS
-  ).sort((a, b) => (b.point.score! - a.point.score!) || (a.point.id < b.point.id ? -1 : a.point.id > b.point.id ? 1 : a.index - b.index));
+  ).sort((a, b) => ((b.point.score ?? -Infinity) - (a.point.score ?? -Infinity)) || (a.point.id < b.point.id ? -1 : a.point.id > b.point.id ? 1 : a.index - b.index));
   const candidates = (p: LayoutPoint, diagonal: boolean): Rect[] => {
     const x = p.x, y = p.y, w = badgeWidth, h = badgeHeight;
     const positions = [
@@ -46,7 +57,8 @@ export function layoutMarkers(points: LayoutPoint[], width: number, height: numb
     for (const {point, index} of ranked) {
       if (placed.some(item => item.index === index)) continue;
       for (const rect of candidates(point, diagonal)) {
-        if (!inside(rect) || !clearFixed(rect) || points.some((other, i) => i !== index && touchesDot(rect, other)) ||
+        const bounds = markerBounds(point, rect);
+        if (!inside(rect) || !clearFixed(rect) || points.some((other, i) => i !== index && (touchesDot(rect, other) || containsPoint(bounds, other))) ||
             placed.some(other => overlaps(rect, other.rect, gap))) continue;
         placed.push({index, rect});
         break;
@@ -72,7 +84,8 @@ export function layoutMarkers(points: LayoutPoint[], width: number, height: numb
     const left = Math.max(4, Math.min(width - 4 - nameWidth, Math.round(point.x - nameWidth / 2)));
     const top = Math.round(Math.max(point.y + 10, badge.rect.y + badge.rect.height + 3));
     const rect = {x: left, y: top, width: nameWidth, height: nameHeight};
-    if (!inside(rect) || !clearFixed(rect) || points.some((other, i) => i !== index && touchesDot(rect, other)) ||
+    const bounds = markerBounds(point, badge.rect, rect);
+    if (!inside(rect) || !clearFixed(rect) || points.some((other, i) => i !== index && (touchesDot(rect, other) || containsPoint(bounds, other))) ||
         badges.some(other => overlaps(rect, other.rect, 3)) || names.some(other => overlaps(rect, other.rect, 3))) continue;
     names.push({index, rect});
   }
@@ -80,12 +93,9 @@ export function layoutMarkers(points: LayoutPoint[], width: number, height: numb
     const badge = badges.find(item => item.index === index)?.rect;
     const name = names.find(item => item.index === index)?.rect;
     if (!badge) return {width: 14, height: 14, anchorX: 7, anchorY: 7};
-    const left = Math.min(point.x - DOT_RADIUS, badge?.x ?? Infinity, name?.x ?? Infinity);
-    const top = Math.min(point.y - DOT_RADIUS, badge?.y ?? Infinity, name?.y ?? Infinity);
-    const right = Math.max(point.x + DOT_RADIUS, badge ? badge.x + badge.width : -Infinity, name ? name.x + name.width : -Infinity);
-    const bottom = Math.max(point.y + DOT_RADIUS, badge ? badge.y + badge.height : -Infinity, name ? name.y + name.height : -Infinity);
-    const local = (rect: Rect): Rect => ({...rect, x: rect.x - left, y: rect.y - top});
-    return {width: right - left, height: bottom - top, anchorX: point.x - left, anchorY: point.y - top,
-      ...(badge ? {badge: local(badge)} : {}), ...(name ? {name: local(name)} : {})};
+    const bounds = markerBounds(point, badge, name);
+    const local = (rect: Rect): Rect => ({...rect, x: rect.x - bounds.x, y: rect.y - bounds.y});
+    return {width: bounds.width, height: bounds.height, anchorX: point.x - bounds.x, anchorY: point.y - bounds.y,
+      badge: local(badge), ...(name ? {name: local(name)} : {})};
   });
 }

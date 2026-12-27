@@ -8,6 +8,10 @@ verified_at: 705a357
 
 # Lessons learned
 
+## Check the whole map marker
+
+Two nearby spots could hide each other's scores because the map reserved space around each dot before trying to place a number. Try the available positions first. Check the whole tap target, including transparent space between a score and its name, so a tap on a neighboring dot opens the right spot. Run `node --experimental-strip-types --test tests/marker-layout.test.ts` and check the same pair in each [spacing setting](adr/0026-mobile-map-score-spacing.md). With all scoring weights at zero, check that a lone Stocking spot still shows its flag next to the question mark.
+
 ## Check all changes since the last website deployment
 
 Documentation and mobile releases triggered website builds because Vercel processes Git pushes independently of the GitHub Actions skip marker. Comparing only the last commit could also hide an earlier website edit in the same push. Use the comparison in [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments). Run `node --test tests/ignore-website-build.test.mjs` and check that a mobile-only change skips the build while a change to `data/spots.json` still builds.

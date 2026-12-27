@@ -50,7 +50,7 @@ test('stable tie breaks choose the same spots regardless of input order', () => 
 });
 
 test('unlabelled, edge, and outside points retain centered individual dots', () => {
-  const points = [{id: 'null', x: 100, y: 100, score: null}, {id: 'edge', x: 0, y: 0, score: 8}, {id: 'out', x: -200, y: 200, score: 8}];
+  const points = [{id: 'edge', x: 0, y: 0, score: 8}, {id: 'out', x: -200, y: 200, score: 8}, {id: 'invalid', x: NaN, y: 200, score: null}];
   for (const marker of layout(points)) assert.deepEqual(marker, {width: 14, height: 14, anchorX: 7, anchorY: 7});
 });
 
@@ -95,4 +95,35 @@ test('every score and name clears every other dot', () => {
       }
     }
   }
+});
+
+test('unscored spots retain labels, including stocking flags', () => {
+  const points = [{id: 'unscored', x: 100, y: 200, score: null}];
+  for (const stocking of [false, true]) {
+    const result = layout(points, 'balanced', stocking)[0];
+    assert.ok(result.badge);
+    assert.ok(result.name);
+    assert.equal(result.badge.width, stocking ? 100 : 34);
+  }
+});
+
+test('transparent marker bounds do not cover another dot center', () => {
+  const points = [{id: 'named', x: 100, y: 100, score: 9}, {id: 'other', x: 30, y: 80, score: 8}];
+  for (const mode of ['comfy', 'balanced', 'dense'] as const) {
+    const markers = layout(points, mode);
+    assert.ok(markers[0].badge);
+    assert.equal(markers[0].name, undefined);
+    for (const [index, marker] of markers.entries()) {
+      const bounds = {x: points[index].x - marker.anchorX, y: points[index].y - marker.anchorY, width: marker.width, height: marker.height};
+      for (const [otherIndex, other] of points.entries()) if (otherIndex !== index)
+        assert.ok(other.x < bounds.x || other.x > bounds.x + bounds.width || other.y < bounds.y || other.y > bounds.y + bounds.height);
+    }
+  }
+});
+
+test('finite scores take priority over unscored spots with stable IDs', () => {
+  const points = Array.from({length: 30}, (_, i) => ({id: String(i).padStart(2, '0'), x: 40 + i % 6 * 25, y: 80 + Math.floor(i / 6) * 25, score: i === 29 ? 1 : null}));
+  const markers = layout(points);
+  assert.ok(markers[29].badge);
+  assert.deepEqual(badgeSet(points, 'balanced'), badgeSet([...points].reverse(), 'balanced'));
 });
