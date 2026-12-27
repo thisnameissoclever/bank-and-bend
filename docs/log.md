@@ -335,3 +335,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-26: allow every Google Play signing certificate on the Maps key
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) now says which certificate fingerprints the Android Maps key needs, and [[lessons-learned]](lessons-learned.md) records the blank map in the first Google Play install.
+
+## 2026-12-26: Google Play reviewer access and Maps disclosures
+
+- [[store-listing]](store-listing.md) covers the reviewer login and the Android Maps SDK data included in the submission. [[lessons-learned]](lessons-learned.md) explains how to check the Play preview.

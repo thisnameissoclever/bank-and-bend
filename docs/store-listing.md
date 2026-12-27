@@ -5,8 +5,11 @@ created: 2026-12-25
 updated: 2026-12-26
 sources:
   - code: mobile/app.config.js
+  - code: mobile/src/ExploreMap.tsx
+  - code: mobile/src/FirstLaunch.tsx
+  - code: mobile/src/ExploreList.tsx
   - code: app/privacy/page.tsx
-verified_at: 79a3f03
+verified_at: d0cac69
 ---
 
 # Bank & Bend store listing
@@ -46,6 +49,8 @@ Washington: Vancouver, Camas, Washougal, Battle Ground, Ridgefield, La Center, W
 
 ## Apple App Store App Privacy
 
+Before submitting the iPhone build, check the [Google Maps privacy manifest](https://developers.google.com/maps/documentation/ios-sdk/apple-privacy-policy) in the built app and include the SDK's data uses in the App Store answers.
+
 - **Privacy policy URL:** `https://bankandbend.com/privacy`
 - **Account deletion URL:** `https://bankandbend.com/account/delete`
 - **Tracking across apps and websites owned by other companies:** No.
@@ -63,4 +68,9 @@ Washington: Vancouver, Camas, Washougal, Battle Ground, Ridgefield, La Center, W
 - **Photos and videos (Photos):** Optional, collected for App functionality when a signed-in user attaches a photo to a public or private comment. Camera and GPS metadata are stripped before storage, and public photos are screened through OpenRouter before publication.
 - **App activity (Other user-generated content: comments, favorites, visit logs, custom weights, and saved map preferences):** Optional, collected for App functionality.
 - **Location (Precise location):** Optional, shared ephemerally from the device with the FOSSGIS routing service for App functionality to estimate drive times when foreground location permission is granted. No GPS coordinates are stored in the Bank & Bend database. On the phone, the last position while the app is open stays in local device storage for nearby notifications.
-- **Device or other IDs (Push notification token):** Optional, collected for App functionality when notifications are enabled, including silent catalog refresh wakes in the mobile apps.
+- **App info and performance (Crash logs, Diagnostics) and App activity (App interactions):** Required, collected and shared for Analytics. The [Google Maps SDK for Android](https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure) reports crashes, request metadata, IP addresses, and map interactions such as panning and zooming. The app uses the map camera and has no switch to disable these reports.
+- **Device or other IDs:** Required, collected for App functionality and Analytics, shared for Analytics. The Maps SDK automatically sends Google a pseudonymous identifier to measure usage. Only the notification token is optional. It supports alerts and silent catalog refreshes.
+
+## Google Play reviewer access
+
+Use the dedicated, confirmed account in `PLAY_REVIEWER_EMAIL` and `PLAY_REVIEWER_PASSWORD` in the primary checkout’s ignored `.env` file. [Agent Kit Sync](adr/0022-credential-storage.md) keeps an encrypted copy in the default vault. Test email and password sign-in before submitting. Enter the credentials only in the corresponding fields under **App content → Sign in details**. Reviewers can choose **Log in** on first launch or tap **Sign in** at the top of Explore.

@@ -54,8 +54,13 @@ test('privacy page hides ad measurement by default and keeps required disclosure
   assert.match(html, /strip camera and GPS metadata/);
   assert.match(html, /<h2>Location and notifications<\/h2>/);
   assert.match(html, /FOSSGIS/);
-  assert.match(html, /silent catalog refresh wakes/);
+  assert.match(html, /push token to send the alerts you choose/);
+  assert.match(html, /refresh fishing spot data in the background/);
   assert.match(html, /never enter our database/);
+  assert.match(html, /<h2>Google Maps on Android<\/h2>/);
+  assert.match(html, /Google automatically receives your IP address, device model, Android version, and details about how you pan and zoom/);
+  assert.match(html, /crash reports to fix problems/);
+  assert.match(html, /Maps-specific identifier to count daily users/);
   assert.match(html, /<h2>Sharing and deletion<\/h2>/);
   assert.match(html, /href="\/account\/delete"/);
   assert.match(html, /bankandbend\.com\/(?:<wbr\/>)?account\/(?:<wbr\/>)?delete/);
@@ -89,6 +94,10 @@ test('privacy page renders approved ad measurement section when enabled', () => 
   assert.match(html, /OpenAI/);
   assert.match(html, /TikTok/);
   assert.match(html, /ad click ID/);
+  assert.match(html, /<h2>Google Maps on Android<\/h2>/);
+  assert.match(html, /Google automatically receives your IP address, device model, Android version, and details about how you pan and zoom/);
+  assert.match(html, /crash reports to fix problems/);
+  assert.match(html, /Maps-specific identifier to count daily users/);
 });
 
 test('homepage and sign-in screen link directly to /privacy', () => {
