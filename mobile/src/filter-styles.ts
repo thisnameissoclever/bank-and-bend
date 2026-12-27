@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
   checkSelected: {backgroundColor: '#e4efb1', borderColor: '#e4efb1'},
   checkText: {color: '#13261a', fontSize: 12, lineHeight: 13},
   rangeHeader: {flexDirection: 'row', justifyContent: 'space-between', gap: 8},
-  rangeTouch: {height: 30, justifyContent: 'center'},
+  rangeTouch: {height: 44, justifyContent: 'center'},
   track: {height: 3, backgroundColor: '#496153', marginHorizontal: 7},
   fill: {height: 3, backgroundColor: '#e4efb1'},
   thumb: {
@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
     top: -6,
     marginLeft: -8,
   },
-  divider: {borderBottomWidth: 1, borderColor: '#30463a', marginTop: 14, marginBottom: 2},
+  divider: {borderBottomWidth: 1, borderColor: '#30463a', marginTop: 14, marginBottom: 14},
   select: {
     minHeight: 44,
     borderWidth: 1,

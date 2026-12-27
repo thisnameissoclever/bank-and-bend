@@ -18,7 +18,7 @@ verified_at: b390533
 
 On December 27, 2026, the owner asked for more scores on crowded maps. Two nearby spots could each hide the other's score even when both numbers would fit.
 
-**Map score spacing** appears in the map menu below **Map style** and in **Account & settings**. The map menu works without an account and offline. The app remembers one choice on the device for both Explore and Stocking. A device with no saved choice starts on **Balanced**.
+**Map score spacing** appears in [Settings](0027-mobile-settings-and-drive-filter.md). It works without an account and offline. The app remembers one choice on the device for both Explore and Stocking. A device with no saved choice starts on **Balanced**.
 
 | Setting | How the map places scores |
 | --- | --- |

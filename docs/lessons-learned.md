@@ -8,6 +8,18 @@ verified_at: 705a357
 
 # Lessons learned
 
+## Read each alert switch without its heading
+
+The Settings mockup put “Stocked” under “Favorite spots.” Neither label said what the switch turned off. Name the alert in the switch label and identify the trigger in the same row. Scroll the heading out of view and check that each row still distinguishes alerts about favorites from alerts about nearby spots. Turn on each nearby alert and check that its distance and any minimum score appear beside it.
+
+Measure heading spacing from the card border to the visible letters. The font added space above “Map score spacing” even with equal padding. Compare the visible top gap with the side and bottom gaps at small, default, and large text sizes.
+
+The notification permission card kept its space after the device granted access and its only button disappeared. Check the screen before and after granting permission. Remove the whole row and its gap after success. Recheck permission when the app resumes so people can restore access if they turned it off.
+
+## Test a slider with a drag and a tap
+
+On an Android tablet, dragging the Overall fit thumb left the value at “Any.” Tapping at the same endpoint changed it to 6.1. Tests that supply a position directly skip the touch events that distinguish these gestures. Drag in both directions, lift the finger, and check the value and match count. Scroll vertically from the same track and check that the value stays put.
+
 ## Check the whole map marker
 
 Two nearby spots could hide each other's scores because the map reserved space around each dot before trying to place a number. Try the available positions first. Check the whole tap target, including transparent space between a score and its name, so a tap on a neighboring dot opens the right spot. Run `node --experimental-strip-types --test tests/marker-layout.test.ts` and check the same pair in each [spacing setting](adr/0026-mobile-map-score-spacing.md). With all scoring weights at zero, check that a lone Stocking spot still shows its flag next to the question mark.

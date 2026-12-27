@@ -13,16 +13,16 @@ import {
 } from 'react-native';
 import Svg, {Path} from 'react-native-svg';
 import {SCORE_LABELS, type ScoreKey, type ScoreWeights} from '@bank-and-bend/core/model';
-import {Logo} from './ExploreIcons';
+import {Icon} from './ExploreIcons';
 import {
   AccountSettingsError,
   equalWeights,
   type WeightSnapshot,
 } from './account-settings-client';
-import {gestureIntent} from './filter-draft';
+import {useSliderGesture} from './use-slider-gesture';
+import {weightValue} from './slider-gesture';
 import type {MobileAccountRuntime} from './mobile-account';
 import {NotificationSettingsScreen, type LeaveGuard} from './NotificationSettingsScreen';
-import {MapScoreSpacing} from './MapScoreSpacing';
 import type {MapScoreSpacing as Spacing} from './map-score-spacing';
 
 const ORDERED_KEYS: ScoreKey[] = [
@@ -66,65 +66,28 @@ function WeightSlider({
   onDragChange?: (dragging: boolean) => void;
 }) {
   const widthRef = useRef(1);
-  const gesture = useRef<{x: number; y: number; state: 'pending' | 'drag' | 'canceled'}>({x: 0, y: 0, state: 'canceled'});
+  const [preview, setPreview] = useState<number | null>(null);
 
-  const valueFromX = (x: number) => {
-    const usable = Math.max(1, widthRef.current - THUMB_SIZE);
-    const ratio = Math.max(0, Math.min(1, (x - THUMB_RADIUS) / usable));
-    return Math.round(ratio * 100);
-  };
-  const intent = (x: number, y: number) => gestureIntent(x - gesture.current.x, y - gesture.current.y);
-  const endDrag = () => {
-    if (gesture.current.state === 'drag') onDragChange?.(false);
-    gesture.current.state = 'canceled';
-  };
-
-  const clamped = Math.max(0, Math.min(100, value));
+  const valueFromX = (x: number) => weightValue(x, widthRef.current, THUMB_SIZE);
+  const gesture = useSliderGesture({
+    disabled,
+    onPreview: (x) => {
+      const next = valueFromX(x);
+      setPreview(next);
+      onChange(next);
+    },
+    onCommit: (x) => onChange(valueFromX(x)),
+    onDragChange,
+    onClear: () => setPreview(null),
+  });
+  const clamped = Math.max(0, Math.min(100, preview ?? value));
   return (
     <View
       style={styles.sliderHit}
       onLayout={(event) => {
         widthRef.current = Math.max(1, event.nativeEvent.layout.width);
       }}
-      onTouchStart={(event) => {
-        if (disabled) return;
-        gesture.current = {x: event.nativeEvent.pageX, y: event.nativeEvent.pageY, state: 'pending'};
-      }}
-      onTouchMove={(event) => {
-        if (
-          gesture.current.state === 'pending' &&
-          intent(event.nativeEvent.pageX, event.nativeEvent.pageY) === 'vertical'
-        ) {
-          gesture.current.state = 'canceled';
-        }
-      }}
-      onTouchEnd={(event) => {
-        if (
-          !disabled &&
-          gesture.current.state === 'pending' &&
-          intent(event.nativeEvent.pageX, event.nativeEvent.pageY) === 'tap'
-        ) {
-          onChange(valueFromX(event.nativeEvent.locationX));
-        }
-        if (gesture.current.state === 'pending') gesture.current.state = 'canceled';
-      }}
-      onTouchCancel={endDrag}
-      onMoveShouldSetResponder={(event) =>
-        !disabled &&
-        gesture.current.state === 'pending' &&
-        intent(event.nativeEvent.pageX, event.nativeEvent.pageY) === 'horizontal'
-      }
-      onResponderTerminationRequest={() => false}
-      onResponderGrant={(event) => {
-        gesture.current.state = 'drag';
-        onDragChange?.(true);
-        onChange(valueFromX(event.nativeEvent.locationX));
-      }}
-      onResponderMove={(event) => {
-        if (gesture.current.state === 'drag') onChange(valueFromX(event.nativeEvent.locationX));
-      }}
-      onResponderRelease={endDrag}
-      onResponderTerminate={endDrag}
+      {...gesture}
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={`${label} slider`}
@@ -159,7 +122,7 @@ export function AccountSettingsScreen({
 }: {
   account: MobileAccountRuntime;
   scoreSpacing: Spacing;
-  onScoreSpacingChange: (spacing: Spacing) => void;
+  onScoreSpacingChange: (spacing: Spacing) => Promise<void>;
   fallbackDefaults: ScoreWeights;
   fallbackRevision?: number;
   onClose: () => void;
@@ -328,9 +291,11 @@ export function AccountSettingsScreen({
     return (
       <NotificationSettingsScreen
         account={account}
-        backLabel="Account & settings"
+        backLabel="Account"
         onClose={() => setNotificationsOpen(false)}
         leaveGuardRef={leaveGuardRef}
+        scoreSpacing={scoreSpacing}
+        onScoreSpacingChange={onScoreSpacingChange}
       />
     );
   }
@@ -338,20 +303,14 @@ export function AccountSettingsScreen({
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.header}>
-        <View style={styles.brand}>
-          <Logo size={28} />
-          <Text style={styles.brandText}>Bank &amp; Bend</Text>
-        </View>
-        <Pressable accessibilityRole="button" onPress={onClose} style={({pressed}) => [styles.back, pressed && styles.pressed]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to Explore" onPress={onClose} style={({pressed}) => [styles.back, pressed && styles.pressed]}>
           <BackArrow />
-          <Text style={styles.backText}>Explore</Text>
         </Pressable>
+        <Text accessibilityRole="header" style={styles.headerTitle}>Account</Text>
       </View>
 
       <ScrollView scrollEnabled={!sliderDragging} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.inner}>
-          <Text accessibilityRole="header" style={styles.title}>Account &amp; settings</Text>
-
           <View style={styles.card}>
             <View style={styles.cardHead}>
               <Text style={styles.cardTitle}>Public profile</Text>
@@ -481,16 +440,13 @@ export function AccountSettingsScreen({
             </Pressable>
           </View>
 
-          <View style={styles.card}>
-            <MapScoreSpacing value={scoreSpacing} onChange={onScoreSpacingChange} />
-          </View>
-
           <Pressable
             accessibilityRole="button"
             onPress={() => setNotificationsOpen(true)}
             style={({pressed}) => [styles.card, styles.navCardRow, pressed && styles.pressed]}
           >
-            <Text style={[styles.cardTitle, {flex: 1}]}>Notification settings</Text>
+            <Icon name="settings" color="#e7efb7" />
+            <Text style={[styles.cardTitle, {flex: 1}]}>Settings</Text>
             <Text style={styles.navChevron} accessibilityElementsHidden importantForAccessibility="no">›</Text>
           </Pressable>
 
@@ -567,20 +523,16 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 10,
     backgroundColor: '#10261e',
     borderBottomWidth: 1,
     borderBottomColor: '#244035',
   },
-  brand: {flexDirection: 'row', alignItems: 'center', gap: 10},
-  brandText: {fontSize: 18, fontWeight: '700', color: '#e7efb7'},
-  back: {minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 8},
-  backText: {color: '#e7efb7', fontSize: 14, fontWeight: '600'},
+  back: {minHeight: 40, minWidth: 40, justifyContent: 'center'},
+  headerTitle: {fontSize: 20, fontWeight: '700', color: '#e7efb7'},
   scroll: {padding: 16, paddingBottom: 48, alignItems: 'center'},
   inner: {width: '100%', maxWidth: 480, gap: 14},
-  title: {fontSize: 24, lineHeight: 29, fontWeight: '700', color: '#e7efb7'},
   card: {
     backgroundColor: '#121e19',
     borderWidth: 1,
@@ -617,7 +569,7 @@ const styles = StyleSheet.create({
   weightTop: {flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10},
   weightName: {flex: 1, fontSize: 13, fontWeight: '600', color: '#eef5f0'},
   weightNum: {width: 72, minHeight: 38, paddingHorizontal: 4, paddingVertical: 4, textAlign: 'center', fontSize: 14},
-  sliderHit: {height: 30, justifyContent: 'center'},
+  sliderHit: {height: 44, justifyContent: 'center'},
   weightTrack: {
     height: 6,
     marginHorizontal: THUMB_RADIUS,

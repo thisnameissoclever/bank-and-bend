@@ -9,7 +9,7 @@ const OPTIONS: {value: Spacing; label: string}[] = [
   {value: 'dense', label: 'Dense'},
 ];
 
-export function MapScoreSpacing({value, onChange}: {value: Spacing; onChange: (value: Spacing) => void}) {
+export function MapScoreSpacing({value, onChange, disabled = false}: {value: Spacing; onChange: (value: Spacing) => void; disabled?: boolean}) {
   return (
     <View>
       <Text style={m.spacingTitle}>Map score spacing</Text>
@@ -18,8 +18,9 @@ export function MapScoreSpacing({value, onChange}: {value: Spacing; onChange: (v
           <Pressable
             key={option.value}
             onPress={() => onChange(option.value)}
+            disabled={disabled}
             accessibilityRole="radio"
-            accessibilityState={{checked: value === option.value}}
+            accessibilityState={{checked: value === option.value, disabled}}
             style={[m.segmentButton, value === option.value && m.selected]}
           >
             <Text style={[m.buttonText, value === option.value && m.selectedText]}>{option.label}</Text>

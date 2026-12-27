@@ -2,7 +2,7 @@
 title: Store listing copy and privacy disclosures
 type: reference
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-27
 sources:
   - code: mobile/app.config.js
   - code: mobile/src/ExploreMap.tsx
@@ -63,7 +63,7 @@ Before submitting the iPhone build, check the [Google Maps privacy manifest](htt
 ## Google Play Data Safety
 
 - **Data encrypted in transit:** Yes (HTTPS and TLS across all endpoints).
-- **Account and data deletion:** Available in-app under **Account & settings**, on the web at `https://bankandbend.com/account/delete`, and by email at `support@bankandbend.com`.
+- **Account and data deletion:** Available in the app under **Account** (called **Account & settings** in earlier builds), on the web at `https://bankandbend.com/account/delete`, and by email at `support@bankandbend.com`.
 - **Personal info (Name, Email address, User IDs):** Optional, collected for App functionality and Account management when signing in; a typed name is also collected for App functionality when a guest posts a public text comment.
 - **Photos and videos (Photos):** Optional, collected for App functionality when a signed-in user attaches a photo to a public or private comment. Camera and GPS metadata are stripped before storage, and public photos are screened through OpenRouter before publication.
 - **App activity (Other user-generated content: comments, favorites, visit logs, custom weights, and saved map preferences):** Optional, collected for App functionality.

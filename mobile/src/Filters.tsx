@@ -59,6 +59,7 @@ export function Filters({
   countFor,
 }: Props) {
   const {filterColumns: wide} = useResponsiveLayout();
+  const [sliderDragging, setSliderDragging] = useState(false);
   const [draft, setDraft] = useState<FilterValues>(() => ({
     ...filters,
     minScores: {...filters.minScores},
@@ -152,13 +153,14 @@ export function Filters({
     <View style={s.group}>
       {hasLocation ? (
         <Range
-          label="Maximum drive minutes"
+          label="Maximum drive"
           value={draft.drive}
           min={15}
           max={MAX_DRIVE_MINUTES}
           step={5}
           display={`Up to ${draft.drive} min`}
           onChange={(drive) => change({drive})}
+          onDragChange={setSliderDragging}
         />
       ) : (
         <>
@@ -217,7 +219,10 @@ export function Filters({
             style={{flexShrink: 1}}
             contentContainerStyle={s.content}
             keyboardShouldPersistTaps="handled"
+            scrollEnabled={!sliderDragging}
           >
+            {driveControl}
+            <View style={s.divider} />
             <Text style={s.heading}>Minimum scores</Text>
             <Range
               label="Overall fit"
@@ -227,6 +232,7 @@ export function Filters({
               step={0.1}
               display={draft.minOverall === 1 ? 'Any' : draft.minOverall.toFixed(1) + '+'}
               onChange={(minOverall) => change({minOverall})}
+              onDragChange={setSliderDragging}
             />
             <View style={wide ? s.scoreGrid : undefined}>
               {Object.entries(SCORE_LABELS).map(([key, label]) => {
@@ -242,6 +248,7 @@ export function Filters({
                       step={1}
                       display={value === 1 ? 'Any' : value + '+'}
                       onChange={(v) => setDraft((current) => setScoreMinimum(current, k, v))}
+                      onDragChange={setSliderDragging}
                     />
                   </View>
                 );
@@ -266,7 +273,6 @@ export function Filters({
                   {availability}
                   {payment}
                   {walk}
-                  {driveControl}
                   {visit}
                   {rating}
                   {favorites}
@@ -288,7 +294,6 @@ export function Filters({
                 {speed}
                 {payment}
                 {walk}
-                {driveControl}
                 {visit}
                 {rating}
                 {favorites}

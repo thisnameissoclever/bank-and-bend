@@ -357,3 +357,8 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-27: mobile map score spacing
 
 - [[0026-mobile-map-score-spacing]](adr/0026-mobile-map-score-spacing.md) describes the shared Explore and Stocking setting and how each choice affects crowded maps.
+
+## 2026-12-27: mobile Settings review
+
+- [[lessons-learned]](lessons-learned.md#read-each-alert-switch-without-its-heading) covers alert switches, permission actions, heading spacing, and slider gestures.
+- [[0027-mobile-settings-and-drive-filter]](adr/0027-mobile-settings-and-drive-filter.md) records the new Settings page and the position of Maximum drive in Filters.

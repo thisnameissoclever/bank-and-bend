@@ -3,7 +3,7 @@ title: Favorite notifications come from the server, and nearby notifications are
 type: reference
 status: accepted
 created: 2026-12-22
-updated: 2026-12-25
+updated: 2026-12-27
 sources:
   - code: app/useTravel.ts
   - code: lib/location-watch.ts
@@ -29,9 +29,9 @@ The project rule is that a person's location never reaches the database. The own
 
 | Notification | Starts | Settings | Decided by | Needs an account |
 | --- | --- | --- | --- | --- |
-| Stocking nearby | Off | Distance, default 25 miles | Phone | No |
-| New spot nearby | Off | Its own distance, default 25 miles | Phone | No |
-| Good spot nearby: a spot's overall score reaches a threshold | Off | Distance, default 20 miles; threshold, default 8 | Phone | No |
+| Nearby stocking alerts | Off | Distance, default 25 miles | Phone | No |
+| New spot alerts | Off | Its own distance, default 25 miles | Phone | No |
+| Overall fit alerts for nearby spots | Off | Distance, default 20 miles; threshold, default 8 | Phone | No |
 | Favorite notifications (group toggle) | On | | Server | Yes |
 | Favorite stocked | On | | Server | Yes |
 | Favorite's current-season prospects reach a threshold | On | Threshold, default 8 | Server | Yes |
@@ -48,7 +48,7 @@ The project rule is that a person's location never reaches the database. The own
 - **A person's own changes.** A person's own change to weights, a threshold, or a distance sends nothing. Moving to a new place sends nothing either: a spot there first notifies on its next new event (owner, 2026-12-22).
 - **High water.** The first release leaves high-water notices out of the advisory notification. The owner decided this on 2026-12-22.
 - **Grouping.** One run that affects several spots produces one grouped notification.
-- **Settings page.** The site and the apps each have a notification settings page.
+- **Settings page.** The website has a notification settings page. The mobile apps include alerts in [Settings](0027-mobile-settings-and-drive-filter.md).
 
 ## Location
 

@@ -70,3 +70,68 @@ test('favorite-only access keeps favorites without exposing other journal filter
   assert.deepEqual(availableFilters(draft, false, false), {...draft, visited: [], minRating: 0, favorites: false});
   assert.deepEqual(availableFilters(draft, true, true), draft);
 });
+
+import {createSliderGesture, weightValue} from '../mobile/src/slider-gesture.ts';
+
+test('slider touch sequences preview and commit using the original track coordinate', () => {
+  const previews: number[] = [];
+  const commits: number[] = [];
+  const locks: boolean[] = [];
+  const gesture = createSliderGesture({
+    preview: (x) => previews.push(rangeValue(x, 114, 1, 10, 0.1)),
+    commit: (x) => commits.push(rangeValue(x, 114, 1, 10, 0.1)),
+    drag: (active) => locks.push(active),
+    clear: () => {},
+  });
+  gesture.start({pageX: 100, pageY: 40, locationX: 57}, 1, false);
+  gesture.move({pageX: 120, pageY: 42, locationX: 5}, 1, false);
+  assert.deepEqual(previews, [7.3]);
+  assert.deepEqual(commits, []);
+  gesture.end({pageX: 130, pageY: 42, locationX: 4}, 0, false);
+  assert.deepEqual(commits, [8.2]);
+  assert.deepEqual(locks, [true, false]);
+  gesture.start({pageX: 100, pageY: 40, locationX: 57}, 1, false);
+  gesture.move({pageX: 70, pageY: 40, locationX: 500}, 1, false);
+  gesture.end({pageX: 60, pageY: 40, locationX: 500}, 0, false);
+  assert.equal(commits[1], 1.9);
+});
+
+test('sliders handle taps, vertical scroll, cancellation, disabled state, and multiple touches', () => {
+  const commits: number[] = [];
+  const locks: boolean[] = [];
+  const gesture = createSliderGesture({preview: () => {}, commit: (x) => commits.push(x), drag: (v) => locks.push(v), clear: () => {}});
+  const start = {pageX: 100, pageY: 50, locationX: 35};
+  gesture.start(start, 1, false);
+  gesture.end({...start, pageX: 102}, 0, false);
+  assert.deepEqual(commits, [37]);
+  gesture.start(start, 1, false);
+  gesture.move({...start, pageY: 70}, 1, false);
+  gesture.end({...start, pageY: 70}, 0, false);
+  gesture.start(start, 1, false);
+  gesture.move({...start, pageX: 120}, 1, false);
+  gesture.cancel();
+  gesture.end({...start, pageX: 130}, 0, false);
+  gesture.start(start, 1, true);
+  gesture.end(start, 0, false);
+  gesture.start(start, 1, false);
+  gesture.move({...start, pageX: 120}, 2, false);
+  gesture.end({...start, pageX: 130}, 0, false);
+  assert.deepEqual(commits, [37]);
+  assert.deepEqual(locks, [true, false]);
+});
+
+test('shared gesture commits snapped drive steps and whole account weights', () => {
+  let drive = 0;
+  let weight = 0;
+  const start = {pageX: 40, pageY: 20, locationX: 7};
+  const driveGesture = createSliderGesture({preview: () => {}, commit: (x) => { drive = rangeValue(x, 114, 15, 150, 5); }, drag: () => {}, clear: () => {}});
+  driveGesture.start(start, 1, false);
+  driveGesture.move({...start, pageX: 92}, 1, false);
+  driveGesture.end({...start, pageX: 92}, 0, false);
+  assert.equal(drive, 85);
+  const weightGesture = createSliderGesture({preview: () => {}, commit: (x) => { weight = weightValue(x, 118, 18); }, drag: () => {}, clear: () => {}});
+  weightGesture.start({...start, locationX: 9}, 1, false);
+  weightGesture.move({...start, pageX: 73}, 1, false);
+  weightGesture.end({...start, pageX: 73}, 0, false);
+  assert.equal(weight, 33);
+});

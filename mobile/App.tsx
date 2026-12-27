@@ -58,7 +58,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const [weightsVersion, setWeightsVersion] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  // Set while the Notifications & refresh screen is mounted, from either place that opens it.
+  // Set while Settings is mounted, from either place that opens it.
   const leaveGuardRef = useRef<LeaveGuard | null>(null);
   useEffect(() => {
     const update = () => setFavorites(account.getFavorites());
@@ -112,6 +112,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const cacheRef = useRef<Cache | null>(null);
   const alive = useRef(true);
   const preferenceWrites = useRef<Promise<void>>(Promise.resolve());
+  const spacingWrites = useRef<Promise<void>>(Promise.resolve());
   useEffect(() => {
     const received = Notifications.addNotificationReceivedListener((notification) => {
       const data = notification.request.content.data as {catalogWake?: unknown; kind?: unknown} | undefined;
@@ -176,8 +177,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     });
     // The warning is logged above, where the tracker's own retries pass through it too.
     const refresh = () => tracker.refresh().catch(() => {});
-    void Storage.getItem('explore-preferences')
-      .then((raw) => {
+    void Promise.all([Storage.getItem('explore-preferences'), Storage.getItem('map-score-spacing-v1')])
+      .then(([raw, savedSpacing]) => {
         if (!alive.current) return;
         try {
           if (raw) {
@@ -185,7 +186,9 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             const restored = initialExploreState(saved);
             setState({...restored, filters: {...restored.filters, favorites: false, visited: [], minRating: 0}});
             setStocking(normalizeStocking(saved?.stocking));
-            setScoreSpacing(normalizeMapScoreSpacing(saved?.mapScoreSpacing));
+            setScoreSpacing(normalizeMapScoreSpacing(savedSpacing ?? saved?.mapScoreSpacing));
+          } else if (savedSpacing !== null) {
+            setScoreSpacing(normalizeMapScoreSpacing(savedSpacing));
           }
           setPreferencesWritable(true);
         } catch {
@@ -248,6 +251,13 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         console.warn('Unable to save Explore preferences.');
       });
   }, [state.filters, state.sort, stocking, scoreSpacing, preferencesLoaded, preferencesWritable]);
+  const saveScoreSpacing = async (spacing: MapScoreSpacing) => {
+    if (!preferencesLoaded || !preferencesWritable) throw new Error('Unable to read Explore preferences.');
+    const write = spacingWrites.current.then(() => Storage.setItem('map-score-spacing-v1', spacing));
+    spacingWrites.current = write.catch(() => {});
+    await write;
+    if (alive.current) setScoreSpacing(spacing);
+  };
   const allSpots = useMemo(() => snapshot?.effectiveSpots ?? [], [snapshot]);
   const effectiveWeights = useMemo(
     () => (snapshot ? account.getEffectiveWeights(snapshot.list.weights, snapshot.list.weightsRevision) : null),
@@ -357,8 +367,6 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           }}
           satellite={satellite}
           onSatelliteChange={setSatellite}
-          scoreSpacing={scoreSpacing}
-          onScoreSpacingChange={setScoreSpacing}
           signedIn={!!favorites.userId}
           onNotifications={() => setNotificationsOpen(true)}
           onAccount={() => {
@@ -411,7 +419,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         <AccountSettingsScreen
           account={account}
           scoreSpacing={scoreSpacing}
-          onScoreSpacingChange={setScoreSpacing}
+          onScoreSpacingChange={saveScoreSpacing}
           fallbackDefaults={snapshot.list.weights}
           fallbackRevision={snapshot.list.weightsRevision}
           onClose={() => setSettingsOpen(false)}
@@ -424,6 +432,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}
           onClose={() => setNotificationsOpen(false)}
           leaveGuardRef={leaveGuardRef}
+          scoreSpacing={scoreSpacing}
+          onScoreSpacingChange={saveScoreSpacing}
         />
       )}
       {sheet === 'stocking' && (
