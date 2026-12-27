@@ -350,13 +350,13 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how Expo builds get the fishing catalog and how to check it before a paid build.
 
-## 2026-12-27: website deployment inputs
-
-- [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments) and [[lessons-learned]](lessons-learned.md) describe when Vercel skips a website build and how to check the decision.
-
 ## 2026-12-26: Salem 20-mile coverage expansion
 
 - [[COVERAGE]](COVERAGE.md) adds the 20-mile search around Salem to the geographic scope and evidence history. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) holds the decisions, sources, and open questions.
+
+## 2026-12-27: website deployment inputs
+
+- [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments) and [[lessons-learned]](lessons-learned.md) describe when Vercel skips a website build and how to check the decision.
 
 ## 2026-12-27: Salem expansion, review and pin corrections
 
@@ -398,3 +398,10 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) marks its two inactive-additions tables and its list of seven inactive listings as second-review results. It says the update stays unfinished until the December 27 proposal is applied and the review backlog check exits 0, and it cites two accounts of the short, steep path at Mill Creek Park.
 - Silverton Reservoir and Stayton Riverfront Park have their earlier source records and retrieval dates back. The newer Stayton findings have their own source IDs. Mill Creek Park and Nesmith Park cite sources for the walk to the creek. The status reasons at Woodburn Pond and Luckiamute West Pond no longer include dated imagery sentences.
+
+## 2026-12-27: Salem imagery sources and border distances
+
+- Nineteen listings that named a dated Esri image now cite that image. Walling Pond also cites the later summer 2024 state image. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-latest-imagery-recheck) says where high water or trees hide the bank. No pin moved.
+- [[COVERAGE]](COVERAGE.md) and the Salem coverage expansion give 20.08 miles for Sheridan Pond and 20.11 miles for Lafayette Locks, measured to the parking pins.
+- The status text at Luckiamute West Pond carries the reported request to keep back from the turtle-nesting area. The listing stays active.
+- The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) counts 17 older audit rows updated. The expansion ledger gives 20.08 miles for Sheridan Pond and 20.11 miles for Lafayette Locks.

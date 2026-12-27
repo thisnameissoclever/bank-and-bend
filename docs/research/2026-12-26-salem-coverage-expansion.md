@@ -20,7 +20,7 @@
 
 ## Scope and method
 
-This expansion covers a 20-mile circle around Salem, Oregon, centered on the U.S. Geological Survey place-name point at `44.9428975, -123.0350963`. The circle reaches into Marion, Polk, Yamhill, Linn, and Benton counties. The catalog already held 29 locations inside it. Two more existing listings sit just outside: Sheridan Pond at 20.03 miles and Lafayette Locks at 20.11 miles. The marker bounds and the 150-minute drive filter stayed the same.
+This expansion covers a 20-mile circle around Salem, Oregon, centered on the U.S. Geological Survey place-name point at `44.9428975, -123.0350963`. The circle reaches into Marion, Polk, Yamhill, Linn, and Benton counties. The catalog already held 29 locations inside it. Two more existing listings sit just outside: Sheridan Pond at 20.08 miles and Lafayette Locks at 20.11 miles. The marker bounds and the 150-minute drive filter stayed the same.
 
 A second review on December 27 added Aumsville Ponds, Porter Boone Park, and two banks in Minto-Brown Island Park. It activated 13 existing banks and two of the earlier additions, Grand Island Access and Palma Ciea Park. It took Hall's Ferry off the map and rewrote the reasons on seven inactive listings. Two later reviews the same day are described in [December 27 access rejudgment](#december-27-access-rejudgment) and [December 27 leftover-lead decisions](#december-27-leftover-lead-decisions), and the final decisions are in [December 27 remaining inactive review](#december-27-remaining-inactive-review). The totals below include all of them. The sections on inactive additions and changed listings describe the second review. Where sections differ, the last one gives the current status.
 
@@ -38,7 +38,7 @@ The 28 additions bring the catalog from 628 to 656 locations: 239 in Washington 
 
 Parking and bank pins were checked on Oregon state aerial imagery from summer 2024, on Esri World Imagery, or on both. Road estimates without live traffic from Vancouver city center ranged from 71 to 114 minutes, including 93 minutes for the Jefferson boat ramp. They served for screening only, and `driveMinutes` stays `null`. The [expansion ledger](../../data/coverage-expansion-2026-12-26.json) holds every decision, and the [coverage audit](../../data/coverage-audit.json) holds 106 of them. The other 31 are listings already on the map.
 
-Nine older audit rows were updated to match. Three changed status: Pettit Reservoir from `deferred` to `excluded`, Goose Lake at Willamette Mission from `deferred` to `added`, and the Jefferson boat ramp from `excluded` to `added`. Six kept their status and gained dated notes: the Wallace Marine Park launch bank, the Santiam Rest Area west bank, the group of Mid-Willamette and Santiam rows already on the map, the group of 28 secondary launches and creek put-ins, the group of earlier Mid-Willamette open leads, and the group of seven West Metro and Yamhill parks and launches.
+Seventeen older audit rows were updated to match. Three changed status: Pettit Reservoir from `deferred` to `excluded`, Goose Lake at Willamette Mission from `deferred` to `added`, and the Jefferson boat ramp from `excluded` to `added`. The Goose Lake and Jefferson rows now name their new listings. The other 14 kept their status. Eleven of those gained dated notes: San Salvador Landing, the Wallace Marine Park launch bank, Green's Bridge, the Santiam Rest Area west bank, the Stayton Bridge ramp bank, the Buell Miller ramp bank, the Sarah Helmick bank, the group of Mid-Willamette and Santiam rows already on the map, the group of 28 secondary launches and creek put-ins, the group of earlier Mid-Willamette open leads, and the group of seven West Metro and Yamhill parks and launches. Walling Pond and Independence Sports Park have rewritten reasons and more sources. Silverton Reservoir has a new city link.
 
 ## Border cases
 
@@ -66,7 +66,7 @@ Each distance runs from the Salem center to legal parking when a parking pin exi
 | Joe Dancer Park South Yamhill bank | Already on the map | Parking | 19.82 | 25.0 |
 | Willamette River · San Salvador Landing riverbank | Already on the map | Recorded point | 19.30 | 25.4 |
 | Sheridan Pond · South Side Park | Already on the map | Parking | 20.08 | 27.9 |
-| Lafayette Locks riverbank | Already on the map | Parking | 20.13 | 24.9 |
+| Lafayette Locks riverbank | Already on the map | Parking | 20.11 | 24.9 |
 | North Albany Park | Excluded | Park center | 19.54 | 27.5 |
 | Silver Falls State Park (Marine Board hand launch) | Already on the map | Recorded point | 18.63 | 24.1 |
 | Simpson Park, Albany | Outside the circle | Parking | 20.69 | 24.4 |
@@ -348,7 +348,7 @@ The [Bureau of Land Management page](https://www.blm.gov/visit/mill-creek-recrea
 
 No source names fishing at the Aumsville or Turner park. The road estimates from Vancouver for all six fall between 76 and 109 minutes.
 
-The Esri images used for these decisions are dated February 3, 2024 for Walling Pond, Turner, Eola Bend, Lincoln Access, and Bluegill Lake; September 13, 2025 for the Jefferson ramp; June 5, 2025 for Upper Mill Creek; October 29, 2023 for Aumsville; and April 13, 2025 for West Pond.
+The Esri images used for these decisions are dated February 3, 2024 for Walling Pond, Turner, Eola Bend, Lincoln Access, and Bluegill Lake; September 13, 2025 for the Jefferson ramp; June 5, 2025 for Upper Mill Creek; October 29, 2023 for Aumsville; and April 13, 2025 for West Pond. The summer 2024 state image of Walling Pond is later than its Esri image. It shows cars on the 16th Street shoulder, an empty old lot behind barriers, and open bare ground on the west bank.
 
 ## December 27 remaining inactive review
 
@@ -377,13 +377,13 @@ Twelve listings still cited only 2024 imagery after newer Esri dates were availa
 
 | Listing | Latest Esri date | What the image shows |
 | --- | --- | --- |
-| Dayton Landing | September 22, 2025 | Trees hide part of the bank. The listing stays active |
+| Dayton Landing | September 22, 2025 | Trees hide the ramp and the sand at the pin. The listing stays active on the summer 2024 state image |
 | Rogers Landing | September 16, 2025 | The lot, path, and sandy bench are still visible |
 | Santiam Rest Area | August 31, 2025 | The gravel bar west of the ramp is still open |
 | Stayton Bridge ramp | April 14, 2025 | The ramp, track, and grass strip are still visible |
 | Sarah Helmick | April 13, 2025 | Trees hide the beach. The listing stays active on the summer 2024 open-beach image, the park trails, and visitor reports |
-| E.E. Wilson Pond | April 13, 2025 | The south pier is still visible |
-| Independence Riverview | April 13, 2025 | The lot, grass, and gravel edge are still visible |
+| E.E. Wilson Pond | April 13, 2025 | The lot and the south pier are still visible |
+| Independence Riverview | April 13, 2025 | The lot and grass are visible. The river covers the lower gravel and the pin, which is on open gravel in the summer 2024 state image |
 | Aumsville Ponds | February 27, 2025 | The lot, lawn, and north shore are still visible |
 | Stayton riverfront | April 14, 2025 | The park paths and river bank are still visible |
 | Social Security Hole | September 25, 2025 | The gravel standing area is still visible |

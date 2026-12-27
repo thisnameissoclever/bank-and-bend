@@ -6311,6 +6311,14 @@
         "kind": "manager",
         "supports": "ODFW owns the 240-acre complex of seven ponds with paved paths, platforms, and docks. The page says the gate closes during waterfowl season and anglers can walk in then.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, September 16, 2025: St. Louis Ponds central bank",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13684974.23,5639242.20,-13684634.23,5639582.20&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image September 16, 2025. Cars are parked in the lot. A paved path leads to the central pond, and the fishing pin is on the paved platform at the edge of that pond."
       }
     ],
     "parking": {
@@ -6356,9 +6364,10 @@
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery dated September 16, 2025, centered on the fishing pin, plus manager access descriptions and public-land mapping.",
-      "notes": "The September 16, 2025 Esri image shows the parking lot, the paved paths, and the paved fishing platform on the central pond. The fishing pin sits on that platform.",
+      "notes": "The September 16, 2025 Esri image shows cars in the lot, a paved path, and the paved platform at the edge of the central pond. The fishing pin sits on that platform.",
       "sourceIds": [
-        "aerial-20261221"
+        "aerial-20261221",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -6416,7 +6425,8 @@
       "2026-12-27: Checked the manager, closure, rule, advisory, and stocking sources. Nothing changed.",
       "2026-12-27: Rewrote the availability reason to name the public listing and the confirmed path.",
       "2026-12-27: Moved the fishing pin and the map marker from 45.113543, -122.932739 to 45.11353, -122.932688, on the landing pad. The coordinator checked the new point on a centered 2024 state aerial crop.",
-      "2026-12-27: Rechecked the moved fishing pin on Esri World Imagery dated September 16, 2025. The pin is on the paved fishing platform beside the pond."
+      "2026-12-27: Rechecked the moved fishing pin on Esri World Imagery dated September 16, 2025. The pin is on the paved fishing platform beside the pond.",
+      "2026-12-27: Added the Esri World Imagery source dated September 16, 2025. The pin is on the paved platform at the edge of the central pond. The pins did not change."
     ],
     "ratingBasis": "Subjective fit estimate for bank fishing, assessed 2026-10-24. Reasons are interpretations to reconsider on every update, not objective facts.",
     "updateProtocol": "Re-open owner access notices, regulations, emergency changes, stocking delivery evidence and advisories. Look for at least one additional relevant source type, compare conflicting evidence, and reconsider every score rather than carrying reasoning forward as fact.",
@@ -6475,7 +6485,8 @@
       "sourceUrls": [
         "https://myodfw.com/articles/easy-angling-willamette-zone",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13684909.90,5639233.66,-13684640.67,5639502.89&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13684909.90,5639233.66,-13684640.67,5639502.89&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13684974.23,5639242.20,-13684634.23,5639582.20&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -105223,6 +105234,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "Open sand lies at the foot of the boat ramp, with brush on both sides."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, September 22, 2025: Dayton Landing",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700300.81,5656317.77,-13699960.81,5656657.77&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image September 22, 2025. Part of the gravel lot is visible. Trees hide the ramp and the sand at the fishing pin."
       }
     ],
     "parking": {
@@ -105250,10 +105269,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery dated September 22, 2025, centered on the fishing pin, plus the summer 2024 state image.",
-      "notes": "The September 22, 2025 Esri image shows the river and trees along the bank. The summer 2024 state image shows the gravel lot, the short lane, and open sand at the foot of the ramp.",
+      "notes": "The September 22, 2025 Esri image shows part of the gravel lot, and trees hide the ramp and the sand. The summer 2024 state image shows the gravel lot, the short lane, and open sand at the foot of the ramp.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -105295,7 +105315,8 @@
       "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: Oregon 2026 Willamette Zone regulations, read 2026-10-27 (will-rules, kept as yamhill-rules-season-reviewed-20261030); OHA fish consumption guidance, read 2026-10-27 (health, kept as oha-fish-20261221); Oregon Health Authority fish consumption advisories, read 2026-12-12 (oha-fish-meals-20261212, kept as oha-fish-20261221); Oregon Health Authority Fish Consumption Advisories, read 2026-12-16 (oha-fish-advisories-20261216, kept as oha-fish-20261221); OHA live cyanobacteria advisory records, read 2026-11-05 (oha-current-records-20261105, kept as oha-algae-20261221); Oregon Health Authority harmful algae bloom advisories, read 2026-12-16, published 2026-12-16 (oha-habs-arcgis-20261216, kept as oha-algae-20261221).",
       "2026-12-27: Rewrote the inactive reason to name the hidden bank beside the ramp. The county page and the Marine Board report show no closure of the landing.",
       "2026-12-27: Activated. A centered 2024 state image shows open sand beside the ramp, about 60 meters from the lot. Added the bank pin. Bass and crappie may be kept now.",
-      "2026-12-27: Rechecked the bank on Esri World Imagery dated September 22, 2025. Trees hide part of the bank. The listing stays active."
+      "2026-12-27: Rechecked the bank on Esri World Imagery dated September 22, 2025. Trees hide part of the bank. The listing stays active.",
+      "2026-12-27: Added the Esri World Imagery source dated September 22, 2025. Part of the lot is visible, and trees hide the ramp and the sand at the pin. The summer 2024 state image shows that sand. The pins did not change."
     ],
     "overallReason": "A public ramp on the lower Yamhill with slow water and a credible smallmouth and crappie fishery. The short bank makes room less dependable than at a lake.",
     "checkedAt": "2026-12-27",
@@ -105336,7 +105357,8 @@
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700290.80,5656444.46,-13700120.43,5656614.83&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700215.99,5656402.58,-13700045.63,5656572.95&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700215.99,5656402.58,-13700045.63,5656572.95&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700300.81,5656317.77,-13699960.81,5656657.77&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "waterQuality": {
@@ -124208,6 +124230,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "A concrete path leads down the slope to an open sandy bench. The pin is on the bench, about 10 meters from the water."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, September 16, 2025: Rogers Landing",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13688631.30,5666484.52,-13688291.30,5666824.52&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image September 16, 2025. The striped car lot, the paved path, a short dock, and a small beach are visible. The fishing pin is on a small sandy opening among trees just east of the beach."
       }
     ],
     "parking": {
@@ -124235,10 +124265,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery dated September 16, 2025, centered on the fishing pin, plus the summer 2024 state image.",
-      "notes": "The September 16, 2025 Esri image shows the car lot, the path, a short dock, and a sandy bench above the beach.",
+      "notes": "The September 16, 2025 Esri image shows the striped car lot, the paved path, a short dock, and a small beach. The fishing pin is on a small sandy opening among trees just east of the beach.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -124276,7 +124307,8 @@
       "2026-12-21: The county and Marine Board list Rogers Landing as open. Parking moved to the car lot by the beach path, and room to fish dropped to 5. The top of the beach is at 67.5 feet (NAVD88), and the Newberg gauge 350 meters away read 68.95 feet on the evening of December 21 and was rising, so the beach is under water. The aerial is from September 16, 2025, at low water. The fishing point came off the map, and the spot is unavailable.",
       "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: Oregon State Marine Board current access report, read 2026-10-27 (or-rogers-bank-access-status, kept as marine-board-report-20261221); Oregon Health Authority harmful algae bloom advisories, read 2026-12-16, published 2026-12-16 (oha-habs-arcgis-20261216, kept as oha-algae-20261221).",
       "2026-12-27: Activated. Yamhill County lists fishing at the landing and posts no closure. A centered 2024 state image shows the car lot, the concrete path, and an open sandy bench. Added the bank pin and Salem's December 21 water-contact advice. River levels stay in the access notes (docs/adr/0012-no-automated-high-water-gate.md).",
-      "2026-12-27: Rechecked the bank on Esri World Imagery dated September 16, 2025. The lot, path, and sandy bench are still visible."
+      "2026-12-27: Rechecked the bank on Esri World Imagery dated September 16, 2025. The lot, path, and sandy bench are still visible.",
+      "2026-12-27: Added the Esri World Imagery source dated September 16, 2025. The lot, the path, the dock, and the beach are visible, and the pin is on a small sandy opening just east of the beach. The pins did not change."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -124328,7 +124360,8 @@
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13688679.72,5666645.19,-13688509.16,5666815.75&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13688546.58,5666569.24,-13688376.02,5666739.80&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13688546.58,5666569.24,-13688376.02,5666739.80&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13688631.30,5666484.52,-13688291.30,5666824.52&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "checkedAt": "2026-12-27",
@@ -126081,6 +126114,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "The pin is on the open gravel bar between the parking area and the river, about 15 meters from the water."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Ediger Landing",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13697547.99,5635723.66,-13697207.99,5636063.66&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. The river is high. The ferry is at the landing, the upper gravel is dry, and a patch of the gravel bar is above water. The river covers the fishing pin."
       }
     ],
     "parking": {
@@ -126108,10 +126149,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Latest Esri World Imagery dated February 3, 2024, and state aerial imagery from summer 2024, centered on each pin.",
-      "notes": "The upper gravel and a wide open gravel bar are visible, with the water about 15 meters past the bank pin.",
+      "notes": "The summer 2024 state image shows the upper gravel and a wide open gravel bar, with the water about 15 meters past the bank pin. The river is higher in the February 3, 2024 Esri image and covers the pin and most of the bar.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -126151,7 +126193,8 @@
       "2026-12-22: Turned off. The ground at the fishing point is 102.4 feet NAVD88 and high water can reach 105.3 feet through December 29. The check requires 3 feet between them, and no higher open ground was found within about 15 meters on the same public bank.",
       "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: Oregon Health Authority harmful algae bloom advisories, read 2026-12-16, published 2026-12-16 (oha-habs-arcgis-20261216, kept as oha-algae-20261221).",
       "2026-12-27: Reactivated. The county lists fishing and posts no closure. The Willamette at Salem read 11.95 feet on the evening of December 26, below the 16-foot level that covers most of the bar.",
-      "2026-12-27: Moved the bank pin off the parking area and onto the open gravel bar, about 15 meters from the water in the 2024 state image."
+      "2026-12-27: Moved the bank pin off the parking area and onto the open gravel bar, about 15 meters from the water in the 2024 state image.",
+      "2026-12-27: Added the Esri World Imagery source dated February 3, 2024. High water covers the pin and most of the bar. The pin is on dry gravel in the later summer 2024 state image. The pins did not change."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -126202,7 +126245,8 @@
         "https://www.yamhillcounty.gov/facilities/facility/details/Ediger-Landing-14",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13697570.89,5635748.84,-13697301.76,5636017.97&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13697570.89,5635748.84,-13697301.76,5636017.97&bboxSR=3857&imageSR=3857&size=760,760&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13697547.99,5635723.66,-13697207.99,5636063.66&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "checkedAt": "2026-12-27",
@@ -126506,6 +126550,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "The pin is on the dock over open water, below the ramp."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Mission Lake",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13698246.07,5633631.32,-13697906.07,5633971.32&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. The fishing pin is on the dock. High water surrounds the dock and covers the ramp. Trees shade the lot."
       }
     ],
     "parking": {
@@ -126533,10 +126585,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Latest Esri World Imagery dated February 3, 2024, and state aerial imagery from summer 2024, centered on each pin.",
-      "notes": "The paved lot, the ramp, and the dock are visible. The dock also shows in 2022 state imagery.",
+      "notes": "The paved lot, the ramp, and the dock are visible in the summer 2024 state image. The dock also shows in 2022 state imagery. In the February 3, 2024 Esri image, high water surrounds the dock and covers the ramp.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -126584,7 +126637,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-27: Checked the manager, closure, rule, advisory, and stocking sources. Nothing changed.",
       "2026-12-27: Pinned the dock after inspecting centered 2022 and 2024 state images. Dropped water level from the inactive reason. The posted flood closure keeps the bank inactive through January 2.",
-      "2026-12-27: Set active so directions return when the posted flood closure ends. The dated closure keeps the listing closed through January 2. The pins did not change."
+      "2026-12-27: Set active so directions return when the posted flood closure ends. The dated closure keeps the listing closed through January 2. The pins did not change.",
+      "2026-12-27: Added the Esri World Imagery source dated February 3, 2024. The pin is on the dock. High water surrounds the dock and covers the ramp. The pins did not change."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -126634,7 +126688,8 @@
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99",
         "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698130.76,5633826.07,-13697960.83,5633996.01&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698161.04,5633716.35,-13697991.11,5633886.29&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698161.04,5633716.35,-13697991.11,5633886.29&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13698246.07,5633631.32,-13697906.07,5633971.32&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "checkedAt": "2026-12-27",
@@ -127023,6 +127078,14 @@
         "checkedAt": "2026-12-27",
         "kind": "manager",
         "supports": "Lists Spong’s Landing at $10 a day from April 1 through October 31 and an annual pass at $60. The park rules say \"Dogs must be under owner's control at all times\" and \"No alcohol\"."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Spong's Landing",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700719.93,5624029.09,-13700269.93,5624479.09&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. The paved loop, the lawn, and trees along the river are visible. High water reaches the trees and covers the sandy opening."
       }
     ],
     "parking": {
@@ -127051,10 +127114,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Latest Esri World Imagery dated February 3, 2024, and state aerial imagery from summer 2024, centered on each pin.",
-      "notes": "The paved loop, the lawn, a worn path, and a sandy opening at the river are visible. The opening also shows in 2022 state imagery.",
+      "notes": "The summer 2024 state image shows the paved loop, the lawn, a worn path, and a sandy opening at the river. The opening also shows in 2022 state imagery. High water covers it in the February 3, 2024 Esri image.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -127095,7 +127159,8 @@
       "2026-12-27: Activated. Centered 2022 and 2024 state images show the worn path and the sandy opening, and a May 2025 visitor describes a popular fishing area there. Added the bank pin.",
       "2026-12-27: Moved the parking pin from 45.017253, -123.071957 to 45.017285, -123.071918, on a marked stall. The old point was in the loop lane. The coordinator checked the new point on a centered 2024 state aerial crop.",
       "2026-12-27: Corrected the county park page link to https://park-marioncounty.hub.arcgis.com/pages/spongs-landing. The old link returns a 404 error. That page still lists parking at $5 a day and $30 a year. The county’s December 16 order and its parking rules page list $10 and $60, so the access notes give both.",
-      "2026-12-27: Corrected the dog rule. The county park rules allow dogs under the owner’s control, and the brochure asks for a leash. The rules ban alcohol."
+      "2026-12-27: Corrected the dog rule. The county park rules allow dogs under the owner’s control, and the brochure asks for a leash. The rules ban alcohol.",
+      "2026-12-27: Added the Esri World Imagery source dated February 3, 2024. High water covers the sandy opening. The later summer 2024 state image shows it open. The pins did not change."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -127147,7 +127212,8 @@
         "https://www.co.marion.or.us/PW/Parks/Documents/ParksBrochure_Map.pdf",
         "http://www.casingoregon.com/2025/05/finding-oregons-roots-lincoln-and.html",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700392.46,5624153.15,-13700222.71,5624322.91&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700579.81,5624169.21,-13700410.06,5624338.97&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700579.81,5624169.21,-13700410.06,5624338.97&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700719.93,5624029.09,-13700269.93,5624479.09&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "checkedAt": "2026-12-27",
@@ -129380,6 +129446,14 @@
         "checkedAt": "2026-12-27",
         "kind": "access",
         "supports": "One reply says the pond closed because people left trash. Another says the parking is closed and describes catching bluegill there that summer. The September 2026 article describes people fishing at the pond."
+      },
+      {
+        "id": "state-site-20261227",
+        "title": "Oregon state aerial imagery, summer 2024: Walling Pond",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13695219.19,5608564.68,-13694879.19,5608904.68&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Two cars are parked on the 16th Street shoulder just north of the parking pin. The old lot is empty, with barriers along its edges. Worn paths run along the west and north banks, and the fishing pin is beside a tree next to open bare ground on the west bank."
       }
     ],
     "parking": {
@@ -129406,10 +129480,11 @@
     },
     "visualVerification": {
       "status": "checked",
-      "method": "Latest Esri World Imagery dated February 3, 2024.",
-      "notes": "Vehicles are parked on the 16th Street shoulder. Barriers surround the old lot, and the west bank is open with worn paths.",
+      "method": "State aerial imagery from summer 2024, the later image, and Esri World Imagery dated February 3, 2024.",
+      "notes": "Both images show vehicles parked on the 16th Street shoulder, barriers around the old lot, and worn paths on the west bank. The old lot is empty in the summer 2024 image.",
       "sourceIds": [
-        "esri-site-20261227"
+        "esri-site-20261227",
+        "state-site-20261227"
       ]
     },
     "walk": {
@@ -129466,7 +129541,8 @@
       "2026-12-27: Checked the manager, closure, rule, advisory, and stocking sources. Nothing changed.",
       "2026-12-27: Reviewed the access again. Barriers still block the old parking area, and no legal parking or permitted path has been found. The listing stays inactive.",
       "2026-12-27: Set active. The September 20, 2026 article reports the owners' day-use welcome sign and people fishing at the pond, and no notice closing it was found. Added best-effort pins on the 16th Street shoulder and the west bank from the February 3, 2024 Esri image, and moved the map marker to the bank. Listed crappie on the strength of two fishing websites. ODFW's fish distribution service, queried in full, records only rainbow trout and largemouth bass here.",
-      "2026-12-27: Listed trout. ODFW fish distribution records rainbow trout. Willamette Zone lakes allow 5 trout a day, 8 inch minimum, open all year. Crappie listings have no catch report and no ODFW crappie record. Stocking remains stopped."
+      "2026-12-27: Listed trout. ODFW fish distribution records rainbow trout. Willamette Zone lakes allow 5 trout a day, 8 inch minimum, open all year. Crappie listings have no catch report and no ODFW crappie record. Stocking remains stopped.",
+      "2026-12-27: Added the summer 2024 state image, which is later than the February 3, 2024 Esri image. It shows cars on the 16th Street shoulder, an empty old lot behind barriers, and open bare ground on the west bank. The pins did not change."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -129516,7 +129592,8 @@
         "https://www.reddit.com/r/SALEM/comments/1p9hef5/walling_pond_any_fishers/",
         "https://www.oregonfishreports.com/lakes/1371/walling-pond.php",
         "https://www.fishingtipsdaily.com/fishing-locations/oregon/walling-pond/",
-        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13695219.19,5608564.68,-13694879.19,5608904.68&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "checkedAt": "2026-12-27",
@@ -129535,7 +129612,7 @@
       "findings": [
         "September 20, 2026 reporting says the public has fished here for at least 50 years and quotes the owners' day-use sign.",
         "Concrete barriers have closed the parking lot entrances since fall 2023.",
-        "Vehicles are parked on the 16th Street shoulder in the February 3, 2024 image.",
+        "Vehicles are parked on the 16th Street shoulder in the February 3, 2024 and summer 2024 images.",
         "Worn paths follow the west bank.",
         "A November 2025 Reddit reply said the pond had closed. The September 2026 article describes people fishing there."
       ]
@@ -131963,6 +132040,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "A small open beach of sand and gravel, about 10 meters wide, lies between trees at the river."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Spring Valley Access",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700014.83,5631479.89,-13699674.83,5631819.89&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. The paved pull-in and the turnaround are visible. High water reaches the trees, and the small beach is not visible."
       }
     ],
     "parking": {
@@ -131991,10 +132076,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Latest Esri World Imagery dated February 3, 2024, and state aerial imagery from summer 2024, centered on each pin.",
-      "notes": "The paved pull-in, the turnaround beside it, and a small open beach at the river are visible. The beach is about 60 meters from the pull-in, and trees cover the trail to it.",
+      "notes": "The summer 2024 state image shows the paved pull-in, the turnaround beside it, and a small open beach at the river. The beach is about 60 meters from the pull-in, and trees cover the trail to it. In the February 3, 2024 Esri image, high water reaches the trees and the beach is not visible.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -132036,7 +132122,8 @@
       "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: Oregon Health Authority harmful algae bloom advisories, read 2026-12-16, published 2026-12-16 (oha-habs-arcgis-20261216, kept as oha-algae-20261221).",
       "2026-12-27: Rewrote the inactive reason to name the unmapped casting spots. Aerial imagery shows one small lawn opening at the river, and no source ties it to the trail, so the pin stays off the map.",
       "2026-12-27: Activated. A centered 2024 state image shows a small open beach about 45 meters from the turnaround. Moved the parking pin onto the pavement and added the bank pin.",
-      "2026-12-27: Moved the parking pin from 45.064195, -123.068367 to 45.06419, -123.06856, on the paved pull-in beside the turnaround. The coordinator checked the new point on a centered 2024 state aerial crop."
+      "2026-12-27: Moved the parking pin from 45.064195, -123.068367 to 45.06419, -123.06856, on the paved pull-in beside the turnaround. The coordinator checked the new point on a centered 2024 state aerial crop.",
+      "2026-12-27: Added the Esri World Imagery source dated February 3, 2024. High water reaches the trees, and the small beach is not visible. The later summer 2024 state image shows it open. The pins did not change."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -132087,7 +132174,8 @@
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=217",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13699992.90,5631548.39,-13699823.00,5631718.29&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13699929.78,5631564.94,-13699759.88,5631734.84&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13699929.78,5631564.94,-13699759.88,5631734.84&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700014.83,5631479.89,-13699674.83,5631819.89&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "checkedAt": "2026-12-27",
@@ -151712,6 +151800,14 @@
         "publishedAt": "2026-12-23",
         "kind": "manager",
         "supports": "The page, last changed December 23, no longer carries the August 25 closure notice. It does not say that the trail reopened."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, April 13, 2025: Independence Riverview Park",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13712669.63,5598104.07,-13712329.63,5598444.07&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image April 13, 2025. Cars are parked in the public lot, and open grass leads toward the river. A narrow bare strip shows at the water. The river covers the lower gravel and the fishing pin."
       }
     ],
     "parking": {
@@ -151740,10 +151836,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery dated April 13, 2025, centered on the fishing pin, plus the summer 2024 state image.",
-      "notes": "The April 13, 2025 Esri image shows the public lot, the open grass, and a gravel edge beside the river.",
+      "notes": "The April 13, 2025 Esri image shows the public lot, the open grass, and a narrow bare strip at the water. The river covers the lower gravel and the fishing pin in that image. The summer 2024 state image shows the pin on open gravel.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -151782,7 +151879,8 @@
       "2026-12-27: Moved the bank pin from the grass to the gravel apron beside the river after inspecting centered 2022 and 2024 state images. Moved the next review to January 1, the day after the city’s posted end date.",
       "2026-12-27: Reread the city trail page, last changed December 23. The August 25 closure notice is gone, and no reopening notice was found. Removed the statement that the trail is closed, and kept the advice to stay in the park.",
       "2026-12-27: Updated the trail page source. The December 23 page no longer posts the November closure and offers trail parking at Riverview Park, the dog park, and 10 DeAnn Drive. Replaced the November water note in the description.",
-      "2026-12-27: Rechecked the bank on Esri World Imagery dated April 13, 2025. The lot, grass, and gravel edge are still visible."
+      "2026-12-27: Rechecked the bank on Esri World Imagery dated April 13, 2025. The lot, grass, and gravel edge are still visible.",
+      "2026-12-27: Added the Esri World Imagery source dated April 13, 2025. The river covers the lower gravel, and the pin is about 9 meters past the waterline. The pin is on open gravel in the summer 2024 state image. This corrects the earlier line that says the gravel edge is still visible. The pins did not change."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -176894,6 +176992,14 @@
         "checkedAt": "2026-12-27",
         "kind": "river gauge",
         "supports": "The river was at 6.04 feet on the evening of December 26, with a forecast crest of 6.43 feet."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, April 14, 2025: Stayton Riverfront Park east bank",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13668660.58,5589016.74,-13668320.58,5589356.74&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image April 14, 2025. The park paths are visible. A spur trail reaches a pale, open gravel margin at the fishing pin. Brush lines the rest of the bank."
       }
     ],
     "parking": {
@@ -176920,7 +177026,7 @@
     },
     "visualVerification": {
       "method": "Esri World Imagery dated April 14, 2025, centered on the fishing pin, plus the earlier lot image and 2024 state bank image.",
-      "notes": "The April 14, 2025 Esri image shows the park paths and the open river bank. Trees line the water.",
+      "notes": "The April 14, 2025 Esri image shows the park paths and a spur trail to a pale, open gravel margin at the fishing pin. Brush lines the rest of the bank.",
       "sourceIds": [
         "stayton-riverfront-fishing",
         "stayton-riverfront-entry",
@@ -176930,7 +177036,8 @@
         "stayton-reach-conditions",
         "stayton-season",
         "north-santiam-stayton-riverfront-parking",
-        "north-santiam-stayton-riverfront-fishing-20261227"
+        "north-santiam-stayton-riverfront-fishing-20261227",
+        "esri-recheck-20261227"
       ],
       "status": "checked"
     },
@@ -176965,7 +177072,8 @@
       "2026-12-27: Moved the parking pin from 44.7964857, -122.7887924 to 44.796561, -122.788738, on the open gravel lot. The coordinator checked the new point on a centered 2024 state aerial crop.",
       "2026-12-27: Replaced the canal rule source with the current municipal code. Section 8.12.040(8) bans fishing in the Stayton Ditch, also called the Power Canal. The river bank is separate, and its status did not change.",
       "2026-12-27: Rechecked the bank on Esri World Imagery dated April 14, 2025. The park paths and river bank are still visible.",
-      "2026-12-27: Restored the December 12 record of stayton-canal and the December 22 record of bank-height-20261222, which an earlier edit had overwritten. The municipal code now has its own source, stayton-ditch-code-20261227, and the December 27 ground height reading is bank-height-20261227."
+      "2026-12-27: Restored the December 12 record of stayton-canal and the December 22 record of bank-height-20261222, which an earlier edit had overwritten. The municipal code now has its own source, stayton-ditch-code-20261227, and the December 27 ground height reading is bank-height-20261227.",
+      "2026-12-27: Added the Esri World Imagery source dated April 14, 2025. A spur trail reaches a pale, open gravel margin at the pin. The pins did not change."
     ],
     "overallReason": "An established city trail reaches a casting shore when flow permits. Winter river conditions and weak keeper prospects lower the December appeal.",
     "seasonality": {
@@ -180342,6 +180450,14 @@
         "kind": "advisory",
         "supports": "About 87,000 gallons of untreated sewage leaked on December 20 at the plant at 3045 River Road N. The leak is fixed. Signs advise people to avoid contact with the Willamette River while the city tests the water. The notice names no fishing ban and no river reach.",
         "publishedAt": "2026-12-21"
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, September 25, 2025: Social Security Hole",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13708096.57,5603421.68,-13707756.57,5603761.68&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image September 25, 2025. A gravel parking strip runs beside the orchard. The fishing pin is on open sand and gravel at the river."
       }
     ],
     "parking": {
@@ -180368,7 +180484,7 @@
     },
     "visualVerification": {
       "method": "Esri World Imagery dated September 25, 2025, centered on the fishing pin, plus the earlier parking aerial, 2024 state bank image, and county photographs.",
-      "notes": "The September 25, 2025 Esri image shows the gravel standing area along the river beside the orchard road.",
+      "notes": "The September 25, 2025 Esri image shows the gravel parking strip beside the orchard and open sand and gravel at the river, where the fishing pin sits.",
       "sourceIds": [
         "social-county",
         "social-map",
@@ -180378,7 +180494,8 @@
         "social-salem-stage",
         "social-warmwater",
         "willamette-social-security-hole-parking",
-        "willamette-social-security-hole-fishing"
+        "willamette-social-security-hole-fishing",
+        "esri-recheck-20261227"
       ],
       "status": "checked"
     },
@@ -180407,7 +180524,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-27: Reactivated. The county page lists fishing and year-round hours, and the county alert page had no active alerts, so no current high-water closure was found.",
       "2026-12-27: Removed trout, which must be released in this reach.",
-      "2026-12-27: Rechecked the bank on Esri World Imagery dated September 25, 2025. The gravel standing area is still visible."
+      "2026-12-27: Rechecked the bank on Esri World Imagery dated September 25, 2025. The gravel standing area is still visible.",
+      "2026-12-27: Added the Esri World Imagery source dated September 25, 2025. The parking strip is visible, and the pin is on open sand and gravel at the river. The pins did not change."
     ],
     "overallReason": "A short lawful walk to open gravel, with a warmer-weather smallmouth fishery and seasonal salmon. Winter water level can close the park.",
     "seasonality": {
@@ -233032,6 +233150,22 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "An open gravel bar runs west along the north bank. The pin is on it, about 45 meters west of the boat ramp."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, August 31, 2025: Santiam Rest Area gravel bar",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13698541.96,5580088.81,-13698201.96,5580428.81&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image August 31, 2025. The fishing pin is on a wide, open gravel bar. The access road and the ramp area are visible, with cars near the bridge."
+      },
+      {
+        "id": "esri-recheck-parking-20261227",
+        "title": "Esri World Imagery, August 31, 2025: Santiam Rest Area passenger lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13698390.12,5580603.31,-13698050.12,5580943.31&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image August 31, 2025. Cars are parked in the striped passenger lot beside the rest area building. The parking pin is on the east edge of that lot. The larger truck lot is just south."
       }
     ],
     "parking": {
@@ -233058,11 +233192,13 @@
     },
     "visualVerification": {
       "status": "checked",
-      "method": "Esri World Imagery dated August 31, 2025, centered on the fishing pin, plus the summer 2024 state image.",
-      "notes": "The August 31, 2025 Esri image shows the passenger lot, the ramp, and an open gravel bar west of the ramp.",
+      "method": "Esri World Imagery dated August 31, 2025, centered on each pin, plus the summer 2024 state image.",
+      "notes": "The August 31, 2025 Esri images show cars in the passenger lot, the access road and ramp area, and a wide, open gravel bar at the fishing pin.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227",
+        "esri-recheck-parking-20261227"
       ]
     },
     "walk": {
@@ -233095,7 +233231,8 @@
       "2026-12-23: Moved parking from (44.738811, -123.053803) to (44.740581, -123.053205), confirmed on a newly centered 100-meter image. The old parking coordinate lies on the gravel service-road approach. The replacement is in marked passenger parking. Withheld the former fishing pin (44.737665, -123.054453). The old fishing coordinate lies inland in brush above the river margin west of the ramp. The Oregon Travel Information Council published access information for the service road and the ramp. Permission and a usable approach for bank fishing west of the ramp remain unconfirmed.",
       "2026-12-27: Checked the manager, closure, rule, advisory, and state fishing sources. Nothing changed.",
       "2026-12-27: Activated. Centered 2024 state images show the service road and an open gravel bar west of the ramp. Added the bank pin and the scores that waited on it. The bar was under water in the 2022 image.",
-      "2026-12-27: Rechecked the bank on Esri World Imagery dated August 31, 2025. The gravel bar west of the ramp is still open."
+      "2026-12-27: Rechecked the bank on Esri World Imagery dated August 31, 2025. The gravel bar west of the ramp is still open.",
+      "2026-12-27: Added the Esri World Imagery source dated August 31, 2025. The pin is on a wide, open gravel bar. A second image centered on the parking pin shows the passenger lot. The pins did not change."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
@@ -233125,7 +233262,9 @@
         "https://oregontic.com/news-press/safe-summer-vacation-driving-tips/",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698304.59,5580688.84,-13698135.65,5580857.78&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698456.43,5580174.34,-13698287.49,5580343.28&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698456.43,5580174.34,-13698287.49,5580343.28&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13698541.96,5580088.81,-13698201.96,5580428.81&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13698390.12,5580603.31,-13698050.12,5580943.31&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -233336,6 +233475,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "The pin is on a grass strip between a gravel track and the rock edge of the river, east of the bridge."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, April 14, 2025: Stayton Bridge ramp",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13669529.65,5588542.54,-13669189.65,5588882.54&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image April 14, 2025. The ramp is west of the bridge, with a gravel lot and a gravel track. The fishing pin is on the grass strip along the river east of the bridge."
       }
     ],
     "parking": {
@@ -233364,10 +233511,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery dated April 14, 2025, centered on the fishing pin, plus the summer 2024 state image.",
-      "notes": "The April 14, 2025 Esri image shows the ramp, the gravel track, and a grass strip along the river east of the bridge.",
+      "notes": "The April 14, 2025 Esri image shows the ramp west of the bridge, the gravel lot and track, and a grass strip along the river east of the bridge. The fishing pin is on that strip.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -233402,7 +233550,8 @@
       "2026-12-23: Moved parking from (44.790898, -122.794149) to (44.790838, -122.795136), confirmed on a newly centered 100-meter image. The old parking coordinate is in vegetation east of the bridge. The replacement lies in the gravel lot west of the bridge. Withheld the former fishing pin (44.791056, -122.794239). The old fishing coordinate is on gravel inland from the shoreline and within about 35 feet of the bridge edge. The county site statement and the published setback rule supersede the prior lack of direct manager evidence. The existing apron position lies within about 35 feet of the bridge edge in the centered image.",
       "2026-12-27: Checked the manager, closure, rule, advisory, and state fishing sources. Nothing changed.",
       "2026-12-27: Activated. Centered 2024 state images show the lot, the track under the bridge, and a grass strip outside the county’s 50-foot limit. Added the bank pin and the scores that waited on it.",
-      "2026-12-27: Rechecked the bank on Esri World Imagery dated April 14, 2025. The ramp, track, and grass strip are still visible."
+      "2026-12-27: Rechecked the bank on Esri World Imagery dated April 14, 2025. The ramp, track, and grass strip are still visible.",
+      "2026-12-27: Added the Esri World Imagery source dated April 14, 2025. The ramp, the gravel lot, and the track are visible, and the pin is on the grass strip east of the bridge. The pins did not change."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
@@ -233433,7 +233582,8 @@
         "https://www.linncountyor.gov/parksrec/park/stayton-bridge-boat-ramp",
         "https://www.linncountyor.gov/parksrec/page/park-rules",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13669576.56,5588568.55,-13669407.47,5588737.64&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13669444.20,5588628.00,-13669275.11,5588797.09&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13669444.20,5588628.00,-13669275.11,5588797.09&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13669529.65,5588542.54,-13669189.65,5588882.54&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -241055,6 +241205,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "The pin is on open sand at a bend in the river. Trees hide the trail down to it."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, April 13, 2025: Sarah Helmick State Recreation Site",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13719158.18,5587063.56,-13718778.18,5587443.56&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image April 13, 2025. Cars are parked in the west lot. Trees and higher water hide the beach. The fishing pin is at the edge of the shaded water."
       }
     ],
     "parking": {
@@ -241084,10 +241242,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery dated April 13, 2025, centered on the fishing pin, plus the summer 2024 state image.",
-      "notes": "Trees hide the beach in the April 13, 2025 Esri image. The summer 2024 state image shows the striped west lot and an open sand beach.",
+      "notes": "Trees and higher water hide the beach in the April 13, 2025 Esri image, which shows cars in the west lot. The summer 2024 state image shows the striped west lot and an open sand beach.",
       "sourceIds": [
         "pin-parking-20261227",
-        "pin-fishing-20261227"
+        "pin-fishing-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -241119,7 +241278,8 @@
       "2026-12-27: Checked the manager, closure, rule, advisory, and state fishing sources. Nothing changed.",
       "2026-12-27: Added the parking pin after a centered 2024 state image showed the striped lot. The bank stays inactive because trees hide the way down.",
       "2026-12-27: Activated. A centered 2024 state image shows an open sand beach. A 2008 newspaper article and visitor reviews from 2020 and 2025 describe trails down to it. Moved parking to the paved west lot, moved the marker to the beach, and added the bank pin and the scores that waited on it.",
-      "2026-12-27: Rechecked the bank on Esri World Imagery dated April 13, 2025. Trees hide the beach. The listing stays active on the earlier open-beach image, the park trails, and visitor reports."
+      "2026-12-27: Rechecked the bank on Esri World Imagery dated April 13, 2025. Trees hide the beach. The listing stays active on the earlier open-beach image, the park trails, and visitor reports.",
+      "2026-12-27: Added the Esri World Imagery source dated April 13, 2025. Trees and higher water hide the beach. The summer 2024 state image shows it open at the pin. The pins did not change."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
@@ -241157,7 +241317,8 @@
         "https://outreserve.com/stays/united-states/oregon/monmouth/sarah-helmick-state-recreation-site",
         "https://www.oregon.gov/OSMB/forms-library/Documents/Publications/WillametteRiverGuide07.pdf",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13718889.18,5587130.92,-13718720.12,5587299.98&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13719052.71,5587169.03,-13718883.65,5587338.09&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13719052.71,5587169.03,-13718883.65,5587338.09&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13719158.18,5587063.56,-13718778.18,5587443.56&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -254585,6 +254746,22 @@
         "checkedAt": "2026-12-26",
         "kind": "aerial imagery",
         "supports": "The path reaches a T-shaped pier on the south shore of the pond."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, April 13, 2025: E.E. Wilson Pond",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13715556.14,5575453.18,-13715216.14,5575793.18&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image April 13, 2025. The rectangular pond and the shore path are visible. The fishing pin is on the T-shaped south pier. Two more T-shaped piers stand on the east and west shores."
+      },
+      {
+        "id": "esri-recheck-parking-20261227",
+        "title": "Esri World Imagery, April 13, 2025: E.E. Wilson lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13715445.94,5574226.83,-13715105.94,5574566.83&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image April 13, 2025. Cars are parked in the lot north of the road, and the parking pin is in that lot. A gravel road runs north past the lot."
       }
     ],
     "parking": {
@@ -254612,11 +254789,13 @@
     },
     "visualVerification": {
       "status": "checked",
-      "method": "Esri World Imagery dated April 13, 2025, centered on the south pier, plus the summer 2024 state image.",
-      "notes": "The April 13, 2025 Esri image shows the rectangular pond, the shore path, and the T-shaped pier on the south bank.",
+      "method": "Esri World Imagery dated April 13, 2025, centered on each pin, plus the summer 2024 state image.",
+      "notes": "The April 13, 2025 Esri images show cars in the lot, the rectangular pond, the shore path, and the T-shaped pier on the south bank. Two more piers stand on the east and west shores.",
       "sourceIds": [
         "aerial-parking-20261226",
-        "aerial-pier-20261226"
+        "aerial-pier-20261226",
+        "esri-recheck-20261227",
+        "esri-recheck-parking-20261227"
       ]
     },
     "walk": {
@@ -254647,7 +254826,8 @@
     "researchLog": [
       "2026-12-26: Added after confirming the lot, the path, and the south pier.",
       "2026-12-27: Checked the manager, closure, rule, advisory, and stocking sources. Nothing changed.",
-      "2026-12-27: Rechecked the south pier on Esri World Imagery dated April 13, 2025. The pier and shore path are still visible."
+      "2026-12-27: Rechecked the south pier on Esri World Imagery dated April 13, 2025. The pier and shore path are still visible.",
+      "2026-12-27: Added the Esri World Imagery source dated April 13, 2025. The pin is on the south pier. A second image centered on the parking pin shows cars in the lot. Esri's closest zoom shows an August 9, 2014 image with the pond mostly drained, so the sources use the wider April 13, 2025 view. The pins did not change."
     ],
     "checkedAt": "2026-12-26",
     "accessAudit": {
@@ -254669,7 +254849,7 @@
       "findings": [
         "The state names three piers and an accessible path.",
         "The pond is open to fishing all year.",
-        "The lot and the south pier are visible in 2024 imagery."
+        "The lot and the south pier are visible in summer 2024 and April 13, 2025 imagery."
       ]
     },
     "availability": {
@@ -254684,7 +254864,9 @@
         "https://oregon.public.law/rules/oar_635-008-0190",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13715381.45,5574291.32,-13715170.42,5574502.35&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13715449.46,5575559.87,-13715322.83,5575686.50&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13715449.46,5575559.87,-13715322.83,5575686.50&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13715556.14,5575453.18,-13715216.14,5575793.18&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13715445.94,5574226.83,-13715105.94,5574566.83&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -255912,6 +256094,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "Patches of open ground are visible at the edge of the river inside the park."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Palma Ciea Park",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13696986.94,5619785.20,-13696646.94,5620125.20&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. Houses and the end of the street are visible. Trees and shade cover the park and the bank, and high water reaches the trees. The small lot is hard to make out."
       }
     ],
     "parking": {
@@ -255933,11 +256123,12 @@
     "visualVerification": {
       "status": "partial",
       "method": "Latest Esri World Imagery dated February 3, 2024, and centered state aerial imagery from summer 2024 and summer 2022.",
-      "notes": "The small lot is visible. Open ground shows at the river in 2022, and trees hide it in 2024.",
+      "notes": "The small lot is visible in the summer 2024 state image. Open ground shows at the river in 2022, and trees hide it in both 2024 images. High water reaches the trees in the February 3, 2024 Esri image.",
       "sourceIds": [
         "pin-parking-20261227",
         "aerial-park-20261226",
-        "area-2022-20261227"
+        "area-2022-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -255968,7 +256159,8 @@
     "researchLog": [
       "2026-12-26: Added without pins. A January 2023 newspaper article found in the first research pass could not be reopened and is excluded as evidence.",
       "2026-12-27: Checked the manager, closure, rule, advisory, and state fishing sources. Added Salem’s December 21 water-contact advice; nothing else changed.",
-      "2026-12-27: Activated. The January 2023 newspaper article on the trail was reopened, and city minutes and visitor reviews agree with it. Added the parking pin after a centered 2024 state image. The bank pin stays off because trees hide the end of the trail."
+      "2026-12-27: Activated. The January 2023 newspaper article on the trail was reopened, and city minutes and visitor reviews agree with it. Added the parking pin after a centered 2024 state image. The bank pin stays off because trees hide the end of the trail.",
+      "2026-12-27: Added the Esri World Imagery source dated February 3, 2024. This image is centered on the map marker because the fishing pin is withheld. Trees and shade cover the bank, and high water reaches the trees. The pins did not change."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
@@ -256010,7 +256202,8 @@
         "https://www.runningtrails.net/trail/palma-ciea-park-keizer-or/",
         "https://library.municode.com/or/keizer/codes/code_of_ordinances?nodeId=PTIICOOR_CH28PARE",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13696842.78,5619848.32,-13696673.10,5620018.00&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2022/OSIP_2022_WM/ImageServer/exportImage?bbox=-13696934.12,5619827.11,-13696722.02,5620039.21&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2022/OSIP_2022_WM/ImageServer/exportImage?bbox=-13696934.12,5619827.11,-13696722.02,5620039.21&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13696986.94,5619785.20,-13696646.94,5620125.20&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -258705,6 +258898,22 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "The pin is in the regular stall area beside a parked vehicle, clear of the accessible stall and its striped aisle."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Filbert Grove gravel bar",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13699276.78,5634375.59,-13698936.78,5634715.59&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. High water covers the gravel bar and the fishing pin and reaches the trees."
+      },
+      {
+        "id": "esri-recheck-parking-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Filbert Grove parking",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13698694.36,5634247.10,-13698354.36,5634587.10&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. The paved loop and its striped stalls are visible. The parking pin is on the pavement on the west side of the loop, north of a crosswalk."
       }
     ],
     "parking": {
@@ -258734,12 +258943,14 @@
     "visualVerification": {
       "status": "checked",
       "method": "Latest Esri World Imagery dated February 3, 2024, and state aerial imagery from summer 2024, centered on each pin.",
-      "notes": "The stalls and the open bar are visible, and the bar also shows in 2022 state imagery. The parking pin is in the regular stall area beside a parked vehicle. The park map shows two trails between the lot and the bar, and trees hide their lower ends.",
+      "notes": "The summer 2024 state images show the stalls and the open bar, and the bar also shows in 2022 state imagery. High water covers the bar in the February 3, 2024 Esri image. The parking pin is in the regular stall area. The park map shows two trails between the lot and the bar, and trees hide their lower ends.",
       "sourceIds": [
         "oprd-guide-20261226",
         "aerial-parking-20261226",
         "pin-fishing-20261227",
-        "pin-parking-20261227"
+        "pin-parking-20261227",
+        "esri-recheck-20261227",
+        "esri-recheck-parking-20261227"
       ]
     },
     "walk": {
@@ -258772,7 +258983,8 @@
       "2026-12-27: Read the flood notice again. The Filbert Grove lot and trails are still closed through January 2, so the review stays on January 3.",
       "2026-12-27: Pinned the open gravel bar after inspecting centered 2022 and 2024 state images. The state parks guide maps two trails to it. The posted flood closure keeps the bank inactive through January 2.",
       "2026-12-27: Moved the parking pin about 6 meters northeast to 45.081855, -123.055938, in the regular stall area. The old point was in the accessible stall beside the striped aisle. Checked the new point on a centered 2024 state image. The posted flood closure keeps the bank inactive through January 2.",
-      "2026-12-27: Set active so directions return when the posted flood closure ends. The dated closure keeps the listing closed through January 2. The pins did not change."
+      "2026-12-27: Set active so directions return when the posted flood closure ends. The dated closure keeps the listing closed through January 2. The pins did not change.",
+      "2026-12-27: Added the Esri World Imagery source dated February 3, 2024. High water covers the bar and the pin. The later summer 2024 state image shows the bar open. A second image centered on the parking pin shows the paved loop and the stalls. The pins did not change."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
@@ -258807,7 +259019,9 @@
         "https://www.oregonhikers.org/field_guide/Willamette_Mission_Loop_Hike",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698726.19,5634211.73,-13698329.65,5634608.28&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13699191.76,5634460.61,-13699021.81,5634630.56&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698609.33,5634332.12,-13698439.38,5634502.07&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698609.33,5634332.12,-13698439.38,5634502.07&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13699276.78,5634375.59,-13698936.78,5634715.59&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13698694.36,5634247.10,-13698354.36,5634587.10&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -259947,6 +260161,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "Shows the main pond and its shore. The pier described in the 2017 plan cannot be made out."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, February 27, 2025: Aumsville Ponds, Young Lake",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13676775.77,5594959.25,-13676435.77,5595299.25&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 27, 2025. The gravel lot is visible, with open lawn on the north shore at the fishing pin. The lake has a small island, and a path runs along its west side."
       }
     ],
     "parking": {
@@ -259974,10 +260196,11 @@
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery dated February 27, 2025, centered on the fishing pin, plus the summer 2024 state image.",
-      "notes": "The February 27, 2025 Esri image shows the lot, the lawn, and the north shore.",
+      "notes": "The February 27, 2025 Esri image shows the gravel lot, open lawn on the north shore at the fishing pin, and a path along the west side of the lake.",
       "sourceIds": [
         "aerial-shore-20261227",
-        "aerial-pond-20261227"
+        "aerial-pond-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -260009,7 +260232,8 @@
     "researchLog": [
       "2026-12-27: Added after confirming the lot and the open north shore on two aerial images. The county brochure marks fishing, which satisfies the county code. The south pier could not be seen, so the pin marks the lawn.",
       "2026-12-27: Corrected the walking distance to about 48 yards. Lowered May from 7 to 6, because the state says early spring and fall are best.",
-      "2026-12-27: Rechecked the bank on Esri World Imagery dated February 27, 2025. The lot, lawn, and north shore are still visible."
+      "2026-12-27: Rechecked the bank on Esri World Imagery dated February 27, 2025. The lot, lawn, and north shore are still visible.",
+      "2026-12-27: Added the Esri World Imagery source dated February 27, 2025. The lot is visible, and the pin is on the open north shore. The pins did not change."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
@@ -260046,7 +260270,8 @@
         "https://www.codepublishing.com/OR/MarionCounty/html/MarionCounty12/MarionCounty1205.html",
         "https://fishbrain.com/fishing-waters/Mfjq9pkW/young-lake",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13676626.79,5595073.38,-13676486.79,5595213.38&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13676626.79,5595073.38,-13676486.79,5595213.38&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13676775.77,5594959.25,-13676435.77,5595299.25&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -260529,6 +260754,14 @@
         "checkedAt": "2026-12-27",
         "kind": "stocking schedule",
         "supports": "Searches for Oxbow and Minto return no planned stocking for 2026 or 2027."
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Oxbow Slough at Lot 3",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700835.50,5609349.14,-13700405.50,5609779.14&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. Cars are parked in Lot 3. The slough is high, and trees and shade hide the landing."
       }
     ],
     "parking": {
@@ -260557,12 +260790,13 @@
     "visualVerification": {
       "status": "checked",
       "method": "Latest Esri World Imagery dated February 3, 2024, and state aerial imagery from summer 2024, centered on each pin, compared with 2022 and 2018 images.",
-      "notes": "The paved lot, the path west, and a small landing at the water are visible. Trees cover the last few steps in 2024.",
+      "notes": "The summer 2024 state images show the paved lot, the path west, and a small landing at the water. Trees cover the last few steps. In the February 3, 2024 Esri image, the slough is high and trees and shade hide the landing.",
       "sourceIds": [
         "pin-parking-20261227",
         "pin-fishing-20261227",
         "route-20261227",
-        "landing-2022-20261227"
+        "landing-2022-20261227",
+        "esri-recheck-20261227"
       ]
     },
     "walk": {
@@ -260588,7 +260822,8 @@
       "Recent catches at this landing."
     ],
     "researchLog": [
-      "2026-12-27: Added as active. The city says people can fish Oxbow Slough, and a 2015 newspaper column places anglers at the slough beside Lot 3. State images from 2018, 2022, and 2024 show a continuous way from the lot to a small landing. A floating dock shows in 2018 and does not show in 2024, so the record promises no dock."
+      "2026-12-27: Added as active. The city says people can fish Oxbow Slough, and a 2015 newspaper column places anglers at the slough beside Lot 3. State images from 2018, 2022, and 2024 show a continuous way from the lot to a small landing. A floating dock shows in 2018 and does not show in 2024, so the record promises no dock.",
+      "2026-12-27: Added the Esri World Imagery source dated February 3, 2024. The slough is high, and trees and shade hide the landing. The later summer 2024 state image shows it. The pins did not change."
     ],
     "accessAudit": {
       "status": "supported",
@@ -260625,7 +260860,8 @@
         "https://www.statesmanjournal.com/story/travel/outdoors/hunting-fishing/2015/07/09/valley-trout-fishing-may-keep-rod-handy/29866855/",
         "https://greatruns.com/wp-content/uploads/2026/10/Minto-Brown-Island-Park-Trail-Map20170928.pdf",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700520.68,5609539.77,-13700351.19,5609709.25&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700705.24,5609479.40,-13700535.76,5609648.88&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700705.24,5609479.40,-13700535.76,5609648.88&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700835.50,5609349.14,-13700405.50,5609779.14&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -260867,6 +261103,22 @@
         "kind": "advisory",
         "supports": "About 87,000 gallons of untreated sewage leaked on December 20 at the plant at 3045 River Road N. The leak is fixed. Signs advise people to avoid contact with the Willamette River while the city tests the water. The notice names no fishing ban and no river reach.",
         "publishedAt": "2026-12-21"
+      },
+      {
+        "id": "esri-recheck-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Minto-Brown river bank",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700103.88,5610253.23,-13699763.88,5610593.23&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. High water covers the rock and gravel at the fishing pin, and trees stand at the waterline. The paved trail is visible."
+      },
+      {
+        "id": "esri-recheck-parking-20261227",
+        "title": "Esri World Imagery, February 3, 2024: Minto-Brown Lot 3",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700605.94,5609454.51,-13700265.94,5609794.51&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri dates this image February 3, 2024. Cars fill much of the paved lot. The parking pin is in a row of parked cars. Paths leave the lot to the north and west."
       }
     ],
     "parking": {
@@ -260894,11 +261146,13 @@
     "visualVerification": {
       "status": "checked",
       "method": "Latest Esri World Imagery dated February 3, 2024, and state aerial imagery from summer 2024, centered on each pin, compared with 2022 and 2018 images.",
-      "notes": "The paved lot, the trail to the river, and an open rock and gravel bank are visible.",
+      "notes": "The summer 2024 state images show the paved lot, the trail to the river, and an open rock and gravel bank. High water covers that bank in the February 3, 2024 Esri image.",
       "sourceIds": [
         "pin-parking-20261227",
         "pin-fishing-20261227",
-        "route-20261227"
+        "route-20261227",
+        "esri-recheck-20261227",
+        "esri-recheck-parking-20261227"
       ]
     },
     "walk": {
@@ -260925,7 +261179,8 @@
     ],
     "researchLog": [
       "2026-12-27: Added as active. State images show a trail from Lot 3 to an open rock and gravel bank on the main park tax lot, outside the Minto Island Conservation Area. No posted closure for this reach was found. Signs were not checked on site.",
-      "2026-12-27: Moved the fishing pin and the map marker from 44.92946, -123.06864 to 44.92946, -123.0686, on the center of the open rock. The coordinator checked the new point on a centered 2024 state aerial crop."
+      "2026-12-27: Moved the fishing pin and the map marker from 44.92946, -123.06864 to 44.92946, -123.0686, on the center of the open rock. The coordinator checked the new point on a centered 2024 state aerial crop.",
+      "2026-12-27: Added the Esri World Imagery source dated February 3, 2024. High water covers the rock and gravel at the pin. The later summer 2024 state image shows them open. A second image centered on the parking pin shows Lot 3. The pins did not change."
     ],
     "accessAudit": {
       "status": "supported",
@@ -260963,7 +261218,9 @@
         "https://www.cityofsalem.net/home/showpublisheddocument/25270/638696087830300000",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700520.68,5609539.77,-13700351.19,5609709.25&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700023.09,5610338.49,-13699853.59,5610507.98&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700023.09,5610338.49,-13699853.59,5610507.98&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700103.88,5610253.23,-13699763.88,5610593.23&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13700605.94,5609454.51,-13700265.94,5609794.51&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ]
     },
     "privacyReview": {
@@ -262774,7 +263031,7 @@
     "fishingBackground": "An app logs one crappie and four largemouth bass from 2020. State parks says the pond is not stocked.",
     "currentStatus": {
       "label": "Available",
-      "summary": "Luckiamute Landing's south parcel is public state park land. State parks invites fishing and a half-mile walk from the South Trailhead to West Pond. Follow posted habitat signs.",
+      "summary": "Luckiamute Landing's south parcel is public state park land. State parks invites fishing and a half-mile walk from the South Trailhead to West Pond. Oregon Hikers, edited April 28, 2026, says signs ask visitors not to approach the pond too closely because turtles nest there. Follow posted habitat signs.",
       "checkedAt": "2026-12-27"
     },
     "history": {
@@ -262789,7 +263046,8 @@
       "2026-12-27: Added as inactive with the South Trailhead lot pinned. State parks mentions fishing here, and a hiking guide reports signs that ask visitors to stay back from the pond. The park needs to say whether anglers may use the bank. The crappie evidence is a single 2020 catch log.",
       "2026-12-27: Kept inactive. State parks promotes fishing at the south parcel and says to follow habitat signs. Oregon Hikers, last edited April 28, 2026, says signs ask visitors not to approach West Pond because turtles nest there. The latest Esri image, dated April 13, 2025, shows the pond and an open west bank. The pin stays withheld because the reported signs bar the approach.",
       "2026-12-27: Activated. State parks invites fishing at the south parcel and describes the half-mile walk from the South Trailhead to West Pond. The turtle-nesting signs reported by Oregon Hikers are treated as a habitat caution. Pinned the west bank at 44.7165, -123.16061, converted from the April 13, 2025 Esri crop centered on 44.71609, -123.16073, and moved the map marker there from the crop center. The pin is approximate.",
-      "2026-12-27: Corrected the Oregon Hikers wording. The hike description says signs ask visitors not to approach the pond. The rules section says to obey signs not to approach the West Pond too closely. State parks still invites fishing and asks visitors to follow posted signs, so the listing stays active."
+      "2026-12-27: Corrected the Oregon Hikers wording. The hike description says signs ask visitors not to approach the pond. The rules section says to obey signs not to approach the West Pond too closely. State parks still invites fishing and asks visitors to follow posted signs, so the listing stays active.",
+      "2026-12-27: Added the reported turtle-nesting signs to the status text. Oregon Hikers, edited April 28, 2026, says they ask visitors not to approach the pond too closely. State parks invites fishing here, so the listing stays active."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
@@ -262818,7 +263076,7 @@
     },
     "availability": {
       "active": true,
-      "reason": "Luckiamute Landing's south parcel is public state park land. State parks invites fishing and a half-mile walk from the South Trailhead to West Pond. Follow posted habitat signs.",
+      "reason": "Luckiamute Landing's south parcel is public state park land. State parks invites fishing and a half-mile walk from the South Trailhead to West Pond. Oregon Hikers, edited April 28, 2026, says signs ask visitors not to approach the pond too closely because turtles nest there. Follow posted habitat signs.",
       "checkedAt": "2026-12-27",
       "nextReviewAt": "2027-03-15",
       "sourceUrls": [
