@@ -13,5 +13,6 @@
       "path": "/api/notifications/run",
       "schedule": "15 14 * * *"
     }
-  ]
+  ],
+  "ignoreCommand": "node scripts/ignore-website-build.mjs"
 }

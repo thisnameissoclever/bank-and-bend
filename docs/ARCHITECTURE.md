@@ -2,7 +2,7 @@
 title: Application architecture
 type: reference
 created: 2026-11-02
-updated: 2026-12-26
+updated: 2026-12-27
 sources:
   - code: lib/auth
   - code: lib/database.ts
@@ -67,12 +67,20 @@ sources:
   - code: mobile/package.json
   - code: mobile/eas.json
   - code: scripts/build-mobile-seed.ts
+  - code: scripts/ignore-website-build.mjs
+  - code: vercel.json
 verified_at: 8c7b4f2
 ---
 
 # Application architecture
 
 Next.js serves the public map and authenticated APIs on Vercel. Supabase PostgreSQL stores private journals and preferences, shared scoring settings, availability overrides, and the availability audit trail. Supabase Auth verifies sign-ins. The same-origin OAuth callback exchanges a single-use code using PKCE; protected APIs call getUser before resolving account ownership. The me, availability, and scoring APIs also accept a bearer access token verified by Supabase Auth. An explicit Authorization header takes precedence over cookies and must contain a valid bearer token. No request header may supply a trusted user identity.
+
+## Website deployments
+
+Vercel runs `node scripts/ignore-website-build.mjs` before installing dependencies. It skips the build when only mobile files, documentation, tests, design assets, or known maintenance files changed. Changes to the site, shared code, public files, deployment settings, or the three JSON files imported by `lib/corpus.ts` trigger a build. If the site starts reading another file, check its classification in `tests/ignore-website-build.test.mjs`.
+
+The comparison starts at the [last successful deployment on the branch](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_git_previous_sha). A first preview compares with main. Vercel builds if the comparison fails, a path is unknown, or someone redeploys the same revision. The [ignored build step](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step) can leave a canceled entry in Vercel.
 
 ## Data boundaries
 

@@ -2,11 +2,15 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-26
+updated: 2026-12-27
 verified_at: 705a357
 ---
 
 # Lessons learned
+
+## Check all changes since the last website deployment
+
+Documentation and mobile releases triggered website builds because Vercel processes Git pushes independently of the GitHub Actions skip marker. Comparing only the last commit could also hide an earlier website edit in the same push. Use the comparison in [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments). Run `node --test tests/ignore-website-build.test.mjs` and check that a mobile-only change skips the build while a change to `data/spots.json` still builds.
 
 ## Check the catalog on a clean build
 

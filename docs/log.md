@@ -349,3 +349,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-26: iPhone build inputs
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how Expo builds get the fishing catalog and how to check it before a paid build.
+
+## 2026-12-27: website deployment inputs
+
+- [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments) and [[lessons-learned]](lessons-learned.md) describe when Vercel skips a website build and how to check the decision.
