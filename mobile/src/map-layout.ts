@@ -2,8 +2,6 @@ export type Region = {latitude: number; longitude: number; latitudeDelta: number
 export type Point = {id: string; lat: number; lng: number; name?: string};
 // Reserve room for the enlarged legend above the map provider's logo.
 export const EXPLORE_LEGEND_BOTTOM = 34;
-const EXPLORE_LEGEND_HEIGHT = 40;
-const EXPLORE_LEGEND_RIGHT = 145;
 export const INITIAL_REGION: Region = {
   latitude: 45.86,
   longitude: -122.65,
@@ -16,52 +14,33 @@ export function project(point: Point, region: Region, width: number, height: num
     y: height * (0.5 - (point.lat - region.latitude) / region.latitudeDelta),
   };
 }
-// Reserve space for wrapped labels at the supported 130% text scale.
-export function markerBottom(point: Point, grouped = true): number {
-  if (!point.name) return 105;
-  let lines = 1,
-    used = 0;
-  for (const word of point.name.split(/\s+/)) {
-    const length = word.length;
-    if (used && used + 1 + length > 11) {
-      lines++;
-      used = 0;
-    }
-    if (used) used++;
-    used += length;
-    while (used > 11) {
-      lines++;
-      used -= 11;
-    }
-  }
-  return Math.max(105, 53 + lines * 20 + (grouped ? 20 : 0));
+export function pointInViewport(point: {x: number; y: number}, width: number, height: number) {
+  return width > 0 && height > 0 && point.x >= 0 && point.x <= width && point.y >= 0 && point.y <= height;
 }
-export function groupPoints<T extends Point>(
-  points: T[],
-  region: Region,
-  width: number,
-  height: number,
-): T[][] {
-  const groups: T[][] = [];
-  // Choose on-screen anchors first so an off-screen point cannot hide a visible one.
-  const ordered = points
-    .map((point) => ({point, p: project(point, region, width, height)}))
-    .sort((a, b) => {
-      const visible = ({x, y}: {x: number; y: number}) => x >= 0 && x <= width && y >= 0 && y <= height;
-      return Number(visible(b.p)) - Number(visible(a.p));
-    });
-  for (const {point, p} of ordered) {
-    const group = groups.find((g) => {
-      const q = project(g[0], region, width, height);
-      return (
-        Math.abs(p.x - q.x) < 150 &&
-        Math.abs(p.y - q.y) < Math.max(markerBottom(g[0]), markerBottom(point)) + 15
-      );
-    });
-    if (group) group.push(point);
-    else groups.push([point]);
-  }
-  return groups;
+export type MarkerAppearance = 'dot' | 'badge' | 'name';
+
+// The anchor is the point of the score marker, or the center of the dot.
+export function markerGeometry(appearance: MarkerAppearance, stocking = false) {
+  if (appearance === 'dot') return {width: 14, height: 14, anchorY: 7};
+  return {width: appearance === 'name' ? 160 : stocking ? 150 : 74, height: appearance === 'name' ? 93 : 41, anchorY: 41};
+}
+
+
+// Appearance never changes a point's position or removes it from the map.
+export function markerAppearances<T extends Point>(points: T[], region: Region, width: number, height: number, stocking = false): MarkerAppearance[] {
+  const positions = points.map(point => project(point, region, width, height));
+  return positions.map((p, index) => {
+    const near = (dx: number, dy: number) => positions.some((q, other) => other !== index && Math.abs(p.x - q.x) < dx && Math.abs(p.y - q.y) < dy);
+    if (near(stocking ? 150 : 74, 50) || p.y < 41 || p.x < 37 || p.x > width - 37) return 'dot';
+    const geometry = markerGeometry('name', stocking);
+    const nameLeft = p.x - geometry.width / 2, nameRight = p.x + geometry.width / 2, nameTop = p.y, nameBottom = p.y + geometry.height - geometry.anchorY;
+    const intersects = (left: number, top: number, right: number, bottom: number) =>
+      nameRight + 8 > left && nameLeft - 8 < right && nameBottom + 8 > top && nameTop - 8 < bottom;
+    const blocked = nameLeft < 0 || nameRight > width || nameBottom > height ||
+      intersects(width - 66, height - 186, width, height) ||
+      (stocking ? intersects(width - 200, 12, width, 120) : intersects(18, height - 84, 165, height - 34));
+    return !near(160, 110) && !blocked ? 'name' : 'badge';
+  });
 }
 export function zoomRegion(region: Region, factor: number): Region {
   const delta = Math.min(30, Math.max(0.0001, region.latitudeDelta * factor));
@@ -82,78 +61,6 @@ export function searchViewportKey(query: string, spotIds: string[]): string {
   return JSON.stringify([normalizedQuery, [...spotIds].sort()]);
 }
 
-// The marker remains anchored to its geographic position. Edge markers appear when panned into the safe area.
-export function markerFits(
-  p: {x: number; y: number},
-  width: number,
-  height: number,
-  point?: Point,
-  stocking = false,
-): boolean {
-  const left = p.x - 75,
-    right = p.x + 75,
-    top = p.y - 15,
-    bottom = p.y + (point ? markerBottom(point) : 105);
-  if (left < 0 || right > width || top < 0 || bottom > height) return false;
-  const overlaps = (a: number, b: number, c: number, d: number) =>
-    right > a && left < c && bottom > b && top < d;
-  return !(stocking && overlaps(width - 190, 12, width, 112)) &&
-    !overlaps(width - 66, height - 186, width, height) &&
-    !overlaps(0, height - (stocking ? 64 : EXPLORE_LEGEND_BOTTOM + EXPLORE_LEGEND_HEIGHT), stocking ? 135 : EXPLORE_LEGEND_RIGHT, height);
-}
-export function offlineGroups<T extends Point>(
-  points: T[],
-  region: Region,
-  width: number,
-  height: number,
-  stocking = false,
-): T[][] {
-  const visible = points.filter((point) => {
-    const p = project(point, region, width, height);
-    return p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height;
-  });
-  const ordered = [...visible].sort(
-    (a, b) =>
-      Number(markerFits(project(b, region, width, height), width, height, b, stocking)) -
-      Number(markerFits(project(a, region, width, height), width, height, a, stocking)),
-  );
-  return groupPoints(ordered, region, width, height).filter((g) =>
-    markerFits(project(g[0], region, width, height), width, height, g[0], stocking),
-  );
-}
-
-// Google centers the marker horizontally and places the coordinate 30% down its view.
-export function nativeMarkerFits(
-  p: {x: number; y: number},
-  width: number,
-  height: number,
-  point: Point,
-  showTypes = true,
-  stocking = false,
-): boolean {
-  const markerHeight = 15 + markerBottom(point);
-  const left = p.x - 75, right = p.x + 75;
-  const top = p.y - markerHeight * 0.3, bottom = p.y + markerHeight * 0.7;
-  if (left < 0 || right > width || top < 0 || bottom > height) return false;
-  const overlaps = (a: number, b: number, c: number, d: number) =>
-    right > a && left < c && bottom > b && top < d;
-  return !(stocking && overlaps(width - 190, showTypes ? 64 : 12, width, showTypes ? 164 : 112)) &&
-    !(showTypes && overlaps(width - 165, 0, width, 70)) &&
-    !overlaps(width - 66, height - 186, width, height) &&
-    !overlaps(0, height - (stocking ? 64 : EXPLORE_LEGEND_BOTTOM + EXPLORE_LEGEND_HEIGHT), stocking ? 135 : EXPLORE_LEGEND_RIGHT, height);
-}
-
-export function nativeGroups<T extends Point>(
-  points: T[], region: Region, width: number, height: number, showTypes = true, stocking = false,
-): T[][] {
-  const visible = points.filter((point) => {
-    const p = project(point, region, width, height);
-    return p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height;
-  });
-  const fits = (point: T) => nativeMarkerFits(project(point, region, width, height), width, height, point, showTypes, stocking);
-  const ordered = [...visible].sort((a, b) => Number(fits(b)) - Number(fits(a)));
-  return groupPoints(ordered, region, width, height).filter((group) => fits(group[0]));
-}
 export function regionForResults(points: Point[]): Region {
   const lats = points.map((p) => p.lat),
     lngs = points.map((p) => p.lng);

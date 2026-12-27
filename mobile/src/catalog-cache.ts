@@ -86,14 +86,32 @@ export async function createCatalogCache(options: Options) {
   status = 'refreshing'; lastError = null; unreachable = false;
   const run = async (): Promise<Snapshot> => {
    const controller = new AbortController();
-   let timer: ReturnType<typeof setTimeout> | undefined;
    const timedOut = new Error('Catalog refresh timed out');
-   const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(timedOut); }, options.timeoutMs ?? 15000); });
+   const transfer = async (url: string, init: RequestInit, accept: (response: Response) => boolean) => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let onAbort: (() => void) | undefined;
+    const deadline = new Promise<never>((_, reject) => {
+     timer = setTimeout(() => { reject(timedOut); controller.abort(); }, options.timeoutMs ?? 15000);
+     onAbort = () => reject(new Error('Catalog refresh aborted'));
+     controller.signal.addEventListener('abort', onAbort, {once: true});
+    });
+    try {
+     return await Promise.race([deadline, (async () => {
+      const response = await transport(options.fetch(url, init));
+      if (controller.signal.aborted) throw new Error('Catalog refresh aborted');
+      const body = accept(response) ? await transport(response.text()) : null;
+      return {response, body};
+     })()]);
+    } finally {
+     if (timer) clearTimeout(timer);
+     if (onAbort) controller.signal.removeEventListener('abort', onAbort);
+    }
+   };
    const work = async (started: Snapshot) => {
-    const response = await transport(options.fetch(`${base}/list`, {headers: {'If-None-Match': `"${started.files.list.tag}"`}, signal: controller.signal}));
+    const {response, body} = await transfer(`${base}/list`, {headers: {'If-None-Match': `"${started.files.list.tag}"`}, signal: controller.signal}, response => response.status === 200);
     if (response.status === 304) return started;
     if (response.status !== 200) throw new Error('Catalog list request failed');
-    const body = await transport(response.text());
+    if (body === null) throw new Error('Catalog list request failed');
     const tag = parseCatalogETag(response.headers.get('etag'));
     if (!tag) throw new Error('Invalid catalog ETag');
     if (await options.hash(body) !== tag) throw new Error('Catalog list tag mismatch');
@@ -106,10 +124,10 @@ export async function createCatalogCache(options: Options) {
       if (controller.signal.aborted) throw new Error('Catalog refresh aborted');
       const index = next++;
       if (shards[index].tag === list.detailTags[index]) continue;
-      const part = await transport(options.fetch(`${base}/${index}`, {signal: controller.signal}));
-      if (part.status !== 200 || parseCatalogETag(part.headers.get('etag')) !== list.detailTags[index]) throw new Error('Invalid part response');
-      const partBody = await transport(part.text());
+      const {response: part, body: partBody} = await transfer(`${base}/${index}`, {signal: controller.signal}, response => response.status === 200 && parseCatalogETag(response.headers.get('etag')) === list.detailTags[index]);
+      if (part.status !== 200 || parseCatalogETag(part.headers.get('etag')) !== list.detailTags[index] || partBody === null) throw new Error('Invalid part response');
       if (await options.hash(partBody) !== list.detailTags[index]) throw new Error('Catalog part tag mismatch');
+      if (controller.signal.aborted) throw new Error('Catalog refresh aborted');
       shards[index] = {body: partBody, tag: list.detailTags[index]};
      }
     };
@@ -122,7 +140,7 @@ export async function createCatalogCache(options: Options) {
    };
    try {
     let started = current;
-    let result = await Promise.race([work(started), timeout]);
+    let result = await work(started);
     let rechecked = false;
     while (true) {
      const outcome = await withStorage(async (): Promise<{snapshot: Snapshot; recheck: boolean}> => {
@@ -164,7 +182,7 @@ export async function createCatalogCache(options: Options) {
      if (!outcome.recheck) return outcome.snapshot;
      started = outcome.snapshot; rechecked = true;
      if (controller.signal.aborted) throw timedOut;
-     result = await Promise.race([work(started), timeout]);
+     result = await work(started);
     }
    } catch (error) {
     controller.abort();
@@ -173,7 +191,7 @@ export async function createCatalogCache(options: Options) {
     // Judged by the error that ended this refresh: the abort above also fails sibling requests after, say, a bad response.
     unreachable = error === timedOut || transportFailures.has(error as object);
     return current;
-   } finally { if (timer) clearTimeout(timer); }
+   }
   };
   pending = run().finally(() => { pending = undefined; });
   return pending;

@@ -25,6 +25,8 @@ export function Logo({size = 34}: {size?: number}) {
   );
 }
 const paths = {
+  menu: 'M2 4h16M2 10h16M2 16h16',
+  close: 'M3 3l14 14M17 3L3 17',
   share: 'M10 13V2M6 6l4-4 4 4M4 10v7h12v-7',
   heart: 'M10 17S2 12 2 7a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 5-8 10-8 10Z',
   parking: 'M4 2h12v16H4zM8 15V5h3a3 3 0 0 1 0 6H8',

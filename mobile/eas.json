@@ -19,6 +19,9 @@
     },
     "production": {
       "distribution": "store",
+      "env": {
+        "EXPO_PUBLIC_STORE_BUILD": "true"
+      },
       "ios": {
         "resourceClass": "medium"
       },

@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {detailTabLayout, responsiveLayout} from '../mobile/src/responsive-layout.ts';
+import {menuLayout} from '../mobile/src/menu-layout.ts';
 
 const layout = (width: number, fontScale = 1, height = 900, insetLeft = 0, insetRight = 0) =>
   responsiveLayout({width, height, fontScale, insetLeft, insetRight});
@@ -18,21 +19,25 @@ test('columns fit the available width and text size', () => {
   assert.equal(layout(700, 1, 900, 40, 100).columns, false);
 });
 
-test('the long search keeps its own row when controls need more space', () => {
-  assert.equal(layout(744, 1.3).columns, true);
-  assert.equal(layout(744, 1.3).headerControlsInline, false);
-  assert.equal(layout(840, 1.3).headerControlsInline, false);
-  assert.equal(layout(1024, 1.3).headerControlsInline, true);
-  assert.equal(layout(360, 0.85).headerControlsInline, false);
+test('menu covers narrow screens and keeps a 380 point panel on wider screens', () => {
+  for (const width of [320, 360, 390, 420]) {
+    assert.equal(menuLayout(width, 'map', false).panelWidth, '100%');
+  }
+  for (const width of [421, 600, 800]) {
+    assert.equal(menuLayout(width, 'map', false).panelWidth, 380);
+  }
+  assert.equal(menuLayout(layout(440, 1, 400, 20, 20).availableWidth, 'map', false).panelWidth, '100%');
 });
 
-test('landscape and split windows respond to live dimensions and insets', () => {
-  assert.equal(layout(840, 1.3, 400).compactHeader, true);
-  assert.equal(layout(840, 1.3, 900).compactHeader, false);
-  assert.equal(layout(600, 1.3, 400).compactHeader, false);
-  assert.equal(layout(840, 1.3, 400, 40, 40).compactHeader, false);
-  assert.equal(layout(320, 1.3).compactTabs, true);
-  assert.equal(layout(600, 1).compactTabs, false);
+test('menu offers sorting for lists and map style only on an online map', () => {
+  for (const offline of [false, true]) {
+    const list = menuLayout(390, 'list', offline);
+    assert.equal(list.showSort, true);
+    assert.equal(list.showMapStyle, false);
+  }
+  assert.equal(menuLayout(390, 'map', false).showSort, false);
+  assert.equal(menuLayout(390, 'map', false).showMapStyle, true);
+  assert.equal(menuLayout(390, 'map', true).showMapStyle, false);
 });
 
 test('detail tabs stay in one row when they fit and form equal pairs when compact', () => {

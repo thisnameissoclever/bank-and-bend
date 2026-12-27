@@ -64,6 +64,8 @@ sources:
   - code: scripts/run-notifications.ts
   - code: mobile/app.config.js
   - code: mobile/plugins
+  - code: mobile/package.json
+  - code: mobile/eas.json
   - code: scripts/build-mobile-seed.ts
 verified_at: 8c7b4f2
 ---
@@ -141,7 +143,7 @@ Favorite notification preferences, push subscriptions, and the server run baseli
 
 Configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, optional `VAPID_SUBJECT`, and `CRON_SECRET` on the server before turning on push delivery. `GET` or `POST /api/notifications/run` requires `Authorization: Bearer <CRON_SECRET>` and executes once each Pacific day through the `vercel.json` cron entry (`15 14 * * *`). Saving an availability revision through `/api/availability` or `scripts/apply-availability.mjs --apply`, and running `npm run notifications:run` after a research publish, invoke the same job, which acquires a leased row in `notification_job_lock`, records `last_lock_token` alongside `run_version` on `notification_run_state` inside a single transaction, and guards every user baseline update and subscription deletion by `last_lock_token` so an expired run cannot overwrite newer state. Account deletion removes `notification_settings` and `push_subscriptions` rows belonging to the deleted account inside the same transaction while leaving unbound Expo tokens untouched; baseline updates during a job run never re-insert a deleted account's row.
 
-Website visitors manage browser push and favorite rules at `/account/notifications` using `public/sw.js` and verify endpoint ownership against `webEndpoints` returned for the signed-in account. Web sign-out and account deletion clean up and unsubscribe the active browser push endpoint (`lib/browser-push-cleanup.ts`). App users reach **Notifications & refresh** from either `Account & settings` or the Explore header bell button (including while signed out). Each user's first server run records a baseline without sending earlier events, and turning a rule on or changing a threshold intersects the stored baseline flags so no backlog fires.
+Website visitors manage browser push and favorite rules at `/account/notifications` using `public/sw.js` and verify endpoint ownership against `webEndpoints` returned for the signed-in account. Web sign-out and account deletion clean up and unsubscribe the active browser push endpoint (`lib/browser-push-cleanup.ts`). App users reach **Notifications & refresh** from either `Account & settings` or the Explore menu (including while signed out). Each user's first server run records a baseline without sending earlier events, and turning a rule on or changing a threshold intersects the stored baseline flags so no backlog fires.
 
 ### On-device nearby notifications and background refresh
 
@@ -163,6 +165,8 @@ The mobile cache reads a complete snapshot from SQLite or the bundled copy befor
 
 For local development, `node --experimental-strip-types scripts/build-mobile-seed.ts` generates the bundled copy from sanitized repository data and baseline weights. It omits live overrides. For a release, add `--live` to obtain the published catalog with current overrides and default weights. A failed download stops generation. Keep the generated file out of Git.
 
+Expo builds run the live catalog generator from the mobile package’s [post-install hook](https://docs.expo.dev/build-reference/npm-hooks/) before bundling the app. The production profile enables store update checks. Development and preview builds leave them off.
+
 The server reads the current access records and their audit revision in one SQL statement. The mobile catalog uses the count of committed rows in the append-only availability audit. Two transactions can commit in the opposite order from their assigned IDs. Counting the rows advances the revision on either commit. The website and research export keep the highest audit ID as their revision.
 
 When both local copies are valid, the app uses the one with the newer availability revision. The research date breaks ties, followed by the default weights revision. If all three match, the app keeps the saved copy. Content tags can distinguish same-day edits but cannot establish their order, so the next successful refresh resolves those ties. This lets a new app release bring a closure to a phone that has no signal. A download with an older availability revision cannot replace the current copy. At the same availability revision, the server can restore earlier research or default weights to correct a bad release.
@@ -181,7 +185,7 @@ Allow the exact redirect `com.bankandbend.app://auth/callback` in Supabase. Goog
 
 The app keeps the session in the device's secure store. It can open the map while the session loads. If the network prevents a refresh, the app checks again when connectivity returns or the app comes back to the foreground. A new sign-in takes precedence over a pending restore.
 
-Signed-in users open **Account & settings** from the Explore header to change their public username (`GET`/`POST /api/account/profile`), edit custom weights (`GET`/`POST /api/me` with `kind: 'scoring'`, one automatic HTTP 409 retry, and conflict recovery), sign out, delete their account (`DELETE /api/account`), or open the privacy policy. The app stores the current account's custom weights and the latest default weights locally for offline launches, clears account weights when switching accounts or signing out, and compares `/api/scoring` revisions against catalog default revisions so signed-out phones pick up changed default weights on refresh. `EXPO_PUBLIC_API_ORIGIN` defaults to `https://bankandbend.com` and accepts only `https://bankandbend.com` or an explicit `http://127.0.0.1:<port>` loopback origin for local tests.
+Signed-in users choose **Account** in the Explore menu to open **Account & settings**. There they can change their public username (`GET`/`POST /api/account/profile`), edit custom weights (`GET`/`POST /api/me` with `kind: 'scoring'`, one automatic HTTP 409 retry, and conflict recovery), sign out, delete their account (`DELETE /api/account`), or open the privacy policy. The app stores the current account's custom weights and the latest default weights locally for offline launches, clears account weights when switching accounts or signing out, and compares `/api/scoring` revisions against catalog default revisions so signed-out phones pick up changed default weights on refresh. `EXPO_PUBLIC_API_ORIGIN` defaults to `https://bankandbend.com` and accepts only `https://bankandbend.com` or an explicit `http://127.0.0.1:<port>` loopback origin for local tests.
 
 The workspace uses separate lockfiles so the website and React Native can use their own compatible React versions. Install from the repository root with `pnpm install --frozen-lockfile --strict-peer-dependencies`. In deep Windows checkouts, follow that with `pnpm --filter @bank-and-bend/mobile install --frozen-lockfile --strict-peer-dependencies --config.node-linker=hoisted` before building Android. This shortens the paths that Gradle passes to Windows. The phone and tablet use the same Expo project in `mobile`.
 

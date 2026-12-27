@@ -55,6 +55,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0022-credential-storage]](adr/0022-credential-storage.md) records how to issue and synchronize project credentials.
 - [[0023-mobile-position-at-launch]](adr/0023-mobile-position-at-launch.md) records reading the position when the app opens.
 - [[0024-unsaved-notification-settings]](adr/0024-unsaved-notification-settings.md) records the prompt before leaving unsaved notification settings.
+- [[0025-mobile-map-and-menu]](adr/0025-mobile-map-and-menu.md) covers individual mobile markers and the collapsed menu.
 
 ## History
 

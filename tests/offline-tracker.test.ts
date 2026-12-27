@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createOfflineTracker} from '../mobile/src/offline-tracker.ts';
+import {createOfflineTracker, netInfoConnection} from '../mobile/src/offline-tracker.ts';
 import type {RefreshResult} from '../mobile/src/offline-tracker.ts';
 
 const unreachable: RefreshResult = {status: 'refresh-error', unreachable: true};
@@ -76,14 +76,14 @@ test('does not request anything when the retry fires while the app is not active
  assert.equal(h.requests.length, 1);
 });
 
-test('neither sets nor clears offline when a reached server answers with an error', async () => {
+test('clears stale offline when a reached server answers with an error while retaining retry', async () => {
  const h = harness();
  await h.finish(serverError);
- assert.deepEqual(h.marks, []);
+ assert.deepEqual(h.marks, [false]);
  assert.equal(h.pending(), 0);
  await h.finish(unreachable);
  await h.finish(serverError);
- assert.deepEqual(h.marks, [true]);
+ assert.deepEqual(h.marks, [false, true, false]);
  assert.equal(h.pending(), 1);
 });
 
@@ -93,7 +93,7 @@ test('schedules another retry after one that ends in a server error', async () =
  await h.fire();
  await h.answer(serverError);
  assert.equal(h.pending(), 1);
- assert.deepEqual(h.marks, [true]);
+ assert.deepEqual(h.marks, [true, false]);
 });
 
 test('schedules another retry after one that throws', async () => {
@@ -205,4 +205,70 @@ test('cancels the timer and ignores later results after dispose', async () => {
  await h.tracker.refresh();
  assert.deepEqual(h.marks, [true]);
  assert.equal(h.requests.length, 2);
+});
+
+test('maps only a disconnected device to a hard disconnect', () => {
+ for (const isInternetReachable of [true, false, null]) {
+  assert.equal(netInfoConnection({isConnected: false, isInternetReachable}), false);
+  assert.equal(netInfoConnection({isConnected: true, isInternetReachable}), true);
+  assert.equal(netInfoConnection({isConnected: null, isInternetReachable}), null);
+ }
+});
+
+test('probes an unvalidated connection once and accepts a successful response', async () => {
+ const h = harness();
+ h.tracker.connectionChanged(false);
+ h.tracker.connectionChanged(true, true);
+ h.tracker.connectionChanged(true, true);
+ assert.equal(h.requests.length, 1); assert.equal(h.marks.at(-1), true);
+ await h.answer(success);
+ assert.equal(h.marks.at(-1), false); assert.equal(h.pending(), 0);
+});
+
+test('retries an unvalidated connection after a real network failure', async () => {
+ const h = harness();
+ h.tracker.connectionChanged(true, true);
+ await h.answer(unreachable);
+ h.tracker.connectionChanged(true, true);
+ assert.equal(h.requests.length, 1); assert.equal(h.marks.at(-1), true); assert.equal(h.pending(), 1);
+ await h.fire(); await h.answer(success);
+ assert.equal(h.marks.at(-1), false); assert.equal(h.pending(), 0);
+});
+
+test('checks again when a connected network becomes unvalidated during an old request', async () => {
+ const h = harness();
+ h.tracker.connectionChanged(true);
+ h.tracker.connectionChanged(true, true);
+ h.tracker.connectionChanged(true, true);
+ assert.equal(h.requests.length, 1);
+ await h.answer(success);
+ assert.equal(h.requests.length, 2);
+ await h.answer(unreachable);
+ assert.equal(h.marks.at(-1), true); assert.equal(h.pending(), 1);
+});
+
+test('ignores the unvalidated probe after a real disconnect', async () => {
+ const h = harness();
+ h.tracker.connectionChanged(true, true);
+ h.tracker.connectionChanged(false);
+ await h.answer(success);
+ assert.equal(h.marks.at(-1), true); assert.equal(h.pending(), 0); assert.equal(h.tracker.connection(), false);
+});
+
+test('keeps retrying after a reached server error until the catalog refresh succeeds', async () => {
+ const h = harness();
+ h.tracker.connectionChanged(true, true);
+ await h.answer(unreachable);
+ await h.fire(); await h.answer(serverError);
+ assert.equal(h.marks.at(-1), false); assert.equal(h.pending(), 1);
+ await h.fire(); await h.answer(success);
+ assert.equal(h.pending(), 0); assert.equal(h.requests.length, 3);
+});
+
+test('clears a hard disconnect after an unvalidated network reaches the server', async () => {
+ const h = harness();
+ h.tracker.connectionChanged(false);
+ h.tracker.connectionChanged(true, true);
+ await h.answer(serverError);
+ assert.deepEqual(h.marks, [true, false]);
 });
