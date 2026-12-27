@@ -1,5 +1,5 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import {AppState, BackHandler, StatusBar, Text, View} from 'react-native';
+import {AppState, BackHandler, Keyboard, StatusBar, Text, View} from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import * as Notifications from 'expo-notifications';
 import Storage from 'expo-sqlite/kv-store';
@@ -7,11 +7,12 @@ import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import {pacificDate} from '@bank-and-bend/core/seasonality';
 import type {Filters as FilterValues, Spot} from '@bank-and-bend/core/model';
 import {DEFAULT_STOCKING, normalizeStocking, type StockingOptions} from '@bank-and-bend/core/stocking-view';
-import {ExploreHeader, ExploreList} from './src/ExploreList';
+import {ExploreList} from './src/ExploreList';
+import {ExploreHeader} from './src/ExploreHeader';
 import {ExploreMap} from './src/ExploreMap';
 import {exploreResults, initialExploreState} from './src/explore-model';
 import {openCatalog} from './src/open-catalog';
-import {createOfflineTracker} from './src/offline-tracker';
+import {createOfflineTracker, netInfoConnection} from './src/offline-tracker';
 import {SpotDetails} from './src/SpotDetails';
 import {Filters} from './src/Filters';
 import {StockingFilters} from './src/StockingFilters';
@@ -92,6 +93,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     return () => { account.selectSpot(null); };
   }, [account, selectedId]);
   const [tab, setTab] = useState<'explore' | 'stocking'>('explore');
+  const [satellite, setSatellite] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [stockingView, setStockingView] = useState<'list' | 'map'>('list');
   const [stocking, setStocking] = useState<StockingOptions>(DEFAULT_STOCKING);
   const [sheet, setSheet] = useState<'stocking' | 'shared' | null>(null);
@@ -204,14 +207,9 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         if (alive.current) setError(true);
       });
     const unsubscribe = NetInfo.addEventListener((net) => {
-      const next =
-        net.isConnected === false || net.isInternetReachable === false
-          ? false
-          : net.isConnected === true && net.isInternetReachable === true
-            ? true
-            : null;
+      const next = netInfoConnection(net);
       const changed = next !== tracker.connection();
-      tracker.connectionChanged(next);
+      tracker.connectionChanged(next, net.isConnected === true && net.isInternetReachable === false);
       if (changed && next === true) void account.refreshWeights();
     });
     const app = AppState.addEventListener('change', (next) => {
@@ -282,6 +280,11 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       // The notifications screen answers back itself, so it can ask about unsaved changes.
       // Returning false passes the press to its listener, whichever of the two was added last.
       if (notificationsOpen || leaveGuardRef.current) return false;
+      if (menuOpen) {
+        Keyboard.dismiss();
+        setMenuOpen(false);
+        return true;
+      }
       if (settingsOpen) {
         setSettingsOpen(false);
         return true;
@@ -297,7 +300,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       return false;
     });
     return () => listener.remove();
-  }, [notificationsOpen, settingsOpen, sheet, tab, selectedId]);
+  }, [notificationsOpen, settingsOpen, sheet, tab, selectedId, menuOpen]);
   travel.priority.current = [
     ...(selected ? [selected.id] : []),
     ...results.slice(0, 15).map((spot) => spot.id),
@@ -323,6 +326,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     <View style={{flex: 1, backgroundColor: '#0c1b16'}}>
       <View style={{flex: 1, display: selected || showSettings || showNotifications ? 'none' : 'flex'}}>
         <ExploreHeader
+          open={menuOpen}
+          onOpenChange={setMenuOpen}
           offline={offline}
           tab={tab}
           onTabChange={setTab}
@@ -347,6 +352,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             if (tab === 'stocking') setStockingView(next);
             else setState((current) => ({...current, view: next}));
           }}
+          satellite={satellite}
+          onSatelliteChange={setSatellite}
           signedIn={!!favorites.userId}
           onNotifications={() => setNotificationsOpen(true)}
           onAccount={() => {
@@ -354,19 +361,20 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             else void account.accountSession.present('login');
           }}
         />
-        <View style={{flex: 1, display: view === 'map' ? 'flex' : 'none'}}>
+        <View accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'} style={{flex: 1, display: view === 'map' ? 'flex' : 'none'}}>
           <ExploreMap
             spots={results}
             searchQuery={state.filters.query}
             weights={effectiveWeights}
             offline={offline}
+            satellite={satellite}
             onSpot={onSpot}
             onLocation={travel.locate}
             locationRoute={`${tab}:${view}:${selectedId ?? ''}:${sheet ?? ''}`}
             stocking={tab === 'stocking' ? {options: stocking, day} : undefined}
           />
         </View>
-        <View style={{flex: 1, display: view === 'list' ? 'flex' : 'none'}}>
+        <View accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'} style={{flex: 1, display: view === 'list' ? 'flex' : 'none'}}>
           {tab === 'stocking' ? <StockingList
             spots={results} weights={effectiveWeights} day={day} options={stocking}
             onSpot={onSpot} onHistory={(spot) => onSpot(spot, true)}

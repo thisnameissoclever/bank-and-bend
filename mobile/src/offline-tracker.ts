@@ -1,4 +1,9 @@
 export type RefreshResult = {status: string; unreachable: boolean};
+export type NetworkState = {isConnected: boolean | null; isInternetReachable: boolean | null};
+
+export function netInfoConnection(state: NetworkState): boolean | null {
+  return state.isConnected;
+}
 
 export type OfflineTrackerOptions = {
   refresh: () => Promise<RefreshResult>;
@@ -14,11 +19,12 @@ export type OfflineTrackerOptions = {
 export function createOfflineTracker(options: OfflineTrackerOptions) {
   const retryMs = options.retryMs ?? 30000;
   let connection: boolean | null = null;
+  let unvalidated = false;
   // Bumped on every connection change so that older requests cannot overrule it.
   let epoch = 0;
   let inFlight = 0;
   let followUpPending = false;
-  // True while an unreachable refresh is why the app says "Offline". A retry or a request must then be under way.
+  // A failed refresh needs another attempt even if a later response establishes connectivity.
   let stranded = false;
   let retry: {handle: unknown} | null = null;
   let disposed = false;
@@ -41,7 +47,7 @@ export function createOfflineTracker(options: OfflineTrackerOptions) {
     }, retryMs);
   };
 
-  const attempt = async (joined: boolean, isFollowUp: boolean): Promise<void> => {
+  const attempt = async (joined: boolean, isFollowUp: boolean, forceFresh: boolean): Promise<void> => {
     const started = epoch;
     let result: RefreshResult;
     inFlight++;
@@ -54,15 +60,17 @@ export function createOfflineTracker(options: OfflineTrackerOptions) {
     if (disposed) return;
     options.onRefreshed();
     if (started !== epoch) return;
+    if (joined && (forceFresh || (result.status === 'refresh-error' && result.unreachable))) {
+      // The shared request may predate the network change.
+      if (followUpPending) return;
+      followUpPending = true;
+      return attempt(false, true, false);
+    }
     if (result.status === 'refresh-error' && result.unreachable) {
-      if (joined) {
-        // The shared request may predate a reconnect, so ask again before believing it.
-        if (followUpPending) return;
-        followUpPending = true;
-        return attempt(false, true);
-      }
       options.setOffline(true);
       stranded = connection !== false;
+    } else if (connection !== false && result.status === 'refresh-error' && !result.unreachable) {
+      options.setOffline(false);
     } else if (
       connection !== false &&
       (result.status === 'updated' || result.status === 'unchanged' || result.status === 'storage-error')
@@ -73,10 +81,10 @@ export function createOfflineTracker(options: OfflineTrackerOptions) {
     }
   };
 
-  const refresh = async (): Promise<void> => {
+  const refresh = async (forceFresh = false): Promise<void> => {
     if (disposed) return;
     try {
-      await attempt(inFlight > 0, false);
+      await attempt(inFlight > 0, false, forceFresh);
     } finally {
       // However the request ended, a mark it did not clear needs another try.
       if (stranded && !disposed) scheduleRetry();
@@ -85,19 +93,28 @@ export function createOfflineTracker(options: OfflineTrackerOptions) {
 
   return {
     refresh,
-    connectionChanged(next: boolean | null) {
-      if (disposed || next === connection) return;
+    connectionChanged(next: boolean | null, reachabilityUnvalidated = false) {
+      if (disposed) return;
+      const needsProbe = next === true && reachabilityUnvalidated && !unvalidated;
+      unvalidated = next === true && reachabilityUnvalidated;
+      if (next === connection) {
+        if (needsProbe) {
+          epoch++;
+          void refresh(true).catch(() => {});
+        }
+        return;
+      }
       connection = next;
       epoch++;
       cancelRetry();
       // A known connection state replaces the failed request as the reason for the mark.
-      if (next !== null) stranded = false;
+      if (next === false) stranded = false;
       if (next === false) options.setOffline(true);
       else if (next === null) {
         if (stranded) scheduleRetry();
       } else {
-        options.setOffline(false);
-        void refresh().catch(() => {});
+        if (!reachabilityUnvalidated) options.setOffline(false);
+        void refresh(reachabilityUnvalidated).catch(() => {});
       }
     },
     connection: () => connection,

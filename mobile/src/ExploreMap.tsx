@@ -1,8 +1,6 @@
-import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
-import {Modal, PanResponder, Platform, Pressable, ScrollView, Text, View} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {PanResponder, Platform, Pressable, Text, View} from 'react-native';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
-import Svg, {Circle, Path} from 'react-native-svg';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import Constants from 'expo-constants';
 import Storage from 'expo-sqlite/kv-store';
@@ -11,8 +9,9 @@ import {
   mapGesture,
   type MapGesture,
   mapLayers,
-  nativeGroups,
-  offlineGroups,
+  markerAppearances,
+  markerGeometry,
+  pointInViewport,
   regionForResults,
   INITIAL_REGION,
   project,
@@ -21,7 +20,7 @@ import {
   searchViewportKey,
   type Region,
 } from './map-layout';
-import {MapPin} from './MapPin';
+import {MapPin, mapPinLabel} from './MapPin';
 import {m} from './map-styles';
 
 const KEY = 'explore-map-region';
@@ -47,6 +46,7 @@ export function ExploreMap({
   onLocation,
   searchQuery = '',
   locationRoute,
+  satellite,
 }: {
   spots: Spot[];
   weights: ScoreWeights;
@@ -56,6 +56,7 @@ export function ExploreMap({
   onLocation: () => Promise<{lat: number; lng: number} | null>;
   searchQuery?: string;
   locationRoute: string;
+  satellite: boolean;
 }) {
   const configured = Boolean(
     Platform.OS === 'ios'
@@ -64,9 +65,7 @@ export function ExploreMap({
   );
   const [region, setRegion] = useState<Region>(INITIAL_REGION),
     [size, setSize] = useState({width: 0, height: 0}),
-    [satellite, setSatellite] = useState(false),
-    [nativeLoaded, setNativeLoaded] = useState(false),
-    [nearbyIds, setNearbyIds] = useState<string[] | null>(null);
+    [nativeLoaded, setNativeLoaded] = useState(false);
   const locationEpoch = useRef(0);
   const route = useRef(locationRoute);
   if (route.current !== locationRoute) { route.current = locationRoute; locationEpoch.current++; }
@@ -77,9 +76,6 @@ export function ExploreMap({
   const offlineRef = useRef(offline);
   offlineRef.current = offline;
   const handoff = useRef<Region | null>(null);
-  const pendingZoom = useRef<{key: string; latitudeDelta: number; longitudeDelta: number; zoom?: number} | null>(null);
-  const stalledZoom = useRef<string | null>(null);
-  const opening = useRef(false);
   const map = useRef<MapView>(null),
     current = useRef(region),
     gesture = useRef<MapGesture | null>(null),
@@ -127,7 +123,6 @@ export function ExploreMap({
     if (!nativeLoaded) return;
     handoff.current = current.current;
     map.current?.animateToRegion(current.current, 0);
-    pendingZoom.current = null;
   }, [nativeLoaded]);
   const pan = useRef(
     PanResponder.create({
@@ -156,7 +151,6 @@ export function ExploreMap({
   sizeRef.current = size;
   function move(r: Region, save = false) {
     locationEpoch.current++;
-    stalledZoom.current = null;
     touched.current = true;
     update(r, save);
     if (nativeActive.current) {
@@ -181,52 +175,10 @@ export function ExploreMap({
     privateRegion.current = false;
     move(regionForResults(spots));
   }, [searchKey]);
-  const groups =
-    size.width && size.height
-      ? layers.native
-        ? nativeGroups(spots, region, size.width, size.height, !offline, Boolean(stocking))
-        : offlineGroups(spots, region, size.width, size.height, Boolean(stocking))
-      : [];
-  async function open(group: Spot[]) {
-    if (opening.current) return;
-    opening.current = true;
-    try {
-    if (group.length === 1) {
-      onSpot(group[0]);
-      return;
-    }
-    const key = group.map((spot) => spot.id).sort().join("|");
-    let cameraZoom: number | undefined;
-    if (nativeActive.current && map.current) {
-      try { cameraZoom = (await map.current.getCamera()).zoom; }
-      catch { cameraZoom = undefined; }
-    }
-    const previousAttempt = pendingZoom.current;
-    if (previousAttempt?.key === key && cameraZoom !== undefined && previousAttempt.zoom !== undefined && cameraZoom <= previousAttempt.zoom + 0.01) {
-      pendingZoom.current = null;
-      setNearbyIds(group.map((spot) => spot.id));
-      return;
-    }
-    if (stalledZoom.current === key) {
-      setNearbyIds(group.map((spot) => spot.id));
-      return;
-    }
-    const next = zoomRegion(current.current, 0.5);
-    if (
-      next.latitudeDelta === current.current.latitudeDelta &&
-      next.longitudeDelta === current.current.longitudeDelta
-    ) {
-      setNearbyIds(group.map((spot) => spot.id));
-      return;
-    }
-    const groupRegion = {...next, latitude: group[0].lat, longitude: group[0].lng};
-    privateRegion.current = false;
-    if (nativeActive.current) pendingZoom.current = {key, latitudeDelta: current.current.latitudeDelta, longitudeDelta: current.current.longitudeDelta, zoom: cameraZoom};
-    move(groupRegion, true);
-    } finally {
-      opening.current = false;
-    }
-  }
+  const appearances = useMemo(
+    () => markerAppearances(spots, region, size.width, size.height, Boolean(stocking)),
+    [spots, region, size.width, size.height, Boolean(stocking)],
+  );
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
       {layers.mountNative && (
@@ -251,8 +203,6 @@ export function ExploreMap({
             handoff.current = null;
             touched.current = true;
             dragging.current = true;
-            stalledZoom.current = null;
-            pendingZoom.current = null;
           }}
           onRegionChangeComplete={(r, details) => {
             if (!nativeActive.current) return;
@@ -264,61 +214,44 @@ export function ExploreMap({
             handoff.current = null;
             const save = Boolean(restored.current && (details?.isGesture || dragging.current));
             dragging.current = false;
-            if (pendingZoom.current) {
-              const previous = pendingZoom.current;
-              stalledZoom.current = r.latitudeDelta >= previous.latitudeDelta * 0.99 && r.longitudeDelta >= previous.longitudeDelta * 0.99 ? previous.key : null;
-              pendingZoom.current = null;
-            }
             update(r, save);
           }}
         >
-          {layers.native && groups.map((group) => (
-            <Marker
-              key={group[0].id}
-              coordinate={{latitude: group[0].lat, longitude: group[0].lng}}
-              anchor={{x: 0.5, y: 0.3}}
-              onPress={() => void open(group)}
+          {layers.native && spots.map((spot, index) => {
+            const geometry = markerGeometry(appearances[index], Boolean(stocking));
+            return <Marker
+              key={spot.id}
+              coordinate={{latitude: spot.lat, longitude: spot.lng}}
+              anchor={{x: 0.5, y: geometry.anchorY / geometry.height}}
+              accessible
+              accessibilityRole="button"
+              accessibilityLabel={mapPinLabel(spot, stocking)}
+              onPress={() => onSpot(spot)}
             >
-              <MapPin spots={group} weights={weights} stocking={stocking} onPress={() => void open(group)} />
-            </Marker>
-          ))}
+              <MapPin spot={spot} appearance={appearances[index]} weights={weights} stocking={stocking} />
+            </Marker>;
+          })}
         </MapView>
         </View>
       )}
       {layers.local && (
         <View ref={canvas} onLayout={() => canvas.current?.measureInWindow((x, y) => { canvasOrigin.current = {x, y}; })} style={{flex: 1, backgroundColor: '#091713'}} {...pan.panHandlers}>
-          {groups.map((group) => {
-            const p = project(group[0], region, size.width, size.height);
+          {spots.map((spot, index) => {
+            const p = project(spot, region, size.width, size.height);
+            if (!pointInViewport(p, size.width, size.height)) return null;
+            const appearance = appearances[index];
+            const geometry = markerGeometry(appearance, Boolean(stocking));
+            const padding = appearance === 'dot' ? 10 : 0;
             return (
-              <View key={group[0].id} style={{position: 'absolute', left: p.x - 75, top: p.y - 15}}>
-                <MapPin spots={group} weights={weights} stocking={stocking} onPress={() => void open(group)} />
+              <View key={spot.id} pointerEvents="box-none" style={{position: 'absolute', left: p.x - geometry.width / 2 - padding, top: p.y - geometry.anchorY - padding, padding}}>
+                <MapPin spot={spot} appearance={appearance} weights={weights} stocking={stocking} onPress={() => onSpot(spot)} />
               </View>
             );
           })}
         </View>
       )}
-      {layers.native && !offline && (
-        <View style={m.types}>
-          <Pressable
-            style={[m.typeButton, !satellite && m.typeSelected]}
-            onPress={() => setSatellite(false)}
-            accessibilityRole="button"
-            accessibilityState={{selected: !satellite}}
-          >
-            <Text style={[m.typeText, !satellite && m.typeSelectedText]}>Map</Text>
-          </Pressable>
-          <Pressable
-            style={[m.typeButton, satellite && m.typeSelected]}
-            onPress={() => setSatellite(true)}
-            accessibilityRole="button"
-            accessibilityState={{selected: satellite}}
-          >
-            <Text style={[m.typeText, satellite && m.typeSelectedText]}>Satellite</Text>
-          </Pressable>
-        </View>
-      )}
       {stocking ? (
-        <View style={[m.stockingLegend, {top: layers.native && !offline ? 64 : 12}]} accessible accessibilityLabel="Overall fit 1 to 10. 7 days since stocking. Dashed means scheduled.">
+        <View style={m.stockingLegend} accessible accessibilityLabel="Overall fit 1 to 10. 7 days since stocking. Dashed means scheduled.">
           <Text style={m.legendText}>Overall fit {'\u00b7'} 1 to 10</Text>
           <View style={m.legendRow}><Text style={m.flag}>7d</Text><Text style={m.legendText}>Stocked 7 days ago</Text></View>
           <View style={m.legendRow}><Text style={[m.flag, m.flagScheduled]}>  </Text><Text style={m.legendText}>Dashed: scheduled</Text></View>
@@ -350,27 +283,6 @@ export function ExploreMap({
           <Text style={m.buttonText}>−</Text>
         </Pressable>
       </View>
-      <Modal transparent visible={nearbyIds !== null} animationType="fade" onRequestClose={() => setNearbyIds(null)}>
-        <SafeAreaView style={m.sheetBackdrop}>
-          <View style={m.sheet} accessibilityViewIsModal>
-            <View style={m.sheetHeader}>
-              <Text style={m.sheetTitle}>Nearby spots</Text>
-              <Pressable onPress={() => setNearbyIds(null)} accessibilityRole="button" accessibilityLabel="Close nearby spots"><Text style={m.sheetClose}>{"\u00d7"}</Text></Pressable>
-            </View>
-            <ScrollView>
-              {spots.filter((spot) => nearbyIds?.includes(spot.id)).map((spot, index, members) => {
-                const duplicate = members.filter((member) => member.name === spot.name).length > 1;
-                const detail = [spot.generalAreaName, spot.region, spot.state].filter(Boolean).join(' \u00b7 ');
-                return <Pressable key={spot.id} style={m.sheetRow} accessibilityRole="button"
-                  onPress={() => {setNearbyIds(null); onSpot(spot);}}>
-                  <Text style={m.sheetName}>{spot.name}{duplicate ? ` (${members.slice(0, index + 1).filter((member) => member.name === spot.name).length})` : ''}</Text>
-                  {!!detail && <Text style={m.sheetDetail}>{detail}</Text>}
-                </Pressable>;
-              })}
-            </ScrollView>
-          </View>
-        </SafeAreaView>
-      </Modal>
     </View>
   );
 }

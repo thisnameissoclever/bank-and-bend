@@ -9,15 +9,12 @@ import {stockingResults} from '../mobile/src/stocking-model.ts';
 import {
   mapGesture,
   mapLayers,
-  groupPoints,
+  markerAppearances,
+  markerGeometry,
+  pointInViewport,
   project,
   zoomRegion,
   INITIAL_REGION,
-  offlineGroups,
-  nativeGroups,
-  nativeMarkerFits,
-  markerFits,
-  markerBottom,
   regionForResults,
   shouldSaveMapRegion,
   searchViewportKey,
@@ -49,167 +46,55 @@ test('projection places the region center in the center of the viewport', () => 
     y: 300,
   });
 });
-test('grouping retains every point at all zoom levels', () => {
-  const points = Array.from({length: 50}, (_, i) => ({
-    id: String(i),
-    lat: 45.86 + i / 1000,
-    lng: -122.65 + i / 1000,
-  }));
-  for (const factor of [0.001, 1, 10]) {
-    const groups = groupPoints(points, zoomRegion(INITIAL_REGION, factor), 400, 600);
-    assert.deepEqual(
-      groups
-        .flat()
-        .map((p) => p.id)
-        .sort(),
-      points.map((p) => p.id).sort(),
-    );
+test('marker geometry anchors the score tip and centers dots for both map layers', () => {
+  for (const stocking of [false, true]) {
+    for (const appearance of ['dot', 'badge', 'name'] as const) {
+      const geometry = markerGeometry(appearance, stocking);
+      assert.ok(geometry.width > 0 && geometry.height >= geometry.anchorY);
+      assert.equal(geometry.anchorY, appearance === 'dot' ? geometry.height / 2 : 41);
+    }
+    assert.ok(markerGeometry('badge', stocking).width >= 74);
+  }
+  assert.equal(pointInViewport({x: 0, y: 600}, 400, 600), true);
+  assert.equal(pointInViewport({x: -1, y: 300}, 400, 600), false);
+  assert.equal(pointInViewport({x: 0, y: 0}, 0, 0), false);
+});
+
+test('dense and edge points retain an individual appearance at every zoom', () => {
+  const points = Array.from({length: 100}, (_, i) => ({id: String(i), lat: 45.86 + i / 1000, lng: -122.65 + i / 1000}));
+  points.push({id: 'edge', lat: 46.46, lng: -122.65});
+  for (const factor of [0.001, 1, 10]) for (const stocking of [false, true]) {
+    const result = markerAppearances(points, zoomRegion(INITIAL_REGION, factor), 400, 600, stocking);
+    assert.equal(result.length, points.length);
+    assert.ok(result.every(item => ['dot', 'badge', 'name'].includes(item)));
   }
 });
 
-test('a visible point anchors a group even when an earlier point is off screen', () => {
+test('colliding spots become separate dots while isolated spots show their score and name', () => {
   const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const outside = {id: 'outside', lat: 0, lng: -5.1},
-    inside = {id: 'inside', lat: 0, lng: -4.9};
-  const groups = groupPoints([outside, inside], region, 400, 400);
-  assert.equal(groups.length, 1);
-  assert.equal(groups[0][0].id, 'inside');
-  assert.deepEqual(groups[0].map((p) => p.id).sort(), ['inside', 'outside']);
-});
-test('independent group anchors leave room for labels', () => {
-  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const points = Array.from({length: 20}, (_, i) => ({
-    id: String(i),
-    lat: (i % 4) - 2,
-    lng: Math.floor(i / 4) - 2,
-  }));
-  const groups = groupPoints(points, region, 400, 400);
-  for (let i = 0; i < groups.length; i++)
-    for (let j = i + 1; j < groups.length; j++) {
-      const a = project(groups[i][0], region, 400, 400),
-        b = project(groups[j][0], region, 400, 400);
-      assert.ok(Math.abs(a.x - b.x) >= 150 || Math.abs(a.y - b.y) >= 105);
-    }
+  const at = (id: string, x: number, y: number) => ({id, lat: (0.5 - y / 600) * 10, lng: (x / 400 - 0.5) * 10});
+  const points = [at('a', 200, 250), at('b', 210, 250), at('alone', 200, 100), at('edge', 2, 300)];
+  assert.deepEqual(markerAppearances(points, region, 400, 600), ['dot', 'dot', 'name', 'dot']);
+  assert.deepEqual(project(points[0], region, 400, 600), {x: 200, y: 250});
 });
 
-test('offline markers have visible anchors clear of controls and retain grouped points', () => {
+test('names leave room for legends and controls in Explore and Stocking', () => {
   const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const points = [
-    {id: 'center', lat: 0, lng: 0},
-    {id: 'neighbor', lat: 0.1, lng: 0.1},
-    {id: 'outside', lat: 0, lng: 6},
-    {id: 'edge', lat: 4.99, lng: 0},
-  ];
-  const groups = offlineGroups(points, region, 400, 600);
-  assert.deepEqual(
-    groups
-      .flat()
-      .map((p) => p.id)
-      .sort(),
-    ['center', 'neighbor'],
-  );
-  for (const group of groups) assert.ok(markerFits(project(group[0], region, 400, 600), 400, 600));
+  const at = (x: number, y: number) => ({id: 'p', lat: (0.5 - y / 600) * 10, lng: (x / 400 - 0.5) * 10});
+  assert.equal(markerAppearances([at(100, 460)], region, 400, 600)[0], 'badge');
+  assert.equal(markerAppearances([at(300, 100)], region, 400, 600, true)[0], 'badge');
+  assert.equal(markerAppearances([at(100, 250)], region, 400, 600, true)[0], 'name');
 });
 
-test('native markers reserve their anchored height and clear map controls', () => {
-  const point = {id: 'a', lat: 0, lng: 0, name: 'Kress Lake'};
-  assert.equal(nativeMarkerFits({x: 200, y: 300}, 400, 600, point), true);
-  assert.equal(nativeMarkerFits({x: 74, y: 300}, 400, 600, point), false);
-  assert.equal(nativeMarkerFits({x: 200, y: 30}, 400, 600, point), false);
-  assert.equal(nativeMarkerFits({x: 200, y: 550}, 400, 600, point), false);
-  assert.equal(nativeMarkerFits({x: 300, y: 100}, 400, 600, point), false);
-  assert.equal(nativeMarkerFits({x: 300, y: 100}, 400, 600, point, false), true);
-  assert.equal(nativeMarkerFits({x: 300, y: 450}, 400, 600, point), false);
-  assert.equal(nativeMarkerFits({x: 100, y: 500}, 400, 600, point), false);
-  assert.equal(nativeMarkerFits({x: 200, y: 70}, 400, 600, {
-    ...point, name: 'A very long fishing access name with several wrapped lines',
-  }), false);
-});
-
-test('native grouping favors a safe geographic anchor and excludes offscreen members', () => {
-  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const points = [
-    {id: 'edge', lat: 0, lng: -3.5},
-    {id: 'safe', lat: 0, lng: -2.5},
-    {id: 'outside', lat: 0, lng: -5.1},
-  ];
-  const groups = nativeGroups(points, region, 400, 600);
-  assert.equal(groups.length, 1);
-  assert.equal(groups[0][0].id, 'safe');
-  assert.deepEqual(groups[0].map((p) => p.id).sort(), ['edge', 'safe']);
-  assert.deepEqual(project(groups[0][0], region, 400, 600), {x: 100, y: 300});
-});
-
-test('a centered search result remains visible on the native map', () => {
-  const point = {id: 'result', lat: 47, lng: -121, name: 'Kress Lake'};
-  assert.deepEqual(nativeGroups([point], regionForResults([point]), 400, 600), [[point]]);
-});
 test('result framing centers a distant match and contains multiple matches', () => {
   const one = regionForResults([{id: 'a', lat: 47, lng: -121}]);
   assert.equal(one.latitude, 47);
   assert.equal(one.longitude, -121);
-  const many = regionForResults([
-    {id: 'a', lat: 46, lng: -123},
-    {id: 'b', lat: 47, lng: -122},
-  ]);
-  for (const p of [
-    {id: 'a', lat: 46, lng: -123},
-    {id: 'b', lat: 47, lng: -122},
-  ]) {
-    const projected = project(p, many, 400, 600);
-    assert.ok(markerFits(projected, 400, 600));
-  }
-});
-
-test('long names reserve additional height and clear nearby anchors', () => {
-  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const long = {id: 'long', name: 'Mt. Hood Community College Pond · north bank', lat: 0, lng: 0};
-  const nearby = {id: 'nearby', name: 'Kress Lake', lat: -2, lng: 0};
-  assert.ok(markerBottom(long) > markerBottom(nearby));
-  assert.equal(markerFits({x: 200, y: 450}, 400, 600, long), false);
-  const groups = groupPoints([long, nearby], region, 400, 600);
-  assert.equal(groups.length, 1);
-  assert.deepEqual(
-    groups
-      .flat()
-      .map((p) => p.id)
-      .sort(),
-    ['long', 'nearby'],
-  );
-});
-
-
-test('stocking key reserves its footprint without changing ordinary map geometry', () => {
-  const point = {id: 'a', lat: 0, lng: 0, name: 'Kress Lake'};
-  assert.equal(nativeMarkerFits({x: 300, y: 135}, 400, 600, point, false), true);
-  assert.equal(nativeMarkerFits({x: 300, y: 135}, 400, 600, point, false, true), false);
-  assert.equal(nativeMarkerFits({x: 100, y: 300}, 400, 600, point, true, true), true);
-  assert.equal(markerFits({x: 300, y: 100}, 400, 600, point, true), false);
-  assert.equal(markerFits({x: 100, y: 300}, 400, 600, point, true), true);
-});
-
-
-test('raised Explore legend clears marker bounds and leaves Stocking geometry unchanged', () => {
-  const point = {id: 'a', lat: 0, lng: 0};
-  assert.equal(markerFits({x: 100, y: 421}, 400, 600, point), true);
-  assert.equal(markerFits({x: 100, y: 422}, 400, 600, point), false);
-  assert.equal(markerFits({x: 100, y: 422}, 400, 600, point, true), true);
-  assert.equal(markerFits({x: 220, y: 422}, 400, 600, point), true);
-  assert.equal(nativeMarkerFits({x: 100, y: 442}, 400, 600, point), true);
-  assert.equal(nativeMarkerFits({x: 100, y: 443}, 400, 600, point), false);
-  assert.equal(nativeMarkerFits({x: 100, y: 443}, 400, 600, point, true, true), true);
-  assert.equal(nativeMarkerFits({x: 220, y: 443}, 400, 600, point), true);
-});
-
-test('grouping chooses an anchor clear of the raised Explore legend', () => {
-  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const at = (id: string, x: number, y: number) => ({id, lat: (0.5 - y / 600) * 10, lng: (x / 400 - 0.5) * 10});
-  for (const [group, blockedY, clearY] of [[offlineGroups, 423, 420], [nativeGroups, 444, 440]] as const) {
-    const blocked = at('blocked', 100, blockedY), clear = at('clear', 100, clearY);
-    const groups = group([blocked, clear], region, 400, 600);
-    assert.equal(groups.length, 1);
-    assert.equal(groups[0][0].id, 'clear');
-    assert.deepEqual(groups[0].map(p => p.id).sort(), ['blocked', 'clear']);
+  const points = [{id: 'a', lat: 46, lng: -123}, {id: 'b', lat: 47, lng: -122}];
+  const many = regionForResults(points);
+  for (const point of points) {
+    const p = project(point, many, 400, 600);
+    assert.ok(p.x > 0 && p.x < 400 && p.y > 0 && p.y < 600);
   }
 });
 
@@ -229,8 +114,8 @@ test('initial phone viewport includes catalog pins in Explore and Stocking', () 
   const explore = exploreResults(spots, filters, 'overall', WEIGHTS, {}, drive);
   const stocking = stockingResults(spots, filters, DEFAULT_STOCKING, '2026-12-23', WEIGHTS, drive);
   for (const [results, isStocking] of [[explore, false], [stocking, true]] as const) {
-    assert.ok(offlineGroups(results, INITIAL_REGION, 393, 600, isStocking).length > 0);
-    assert.ok(nativeGroups(results, INITIAL_REGION, 393, 600, true, isStocking).length > 0);
+    assert.ok(results.length > 0);
+    assert.equal(markerAppearances(results, INITIAL_REGION, 393, 600, isStocking).length, results.length);
   }
 });
 

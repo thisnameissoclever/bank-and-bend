@@ -247,7 +247,7 @@ test('marks a timed out request unreachable', async () => {
  assert.equal(cache.status, 'refresh-error'); assert.equal(cache.unreachable, true); assert.match(String(cache.lastError), /Catalog refresh timed out/);
 });
 
-test('marks a timeout that expires while waiting for storage unreachable', async () => {
+test('does not mark a slow storage wait unreachable after a successful response', async () => {
  let release!: () => void;
  const blocked = new Promise<void>(resolve => {release = resolve;});
  let checks = 0;
@@ -256,7 +256,69 @@ test('marks a timeout that expires while waiting for storage unreachable', async
  const refreshing = cache.refresh();
  setTimeout(release, 60);
  await Promise.all([reconciling, refreshing]);
- assert.equal(cache.status, 'refresh-error'); assert.equal(cache.unreachable, true); assert.match(String(cache.lastError), /Catalog refresh timed out/);
+ assert.equal(cache.status, 'unchanged'); assert.equal(cache.unreachable, false); assert.equal(cache.lastError, null);
+});
+
+test('allows slow local hashing after a completed transfer', async () => {
+ let saves = 0;
+ const cache = await createCatalogCache({seed, timeoutMs: 20, hash: async body => {
+  if (body === changed.list.body) await new Promise(resolve => setTimeout(resolve, 60));
+  return sha256(body);
+ }, save: async () => {saves++;}, fetch: async () => reply(changed.list.body, changed.list.tag)});
+ await cache.refresh();
+ assert.equal(cache.status, 'updated'); assert.equal(cache.unreachable, false);
+ assert.equal(cache.snapshot.files.list.tag, changed.list.tag); assert.equal(saves, 1);
+});
+
+test('gives each list and part transfer its own deadline', async () => {
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'new'}]});
+ let calls = 0;
+ const cache = await createCatalogCache({seed, timeoutMs: 150, hash: sha256, save: async () => {}, fetch: async url => {
+  calls++;
+  await new Promise(resolve => setTimeout(resolve, 90));
+  const path = String(url).split('/').at(-1)!;
+  const file = path === 'list' ? updated.list : updated.shards[Number(path)];
+  return reply(file.body, file.tag);
+ }});
+ await cache.refresh();
+ assert.equal(calls, 2); assert.equal(cache.status, 'updated'); assert.equal(cache.unreachable, false);
+ assert.equal(cache.snapshot.files.list.tag, updated.list.tag);
+});
+
+test('ignores a response arriving after a transfer times out', async () => {
+ let release!: (response: Response) => void;
+ let bodyReads = 0, saves = 0;
+ const pending = new Promise<Response>(resolve => {release = resolve;});
+ const cache = await createCatalogCache({seed, timeoutMs: 20, hash: sha256, save: async () => {saves++;}, fetch: async () => pending});
+ await cache.refresh();
+ assert.equal(cache.status, 'refresh-error'); assert.equal(cache.unreachable, true);
+ release({status: 200, headers: new Headers({etag: `"${changed.list.tag}"`}), text: async () => {bodyReads++; return changed.list.body;}} as Response);
+ await new Promise(resolve => setTimeout(resolve, 10));
+ assert.equal(bodyReads, 0); assert.equal(saves, 0); assert.equal(cache.snapshot.files.list.tag, seed.list.tag);
+});
+
+test('cancels sibling transfers on timeout and ignores their late responses', async () => {
+ const other = (JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as CatalogInput['spots']).find(item => catalogShard(item.id) !== catalogShard(spot.id))!;
+ const two = createCatalogFiles({...input, spots: [spot, other]});
+ const updated = createCatalogFiles({...input, spots: [{...spot, description: 'first'}, {...other, description: 'second'}]});
+ let release!: (response: Response) => void;
+ let requests = 0, bodyReads = 0, saves = 0, aborted = false;
+ const pending = new Promise<Response>(resolve => {release = resolve;});
+ const cache = await createCatalogCache({seed: two, timeoutMs: 30, concurrency: 2, hash: sha256, save: async () => {saves++;}, fetch: async (url, init) => {
+  const path = String(url).split('/').at(-1)!;
+  if (path === 'list') return reply(updated.list.body, updated.list.tag);
+  requests++;
+  if (requests === 1) {
+   init?.signal?.addEventListener('abort', () => {aborted = true;});
+   return pending;
+  }
+  return new Promise<Response>(() => {});
+ }});
+ await cache.refresh();
+ assert.equal(cache.status, 'refresh-error'); assert.equal(cache.unreachable, true); assert.equal(requests, 2); assert.equal(aborted, true);
+ release({status: 200, headers: new Headers(), text: async () => {bodyReads++; return '';}} as Response);
+ await new Promise(resolve => setTimeout(resolve, 10));
+ assert.equal(requests, 2); assert.equal(bodyReads, 0); assert.equal(saves, 0); assert.equal(cache.snapshot.files.list.tag, two.list.tag);
 });
 
 test('does not mark a server or validation failure unreachable', async () => {

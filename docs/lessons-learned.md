@@ -8,6 +8,10 @@ verified_at: 705a357
 
 # Lessons learned
 
+## Measure catalog connectivity separately from local work
+
+The mobile app could show **Offline** after the server replied. A single deadline included every download, validation, and waiting for local storage. The app also treated a failed device internet check as a disconnection, which could prevent recovery. Time each network transfer separately and test a connected network against the catalog. Verify that a stalled download shows the warning, a slow local check does not, and a successful response clears it even when the device cannot confirm internet access.
+
 ## Include SDK data in Google Play disclosures
 
 The first Data safety draft covered the app's own features but missed automatic reports from Google Maps. Check each SDK's disclosure against the features the app uses. In the expanded Play preview, verify the collection and sharing purposes against the [store listing](store-listing.md#google-play-data-safety). An optional push token and an automatic Maps identifier fall under the same device ID question.

@@ -339,3 +339,9 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-26: Google Play reviewer access and Maps disclosures
 
 - [[store-listing]](store-listing.md) covers the reviewer login and the Android Maps SDK data included in the submission. [[lessons-learned]](lessons-learned.md) explains how to check the Play preview.
+
+## 2026-12-26: mobile map and menu
+
+- [[0025-mobile-map-and-menu]](adr/0025-mobile-map-and-menu.md) records the decision to remove mobile marker groups and close the menu by default.
+- [[0004-local-first-data-and-offline]](adr/0004-local-first-data-and-offline.md) and [[lessons-learned]](lessons-learned.md) explain how to distinguish a failed download from slow local work.
+- [[ARCHITECTURE]](ARCHITECTURE.md) and [[store-listing]](store-listing.md) give the new menu paths for notifications, account settings, and reviewer sign-in.
