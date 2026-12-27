@@ -1,14 +1,18 @@
 import React from 'react';
 import {Pressable, Text, View} from 'react-native';
-import {stockingMarker, type StockingOptions} from '@bank-and-bend/core/stocking-view';
+import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
+import {mapStockingMarker} from './map-stocking-marker';
 import {color, type Spot} from '@bank-and-bend/core/model';
 import Svg, {Line} from 'react-native-svg';
 import type {MarkerLayout} from './marker-layout';
 import {m} from './map-styles';
 
-export function mapPinLabel(spot: Spot, stocking?: {options: StockingOptions; day: string}) {
-  const marker = stocking && stockingMarker(spot.stocking, stocking.options, stocking.day);
+function labelForMarker(spot: Spot, marker?: ReturnType<typeof mapStockingMarker>) {
   return `Open ${spot.name}${marker ? `, ${marker.flag === 'Planned' ? 'Planned' : marker.label}` : ''}`;
+}
+
+export function mapPinLabel(spot: Spot, stocking?: {options: StockingOptions; day: string}) {
+  return labelForMarker(spot, stocking && mapStockingMarker(spot.stocking, stocking.options, stocking.day));
 }
 
 function lightened(hex: string) {
@@ -24,8 +28,8 @@ export function MapPin({spot, layout, score, fontScale, onPress, stocking, hitSl
   hitSlop?: number;
   stocking?: {options: StockingOptions; day: string};
 }) {
-  const marker = stocking && stockingMarker(spot.stocking, stocking.options, stocking.day);
-  const label = mapPinLabel(spot, stocking);
+  const marker = stocking && mapStockingMarker(spot.stocking, stocking.options, stocking.day);
+  const label = labelForMarker(spot, marker);
   const fill = color(score);
   const scale = Math.max(1, fontScale);
   const scoreText = score === null ? '?' : score.toFixed(1);

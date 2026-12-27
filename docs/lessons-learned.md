@@ -12,6 +12,10 @@ verified_at: 705a357
 
 Two nearby spots could hide each other's scores because the map reserved space around each dot before trying to place a number. Try the available positions first. Check the whole tap target, including transparent space between a score and its name, so a tap on a neighboring dot opens the right spot. Run `node --experimental-strip-types --test tests/marker-layout.test.ts` and check the same pair in each [spacing setting](adr/0026-mobile-map-score-spacing.md). With all scoring weights at zero, check that a lone Stocking spot still shows its flag next to the question mark.
 
+On Android, automatic text fitting shrank some numbers and stocking ages inside normal-sized markers. Use explicit sizes and check the longest stocking age at small, default, and large text sizes on a device. When a delivery window crosses the 45-day cutoff, the compact label can read “44d-1mo” because the older date rounds down to a whole month. Use elapsed days for both ends of that range on the mobile map.
+
+Google Maps can report the position of a nearby marker when someone taps a score beside its dot. Use the tap position to identify the visible score. At a crowded zoom, tap the number and the dot separately. Both must open the same spot, and returning to the map must preserve the view.
+
 ## Check all changes since the last website deployment
 
 Documentation and mobile releases triggered website builds because Vercel processes Git pushes independently of the GitHub Actions skip marker. Comparing only the last commit could also hide an earlier website edit in the same push. Use the comparison in [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments). Run `node --test tests/ignore-website-build.test.mjs` and check that a mobile-only change skips the build while a change to `data/spots.json` still builds.

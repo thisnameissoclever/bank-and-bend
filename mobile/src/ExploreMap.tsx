@@ -1,5 +1,5 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {PanResponder, Platform, Pressable, Text, View, useWindowDimensions} from 'react-native';
+import {PanResponder, Platform, Pressable, Text, View, useWindowDimensions, type GestureResponderEvent} from 'react-native';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import Constants from 'expo-constants';
@@ -19,7 +19,7 @@ import {
   type Region,
 } from './map-layout';
 import {MapPin, mapPinLabel} from './MapPin';
-import {dotHitSlop, layoutMarkers} from './marker-layout';
+import {dotHitSlop, layoutMarkers, resolveNativePress} from './marker-layout';
 import type {MapScoreSpacing} from './map-score-spacing';
 import {projectNative, type NativeProjection} from './map-projection';
 import {m} from './map-styles';
@@ -72,6 +72,10 @@ export function ExploreMap({
   const {fontScale} = useWindowDimensions();
   const [nativeProjection, setNativeProjection] = useState<NativeProjection | null>(null);
   const projectionEpoch = useRef(0);
+  const projectionReady = useRef(false);
+  const nativeCanvas = useRef<React.ComponentRef<typeof View>>(null);
+  const nativeOrigin = useRef<{x: number; y: number} | null>(null);
+  const nativeTouch = useRef<{x: number; y: number; started: number; ended?: number; valid: boolean; blocked: boolean; consumed: boolean} | null>(null);
   const locationEpoch = useRef(0);
   const route = useRef(locationRoute);
   if (route.current !== locationRoute) { route.current = locationRoute; locationEpoch.current++; }
@@ -157,6 +161,8 @@ export function ExploreMap({
   sizeRef.current = size;
   function move(r: Region, save = false) {
     locationEpoch.current++;
+    projectionReady.current = false;
+    if (nativeTouch.current) { nativeTouch.current.valid = false; nativeTouch.current.blocked = true; }
     touched.current = true;
     update(r, save);
     if (nativeActive.current) {
@@ -184,6 +190,7 @@ export function ExploreMap({
   async function refreshProjection() {
     const instance = map.current;
     const epoch = ++projectionEpoch.current;
+    projectionReady.current = false;
     if (!instance || !nativeActive.current || !sizeRef.current.width || !sizeRef.current.height) return;
     try {
       const bounds = await instance.getMapBoundaries();
@@ -194,11 +201,13 @@ export function ExploreMap({
         instance.pointForCoordinate(sw),
         instance.pointForCoordinate({latitude: sw.latitude, longitude: ne.longitude}),
       ]);
-      if (epoch === projectionEpoch.current && nativeActive.current)
+      if (epoch === projectionEpoch.current && nativeActive.current) {
+        projectionReady.current = true;
         setNativeProjection({bounds, corners: [corners[0], corners[1], corners[2], corners[3]]});
+      }
     } catch {
       // A map that is being unmounted or resized may temporarily reject projection requests.
-      if (epoch === projectionEpoch.current) setNativeProjection(null);
+      if (epoch === projectionEpoch.current) { projectionReady.current = false; setNativeProjection(null); }
     }
   }
   useEffect(() => { if (layers.native) void refreshProjection(); }, [layers.native, size.width, size.height]);
@@ -216,10 +225,52 @@ export function ExploreMap({
     () => layers.local ? points.map((_, index) => dotHitSlop(index, points, layouts)) : [],
     [layers.local, points, layouts],
   );
+  function startNativeTouch(event: GestureResponderEvent) {
+    locationEpoch.current++;
+    const touches = event.nativeEvent.touches, origin = nativeOrigin.current;
+    const touch = touches[0];
+    nativeTouch.current = {
+      x: touch && origin ? touch.pageX - origin.x : 0,
+      y: touch && origin ? touch.pageY - origin.y : 0,
+      started: Date.now(), valid: touches.length === 1 && Boolean(origin) && projectionReady.current,
+      blocked: touches.length !== 1, consumed: false,
+    };
+  }
+  function moveNativeTouch(event: GestureResponderEvent) {
+    const state = nativeTouch.current, origin = nativeOrigin.current, touches = event.nativeEvent.touches;
+    if (!state || !origin || touches.length !== 1 ||
+        Math.hypot(touches[0].pageX - origin.x - state.x, touches[0].pageY - origin.y - state.y) > 8) {
+      if (state) { state.valid = false; state.blocked = true; }
+    }
+  }
+  function endNativeTouch(event: GestureResponderEvent, cancelled = false) {
+    const state = nativeTouch.current, origin = nativeOrigin.current, touch = event.nativeEvent.changedTouches[0];
+    if (!state) return;
+    if (origin && touch && Math.hypot(touch.pageX - origin.x - state.x, touch.pageY - origin.y - state.y) > 8)
+      state.blocked = true;
+    if (cancelled || !origin || !touch || Date.now() - state.started > 700 || state.blocked) state.valid = false;
+    state.ended = Date.now();
+  }
+  function nativePress(fallbackIndex?: number, coordinate?: {latitude: number; longitude: number}) {
+    if (!nativeActive.current) return;
+    if (Platform.OS !== 'android') { if (fallbackIndex !== undefined) onSpot(spots[fallbackIndex]); return; }
+    const captured = nativeTouch.current;
+    const touch = captured && (captured.ended === undefined || Date.now() - captured.ended <= 700) ? captured : null;
+    if (touch?.consumed) return;
+    const mapPoint = coordinate && nativeProjection && projectionReady.current
+      ? projectNative({lat: coordinate.latitude, lng: coordinate.longitude}, nativeProjection) : null;
+    const index = resolveNativePress(points, layouts, {
+      touch: touch?.valid && Date.now() - touch.started <= 700 ? touch : undefined,
+      mapPoint: mapPoint ?? undefined, markerIndex: fallbackIndex, blocked: Boolean(touch?.blocked),
+    });
+    if (touch) touch.consumed = true;
+    if (index !== null) onSpot(spots[index]);
+  }
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
       {layers.mountNative && (
-        <View style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
+        <View ref={nativeCanvas} onLayout={() => nativeCanvas.current?.measureInWindow((x, y) => { nativeOrigin.current = {x, y}; })}
+          style={{position: 'absolute', top: 0, right: 0, bottom: 0, left: 0}}
           pointerEvents={layers.native ? 'auto' : 'none'}
           accessibilityElementsHidden={!layers.native}
           importantForAccessibility={layers.native ? 'auto' : 'no-hide-descendants'}>
@@ -229,18 +280,28 @@ export function ExploreMap({
           provider={PROVIDER_GOOGLE}
           initialRegion={current.current}
           mapType={satellite ? 'satellite' : 'standard'}
-          onTouchStart={() => { locationEpoch.current++; }}
+          moveOnMarkerPress={false}
+          onTouchStart={startNativeTouch}
+          onTouchMove={moveNativeTouch}
+          onTouchEnd={endNativeTouch}
+          onTouchCancel={(event) => endNativeTouch(event, true)}
+          onPress={(event) => { if (event.nativeEvent.action !== 'marker-press') nativePress(undefined, event.nativeEvent.coordinate); }}
           onMapLoaded={() => {
             if (offlineRef.current || nativeActive.current) return;
             setNativeLoaded(true);
           }}
-          onRegionChange={() => { projectionEpoch.current++; }}
+          onRegionChange={() => {
+            projectionEpoch.current++;
+            projectionReady.current = false;
+            if (nativeTouch.current) { nativeTouch.current.valid = false; nativeTouch.current.blocked = true; }
+          }}
           onPanDrag={() => {
             if (!nativeActive.current) return;
             locationEpoch.current++;
             handoff.current = null;
             touched.current = true;
             dragging.current = true;
+            if (nativeTouch.current) { nativeTouch.current.valid = false; nativeTouch.current.blocked = true; }
           }}
           onRegionChangeComplete={(r, details) => {
             if (!nativeActive.current) return;
@@ -268,7 +329,7 @@ export function ExploreMap({
               accessible
               accessibilityRole="button"
               accessibilityLabel={mapPinLabel(spot, stocking)}
-              onPress={() => onSpot(spot)}
+              onPress={() => nativePress(index)}
             >
               <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} />
             </Marker>;

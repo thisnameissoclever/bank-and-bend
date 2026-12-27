@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dotHitSlop, layoutMarkers, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
+import {dotHitSlop, hitTestMarker, layoutMarkers, resolveNativePress, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
 
 type Point = {id: string; x: number; y: number; score: number | null};
 const layout = (points: Point[], mode: 'comfy' | 'balanced' | 'dense' = 'balanced', stocking = false, scale = 1) => layoutMarkers(points, 400, 600, mode, stocking, scale);
@@ -170,4 +170,34 @@ test('dot hit padding stays clear of rendered marker bounds', () => {
   assert.equal(dotHitSlop(0, [{x: 100, y: 100}, {x: 100, y: 140}], [dot, label]), 0);
   assert.equal(dotHitSlop(1, [{x: 100, y: 100}, {x: 100, y: 140}], [dot, label]), 0);
   assert.equal(dotHitSlop(0, [{x: 100, y: 100}, {x: 120, y: 120}], [dot, dot]), 6);
+});
+
+
+test('hit testing selects shifted labels, nearby dots, and rejects transparent bounds', () => {
+  const points = [{x: 100, y: 100}, {x: 111, y: 100}];
+  const markers: MarkerLayout[] = [
+    {width: 70, height: 70, anchorX: 50, anchorY: 50, badge: {x: 0, y: 0, width: 34, height: 21}, name: {x: 0, y: 25, width: 30, height: 15}},
+    {width: 14, height: 14, anchorX: 7, anchorY: 7},
+  ];
+  assert.equal(hitTestMarker({x: 60, y: 60}, points, markers), 0);
+  assert.equal(hitTestMarker({x: 55, y: 80}, points, markers), 0);
+  assert.equal(hitTestMarker({x: 108, y: 100}, points, markers), 1);
+  assert.equal(hitTestMarker({x: 102, y: 100}, points, markers), 0);
+  assert.equal(hitTestMarker({x: 90, y: 90}, points, markers), null);
+  assert.equal(hitTestMarker({x: NaN, y: 60}, points, markers), null);
+});
+
+
+test('confirmed native presses use visible hits, native fallback, and reject gestures', () => {
+  const points = [{x: 100, y: 100}, {x: 150, y: 100}];
+  const markers: MarkerLayout[] = [
+    {width: 34, height: 40, anchorX: 17, anchorY: 33, badge: {x: 0, y: 0, width: 34, height: 21}},
+    {width: 14, height: 14, anchorX: 7, anchorY: 7},
+  ];
+  assert.equal(resolveNativePress(points, markers, {touch: {x: 100, y: 75}, markerIndex: 1, blocked: false}), 0);
+  assert.equal(resolveNativePress(points, markers, {touch: {x: 158, y: 100}, markerIndex: 1, blocked: false}), 1);
+  assert.equal(resolveNativePress(points, markers, {markerIndex: 1, blocked: false}), 1);
+  assert.equal(resolveNativePress(points, markers, {mapPoint: {x: 100, y: 75}, blocked: false}), 0);
+  assert.equal(resolveNativePress(points, markers, {mapPoint: {x: 300, y: 300}, blocked: false}), null);
+  assert.equal(resolveNativePress(points, markers, {touch: {x: 100, y: 75}, markerIndex: 1, blocked: true}), null);
 });

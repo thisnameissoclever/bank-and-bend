@@ -127,3 +127,36 @@ export function dotHitSlop(index: number, points: {x: number; y: number}[], mark
   }
   return Math.max(0, clearance);
 }
+
+/** Find the visible dot or label under a map-relative point. */
+export function hitTestMarker(touch: {x: number; y: number}, points: {x: number; y: number}[], markers: MarkerLayout[]): number | null {
+  if (!Number.isFinite(touch.x) || !Number.isFinite(touch.y)) return null;
+  let nearest: number | null = null, distance = Infinity;
+  for (const [index, point] of points.entries()) {
+    if (!markers[index] || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
+    const d = Math.hypot(point.x - touch.x, point.y - touch.y);
+    if (d <= DOT_RADIUS && d < distance) { nearest = index; distance = d; }
+  }
+  if (nearest !== null) return nearest;
+  for (const [index, marker] of markers.entries()) {
+    const point = points[index];
+    if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
+    for (const rect of [marker.badge, marker.name]) {
+      if (!rect) continue;
+      const x = point.x - marker.anchorX + rect.x, y = point.y - marker.anchorY + rect.y;
+      if (touch.x >= x && touch.x <= x + rect.width && touch.y >= y && touch.y <= y + rect.height) return index;
+    }
+  }
+  return null;
+}
+
+/** Resolve a confirmed native map or marker press. */
+export function resolveNativePress(
+  points: {x: number; y: number}[], markers: MarkerLayout[],
+  press: {touch?: {x: number; y: number}; mapPoint?: {x: number; y: number}; markerIndex?: number; blocked: boolean},
+): number | null {
+  if (press.blocked) return null;
+  const position = press.touch ?? press.mapPoint;
+  const hit = position ? hitTestMarker(position, points, markers) : null;
+  return hit ?? press.markerIndex ?? null;
+}
