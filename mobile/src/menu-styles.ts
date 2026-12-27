@@ -8,7 +8,7 @@ export const menu = StyleSheet.create({
   count: {marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: 5},
   countText: {color: '#c6d5cc', fontSize: 13},
   overlay: {position: 'absolute', top: 54, bottom: 0, left: 0, right: 0, zIndex: 2, elevation: 2},
-  shade: {...StyleSheet.absoluteFillObject, backgroundColor: '#0008'},
+  shade: {position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#0008'},
   panel: {maxHeight: '100%', backgroundColor: '#10221b', borderBottomRightRadius: 18, overflow: 'hidden'},
   content: {paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12},
   tabs: {flexDirection: 'row', gap: 24, marginBottom: 15},
