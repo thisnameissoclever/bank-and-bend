@@ -2,7 +2,7 @@
 title: Spot records and research files
 type: reference
 created: 2026-12-19
-updated: 2026-12-24
+updated: 2026-12-27
 sources:
   - code: lib/model.ts
   - code: lib/availability.ts
@@ -90,7 +90,7 @@ Coordinates are decimal degrees with north latitude positive and west longitude 
 
 - `lat` and `lng` place the map marker and the General area link. Use a sourced location for the area. When a supported fishing pin exists, the marker normally sits on it. The marker implies no permission to park or stand there. It must fall between 43.8 and 48 degrees north and 125 and 120 degrees west (tested).
 - `parking` and `fishing` are pins: `{"lat", "lng", "label", "confidence", "notes", "sourceIds"}`. Each needs at least one source ID that resolves, and must sit within 0.15 degrees of the marker (both tested). Getting to the water shows `walk.description`, `accessNotes`, and the pin notes with each sentence once. A pin gets a row there only when its notes add something or the point is approximate.
-- A parking pin sits inside the supported parking area. A fishing pin sits on usable land at the bank or on a permitted platform. Never use a waterbody center, a midriver point, or an offset from a launch.
+- A parking pin sits at a best-effort position inside the supported parking area, pullout, or legal shoulder. Matching a stall stripe is unnecessary. A fishing pin sits on usable land at the bank or on a permitted platform. Never use a waterbody center, a midriver point, or an offset from a launch. Inspect both pins on the latest imagery available for that place.
 - A pin's button works only when `accessAudit.status` is `supported`, `routeVerified` is true, and the matching `parkingVerified` or `fishingVerified` is true.
 - The words in `confidence` change the label. If it contains `approx`, `area`, `entry`, or `entrance` in any letter case, the app shows the pin as "Approx. point" and marks its road time approximate. Use those words for an approximate point and avoid them for a precisely located one.
 
