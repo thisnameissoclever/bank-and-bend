@@ -4,6 +4,8 @@ export const d = StyleSheet.create({
   scoreReadingColumn: {width: '100%', maxWidth: 640, alignSelf: 'center'},
   screen: {flex: 1, backgroundColor: '#0c1914'},
   content: {padding: 18, paddingBottom: 64},
+  stickyTop: {minHeight: 60, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, borderBottomWidth: 1, borderBottomColor: '#314a3d'},
+  stickyName: {color: '#f1f7f1', fontSize: 14, fontWeight: '700', flexShrink: 1, textAlign: 'center'},
   top: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18},
   text: {color: '#f1f7f1', fontSize: 15},
   muted: {color: '#b5c8bd', fontSize: 14, lineHeight: 20},

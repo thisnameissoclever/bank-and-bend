@@ -1,6 +1,6 @@
 import React from 'react';
 import {Keyboard, Pressable, ScrollView, Text, TextInput, View} from 'react-native';
-import {Icon, Logo} from './ExploreIcons';
+import {Icon} from './ExploreIcons';
 import {menu as m} from './menu-styles';
 import {menuLayout} from './menu-layout';
 import {useResponsiveLayout} from './use-responsive-layout';
@@ -11,14 +11,12 @@ type HeaderProps = {
   offline: boolean;
   tab: 'explore' | 'stocking';
   onTabChange: (tab: 'explore' | 'stocking') => void;
-  count: number;
   query: string;
   onQueryChange: (value: string) => void;
-  sortLabel: string;
-  onSort: () => void;
+  onQueryCommit: () => void;
+  filtersActive: boolean;
   onFilters?: () => void;
   view: 'list' | 'map';
-  onViewChange: (view: 'list' | 'map') => void;
   satellite: boolean;
   onSatelliteChange: (satellite: boolean) => void;
   onAccount?: () => void;
@@ -44,23 +42,30 @@ export function ExploreHeader(props: HeaderProps) {
       <View style={m.bar}>
         <Pressable
           style={m.menuButton}
-          onPress={() => open ? close() : onOpenChange(true)}
+          onPress={() => { if (open) close(); else { Keyboard.dismiss(); onOpenChange(true); } }}
           accessibilityRole="button"
           accessibilityLabel={open ? 'Close menu' : 'Open menu'}
           accessibilityState={{expanded: open}}
         >
           <Icon name={open ? 'close' : 'menu'} size={23} color="#f1f6f2" />
         </Pressable>
-        <View style={m.brand}>
-          <Logo size={30} />
-          <Text style={m.brandText}>Bank &amp; Bend</Text>
+        <View style={m.search}>
+          <Icon name="search" />
+          {props.offline && <View accessibilityLabel="Offline" accessibilityRole="text"><Icon name="offline" size={15} /></View>}
+          <TextInput style={m.input} placeholder={searchLabel} placeholderTextColor="#b9cbc0"
+            value={props.query} onChangeText={props.onQueryChange} onFocus={() => onOpenChange(false)}
+            onSubmitEditing={() => { Keyboard.dismiss(); props.onQueryCommit(); }}
+            returnKeyType="search" accessibilityLabel={searchLabel} />
+          {!!props.query && <Pressable onPress={() => { props.onQueryChange(''); props.onQueryCommit(); }}
+            accessibilityRole="button" accessibilityLabel="Clear search" hitSlop={8}>
+            <Icon name="close" size={18} />
+          </Pressable>}
         </View>
-        <View style={m.count}>
-          {props.offline && <Icon name="offline" size={16} />}
-          <Text style={m.countText}>
-            {props.offline ? 'Offline' : `${props.count} ${props.count === 1 ? 'spot' : 'spots'}`}
-          </Text>
-        </View>
+        <Pressable style={[m.headerFilter, props.filtersActive && m.selected]} onPress={() => { close(); props.onFilters?.(); }}
+          accessibilityRole="button" accessibilityLabel="Filters">
+          <Icon name="filter" color={props.filtersActive ? '#142c20' : '#e7efb7'} />
+          <Text style={[m.buttonText, props.filtersActive && m.selectedText]}>Filters</Text>
+        </Pressable>
       </View>
       {open && (
         <View style={m.overlay}>
@@ -78,54 +83,6 @@ export function ExploreHeader(props: HeaderProps) {
                   >
                     <Text style={[m.tabText, props.tab === item && m.tabTextSelected]}>
                       {item === 'explore' ? 'Explore' : 'Stocking'}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-              <View style={m.search}>
-                <Icon name="search" />
-                <TextInput
-                  style={m.input}
-                  placeholder={searchLabel}
-                  placeholderTextColor="#b9cbc0"
-                  value={props.query}
-                  onChangeText={props.onQueryChange}
-                  onSubmitEditing={close}
-                  returnKeyType="search"
-                  accessibilityLabel={searchLabel}
-                />
-              </View>
-              <View style={m.actions}>
-                {layout.showSort && (
-                  <Pressable style={m.action} onPress={() => select(props.onSort)} accessibilityRole="button" accessibilityLabel={`Sort: ${props.sortLabel}`}>
-                    <Text style={m.buttonText}>{props.sortLabel}</Text>
-                    <Icon name="down" size={14} />
-                  </Pressable>
-                )}
-                <Pressable
-                  style={[m.action, !props.onFilters && {opacity: 0.5}]}
-                  onPress={() => props.onFilters && select(props.onFilters)}
-                  disabled={!props.onFilters}
-                  accessibilityRole="button"
-                  accessibilityState={{disabled: !props.onFilters}}
-                >
-                  <Icon name="filter" />
-                  <Text style={m.buttonText}>Filters</Text>
-                </Pressable>
-              </View>
-              <View style={m.segment}>
-                {(['list', 'map'] as const).map(view => (
-                  <Pressable
-                    key={view}
-                    onPress={() => select(() => props.onViewChange(view))}
-                    accessibilityRole="button"
-                    accessibilityState={{selected: props.view === view}}
-                    accessibilityLabel={`${view === 'list' ? 'List' : 'Map'} view`}
-                    style={[m.segmentButton, props.view === view && m.selected]}
-                  >
-                    <Icon name={view} color={props.view === view ? '#142c20' : '#c3d6c8'} />
-                    <Text style={[m.buttonText, props.view === view && m.selectedText]}>
-                      {view === 'list' ? 'List' : 'Map'}
                     </Text>
                   </Pressable>
                 ))}
@@ -150,6 +107,7 @@ export function ExploreHeader(props: HeaderProps) {
                   </View>
                 </View>
               )}
+              {props.offline && <Text style={m.offline}>Offline</Text>}
               <View style={m.links}>
                 {props.onNotifications && (
                   <Pressable style={m.link} onPress={() => select(props.onNotifications!)} accessibilityRole="button">

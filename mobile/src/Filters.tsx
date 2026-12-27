@@ -11,7 +11,6 @@ import {
   VISIT_STATES,
   WATER_SPEEDS,
   WATER_TYPES,
-  clearedFilters,
   filterSpots,
 } from '@bank-and-bend/core/model';
 import type {
@@ -23,7 +22,7 @@ import type {
   Spot,
 } from '@bank-and-bend/core/model';
 import {Choices, Range, Select} from './FilterControls';
-import {availableFilters, setScoreMinimum} from './filter-draft';
+import {availableFilters, clearRefiningFilters, setScoreMinimum} from './filter-draft';
 import {styles as s} from './filter-styles';
 
 const options = (values: string[], labels: Record<string, string> = {}) =>
@@ -43,6 +42,7 @@ type Props = {
   countFor?: (filters: FilterValues) => number;
   onApply: (filters: FilterValues) => void;
   onClose: () => void;
+  onClearOther?: () => void;
 };
 
 export function Filters({
@@ -57,6 +57,7 @@ export function Filters({
   onApply,
   onClose,
   countFor,
+  onClearOther,
 }: Props) {
   const {filterColumns: wide} = useResponsiveLayout();
   const [sliderDragging, setSliderDragging] = useState(false);
@@ -307,7 +308,7 @@ export function Filters({
             <Pressable
               style={s.button}
               accessibilityRole="button"
-              onPress={() => setDraft(clearedFilters())}
+              onPress={() => { setDraft(clearRefiningFilters); onClearOther?.(); }}
             >
               <Text style={s.text}>Clear filters</Text>
             </Pressable>

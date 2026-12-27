@@ -8,6 +8,12 @@ verified_at: 705a357
 
 # Lessons learned
 
+## Follow one spot through the whole trip
+
+The list and map used the same filters, but closing details cleared the only reference to the selected spot. A map with no visible pins also gave no way to distinguish offscreen results from an empty search. Keep selection separate from whether details are open. Open a result below the fold, return, and locate it on the map. Test a pan away from all results and a filter that excludes every spot separately.
+
+An underlined spot name made only the title look tappable. Check that taps on the score, walk time, padding, and chevron all open the same spot. A centered reset prompt covered the map. Keep the empty state below the map and verify that a drag ending over **Clear filters** leaves the choices intact. A deliberate tap should keep the search text.
+
 ## Read each alert switch without its heading
 
 The Settings mockup put “Stocked” under “Favorite spots.” Neither label said what the switch turned off. Name the alert in the switch label and identify the trigger in the same row. Scroll the heading out of view and check that each row still distinguishes alerts about favorites from alerts about nearby spots. Turn on each nearby alert and check that its distance and any minimum score appear beside it.

@@ -1,7 +1,18 @@
 import {StyleSheet} from 'react-native';
-import {EXPLORE_LEGEND_BOTTOM} from './map-layout';
 export const m = StyleSheet.create({
   surface: {flex: 1, backgroundColor: '#091713', overflow: 'hidden'},
+  highlightDot: {borderColor: '#ffffff', borderWidth: 4},
+  highlightBadge: {borderColor: '#ffffff', borderWidth: 3},
+  restoreContainer: {position: 'absolute', top: 12, left: 0, right: 0, alignItems: 'center'},
+  restoreContainerPreview: {top: 64},
+  restore: {minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 24, backgroundColor: '#10271f', borderWidth: 1, borderColor: '#50675d'},
+  restoreText: {color: '#e7efb7', fontWeight: '600'},
+  listContainer: {position: 'absolute', bottom: 15, left: 0, right: 0, alignItems: 'center'},
+  listContainerCompact: {left: 10, alignItems: 'flex-start'},
+  listButton: {minHeight: 44, paddingHorizontal: 18, borderRadius: 24, backgroundColor: '#e7efb7', flexDirection: 'row', gap: 6, alignItems: 'center'},
+  listText: {color: '#122b20', fontWeight: '600'},
+  closePreview: {position: 'absolute', top: 10, right: 10, minHeight: 44, paddingHorizontal: 10, borderRadius: 10, backgroundColor: '#142b23', borderWidth: 1, borderColor: '#425f50', flexDirection: 'row', alignItems: 'center', gap: 6},
+  closeText: {color: '#f2f7f3', fontWeight: '600'},
   dot: {position: 'absolute', width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: '#f1f6d2'},
   pinCenter: {position: 'absolute', width: 6, height: 6, borderRadius: 3, borderWidth: 1, borderColor: '#fcffdd'},
   flag: {color: '#d5f2c9', backgroundColor: '#214b32', borderColor: '#81ad80', borderWidth: 1, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2, fontSize: 11, fontWeight: '700', includeFontPadding: false},
@@ -10,6 +21,7 @@ export const m = StyleSheet.create({
   score: {color: '#081a10', fontWeight: '700', textAlign: 'center', includeFontPadding: false},
   name: {overflow: 'hidden', backgroundColor: '#192c24', borderWidth: 1, borderColor: '#688578', borderRadius: 5, color: '#f1f6f2', paddingHorizontal: 6, paddingVertical: 3, textAlign: 'center', includeFontPadding: false},
   controls: {position: 'absolute', right: 18, bottom: 18, gap: 8},
+  controlsCompact: {flexDirection: 'row'},
   button: {
     width: 48,
     height: 48,
@@ -23,8 +35,8 @@ export const m = StyleSheet.create({
   buttonText: {color: '#eff6f0', fontSize: 25},
   legend: {
     position: 'absolute',
-    bottom: EXPLORE_LEGEND_BOTTOM,
-    left: 18,
+    top: 10,
+    left: 10,
     backgroundColor: '#192c24',
     borderColor: '#30463a',
     borderWidth: 1,
@@ -33,7 +45,7 @@ export const m = StyleSheet.create({
     color: '#d8e5dd',
     fontSize: 11,
   },
-  stockingLegend: {position: 'absolute', top: 12, right: 12, backgroundColor: '#192c24', borderColor: '#30463a', borderWidth: 1, borderRadius: 8, padding: 8},
+  stockingLegend: {position: 'absolute', top: 10, left: 10, backgroundColor: '#192c24', borderColor: '#30463a', borderWidth: 1, borderRadius: 8, padding: 8},
   legendText: {color: '#d8e5dd', fontSize: 11},
   legendRow: {flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3},
 });

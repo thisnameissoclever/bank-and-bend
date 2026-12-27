@@ -57,9 +57,11 @@ type Props = {
   onSpot: (spot: Spot) => void;
   onHistory: (spot: Spot) => void;
   travelLabel?: string;
+  onShowMap: (spot: Spot) => void;
+  highlighted: boolean;
 };
 
-export function StockingCard({spot, weights, day, options, onSpot, onHistory, travelLabel}: Props) {
+export function StockingCard({spot, weights, day, options, onSpot, onHistory, travelLabel, onShowMap, highlighted}: Props) {
   const summary = stockingSummary(spot.stocking, options, day, spot.state);
   const {delivery, previous, previousRows, nextRows} = summary;
   const plan = summary.plans[0];
@@ -85,7 +87,7 @@ export function StockingCard({spot, weights, day, options, onSpot, onHistory, tr
     : '';
 
   return (
-    <View style={s.card}>
+    <View style={[s.card, highlighted && s.highlighted]}>
       <Pressable style={{flexGrow: 1}} onPress={() => onSpot(spot)} accessibilityRole="button"
         accessibilityHint="Opens spot details">
         <View style={s.top}>
@@ -153,6 +155,8 @@ export function StockingCard({spot, weights, day, options, onSpot, onHistory, tr
           <Text style={[s.actionText, !canNavigate && s.disabled]}>Directions</Text>
         </Pressable>
       </View>
+      <Pressable style={s.mapAction} accessibilityRole="button" accessibilityLabel={`Show ${spot.name} on map`}
+        onPress={() => onShowMap(spot)}><Text style={s.actionText}>Show on map</Text></Pressable>
     </View>
   );
 }

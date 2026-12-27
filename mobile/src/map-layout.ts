@@ -1,7 +1,5 @@
 export type Region = {latitude: number; longitude: number; latitudeDelta: number; longitudeDelta: number};
 export type Point = {id: string; lat: number; lng: number; name?: string};
-// Reserve room for the enlarged legend above the map provider's logo.
-export const EXPLORE_LEGEND_BOTTOM = 34;
 export const INITIAL_REGION: Region = {
   latitude: 45.86,
   longitude: -122.65,
@@ -28,27 +26,6 @@ export function zoomRegion(region: Region, factor: number): Region {
 
 export function shouldSaveMapRegion(saveRequested: boolean, privateRegion: boolean): boolean {
   return saveRequested && !privateRegion;
-}
-
-export function searchViewportKey(query: string, spotIds: string[]): string {
-  const normalizedQuery = query.trim();
-  if (!normalizedQuery || spotIds.length === 0 || spotIds.length > 10) return '';
-  return JSON.stringify([normalizedQuery, [...spotIds].sort()]);
-}
-
-export function regionForResults(points: Point[]): Region {
-  const lats = points.map((p) => p.lat),
-    lngs = points.map((p) => p.lng);
-  const minLat = Math.min(...lats),
-    maxLat = Math.max(...lats),
-    minLng = Math.min(...lngs),
-    maxLng = Math.max(...lngs);
-  return {
-    latitude: (minLat + maxLat) / 2,
-    longitude: (minLng + maxLng) / 2,
-    latitudeDelta: Math.min(30, Math.max(0.06, (maxLat - minLat) * 3)),
-    longitudeDelta: Math.min(60, Math.max(0.06, (maxLng - minLng) * 3)),
-  };
 }
 
 // Keep an already loaded native map alive offline so retained imagery can remain visible.

@@ -19,6 +19,7 @@ export default {
   },
   ios: {
     bundleIdentifier: 'com.bankandbend.app',
+    buildNumber: '2',
     supportsTablet: true,
     usesAppleSignIn: true,
   },

@@ -1,21 +1,24 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import {AppState, BackHandler, Keyboard, StatusBar, Text, View} from 'react-native';
+import {AppState, BackHandler, Keyboard, Pressable, ScrollView, StatusBar, Text, View, useWindowDimensions} from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import * as Notifications from 'expo-notifications';
 import Storage from 'expo-sqlite/kv-store';
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import {pacificDate} from '@bank-and-bend/core/seasonality';
-import type {Filters as FilterValues, Spot} from '@bank-and-bend/core/model';
+import {type Filters as FilterValues, type Spot} from '@bank-and-bend/core/model';
 import {DEFAULT_STOCKING, normalizeStocking, type StockingOptions} from '@bank-and-bend/core/stocking-view';
 import {ExploreList} from './src/ExploreList';
 import {ExploreHeader} from './src/ExploreHeader';
 import {ExploreMap} from './src/ExploreMap';
 import {normalizeMapScoreSpacing, type MapScoreSpacing} from './src/map-score-spacing';
-import {exploreResults, initialExploreState} from './src/explore-model';
+import {exploreResults, initialExploreState, mapPreviewResults, retainedHighlight} from './src/explore-model';
 import {openCatalog} from './src/open-catalog';
 import {createOfflineTracker, netInfoConnection} from './src/offline-tracker';
 import {SpotDetails} from './src/SpotDetails';
+import {SpotPreview} from './src/SpotPreview';
+import {Icon} from './src/ExploreIcons';
 import {Filters} from './src/Filters';
+import {clearRefiningFilters, clearStockingFilters, filterCameraRequest, hasRefiningFilters} from './src/filter-draft';
 import {StockingFilters} from './src/StockingFilters';
 import {StockingList} from './src/StockingList';
 import {stockedSpecies, stockingResults} from './src/stocking-model';
@@ -88,6 +91,15 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     setDraftFilters(clear);
   }, [favorites.userId]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [temporaryPreview, setTemporaryPreview] = useState<Spot | null>(null);
+  const [cameraRequest, setCameraRequest] = useState<{kind: 'fit' | 'drive' | 'spot'; serial: number; minutes?: number; spot?: Spot} | null>(null);
+  const cameraSerial = useRef(0);
+  const requestCamera = (request: {kind: 'fit' | 'drive' | 'spot'; minutes?: number; spot?: Spot}) =>
+    setCameraRequest({...request, serial: ++cameraSerial.current});
+  const {width, height} = useWindowDimensions();
+  const wide = width >= 680;
   const [favoriteController, setFavoriteController] = useState<MobileFavoriteController | null>(null);
   useEffect(() => {
     setFavoriteController(account.selectSpot(selectedId));
@@ -97,10 +109,11 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const [satellite, setSatellite] = useState(false);
   const [scoreSpacing, setScoreSpacing] = useState<MapScoreSpacing>('balanced');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [stockingView, setStockingView] = useState<'list' | 'map'>('list');
+  const [stockingView, setStockingView] = useState<'list' | 'map'>('map');
   const [stocking, setStocking] = useState<StockingOptions>(DEFAULT_STOCKING);
   const [sheet, setSheet] = useState<'stocking' | 'shared' | null>(null);
   const [draftStocking, setDraftStocking] = useState<StockingOptions>(DEFAULT_STOCKING);
+  const stockingBeforeShared = useRef<StockingOptions>(DEFAULT_STOCKING);
   const [draftFilters, setDraftFilters] = useState<FilterValues>(initialExploreState().filters);
   const [startAtStocking, setStartAtStocking] = useState(false);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
@@ -132,6 +145,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           setSettingsOpen(false);
           setNotificationsOpen(false);
           setStartAtStocking(false);
+          setHighlightedId(spotId);
           setSelectedId(spotId);
         };
         if (leaveGuardRef.current) leaveGuardRef.current(openSpot);
@@ -288,6 +302,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const results = tab === 'stocking' ? stocked : explore;
   const species = useMemo(() => sheet === 'stocking' ? stockedSpecies(allSpots) : [], [sheet, allSpots]);
   const selected = allSpots.find((spot) => spot.id === selectedId);
+  const view = tab === 'stocking' ? stockingView : state.view;
+  const mapResults = mapPreviewResults(results, temporaryPreview, previewOpen);
   useEffect(() => {
     const listener = BackHandler.addEventListener('hardwareBackPress', () => {
       // The notifications screen answers back itself, so it can ask about unsaved changes.
@@ -303,6 +319,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         return true;
       }
       if (sheet) {
+        if (sheet === 'shared' && tab === 'stocking') setDraftStocking(stockingBeforeShared.current);
         setSheet(sheet === 'shared' && tab === 'stocking' ? 'stocking' : null);
         return true;
       }
@@ -310,10 +327,20 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         setSelectedId(null);
         return true;
       }
+      if (previewOpen) {
+        setPreviewOpen(false);
+        setHighlightedId(null);
+        setTemporaryPreview(null);
+        return true;
+      }
+      if (view === 'list') {
+        setView('map');
+        return true;
+      }
       return false;
     });
     return () => listener.remove();
-  }, [notificationsOpen, settingsOpen, sheet, tab, selectedId, menuOpen]);
+  }, [notificationsOpen, settingsOpen, sheet, tab, selectedId, menuOpen, previewOpen, view, highlightedId, results]);
   travel.priority.current = [
     ...(selected ? [selected.id] : []),
     ...results.slice(0, 15).map((spot) => spot.id),
@@ -321,11 +348,49 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   useEffect(() => {
     if (snapshot && selectedId && !selected) setSelectedId(null);
   }, [snapshot, selectedId, selected]);
-  const onSpot = (spot: Spot, history = false) => { setStartAtStocking(history); setSelectedId(spot.id); };
+  useEffect(() => {
+    if (!snapshot || !preferencesLoaded) return;
+    const retained = retainedHighlight(highlightedId, results.map(spot => spot.id), temporaryPreview?.id ?? null, !!selectedId);
+    if (highlightedId && !retained) {
+      setHighlightedId(null);
+      setPreviewOpen(false);
+    }
+  }, [snapshot, preferencesLoaded, results, highlightedId, temporaryPreview, selectedId]);
+  const onSpot = (spot: Spot, history = false) => { setHighlightedId(spot.id); setStartAtStocking(history); setSelectedId(spot.id); };
+  const setView = (next: 'list' | 'map') => {
+    const highlighted = results.find(spot => spot.id === highlightedId);
+    if (tab === 'stocking') setStockingView(next);
+    else setState(current => ({...current, view: next}));
+    setPreviewOpen(next === 'map' && !!highlighted);
+    if (next === 'map' && view === 'list' && highlighted) requestCamera({kind: 'spot', spot: highlighted});
+    if (next === 'list') {
+      setTemporaryPreview(null);
+      if (!highlighted) setHighlightedId(null);
+    }
+  };
+  const showOnMap = (spot: Spot) => {
+    setHighlightedId(spot.id);
+    setTemporaryPreview(results.some(result => result.id === spot.id) ? null : spot);
+    setSelectedId(null);
+    setPreviewOpen(true);
+    if (tab === 'stocking') setStockingView('map');
+    else setState(current => ({...current, view: 'map'}));
+    requestCamera({kind: 'spot', spot});
+  };
+  const applyFilters = (filters: FilterValues, options: StockingOptions) => {
+    const changed = JSON.stringify(filters) !== JSON.stringify(state.filters) || JSON.stringify(options) !== JSON.stringify(stocking);
+    if (changed) setTemporaryPreview(null);
+    setState(current => ({...current, filters}));
+    setStocking(options);
+    if (changed) requestCamera(filterCameraRequest(state.filters, filters, !!travel.origin));
+  };
+  const clearRefinements = () => applyFilters(clearRefiningFilters(state.filters), clearStockingFilters(stocking));
   const choices = tab === 'stocking' ? stockingSorts : sorts;
   const sortValue = tab === 'stocking' ? stocking.sort : state.sort;
   const sortIndex = choices.findIndex((item) => item.value === sortValue);
-  const view = tab === 'stocking' ? stockingView : state.view;
+  const highlighted = mapResults.find(spot => spot.id === highlightedId);
+  const previewVisible = previewOpen && !!highlighted;
+  const filtersActive = hasRefiningFilters(state.filters, tab === 'stocking' ? stocking : undefined);
   const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, effectiveWeights ?? snapshot!.list.weights, travel.comparison, favorites.journal).length;
   if (!snapshot || !effectiveWeights || !preferencesLoaded)
     return (
@@ -337,34 +402,23 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const showNotifications = notificationsOpen;
   return (
     <View style={{flex: 1, backgroundColor: '#0c1b16'}}>
-      <View style={{flex: 1, display: selected || showSettings || showNotifications ? 'none' : 'flex'}}>
+      <View style={{flex: 1}} accessibilityElementsHidden={!!selected || showSettings || showNotifications} importantForAccessibility={selected || showSettings || showNotifications ? 'no-hide-descendants' : 'auto'}>
         <ExploreHeader
           open={menuOpen}
           onOpenChange={setMenuOpen}
           offline={offline}
           tab={tab}
-          onTabChange={setTab}
-          count={results.length}
+          onTabChange={(next) => { if (next !== tab) { setTab(next); setHighlightedId(null); setPreviewOpen(false); setTemporaryPreview(null); requestCamera({kind: 'fit'}); } }}
           query={state.filters.query}
-          onQueryChange={(query) =>
-            setState((current) => ({...current, filters: {...current.filters, query}}))
-          }
-          sortLabel={choices[sortIndex]?.label ?? (tab === 'stocking' ? 'Recent' : 'Best fit')}
-          onSort={() => {
-            const next = choices[(sortIndex + 1) % choices.length].value;
-            if (tab === 'stocking') setStocking((current) => ({...current, sort: next}));
-            else setState((current) => ({...current, sort: next}));
-          }}
+          onQueryChange={(query) => { setTemporaryPreview(null); setState((current) => ({...current, filters: {...current.filters, query}})); }}
+          onQueryCommit={() => requestCamera({kind: 'fit'})}
+          filtersActive={filtersActive}
           onFilters={() => {
             setDraftStocking(stocking);
             setDraftFilters(state.filters);
             setSheet(tab === 'stocking' ? 'stocking' : 'shared');
           }}
           view={view}
-          onViewChange={(next) => {
-            if (tab === 'stocking') setStockingView(next);
-            else setState((current) => ({...current, view: next}));
-          }}
           satellite={satellite}
           onSatelliteChange={setSatellite}
           signedIn={!!favorites.userId}
@@ -374,32 +428,45 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             else void account.accountSession.present('login');
           }}
         />
-        <View accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'} style={{flex: 1, display: view === 'map' ? 'flex' : 'none'}}>
-          <ExploreMap
-            spots={results}
-            searchQuery={state.filters.query}
-            weights={effectiveWeights}
-            offline={offline}
-            satellite={satellite}
-            scoreSpacing={scoreSpacing}
-            onSpot={onSpot}
-            onLocation={travel.locate}
-            locationRoute={`${tab}:${view}:${selectedId ?? ''}:${sheet ?? ''}`}
-            stocking={tab === 'stocking' ? {options: stocking, day} : undefined}
-          />
-        </View>
-        <View accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'} style={{flex: 1, display: view === 'list' ? 'flex' : 'none'}}>
-          {tab === 'stocking' ? <StockingList
-            spots={results} weights={effectiveWeights} day={day} options={stocking}
-            onSpot={onSpot} onHistory={(spot) => onSpot(spot, true)}
-            travelLabel={travel.origin ? travel.description : undefined}
-          /> : <ExploreList
-            spots={results} weights={effectiveWeights} onSpot={onSpot}
-            travelLabel={travel.origin ? travel.description : undefined}
-          />}
+        <View accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'}
+          style={{flex: 1, flexDirection: wide && (results.length > 0 || previewVisible) && (view === 'list' || previewVisible) ? 'row' : 'column'}}>
+          <View style={wide && (results.length > 0 || previewVisible) && (view === 'list' || previewVisible)
+            ? {width: '50%', height: '100%'}
+            : view === 'list' && results.length > 0 ? {height: Math.max(180, Math.min(282, height * 0.34))}
+            : previewVisible ? {flex: 1, minHeight: 180} : {flex: 1}}>
+            <ExploreMap spots={mapResults} origin={travel.origin} cameraRequest={cameraRequest}
+              highlightedId={highlightedId} showListButton={view === 'map' && results.length > 0}
+              onShowList={() => setView('list')}
+              onClosePreview={previewVisible ? () => { setPreviewOpen(false); setHighlightedId(null); setTemporaryPreview(null); } : undefined}
+              weights={effectiveWeights} offline={offline} satellite={satellite} scoreSpacing={scoreSpacing}
+              onSpot={(spot) => { if (spot.id !== temporaryPreview?.id) setTemporaryPreview(null); setHighlightedId(spot.id); setPreviewOpen(true); if (tab === 'stocking') setStockingView('map'); else setState(current => ({...current, view: 'map'})); }}
+              onLocation={travel.locate} locationRoute={`${tab}:${view}:${selectedId ?? ''}:${sheet ?? ''}`}
+              stocking={tab === 'stocking' ? {options: stocking, day} : undefined} />
+          </View>
+          {results.length === 0 && !previewVisible && <View style={{minHeight: 60, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+            <Text style={{color: '#f1f6f2', flex: 1}}>{filtersActive ? 'No matches with current filters' : 'No spots found'}</Text>
+            {filtersActive && <Pressable onPress={clearRefinements} accessibilityRole="button" style={{padding: 12, borderWidth: 1, borderColor: '#50675d', borderRadius: 10}}><Text style={{color: '#e7efb7', fontWeight: '600'}}>Clear filters</Text></Pressable>}
+          </View>}
+          <View style={[(wide ? {width: '50%'} : {flex: 1}), {display: view === 'list' && results.length > 0 ? 'flex' : 'none'}]}>
+            <View style={{minHeight: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12}}>
+              <Text style={{color: '#f1f6f2', fontWeight: '700', flex: 1}}>{results.length} {results.length === 1 ? 'result' : 'results'}</Text>
+              <Pressable onPress={() => { const next = choices[(sortIndex + 1) % choices.length].value; if (tab === 'stocking') setStocking(current => ({...current, sort: next})); else setState(current => ({...current, sort: next})); }} accessibilityRole="button" accessibilityLabel={`Sort: ${choices[sortIndex]?.label}`} style={{flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44}}><Text style={{color: '#c3d6c8'}}>{choices[sortIndex]?.label}</Text><Icon name="down" /></Pressable>
+              <Pressable onPress={() => setView('map')} accessibilityRole="button" accessibilityLabel="Map" style={{backgroundColor: '#e7efb7', borderRadius: 10, paddingHorizontal: 16, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6}}><Icon name="map" color="#142c20"/><Text style={{color: '#142c20', fontWeight: '600'}}>Map</Text></Pressable>
+            </View>
+            {tab === 'stocking' ? <StockingList spots={results} weights={effectiveWeights} day={day} options={stocking}
+              onSpot={onSpot} onHistory={(spot) => onSpot(spot, true)} onShowMap={showOnMap} highlightedId={highlightedId}
+              travelLabel={travel.origin ? travel.description : undefined} /> : <ExploreList spots={results} weights={effectiveWeights}
+              onSpot={onSpot} onShowMap={showOnMap} highlightedId={highlightedId} travelLabel={travel.origin ? travel.description : undefined} />}
+          </View>
+          {view === 'map' && previewVisible && highlighted && <ScrollView style={wide ? {width: '50%', maxHeight: '100%'} : {maxHeight: Math.max(100, Math.min(250, height * 0.34)), flexGrow: 0}} contentContainerStyle={{padding: 12}} keyboardShouldPersistTaps="handled">
+            <SpotPreview spot={highlighted} weights={effectiveWeights} onSpot={onSpot}
+              travelLabel={travel.origin ? travel.description(highlighted) : undefined}
+              stocking={tab === 'stocking' ? {options: stocking, day} : undefined} />
+          </ScrollView>}
         </View>
       </View>
       {selected && !showSettings && !showNotifications && (
+        <View style={{position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: '#0c1b16'}}>
         <SpotDetails
           key={`${selected.id}-${startAtStocking}`}
           spot={selected}
@@ -412,10 +479,13 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           weights={effectiveWeights}
           offline={offline}
           onClose={() => setSelectedId(null)}
+          onShowMap={() => showOnMap(selected)}
           travelLabel={travel.origin ? travel.description(selected) : undefined}
         />
+        </View>
       )}
       {showSettings && (
+        <View style={{position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: '#0c1b16'}}>
         <AccountSettingsScreen
           account={account}
           scoreSpacing={scoreSpacing}
@@ -425,8 +495,10 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           onClose={() => setSettingsOpen(false)}
           leaveGuardRef={leaveGuardRef}
         />
+        </View>
       )}
       {showNotifications && (
+        <View style={{position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: '#0c1b16'}}>
         <NotificationSettingsScreen
           account={account}
           backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}
@@ -435,12 +507,14 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           scoreSpacing={scoreSpacing}
           onScoreSpacingChange={saveScoreSpacing}
         />
+        </View>
       )}
       {sheet === 'stocking' && (
         <StockingFilters options={draftStocking} species={species}
           countFor={(options) => countFor(draftFilters, options)}
-          onApply={(options) => { setStocking(options); setState((current) => ({...current, filters: draftFilters})); setSheet(null); }}
-          onSpotFilters={(options) => { setDraftStocking(options); setSheet('shared'); }}
+          onApply={(options) => { applyFilters(draftFilters, options); setSheet(null); }}
+          onClearOther={() => setDraftFilters(clearRefiningFilters)}
+          onSpotFilters={(options) => { stockingBeforeShared.current = options; setDraftStocking(options); setSheet('shared'); }}
           onClose={() => setSheet(null)} />
       )}
       {sheet === 'shared' && (
@@ -458,9 +532,10 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           countFor={tab === 'stocking' ? (filters) => countFor(filters, draftStocking) : undefined}
           onApply={(filters) => {
             if (tab === 'stocking') { setDraftFilters(filters); setSheet('stocking'); }
-            else { setState((current) => ({...current, filters})); setSheet(null); }
+            else { applyFilters(filters, draftStocking); setSheet(null); }
           }}
-          onClose={() => setSheet(tab === 'stocking' ? 'stocking' : null)}
+          onClearOther={() => setDraftStocking(clearStockingFilters)}
+          onClose={() => { if (tab === 'stocking') setDraftStocking(stockingBeforeShared.current); setSheet(tab === 'stocking' ? 'stocking' : null); }}
         />
       )}
     </View>

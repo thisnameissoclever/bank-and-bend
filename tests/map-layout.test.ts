@@ -14,30 +14,13 @@ import {
   project,
   zoomRegion,
   INITIAL_REGION,
-  regionForResults,
   shouldSaveMapRegion,
-  searchViewportKey,
 } from '../mobile/src/map-layout.ts';
 
 test('map region saves only when requested outside a private location region', () => {
   assert.equal(shouldSaveMapRegion(true, false), true);
   assert.equal(shouldSaveMapRegion(false, false), false);
   assert.equal(shouldSaveMapRegion(true, true), false);
-});
-test('search viewport key ignores result ordering and distinguishes query and result changes', () => {
-  const ids = ['b', 'a'];
-  assert.equal(searchViewportKey(' lake ', ids), searchViewportKey('lake', ['a', 'b']));
-  assert.deepEqual(ids, ['b', 'a']);
-  assert.notEqual(searchViewportKey('lake', ['a', 'b']), searchViewportKey('pond', ['a', 'b']));
-  assert.notEqual(searchViewportKey('lake', ['a', 'b']), searchViewportKey('lake', ['a', 'c']));
-});
-test('inactive search states share a sentinel and returning results becomes active', () => {
-  const active = searchViewportKey('lake', ['a']);
-  assert.equal(searchViewportKey('', ['a']), '');
-  assert.equal(searchViewportKey('lake', []), '');
-  assert.equal(searchViewportKey('lake', Array.from({length: 11}, (_, i) => String(i))), '');
-  assert.notEqual(searchViewportKey('lake', ['a']), '');
-  assert.notEqual(searchViewportKey('lake', ['b']), active);
 });
 test('projection places the region center in the center of the viewport', () => {
   assert.deepEqual(project({id: 'a', lat: 45.86, lng: -122.65}, INITIAL_REGION, 400, 600), {
@@ -63,18 +46,6 @@ test('zoom levels retain each dot in its projected position', () => {
       assert.ok(marker.anchorX >= 7 && marker.anchorY >= 7);
       assert.ok(marker.anchorX <= marker.width - 7 && marker.anchorY <= marker.height - 7);
     }
-  }
-});
-
-test('result framing centers a distant match and contains multiple matches', () => {
-  const one = regionForResults([{id: 'a', lat: 47, lng: -121}]);
-  assert.equal(one.latitude, 47);
-  assert.equal(one.longitude, -121);
-  const points = [{id: 'a', lat: 46, lng: -123}, {id: 'b', lat: 47, lng: -122}];
-  const many = regionForResults(points);
-  for (const point of points) {
-    const p = project(point, many, 400, 600);
-    assert.ok(p.x > 0 && p.x < 400 && p.y > 0 && p.y < 600);
   }
 });
 

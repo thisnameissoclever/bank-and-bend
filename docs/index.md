@@ -58,6 +58,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0025-mobile-map-and-menu]](adr/0025-mobile-map-and-menu.md) covers individual mobile markers and the collapsed menu.
 - [[0026-mobile-map-score-spacing]](adr/0026-mobile-map-score-spacing.md) covers Comfy, Balanced, and Dense on the Explore and Stocking maps.
 - [[0027-mobile-settings-and-drive-filter]](adr/0027-mobile-settings-and-drive-filter.md) explains where app preferences and the drive filter belong.
+- [[0028-mobile-map-and-results]](adr/0028-mobile-map-and-results.md) covers spot selection, map framing, and clearing filters while keeping the search.
 
 ## History
 

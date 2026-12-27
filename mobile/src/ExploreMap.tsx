@@ -10,12 +10,10 @@ import {
   type MapGesture,
   mapLayers,
   pointInViewport,
-  regionForResults,
   INITIAL_REGION,
   project,
   zoomRegion,
   shouldSaveMapRegion,
-  searchViewportKey,
   type Region,
 } from './map-layout';
 import {MapPin, mapPinLabel} from './MapPin';
@@ -23,6 +21,8 @@ import {dotHitSlop, layoutMarkers, resolveNativePress} from './marker-layout';
 import type {MapScoreSpacing} from './map-score-spacing';
 import {projectNative, type NativeProjection} from './map-projection';
 import {m} from './map-styles';
+import {Icon} from './ExploreIcons';
+import {driveRegion, fitResults, localRegion, nearbyRegion, nativeReachedTarget, resizeSelectedRegion, usefulSavedRegion, type CameraRequest} from './map-camera';
 
 const KEY = 'explore-map-region';
 function validRegion(value: unknown): value is Region {
@@ -45,7 +45,12 @@ export function ExploreMap({
   offline,
   stocking,
   onLocation,
-  searchQuery = '',
+  origin,
+  cameraRequest,
+  highlightedId,
+  showListButton,
+  onShowList,
+  onClosePreview,
   locationRoute,
   satellite,
   scoreSpacing,
@@ -56,7 +61,12 @@ export function ExploreMap({
   offline: boolean;
   stocking?: {options: StockingOptions; day: string};
   onLocation: () => Promise<{lat: number; lng: number} | null>;
-  searchQuery?: string;
+  origin: {lat: number; lng: number} | null;
+  cameraRequest: (Omit<CameraRequest, 'spot'> & {spot?: Spot}) | null;
+  highlightedId: string | null;
+  showListButton: boolean;
+  onShowList: () => void;
+  onClosePreview?: () => void;
   locationRoute: string;
   satellite: boolean;
   scoreSpacing: MapScoreSpacing;
@@ -68,7 +78,8 @@ export function ExploreMap({
   );
   const [region, setRegion] = useState<Region>(INITIAL_REGION),
     [size, setSize] = useState({width: 0, height: 0}),
-    [nativeLoaded, setNativeLoaded] = useState(false);
+    [nativeLoaded, setNativeLoaded] = useState(false),
+    [storageReady, setStorageReady] = useState(false);
   const {fontScale} = useWindowDimensions();
   const [nativeProjection, setNativeProjection] = useState<NativeProjection | null>(null);
   const projectionEpoch = useRef(0);
@@ -94,7 +105,11 @@ export function ExploreMap({
     touched = useRef(false),
     restored = useRef(false),
     dragging = useRef(false),
-    privateRegion = useRef(false);
+    privateRegion = useRef(false),
+    usefulRestore = useRef(false),
+    startupHandled = useRef(false),
+    consumedRequest = useRef<number | null>(null),
+    pendingFocus = useRef<{id: string; width: number; height: number; kind: 'focus' | 'ensure'} | null>(null);
   const update = (r: Region, save = false) => {
     current.current = r;
     setRegion(r);
@@ -111,9 +126,10 @@ export function ExploreMap({
         try {
           const saved: unknown = JSON.parse(value);
           if (validRegion(saved)) {
+            usefulRestore.current = usefulSavedRegion(saved);
             update(saved);
             if (nativeActive.current) {
-              handoff.current = null;
+              handoff.current = saved;
               map.current?.animateToRegion(saved, 0);
             }
           }
@@ -124,6 +140,7 @@ export function ExploreMap({
       .catch(() => console.warn('Could not load map position'))
       .finally(() => {
         restored.current = true;
+        if (alive) setStorageReady(true);
       });
     return () => {
       alive = false;
@@ -136,6 +153,7 @@ export function ExploreMap({
   }, [nativeLoaded]);
   const pan = useRef(
     PanResponder.create({
+      onStartShouldSetPanResponder: () => { touched.current = true; pendingFocus.current = null; locationEpoch.current++; return false; },
       onMoveShouldSetPanResponder: (e, g) => e.nativeEvent.touches.length >= 2 || Math.abs(g.dx) + Math.abs(g.dy) > 5,
       onPanResponderGrant: (e) => {
         locationEpoch.current++;
@@ -162,11 +180,12 @@ export function ExploreMap({
   function move(r: Region, save = false) {
     locationEpoch.current++;
     projectionReady.current = false;
+    setNativeProjection(null);
     if (nativeTouch.current) { nativeTouch.current.valid = false; nativeTouch.current.blocked = true; }
     touched.current = true;
     update(r, save);
     if (nativeActive.current) {
-      handoff.current = null;
+      handoff.current = r;
       map.current?.animateToRegion(r, 250);
     }
   }
@@ -175,18 +194,47 @@ export function ExploreMap({
     const fix = await onLocation();
     if (fix && epoch === locationEpoch.current) {
       privateRegion.current = true;
-      move({...current.current, latitude: fix.lat, longitude: fix.lng});
+      const next = localRegion(fix, sizeRef.current);
+      if (next) move(next);
     }
   }
-  const searchKey = searchViewportKey(
-    searchQuery,
-    spots.map((spot) => spot.id),
-  );
   useEffect(() => {
-    if (!searchQuery.trim() || spots.length === 0 || spots.length > 10) return;
-    privateRegion.current = false;
-    move(regionForResults(spots));
-  }, [searchKey]);
+    if (!storageReady || !size.width || !size.height) return;
+    if (cameraRequest && consumedRequest.current !== cameraRequest.serial) {
+      consumedRequest.current = cameraRequest.serial;
+      startupHandled.current = true;
+      pendingFocus.current = cameraRequest.kind === 'spot' && cameraRequest.spot
+        ? {id: cameraRequest.spot.id, width: size.width, height: size.height, kind: 'focus'} : null;
+      const next = cameraRequest.kind === 'spot' && cameraRequest.spot
+        ? localRegion(cameraRequest.spot, size)
+        : cameraRequest.kind === 'drive' && origin && cameraRequest.minutes
+          ? driveRegion(origin, cameraRequest.minutes, size)
+          : cameraRequest.kind === 'fit' ? fitResults(spots, size) : null;
+      if (next) {
+        privateRegion.current = cameraRequest.kind === 'drive';
+        move(next);
+      }
+      return;
+    }
+    if (!startupHandled.current && origin && !touched.current && !usefulRestore.current) {
+      const next = nearbyRegion(origin, spots, size);
+      startupHandled.current = true;
+      if (next) { privateRegion.current = true; move(next); }
+    }
+  }, [storageReady, size.width, size.height, cameraRequest, origin, spots]);
+  const previousSize = useRef(size);
+  useEffect(() => {
+    const old = previousSize.current;
+    previousSize.current = size;
+    if (!old.width || !old.height || !size.width || !size.height || (old.width === size.width && old.height === size.height)) return;
+    const selected = highlightedId && spots.find(spot => spot.id === highlightedId);
+    const focus = pendingFocus.current;
+    if (selected) {
+      const next = resizeSelectedRegion(selected, current.current, size, focus?.id === selected.id ? focus : null);
+      if (focus?.id === selected.id && (focus.width !== size.width || focus.height !== size.height)) pendingFocus.current = null;
+      if (next) move(next);
+    }
+  }, [size.width, size.height]);
   async function refreshProjection() {
     const instance = map.current;
     const epoch = ++projectionEpoch.current;
@@ -210,7 +258,8 @@ export function ExploreMap({
       if (epoch === projectionEpoch.current) { projectionReady.current = false; setNativeProjection(null); }
     }
   }
-  useEffect(() => { if (layers.native) void refreshProjection(); }, [layers.native, size.width, size.height]);
+  useEffect(() => { if (layers.native && !handoff.current) void refreshProjection(); }, [layers.native, size.width, size.height]);
+  const compactControls = Boolean(onClosePreview && size.height > 0 && size.height < 230);
   const scores = useMemo(() => spots.map(spot => overall(spot, weights)), [spots, weights]);
   const points = useMemo(() => spots.map((spot, index) => ({
     id: spot.id,
@@ -218,15 +267,18 @@ export function ExploreMap({
     score: scores[index],
   })), [spots, scores, region, size.width, size.height, layers.native, nativeProjection]);
   const layouts = useMemo(
-    () => layoutMarkers(points, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale),
-    [points, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale],
+    () => layoutMarkers(points, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale, {list: showListButton && spots.length > 0, close: Boolean(onClosePreview), compact: compactControls}),
+    [points, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale, showListButton, onClosePreview, spots.length, compactControls],
   );
   const hitSlops = useMemo(
     () => layers.local ? points.map((_, index) => dotHitSlop(index, points, layouts)) : [],
     [layers.local, points, layouts],
   );
+  const hasVisibleSpots = points.some(point => pointInViewport(point, size.width, size.height));
   function startNativeTouch(event: GestureResponderEvent) {
     locationEpoch.current++;
+    touched.current = true;
+    pendingFocus.current = null;
     const touches = event.nativeEvent.touches, origin = nativeOrigin.current;
     const touch = touches[0];
     nativeTouch.current = {
@@ -251,9 +303,13 @@ export function ExploreMap({
     if (cancelled || !origin || !touch || Date.now() - state.started > 700 || state.blocked) state.valid = false;
     state.ended = Date.now();
   }
+  function selectSpot(spot: Spot) {
+    pendingFocus.current = {id: spot.id, width: sizeRef.current.width, height: sizeRef.current.height, kind: 'ensure'};
+    onSpot(spot);
+  }
   function nativePress(fallbackIndex?: number, coordinate?: {latitude: number; longitude: number}) {
     if (!nativeActive.current) return;
-    if (Platform.OS !== 'android') { if (fallbackIndex !== undefined) onSpot(spots[fallbackIndex]); return; }
+    if (Platform.OS !== 'android') { if (fallbackIndex !== undefined) selectSpot(spots[fallbackIndex]); return; }
     const captured = nativeTouch.current;
     const touch = captured && (captured.ended === undefined || Date.now() - captured.ended <= 700) ? captured : null;
     if (touch?.consumed) return;
@@ -264,7 +320,7 @@ export function ExploreMap({
       mapPoint: mapPoint ?? undefined, markerIndex: fallbackIndex, blocked: Boolean(touch?.blocked),
     });
     if (touch) touch.consumed = true;
-    if (index !== null) onSpot(spots[index]);
+    if (index !== null) selectSpot(spots[index]);
   }
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
@@ -293,11 +349,13 @@ export function ExploreMap({
           onRegionChange={() => {
             projectionEpoch.current++;
             projectionReady.current = false;
+            setNativeProjection(null);
             if (nativeTouch.current) { nativeTouch.current.valid = false; nativeTouch.current.blocked = true; }
           }}
           onPanDrag={() => {
             if (!nativeActive.current) return;
             locationEpoch.current++;
+            pendingFocus.current = null;
             handoff.current = null;
             touched.current = true;
             dragging.current = true;
@@ -307,13 +365,12 @@ export function ExploreMap({
             if (!nativeActive.current) return;
             if (handoff.current && !details?.isGesture && !dragging.current) {
               const target = handoff.current;
-              if (Math.abs(r.latitude - target.latitude) > target.latitudeDelta * 0.01 ||
-                  Math.abs(r.longitude - target.longitude) > target.longitudeDelta * 0.01) {
-                void refreshProjection();
+              if (!nativeReachedTarget(r, target)) {
                 return;
               }
             }
             handoff.current = null;
+            if (details?.isGesture || dragging.current) { touched.current = true; locationEpoch.current++; }
             const save = Boolean(restored.current && (details?.isGesture || dragging.current));
             dragging.current = false;
             update(r, save);
@@ -331,7 +388,7 @@ export function ExploreMap({
               accessibilityLabel={mapPinLabel(spot, stocking)}
               onPress={() => nativePress(index)}
             >
-              <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} />
+              <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} highlighted={spot.id === highlightedId} />
             </Marker>;
           })}
         </MapView>
@@ -345,23 +402,26 @@ export function ExploreMap({
             const geometry = layouts[index];
             return (
               <View key={spot.id} pointerEvents="box-none" style={{position: 'absolute', left: p.x - geometry.anchorX - 10, top: p.y - geometry.anchorY - 10, padding: 10}}>
-                <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} hitSlop={hitSlops[index]} onPress={() => onSpot(spot)} />
+                <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} hitSlop={hitSlops[index]} highlighted={spot.id === highlightedId} onPress={() => selectSpot(spot)} />
               </View>
             );
           })}
         </View>
       )}
-      {stocking ? (
+      {spots.length > 0 && !hasVisibleSpots && <View pointerEvents="box-none" style={[m.restoreContainer, onClosePreview && m.restoreContainerPreview]}><Pressable style={m.restore} accessibilityRole="button" onPress={() => { pendingFocus.current = null; const next = fitResults(spots, size); if (next) { privateRegion.current = false; move(next); } }}><Text style={m.restoreText}>Zoom to spots</Text></Pressable></View>}
+      {showListButton && spots.length > 0 && <View pointerEvents="box-none" style={[m.listContainer, compactControls && m.listContainerCompact]}><Pressable style={m.listButton} accessibilityRole="button" accessibilityLabel="Show list" onPress={onShowList}><Icon name="list" color="#122b20" /><Text style={m.listText}>List</Text></Pressable></View>}
+      {onClosePreview && <Pressable style={m.closePreview} accessibilityRole="button" onPress={onClosePreview}><Icon name="close" color="#f2f7f3" /><Text style={m.closeText}>Close preview</Text></Pressable>}
+      {hasVisibleSpots && (stocking ? (
         <View style={m.stockingLegend} accessible accessibilityLabel="Overall fit 1 to 10. 7 days since stocking. Dashed means scheduled.">
           <Text style={m.legendText}>Overall fit {'\u00b7'} 1 to 10</Text>
           <View style={m.legendRow}><Text style={m.flag}>7d</Text><Text style={m.legendText}>Stocked 7 days ago</Text></View>
           <View style={m.legendRow}><Text style={[m.flag, m.flagScheduled]}>  </Text><Text style={m.legendText}>Dashed: scheduled</Text></View>
         </View>
-      ) : <Text style={m.legend}>Overall fit {'\u00b7'} 1 to 10</Text>}
-      <View style={m.controls}>
+      ) : <Text style={m.legend}>Overall fit {'\u00b7'} 1 to 10</Text>)}
+      <View style={[m.controls, compactControls && m.controlsCompact]}>
         <Pressable
           style={m.button}
-          onPress={() => void locate()}
+          onPress={() => { pendingFocus.current = null; void locate(); }}
           accessibilityRole="button"
           accessibilityLabel="Center on my location"
         >
@@ -369,7 +429,7 @@ export function ExploreMap({
         </Pressable>
         <Pressable
           style={m.button}
-          onPress={() => move(zoomRegion(current.current, 0.5), true)}
+          onPress={() => { pendingFocus.current = null; move(zoomRegion(current.current, 0.5), true); }}
           accessibilityRole="button"
           accessibilityLabel="Zoom in"
         >
@@ -377,7 +437,7 @@ export function ExploreMap({
         </Pressable>
         <Pressable
           style={m.button}
-          onPress={() => move(zoomRegion(current.current, 2), true)}
+          onPress={() => { pendingFocus.current = null; move(zoomRegion(current.current, 2), true); }}
           accessibilityRole="button"
           accessibilityLabel="Zoom out"
         >

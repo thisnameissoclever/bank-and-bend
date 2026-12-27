@@ -1,5 +1,4 @@
 import type {MapScoreSpacing} from './map-score-spacing.ts';
-import {EXPLORE_LEGEND_BOTTOM} from './map-layout.ts';
 
 export type Rect = {x: number; y: number; width: number; height: number};
 export type MarkerLayout = {width: number; height: number; anchorX: number; anchorY: number; badge?: Rect; name?: Rect};
@@ -28,15 +27,17 @@ const containsPoint = (rect: Rect, point: LayoutPoint) =>
   point.x >= rect.x && point.x <= rect.x + rect.width && point.y >= rect.y && point.y <= rect.y + rect.height;
 
 /** All positions are in map coordinates; returned rectangles are local to each marker. */
-export function layoutMarkers(points: LayoutPoint[], width: number, height: number, spacing: MapScoreSpacing, stocking: boolean, fontScale: number): MarkerLayout[] {
+export function layoutMarkers(points: LayoutPoint[], width: number, height: number, spacing: MapScoreSpacing, stocking: boolean, fontScale: number, overlays: {list?: boolean; close?: boolean; compact?: boolean} = {}): MarkerLayout[] {
   const scale = Number.isFinite(fontScale) ? Math.max(1, fontScale) : 1;
   const badgeWidth = (stocking ? 100 : 34) * scale;
   const badgeHeight = (stocking ? 25 : 21) * scale;
   const controls: Rect[] = [
-    {x: width - 66, y: height - 186, width: 66, height: 186},
+    overlays.compact ? {x: width - 194, y: height - 66, width: 194, height: 66} : {x: width - 66, y: height - 186, width: 66, height: 186},
     stocking
-      ? {x: width - 200 * scale, y: 0, width: 200 * scale, height: 120 * scale}
-      : {x: 18, y: height - EXPLORE_LEGEND_BOTTOM - 50 * scale, width: 147 * scale, height: 50 * scale},
+      ? {x: 10, y: 10, width: 165 * scale, height: 90 * scale}
+      : {x: 10, y: 10, width: 147 * scale, height: 40 * scale},
+    ...(overlays.list ? [{x: overlays.compact ? 10 : width / 2 - 55 * scale, y: height - 65, width: 110 * scale, height: 55}] : []),
+    ...(overlays.close ? [{x: width - 150 * scale, y: 10, width: 140 * scale, height: 44 * scale}] : []),
   ];
   const inside = (r: Rect) => r.x >= 4 && r.y >= 4 && r.x + r.width <= width - 4 && r.y + r.height <= height - 4;
   const clearFixed = (r: Rect) => controls.every(control => !overlaps(r, control, 3));

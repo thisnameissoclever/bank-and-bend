@@ -5,6 +5,10 @@ import {clearedFilters, DEFAULT_FILTERS, filterSpots, SCORE_LABELS, WEIGHTS} fro
 import type {Spot} from '../lib/model.ts';
 import {
   availableFilters,
+  clearRefiningFilters,
+  clearStockingFilters,
+  filterCameraRequest,
+  hasRefiningFilters,
   gestureIntent,
   rangeValue,
   setScoreMinimum,
@@ -134,4 +138,26 @@ test('shared gesture commits snapped drive steps and whole account weights', () 
   weightGesture.move({...start, pageX: 73}, 1, false);
   weightGesture.end({...start, pageX: 73}, 0, false);
   assert.equal(weight, 33);
+});
+
+test('clearing refinements retains the search and sort while removing shared and stocking filters', () => {
+  const original = {...DEFAULT_FILTERS, query: 'salmon', species: ['trout'], minOverall: 8};
+  const stocking = {days: 30, sizes: ['catchable'] as ('catchable')[], species: ['trout'], sort: 'name'};
+  const filters = clearRefiningFilters(original);
+  const options = clearStockingFilters(stocking);
+  assert.deepEqual(filters, {...clearedFilters(), query: 'salmon'});
+  assert.deepEqual(options, {days: 0, sizes: [], species: [], sort: 'name'});
+  assert.equal(hasRefiningFilters(filters, options), false);
+  assert.equal(hasRefiningFilters(original, options), true);
+  assert.equal(hasRefiningFilters(filters, stocking), true);
+  assert.equal(original.species[0], 'trout');
+  assert.equal(stocking.days, 30);
+});
+
+test('a changed drive limit uses the origin and other filter changes fit results', () => {
+  const before = clearedFilters();
+  const drive = {...before, drive: 40};
+  assert.deepEqual(filterCameraRequest(before, drive, true), {kind: 'drive', minutes: 40});
+  assert.deepEqual(filterCameraRequest(before, drive, false), {kind: 'fit'});
+  assert.deepEqual(filterCameraRequest(before, {...before, species: ['trout']}, true), {kind: 'fit'});
 });

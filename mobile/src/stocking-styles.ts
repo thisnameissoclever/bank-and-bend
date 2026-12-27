@@ -2,7 +2,9 @@ import {StyleSheet} from 'react-native';
 export const s = StyleSheet.create({
   list:{paddingHorizontal:18,paddingBottom:20},
   row:{flexDirection:'row',gap:12,marginBottom:12,alignItems:'stretch'},
-  card:{flex:1,backgroundColor:'#172a22',borderColor:'#30463a',borderWidth:1,borderRadius:16,padding:14},
+  card:{marginBottom:12,backgroundColor:'#172a22',borderColor:'#30463a',borderWidth:1,borderRadius:16,padding:14},
+  highlighted:{borderColor:'#e4efb1',borderWidth:2},
+  mapAction:{borderTopWidth:1,borderTopColor:'#30463a',marginTop:8,minHeight:44,alignItems:'center',justifyContent:'center'},
   top:{flexDirection:'row',alignItems:'flex-start',gap:8},
   info:{flex:1},
   name:{fontSize:17,fontWeight:'700',color:'#f1f6f2'},

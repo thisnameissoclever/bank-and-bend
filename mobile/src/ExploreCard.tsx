@@ -1,6 +1,6 @@
 import React from 'react';
 import {Pressable, Text, View} from 'react-native';
-import {overall, type Spot, type ScoreWeights} from '@bank-and-bend/core/model';
+import {availabilityFor, overall, type Spot, type ScoreWeights} from '@bank-and-bend/core/model';
 import {MONTH_LABELS, pacificDate, seasonAssessment} from '@bank-and-bend/core/seasonality';
 import {Icon} from './ExploreIcons';
 import {s} from './explore-styles';
@@ -10,20 +10,25 @@ export function ExploreCard({
   weights,
   onSpot,
   travelLabel,
+  onShowMap,
+  highlighted,
 }: {
   spot: Spot;
   weights: ScoreWeights;
   onSpot: (spot: Spot) => void;
   travelLabel?: string;
+  onShowMap: (spot: Spot) => void;
+  highlighted: boolean;
 }) {
   const [name, ...detail] = spot.name.split('·').map((v) => v.trim());
   const fit = overall(spot, weights),
     season = seasonAssessment(spot).score;
   const month = MONTH_LABELS[Number(pacificDate().slice(5, 7)) - 1] ?? 'Current';
   const walk = spot.walk.minutes;
+  const availability = availabilityFor(spot);
   return (
+    <View style={[s.card, highlighted && s.highlighted]}>
     <Pressable
-      style={s.card}
       onPress={() => onSpot(spot)}
       accessibilityRole="button"
       accessibilityLabel={`Open ${spot.name}`}
@@ -36,6 +41,7 @@ export function ExploreCard({
             {spot.region}, {spot.state}
           </Text>
           {travelLabel && <Text style={s.sub}>{travelLabel}</Text>}
+          {!availability.active && <Text style={s.sub}>Unavailable · {availability.reason}</Text>}
         </View>
         <View style={s.score}>
           <Text style={s.scoreNum}>
@@ -56,5 +62,9 @@ export function ExploreCard({
         <Text style={s.footerText}>{walk ? `${walk[0]}–${walk[1]} min walk` : 'Walk unknown'}</Text>
       </View>
     </Pressable>
+    <Pressable style={s.mapAction} onPress={() => onShowMap(spot)} accessibilityRole="button" accessibilityLabel={`Show ${spot.name} on map`}>
+      <Icon name="pin" color="#d9edc3" /><Text style={s.mapActionText}>Show on map</Text>
+    </Pressable>
+    </View>
   );
 }

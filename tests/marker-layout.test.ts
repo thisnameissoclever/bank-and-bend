@@ -56,8 +56,8 @@ test('unlabelled, edge, and outside points retain centered individual dots', () 
 
 test('labels stay inside edges and clear controls and legends', () => {
   for (const stocking of [false, true]) {
-    const points = [{id: 'left', x: 10, y: 100, score: 8}, {id: 'right', x: 390, y: 280, score: 7}, {id: 'legend', x: stocking ? 300 : 100, y: stocking ? 90 : 500, score: 9}, {id: 'controls', x: 370, y: 490, score: 6}];
-    const fixed: Rect[] = [{x: 334, y: 414, width: 66, height: 186}, stocking ? {x: 200, y: 0, width: 200, height: 120} : {x: 18, y: 516, width: 147, height: 50}];
+    const points = [{id: 'left', x: 10, y: 100, score: 8}, {id: 'right', x: 390, y: 280, score: 7}, {id: 'legend', x: 100, y: stocking ? 90 : 45, score: 9}, {id: 'controls', x: 370, y: 490, score: 6}];
+    const fixed: Rect[] = [{x: 334, y: 414, width: 66, height: 186}, stocking ? {x: 10, y: 10, width: 165, height: 90} : {x: 10, y: 10, width: 147, height: 40}];
     for (const [i, m] of layout(points, 'dense', stocking).entries()) for (const local of [m.badge, m.name]) if (local) {
       const rect = absolute(points[i], m, local);
       assert.ok(rect.x >= 4 && rect.y >= 4 && rect.x + rect.width <= 396 && rect.y + rect.height <= 596);
@@ -200,4 +200,22 @@ test('confirmed native presses use visible hits, native fallback, and reject ges
   assert.equal(resolveNativePress(points, markers, {mapPoint: {x: 100, y: 75}, blocked: false}), 0);
   assert.equal(resolveNativePress(points, markers, {mapPoint: {x: 300, y: 300}, blocked: false}), null);
   assert.equal(resolveNativePress(points, markers, {touch: {x: 100, y: 75}, markerIndex: 1, blocked: true}), null);
+});
+
+
+test('labels avoid the list and close preview controls', () => {
+  const points = [{id: 'bottom', x: 200, y: 530, score: 8}, {id: 'top', x: 300, y: 65, score: 7}];
+  const fixed: Rect[] = [{x: 145, y: 535, width: 110, height: 55}, {x: 250, y: 10, width: 140, height: 44}];
+  const markers = layoutMarkers(points, 400, 600, 'dense', false, 1, {list: true, close: true});
+  for (const [i, marker] of markers.entries()) for (const local of [marker.badge, marker.name]) if (local)
+    assert.ok(fixed.every(rect => !collision(absolute(points[i], marker, local), rect, 3)));
+});
+
+
+test('short map reserves the left legend and horizontal controls at large text size', () => {
+  const points = [{id: 'left', x: 100, y: 70, score: 8}, {id: 'right', x: 300, y: 130, score: 7}];
+  const fixed: Rect[] = [{x: 10, y: 10, width: 165 * 1.3, height: 90 * 1.3}, {x: 196, y: 114, width: 194, height: 66}, {x: 10, y: 115, width: 110 * 1.3, height: 55}, {x: 390 - 150 * 1.3, y: 10, width: 140 * 1.3, height: 44 * 1.3}];
+  const markers = layoutMarkers(points, 390, 180, 'dense', true, 1.3, {list: true, close: true, compact: true});
+  for (const [i, marker] of markers.entries()) for (const local of [marker.badge, marker.name]) if (local)
+    assert.ok(fixed.every(rect => !collision(absolute(points[i], marker, local), rect, 3)));
 });
