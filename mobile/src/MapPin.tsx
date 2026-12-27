@@ -1,9 +1,9 @@
 import React from 'react';
 import {Pressable, Text, View} from 'react-native';
 import {stockingMarker, type StockingOptions} from '@bank-and-bend/core/stocking-view';
-import {overall, color, scoreInk, type ScoreWeights, type Spot} from '@bank-and-bend/core/model';
-import Svg, {Path} from 'react-native-svg';
-import {markerGeometry, type MarkerAppearance} from './map-layout';
+import {color, type Spot} from '@bank-and-bend/core/model';
+import Svg, {Line} from 'react-native-svg';
+import type {MarkerLayout} from './marker-layout';
 import {m} from './map-styles';
 
 export function mapPinLabel(spot: Spot, stocking?: {options: StockingOptions; day: string}) {
@@ -11,34 +11,42 @@ export function mapPinLabel(spot: Spot, stocking?: {options: StockingOptions; da
   return `Open ${spot.name}${marker ? `, ${marker.flag === 'Planned' ? 'Planned' : marker.label}` : ''}`;
 }
 
-export function MapPin({spot, appearance, weights, onPress, stocking}: {
+function lightened(hex: string) {
+  return '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.72 + 255 * 0.28).toString(16).padStart(2, '0')).join('');
+}
+
+export function MapPin({spot, layout, score, fontScale, onPress, stocking}: {
   spot: Spot;
-  appearance: MarkerAppearance;
-  weights: ScoreWeights;
+  layout: MarkerLayout;
+  score: number | null;
+  fontScale: number;
   onPress?: () => void;
   stocking?: {options: StockingOptions; day: string};
 }) {
-  const score = overall(spot, weights);
   const marker = stocking && stockingMarker(spot.stocking, stocking.options, stocking.day);
   const label = mapPinLabel(spot, stocking);
-  const {width, height} = markerGeometry(appearance, Boolean(stocking));
-  const content = appearance === 'dot' ? (
-    <View style={[m.dot, {backgroundColor: color(score)}]} />
-  ) : (
-    <>
-      <View style={m.pinTop}>
-        <Text style={[m.badge, m.score, {backgroundColor: color(score), color: scoreInk(score)}]}>
-          {score === null ? '?' : score.toFixed(1)}
-        </Text>
-        {marker && <Text style={[m.flag, marker.assumed && m.flagScheduled]}>{marker.flag}</Text>}
-      </View>
-      <Svg width={12} height={7} viewBox="0 0 12 7"><Path d="M1 0 L6 7 L11 0" fill={color(score)} stroke="#a4c781" /></Svg>
-      {appearance === 'name' && <Text style={m.name} numberOfLines={2}>{spot.name}</Text>}
-    </>
-  );
-  const style = [m.pin, {width, height}];
+  const fill = color(score);
+  const scale = Math.max(1, fontScale);
+  const badge = layout.badge;
+  const nearestX = badge && badge.x + badge.width / 2;
+  const nearestY = badge && badge.y + badge.height / 2;
+  const content = <>
+    {badge && nearestX !== undefined && nearestY !== undefined && (
+      <Svg pointerEvents="none" width={layout.width} height={layout.height} style={{position: 'absolute', left: 0, top: 0}}>
+        <Line x1={layout.anchorX} y1={layout.anchorY} x2={nearestX} y2={nearestY} stroke="#fcffdd" strokeWidth={1} />
+      </Svg>
+    )}
+    <View style={[m.dot, {left: layout.anchorX - 7, top: layout.anchorY - 7, backgroundColor: fill}]} />
+    {badge && <View style={[m.pinCenter, {left: layout.anchorX - 3, top: layout.anchorY - 3, backgroundColor: '#091b12'}]} />}
+    {badge && <View style={{position: 'absolute', left: badge.x, top: badge.y, width: badge.width, height: badge.height, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3 * scale}}>
+      <View style={[m.badge, {width: 34 * scale, height: 21 * scale, backgroundColor: lightened(fill)}]}><Text allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit style={[m.score, {fontSize: (score !== null && score >= 10 ? 12 : 14) * fontScale}]}>{score === null ? '?' : score.toFixed(1)}</Text></View>
+      {marker && <Text allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit style={[m.flag, marker.assumed && m.flagScheduled, {fontSize: 11 * fontScale, maxWidth: 63 * scale}]}>{marker.flag}</Text>}
+    </View>}
+    {layout.name && <View style={{position: 'absolute', left: layout.name.x, top: layout.name.y, width: layout.name.width, height: layout.name.height, alignItems: 'center'}}><Text allowFontScaling={false} style={[m.name, {maxWidth: layout.name.width, maxHeight: layout.name.height, fontSize: 11 * fontScale}]} numberOfLines={2}>{spot.name}</Text></View>}
+  </>;
+  const style = {width: layout.width, height: layout.height};
   return onPress ? (
-    <Pressable style={style} hitSlop={appearance === 'dot' ? 10 : 0} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>{content}</Pressable>
+    <Pressable style={style} hitSlop={badge ? 0 : 10} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>{content}</Pressable>
   ) : (
     <View style={style} accessible accessibilityRole="button" accessibilityLabel={label}>{content}</View>
   );

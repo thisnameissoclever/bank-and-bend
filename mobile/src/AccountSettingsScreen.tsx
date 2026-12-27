@@ -22,6 +22,8 @@ import {
 import {gestureIntent} from './filter-draft';
 import type {MobileAccountRuntime} from './mobile-account';
 import {NotificationSettingsScreen, type LeaveGuard} from './NotificationSettingsScreen';
+import {MapScoreSpacing} from './MapScoreSpacing';
+import type {MapScoreSpacing as Spacing} from './map-score-spacing';
 
 const ORDERED_KEYS: ScoreKey[] = [
   'seasonalProspects',
@@ -152,8 +154,12 @@ export function AccountSettingsScreen({
   fallbackRevision = 0,
   onClose,
   leaveGuardRef,
+  scoreSpacing,
+  onScoreSpacingChange,
 }: {
   account: MobileAccountRuntime;
+  scoreSpacing: Spacing;
+  onScoreSpacingChange: (spacing: Spacing) => void;
   fallbackDefaults: ScoreWeights;
   fallbackRevision?: number;
   onClose: () => void;
@@ -473,6 +479,10 @@ export function AccountSettingsScreen({
             >
               <Text style={[styles.btnSecondaryText, !canReset && styles.btnDisabledText]}>Reset to defaults</Text>
             </Pressable>
+          </View>
+
+          <View style={styles.card}>
+            <MapScoreSpacing value={scoreSpacing} onChange={onScoreSpacingChange} />
           </View>
 
           <Pressable

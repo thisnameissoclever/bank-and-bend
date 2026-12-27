@@ -1,16 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {WEIGHTS, type Spot} from '../lib/model.ts';
+import {WEIGHTS, overall, type Spot} from '../lib/model.ts';
 import {publicSpot} from '../lib/public-research.ts';
 import {DEFAULT_STOCKING} from '../lib/stocking-view.ts';
 import {exploreResults, initialExploreState} from '../mobile/src/explore-model.ts';
 import {stockingResults} from '../mobile/src/stocking-model.ts';
+import {layoutMarkers} from '../mobile/src/marker-layout.ts';
 import {
   mapGesture,
   mapLayers,
-  markerAppearances,
-  markerGeometry,
   pointInViewport,
   project,
   zoomRegion,
@@ -46,44 +45,25 @@ test('projection places the region center in the center of the viewport', () => 
     y: 300,
   });
 });
-test('marker geometry anchors the score tip and centers dots for both map layers', () => {
-  for (const stocking of [false, true]) {
-    for (const appearance of ['dot', 'badge', 'name'] as const) {
-      const geometry = markerGeometry(appearance, stocking);
-      assert.ok(geometry.width > 0 && geometry.height >= geometry.anchorY);
-      assert.equal(geometry.anchorY, appearance === 'dot' ? geometry.height / 2 : 41);
-    }
-    assert.ok(markerGeometry('badge', stocking).width >= 74);
-  }
+test('viewport edges and empty dimensions are handled consistently', () => {
   assert.equal(pointInViewport({x: 0, y: 600}, 400, 600), true);
   assert.equal(pointInViewport({x: -1, y: 300}, 400, 600), false);
   assert.equal(pointInViewport({x: 0, y: 0}, 0, 0), false);
 });
 
-test('dense and edge points retain an individual appearance at every zoom', () => {
-  const points = Array.from({length: 100}, (_, i) => ({id: String(i), lat: 45.86 + i / 1000, lng: -122.65 + i / 1000}));
-  points.push({id: 'edge', lat: 46.46, lng: -122.65});
+test('zoom levels retain each dot in its projected position', () => {
+  const points = Array.from({length: 100}, (_, i) => ({id: String(i), lat: 45.86 + i / 1000, lng: -122.65 + i / 1000, score: 10 - i / 10}));
   for (const factor of [0.001, 1, 10]) for (const stocking of [false, true]) {
-    const result = markerAppearances(points, zoomRegion(INITIAL_REGION, factor), 400, 600, stocking);
-    assert.equal(result.length, points.length);
-    assert.ok(result.every(item => ['dot', 'badge', 'name'].includes(item)));
+    const region = zoomRegion(INITIAL_REGION, factor);
+    const projected = points.map(point => ({id: point.id, ...project(point, region, 400, 600), score: point.score}));
+    const markers = layoutMarkers(projected, 400, 600, 'balanced', stocking, 1);
+    assert.equal(markers.length, points.length);
+    for (const marker of markers) {
+      assert.ok(marker.width >= 14 && marker.height >= 14);
+      assert.ok(marker.anchorX >= 7 && marker.anchorY >= 7);
+      assert.ok(marker.anchorX <= marker.width - 7 && marker.anchorY <= marker.height - 7);
+    }
   }
-});
-
-test('colliding spots become separate dots while isolated spots show their score and name', () => {
-  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const at = (id: string, x: number, y: number) => ({id, lat: (0.5 - y / 600) * 10, lng: (x / 400 - 0.5) * 10});
-  const points = [at('a', 200, 250), at('b', 210, 250), at('alone', 200, 100), at('edge', 2, 300)];
-  assert.deepEqual(markerAppearances(points, region, 400, 600), ['dot', 'dot', 'name', 'dot']);
-  assert.deepEqual(project(points[0], region, 400, 600), {x: 200, y: 250});
-});
-
-test('names leave room for legends and controls in Explore and Stocking', () => {
-  const region = {latitude: 0, longitude: 0, latitudeDelta: 10, longitudeDelta: 10};
-  const at = (x: number, y: number) => ({id: 'p', lat: (0.5 - y / 600) * 10, lng: (x / 400 - 0.5) * 10});
-  assert.equal(markerAppearances([at(100, 460)], region, 400, 600)[0], 'badge');
-  assert.equal(markerAppearances([at(300, 100)], region, 400, 600, true)[0], 'badge');
-  assert.equal(markerAppearances([at(100, 250)], region, 400, 600, true)[0], 'name');
 });
 
 test('result framing centers a distant match and contains multiple matches', () => {
@@ -115,7 +95,11 @@ test('initial phone viewport includes catalog pins in Explore and Stocking', () 
   const stocking = stockingResults(spots, filters, DEFAULT_STOCKING, '2026-12-23', WEIGHTS, drive);
   for (const [results, isStocking] of [[explore, false], [stocking, true]] as const) {
     assert.ok(results.length > 0);
-    assert.equal(markerAppearances(results, INITIAL_REGION, 393, 600, isStocking).length, results.length);
+    const points = results.map(spot => ({id: spot.id, ...project(spot, INITIAL_REGION, 393, 600), score: overall(spot, WEIGHTS)}));
+    assert.ok(points.some(point => pointInViewport(point, 393, 600)));
+    const markers = layoutMarkers(points, 393, 600, 'balanced', isStocking, 1);
+    assert.equal(markers.length, results.length);
+    assert.ok(markers.some((marker, index) => pointInViewport(points[index], 393, 600) && marker.badge));
   }
 });
 

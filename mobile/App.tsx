@@ -10,6 +10,7 @@ import {DEFAULT_STOCKING, normalizeStocking, type StockingOptions} from '@bank-a
 import {ExploreList} from './src/ExploreList';
 import {ExploreHeader} from './src/ExploreHeader';
 import {ExploreMap} from './src/ExploreMap';
+import {normalizeMapScoreSpacing, type MapScoreSpacing} from './src/map-score-spacing';
 import {exploreResults, initialExploreState} from './src/explore-model';
 import {openCatalog} from './src/open-catalog';
 import {createOfflineTracker, netInfoConnection} from './src/offline-tracker';
@@ -94,6 +95,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   }, [account, selectedId]);
   const [tab, setTab] = useState<'explore' | 'stocking'>('explore');
   const [satellite, setSatellite] = useState(false);
+  const [scoreSpacing, setScoreSpacing] = useState<MapScoreSpacing>('balanced');
   const [menuOpen, setMenuOpen] = useState(false);
   const [stockingView, setStockingView] = useState<'list' | 'map'>('list');
   const [stocking, setStocking] = useState<StockingOptions>(DEFAULT_STOCKING);
@@ -183,6 +185,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             const restored = initialExploreState(saved);
             setState({...restored, filters: {...restored.filters, favorites: false, visited: [], minRating: 0}});
             setStocking(normalizeStocking(saved?.stocking));
+            setScoreSpacing(normalizeMapScoreSpacing(saved?.mapScoreSpacing));
           }
           setPreferencesWritable(true);
         } catch {
@@ -238,13 +241,13 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   useEffect(() => {
     if (!preferencesLoaded || !preferencesWritable) return;
     const {query, favorites: _favorites, visited: _visited, minRating: _minRating, ...filters} = state.filters;
-    const value = JSON.stringify({filters, sort: state.sort, stocking});
+    const value = JSON.stringify({filters, sort: state.sort, stocking, mapScoreSpacing: scoreSpacing});
     preferenceWrites.current = preferenceWrites.current
       .then(() => Storage.setItem('explore-preferences', value))
       .catch(() => {
         console.warn('Unable to save Explore preferences.');
       });
-  }, [state.filters, state.sort, stocking, preferencesLoaded, preferencesWritable]);
+  }, [state.filters, state.sort, stocking, scoreSpacing, preferencesLoaded, preferencesWritable]);
   const allSpots = useMemo(() => snapshot?.effectiveSpots ?? [], [snapshot]);
   const effectiveWeights = useMemo(
     () => (snapshot ? account.getEffectiveWeights(snapshot.list.weights, snapshot.list.weightsRevision) : null),
@@ -354,6 +357,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           }}
           satellite={satellite}
           onSatelliteChange={setSatellite}
+          scoreSpacing={scoreSpacing}
+          onScoreSpacingChange={setScoreSpacing}
           signedIn={!!favorites.userId}
           onNotifications={() => setNotificationsOpen(true)}
           onAccount={() => {
@@ -368,6 +373,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             weights={effectiveWeights}
             offline={offline}
             satellite={satellite}
+            scoreSpacing={scoreSpacing}
             onSpot={onSpot}
             onLocation={travel.locate}
             locationRoute={`${tab}:${view}:${selectedId ?? ''}:${sheet ?? ''}`}
@@ -404,6 +410,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       {showSettings && (
         <AccountSettingsScreen
           account={account}
+          scoreSpacing={scoreSpacing}
+          onScoreSpacingChange={setScoreSpacing}
           fallbackDefaults={snapshot.list.weights}
           fallbackRevision={snapshot.list.weightsRevision}
           onClose={() => setSettingsOpen(false)}

@@ -1,16 +1,14 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {PanResponder, Platform, Pressable, Text, View} from 'react-native';
+import {PanResponder, Platform, Pressable, Text, View, useWindowDimensions} from 'react-native';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import Constants from 'expo-constants';
 import Storage from 'expo-sqlite/kv-store';
-import type {ScoreWeights, Spot} from '@bank-and-bend/core/model';
+import {overall, type ScoreWeights, type Spot} from '@bank-and-bend/core/model';
 import {
   mapGesture,
   type MapGesture,
   mapLayers,
-  markerAppearances,
-  markerGeometry,
   pointInViewport,
   regionForResults,
   INITIAL_REGION,
@@ -21,6 +19,9 @@ import {
   type Region,
 } from './map-layout';
 import {MapPin, mapPinLabel} from './MapPin';
+import {layoutMarkers} from './marker-layout';
+import type {MapScoreSpacing} from './map-score-spacing';
+import {projectNative, type NativeProjection} from './map-projection';
 import {m} from './map-styles';
 
 const KEY = 'explore-map-region';
@@ -47,6 +48,7 @@ export function ExploreMap({
   searchQuery = '',
   locationRoute,
   satellite,
+  scoreSpacing,
 }: {
   spots: Spot[];
   weights: ScoreWeights;
@@ -57,6 +59,7 @@ export function ExploreMap({
   searchQuery?: string;
   locationRoute: string;
   satellite: boolean;
+  scoreSpacing: MapScoreSpacing;
 }) {
   const configured = Boolean(
     Platform.OS === 'ios'
@@ -66,10 +69,13 @@ export function ExploreMap({
   const [region, setRegion] = useState<Region>(INITIAL_REGION),
     [size, setSize] = useState({width: 0, height: 0}),
     [nativeLoaded, setNativeLoaded] = useState(false);
+  const {fontScale} = useWindowDimensions();
+  const [nativeProjection, setNativeProjection] = useState<NativeProjection | null>(null);
+  const projectionEpoch = useRef(0);
   const locationEpoch = useRef(0);
   const route = useRef(locationRoute);
   if (route.current !== locationRoute) { route.current = locationRoute; locationEpoch.current++; }
-  useEffect(() => () => { locationEpoch.current++; }, []);
+  useEffect(() => () => { locationEpoch.current++; projectionEpoch.current++; }, []);
   const layers = mapLayers(configured, offline, nativeLoaded);
   const nativeActive = useRef(layers.native);
   nativeActive.current = layers.native;
@@ -175,10 +181,36 @@ export function ExploreMap({
     privateRegion.current = false;
     move(regionForResults(spots));
   }, [searchKey]);
-  const appearances = useMemo(
-    () => markerAppearances(spots, region, size.width, size.height, Boolean(stocking)),
-    [spots, region, size.width, size.height, Boolean(stocking)],
-  );
+  async function refreshProjection() {
+    const instance = map.current;
+    const epoch = ++projectionEpoch.current;
+    if (!instance || !nativeActive.current || !sizeRef.current.width || !sizeRef.current.height) return;
+    try {
+      const bounds = await instance.getMapBoundaries();
+      const {northEast: ne, southWest: sw} = bounds;
+      const corners = await Promise.all([
+        instance.pointForCoordinate({latitude: ne.latitude, longitude: sw.longitude}),
+        instance.pointForCoordinate(ne),
+        instance.pointForCoordinate(sw),
+        instance.pointForCoordinate({latitude: sw.latitude, longitude: ne.longitude}),
+      ]);
+      if (epoch === projectionEpoch.current && nativeActive.current)
+        setNativeProjection({bounds, corners: [corners[0], corners[1], corners[2], corners[3]]});
+    } catch {
+      // A map that is being unmounted or resized may temporarily reject projection requests.
+      if (epoch === projectionEpoch.current) setNativeProjection(null);
+    }
+  }
+  useEffect(() => { if (layers.native) void refreshProjection(); }, [layers.native, size.width, size.height]);
+  const scores = useMemo(() => spots.map(spot => overall(spot, weights)), [spots, weights]);
+  const layouts = useMemo(() => {
+    const points = spots.map((spot, index) => ({
+      id: spot.id,
+      ...((layers.native && nativeProjection ? projectNative(spot, nativeProjection) : null) ?? project(spot, region, size.width, size.height)),
+      score: scores[index],
+    }));
+    return layoutMarkers(points, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale);
+  }, [spots, scores, region, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale, layers.native, nativeProjection]);
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
       {layers.mountNative && (
@@ -197,6 +229,7 @@ export function ExploreMap({
             if (offlineRef.current || nativeActive.current) return;
             setNativeLoaded(true);
           }}
+          onRegionChange={() => { projectionEpoch.current++; }}
           onPanDrag={() => {
             if (!nativeActive.current) return;
             locationEpoch.current++;
@@ -209,26 +242,30 @@ export function ExploreMap({
             if (handoff.current && !details?.isGesture && !dragging.current) {
               const target = handoff.current;
               if (Math.abs(r.latitude - target.latitude) > target.latitudeDelta * 0.01 ||
-                  Math.abs(r.longitude - target.longitude) > target.longitudeDelta * 0.01) return;
+                  Math.abs(r.longitude - target.longitude) > target.longitudeDelta * 0.01) {
+                void refreshProjection();
+                return;
+              }
             }
             handoff.current = null;
             const save = Boolean(restored.current && (details?.isGesture || dragging.current));
             dragging.current = false;
             update(r, save);
+            void refreshProjection();
           }}
         >
           {layers.native && spots.map((spot, index) => {
-            const geometry = markerGeometry(appearances[index], Boolean(stocking));
+            const geometry = layouts[index];
             return <Marker
               key={spot.id}
               coordinate={{latitude: spot.lat, longitude: spot.lng}}
-              anchor={{x: 0.5, y: geometry.anchorY / geometry.height}}
+              anchor={{x: geometry.anchorX / geometry.width, y: geometry.anchorY / geometry.height}}
               accessible
               accessibilityRole="button"
               accessibilityLabel={mapPinLabel(spot, stocking)}
               onPress={() => onSpot(spot)}
             >
-              <MapPin spot={spot} appearance={appearances[index]} weights={weights} stocking={stocking} />
+              <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} />
             </Marker>;
           })}
         </MapView>
@@ -239,12 +276,10 @@ export function ExploreMap({
           {spots.map((spot, index) => {
             const p = project(spot, region, size.width, size.height);
             if (!pointInViewport(p, size.width, size.height)) return null;
-            const appearance = appearances[index];
-            const geometry = markerGeometry(appearance, Boolean(stocking));
-            const padding = appearance === 'dot' ? 10 : 0;
+            const geometry = layouts[index];
             return (
-              <View key={spot.id} pointerEvents="box-none" style={{position: 'absolute', left: p.x - geometry.width / 2 - padding, top: p.y - geometry.anchorY - padding, padding}}>
-                <MapPin spot={spot} appearance={appearance} weights={weights} stocking={stocking} onPress={() => onSpot(spot)} />
+              <View key={spot.id} pointerEvents="box-none" style={{position: 'absolute', left: p.x - geometry.anchorX - 10, top: p.y - geometry.anchorY - 10, padding: 10}}>
+                <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} onPress={() => onSpot(spot)} />
               </View>
             );
           })}

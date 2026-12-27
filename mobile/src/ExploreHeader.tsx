@@ -4,6 +4,8 @@ import {Icon, Logo} from './ExploreIcons';
 import {menu as m} from './menu-styles';
 import {menuLayout} from './menu-layout';
 import {useResponsiveLayout} from './use-responsive-layout';
+import {MapScoreSpacing} from './MapScoreSpacing';
+import type {MapScoreSpacing as Spacing} from './map-score-spacing';
 
 type HeaderProps = {
   open: boolean;
@@ -21,6 +23,8 @@ type HeaderProps = {
   onViewChange: (view: 'list' | 'map') => void;
   satellite: boolean;
   onSatelliteChange: (satellite: boolean) => void;
+  scoreSpacing: Spacing;
+  onScoreSpacingChange: (spacing: Spacing) => void;
   onAccount?: () => void;
   onNotifications?: () => void;
   signedIn?: boolean;
@@ -148,6 +152,11 @@ export function ExploreHeader(props: HeaderProps) {
                       </Pressable>
                     ))}
                   </View>
+                </View>
+              )}
+              {props.view === 'map' && (
+                <View style={m.spacingCard}>
+                  <MapScoreSpacing value={props.scoreSpacing} onChange={spacing => select(() => props.onScoreSpacingChange(spacing))} />
                 </View>
               )}
               <View style={m.links}>

@@ -201,6 +201,8 @@ The app reassembles each spot before it calculates scores or filters results. Ac
 
 Explore and Stocking draw local pins while Google loads the map. Panning, zooming, and selecting a spot work on this surface even on a first launch in airplane mode. When Google finishes loading, the map uses the current position and zoom. If the connection drops after that, the app keeps the loaded map in place so any imagery the SDK still holds can stay visible.
 
+Both maps read the same [[0026-mobile-map-score-spacing]](adr/0026-mobile-map-score-spacing.md) choice from the device's Explore preferences. Changing the spacing leaves the scoring weights and filters alone.
+
 After changing Expo plugins, run `pnpm exec expo prebuild --platform android --no-install --no-clean` from `mobile` to update an existing Android project in place. The catalog plugin tells Gradle to rebuild the bundle when the generated catalog or shared TypeScript changes.
 
 Set `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY` in the private mobile build environment. Each key must be restricted to its platform, SDK, and [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md). The Android key also needs the SHA-1 fingerprint of every certificate that signs an installed copy: the debug and upload certificates, and every certificate listed under **App signing** in Play Console. Copy those with **Copy all certificate fingerprints**, because Google Play can sign with more than one. Rebuild the native app after changing keys. A development build without a key uses the local pins without imagery. Check map imagery with a configured build before release.

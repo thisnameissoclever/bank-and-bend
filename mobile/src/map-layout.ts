@@ -17,31 +17,6 @@ export function project(point: Point, region: Region, width: number, height: num
 export function pointInViewport(point: {x: number; y: number}, width: number, height: number) {
   return width > 0 && height > 0 && point.x >= 0 && point.x <= width && point.y >= 0 && point.y <= height;
 }
-export type MarkerAppearance = 'dot' | 'badge' | 'name';
-
-// The anchor is the point of the score marker, or the center of the dot.
-export function markerGeometry(appearance: MarkerAppearance, stocking = false) {
-  if (appearance === 'dot') return {width: 14, height: 14, anchorY: 7};
-  return {width: appearance === 'name' ? 160 : stocking ? 150 : 74, height: appearance === 'name' ? 93 : 41, anchorY: 41};
-}
-
-
-// Appearance never changes a point's position or removes it from the map.
-export function markerAppearances<T extends Point>(points: T[], region: Region, width: number, height: number, stocking = false): MarkerAppearance[] {
-  const positions = points.map(point => project(point, region, width, height));
-  return positions.map((p, index) => {
-    const near = (dx: number, dy: number) => positions.some((q, other) => other !== index && Math.abs(p.x - q.x) < dx && Math.abs(p.y - q.y) < dy);
-    if (near(stocking ? 150 : 74, 50) || p.y < 41 || p.x < 37 || p.x > width - 37) return 'dot';
-    const geometry = markerGeometry('name', stocking);
-    const nameLeft = p.x - geometry.width / 2, nameRight = p.x + geometry.width / 2, nameTop = p.y, nameBottom = p.y + geometry.height - geometry.anchorY;
-    const intersects = (left: number, top: number, right: number, bottom: number) =>
-      nameRight + 8 > left && nameLeft - 8 < right && nameBottom + 8 > top && nameTop - 8 < bottom;
-    const blocked = nameLeft < 0 || nameRight > width || nameBottom > height ||
-      intersects(width - 66, height - 186, width, height) ||
-      (stocking ? intersects(width - 200, 12, width, 120) : intersects(18, height - 84, 165, height - 34));
-    return !near(160, 110) && !blocked ? 'name' : 'badge';
-  });
-}
 export function zoomRegion(region: Region, factor: number): Region {
   const delta = Math.min(30, Math.max(0.0001, region.latitudeDelta * factor));
   return {

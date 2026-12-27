@@ -353,3 +353,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-27: website deployment inputs
 
 - [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments) and [[lessons-learned]](lessons-learned.md) describe when Vercel skips a website build and how to check the decision.
+
+## 2026-12-27: mobile map score spacing
+
+- [[0026-mobile-map-score-spacing]](adr/0026-mobile-map-score-spacing.md) describes the shared Explore and Stocking setting and how each choice affects crowded maps.
