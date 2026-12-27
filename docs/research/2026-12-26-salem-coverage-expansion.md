@@ -90,6 +90,8 @@ The ledger gives no distance for 23 leads. The state parks layer places 19 of th
 
 ## Inactive Willamette, Santiam, and Luckiamute additions
 
+This table records the second review. The later December 27 sections give the current status.
+
 | Location | Parking pin | Bank pin | What is missing |
 | --- | --- | --- | --- |
 | Wallace House Park (`willamette-wallace-house-park-bank`) | Verified | Withheld | Where the dirt path meets the river, and a place to stand |
@@ -111,6 +113,8 @@ The city page for [Wallace House Park](https://www.keizeror.gov/Facilities/Facil
 Darrow Bar has a [birding guide](https://ecbirds.org/birding-locations/darrow-bar-willamette-river-access/) that describes "a small trail down to the river at the end of the trail" and calls the other paths fairly steep. Trees hide the bank in 2024 imagery.
 
 ## Inactive creek and lake additions
+
+This table records the second review. The later December 27 sections give the current status.
 
 | Location | Parking pin | Bank pin | Why it is inactive |
 | --- | --- | --- | --- |
@@ -186,7 +190,7 @@ Fourteen pins sit at points checked on centered 2024 state imagery:
 
 Seven banks that were already active had a generic availability reason. Each now names the public listing and the confirmed path: Salem Riverfront, Wallace Marine Park, Walter Wirth Lake, Turner Lake, St. Louis Ponds, Woodburn Pond, and Sheridan Pond. At Woodburn Pond, the centered 2024 state image shows a pale opening on the southeast bank at the pin. [ODFW](https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland) says: "Bank fishing from numerous clearings accessible by a trail around the pond."
 
-Seven listings stay inactive with new reasons.
+Seven listings were left inactive in the second review, with new reasons. The later December 27 sections record which of them became active.
 
 | Location | What is missing |
 | --- | --- |
@@ -255,7 +259,7 @@ The 2027 rules match the 2026 rules for each named water above.
 
 All 628 baseline IDs from commit `d0cac69` are still present and in the same order, and 36 of those records changed on December 27. The 28 new records follow them in `data/spots.json`, for 656 in total. The ID `willamette-halls-ferry-bank` was never published to the live site and will not be reused. The [expansion ledger](../../data/coverage-expansion-2026-12-26.json) lists every changed record with a reason.
 
-Shared availability stood at revision 600 with 173 saved overrides. Three swept listings have saved records: `or-walling-bank`, `yamhill-joe-dancer`, and `willamette-independence-riverview-bank`. The [December 27 proposal](../../data/availability-proposals-2026-12-27.json) makes Walling Pond active at expected revision 3 and gives the other two new check dates. It has not been applied. Walling Pond is the only one of the 22 activated banks with a saved record, and none of the additions has one. No shared or private data changed.
+Shared availability stood at revision 600 with 173 saved overrides. Three swept listings have saved records: `or-walling-bank`, `yamhill-joe-dancer`, and `willamette-independence-riverview-bank`. The [December 27 proposal](../../data/availability-proposals-2026-12-27.json) makes Walling Pond active at expected revision 3 and gives the other two new check dates. It has not been applied. The update stays unfinished until that proposal is applied and the review backlog check exits 0. Walling Pond is the only one of the 22 activated banks with a saved record, and none of the additions has one. No shared or private data changed.
 
 ## December 27 access rejudgment
 
@@ -296,7 +300,7 @@ Both fall inside the 71 to 114 minute range for road estimates from Vancouver.
 
 ### Withheld fishing pins
 
-Trees hide the bank at Darrow Bar, Porter Boone Park, Nesmith Park, Mill Creek Park, and Luckiamute Paddle Access. Buell Miller is a narrow public strip with trees along the bank, and no point could be placed 50 feet from the ramp. The path to the creek at Mill Creek Park is also hidden. Its route rests on the county listing, a regional guide, and cars parked in the pullout.
+Trees hide the bank at Darrow Bar, Porter Boone Park, Nesmith Park, Mill Creek Park, and Luckiamute Paddle Access. Buell Miller is a narrow public strip with trees along the bank, and no point could be placed 50 feet from the ramp. The path to the creek at Mill Creek Park is steep and short. A [July 2022 visitor](https://mybackyardandbeyond.com/mill-creek-swimming-hole-willamette-valley-oregon-2/) describes a climb down over rock and roots, and a [July 2008 newspaper article](https://www.polkio.com/archive/beating-the-seasonal-heat----swimming-hole/article_f0b2c5f1-07d8-5c82-96d4-d32e537e1096.html) describes a trail that drops about 30 feet on slippery gravel and dirt. Trees hide the exact bank coordinate there.
 
 ### Kept inactive
 

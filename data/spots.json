@@ -123348,7 +123348,7 @@
     "accessNotes": "Follow Edwin Road to its end. Park beside the locked gate without blocking it, and walk in to the pond. Follow the trail around the pond to the opening on the southeast bank. ODFW describes numerous clearings along that trail. Stay off the farm road and fields.",
     "currentStatus": {
       "label": "Available",
-      "summary": "ODFW owns this pond, and no closure was found. Anglers park beside the locked gate on Edwin Road and walk in. ODFW describes bank fishing from numerous clearings along a trail around the pond. The September 16, 2025 Esri image shows the fishing pin on the southeast bank beside a small pale opening.",
+      "summary": "ODFW owns this pond, and no closure was found. Anglers park beside the locked gate on Edwin Road and walk in. ODFW describes bank fishing from numerous clearings along a trail around the pond.",
       "checkedAt": "2026-12-27"
     },
     "retentionNotes": "Daily limits are one bass, ten crappie, and two channel catfish, with no minimum length for those species. Woodburn Pond closes from one hour after sunset to one hour before sunrise. Bait and conventional lures are allowed under the published pond rules.",
@@ -123425,7 +123425,7 @@
     },
     "availability": {
       "active": true,
-      "reason": "ODFW owns this pond, and no closure was found. Anglers park beside the locked gate on Edwin Road and walk in. ODFW describes bank fishing from numerous clearings along a trail around the pond. The September 16, 2025 Esri image shows the fishing pin on the southeast bank beside a small pale opening.",
+      "reason": "ODFW owns this pond, and no closure was found. Anglers park beside the locked gate on Edwin Road and walk in. ODFW describes bank fishing from numerous clearings along a trail around the pond.",
       "checkedAt": "2026-12-27",
       "nextReviewAt": "2027-01-18",
       "sourceUrls": [
@@ -129625,6 +129625,14 @@
     },
     "sources": [
       {
+        "id": "or-silverton-bank-owner",
+        "title": "Silverton Reservoir fishing pier public access",
+        "url": "https://www.silverton.or.us/publicworks/page/silverton-reservoir-marine-park",
+        "checkedAt": "2026-10-27",
+        "kind": "access",
+        "supports": "Use the Marine Park lot at 4381 Silver Falls Drive and follow the developed path to the fishing pier. October 16 through March 31 hours are 7 a.m. to dusk."
+      },
+      {
         "id": "or-silverton-bank-aerial",
         "title": "USGS aerial imagery of the access",
         "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-122.75059658299996%2C44.979030822000055%2C-122.73859658299996%2C44.98743082200005&bboxSR=4326&imageSR=4326&size=1000%2C700&format=jpg&bandIds=0%2C1%2C2&f=image",
@@ -129705,6 +129713,14 @@
         "supports": "Lists the public owner, manager, and parking. Its coordinates mark the general access area."
       },
       {
+        "id": "or-silverton-bank-audit-source-1",
+        "title": "Silverton Reservoir Marine Park",
+        "url": "https://www.silverton.or.us/publicworks/page/silverton-reservoir-marine-park",
+        "checkedAt": "2026-10-28",
+        "kind": "access",
+        "supports": "Public fishing pier, paved parking, public access and winter hours."
+      },
+      {
         "id": "or-silverton-bank-audit-source-2",
         "title": "ODFW Silverton public-access project",
         "url": "https://nrimp.dfw.state.or.us/RE/temp/2903.pdf",
@@ -129775,6 +129791,14 @@
         "checkedAt": "2026-12-12",
         "kind": "agency",
         "supports": "The schedule associates this row with SILVER CR RES in the Willamette / Clackamas area."
+      },
+      {
+        "id": "or-20261212-or-silverton-bank-parking",
+        "title": "Published park parking policy",
+        "url": "https://www.silverton.or.us/media/16656#page=20",
+        "checkedAt": "2026-12-12",
+        "kind": "agency",
+        "supports": "The city fee schedule lists $5 for day use at Silverton Marine Park."
       },
       {
         "id": "odfw-schedule-20261214-7e5209e5f6",
@@ -129961,7 +129985,8 @@
       "2026-12-22: Recorded the first reading of sources that were read again later: ODFW Willamette Zone fishing report, 2026-11-19, again 2026-12-03 (odfw-silverton-plan-20261119).",
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-27: Reactivated. No closure notice was found. The city park page returned a 404 error at its old and new addresses, so the older city source keeps its date. Search copies still list the fishing pier, winter hours of 7 a.m. to dusk from October 16 through March 31, and a $5 daily parking fee.",
-      "2026-12-27: Replaced three dead city links with the park page and the map and rules on the city’s new website. The old links were read on October 27, October 28, and December 12. The new page confirms the hours, the $5 fee, and fishing."
+      "2026-12-27: Replaced three dead city links with the park page and the map and rules on the city’s new website. The old links were read on October 27, October 28, and December 12. The new page confirms the hours, the $5 fee, and fishing.",
+      "2026-12-27: Restored the October 27, October 28, and December 12 source records that an earlier edit had removed."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -176671,6 +176696,14 @@
       },
       {
         "id": "stayton-canal",
+        "title": "Stayton city park rules",
+        "url": "https://www.staytonoregon.gov/page/resources_latest_news_16-19",
+        "checkedAt": "2026-12-12",
+        "kind": "regulation",
+        "supports": "Lists park hours and prohibits angling in the Stayton Ditch or Power Canal."
+      },
+      {
+        "id": "stayton-ditch-code-20261227",
         "title": "Stayton Municipal Code, effective August 19, 2026: section 8.12.040(8)",
         "url": "https://www.staytonoregon.gov/upload/page/0233/docs/Stayton%20Municipal%20Code%20-%20Effective%2008-19-2026.pdf",
         "checkedAt": "2026-12-27",
@@ -176827,6 +176860,14 @@
         "title": "Oregon ground height survey",
         "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
         "kind": "elevation",
+        "supports": "Ground surveys put the bank at 446.0 feet elevation.",
+        "checkedAt": "2026-12-22"
+      },
+      {
+        "id": "bank-height-20261227",
+        "title": "Oregon ground height survey",
+        "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+        "kind": "elevation",
         "supports": "Ground surveys put the fishing point at about 445.5 feet elevation. The bank drops to about 443 feet near the summer waterline.",
         "checkedAt": "2026-12-27"
       },
@@ -176885,6 +176926,7 @@
         "stayton-riverfront-entry",
         "stayton-park-plan",
         "stayton-canal",
+        "stayton-ditch-code-20261227",
         "stayton-reach-conditions",
         "stayton-season",
         "north-santiam-stayton-riverfront-parking",
@@ -176922,7 +176964,8 @@
       "2026-12-27: Moved the fishing pin and the map marker from 44.7943, -122.78618, on the trail spur above the shore, to 44.79424, -122.78614, on the open bank at the river. Checked the new point, the lot, and the trail on 2024 state images. The state ground survey reads 445.5 feet at the new point and 446.4 feet at the old one. The parking pin did not change.",
       "2026-12-27: Moved the parking pin from 44.7964857, -122.7887924 to 44.796561, -122.788738, on the open gravel lot. The coordinator checked the new point on a centered 2024 state aerial crop.",
       "2026-12-27: Replaced the canal rule source with the current municipal code. Section 8.12.040(8) bans fishing in the Stayton Ditch, also called the Power Canal. The river bank is separate, and its status did not change.",
-      "2026-12-27: Rechecked the bank on Esri World Imagery dated April 14, 2025. The park paths and river bank are still visible."
+      "2026-12-27: Rechecked the bank on Esri World Imagery dated April 14, 2025. The park paths and river bank are still visible.",
+      "2026-12-27: Restored the December 12 record of stayton-canal and the December 22 record of bank-height-20261222, which an earlier edit had overwritten. The municipal code now has its own source, stayton-ditch-code-20261227, and the December 27 ground height reading is bank-height-20261227."
     ],
     "overallReason": "An established city trail reaches a casting shore when flow permits. Winter river conditions and weak keeper prospects lower the December appeal.",
     "seasonality": {
@@ -176968,6 +177011,7 @@
         "stayton-riverfront-entry",
         "stayton-park-plan",
         "stayton-canal",
+        "stayton-ditch-code-20261227",
         "stayton-reach-conditions",
         "stayton-season",
         "north-santiam-stayton-riverfront-parking",
@@ -256431,6 +256475,14 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "A small gravel bar shows at a bend in the creek east of the lot. Trees hide the path to it."
+      },
+      {
+        "id": "birds-nesmith-20261227",
+        "title": "East Cascades Bird Alliance: Nesmith County Park",
+        "url": "https://ecbirds.org/birding-locations/nesmith-county-park/",
+        "checkedAt": "2026-12-27",
+        "kind": "access",
+        "supports": "From the parking lot, a trail makes its way down to Rickreall Creek. The park is generally open May 1 to September 30."
       }
     ],
     "parking": {
@@ -256460,7 +256512,7 @@
     },
     "walk": {
       "minutes": null,
-      "description": "Take the trail east from the lot toward the creek bend that the county map marks for fishing."
+      "description": "Take the trail east from the lot toward the creek bend that the county map marks for fishing. A birding guide says a trail from the parking lot makes its way down to Rickreall Creek."
     },
     "accessNotes": "Open May 1 through September 30, weather permitting, from sunrise to half an hour after sunset.",
     "retentionNotes": "Keep up to 2 trout a day, 8 inches or longer, from May 22 through October 31. Release all trout the rest of the year. Artificial flies and lures only.",
@@ -256483,7 +256535,8 @@
     "researchLog": [
       "2026-12-26: Added with the lot pinned and the bank pin withheld because trees hide it.",
       "2026-12-27: Checked the manager, closure, rule, advisory, and state fishing sources. Nothing changed.",
-      "2026-12-27: Set active so directions return after the dated closures end on May 21. The county lists and maps fishing here. The bank pin stays withheld because trees hide the path and the bank in the April 13, 2025 Esri image and the summer 2024 state image."
+      "2026-12-27: Set active so directions return after the dated closures end on May 21. The county lists and maps fishing here. The bank pin stays withheld because trees hide the path and the bank in the April 13, 2025 Esri image and the summer 2024 state image.",
+      "2026-12-27: Added a birding guide that describes a trail from the parking lot down to Rickreall Creek. The pins and the active status did not change."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
@@ -256498,11 +256551,13 @@
         "polk-nesmith-map-20261226",
         "aerial-parking-20261226",
         "esri-site-20261227",
-        "state-site-20261227"
+        "state-site-20261227",
+        "birds-nesmith-20261227"
       ],
       "findings": [
         "The county lists fishing and trails.",
         "The county map marks fishing near a creek bend east of the lot.",
+        "A birding guide says a trail from the parking lot makes its way down to Rickreall Creek.",
         "Trees hide the path and the bank in the 2024 and 2025 images."
       ]
     },
@@ -256516,7 +256571,8 @@
         "https://www.polkcountyor.gov/DocumentCenter/View/4751",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13717574.86,5609872.34,-13717363.00,5610084.20&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13717594.66,5609794.65,-13717227.43,5610161.88&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13717531.10,5610010.72,-13717290.99,5610250.84&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13717531.10,5610010.72,-13717290.99,5610250.84&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://ecbirds.org/birding-locations/nesmith-county-park/"
       ]
     },
     "privacyReview": {
@@ -257599,7 +257655,7 @@
       "seclusion": 7,
       "bankQuantity": null,
       "bankQuality": null,
-      "accessEase": 6,
+      "accessEase": 4,
       "waterManageability": 6,
       "scenery": 8,
       "seasonalProspects": null,
@@ -257609,11 +257665,11 @@
       "seclusion": "Forest screens the creek, and the park is small and remote.",
       "bankQuantity": "No score because forest hides the bank.",
       "bankQuality": "No score because forest hides the bank.",
-      "accessEase": "Parking is at the edge of this small park. Forest hides the walk to the creek.",
+      "accessEase": "Parking is at the edge of this small park. The path to the creek is short and steep, over rock, roots, and slippery gravel.",
       "waterManageability": "The creek is small, and its edges are likely slow during the park season.",
       "scenery": "Clear, wooded creek in the Coast Range foothills.",
       "seasonalProspects": "Wild cutthroat may be kept from May 22 through October 31.",
-      "evidence": "The county and a regional guide name fishing, and 2024 images show cars in the pullout. Forest hides the bank."
+      "evidence": "The county and a regional guide name fishing. A July 2022 visitor and a 2008 newspaper article describe the path to the creek, and 2024 images show cars in the pullout. Forest hides the bank."
     },
     "sources": [
       {
@@ -257695,6 +257751,24 @@
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
         "supports": "The pin is at the edge of the gravel pullout. Two cars are parked just southwest of it."
+      },
+      {
+        "id": "blog-mill-creek-park-20261227",
+        "title": "My Backyard and Beyond: swimming at Mill Creek Park",
+        "url": "https://mybackyardandbeyond.com/mill-creek-swimming-hole-willamette-valley-oregon-2/",
+        "checkedAt": "2026-12-27",
+        "publishedAt": "2023-05-25",
+        "kind": "access",
+        "supports": "A July 2022 visit describes parking at Mill Creek Park and a steep, short climb down a rocky, rooty path to the creek. The post says the trek from car to creek is not long, and that people with mobility limitations may not reach the water. It notes poison oak on the way down."
+      },
+      {
+        "id": "itemizer-mill-creek-20080722",
+        "title": "Polk County Itemizer-Observer: Mill Creek Park swimming hole",
+        "url": "https://www.polkio.com/archive/beating-the-seasonal-heat----swimming-hole/article_f0b2c5f1-07d8-5c82-96d4-d32e537e1096.html",
+        "checkedAt": "2026-12-27",
+        "publishedAt": "2008-07-22",
+        "kind": "access",
+        "supports": "Describes Mill Creek Park south of Buell and a trail that drops about 30 feet on slippery gravel and dirt to a pool with a sandy beach at the downstream end."
       }
     ],
     "parking": {
@@ -257711,7 +257785,7 @@
     },
     "fishing": null,
     "pinGaps": {
-      "fishing": "Forest hides the creek and the path to it. A regional guide names the water above the park bridge as the main fishing area."
+      "fishing": "Forest hides the bank, so its exact position is unknown. A July 2022 visitor and a 2008 newspaper article describe a short, steep path down to the creek. A regional guide names the water above the park bridge as the main fishing area."
     },
     "visualVerification": {
       "status": "partial",
@@ -257724,9 +257798,9 @@
     },
     "walk": {
       "minutes": null,
-      "description": "Walk into the park from the gravel pullout to Mill Creek. A regional guide names the water above the park bridge as the main fishing area."
+      "description": "Take the short, steep path from the parking area down to Mill Creek. A regional guide names the water above the park bridge as the main fishing area."
     },
-    "accessNotes": "Open May 1 through September 30, weather permitting, from sunrise to half an hour after sunset.",
+    "accessNotes": "Open May 1 through September 30, weather permitting, from sunrise to half an hour after sunset. The path to the creek is steep and rocky, and it can be slippery. Wear shoes with good traction, and watch for poison oak.",
     "retentionNotes": "Keep up to 2 trout a day, 8 inches or longer, from May 22 through October 31. Release all trout the rest of the year. Artificial flies and lures only.",
     "seasonNotes": "Trout may be kept from May 22.",
     "crowdNotes": "Likely busiest on warm days during the park season.",
@@ -257741,19 +257815,20 @@
       "notes": ""
     },
     "unknowns": [
-      "Exactly where anglers reach the creek.",
+      "The exact coordinates of the bank where the path reaches the creek.",
       "How many cars fit in the pullout."
     ],
     "researchLog": [
       "2026-12-26: Added at a general area marker on the gravel shoulder. Both pins are withheld until legal parking and a route to the creek are confirmed.",
       "2026-12-27: Checked the manager, closure, rule, advisory, and state fishing sources. Nothing changed.",
-      "2026-12-27: Set active so directions return after the dated closures end on May 21. Added an approximate parking pin at 44.988, -123.42486 at the edge of the gravel pullout, after checking the June 5, 2025 Esri image and the summer 2024 state image. The bank pin stays withheld because forest hides the creek."
+      "2026-12-27: Set active so directions return after the dated closures end on May 21. Added an approximate parking pin at 44.988, -123.42486 at the edge of the gravel pullout, after checking the June 5, 2025 Esri image and the summer 2024 state image. The bank pin stays withheld because forest hides the creek.",
+      "2026-12-27: Added a July 2022 visitor account and a July 22, 2008 newspaper article that describe a short, steep path to the creek. Lowered ease of access from 6 to 4 for the steep path over rock, roots, and slippery gravel. The bank pin stays withheld because forest hides the bank. The active status did not change."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
       "status": "supported",
       "checkedAt": "2026-12-27",
-      "summary": "Park in the gravel pullout at the park and walk to the creek. Forest hides the bank, so only the parking is pinned.",
+      "summary": "Park in the gravel pullout at the park and take the short, steep path to the creek, described by a July 2022 visitor and a 2008 newspaper article. Forest hides the bank, so only the parking is pinned.",
       "parkingVerified": true,
       "fishingVerified": false,
       "routeVerified": true,
@@ -257762,13 +257837,18 @@
         "osmb-mill-20261226",
         "aerial-parking-20261226",
         "esri-site-20261227",
-        "state-site-20261227"
+        "state-site-20261227",
+        "blog-mill-creek-park-20261227",
+        "itemizer-mill-creek-20080722"
       ],
       "findings": [
         "The county lists fishing at the park.",
         "A regional guide names the water above the park bridge as the main fishing area.",
+        "A July 2022 visitor describes a steep, short climb down a rocky, rooty path from the parking area to the creek.",
+        "A July 2008 newspaper article describes a trail that drops about 30 feet on slippery gravel and dirt to a pool in the creek.",
         "Two cars were parked in the gravel pullout in 2024 imagery.",
-        "The Marine Board inventory lists no parking, and the state parks layer counts 10 spaces."
+        "The Marine Board inventory lists no parking, and the state parks layer counts 10 spaces.",
+        "Forest hides the bank in the 2024 and 2025 images."
       ]
     },
     "availability": {
@@ -257781,7 +257861,9 @@
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13739699.72,5619526.49,-13739487.64,5619738.57&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13739760.82,5619464.27,-13739424.31,5619800.79&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13739670.33,5619554.76,-13739514.80,5619710.30&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13739670.33,5619554.76,-13739514.80,5619710.30&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://mybackyardandbeyond.com/mill-creek-swimming-hole-willamette-valley-oregon-2/",
+        "https://www.polkio.com/archive/beating-the-seasonal-heat----swimming-hole/article_f0b2c5f1-07d8-5c82-96d4-d32e537e1096.html"
       ]
     },
     "privacyReview": {
@@ -262692,7 +262774,7 @@
     "fishingBackground": "An app logs one crappie and four largemouth bass from 2020. State parks says the pond is not stocked.",
     "currentStatus": {
       "label": "Available",
-      "summary": "Luckiamute Landing's south parcel is public state park land. State parks invites fishing and a half-mile walk from the South Trailhead to West Pond. Follow posted habitat signs. The west bank is open in the April 13, 2025 Esri image.",
+      "summary": "Luckiamute Landing's south parcel is public state park land. State parks invites fishing and a half-mile walk from the South Trailhead to West Pond. Follow posted habitat signs.",
       "checkedAt": "2026-12-27"
     },
     "history": {
@@ -262736,7 +262818,7 @@
     },
     "availability": {
       "active": true,
-      "reason": "Luckiamute Landing's south parcel is public state park land. State parks invites fishing and a half-mile walk from the South Trailhead to West Pond. Follow posted habitat signs. The west bank is open in the April 13, 2025 Esri image.",
+      "reason": "Luckiamute Landing's south parcel is public state park land. State parks invites fishing and a half-mile walk from the South Trailhead to West Pond. Follow posted habitat signs.",
       "checkedAt": "2026-12-27",
       "nextReviewAt": "2027-03-15",
       "sourceUrls": [

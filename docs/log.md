@@ -393,3 +393,8 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[COVERAGE]](COVERAGE.md) counts 28 Salem additions, 24 active and 4 inactive, and 656 locations. The four inactive additions are Dallas City Park, Bluegill Lake, Eola Bend, and Lincoln Access. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-remaining-inactive-review) records why those two banks stay inactive, the 20-mile and 20.5-mile circle totals, the West Pond sign wording, and the latest-image checks of the St. Louis and Sheridan fishing pins.
 - [[0026-best-effort-parking-and-latest-imagery]](adr/0026-best-effort-parking-and-latest-imagery.md) is numbered after the mobile-map record already on `main`.
+
+## 2026-12-27: Salem expansion, source and wording repairs
+
+- The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) marks its two inactive-additions tables and its list of seven inactive listings as second-review results. It says the update stays unfinished until the December 27 proposal is applied and the review backlog check exits 0, and it cites two accounts of the short, steep path at Mill Creek Park.
+- Silverton Reservoir and Stayton Riverfront Park have their earlier source records and retrieval dates back. The newer Stayton findings have their own source IDs. Mill Creek Park and Nesmith Park cite sources for the walk to the creek. The status reasons at Woodburn Pond and Luckiamute West Pond no longer include dated imagery sentences.
