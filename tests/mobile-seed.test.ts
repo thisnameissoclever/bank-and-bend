@@ -75,3 +75,14 @@ test('live seed rejects malformed, mismatched, and tampered weak tags', async ()
   }
  }
 });
+
+test('cloud builds generate a verified live seed and enable store updates only in production', async () => {
+ const mobilePackage = JSON.parse(await readFile(new URL('../mobile/package.json', import.meta.url), 'utf8'));
+ const eas = JSON.parse(await readFile(new URL('../mobile/eas.json', import.meta.url), 'utf8'));
+ assert.equal(mobilePackage.scripts['eas-build-post-install'], 'node --experimental-strip-types ../scripts/build-mobile-seed.ts --live');
+ assert.equal(eas.build.production.env.EXPO_PUBLIC_STORE_BUILD, 'true');
+ for (const name of ['development', 'preview']) {
+  assert.notEqual(eas.build[name].env?.EXPO_PUBLIC_STORE_BUILD, 'true', name);
+  assert.equal(eas.build[name].extends, undefined, name);
+ }
+});

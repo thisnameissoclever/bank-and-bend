@@ -8,6 +8,10 @@ verified_at: 705a357
 
 # Lessons learned
 
+## Check the catalog on a clean build
+
+The phone needs the bundled catalog to open offline on first launch. A local build can reuse a file that Git ignores and Expo never receives. Before a paid build, run the mobile package’s Expo post-install command in a clean copy without `mobile/generated/catalog.json`. Check that the command generates the file and that its list and detail files pass the integrity checks in [[ARCHITECTURE]](ARCHITECTURE.md).
+
 ## Measure catalog connectivity separately from local work
 
 The mobile app could show **Offline** after the server replied. A single deadline included every download, validation, and waiting for local storage. The app also treated a failed device internet check as a disconnection, which could prevent recovery. Time each network transfer separately and test a connected network against the catalog. Verify that a stalled download shows the warning, a slow local check does not, and a successful response clears it even when the device cannot confirm internet access.

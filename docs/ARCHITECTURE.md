@@ -64,6 +64,8 @@ sources:
   - code: scripts/run-notifications.ts
   - code: mobile/app.config.js
   - code: mobile/plugins
+  - code: mobile/package.json
+  - code: mobile/eas.json
   - code: scripts/build-mobile-seed.ts
 verified_at: 8c7b4f2
 ---
@@ -162,6 +164,8 @@ The website and the Expo project import `@bank-and-bend/core` from the `lib` wor
 The mobile cache reads a complete snapshot from SQLite or the bundled copy before requesting updates. A refresh fetches the list and only the detail files whose tags changed. Compression can add a `W/` prefix to a quoted ETag. Both the app and the release script check the SHA-256 digest of the decoded body against the tag in either format. The app reassembles the spots before replacing the saved snapshot in a single write. It can recalculate scores and scheduled closures from the stored evidence as the Pacific date changes.
 
 For local development, `node --experimental-strip-types scripts/build-mobile-seed.ts` generates the bundled copy from sanitized repository data and baseline weights. It omits live overrides. For a release, add `--live` to obtain the published catalog with current overrides and default weights. A failed download stops generation. Keep the generated file out of Git.
+
+Expo builds run the live catalog generator from the mobile package’s [post-install hook](https://docs.expo.dev/build-reference/npm-hooks/) before bundling the app. The production profile enables store update checks. Development and preview builds leave them off.
 
 The server reads the current access records and their audit revision in one SQL statement. The mobile catalog uses the count of committed rows in the append-only availability audit. Two transactions can commit in the opposite order from their assigned IDs. Counting the rows advances the revision on either commit. The website and research export keep the highest audit ID as their revision.
 

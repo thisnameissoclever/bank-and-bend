@@ -4,6 +4,7 @@
   "private": true,
   "main": "index.ts",
   "scripts": {
+    "eas-build-post-install": "node --experimental-strip-types ../scripts/build-mobile-seed.ts --live",
     "seed": "node --experimental-strip-types ../scripts/build-mobile-seed.ts",
     "start": "pnpm run seed && expo start --dev-client",
     "android": "pnpm run seed && expo run:android",
