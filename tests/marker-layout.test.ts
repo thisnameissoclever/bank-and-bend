@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {layoutMarkers, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
+import {dotHitSlop, layoutMarkers, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
 
 type Point = {id: string; x: number; y: number; score: number | null};
 const layout = (points: Point[], mode: 'comfy' | 'balanced' | 'dense' = 'balanced', stocking = false, scale = 1) => layoutMarkers(points, 400, 600, mode, stocking, scale);
@@ -126,4 +126,48 @@ test('finite scores take priority over unscored spots with stable IDs', () => {
   const markers = layout(points);
   assert.ok(markers[29].badge);
   assert.deepEqual(badgeSet(points, 'balanced'), badgeSet([...points].reverse(), 'balanced'));
+});
+
+function assertLabelBoundsClear(points: Point[], mode: 'comfy' | 'balanced' | 'dense', stocking = false) {
+  const markers = layout(points, mode, stocking);
+  for (const [i, marker] of markers.entries()) for (const rect of [marker.badge, marker.name]) if (rect) {
+    const label = absolute(points[i], marker, rect);
+    for (const [j, other] of markers.entries()) if (j !== i && other.badge) {
+      const bounds = {x: points[j].x - other.anchorX, y: points[j].y - other.anchorY, width: other.width, height: other.height};
+      assert.equal(collision(label, bounds), false, `${points[i].id} label intersects ${points[j].id} marker`);
+    }
+  }
+}
+
+test('marker touch bounds leave other visible scores and names accessible in both input orders', () => {
+  const points = [{id: 'b', x: 258.9, y: 25, score: 3}, {id: 'a', x: 350.5, y: 59, score: 4}];
+  for (const order of [points, [...points].reverse()]) {
+    const markers = layout(order, 'dense');
+    assert.ok(markers.every(marker => marker.badge));
+    assertLabelBoundsClear(order, 'dense');
+  }
+});
+
+test('marker touch bounds protect scores and names throughout the viewport', () => {
+  const points = Array.from({length: 35}, (_, i) => ({id: String(i), x: 10 + (i % 7) * 62.7, y: 20 + Math.floor(i / 7) * 90.3, score: 10 - i / 10}));
+  for (const mode of ['comfy', 'balanced', 'dense'] as const) for (const stocking of [false, true])
+    assertLabelBoundsClear(points, mode, stocking);
+});
+
+test('expanded name touch bounds leave the neighboring dot unobstructed', () => {
+  const points = [{id: 'named', x: 100, y: 100, score: 9}, {id: 'other', x: 183, y: 100, score: 8}];
+  const marker = layout(points)[0];
+  assert.ok(marker.badge);
+  assert.equal(marker.name, undefined);
+});
+
+test('dot hit padding stays clear of rendered marker bounds', () => {
+  const dot: MarkerLayout = {width: 14, height: 14, anchorX: 7, anchorY: 7};
+  const label: MarkerLayout = {width: 34, height: 40, anchorX: 17, anchorY: 33, badge: {x: 0, y: 0, width: 34, height: 21}};
+  assert.equal(dotHitSlop(0, [{x: 100, y: 100}], [dot]), 10);
+  assert.equal(dotHitSlop(0, [{x: 100, y: 100}, {x: 120, y: 100}], [dot, dot]), 6);
+  assert.equal(dotHitSlop(0, [{x: 100, y: 100}, {x: 110, y: 100}], [dot, dot]), 0);
+  assert.equal(dotHitSlop(0, [{x: 100, y: 100}, {x: 100, y: 140}], [dot, label]), 0);
+  assert.equal(dotHitSlop(1, [{x: 100, y: 100}, {x: 100, y: 140}], [dot, label]), 0);
+  assert.equal(dotHitSlop(0, [{x: 100, y: 100}, {x: 120, y: 120}], [dot, dot]), 6);
 });

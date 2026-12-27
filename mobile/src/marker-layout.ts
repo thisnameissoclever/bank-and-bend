@@ -4,7 +4,7 @@ import {EXPLORE_LEGEND_BOTTOM} from './map-layout.ts';
 export type Rect = {x: number; y: number; width: number; height: number};
 export type MarkerLayout = {width: number; height: number; anchorX: number; anchorY: number; badge?: Rect; name?: Rect};
 type LayoutPoint = {id: string; x: number; y: number; score: number | null};
-type Placed = {index: number; rect: Rect};
+type Placed = {index: number; rect: Rect; bounds: Rect};
 
 const DOT_RADIUS = 7;
 const overlaps = (a: Rect, b: Rect, gap = 0) =>
@@ -51,16 +51,24 @@ export function layoutMarkers(points: LayoutPoint[], width: number, height: numb
       [x + 5, y - h / 2], [x - 5 - w, y - h / 2],
     ];
     if (diagonal) positions.push([x + 3, y - h - 4], [x - 3 - w, y - h - 4], [x + 3, y + 4], [x - 3 - w, y + 4]);
+    for (const offset of diagonal ? [DOT_RADIUS, 11] : [DOT_RADIUS]) {
+      for (const left of [x - offset, x + offset - w])
+        for (const top of [y - h - 5, y + 5]) positions.push([left, top]);
+    }
+    if (diagonal) for (const top of [y - 7, y + 7 - h])
+      for (const left of [x - 5 - w, x + 5]) positions.push([left, top]);
     return positions.map(([left, top]) => ({x: Math.round(left), y: Math.round(top), width: w, height: h}));
   };
   const addCandidates = (placed: Placed[], gap: number, diagonal: boolean) => {
     for (const {point, index} of ranked) {
       if (placed.some(item => item.index === index)) continue;
+      const dotBounds = markerBounds(point);
       for (const rect of candidates(point, diagonal)) {
         const bounds = markerBounds(point, rect);
-        if (!inside(rect) || !clearFixed(rect) || points.some((other, i) => i !== index && (touchesDot(rect, other) || containsPoint(bounds, other))) ||
-            placed.some(other => overlaps(rect, other.rect, gap))) continue;
-        placed.push({index, rect});
+        if (!inside(rect) || !clearFixed(rect) || points.some((other, i) => i !== index &&
+            (touchesDot(rect, other) || containsPoint(bounds, other) || (touchesDot(bounds, other) && !touchesDot(dotBounds, other)))) ||
+            placed.some(other => overlaps(rect, other.rect, gap) || overlaps(bounds, other.rect) || overlaps(other.bounds, rect))) continue;
+        placed.push({index, rect, bounds});
         break;
       }
     }
@@ -77,6 +85,7 @@ export function layoutMarkers(points: LayoutPoint[], width: number, height: numb
   }
   // Names are placed after every score, and may never obscure another marker or label.
   const names: Placed[] = [];
+  const currentBounds = new Map(badges.map(badge => [badge.index, badge.bounds]));
   const nameWidth = 160 * scale, nameHeight = 52 * scale;
   for (const {point, index} of ranked) {
     const badge = badges.find(item => item.index === index);
@@ -85,9 +94,12 @@ export function layoutMarkers(points: LayoutPoint[], width: number, height: numb
     const top = Math.round(Math.max(point.y + 10, badge.rect.y + badge.rect.height + 3));
     const rect = {x: left, y: top, width: nameWidth, height: nameHeight};
     const bounds = markerBounds(point, badge.rect, rect);
-    if (!inside(rect) || !clearFixed(rect) || points.some((other, i) => i !== index && (touchesDot(rect, other) || containsPoint(bounds, other))) ||
-        badges.some(other => overlaps(rect, other.rect, 3)) || names.some(other => overlaps(rect, other.rect, 3))) continue;
-    names.push({index, rect});
+    if (!inside(rect) || !clearFixed(rect) || points.some((other, i) => i !== index && touchesDot(bounds, other)) ||
+        badges.some(other => overlaps(rect, other.rect, 3) || (other.index !== index &&
+          (overlaps(bounds, other.rect) || overlaps(currentBounds.get(other.index)!, rect)))) ||
+        names.some(other => overlaps(rect, other.rect, 3) || overlaps(bounds, other.rect) || overlaps(other.bounds, rect))) continue;
+    names.push({index, rect, bounds});
+    currentBounds.set(index, bounds);
   }
   return points.map((point, index) => {
     const badge = badges.find(item => item.index === index)?.rect;
@@ -98,4 +110,20 @@ export function layoutMarkers(points: LayoutPoint[], width: number, height: numb
     return {width: bounds.width, height: bounds.height, anchorX: point.x - bounds.x, anchorY: point.y - bounds.y,
       badge: local(badge), ...(name ? {name: local(name)} : {})};
   });
+}
+
+/** Limit added dot touch area to the nearest other rendered marker. */
+export function dotHitSlop(index: number, points: {x: number; y: number}[], markers: MarkerLayout[]): number {
+  const point = points[index], marker = markers[index];
+  if (!point || !marker || marker.badge || marker.name || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return 0;
+  let clearance = 10;
+  for (let i = 0; i < points.length; i++) {
+    if (i === index || !markers[i] || !Number.isFinite(points[i].x) || !Number.isFinite(points[i].y)) continue;
+    const other = markers[i];
+    const left = points[i].x - other.anchorX, top = points[i].y - other.anchorY;
+    const dx = Math.max(left - point.x, 0, point.x - left - other.width);
+    const dy = Math.max(top - point.y, 0, point.y - top - other.height);
+    clearance = Math.min(clearance, Math.max(dx, dy) - DOT_RADIUS);
+  }
+  return Math.max(0, clearance);
 }

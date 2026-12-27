@@ -15,12 +15,13 @@ function lightened(hex: string) {
   return '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.72 + 255 * 0.28).toString(16).padStart(2, '0')).join('');
 }
 
-export function MapPin({spot, layout, score, fontScale, onPress, stocking}: {
+export function MapPin({spot, layout, score, fontScale, onPress, stocking, hitSlop = 0}: {
   spot: Spot;
   layout: MarkerLayout;
   score: number | null;
   fontScale: number;
   onPress?: () => void;
+  hitSlop?: number;
   stocking?: {options: StockingOptions; day: string};
 }) {
   const marker = stocking && stockingMarker(spot.stocking, stocking.options, stocking.day);
@@ -46,7 +47,7 @@ export function MapPin({spot, layout, score, fontScale, onPress, stocking}: {
   </>;
   const style = {width: layout.width, height: layout.height};
   return onPress ? (
-    <Pressable style={style} hitSlop={badge ? 0 : 10} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>{content}</Pressable>
+    <Pressable style={style} hitSlop={hitSlop} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>{content}</Pressable>
   ) : (
     <View style={style} accessible accessibilityRole="button" accessibilityLabel={label}>{content}</View>
   );

@@ -19,7 +19,7 @@ import {
   type Region,
 } from './map-layout';
 import {MapPin, mapPinLabel} from './MapPin';
-import {layoutMarkers} from './marker-layout';
+import {dotHitSlop, layoutMarkers} from './marker-layout';
 import type {MapScoreSpacing} from './map-score-spacing';
 import {projectNative, type NativeProjection} from './map-projection';
 import {m} from './map-styles';
@@ -203,14 +203,19 @@ export function ExploreMap({
   }
   useEffect(() => { if (layers.native) void refreshProjection(); }, [layers.native, size.width, size.height]);
   const scores = useMemo(() => spots.map(spot => overall(spot, weights)), [spots, weights]);
-  const layouts = useMemo(() => {
-    const points = spots.map((spot, index) => ({
-      id: spot.id,
-      ...((layers.native && nativeProjection ? projectNative(spot, nativeProjection) : null) ?? project(spot, region, size.width, size.height)),
-      score: scores[index],
-    }));
-    return layoutMarkers(points, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale);
-  }, [spots, scores, region, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale, layers.native, nativeProjection]);
+  const points = useMemo(() => spots.map((spot, index) => ({
+    id: spot.id,
+    ...((layers.native && nativeProjection ? projectNative(spot, nativeProjection) : null) ?? project(spot, region, size.width, size.height)),
+    score: scores[index],
+  })), [spots, scores, region, size.width, size.height, layers.native, nativeProjection]);
+  const layouts = useMemo(
+    () => layoutMarkers(points, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale),
+    [points, size.width, size.height, scoreSpacing, Boolean(stocking), fontScale],
+  );
+  const hitSlops = useMemo(
+    () => layers.local ? points.map((_, index) => dotHitSlop(index, points, layouts)) : [],
+    [layers.local, points, layouts],
+  );
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
       {layers.mountNative && (
@@ -274,12 +279,12 @@ export function ExploreMap({
       {layers.local && (
         <View ref={canvas} onLayout={() => canvas.current?.measureInWindow((x, y) => { canvasOrigin.current = {x, y}; })} style={{flex: 1, backgroundColor: '#091713'}} {...pan.panHandlers}>
           {spots.map((spot, index) => {
-            const p = project(spot, region, size.width, size.height);
+            const p = points[index];
             if (!pointInViewport(p, size.width, size.height)) return null;
             const geometry = layouts[index];
             return (
               <View key={spot.id} pointerEvents="box-none" style={{position: 'absolute', left: p.x - geometry.anchorX - 10, top: p.y - geometry.anchorY - 10, padding: 10}}>
-                <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} onPress={() => onSpot(spot)} />
+                <MapPin spot={spot} layout={geometry} score={scores[index]} fontScale={fontScale} stocking={stocking} hitSlop={hitSlops[index]} onPress={() => onSpot(spot)} />
               </View>
             );
           })}
