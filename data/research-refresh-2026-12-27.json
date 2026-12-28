@@ -22,8 +22,8 @@
   "dispositionsByState": {
     "WA": {
       "confirmed inactive": 21,
-      "unresolved": 36,
-      "changed": 36
+      "unresolved": 37,
+      "changed": 35
     },
     "OR": {
       "changed": 72,
@@ -33,8 +33,8 @@
   },
   "effectiveAvailabilityByState": {
     "WA": {
-      "active": 36,
-      "inactive": 57
+      "active": 35,
+      "inactive": 58
     },
     "OR": {
       "active": 72,
@@ -660,12 +660,6 @@
       "reason": "The gravel parking pad at Southeast Second Street connects to the public fishing platform by the levee trail. Check the gangway and deck before using the platform during very high tides."
     },
     {
-      "id": "coldwater-lake-designated-shore",
-      "from": "inactive",
-      "to": "active",
-      "reason": "The Forest Service lists the Coldwater Lake boat launch and picnic site as open. The shore access about 2.5 miles from the launch comes before the reported trail washout. Snow or ice can affect the walk."
-    },
-    {
       "id": "skookumchuck-wilbur-parkins-bank",
       "from": "inactive",
       "to": "active",
@@ -1246,6 +1240,12 @@
       "id": "white-river-keeps-mill-campground-bank",
       "open": [
         "The Bureau of Land Management documents Forest Road 2120 to Keeps Mill Campground. Passenger-car access, a legal parking spot, and the walk to a clear bank position still need verification."
+      ]
+    },
+    {
+      "id": "coldwater-lake-designated-shore",
+      "open": [
+        "Confirm a fishing designation on the boat-launch display or in a dated Forest Service map before setting a directions pin."
       ]
     }
   ],
@@ -8067,13 +8067,13 @@
       "state": "WA",
       "batch": "water-level review",
       "researchedAt": "2026-12-27",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "activeAtBaseline": false,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 0,
       "nextReviewAt": "2027-01-10",
       "checks": {
-        "access": "The Forest Service lists the Coldwater Lake boat launch and picnic site as open. The shore access about 2.5 miles from the launch comes before the reported trail washout. Snow or ice can affect the walk."
+        "access": "Washington permits shore fishing only at designated spots on Coldwater Lake. The Lakes Trail is open to the mapped gravel point, and the Forest Service guide lists it for swimming and wading. The exact shore fishing spots still need confirmation."
       },
       "sourceUrls": [
         "https://nfs.fs2c.usda.gov/r06/giffordpinchot/recreation/mount-st-helens-national-volcanic-monument-surrounding-area",
@@ -8082,14 +8082,23 @@
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/coldwater-lake",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-        "https://hikingwashington.com/hikes/coldwater-lake/"
+        "https://hikingwashington.com/hikes/coldwater-lake/",
+        "https://www.fs.usda.gov/media/151011#page=2",
+        "https://www.backpacker.com/trips/mount-st-helens-nvm-wa-coldwater-lake/"
       ],
-      "remaining": [],
+      "remaining": [
+        "Confirm a fishing designation on the boat-launch display or in a dated Forest Service map before setting a directions pin."
+      ],
       "changedFields": [
+        "fishing",
+        "walk",
+        "accessNotes",
         "currentStatus",
         "unknowns",
         "researchLog",
-        "availability"
+        "availability",
+        "accessAudit",
+        "pinGaps"
       ]
     },
     {

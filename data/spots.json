@@ -199653,18 +199653,7 @@
         "usfs-lakes-trail-20261221"
       ]
     },
-    "fishing": {
-      "lat": 46.311041,
-      "lng": -122.229779,
-      "label": "Gravel point on the Lakes Trail",
-      "confidence": "Visually located at the documented 2.5-mile access",
-      "notes": "Start the Lakes Trail at the boat launch and follow the northwest shore for about 2.5 miles to a small gravel point. Stay on the trail and use only the signed paths to the water. A closer access point is about 1 mile from the launch.",
-      "sourceIds": [
-        "usfs-lakes-trail-20261221",
-        "usfs-volcano-review-2023",
-        "aerial-20261221"
-      ]
-    },
+    "fishing": null,
     "visualVerification": {
       "status": "checked",
       "method": "Inspected Esri aerial frames with service-returned map extents and compared them with official access descriptions.",
@@ -199675,16 +199664,13 @@
       ]
     },
     "walk": {
-      "minutes": [
-        60,
-        80
-      ],
-      "description": "Start the Lakes Trail at the boat launch and follow the northwest shore for about 2.5 miles to a small gravel point. Stay on the trail and use only the signed paths to the water. A closer access point is about 1 mile from the launch."
+      "minutes": null,
+      "description": "The Lakes Trail starts at the boat launch and follows the northwest shore. Confirm the marked shore fishing locations before choosing a trail spur."
     },
-    "accessNotes": "Start the Lakes Trail at the boat launch and follow the northwest shore for about 2.5 miles to a small gravel point. Stay on the trail and use only the signed paths to the water. A closer access point is about 1 mile from the launch. A recreation pass or day-use fee is required. Fishing is prohibited from the dock, boardwalk, and boat launch, according to an older visitor report.",
+    "accessNotes": "The larger boat launch lot serves the Lakes Trail. A recreation pass or day-use fee is required. Follow the posted shore fishing designations and stay on established trails.",
     "currentStatus": {
-      "label": "Available",
-      "summary": "The Forest Service lists the Coldwater Lake boat launch and picnic site as open. The shore access about 2.5 miles from the launch comes before the reported trail washout. Snow or ice can affect the walk.",
+      "label": "Designated fishing spot unconfirmed",
+      "summary": "Washington permits shore fishing only at designated spots on Coldwater Lake. The Lakes Trail is open to the mapped gravel point, and the Forest Service guide lists it for swimming and wading. The exact shore fishing spots still need confirmation.",
       "checkedAt": "2026-12-27"
     },
     "retentionNotes": "Selective gear rules apply. The trout limit is one fish at least 18 inches. The lake’s inlet and outlet streams are closed. Use artificial flies or lures with barbless single hooks. Bait is prohibited.",
@@ -199695,9 +199681,8 @@
       "notes": ""
     },
     "unknowns": [
-      "Snow or ice may affect the trail and the walk to the shore.",
-      "Current signs at each access point have not been seen.",
-      "Whether the state’s designated fishing spots are the same points the Forest Service names for swimming and wading."
+      "Confirm a fishing designation on the boat-launch display or in a dated Forest Service map before setting a directions pin.",
+      "Snow or ice may affect the parking area and trail."
     ],
     "researchLog": [
       "2026-12-14 reassessed the December 13 Washington lead 61. Inspected the public shoreline and supporting source material. WDFW identifies designated shore fishing at Coldwater Lake. The Forest Service’s currently signed bank locations and their walking approaches still need confirmation.",
@@ -199707,13 +199692,14 @@
       "2026-12-22: The Spirit Lake snow station measured 39 inches on December 21, and the national snow model shows about 24 inches at the shore. The spot is unavailable until spring.",
       "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: Washington State Toxic Algae home status, read 2026-12-16 (wa-nwtoxicalgae-20261216, kept as wa-nwtoxicalgae-20261221).",
       "2026-12-24 stocking review. Checked WDFW release records and the 2026 plan.",
-      "2026-12-27: Confirmed the parking site and road approach are open and reviewed the current trail notice and fishing rules. The reported washout is beyond the documented shore access. Retained the verified route and pins."
+      "2026-12-27: Confirmed the parking site and road approach are open and reviewed the current trail notice and fishing rules. The reported washout is beyond the documented shore access. Retained the verified route and pins.",
+      "2026-12-27: Withheld fishing directions to the 2.5-mile gravel point at 46.311041, -122.229779. State rules require a designated shore fishing location. The visitor guide documents swimming and wading access there. A mapped waypoint in a hiking article gives an alternate lead near mile one for confirmation against current signs. The trail washout lies farther along the lake."
     ],
     "checkedAt": "2026-12-14",
     "seasonalCheckedAt": "2026-12-14",
     "availability": {
-      "active": true,
-      "reason": "The Forest Service lists the Coldwater Lake boat launch and picnic site as open. The shore access about 2.5 miles from the launch comes before the reported trail washout. Snow or ice can affect the walk.",
+      "active": false,
+      "reason": "Washington permits shore fishing only at designated spots on Coldwater Lake. The Lakes Trail is open to the mapped gravel point, and the Forest Service guide lists it for swimming and wading. The exact shore fishing spots still need confirmation.",
       "checkedAt": "2026-12-27",
       "nextReviewAt": "2027-01-10",
       "sourceUrls": [
@@ -199723,16 +199709,18 @@
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/coldwater-lake",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-        "https://hikingwashington.com/hikes/coldwater-lake/"
+        "https://hikingwashington.com/hikes/coldwater-lake/",
+        "https://www.fs.usda.gov/media/151011#page=2",
+        "https://www.backpacker.com/trips/mount-st-helens-nvm-wa-coldwater-lake/"
       ]
     },
     "accessAudit": {
-      "status": "supported",
-      "checkedAt": "2026-12-21",
-      "summary": "The Lakes Trail leads from the boat launch lot to water access points 1 mile and 2.5 miles away.",
+      "status": "unresolved",
+      "checkedAt": "2026-12-27",
+      "summary": "Washington permits shore fishing only at designated spots on Coldwater Lake. The Lakes Trail is open to the mapped gravel point, and the Forest Service guide lists it for swimming and wading. The exact shore fishing spots still need confirmation.",
       "parkingVerified": true,
-      "fishingVerified": true,
-      "routeVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
       "sourceIds": [
         "wdfw-lake",
         "usfs",
@@ -199754,10 +199742,13 @@
         "The Forest Service guide names water access points 1 mile and 2.5 miles down the trail, for swimming or wading.",
         "The Chronicle and The Columbian report designated shoreline fishing spots along the same trail.",
         "Aerial images show dry gravel and foot paths at the 2.5-mile point.",
-        "The State Route 504 closure starts beyond the lake."
+        "The State Route 504 closure starts beyond the lake.",
+        "The trail washout lies beyond the mapped swimming and wading point. The trail notice does not pair a designated fishing location with the former pin."
       ]
     },
-    "pinGaps": {},
+    "pinGaps": {
+      "fishing": "Confirm a fishing designation on the boat-launch display or in a dated Forest Service map before setting a directions pin."
+    },
     "seasonality": {
       "reviewedAt": "2026-12-21",
       "monthlyScores": [
