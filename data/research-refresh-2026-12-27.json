@@ -26,9 +26,9 @@
       "changed": 36
     },
     "OR": {
-      "changed": 70,
+      "changed": 72,
       "unresolved": 43,
-      "confirmed inactive": 29
+      "confirmed inactive": 27
     }
   },
   "effectiveAvailabilityByState": {
@@ -37,8 +37,8 @@
       "inactive": 57
     },
     "OR": {
-      "active": 70,
-      "inactive": 72
+      "active": 72,
+      "inactive": 70
     }
   },
   "earlierProposals": {
@@ -426,6 +426,24 @@
       "reason": "Portland General Electric lists Lake Harriet open year-round for day use. The operator’s map shows the public path from the lot to the fishing dock."
     },
     {
+      "id": "hagg-lake-sain-creek",
+      "from": "inactive",
+      "to": "active",
+      "reason": "Washington County lists fishing at Sain Creek. A paved path crosses the picnic lawn to the beach below the pavilion."
+    },
+    {
+      "id": "hagg-dam-bank",
+      "from": "inactive",
+      "to": "active",
+      "reason": "The county map shows public trail access from the Dam Overlook lot to the upper bank. The Oregon Department of Fish and Wildlife lists bank fishing near the dam."
+    },
+    {
+      "id": "hagg-elks-bank",
+      "from": "inactive",
+      "to": "active",
+      "reason": "Washington County lists fishing at Elks. The public shore route leads around the wooded point to an open bank west of the picnic lawn."
+    },
+    {
       "id": "necanicum-klootchy-creek-park-bank",
       "from": "inactive",
       "to": "active",
@@ -612,12 +630,6 @@
       "reason": "Clatsop County lists fishing at Carnahan and the State Marine Board confirms its paddle access open. The earlier imagery audit documented the cove bank west of the boarding float and its walk from public parking."
     },
     {
-      "id": "or-cedar-island-bank",
-      "from": "inactive",
-      "to": "active",
-      "reason": "The verified route from Mary S. Young Park reaches the lagoon fishing platforms when the seasonal floating bridge is in service."
-    },
-    {
       "id": "or-mary-young-bank",
       "from": "inactive",
       "to": "active",
@@ -651,7 +663,7 @@
       "id": "coldwater-lake-designated-shore",
       "from": "inactive",
       "to": "active",
-      "reason": "The Forest Service lists the picnic and boating site as open and reports a trail washout beyond the verified fishing point. The Mount St. Helens Institute confirms road access through Coldwater Lake. The snow station record provided regional weather context."
+      "reason": "The Forest Service lists the Coldwater Lake boat launch and picnic site as open. The shore access about 2.5 miles from the launch comes before the reported trail washout. Snow or ice can affect the walk."
     },
     {
       "id": "skookumchuck-wilbur-parkins-bank",
@@ -1715,8 +1727,10 @@
         "accessNotes",
         "currentStatus",
         "availability",
+        "unknowns",
         "researchLog",
         "checkedAt",
+        "scoreReasons",
         "sources",
         "accessAudit",
         "waterSpeedBasis",
@@ -3159,8 +3173,10 @@
         "accessNotes",
         "currentStatus",
         "availability",
+        "unknowns",
         "researchLog",
         "checkedAt",
+        "scoreReasons",
         "accessAudit"
       ],
       "activeAtBaseline": false,
@@ -5260,28 +5276,46 @@
       "state": "OR",
       "batch": "water-level review",
       "researchedAt": "2026-12-27",
-      "disposition": "confirmed inactive",
+      "disposition": "changed",
       "changedFields": [
+        "sources",
+        "walk",
+        "accessNotes",
         "currentStatus",
         "researchLog",
         "accessAudit",
         "availability"
       ],
       "activeAtBaseline": false,
-      "effectiveActive": false,
+      "effectiveActive": true,
       "liveOverrideRevision": 5,
       "nextReviewAt": "2027-01-18",
-      "checks": {
-        "access": "At Sain Creek the low lake has receded well beyond the end of the paved beach approach. Exposed mud near the creek mouth separates the verified beach from the fishable shore.",
-        "sourceSweep": "The December Marine Board report gives reservoir-wide storage. The Bureau of Reclamation's daily Scoggins query did not open, and the exposed beach-to-water route at Sain Creek was not rechecked."
-      },
+      "checks": [
+        "The October 28 audit places the pin on the open beach below the pavilion by the public picnic-lawn approach.",
+        "Older low-water images show exposed lakebed and mud by the creek mouth. The county still lists angling here and has posted no closure for this bank.",
+        "Washington County parks, road notices, and park rules reviewed on December 27.",
+        "Tualatin Valley Irrigation District reservoir resources and December 22 Marine Board report reviewed. The Marine Board reports 23 percent storage for the lake.",
+        "State regulations and emergency updates show the lake is open to fishing year-round. The county restricts fishing near ramps and docks and inside the spillway boom.",
+        "Production availability read confirms the expected shared record revision.",
+        "The published 2027 Willamette Zone rules retain year-round fishing at Hagg Lake."
+      ],
       "sourceUrls": [
+        "https://washcoparks.org/scoggins-valley-park-amenities",
+        "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf#page=1",
+        "https://www.washcoparks.org/news",
+        "https://www.wc-roads.com/",
+        "https://www.washcoparks.org/park-rules",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.tvid.org/educational-resources",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=48",
+        "https://myodfw.com/articles/regulation-updates",
         "https://washcoparks.org/scoggins-valley-park",
         "https://www.washcoparks.org/node/28",
-        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=48",
+        "https://www.washcoparks.org/index.php/news/parking-pass-rates"
       ],
       "remaining": [
-        "Check whether firm footing now connects the Sain Creek picnic-area beach to fishable water."
+        "Current firmness of the exposed lakebed from the beach to the water has not been observed on site."
       ]
     },
     {
@@ -5322,28 +5356,46 @@
       "state": "OR",
       "batch": "water-level review",
       "researchedAt": "2026-12-27",
-      "disposition": "confirmed inactive",
+      "disposition": "changed",
       "changedFields": [
+        "sources",
+        "walk",
+        "accessNotes",
         "currentStatus",
         "researchLog",
         "availability",
         "accessAudit"
       ],
       "activeAtBaseline": false,
-      "effectiveActive": false,
+      "effectiveActive": true,
       "liveOverrideRevision": 0,
       "nextReviewAt": "2027-02-15",
-      "checks": {
-        "access": "The low lake has receded below the Dam Overlook bank. A steep, eroded slope separates the mapped path from the receded shore.",
-        "sourceSweep": "The December Marine Board report gives reservoir-wide storage. The Bureau of Reclamation's daily Scoggins query did not open, and the low-water slope beneath Dam Overlook was not rechecked."
-      },
+      "checks": [
+        "The October 28 audit identifies the public trail west of Dam Overlook and the open bank away from dam structures.",
+        "The September 2025 imagery shows a steep, gullied lower slope. Current notices identify no closure or obstruction at the public trail or verified bank.",
+        "Washington County parks, road notices, and park rules reviewed on December 27.",
+        "Tualatin Valley Irrigation District reservoir resources and December 22 Marine Board report reviewed. The Marine Board reports 23 percent storage for the lake.",
+        "State regulations and emergency updates show the lake is open to fishing year-round. The county restricts fishing near ramps and docks and inside the spillway boom.",
+        "Production availability read confirms the expected shared record revision.",
+        "The published 2027 Willamette Zone rules retain year-round fishing at Hagg Lake."
+      ],
       "sourceUrls": [
+        "https://myodfw.com/articles/warmwater-fishing-north-willamette-area",
+        "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf#page=1",
+        "https://www.washcoparks.org/news",
+        "https://www.wc-roads.com/",
+        "https://www.washcoparks.org/park-rules",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.tvid.org/educational-resources",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=48",
+        "https://myodfw.com/articles/regulation-updates",
         "https://washcoparks.org/scoggins-valley-park",
         "https://www.washcoparks.org/node/28",
-        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=48",
+        "https://www.washcoparks.org/index.php/news/parking-pass-rates"
       ],
       "remaining": [
-        "Verify a firm route from the Dam Overlook toward the receded shoreline clear of the dam."
+        "The current extent of exposed slope and the footing below the upper bank have not been observed on site."
       ]
     },
     {
@@ -5352,28 +5404,47 @@
       "state": "OR",
       "batch": "water-level review",
       "researchedAt": "2026-12-27",
-      "disposition": "confirmed inactive",
+      "disposition": "changed",
       "changedFields": [
+        "sources",
+        "fishing",
+        "walk",
+        "accessNotes",
         "currentStatus",
         "researchLog",
         "availability",
         "accessAudit"
       ],
       "activeAtBaseline": false,
-      "effectiveActive": false,
+      "effectiveActive": true,
       "liveOverrideRevision": 0,
       "nextReviewAt": "2027-02-15",
-      "checks": {
-        "access": "At Elks Recreation Area the low lake has receded below the picnic lawn. An undercut edge, boulders, and exposed lakebed interrupt the approach to the receded shore.",
-        "sourceSweep": "The December Marine Board report gives reservoir-wide storage. The Bureau of Reclamation's daily Scoggins query did not open, and the undercut lawn edge at Elks was not rechecked."
-      },
+      "checks": [
+        "The October 28 audit identifies the open shore immediately west of the recreation lawn. The restored pin marks that approach.",
+        "The September 2025 image shows an undercut edge below the picnic lawn. The verified route reaches the open bank west of the lawn. Current notices identify no obstruction on that route.",
+        "Washington County parks, road notices, and park rules reviewed on December 27.",
+        "Tualatin Valley Irrigation District reservoir resources and December 22 Marine Board report reviewed. The Marine Board reports 23 percent storage for the lake.",
+        "State regulations and emergency updates show the lake is open to fishing year-round. The county restricts fishing near ramps and docks and inside the spillway boom.",
+        "Production availability read confirms the expected shared record revision.",
+        "The published 2027 Willamette Zone rules retain year-round fishing at Hagg Lake."
+      ],
       "sourceUrls": [
+        "https://washcoparks.org/scoggins-valley-park-amenities",
+        "https://washcoparks.org/sites/default/files/Hagg%20Lake%20map_2025_0.pdf#page=1",
+        "https://www.washcoparks.org/news",
+        "https://www.wc-roads.com/",
+        "https://www.washcoparks.org/park-rules",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.tvid.org/educational-resources",
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=48",
+        "https://myodfw.com/articles/regulation-updates",
         "https://washcoparks.org/scoggins-valley-park",
         "https://www.washcoparks.org/node/28",
-        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=48",
+        "https://www.washcoparks.org/index.php/news/parking-pass-rates"
       ],
       "remaining": [
-        "Check whether the Elks picnic lawn now connects to fishable water without crossing the undercut edge or unstable lakebed."
+        "Current footing between the open bank and the water has not been observed on site."
       ]
     },
     {
@@ -5943,6 +6014,7 @@
         "walk",
         "accessNotes",
         "currentStatus",
+        "unknowns",
         "researchLog",
         "checkedAt",
         "accessAudit",
@@ -7551,30 +7623,39 @@
       "state": "OR",
       "batch": "water-level review",
       "researchedAt": "2026-12-27",
-      "disposition": "changed",
+      "disposition": "confirmed inactive",
       "changedFields": [
+        "sources",
         "accessNotes",
         "currentStatus",
         "unknowns",
         "researchLog",
-        "availability"
+        "availability",
+        "accessAudit"
       ],
       "activeAtBaseline": false,
-      "effectiveActive": true,
+      "effectiveActive": false,
       "liveOverrideRevision": 3,
       "nextReviewAt": "2026-12-30",
       "checks": {
-        "access": "The verified route from Mary S. Young Park reaches the lagoon fishing platforms when the seasonal floating bridge is in service.",
-        "accessCheckLimit": "West Linn's indexed Cedar Island page showed the bridge installed in a copy crawled three months earlier. The direct request could not connect, and a fresh copy was unavailable in web retrieval. The December 27 bridge status could not be verified."
+        "access": "The walk to the lagoon fishing platforms depends on the Cedar Island floating bridge. West Linn lists pedestrian access from spring through fall. Current winter access needs a dated bridge update.",
+        "accessCheckLimit": "On December 27, direct requests to https://westlinnoregon.gov/parksrec/cedar-island and https://westlinnoregon.gov/parksrec/parks-recreation-closures-updates failed with EACCES. The web index provided city copies crawled three months earlier. The version of the island page announcing that the bridge was in place has no event date. The https://www.westlinnoregon.gov/parksrec/cedar-island alternate was unavailable through web retrieval.",
+        "alternate": "The seasonal shallow crossing described in the Willamette River Water Trail guide is a warm-month route. The December 22 Oregon State Marine Board report lists the Cedaroak launch open for boats. These sources establish no winter walk from either approach.",
+        "rules": "The state regulation updates contain no notice specific to Cedar Island. This winter access decision follows the published bridge season. It preserves the established parking, walk, lagoon fishing position, and seasonal fishing rules.",
+        "shared": "The project database read confirmed Cedar Island remained inactive at revision 3 with the December 22 high-water reason. The public API request failed with EACCES. The Fishing Finder connector returned overall revision 144 and no Cedar Island override, so the project database row and the verified inventory give the applicable record."
       },
       "sourceUrls": [
         "https://westlinnoregon.gov/parksrec/cedar-island",
         "https://westlinnoregon.gov/parksrec/parks-recreation-closures-updates",
-        "https://www.gaiagps.com/hike/295096/cedar-island-park-loop-via-riverside-loop-trail/",
-        "https://myodfw.com/recreation-report/fishing-report/willamette-zone"
+        "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+        "https://laurapiccard.com/blog/the-cedar-island-bridge-doesnt-follow-the-season-it-follows-the-river",
+        "https://myodfw.com/sites/default/files/2026-12/WWTGuide_PDFMap_Final_Compressed.pdf#page=13",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://myodfw.com/articles/regulation-updates"
       ],
       "remaining": [
-        "West Linn's indexed Cedar Island page showed the bridge installed in a copy crawled three months earlier. The direct request could not connect, and a fresh copy was unavailable in web retrieval. The December 27 bridge status could not be verified."
+        "Obtain a dated West Linn notice or recent on-site observation showing whether the bridge and approaches stayed open past the published season.",
+        "Repeat the bridge-status check on December 30. If no winter access is posted, check for confirmed spring installation around April 15."
       ]
     },
     {
@@ -7992,7 +8073,7 @@
       "liveOverrideRevision": 0,
       "nextReviewAt": "2027-01-10",
       "checks": {
-        "access": "The Forest Service lists the picnic and boating site as open and reports a trail washout beyond the verified fishing point. The Mount St. Helens Institute confirms road access through Coldwater Lake. The snow station record provided regional weather context."
+        "access": "The Forest Service lists the Coldwater Lake boat launch and picnic site as open. The shore access about 2.5 miles from the launch comes before the reported trail washout. Snow or ice can affect the walk."
       },
       "sourceUrls": [
         "https://nfs.fs2c.usda.gov/r06/giffordpinchot/recreation/mount-st-helens-national-volcanic-monument-surrounding-area",
@@ -8006,6 +8087,7 @@
       "remaining": [],
       "changedFields": [
         "currentStatus",
+        "unknowns",
         "researchLog",
         "availability"
       ]
@@ -9085,5 +9167,300 @@
       "id": "mill-creek-turner-david-sawyer-park-bank",
       "reason": "Trout must be released until May 22."
     }
-  ]
+  ],
+  "openingBacklog": {
+    "checkedAt": "2026-12-27",
+    "scope": "The site-wide check at the start of the water-level correction.",
+    "openProposals": 0,
+    "due": [
+      {
+        "id": "lake-lytle-highway-fishing-deck",
+        "name": "Lake Lytle · US 101 fishing deck",
+        "kind": "status",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not complete a new status check for this listing.",
+        "nextCheck": "Check ODFW and the city for fishing deck access, construction restrictions, and any posted detour. Check the Marine Board lake notice."
+      },
+      {
+        "id": "lorens-pond-east-fishing-pad",
+        "name": "Loren's Pond · east fishing pad",
+        "kind": "status",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not complete a new status check for this listing.",
+        "nextCheck": "Confirm the public hours and parking at Loren's Drift and the walk from the east-end lot to the pad."
+      },
+      {
+        "id": "lost-lake-clatsop-east-inlet-bank",
+        "name": "Lost Lake (Clatsop) · east inlet bank",
+        "kind": "status",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not complete a new status check for this listing.",
+        "nextCheck": "Check the Oregon Department of Forestry gate notices and the access road to Lost Lake."
+      },
+      {
+        "id": "necanicum-quatat-fishing-dock",
+        "name": "Necanicum River · Quatat Park fishing dock",
+        "kind": "status",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not complete a new status check for this listing.",
+        "nextCheck": "Check Seaside park notices and whether work on the boat launch affects the public fishing dock."
+      },
+      {
+        "id": "yale-park-south-bank",
+        "name": "Yale Reservoir · Yale Park south shore",
+        "kind": "status",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not complete a new status check for this listing.",
+        "nextCheck": "Check PacifiCorp winter day-use hours, public lawn access, and the separate launch closure."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area",
+        "name": "Columbia River · Tanner Creek fishing area",
+        "kind": "status",
+        "checkedAt": "2026-12-13",
+        "outcome": "open",
+        "reason": "The water-level review did not complete a new status check for this listing.",
+        "nextCheck": "Check the Army Corps hours, parking-to-bank routes, and any posted fishing restrictions around Tanner Creek."
+      },
+      {
+        "id": "cape-meares-lake-bayocean-fishing-dock",
+        "name": "Cape Meares Lake · Bayocean fishing dock",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check Oregon Health Authority notices and new Oregon DEQ dock samples."
+      },
+      {
+        "id": "cape-meares-lake-bayocean-roadside-bank",
+        "name": "Cape Meares Lake · Bayocean roadside bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check Oregon Health Authority notices and new Oregon DEQ dock samples."
+      },
+      {
+        "id": "cathedral-park-upstream-fishing-pier",
+        "name": "Willamette River · Cathedral Park upstream fishing pier",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-13",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check OHA’s lower Willamette meal guidance and any new bloom notices."
+      },
+      {
+        "id": "columbia-tanner-creek-fishing-area",
+        "name": "Columbia River · Tanner Creek fishing area",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-13",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check OHA bloom and fish consumption notices for this reach."
+      },
+      {
+        "id": "gilbert-river-big-eddy-fishing-pier",
+        "name": "Gilbert River · Big Eddy fishing pier",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current Oregon Health Authority consumption and recreation advisories."
+      },
+      {
+        "id": "john-day-clatsop-county-park-fishing-dock",
+        "name": "John Day River · Clatsop County Park fishing dock",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-13",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check OHA bloom and fish consumption notices for this reach."
+      },
+      {
+        "id": "lake-lytle-12th-avenue-north-shore",
+        "name": "Lake Lytle · 12th Avenue north shore",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check Oregon Health Authority consumption and recreation postings."
+      },
+      {
+        "id": "lake-lytle-highway-fishing-deck",
+        "name": "Lake Lytle · US 101 fishing deck",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check Oregon Health Authority consumption and recreation postings."
+      },
+      {
+        "id": "lewis-clark-river-north-netul-bank",
+        "name": "Lewis and Clark River · North Netul Landing bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current Oregon Health Authority consumption and recreation advisories."
+      },
+      {
+        "id": "little-nestucca-refuge-highway-130-bank",
+        "name": "Little Nestucca River · Refuge Highway 130 bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current Oregon Health Authority consumption and recreation advisories."
+      },
+      {
+        "id": "lorens-pond-east-fishing-pad",
+        "name": "Loren's Pond · east fishing pad",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check the state advisory records and signs at the pond for new notices."
+      },
+      {
+        "id": "lost-lake-clatsop-east-inlet-bank",
+        "name": "Lost Lake (Clatsop) · east inlet bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check Oregon Health Authority’s water and fish consumption advice."
+      },
+      {
+        "id": "necanicum-klootchy-creek-park-bank",
+        "name": "Necanicum River · Klootchy Creek County Park gravel bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current Oregon Health Authority consumption and recreation advisories."
+      },
+      {
+        "id": "necanicum-quatat-fishing-dock",
+        "name": "Necanicum River · Quatat Park fishing dock",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current Oregon Health Authority consumption and recreation advisories."
+      },
+      {
+        "id": "nestucca-bay-two-rivers-refuge-bank",
+        "name": "Nestucca Bay · Two Rivers Refuge bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current Oregon Health Authority consumption and recreation advisories."
+      },
+      {
+        "id": "nestucca-mugg-county-park-fishing-deck",
+        "name": "Nestucca River · Mugg County Park fishing deck",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-13",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check OHA bloom and fish consumption notices for this reach."
+      },
+      {
+        "id": "nestucca-raines-resort-fishing-dock",
+        "name": "Nestucca River · Raines Resort guest fishing dock",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current Oregon Health Authority consumption and recreation advisories."
+      },
+      {
+        "id": "north-fork-nehalem-county-park-bank",
+        "name": "North Fork Nehalem River · county park bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-13",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check OHA bloom and fish consumption notices for this reach."
+      },
+      {
+        "id": "north-santiam-fishermens-bend-overlook",
+        "name": "North Santiam River · Fishermen’s Bend fishing overlook",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-13",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check the North Santiam River bloom precaution and Oregon Health Authority’s bass and lamprey limits."
+      },
+      {
+        "id": "small-fry-lake-promontory-youth-bank",
+        "name": "Small Fry Lake · Promontory Park youth bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-13",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check OHA bloom and fish consumption notices for this reach."
+      },
+      {
+        "id": "tillamook-brad-dawson-tidewater-fishing-platform",
+        "name": "Tillamook River · Brad Dawson Tidewater fishing platform",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current Oregon Health Authority consumption and recreation advisories."
+      },
+      {
+        "id": "timothy-lake-cove-day-use-bank",
+        "name": "Timothy Lake · The Cove day-use bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current state bloom and fish-consumption listings."
+      },
+      {
+        "id": "timothy-lake-pine-point-fishing-deck",
+        "name": "Timothy Lake · Pine Point fishing deck",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current state bloom and fish-consumption listings."
+      },
+      {
+        "id": "timothy-lake-west-shore-day-use-bank",
+        "name": "Timothy Lake · West Shore day-use bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current state bloom and fish-consumption listings."
+      },
+      {
+        "id": "town-lake-tillamook-fishing-dock",
+        "name": "Town Lake · Tillamook fishing dock",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check the Oregon Health Authority’s fish consumption and recreation advisories."
+      },
+      {
+        "id": "wilson-mills-bridge-gravel-bank",
+        "name": "Wilson River · Mills Bridge gravel bank",
+        "kind": "waterQuality",
+        "checkedAt": "2026-12-12",
+        "outcome": "open",
+        "reason": "The water-level review did not refresh this water-quality finding.",
+        "nextCheck": "Check current Oregon Health Authority consumption and recreation advisories."
+      }
+    ]
+  }
 }
