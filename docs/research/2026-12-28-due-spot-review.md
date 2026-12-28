@@ -30,9 +30,11 @@ The water-level check was not run. [ADR 0012](../adr/0012-no-automated-high-wate
 
 **Water and fish advice.** Oregon and Washington list no new algae or fish advisory for these waters. The July 2 precaution for the North Fork Santiam River is still in effect.
 
-## Still unavailable
+## Unavailable spots
 
-The ledger lists 53 spots with an open access question. Most need a confirmed parking space, a public route, or a place to cast away from a boat launch. Another 26 are closed for the season or by the land manager, are cut off by snow, or depend on a seasonal bridge or road.
+The ledger lists 54 spots with an open access question. Most need a confirmed parking space, a public route, or a place to cast away from a boat launch. Another 27 are closed for the season or by the land manager, are cut off by snow, or depend on a seasonal bridge or road.
+
+**Cemetery Bend.** The [October audit](2026-10-28-access-wa-clark.md#57-cemetery-bend-east-fork-bank) recorded the reopening. The [December project notice](https://www.estuarypartnership.org/our-work/habitat-restoration/east-fork-lewis-river-reconnection-project) restricts river access from the East Fork Lewis River Greenway Trail through winter 2027. Directions are off until the route from Pioneer Cemetery can be confirmed outside the restricted section.
 
 ## Requests that failed
 

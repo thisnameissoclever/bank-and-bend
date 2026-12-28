@@ -17,10 +17,10 @@
   },
   "dispositionsByState": {
     "WA": {
-      "verified unchanged": 45,
-      "changed": 16,
-      "confirmed inactive": 10,
-      "unresolved": 9
+      "verified unchanged": 44,
+      "changed": 15,
+      "confirmed inactive": 11,
+      "unresolved": 10
     },
     "OR": {
       "verified unchanged": 55,
@@ -31,8 +31,8 @@
   },
   "effectiveAvailabilityByState": {
     "WA": {
-      "active": 61,
-      "inactive": 19
+      "active": 59,
+      "inactive": 21
     },
     "OR": {
       "active": 68,
@@ -51,6 +51,12 @@
       "from": "active",
       "to": "inactive from January 1 through April 30, 2027",
       "reason": "ODFW has not confirmed whether the Sand Island closure includes the lagoon."
+    },
+    {
+      "id": "east-fork-cemetery-bend",
+      "from": "active",
+      "to": "inactive",
+      "reason": "The project restricts river access from the East Fork Lewis River Greenway Trail through winter 2027. Cemetery Bend reopened in October, but the project notice does not say whether the walk from Pioneer Cemetery avoids the restricted section."
     }
   ],
   "waterLevelCheck": "Not run. ADR 0012 removed the water-level gate and scripts/check-water-levels.ts. No spot was turned off for water level.",
@@ -121,7 +127,7 @@
     },
     {
       "url": "https://sites.google.com/view/marineparkcg",
-      "result": "The automated request did not return the page.",
+      "result": "The initial automated request failed. A later check retrieved the page at the same address.",
       "alternatives": [
         "https://sites.google.com/view/marineparkcg"
       ],
@@ -131,7 +137,7 @@
     },
     {
       "url": "https://sites.google.com/view/marineparkcg/guest-guide",
-      "result": "The automated request did not return the page.",
+      "result": "The initial automated request failed. A later check retrieved the page at the same address.",
       "alternatives": [
         "https://sites.google.com/view/marineparkcg/guest-guide"
       ],
@@ -715,6 +721,12 @@
       "id": "nestucca-cloverdale-odfw-bank",
       "open": [
         "The brushy bank at the Cloverdale ramp needs a confirmed approach and usable footing separate from the boat launch."
+      ]
+    },
+    {
+      "id": "east-fork-cemetery-bend",
+      "open": [
+        "The project restricts river access from the East Fork Lewis River Greenway Trail through winter 2027. Cemetery Bend reopened in October, but the project notice does not say whether the walk from Pioneer Cemetery avoids the restricted section."
       ]
     }
   ],
@@ -2180,7 +2192,7 @@
       "changedFields": [
         "waterQuality dates"
       ],
-      "activeAtBaseline": true,
+      "activeAtBaseline": false,
       "liveOverrideRevision": 0,
       "previous": {
         "availability": "2026-12-12",
@@ -2644,11 +2656,11 @@
       "state": "WA",
       "due": "W",
       "researchedAt": "2026-12-28",
-      "disposition": "verified unchanged",
+      "disposition": "confirmed inactive",
       "changedFields": [
         "waterQuality dates"
       ],
-      "activeAtBaseline": true,
+      "activeAtBaseline": false,
       "liveOverrideRevision": 3,
       "previous": {
         "availability": "2026-12-27",
@@ -2663,7 +2675,7 @@
         "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
-      "effectiveActive": true,
+      "effectiveActive": false,
       "nextReviewAt": "2027-01-02",
       "waterQualityNextReviewAt": "2027-01-11"
     },
@@ -4407,7 +4419,7 @@
       "state": "WA",
       "due": "A",
       "researchedAt": "2026-12-28",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "availability dates",
         "fishing",
@@ -4436,7 +4448,7 @@
         "https://nwhouses4sale.com/blog/the-salmon-got-into-the-restored-east-fork-lewis-before-the-public-did"
       ],
       "sourcesFailed": [],
-      "effectiveActive": true,
+      "effectiveActive": false,
       "nextReviewAt": "2027-01-02",
       "accessEvidence": [
         {
@@ -4459,7 +4471,10 @@
           "title": "East Fork Lewis River access after restoration",
           "finding": "The local report lists Cemetery Bend as open, consistent with the October 28 project access notice recorded in the bank audit."
         }
-      ]
+      ],
+      "checks": {
+        "access": "The project restricts river access from the East Fork Lewis River Greenway Trail through winter 2027. Cemetery Bend reopened in October, but the project notice does not say whether the walk from Pioneer Cemetery avoids the restricted section."
+      }
     },
     {
       "id": "east-pond-klineline",
