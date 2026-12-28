@@ -18,9 +18,9 @@
   "dispositionsByState": {
     "WA": {
       "verified unchanged": 45,
-      "changed": 17,
+      "changed": 16,
       "confirmed inactive": 10,
-      "unresolved": 8
+      "unresolved": 9
     },
     "OR": {
       "verified unchanged": 55,
@@ -31,8 +31,8 @@
   },
   "effectiveAvailabilityByState": {
     "WA": {
-      "active": 62,
-      "inactive": 18
+      "active": 61,
+      "inactive": 19
     },
     "OR": {
       "active": 68,
@@ -40,12 +40,6 @@
     }
   },
   "statusChanges": [
-    {
-      "id": "deep-lake-millersylvania-bank",
-      "from": "inactive",
-      "to": "active",
-      "reason": "The December 21 park closure notice is gone."
-    },
     {
       "id": "kelley-point-columbia-slough-bank",
       "from": "inactive",
@@ -405,6 +399,12 @@
     }
   ],
   "unresolved": [
+    {
+      "id": "deep-lake-millersylvania-bank",
+      "open": [
+        "State Parks closed Millersylvania on December 21 because of a power outage and road closures. The notice is gone, but reopening of the day-use area and the road to the dock remains unconfirmed."
+      ]
+    },
     {
       "id": "tualatin-rood-bridge",
       "open": [
@@ -983,7 +983,9 @@
       },
       "sourcesRead": [
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
-        "https://portlandgeneral.com/about/parks-campgrounds/promontory-park"
+        "https://portlandgeneral.com/about/parks-campgrounds/promontory-park",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -1036,7 +1038,9 @@
       },
       "sourcesRead": [
         "https://www.fs.usda.gov/r06/mthood/recreation/trillium-lake-day-use",
-        "https://www.fs.usda.gov/r06/mthood/alerts"
+        "https://www.fs.usda.gov/r06/mthood/alerts",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -1076,7 +1080,7 @@
       "state": "WA",
       "due": "A",
       "researchedAt": "2026-12-28",
-      "disposition": "changed",
+      "disposition": "unresolved",
       "changedFields": [
         "availability",
         "currentStatus",
@@ -1096,8 +1100,11 @@
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
       ],
       "sourcesFailed": [],
-      "effectiveActive": true,
-      "nextReviewAt": "2027-01-11"
+      "effectiveActive": false,
+      "nextReviewAt": "2027-01-02",
+      "checks": {
+        "access": "State Parks closed Millersylvania on December 21 because of a power outage and road closures. The notice is gone, but reopening of the day-use area and the road to the dock remains unconfirmed."
+      }
     },
     {
       "id": "high-rocks-park-gladstone",
@@ -1456,7 +1463,8 @@
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=126",
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
-        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://myodfw.com/articles/regulation-updates"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -1997,7 +2005,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://www.pacificorp.com/community/recreation/washington.html"
+        "https://www.pacificorp.com/community/recreation/washington.html",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -2025,7 +2035,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://www.pacificorp.com/community/recreation/washington.html"
+        "https://www.pacificorp.com/community/recreation/washington.html",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -2053,7 +2065,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://www.pacificorp.com/community/recreation/washington.html"
+        "https://www.pacificorp.com/community/recreation/washington.html",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -2074,7 +2088,9 @@
         "waterQuality dates",
         "availability",
         "currentStatus",
-        "accessNotes"
+        "accessNotes",
+        "walk",
+        "accessAudit"
       ],
       "activeAtBaseline": true,
       "liveOverrideRevision": 2,
@@ -2084,7 +2100,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://www.pacificorp.com/community/recreation/washington.html"
+        "https://www.pacificorp.com/community/recreation/washington.html",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -2110,7 +2128,9 @@
       },
       "sourcesRead": [
         "https://www.pacificorp.com/community/recreation/washington.html",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/yale-reservoir"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/yale-reservoir",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -2138,7 +2158,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://www.pacificorp.com/community/recreation/washington.html"
+        "https://www.pacificorp.com/community/recreation/washington.html",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -2168,7 +2190,9 @@
       "sourcesRead": [
         "https://www.pacificorp.com/community/recreation/washington.html",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -2194,7 +2218,9 @@
       },
       "sourcesRead": [
         "https://www.pacificorp.com/community/recreation/washington.html",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -2298,7 +2324,9 @@
       },
       "sourcesRead": [
         "https://www.pacificorp.com/community/recreation/washington.html",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -2515,7 +2543,9 @@
         "https://www.co.cowlitz.wa.us/2275/Coweeman-River-Park",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-        "https://www.co.cowlitz.wa.us/AlertCenter.aspx"
+        "https://www.co.cowlitz.wa.us/AlertCenter.aspx",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -2628,7 +2658,9 @@
       "sourcesRead": [
         "https://www.mytpu.org/community-environment-parks/parks-recreation/mayfield-lake-park/",
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/mayfield-lake",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -3002,7 +3034,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -3029,7 +3063,9 @@
       "sourcesRead": [
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://www.hillsboro-oregon.gov/our-city/departments/parks-recreation/parks-nature/rood-bridge-park",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -3452,7 +3488,9 @@
       },
       "sourcesRead": [
         "https://www.vernonia-or.gov/departments/parks/",
-        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -3477,7 +3515,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items(27)?$select=Title,COVID_x002d_19_x0020_Updates,Modified&$format=json"
+        "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items(27)?$select=Title,COVID_x002d_19_x0020_Updates,Modified&$format=json",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -3506,7 +3546,9 @@
       },
       "sourcesRead": [
         "https://horningshideout.squarespace.com/fishing",
-        "https://www.horningshideout.com/"
+        "https://www.horningshideout.com/",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -3560,7 +3602,9 @@
       },
       "sourcesRead": [
         "https://portlandgeneral.com/about/parks-campgrounds/promontory-park",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -3833,7 +3877,9 @@
         "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
         "https://myodfw.com/sites/default/files/2026-12/WWTGuide_PDFMap_Final_Compressed.pdf#page=13",
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://laurapiccard.com/blog/the-cedar-island-bridge-doesnt-follow-the-season-it-follows-the-river"
@@ -3869,7 +3915,9 @@
       "sourcesRead": [
         "https://www.i205corridor.org/updates",
         "https://westlinnoregon.gov/parksrec/west-bridge-park",
-        "https://myodfw.com/recreation-report/fishing-report/willamette-zone"
+        "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -4227,7 +4275,9 @@
       },
       "sourcesRead": [
         "https://www.hoodrivercounty.gov/kingsleycampground",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=504:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22"
@@ -4254,7 +4304,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://www.fs.usda.gov/r06/mthood/alerts"
+        "https://www.fs.usda.gov/r06/mthood/alerts",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=655:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22"
@@ -4281,7 +4333,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://www.fs.usda.gov/r06/mthood/alerts"
+        "https://www.fs.usda.gov/r06/mthood/alerts",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=655:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22"
@@ -4308,7 +4362,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -4492,7 +4548,9 @@
         "https://wdfw.wa.gov/places-to-go/water-access-sites/hicks-lake-396",
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/hicks-lake",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -4521,7 +4579,9 @@
       },
       "sourcesRead": [
         "https://wdfw.wa.gov/places-to-go/water-access-sites/ward-lake-694",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/ward-lake"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/ward-lake",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -4631,7 +4691,9 @@
         "https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=2901",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://myodfw.com/articles/regulation-updates",
-        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -4665,7 +4727,9 @@
       "sourcesRead": [
         "https://www.dfw.state.or.us/maps/wildlife_areas/SAUVIE%20ISLAND%20WILDLIFE%20AREA.pdf#page=2",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
-        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=47"
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=47",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -4696,7 +4760,9 @@
         "https://visitrockawaybeach.org/outdoor/",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://myodfw.com/articles/regulation-updates",
-        "https://www.rockawaybeachoregon.gov/362/Lake-Lytle-Recreation-Area-Project"
+        "https://www.rockawaybeachoregon.gov/362/Lake-Lytle-Recreation-Area-Project",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -4731,7 +4797,9 @@
         "https://www.nps.gov/lewi/planyourvisit/conditions.htm",
         "https://home.nps.gov/lewi/planyourvisit/fishing.htm",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -4758,7 +4826,9 @@
       "sourcesRead": [
         "https://www.fws.gov/locations/nestucca-bay-national-wildlife-refuge/fishing",
         "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.fws.gov/refuge/nestucca-bay/visit-us/trails"
@@ -4795,7 +4865,9 @@
         "https://www.oregon.gov/odf/recreation/guides/clatsop-state-forest-recreation-guide.pdf#page=1",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://www.oregon.gov/odf/recreation/pages/roadclosure.aspx",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -4822,7 +4894,9 @@
       "sourcesRead": [
         "https://clatsopcounty.gov/facilities/facility/details/Klootchy-Creek-Park-9",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -4850,7 +4924,9 @@
       "sourcesRead": [
         "https://www.cityofseaside.us/182/City-Parks",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -4877,7 +4953,9 @@
       "sourcesRead": [
         "https://www.fws.gov/locations/nestucca-bay-national-wildlife-refuge/fishing",
         "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.fws.gov/refuge/nestucca-bay/visit-us/trails"
@@ -4915,7 +4993,9 @@
         "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
         "https://myodfw.com/articles/regulation-updates",
         "https://www.rainesresort.net/rv-1",
-        "https://www.expedia.ca/Pacific-City-Hotels-Raines-Resort.h83060121.Hotel-Information"
+        "https://www.expedia.ca/Pacific-City-Hotels-Raines-Resort.h83060121.Hotel-Information",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.expedia.ca/Pacific-City-Hotels-Raines-Resort.h83060121.Hotel-Information"
@@ -4958,7 +5038,9 @@
         "https://myodfw.com/articles/regulation-updates",
         "https://tillamookcounty.gov/1500/Boat-Launches",
         "https://www.tillamookcounty.gov/sites/default/files/fileattachments/parks_department/page/8546/day_use_access_fees_qa.pdf#page=3",
-        "https://tillamookcounty.gov/AlertCenter.aspx"
+        "https://tillamookcounty.gov/AlertCenter.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.tillamookcounty.gov/parks/page/boat-launches",
@@ -5006,7 +5088,9 @@
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
         "https://www.fs.usda.gov/r06/mthood/recreation/cove-day-use-timothy-lake",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5033,7 +5117,9 @@
       "sourcesRead": [
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5064,7 +5150,9 @@
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
-        "https://assets.ctfassets.net/416ywc1laqmd/32D1DIg0CbyV9JbOH1bZ8a/13a57961644b2574a2ac1502d8fa330e/Park_Rates_2026_-_v1.pdf#page=2"
+        "https://assets.ctfassets.net/416ywc1laqmd/32D1DIg0CbyV9JbOH1bZ8a/13a57961644b2574a2ac1502d8fa330e/Park_Rates_2026_-_v1.pdf#page=2",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5090,7 +5178,9 @@
       },
       "sourcesRead": [
         "https://www.dfw.state.or.us/resources/fishing/docs/Lake%20Fishing%20Guide%20Tillamook%20County.pdf#page=3",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5121,7 +5211,9 @@
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://www.tillamookcounty.gov/1739/Annual-Day-Use-Access-Parking-Pass",
         "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -5176,7 +5268,9 @@
       "sourcesRead": [
         "https://nrimp.dfw.state.or.us/RE/pdf/1691.pdf#page=3",
         "https://www.dfw.state.or.us/resources/fishing/docs/Lake%20Fishing%20Guide%20Tillamook%20County.pdf#page=1",
-        "https://capemeares.org/wp-content/uploads/2023/08/Cape-Meares-Community-Plan-August-2023Final.pdf#page=6"
+        "https://capemeares.org/wp-content/uploads/2023/08/Cape-Meares-Community-Plan-August-2023Final.pdf#page=6",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5208,7 +5302,9 @@
         "https://portlandgeneral.com/5-activities-at-5-parks",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://myodfw.com/articles/fishing-opportunities-youth-and-disabled-anglers",
-        "https://assets.ctfassets.net/416ywc1laqmd/4ZghLXyYMrNZb7HatrErg9/1958d83c8594fe51dffa744a35042723/11284_2024_Parks_Maps_Updates_PRB_Web_Promontory_Park_Campground.pdf"
+        "https://assets.ctfassets.net/416ywc1laqmd/4ZghLXyYMrNZb7HatrErg9/1958d83c8594fe51dffa744a35042723/11284_2024_Parks_Maps_Updates_PRB_Web_Promontory_Park_Campground.pdf",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5242,7 +5338,8 @@
         "https://www.blm.gov/sites/blm.gov/files/documents/files/nwo_fishermensbend_brochure.pdf#page=2",
         "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
         "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf#page=49",
-        "https://dirtywaterwatch.org/event/or-oha-hab-advisories~3A131-20260702T0000/"
+        "https://dirtywaterwatch.org/event/or-oha-hab-advisories~3A131-20260702T0000/",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5272,7 +5369,9 @@
       "sourcesRead": [
         "https://www.portland.gov/parks/cathedral-park",
         "https://www.portland.gov/parks/parking-guide",
-        "https://www.portland.gov/documents/pprparkareamapcathedralparkpdf/download"
+        "https://www.portland.gov/documents/pprparkareamapcathedralparkpdf/download",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5304,7 +5403,9 @@
       "sourcesRead": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
         "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://usace.contentdm.oclc.org/digital/api/collection/p16021coll11/id/425/download#page=9"
@@ -5340,7 +5441,9 @@
       "sourcesRead": [
         "https://www.estuarypartnership.org/locations/launch-point/john-day-boat-ramp",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://www.clatsopcounty.gov/media/3951#page=112"
+        "https://www.clatsopcounty.gov/media/3951#page=112",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.clatsopcounty.gov/media/11356#page=5",
@@ -5383,7 +5486,9 @@
         "https://myodfw.com/articles/easy-angling-northwest-zone",
         "https://waterqualitydata.us/provider/STORET/OREGONDEQ/OREGONDEQ-18802-ORDEQ/",
         "https://myodfw.com/articles/regulation-updates",
-        "https://www.clatsopcounty.gov/media/4686#page=83"
+        "https://www.clatsopcounty.gov/media/4686#page=83",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.clatsopcounty.gov/media/11356#page=30"
@@ -5425,7 +5530,9 @@
         "https://myodfw.com/articles/regulation-updates",
         "https://tillamookcounty.gov/1496/Day-Use-Areas",
         "https://tillamookcounty.gov/AlertCenter.aspx",
-        "https://www.tillamookcounty.gov/sites/default/files/fileattachments/community_development/page/8601/parking_management_plan_2019-10-30.pdf#page=11"
+        "https://www.tillamookcounty.gov/sites/default/files/fileattachments/community_development/page/8601/parking_management_plan_2019-10-30.pdf#page=11",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.tillamookcounty.gov/parks/page/day-use-areas",
@@ -5587,7 +5694,12 @@
         "https://www.portland.gov/sites/default/files/2021/columbia-slough-paddlers-guide.pdf#page=2",
         "https://www.portland.gov/parks/fishing-portland-parks",
         "https://content.govdelivery.com/accounts/ORDHS/bulletins/33a92a4",
-        "https://www.portland.gov/parks/documents/willamette-river-recreation-strategy-2012/download#page=12"
+        "https://www.portland.gov/parks/documents/willamette-river-recreation-strategy-2012/download#page=12",
+        "https://www.portland.gov/parks/kelley-point-park",
+        "https://www.portland.gov/parks/documents/kelley-point-park-new-trail-map-0/download",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.7637%2C45.6394%2C-122.7621%2C45.6410&bboxSR=4326&imageSR=4326&size=1000%2C1000&format=jpg&f=image",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -5616,7 +5728,9 @@
         "https://lebanonoregon.gov/m/NewsFlash/Home/Detail/146",
         "https://www.dfw.state.or.us/news/2012/June/062612.asp",
         "https://buildlebanontrails.com/youre-invited-to-the-three-bridges-ribbon-cutting/",
-        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.coots.org/cootswateraccess/doku.php?id=cheadle_lake"
@@ -5656,7 +5770,9 @@
         "https://nape.bentoncountyor.gov/directory/hyak-park/",
         "https://willamettewatertrail.org/map/hyak-park/",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5688,7 +5804,9 @@
         "https://www.oregon.gov/odf/recreation/documents/map-trail-closure-wilson-river.pdf#page=1",
         "https://www.oregonhikers.org/field_guide/Footbridge_Trailhead",
         "https://myodfw.com/articles/easy-angling-northwest-zone",
-        "https://www.huntfishreload.com/article/wilson-river-november-steelhead-tillamook-county-s-premier-winter-run-bank-fishing-guide/"
+        "https://www.huntfishreload.com/article/wilson-river-november-steelhead-tillamook-county-s-premier-winter-run-bank-fishing-guide/",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5720,7 +5838,9 @@
         "https://www.oregon.gov/odf/recreation/guides/gnat-creek-trail-guide.pdf#page=1",
         "https://apps.oregon.gov/application/PDFDownload/ODF/Clatsop/gnatcreekcampground.pdf#page=1",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -5749,7 +5869,9 @@
         "https://www.oregon.gov/odf/recreation/guides/gnat-creek-trail-guide.pdf#page=1",
         "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5781,7 +5903,9 @@
         "https://myodfw.com/cedar-creek-hatchery-visitors-center",
         "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5812,7 +5936,9 @@
         "https://westwind.org/10684-2/",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
         "https://myodfw.com/articles/regulation-updates",
-        "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=289348"
+        "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=289348",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.co.lincoln.or.us/1070/Knight-Park",
@@ -5852,7 +5978,9 @@
       "sourcesRead": [
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://www.tbnep.org/wp-content/uploads/2023/05/water-guide-book-nestucca-and-sandlake.pdf#page=13",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -5884,7 +6012,9 @@
         "https://myodfw.com/articles/regulation-updates",
         "https://tillamookcoast.com/wp-content/uploads/2021/01/Final-TM1_Inventory_2018-03-15.pdf#page=15",
         "https://tillamookcounty.gov/1500/Boat-Launches",
-        "https://tillamookcounty.gov/AlertCenter.aspx"
+        "https://tillamookcounty.gov/AlertCenter.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.tillamookcounty.gov/parks/page/boat-launches"
@@ -5933,7 +6063,9 @@
         "https://tillamookcounty.gov/1496/Day-Use-Areas",
         "https://tillamookcounty.gov/m/faq",
         "https://tillamookcounty.gov/AlertCenter.aspx",
-        "https://www.tillamookcounty.gov/1502/Woods-County-Campground"
+        "https://www.tillamookcounty.gov/1502/Woods-County-Campground",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.tillamookcounty.gov/parks/page/day-use-areas",
@@ -5985,7 +6117,9 @@
         "https://www.dfw.state.or.us/news/2013/may/052313.asp",
         "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=NEDONNA%20PD&field_zone_value=3",
         "https://visitrockawaybeach.org/beach-access/",
-        "https://visitrockawaybeach.org/outdoor/"
+        "https://visitrockawaybeach.org/outdoor/",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -6016,7 +6150,9 @@
         "https://www.rockawaybeachoregon.gov/362/Lake-Lytle-Recreation-Area-Project",
         "https://visitrockawaybeach.org/outdoor/",
         "https://maps.campendium.com/us/rockaway-beach-or/nature/lake-lytle",
-        "https://www.rockawaybeachoregon.gov/361/Lake-Lytle-Water-Access-Improvements"
+        "https://www.rockawaybeachoregon.gov/361/Lake-Lytle-Water-Access-Improvements",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -6049,7 +6185,9 @@
         "https://tillamookcounty.gov/1500/Boat-Launches",
         "https://tillamookcounty.gov/AlertCenter.aspx",
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-        "https://www.tillamookcounty.gov/1352/851-22-000124-plng"
+        "https://www.tillamookcounty.gov/1352/851-22-000124-plng",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.tillamookcounty.gov/parks/page/boat-launches",
@@ -6105,7 +6243,9 @@
         "https://myodfw.com/articles/easy-angling-northwest-zone",
         "https://www.tbnep.org/wp-content/uploads/2024/05/b_white-paper.pdf#page=53",
         "https://www.bestfishinginamerica.com/OR-trask-river-chinook-salmon-fishing.html",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://waterdata.usgs.gov/monitoring-location/USGS-452733123514300/"
@@ -6141,7 +6281,9 @@
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
         "https://myodfw.com/articles/regulation-updates",
         "https://tillamookcounty.gov/1496/Day-Use-Areas",
-        "https://tillamookcounty.gov/AlertCenter.aspx"
+        "https://tillamookcounty.gov/AlertCenter.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.tillamookcounty.gov/parks/page/day-use-areas"
@@ -6192,7 +6334,9 @@
         "https://www.visitcorvallis.com/articles/3-splash-worthy-spots-to-take-your-dog-swimming-in-corvallis",
         "https://myodfw.com/sites/default/files/2026-12/WWTGuide_PDFMap_Final_Compressed.pdf#page=33",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://www.coots.org/cootswateraccess/doku.php?id=michael_landing"
@@ -6231,7 +6375,9 @@
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://www.oregonfishingforum.com/threads/mayer-state-park-bass-fishing.34135/",
         "https://www.americasstateparks.org/state-park/mayer/",
-        "https://www.travelpacificnw.com/accessible-travel-blog/columbia-gorge-or-i-84"
+        "https://www.travelpacificnw.com/accessible-travel-blog/columbia-gorge-or-i-84",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -6267,7 +6413,9 @@
         "https://www.americasstateparks.org/state-park/mayer/",
         "https://www.oregon.gov/oprd/CAC/Documents/2023-06-8c.pdf#page=3",
         "https://repository.library.noaa.gov/view/noaa/33408/noaa_33408_DS1.pdf#page=10",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -6285,7 +6433,8 @@
       "researchedAt": "2026-12-28",
       "disposition": "unresolved",
       "changedFields": [
-        "waterQuality dates"
+        "waterQuality dates",
+        "waterQuality.summary"
       ],
       "activeAtBaseline": false,
       "liveOverrideRevision": 0,
@@ -6300,7 +6449,10 @@
         "https://dfw.state.or.us/news/2024/05_May/050124c.asp",
         "https://nowaoutdoors.com/2020/01/29/spring-trout-fishing-explore-the-dalles/",
         "https://myodfw.com/fishing/species/trout/stocking-schedule?field_zone_value=1&page=0",
-        "https://www.oregonfishreports.com/lakes/1427/bikini-pond.php"
+        "https://www.oregonfishreports.com/lakes/1427/bikini-pond.php",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/Pages/Mid-Columbia.aspx",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -6331,7 +6483,9 @@
         "https://wdfw.wa.gov/newsroom/news-release/anglers-asked-respect-construction-boundaries-naselle-hatchery",
         "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -6359,7 +6513,9 @@
         "waterQuality": "2026-12-16"
       },
       "sourcesRead": [
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/willapa-bay-tributaries-reopen-gamefish-and-mark-selective-salmon-fisheries-2026-12",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -6388,7 +6544,9 @@
       },
       "sourcesRead": [
         "https://www.columbialandtrust.org/visit-kandoll-farm/",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://www.nwtoxicalgae.org/",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories"
       ],
       "sourcesFailed": [],
       "effectiveActive": false,
@@ -6420,7 +6578,9 @@
         "https://willamettewatertrail.org/map/willamette-park/",
         "https://myodfw.com/sites/default/files/2026-12/WWTGuide_PDFMap_Final_Compressed.pdf#page=33",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [],
       "effectiveActive": true,
@@ -6447,7 +6607,9 @@
       "sourcesRead": [
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://myodfw.com/articles/regulation-updates",
-        "https://www.youtube.com/watch?v=Jz35Q81z_9w"
+        "https://www.youtube.com/watch?v=Jz35Q81z_9w",
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx"
       ],
       "sourcesFailed": [
         "https://parks-marioncounty.hub.arcgis.com/"

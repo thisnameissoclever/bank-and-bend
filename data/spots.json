@@ -23322,15 +23322,15 @@
     },
     "accessNotes": "From the day-use parking row, walk south on the path beside the hand launch to the fishing dock, about 300 feet. Give people launching small boats room. Winter day-use hours are 8 a.m. to dusk. A Discover Pass is required.",
     "currentStatus": {
-      "label": "Open",
-      "summary": "Millersylvania State Park no longer lists the December 21 closure. Winter hours are 8 a.m. to dusk, and a Discover Pass is required. Fish from the public dock.",
+      "label": "Access needs confirmation",
+      "summary": "State Parks closed Millersylvania on December 21 because of a power outage and road closures. The notice is gone, but reopening of the day-use area and the road to the dock remains unconfirmed.",
       "checkedAt": "2026-12-28"
     },
     "availability": {
-      "active": true,
-      "reason": "Millersylvania State Park no longer lists the December 21 closure. Winter hours are 8 a.m. to dusk, and a Discover Pass is required. Fish from the public dock.",
+      "active": false,
+      "reason": "State Parks closed Millersylvania on December 21 because of a power outage and road closures. The notice is gone, but reopening of the day-use area and the road to the dock remains unconfirmed.",
       "checkedAt": "2026-12-28",
-      "nextReviewAt": "2027-01-11",
+      "nextReviewAt": "2027-01-02",
       "sourceUrls": [
         "https://parks.wa.gov/find-parks/state-parks/millersylvania-state-park",
         "https://parks.wa.gov/about/news-announcements/alerts",
@@ -23341,7 +23341,8 @@
     "seasonNotes": "The lake is open to fishing year-round when the park is open. Trout planted in April make spring and early summer best. The state added 550 larger trout on November 10, 2026. State records since 2025 show no trout plant here from December through March, so those months depend on fish left from fall. Perch add summer fishing.",
     "crowdNotes": "Swimmers and families fill the beaches in summer. Fall and winter weekdays should be quieter, judging from the park layout and season.",
     "unknowns": [
-      "Recent catch rates from the dock are unknown."
+      "Recent catch rates from the dock are unknown.",
+      "Has the road to the day-use lot reopened?"
     ],
     "researchLog": [
       "2026-10-24: Added the county’s current water-recreation table and distinguished a September 2021 Deep Lake warning from present advisory status.",
@@ -23371,7 +23372,7 @@
       "2026-12-23: The park page and the State Parks alerts page both still list Millersylvania as completely closed, with the same December 21 notice. State fish plant records show nothing after the November 10 delivery. No algae advisory or emergency rule names Deep Lake in Thurston County. The October and December access reviews still stand.",
       "2026-12-23: The December 21 readings covered the park page, state park alerts, the WDFW emergency rules search, statewide fish-consumption guidance, and WDFW fish plant records. The earlier targeted emergency searches did not retrieve the full list.",
       "2026-12-24 stocking review. Checked WDFW release records and the 2026 plan.",
-      "2026-12-28: The December 21 closure notice is gone from the park page and the State Parks alerts page. The listing is available again. State Parks posted no separate reopening announcement. The October and December access reviews still stand."
+      "2026-12-28: The park page and state alert list no longer show the December 21 closure. The same winter hours appeared during the closure. The listing remains unavailable until day use and road access can be confirmed."
     ],
     "overallReason": "Stocked trout, calm water, a fishing dock, and several bank openings make this a strong fit. Vegetation limits how much of the shore can be used.",
     "sources": [
@@ -51797,12 +51798,12 @@
         3,
         7
       ],
-      "description": "From Yale Park parking, walk south on the park lawn and established shore path to the beach south of the ramp. Keep clear of the active launch. Winter park hours are 7 am to 6 pm."
+      "description": "From Yale Park parking, walk south on the park lawn and established shore path to the beach south of the ramp. Keep clear of the launch area. Winter park hours are 7 am to 6 pm."
     },
-    "accessNotes": "The public day-use lawn and beach lead to dry park shore south of the launch. From Yale Park parking, walk south on the park lawn and established shore path to the beach south of the ramp. Keep clear of the active launch. Winter park hours are 7 am to 6 pm. PacifiCorp projected that the boat ramp would reopen December 26.",
+    "accessNotes": "The public day-use lawn and beach lead to dry park shore south of the launch. From Yale Park parking, walk south on the park lawn and established shore path to the beach south of the ramp. Keep clear of the launch area. Winter park hours are 7 am to 6 pm. Ramp operation remains unconfirmed.",
     "currentStatus": {
       "label": "open",
-      "summary": "Yale Park day use is open 7 a.m. to 6 p.m. in winter. Reach the south shore through the public lawn. PacifiCorp projected that the boat ramp would reopen December 26.",
+      "summary": "Yale Park is open for day use from 7 a.m. to 6 p.m. in winter. Walk across the lawn to the south bank. PacifiCorp projected a December 26 ramp reopening. Ramp operation remains unconfirmed.",
       "checkedAt": "2026-12-28"
     },
     "retentionNotes": "Year-round game fish under statewide limits and landlocked salmon rules for salmon. Release bull trout and Dolly Varden. Use the current statewide landlocked-salmon and trout limits; old online references to a separate 16-kokanee limit are outdated.",
@@ -51866,7 +51867,7 @@
     },
     "availability": {
       "active": true,
-      "reason": "PacifiCorp lists Yale Park open for day use. It projected that the boat ramp would reopen December 26. Expect launch traffic, and fish the shore south of the ramp.",
+      "reason": "Yale Park is open for day use from 7 a.m. to 6 p.m. in winter. Walk across the lawn to the south bank. PacifiCorp projected a December 26 ramp reopening. Ramp operation remains unconfirmed.",
       "checkedAt": "2026-12-28",
       "nextReviewAt": "2027-01-11",
       "sourceUrls": [
@@ -51903,7 +51904,7 @@
       ],
       "findings": [
         "The public day-use lawn and beach lead to dry park shore south of the launch.",
-        "From Yale Park parking, walk south on the park lawn and established shore path to the beach south of the ramp. Keep clear of the active launch. Winter park hours are 7 am to 6 pm."
+        "From Yale Park parking, walk south on the park lawn and established shore path to the beach south of the ramp. Keep clear of the launch area. Winter park hours are 7 am to 6 pm."
       ],
       "coordinateMethod": "Returned ArcGIS export extent in EPSG:4326, visual pixel selection, rounded to five decimal places; retained supported original points and explicit manager coordinates where noted."
     },
@@ -212217,6 +212218,14 @@
         "title": "Oregon Health Authority fish consumption advisories",
         "kind": "public health",
         "supports": "The fish advice described for this water was unchanged on December 28, 2026."
+      },
+      {
+        "id": "middle-columbia-advice-20261228",
+        "title": "Oregon Health Authority Middle Columbia fish advisory",
+        "checkedAt": "2026-12-28",
+        "kind": "public health",
+        "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/FISHCONSUMPTION/Pages/Mid-Columbia.aspx",
+        "supports": "The weekly resident-fish limit applies to the nearby Columbia River between Ruckel Creek and McNary Dam."
       }
     ],
     "parking": null,
@@ -212323,7 +212332,7 @@
       "The 2024 aerial separates this small west-side pond from Salisbury Slough and the Columbia River. A closer frame shows a track near a narrow western shore opening.",
       "2026-12-16: Populated missing waterQuality record from live OR state and county bloom and fish-consumption advisory checks.",
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
-      "2026-12-28: State algae and fish advice for this water is unchanged."
+      "2026-12-28: State algae and fish advice for this water is unchanged. Corrected the adjacent river advisory to give the weekly limit and the restriction on eating other fish that week."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -212515,7 +212524,7 @@
     "waterQuality": {
       "category": "combined",
       "status": "caution",
-      "summary": "OHA's live cyanobacteria dataset lists no active bloom advisory for Bikini Pond. Oregon statewide bass mercury limits apply if keeping bass, and the adjacent Middle Columbia River carries a separate OHA resident-fish mercury advisory (four meals per month).",
+      "summary": "Oregon Health Authority lists no active bloom advisory for Bikini Pond. Statewide mercury limits apply to bass here. On the nearby Middle Columbia River, limit resident fish to one meal per week and eat no other fish that week.",
       "limitation": "OHA lists no routine cyanobacteria or fish-tissue sampling for Bikini Pond. Stocked trout are outside Oregon's bass mercury advisory.",
       "checkedAt": "2026-12-28",
       "nextReviewAt": "2027-01-11",
@@ -212524,7 +212533,8 @@
         "oha-habs-arcgis-20261216",
         "oha-fish-advisories-20261216",
         "algae-recheck-20261228",
-        "fish-advice-recheck-20261228"
+        "fish-advice-recheck-20261228",
+        "middle-columbia-advice-20261228"
       ],
       "sourceUpdatedAt": "2026-12-16"
     }

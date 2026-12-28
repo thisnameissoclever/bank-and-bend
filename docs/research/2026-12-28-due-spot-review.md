@@ -1,10 +1,10 @@
 # Due spot review, December 28, 2026
 
-This review covers the 208 spots with an availability, water-quality, or status check due by December 30. Two spots are available again, and one gets a scheduled closure from January 1. The [ledger](../../data/research-refresh-2026-12-28.json) lists each spot, its earlier dates, the pages read, and the open questions.
+This review covers the 208 spots with an availability, water-quality, or status check due by December 30. Kelley Point is available again. Bank & Bend will mark Rooster Rock lagoon unavailable on January 1. The [ledger](../../data/research-refresh-2026-12-28.json) lists each spot, its earlier dates, the pages read, and the open questions.
 
 | Spot | Result | Next review |
 | --- | --- | --- |
-| Deep Lake, Millersylvania State Park | Available. The park closure notice is gone. | January 11 |
+| Deep Lake, Millersylvania State Park | Unavailable pending confirmation that the road and day-use area have reopened. | January 2 |
 | Columbia Slough, Kelley Point Park canoe access | Available. The trail project is finished. | January 11 |
 | Rooster Rock lagoon | Bank & Bend will mark the lagoon unavailable from January 1 through April 30 unless ODFW confirms fishing is allowed there. | January 11 |
 
@@ -22,7 +22,7 @@ The water-level check was not run. [ADR 0012](../adr/0012-no-automated-high-wate
 
 **Independence Riverview Park.** This listing was reviewed on December 27 and keeps its January 1 review date. The [city trail page](https://www.ci.independence.or.us/willamette-river-trail/) posts neither a closure nor a reopening of the Willamette River Trail. The [closure page](https://www.ci.independence.or.us/closure-faq/) still gives December 31 as the end of the park grant.
 
-**Yale Park.** [PacifiCorp](https://www.pacificorp.com/community/recreation/washington.html) projected that the boat ramp would reopen December 26. The status and access notes no longer call it closed.
+**Yale Park.** [PacifiCorp](https://www.pacificorp.com/community/recreation/washington.html) projected that the boat ramp would reopen December 26. The south bank is open for day use. Ramp operation remains unconfirmed.
 
 **Hamilton Island.** Both listings now say that hatchery steelhead may be kept from January 1 through March 31.
 
@@ -32,7 +32,7 @@ The water-level check was not run. [ADR 0012](../adr/0012-no-automated-high-wate
 
 ## Still unavailable
 
-The ledger lists 52 spots with an open access question. Most need a confirmed parking space, a public route, or a place to cast away from a boat launch. Another 26 are closed for the season or by the land manager, are cut off by snow, or depend on a seasonal bridge or road.
+The ledger lists 53 spots with an open access question. Most need a confirmed parking space, a public route, or a place to cast away from a boat launch. Another 26 are closed for the season or by the land manager, are cut off by snow, or depend on a seasonal bridge or road.
 
 ## Requests that failed
 
