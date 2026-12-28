@@ -169,7 +169,7 @@ These signals are insufficient alone: an expired notice, a favorable seasonal sc
 Candidates are all active spots. Start with those whose `nextReviewAt` is due, facilities with seasonal schedules, reaches under emergency rules, and sites with construction or closure notices.
 
 1. Check the manager's notices and alerts, the state's emergency rules, and the facility's seasonal schedule.
-2. When the sources report nothing new and nothing casts doubt on the route, the spot is verified unchanged: save its new dates as the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) describe and move on. Otherwise decide what the new fact blocks: legal parking, the route, the usable bank, or all fishing at the bank. If it blocks none of these, record it where it belongs and leave availability alone.
+2. If the sources report nothing new and the route remains supported, save new dates under the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) and move on. Otherwise identify the effect on legal parking, the route, the usable bank, or permission to fish there. For [water levels](adr/0012-no-automated-high-water-gate.md), require a confirmed obstacle at that access. For [deep snow](adr/0027-deep-snow-and-access.md), credible local estimates can justify deactivation when they indicate access is likely impractical. Explain the uncertainty. For other conditions, keep the spot active unless the evidence establishes an obstacle or restriction.
 3. Choose the mechanism from the [table above](#active-inactive-and-temporarily-closed).
 4. Write the reason in plain sentences. Name the affected access and the obstacle, give the dates, and cite the sources.
 5. Set `nextReviewAt` to when the obstacle could plausibly change.
