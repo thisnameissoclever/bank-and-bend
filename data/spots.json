@@ -145825,7 +145825,7 @@
     "accessNotes": "The campground closure is separate from day use. A county forest-trails parking permit is required. Reservoir level controls exposed bank width. County forest parking permits cost $10 daily or $45 annually. The Marine Board lists day use and the launch open. The campground is closed for winter.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "Deep snow covers the approach road and the shore. A snow station about 2 miles away measured 12 inches on December 20, and more fell the next day. The national snow model shows about 23 inches at the reservoir. Check again after the snow melts in spring.",
+      "summary": "Deep snow likely makes the approach to the bank impractical. On December 22, the National Weather Service estimated about 23 inches at the shore. The Greenpoint station, about 2 miles away, measured 12 inches on December 20. Snow depth on the approach road is unknown.",
       "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Oregon license required. Central Zone lake limit is five trout daily, minimum eight inches, only one over 20 inches. Ordinary bait and lures are allowed.",
@@ -145903,10 +145903,11 @@
     },
     "availability": {
       "active": false,
-      "reason": "Deep snow covers the approach road and the shore. A snow station about 2 miles away measured 12 inches on December 20, and more fell the next day. The national snow model shows about 23 inches at the reservoir. Check again after the snow melts in spring.",
+      "reason": "Deep snow likely makes the approach to the bank impractical. On December 22, the National Weather Service estimated about 23 inches at the shore. The Greenpoint station, about 2 miles away, measured 12 inches on December 20. Snow depth on the approach road is unknown.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2027-04-15",
       "sourceUrls": [
+        "https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer",
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=504:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22",
         "https://www.hoodrivercounty.gov/kingsleycampground",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
@@ -146384,7 +146385,7 @@
     "accessNotes": "Park at Frog Lake Sno-Park and walk the forest roads to the lake. Avoid the Highway 26 shoulder. Allow 25 to 35 minutes each way on clear ground. Snow usually covers the route from December into April. A Sno-Park permit is required from November 1 through April 30.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "Deep snow covers the walk and the shore. A snow station a few miles away measured 34 inches on December 21, up from 2 inches on December 18, and more snow is forecast. The Sno-Park is open with a permit. Check again after the snow melts in spring.",
+      "summary": "Deep snow likely makes the walk from the Sno-Park to the west bank impractical. The Clear Lake station, about 3 miles away, measured 34 inches on December 21. Snow depth on the forest roads and at the shore is unknown. The Sno-Park is open with a permit.",
       "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Oregon license required. Central Zone lake limit is five trout daily, minimum eight inches, only one over 20 inches. Ordinary bait and lures are allowed.",
@@ -146464,7 +146465,7 @@
     },
     "availability": {
       "active": false,
-      "reason": "Deep snow covers the walk and the shore. A snow station a few miles away measured 34 inches on December 21, up from 2 inches on December 18, and more snow is forecast. The Sno-Park is open with a permit. Check again after the snow melts in spring.",
+      "reason": "Deep snow likely makes the walk from the Sno-Park to the west bank impractical. The Clear Lake station, about 3 miles away, measured 34 inches on December 21. Snow depth on the forest roads and at the shore is unknown. The Sno-Park is open with a permit.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2027-04-15",
       "sourceUrls": [
@@ -146480,7 +146481,7 @@
     "accessAudit": {
       "status": "supported",
       "checkedAt": "2026-12-22",
-      "summary": "Deep snow covers the forest roads and the shore. On clear ground, the roads reach an open bank on the west side of the lake.",
+      "summary": "The forest roads from the Sno-Park lead to the west bank. A nearby snow reading suggests the walk is likely impractical.",
       "parkingVerified": true,
       "fishingVerified": true,
       "routeVerified": true,
@@ -146902,7 +146903,7 @@
     "accessNotes": "The hike gains about 460 feet. Snow or ice can obscure the trail in late fall. The old highway-shoulder trailhead is not the parking used here. A valid Sno-Park permit is required from November 1 through April 30 at the current Mirror Lake trailhead. Oregon honors Idaho and California permits. Check winter footing along the hike.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "Deep snow covers the trail and the shore. A snow station about 4 miles away measured 43 inches on December 21, up from 9 inches on December 18. Check again after the snow melts in spring.",
+      "summary": "Deep snow likely makes the hike to the north shore impractical. On December 22, the National Weather Service estimated about 41 inches at the shore. The Mud Ridge station, about 4 miles away, measured 43 inches on December 21. Snow depth along the trail is unknown.",
       "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Oregon license required. Lake trout limit is five daily, minimum eight inches, only one over 20 inches. Bait and ordinary lures are allowed.",
@@ -146980,10 +146981,11 @@
     },
     "availability": {
       "active": false,
-      "reason": "Deep snow covers the trail and the shore. A snow station about 4 miles away measured 43 inches on December 21, up from 9 inches on December 18. Check again after the snow melts in spring.",
+      "reason": "Deep snow likely makes the hike to the north shore impractical. On December 22, the National Weather Service estimated about 41 inches at the shore. The Mud Ridge station, about 4 miles away, measured 43 inches on December 21. Snow depth along the trail is unknown.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2027-04-15",
       "sourceUrls": [
+        "https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer",
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=655:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22",
         "https://www.fs.usda.gov/r06/mthood/alerts"
       ]
@@ -147370,7 +147372,7 @@
     "accessNotes": "Park at Frog Lake Sno-Park. Follow the Pacific Crest Trail north to the signed Twin Lakes Trail connection, then take the shore loop. Allow extra time for snow and ice. From November 1 through April 30, display a valid Oregon, Idaho, or California Sno-Park permit in the windshield.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "Deep snow covers the trail and the shore. A snow station about 3 miles away measured 43 inches on December 21, up from 9 inches on December 18. Check again after the snow melts in spring.",
+      "summary": "Deep snow likely makes the hike to the lake impractical. On December 22, the National Weather Service estimated about 39 inches at the shore. The Mud Ridge station, about 3 miles away, measured 43 inches on December 21. Snow depth along the trail is unknown.",
       "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Oregon license required. Central Zone lake limit is five trout daily, minimum eight inches, only one over 20 inches. Ordinary bait and lures are allowed.",
@@ -147448,10 +147450,11 @@
     },
     "availability": {
       "active": false,
-      "reason": "Deep snow covers the trail and the shore. A snow station about 3 miles away measured 43 inches on December 21, up from 9 inches on December 18. Check again after the snow melts in spring.",
+      "reason": "Deep snow likely makes the hike to the lake impractical. On December 22, the National Weather Service estimated about 39 inches at the shore. The Mud Ridge station, about 3 miles away, measured 43 inches on December 21. Snow depth along the trail is unknown.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2027-04-15",
       "sourceUrls": [
+        "https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer",
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=655:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22",
         "https://www.fs.usda.gov/r06/mthood/alerts"
       ]
@@ -199684,7 +199687,7 @@
     "accessNotes": "Start the Lakes Trail at the boat launch and follow the northwest shore for about 2.5 miles to a small gravel point. Stay on the trail and use only the signed paths to the water. A closer access point is about 1 mile from the launch. A recreation pass or day-use fee is required. Fishing is prohibited from the dock, boardwalk, and boat launch, according to an older visitor report.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "Deep snow covers the Lakes Trail and the shore. A snow station about 4 miles away measured 39 inches on December 21, up from 6 inches on December 18. Check again after the snow melts in spring.",
+      "summary": "Deep snow likely makes the 2.5-mile walk along the Lakes Trail impractical. On December 22, the National Weather Service estimated about 24 inches at the shore. The Spirit Lake station, about 4 miles away, measured 39 inches on December 21. Snow depth along the trail is unknown. Check posted signs for designated fishing areas.",
       "checkedAt": "2026-12-22"
     },
     "retentionNotes": "Selective gear rules apply. The trout limit is one fish at least 18 inches. The lake’s inlet and outlet streams are closed. Use artificial flies or lures with barbless single hooks. Bait is prohibited.",
@@ -199712,10 +199715,11 @@
     "seasonalCheckedAt": "2026-12-14",
     "availability": {
       "active": false,
-      "reason": "Deep snow covers the Lakes Trail and the shore. A snow station about 4 miles away measured 39 inches on December 21, up from 6 inches on December 18. Check again after the snow melts in spring.",
+      "reason": "Deep snow likely makes the 2.5-mile walk along the Lakes Trail impractical. On December 22, the National Weather Service estimated about 24 inches at the shore. The Spirit Lake station, about 4 miles away, measured 39 inches on December 21. Snow depth along the trail is unknown. Check posted signs for designated fishing areas.",
       "checkedAt": "2026-12-22",
       "nextReviewAt": "2027-05-15",
       "sourceUrls": [
+        "https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer",
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=777:WA:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22",
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/coldwater-lake",
         "https://www.fs.usda.gov/r06/giffordpinchot/recreation/site-coldwater-lake-picnic-and-boating-area",

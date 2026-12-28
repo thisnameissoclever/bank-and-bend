@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-12-27",
   "baseGlobalRevision": 603,
-  "scope": "Bank access checked on December 27 after water-level availability decisions. The filename uses the next free proposal date.",
+  "scope": "Water-level decisions checked December 27 and four explanations of snow conditions revised December 28 using the December 22 evidence. The snow revisions preserve availability and review dates.",
   "records": [
     {
       "spotId": "abernathy-creek-walk-in-bank",
@@ -897,6 +897,70 @@
         "sourceUrls": [
           "https://www.ci.carlton.or.us/parksrec",
           "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        ]
+      }
+    },
+    {
+      "spotId": "kingsley-reservoir-day-bank",
+      "expectedRevision": 3,
+      "availability": {
+        "active": false,
+        "reason": "Deep snow likely makes the approach to the bank impractical. On December 22, the National Weather Service estimated about 23 inches at the shore. The Greenpoint station, about 2 miles away, measured 12 inches on December 20. Snow depth on the approach road is unknown.",
+        "checkedAt": "2026-12-22",
+        "nextReviewAt": "2027-04-15",
+        "sourceUrls": [
+          "https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer",
+          "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=504:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22",
+          "https://www.hoodrivercounty.gov/kingsleycampground",
+          "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        ]
+      }
+    },
+    {
+      "spotId": "frog-lake-west-bank",
+      "expectedRevision": 3,
+      "availability": {
+        "active": false,
+        "reason": "Deep snow likely makes the walk from the Sno-Park to the west bank impractical. The Clear Lake station, about 3 miles away, measured 34 inches on December 21. Snow depth on the forest roads and at the shore is unknown. The Sno-Park is open with a permit.",
+        "checkedAt": "2026-12-22",
+        "nextReviewAt": "2027-04-15",
+        "sourceUrls": [
+          "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=401:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-12&endDate=2026-12-22",
+          "https://myodfw.com/recreation-report/fishing-report/central-zone",
+          "https://www.fs.usda.gov/r06/mthood/alerts",
+          "https://tripcheck.com/Pages/Sno-Parks-Permits",
+          "https://www.roaminglog.com/snowshoes/froglake.php",
+          "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
+        ]
+      }
+    },
+    {
+      "spotId": "mirror-lake-loop-bank",
+      "expectedRevision": 4,
+      "availability": {
+        "active": false,
+        "reason": "Deep snow likely makes the hike to the north shore impractical. On December 22, the National Weather Service estimated about 41 inches at the shore. The Mud Ridge station, about 4 miles away, measured 43 inches on December 21. Snow depth along the trail is unknown.",
+        "checkedAt": "2026-12-22",
+        "nextReviewAt": "2027-04-15",
+        "sourceUrls": [
+          "https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer",
+          "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=655:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22",
+          "https://www.fs.usda.gov/r06/mthood/alerts"
+        ]
+      }
+    },
+    {
+      "spotId": "lower-twin-lake-shore",
+      "expectedRevision": 4,
+      "availability": {
+        "active": false,
+        "reason": "Deep snow likely makes the hike to the lake impractical. On December 22, the National Weather Service estimated about 39 inches at the shore. The Mud Ridge station, about 3 miles away, measured 43 inches on December 21. Snow depth along the trail is unknown.",
+        "checkedAt": "2026-12-22",
+        "nextReviewAt": "2027-04-15",
+        "sourceUrls": [
+          "https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer",
+          "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=655:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-17&endDate=2026-12-22",
+          "https://www.fs.usda.gov/r06/mthood/alerts"
         ]
       }
     }
