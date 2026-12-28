@@ -1,0 +1,119 @@
+{
+  "baselineCommit": "d72a4fd",
+  "checkedAt": "2026-12-27",
+  "sharedAvailabilityRevision": 603,
+  "liveEndpoints": [
+    "https://bankandbend.com/api/corpus",
+    "https://bankandbend.com/api/availability"
+  ],
+  "scope": "The two Daybreak Regional Park shore access listings on the East Fork Lewis River.",
+  "evidenceReport": "docs/research/2026-12-27-daybreak-access.md",
+  "availabilityProposal": null,
+  "listedAccesses": 2,
+  "coveredAccesses": 2,
+  "batches": ["daybreak"],
+  "countsByState": {
+    "WA": 2,
+    "OR": 0
+  },
+  "dispositionsByState": {
+    "WA": {
+      "changed": 1,
+      "unresolved": 1
+    },
+    "OR": {}
+  },
+  "effectiveAvailabilityByState": {
+    "WA": {
+      "active": 1,
+      "inactive": 1
+    },
+    "OR": {
+      "active": 0,
+      "inactive": 0
+    }
+  },
+  "earlierProposals": {
+    "open": 0,
+    "covered": 0,
+    "replacedByThisProposal": []
+  },
+  "statusChanges": [
+    {
+      "id": "daybreak-regional-park-upper-bank",
+      "from": "inactive",
+      "to": "active",
+      "reason": "The park is open, Clark County lists Daybreak for fishing, and the Nearmap aerial confirms a route from the upper lot to the connected gravel bar. High water can cover the route and bar."
+    }
+  ],
+  "failedRequests": [
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export",
+      "result": "The first request could not connect from the restricted shell.",
+      "alternatives": ["The same public export returned image metadata and both parking and shore images from the network-approved shell."],
+      "affects": ["daybreak-regional-park-upper-bank", "daybreak-lower-restored-trail"]
+    },
+    {
+      "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+      "result": "The web reader could not open the unfiltered list.",
+      "alternatives": ["The public HTML loaded on direct retrieval. The freshwater list filtered to Lewis River and its forks returned no active rules."],
+      "affects": ["daybreak-regional-park-upper-bank", "daybreak-lower-restored-trail"]
+    },
+    {
+      "url": "https://clark.wa.gov/sites/default/files/2026-03/5-eflr_daybreak_rev2_draft_021826.pdf",
+      "result": "The web reader did not open the draft construction drawings.",
+      "alternatives": ["The restoration partner’s October photograph and the trail guide document the completed trail and overlook."],
+      "affects": ["daybreak-lower-restored-trail"]
+    }
+  ],
+  "catalogChecks": {
+    "checkedAt": "2026-12-27",
+    "scope": "Both Daybreak records were inactive and unresolved in the public catalog. Neither had a saved shared availability revision. The site-wide backlog had 32 due records and zero open proposals before this targeted review."
+  },
+  "unresolved": [
+    {
+      "id": "daybreak-lower-restored-trail",
+      "open": ["Where the public can walk from the rebuilt trail to a usable bank position."]
+    }
+  ],
+  "records": [
+    {
+      "id": "daybreak-regional-park-upper-bank",
+      "name": "Daybreak Regional Park upstream bank",
+      "state": "WA",
+      "batch": "daybreak",
+      "researchedAt": "2026-12-27",
+      "disposition": "changed",
+      "changedFields": ["description", "sources", "parking", "fishing", "visualVerification", "walk", "accessNotes", "currentStatus", "unknowns", "researchLog", "availability", "accessAudit", "pinGaps"],
+      "activeAtBaseline": false,
+      "effectiveActive": true,
+      "liveOverrideRevision": 0,
+      "nextReviewAt": "2027-01-09",
+      "checks": {
+        "access": "Clark County lists Daybreak for fishing and says the upper park stayed open during the lower-park work. The park page continues to list the damaged boat ramp as closed. The March 22 Nearmap aerial shows continuous land from the upper lot to the bar. An image centered on the original fishing coordinate shows exposed gravel.",
+        "rules": "The state’s special rules still allow hatchery Chinook and coho retention from September 16 through December 31. This reach remains open for trout under the published dates and release rules. The all-forks Lewis River emergency rules query returned no active rules.",
+        "waterAdvisories": "The county’s current notices have no named bank closure for water quality at Daybreak. The prior water-quality review remains the source of the listing’s advisory record."
+      },
+      "remaining": ["Whether the gravel bar and the approach are exposed on the day of a visit."]
+    },
+    {
+      "id": "daybreak-lower-restored-trail",
+      "name": "Lower Daybreak restored trail bank",
+      "state": "WA",
+      "batch": "daybreak",
+      "researchedAt": "2026-12-27",
+      "disposition": "unresolved",
+      "changedFields": ["description", "sources", "parking", "visualVerification", "walk", "accessNotes", "currentStatus", "unknowns", "researchLog", "availability", "accessAudit", "pinGaps", "waterSpeed", "waterSpeedNote", "waterSpeedBasis", "waterSpeedCheckedAt"],
+      "activeAtBaseline": false,
+      "effectiveActive": false,
+      "liveOverrideRevision": 0,
+      "nextReviewAt": "2027-01-18",
+      "checks": {
+        "access": "The March 22 aerial shows car stalls by the lower trailhead. The October restoration photograph shows the new trail, a railed overlook, and the graded bank with log structures. The trail guide describes the paved path to the overlook. A route to a usable place to fish remains unconfirmed.",
+        "rules": "The same East Fork Lewis River rules apply as at the upper park.",
+        "waterAdvisories": "The county’s current notices have no named bank closure for water quality at Daybreak. The prior water-quality review remains the source of the listing’s advisory record."
+      },
+      "remaining": ["Where the public can walk from the rebuilt trail to a usable bank position."]
+    }
+  ]
+}

@@ -8,6 +8,12 @@ verified_at: 705a357
 
 # Lessons learned
 
+## Check what anglers can find after an access decision changes
+
+The December 21 review hid both Daybreak banks. The December 23 correction covered the spots paused in that day's work, leaving earlier decisions in place. When an access rule changes, look for earlier decisions based on the same evidence. Check the walk and footing at each bank separately under the [high-water decision](adr/0012-no-automated-high-water-gate.md).
+
+Neither bank matched a search for “Daybreak Regional Park and Boat Launch” even with filters cleared. Check the full facility name in Explore on the website and mobile app. With filters cleared, each associated bank should appear. With default filters, check which banks qualify and why.
+
 ## Check all changes since the last website deployment
 
 Documentation and mobile releases triggered website builds because Vercel processes Git pushes independently of the GitHub Actions skip marker. Comparing only the last commit could also hide an earlier website edit in the same push. Use the comparison in [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments). Run `node --test tests/ignore-website-build.test.mjs` and check that a mobile-only change skips the build while a change to `data/spots.json` still builds.

@@ -40836,7 +40836,7 @@
       "trout",
       "salmon"
     ],
-    "description": "A short walk from the upper park reaches an inside-bend gravel bank. The upper park stayed open during downstream restoration, and the closed boat ramp is a separate access.",
+    "description": "At Daybreak Regional Park and Boat Launch, a short walk from the upper lot reaches a gravel bar on the East Fork Lewis River. The boat ramp remains closed.",
     "scores": {
       "seclusion": 4,
       "bankQuantity": 8,
@@ -41056,6 +41056,47 @@
         "kind": "aerial imagery",
         "supports": "The paved upper lot, the lawn, and a wide dry gravel bar on the south bank at about 704 cubic feet per second.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "daybreak-county-fishing-20261227",
+        "title": "Clark County park fishing",
+        "url": "https://clark.wa.gov/public-works/fishing",
+        "checkedAt": "2026-12-27",
+        "kind": "agency",
+        "supports": "Lists Daybreak Regional Park and Boat Launch as a place where people fish under Washington rules."
+      },
+      {
+        "id": "daybreak-county-park-rules-20261227",
+        "title": "Clark County park rules",
+        "url": "https://clark.wa.gov/public-works/parks-rules",
+        "checkedAt": "2026-12-27",
+        "kind": "agency",
+        "supports": "Countywide park restrictions do not name a fishing ban at Daybreak."
+      },
+      {
+        "id": "daybreak-emergency-rules-20261227",
+        "title": "WDFW emergency rules for the Lewis River and its forks",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules?type=26746&river=26924",
+        "checkedAt": "2026-12-27",
+        "kind": "agency",
+        "supports": "The freshwater list filtered to the Lewis River and its forks returned no active emergency rule."
+      },
+      {
+        "id": "daybreak-erosion-notice-20261227",
+        "title": "Clark County Daybreak bank erosion notice",
+        "url": "https://clark.wa.gov/public-works/county-closing-areas-daybreak-regional-park-due-riverbank-instability",
+        "publishedAt": "2024-02-01",
+        "checkedAt": "2026-12-27",
+        "kind": "agency",
+        "supports": "The older notice warns visitors to stay outside signed or fenced erosion areas. It does not identify this gravel bar as closed. The current park page lists the boat-ramp closure."
+      },
+      {
+        "id": "daybreak-upper-pin-20261227",
+        "title": "Nearmap aerial centered on Daybreak?s upper fishing pin",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13646605.056856614,5750623.563359555,-13646485.056856614,5750743.563359555&bboxSR=3857&imageSR=3857&size=600,600&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Esri imagery metadata dates this Nearmap view to March 22, 2026. Exposed gravel is visible at the restored upper-bank pin."
       }
     ],
     "parking": {
@@ -41063,21 +41104,7 @@
       "lng": -122.58883,
       "label": "Parking at Daybreak Regional Park",
       "confidence": "Supported by the manager’s description and aerial imagery",
-      "notes": "Park in the upper lot east of Daybreak Road. At low water, follow the park path north to the broad gravel bar. High water covers the low ground behind the bar and can cover the bar. Stay on the south bank, and do not wade across channels.",
-      "sourceIds": [
-        "ef-project",
-        "ef-map",
-        "ef-county",
-        "ef-park",
-        "audit-ef-project",
-        "audit-aerial-20261028"
-      ]
-    },
-    "fishing": null,
-    "visualVerification": {
-      "status": "checked",
-      "method": "Fresh Esri aerial inspection, actual export extents, manager access descriptions and applicable public-land maps",
-      "notes": "A lawn and a gap in the brush lead from the paved upper lot to a broad gravel bar. The bar is wide and dry in the March 2026 image.",
+      "notes": "Park in the upper lot east of Daybreak Road. Follow the park path north, past the lawn and through the opening in the brush, to the south-bank gravel bar when the approach is dry. Stay on the park side of the river and obey any posted barriers.",
       "sourceIds": [
         "ef-project",
         "ef-map",
@@ -41088,24 +41115,47 @@
         "aerial-20261221"
       ]
     },
+    "fishing": {
+      "lat": 45.81457,
+      "lng": -122.589,
+      "label": "Upper park gravel bar",
+      "confidence": "Supported by the manager?s description and aerial imagery",
+      "notes": "Fish from dry gravel on the south bank when the approach is exposed. High water can cover the approach and the bar.",
+      "sourceIds": [
+        "ef-park",
+        "daybreak-county-fishing-20261227",
+        "aerial-20261221",
+        "daybreak-upper-pin-20261227"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Nearmap aerial imagery from Esri, including a centered pin check with the returned map extent",
+      "notes": "The March 22, 2026 Nearmap aerial shows the paved upper lot, the approach beside the lawn, and a broad gravel bar connected to the park. A close image centered on the fishing pin shows exposed gravel.",
+      "sourceIds": [
+        "ef-park",
+        "aerial-20261221",
+        "daybreak-upper-pin-20261227"
+      ]
+    },
     "walk": {
       "minutes": [
         3,
         8
       ],
-      "description": "Park in the upper lot east of Daybreak Road. At low water, follow the park path north to the broad gravel bar. High water covers the low ground behind the bar and can cover the bar. Stay on the south bank, and do not wade across channels."
+      "description": "Park in the upper lot east of Daybreak Road. Follow the park path north, past the lawn and through the opening in the brush, to the south-bank gravel bar when the approach is dry. Stay on the park side of the river and obey any posted barriers."
     },
-    "accessNotes": "Park in the upper lot east of Daybreak Road. At low water, follow the park path north to the broad gravel bar. High water covers the low ground behind the bar and can cover the bar. Stay on the south bank, and do not wade across channels.",
+    "accessNotes": "Park in the upper lot east of Daybreak Road. Follow the park path north, past the lawn and through the opening in the brush, to the south-bank gravel bar when the approach is dry. Stay on the park side of the river and obey any posted barriers.",
     "currentStatus": {
-      "label": "Unavailable",
-      "summary": "No dry place to fish on the gravel bar is confirmed until the river drops. The upper park is open from 7 a.m. to dusk, and the Daybreak boat ramp is closed.",
-      "checkedAt": "2026-12-21"
+      "label": "open",
+      "summary": "The upper park is open from 7 a.m. to dusk. The gravel bar is a short walk from the lot east of Daybreak Road. High water can cover the approach and the bar. The boat ramp remains closed.",
+      "checkedAt": "2026-12-27"
     },
     "retentionNotes": "Lower East Fork selective-gear rules prohibit bait and scent; use artificial lures with single-point hooks. Barbed hooks are allowed, but ordinary treble-hook spinners need a single-hook conversion. Release wild rainbow and all cutthroat trout. September 16-December 31 salmon minimum is 12 inches and the limit is 6, including no more than 2 adults; keep only hatchery Chinook and hatchery coho. Salmon and steelhead fishing also requires the Columbia River endorsement. Gamefish close March 16 until the Saturday before Memorial Day, and July 16-September 15. Hatchery steelhead have a 20-inch minimum and a statewide daily limit of 2 during an open salmon or gamefish season.",
     "seasonNotes": "Hatchery coho and Chinook are the main fish to keep, from September 16 through December 31. WDFW ended regular hatchery steelhead planting here in 2014 to protect the wild run, so a hatchery steelhead is usually a stray from another river. Release wild steelhead, wild rainbow trout, and all cutthroat trout. Fishing closes March 16, opens from the Saturday before Memorial Day through July 15, and opens again September 16.",
     "crowdNotes": "The upper bend has enough open gravel for separated positions when exposed. Busy swimming afternoons reduce that space.",
     "unknowns": [
-      "The river level that uncovers the gravel bar."
+      "Whether the gravel bar and the approach are exposed on the day of a visit."
     ],
     "researchLog": [
       "2026-10-27: Reconciled current project-partner reopening notices with older county closure notices. Inspected satellite imagery and project maps; did not treat old gravel-pit shorelines as current.",
@@ -41117,18 +41167,23 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
       "2026-12-21: Read the county park page, the restoration partner's access list, the river rules, water advisories, and WDFW plant data, and opened the March 2026 aerial. The upper park stays open. Steelhead months were lowered because regular hatchery planting ended in 2014. No ground elevation describes the present bar, because the river has shifted since the 2019 lidar. The higher park bank behind the bar is about 80 feet above sea level and about 90 meters from the water, too far for a cast. The fishing point came off the map, and the spot is unavailable.",
-      "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: Washington State Toxic Algae home status, read 2026-12-16 (wa-nwtoxicalgae-20261216, kept as wa-nwtoxicalgae-20261221)."
+      "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: Washington State Toxic Algae home status, read 2026-12-16 (wa-nwtoxicalgae-20261216, kept as wa-nwtoxicalgae-20261221).",
+      "2026-12-27: Clark County lists Daybreak for fishing, confirms the upper park stayed open during the lower-park work, and still lists the boat ramp as closed. The March 22 Nearmap aerial shows the upper lot, approach, and gravel bar. A centered inspection confirmed the previous fishing point on exposed gravel. Restored the bank recommendation. River levels remain visit conditions. The state?s active emergency-rule list showed no entry for the Lewis River and its forks."
     ],
     "overallReason": "A short walk from the upper park reaches an inside-bend gravel bank. The upper park stayed open during downstream restoration, and the closed boat ramp is a separate access.",
     "availability": {
-      "active": false,
-      "reason": "No dry place to fish on the gravel bar is confirmed until the river drops. The upper park is open from 7 a.m. to dusk, and the Daybreak boat ramp is closed.",
-      "checkedAt": "2026-12-21",
-      "nextReviewAt": "2026-12-30",
+      "active": true,
+      "reason": "The upper park is open from 7 a.m. to dusk. The gravel bar is a short walk from the lot east of Daybreak Road. High water can cover the approach and the bar. The boat ramp remains closed.",
+      "checkedAt": "2026-12-27",
+      "nextReviewAt": "2027-01-09",
       "sourceUrls": [
         "https://clark.wa.gov/public-works/daybreak-regional-park",
+        "https://clark.wa.gov/public-works/fishing",
+        "https://clark.wa.gov/public-works/parks-rules",
+        "https://clark.wa.gov/public-works/county-closing-areas-daybreak-regional-park-due-riverbank-instability",
         "https://www.estuarypartnership.org/our-work/habitat-restoration/east-fork-lewis-river-reconnection-project",
-        "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n"
+        "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules?type=26746&river=26924"
       ]
     },
     "seasonalCheckedAt": "2026-10-27",
@@ -41172,27 +41227,28 @@
       ]
     },
     "accessAudit": {
-      "status": "unresolved",
-      "checkedAt": "2026-12-21",
-      "summary": "The upper park is open, but high water can cover the gravel bar, and no dry place to fish is confirmed. The bar is a short walk north of the upper lot at low water.",
+      "status": "supported",
+      "checkedAt": "2026-12-27",
+      "summary": "The upper lot east of Daybreak Road has a short walk to the south-bank gravel bar when the approach is dry.",
       "parkingVerified": true,
-      "fishingVerified": false,
-      "routeVerified": false,
+      "fishingVerified": true,
+      "routeVerified": true,
       "sourceIds": [
-        "ef-project",
-        "ef-map",
-        "ef-county",
         "ef-park",
-        "audit-ef-project",
-        "audit-aerial-20261028",
+        "ef-county",
         "ef-project-20261221",
-        "aerial-20261221"
+        "daybreak-county-fishing-20261227",
+        "daybreak-county-park-rules-20261227",
+        "daybreak-erosion-notice-20261227",
+        "aerial-20261221",
+        "daybreak-upper-pin-20261227"
       ],
       "findings": [
-        "The county lists the upper park as open from 7 a.m. to dusk, with only the boat ramp closed.",
-        "A lawn and a gap in the brush lead from the paved upper lot to a broad gravel bar. The bar is wide and dry in the March 2026 image."
+        "Clark County lists the park for fishing and kept the land east of Daybreak Road open during the lower-park work. The boat ramp remains closed.",
+        "The March 22, 2026 Nearmap aerial shows the paved upper lot, the approach beside the lawn, and a broad gravel bar connected to the park. A close image centered on the fishing pin shows exposed gravel.",
+        "The county?s 2024 erosion notice calls for respecting posted barriers. The current park notices do not identify a closure on the route to this gravel bar."
       ],
-      "coordinateMethod": "Returned ArcGIS export extent in EPSG:4326, visual pixel selection, rounded to five decimal places; retained supported original points and explicit manager coordinates where noted."
+      "coordinateMethod": "Checked the existing parking and fishing coordinates against the extent returned by the Esri export in Web Mercator. Reopened a separate image centered on the fishing coordinate."
     },
     "privacyReview": {
       "checkedAt": "2026-12-21",
@@ -41228,10 +41284,7 @@
           "east-lewis-rules"
         ]
       }
-    ],
-    "pinGaps": {
-      "fishing": "The river has moved since the 2019 elevation survey, so the height of the bar is not known. The bar was wide and dry in March 2026 with the East Fork gauge near Heisson at 12.8 feet. That gauge read about 15 feet on December 21."
-    }
+    ]
   },
   {
     "id": "lake-river-division-street-bank",
@@ -147397,12 +147450,10 @@
     "generalAreaName": "Daybreak Regional Park",
     "state": "WA",
     "waterType": "river",
-    "waterSpeed": [
-      "slow"
-    ],
-    "waterSpeedNote": "The bank margin beside the restored reach is slower. The outside channel and the new wood structures carry stronger current.",
-    "waterSpeedBasis": "inferred",
-    "waterSpeedCheckedAt": "2026-12-21",
+    "waterSpeed": [],
+    "waterSpeedNote": "The current at a usable bank position is still unknown.",
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-27",
     "region": "Battle Ground · Clark County",
     "lat": 45.81359,
     "lng": -122.59145,
@@ -147411,7 +147462,7 @@
       "trout",
       "salmon"
     ],
-    "description": "The lower park reopened in October 2026 with a new riverside path and a rebuilt bank. Log structures and young plantings break up the open bank.",
+    "description": "On the west side of Daybreak Regional Park and Boat Launch, a restored trail follows the East Fork Lewis River to an overlook. The bank was rebuilt in fall 2026.",
     "scores": {
       "seclusion": 5,
       "bankQuantity": 7,
@@ -147655,6 +147706,38 @@
         "kind": "aerial imagery",
         "supports": "Lower lot layout, with car stalls along the west curb and long trailer stalls to the south. The image predates the fall 2026 bank work.",
         "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "daybreak-county-fishing-20261227",
+        "title": "Clark County park fishing",
+        "url": "https://clark.wa.gov/public-works/fishing",
+        "checkedAt": "2026-12-27",
+        "kind": "agency",
+        "supports": "Lists Daybreak Regional Park and Boat Launch as a place where people fish under Washington rules."
+      },
+      {
+        "id": "daybreak-county-park-rules-20261227",
+        "title": "Clark County park rules",
+        "url": "https://clark.wa.gov/public-works/parks-rules",
+        "checkedAt": "2026-12-27",
+        "kind": "agency",
+        "supports": "Countywide park restrictions do not name a fishing ban at Daybreak."
+      },
+      {
+        "id": "daybreak-emergency-rules-20261227",
+        "title": "WDFW emergency rules for the Lewis River and its forks",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules?type=26746&river=26924",
+        "checkedAt": "2026-12-27",
+        "kind": "agency",
+        "supports": "The freshwater list filtered to the Lewis River and its forks returned no active emergency rule."
+      },
+      {
+        "id": "daybreak-lower-trail-20261227",
+        "title": "Washington Trails Association guide to the rebuilt Daybreak trail",
+        "url": "https://www.wta.org/go-hiking/hikes/daybreak-regional-park",
+        "checkedAt": "2026-12-27",
+        "kind": "trail guide",
+        "supports": "Describes a paved route and a gravel path that join at a river overlook. The guide does not describe a path down to the rebuilt bank."
       }
     ],
     "parking": {
@@ -147662,29 +147745,24 @@
       "lng": -122.59145,
       "label": "Lower lot car stalls, Daybreak Regional Park",
       "confidence": "Supported by the manager’s description and aerial imagery",
-      "notes": "From the lower lot west of Daybreak Road, a paved path leads to the river. Stay clear of new plantings, log structures, and posted barriers. The boat ramp is closed until further notice.",
+      "notes": "The paved trail starts at the lower lot west of Daybreak Road and leads to a river overlook. A route down to the bank is unconfirmed. The boat ramp remains closed.",
       "sourceIds": [
         "ef-project-20261221",
         "ef-park",
         "ef-county",
-        "aerial-20261221"
+        "aerial-20261221",
+        "daybreak-lower-trail-20261227"
       ]
     },
     "fishing": null,
     "visualVerification": {
       "status": "checked",
-      "method": "Fresh Esri aerial inspection, actual export extents, manager access descriptions and applicable public-land maps",
-      "notes": "The restoration partner lists no restriction for Lower Daybreak, and the county notice ended its closure on October 15, 2026. An October 2026 photograph shows a new paved path, a gravel path, a round viewpoint, and a graded bank with log structures. The parking point is in the car stalls along the west curb of the lower lot. The boat ramp is closed until further notice.",
+      "method": "Dated Nearmap aerial imagery from Esri and the restoration partner?s post-construction photograph",
+      "notes": "The March 22, 2026 Nearmap aerial shows the lower parking pin among the car stalls. An October 2026 project photograph shows the rebuilt trail, a railed overlook, and log structures along the graded bank. The photograph does not show an established path from the trail to a usable fishing position.",
       "sourceIds": [
-        "ef-project",
-        "ef-map",
-        "ef-county",
-        "ef-park",
-        "audit-ef-project",
-        "audit-aerial-20261028",
-        "audit-aerial-20261028-1",
-        "area-imagery-20261101",
-        "aerial-20261221"
+        "aerial-20261221",
+        "ef-photo",
+        "daybreak-lower-trail-20261227"
       ]
     },
     "walk": {
@@ -147692,19 +147770,19 @@
         5,
         12
       ],
-      "description": "From the lower lot west of Daybreak Road, a paved path leads to the river. Stay clear of new plantings, log structures, and posted barriers. The boat ramp is closed until further notice."
+      "description": "The paved trail starts at the lower lot west of Daybreak Road and leads to a river overlook. A route down to the bank is unconfirmed. The boat ramp remains closed."
     },
-    "accessNotes": "From the lower lot west of Daybreak Road, a paved path leads to the river. Stay clear of new plantings, log structures, and posted barriers. The boat ramp is closed until further notice.",
+    "accessNotes": "The paved trail starts at the lower lot west of Daybreak Road and leads to a river overlook. A route down to the bank is unconfirmed. The boat ramp remains closed.",
     "currentStatus": {
       "label": "Unavailable",
-      "summary": "The lower park is open from 7 a.m. to dusk. Its riverbank was rebuilt in fall 2026, and no dry place to fish is confirmed at winter river levels.",
-      "checkedAt": "2026-12-21"
+      "summary": "The lower trail is open. A public route from the trail to a place to stand and fish on the rebuilt bank is still unconfirmed.",
+      "checkedAt": "2026-12-27"
     },
     "retentionNotes": "Lower East Fork selective-gear rules prohibit bait and scent; use artificial lures with single-point hooks. Barbed hooks are allowed, but ordinary treble-hook spinners need a single-hook conversion. Release wild rainbow and all cutthroat trout. September 16-December 31 salmon minimum is 12 inches and the limit is 6, including no more than 2 adults; keep only hatchery Chinook and hatchery coho. Salmon and steelhead fishing also requires the Columbia River endorsement. Gamefish close March 16 until the Saturday before Memorial Day, and July 16-September 15. Hatchery steelhead have a 20-inch minimum and a statewide daily limit of 2 during an open salmon or gamefish season.",
     "seasonNotes": "Hatchery coho and Chinook are the main fish to keep, from September 16 through December 31. WDFW ended regular hatchery steelhead planting here in 2014 to protect the wild run, so a hatchery steelhead is usually a stray from another river. Release wild steelhead, wild rainbow trout, and all cutthroat trout. Fishing closes March 16, opens from the Saturday before Memorial Day through July 15, and opens again September 16.",
     "crowdNotes": "The extended path allows anglers to spread along separate openings. The entire planted bank is not usable standing room.",
     "unknowns": [
-      "Where the rebuilt bank stays dry at winter river levels."
+      "Where the public can walk from the rebuilt trail to a usable bank position."
     ],
     "researchLog": [
       "2026-10-27: Reconciled current project-partner reopening notices with older county closure notices. Inspected satellite imagery and project maps; did not treat old gravel-pit shorelines as current.",
@@ -147717,19 +147795,22 @@
       "2026-11-05: Rechecked the linked public monitoring/advisory and fish-consumption sources. Retained source posting and sample dates separately. Missing recent testing does not establish an active advisory or clearance.",
       "2026-12-16: Rechecked due waterQuality review against live WA Ecology toxic algae status (No lake is above guidelines) and county health feeds; no new local advisory change.",
       "2026-12-21: Read the county park page and closure notice, the partner's access list and October 2026 photograph, the river rules, and WDFW plant data. Moved parking from the trailer stalls to the car stalls. No aerial or survey shows the height of the rebuilt bank, so no dry footing is confirmed and the spot is unavailable.",
-      "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: Washington State Toxic Algae home status, read 2026-12-16 (wa-nwtoxicalgae-20261216, kept as wa-nwtoxicalgae-20261221)."
+      "2026-12-22: Kept one source record where a page was listed more than once with the same finding. Removed records: Washington State Toxic Algae home status, read 2026-12-16 (wa-nwtoxicalgae-20261216, kept as wa-nwtoxicalgae-20261221).",
+      "2026-12-27: The county park page and project partner still list the boat ramp as closed. The March 22 Nearmap image places the lower parking pin in the car stalls. The October project photograph and the Washington Trails Association guide support the reopened trail and overlook. The sources leave the route to a usable fishing position unconfirmed. The state?s active emergency-rule list showed no entry for the Lewis River and its forks."
     ],
     "overallReason": "The reopened lower park adds a longer riverside walk with room to leave the bridge area behind. The new bank has planted sections and wood structures, so use established openings.",
     "availability": {
       "active": false,
-      "reason": "The lower park is open from 7 a.m. to dusk. Its riverbank was rebuilt in fall 2026, and no dry place to fish is confirmed at winter river levels.",
-      "checkedAt": "2026-12-21",
+      "reason": "The lower trail is open. A public route from the trail to a place to stand and fish on the rebuilt bank is still unconfirmed.",
+      "checkedAt": "2026-12-27",
       "nextReviewAt": "2027-01-18",
       "sourceUrls": [
         "https://clark.wa.gov/public-works/daybreak-regional-park",
-        "https://clark.wa.gov/public-works/portion-daybreak-regional-park-close-aug-3-through-oct-15-restoration-project",
+        "https://clark.wa.gov/public-works/fishing",
         "https://www.estuarypartnership.org/our-work/habitat-restoration/east-fork-lewis-river-reconnection-project",
-        "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n"
+        "https://www.wta.org/go-hiking/hikes/daybreak-regional-park",
+        "https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules?type=26746&river=26924"
       ]
     },
     "seasonalCheckedAt": "2026-10-27",
@@ -147774,27 +147855,26 @@
     },
     "accessAudit": {
       "status": "unresolved",
-      "checkedAt": "2026-12-21",
-      "summary": "The lower park is open, but its riverbank was rebuilt in fall 2026. No dry place to fish is confirmed at winter river levels.",
+      "checkedAt": "2026-12-27",
+      "summary": "The lower trail is open. A public route from the trail to a place to stand and fish on the rebuilt bank is still unconfirmed.",
       "parkingVerified": true,
       "fishingVerified": false,
       "routeVerified": false,
       "sourceIds": [
-        "ef-project",
-        "ef-map",
-        "ef-county",
         "ef-park",
-        "audit-ef-project",
-        "audit-aerial-20261028",
-        "audit-aerial-20261028-1",
+        "ef-county",
         "ef-project-20261221",
-        "aerial-20261221"
+        "daybreak-county-fishing-20261227",
+        "daybreak-county-park-rules-20261227",
+        "aerial-20261221",
+        "ef-photo",
+        "daybreak-lower-trail-20261227"
       ],
       "findings": [
-        "The restoration partner lists no restriction for Lower Daybreak, and the county notice ended its closure on October 15, 2026. The boat ramp is closed until further notice.",
-        "An October 2026 photograph shows a paved path, a gravel path, a round viewpoint, and a graded bank with log structures."
+        "The lower park reopened in October. The boat ramp remains closed.",
+        "The March 22, 2026 Nearmap aerial shows the lower parking pin among the car stalls. An October 2026 project photograph shows the rebuilt trail, a railed overlook, and log structures along the graded bank. The photograph does not show an established path from the trail to a usable fishing position."
       ],
-      "coordinateMethod": "Returned ArcGIS export extent in EPSG:4326, visual pixel selection, rounded to five decimal places; retained supported original points and explicit manager coordinates where noted."
+      "coordinateMethod": "Checked the existing lower parking coordinate against the extent returned by the Esri export in Web Mercator. Used the October project photograph and a trail guide to assess the rebuilt bank and public approach."
     },
     "privacyReview": {
       "checkedAt": "2026-12-21",
@@ -147812,7 +147892,7 @@
     },
     "fishingBackground": "Hatchery coho and Chinook enter the lower East Fork in fall. WDFW ended regular hatchery steelhead planting here in 2014 and manages the river for wild steelhead, which must be released.",
     "pinGaps": {
-      "fishing": "The bank was rebuilt between August and October 2026. The newest aerial image and the elevation survey are older, so neither shows where the bank stays dry."
+      "fishing": "The rebuilt trail leads to a railed overlook. A public path down to a place to stand and cast is still unconfirmed."
     },
     "scheduledClosures": [
       {
