@@ -14,6 +14,12 @@ The December 21 review hid previously verified banks based on high-water reading
 
 Neither bank matched a search for “Daybreak Regional Park and Boat Launch” even with filters cleared. Check the full facility name in Explore on the website and mobile app. With filters cleared, each associated bank should appear. With default filters, check which banks qualify and why.
 
+## Verify the files written by a research update
+
+The December 27 availability review found question marks in place of apostrophes and separators after research prose was assembled into the catalog. Read generated records back as UTF-8. Check changed prose in the catalog, proposal, and ledger. Leave URL query strings and genuine questions intact.
+
+Compare the ledger's review dates with the file and the shared record that will govern the live spot. Record a completed source sweep in both places when a shared record exists. When a required source failed, retain the earlier date and name the missing evidence. If an applied proposal already uses the research date, follow the naming rule in [Data model](DATA-MODEL.md#access-audit-availability-and-closures).
+
 ## Check all changes since the last website deployment
 
 Documentation and mobile releases triggered website builds because Vercel processes Git pushes independently of the GitHub Actions skip marker. Comparing only the last commit could also hide an earlier website edit in the same push. Use the comparison in [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments). Run `node --test tests/ignore-website-build.test.mjs` and check that a mobile-only change skips the build while a change to `data/spots.json` still builds.
