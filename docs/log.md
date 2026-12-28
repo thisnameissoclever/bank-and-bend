@@ -423,3 +423,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md) records when credible local estimates can justify an unavailable listing and how to explain uncertainty.
 - [[lessons-learned]](lessons-learned.md) explains how to keep both copies of the spot audit current.
+
+## 2026-12-28: due spot review
+
+- The [due spot review](research/2026-12-28-due-spot-review.md) covers 208 spots due by December 30. The Kelley Point canoe access is available again. Day use at Millersylvania remains unconfirmed. Bank & Bend will mark Rooster Rock lagoon unavailable from January 1 through April 30 unless Oregon confirms fishing is allowed there.
