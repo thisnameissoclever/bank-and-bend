@@ -8063,7 +8063,7 @@
     },
     {
       "id": "coldwater-lake-designated-shore",
-      "name": "Coldwater Lake · designated shore fishing",
+      "name": "Coldwater Lake shore access",
       "state": "WA",
       "batch": "water-level review",
       "researchedAt": "2026-12-27",
@@ -8090,7 +8090,12 @@
         "Confirm a fishing designation on the boat-launch display or in a dated Forest Service map before setting a directions pin."
       ],
       "changedFields": [
+        "name",
+        "generalAreaName",
+        "lat",
+        "lng",
         "fishing",
+        "visualVerification",
         "walk",
         "accessNotes",
         "currentStatus",
