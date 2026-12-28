@@ -2,11 +2,27 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-27
+updated: 2026-12-28
 verified_at: 705a357
 ---
 
 # Lessons learned
+
+## Explain the evidence behind a snow decision
+
+The Coldwater Lake explanation described snow covering the trail as a fact. It cited a measurement four miles away and omitted the model's estimate at the shore. The reviewer had inferred conditions along the walk. Compare the explanation with the dated sources and check that it distinguishes the observation, the estimate, and the likely effect on access. Follow [the snow access decision](adr/0027-deep-snow-and-access.md).
+
+## Check what anglers can find after an access decision changes
+
+The December 21 review hid previously verified banks based on high-water readings. The December 23 correction covered the spots paused in that day's work, leaving earlier decisions in place. When an access rule changes, scan inactive records, unresolved audits, and shared availability for older decisions based on the same evidence. Review each affected bank and verify the published status and directions under the [high-water decision](adr/0012-no-automated-high-water-gate.md).
+
+Neither bank matched a search for “Daybreak Regional Park and Boat Launch” even with filters cleared. Check the full facility name in Explore on the website and mobile app. With filters cleared, each associated bank should appear. With default filters, check which banks qualify and why.
+
+## Verify the files written by a research update
+
+The December 27 availability review found question marks in place of apostrophes and separators after research prose was assembled into the catalog. Read generated records back as UTF-8. Check changed prose in the catalog, proposal, and ledger. Leave URL query strings and genuine questions intact.
+
+Compare the ledger's review dates with the file and the shared record that will govern the live spot. Record a completed source sweep in both places when a shared record exists. When a required source failed, retain the earlier date and name the missing evidence. If an applied proposal already uses the research date, follow the naming rule in [Data model](DATA-MODEL.md#access-audit-availability-and-closures).
 
 ## Check all changes since the last website deployment
 

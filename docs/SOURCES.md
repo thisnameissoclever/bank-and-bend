@@ -153,7 +153,7 @@ Keep three dates apart: when the sample was taken, when the authority posted, an
 
 > ⚠️ Do not use `waterservices.usgs.gov`, which earlier reviews cite. [USGS slows it on purpose](https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/) by 2 seconds a request from November 16, 2026, and by 10 seconds from January 11, 2027. It turns the service off on February 22, 2027.
 
-A gauge reports flow at the gauge. Use it as context for water control and timing on that reach. Judge the current at the supported bank from the bank itself, as [Scoring](SCORING.md#factor-boundaries) describes.
+A gauge reports flow at the gauge. Use it as context for water control and timing on that reach. Judge the current at the supported bank from the bank itself, as [Scoring](SCORING.md#factor-boundaries) describes. To suspend access, look for evidence of a closure or a physical barrier at the fishing position or parking-to-bank route. See [the high-water decision](adr/0012-no-automated-high-water-gate.md).
 
 ## Secondary sources
 

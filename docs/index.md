@@ -41,7 +41,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0009-administrator-and-admin-panel]](adr/0009-administrator-and-admin-panel.md): the administrator account and its panel
 - [[0010-builds-testing-and-cost]](adr/0010-builds-testing-and-cost.md): build routes, test devices, and hosted cost
 - [[0011-store-requirements-and-listing]](adr/0011-store-requirements-and-listing.md): store rules and listing claims
-- [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md): availability is never gated on automated lidar or river-gauge high-water clearance checks
+- [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md) explains the evidence required to suspend verified bank access during high water.
 - [[0013-mobile-app-identity]](adr/0013-mobile-app-identity.md) records the store name and both app identifiers.
 - [[0014-open-explore-on-the-map]](adr/0014-open-explore-on-the-map.md) specifies which view opens on launch.
 - [[0015-mobile-spot-details-and-filters]](adr/0015-mobile-spot-details-and-filters.md) records the approved score breakdown and filters.
@@ -57,6 +57,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0024-unsaved-notification-settings]](adr/0024-unsaved-notification-settings.md) records the prompt before leaving unsaved notification settings.
 - [[0025-mobile-map-and-menu]](adr/0025-mobile-map-and-menu.md) covers individual mobile markers and the collapsed menu.
 - [[0026-best-effort-parking-and-latest-imagery]](adr/0026-best-effort-parking-and-latest-imagery.md) records best-effort parking pins and inspection on the latest available imagery.
+- [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md) explains when estimated snow depth can justify marking a spot unavailable.
 
 ## History
 

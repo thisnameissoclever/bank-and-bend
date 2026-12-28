@@ -33,6 +33,15 @@ test('real public spots follow shared filtering and sorting without a location',
   assert.equal(Boolean(spot.paidFishing), false);
  }
 });
+test('The full park and launch name finds both Daybreak banks on web and mobile', () => {
+ const filters = {...clearedFilters(), query:'Daybreak Regional Park and Boat Launch'};
+ const webResults = filterSpots(spots, filters, {}, WEIGHTS, unknownDrive);
+ const mobileResults = exploreResults(spots, filters, 'name', WEIGHTS);
+ for (const id of ['daybreak-regional-park-upper-bank', 'daybreak-lower-restored-trail']) {
+  assert.ok(webResults.some(spot => spot.id === id), `Web results include ${id}`);
+  assert.ok(mobileResults.some(spot => spot.id === id), `Mobile results include ${id}`);
+ }
+});
 test('paid and score filters, weighted sorting, and supplied drive lookup match shared model', () => {
  const drive = (spot:Spot) => spot.state === 'WA' ? 20 : 100;
  const filters = {...clearedFilters(), payment:'paid' as const, minScores:{accessEase:5}, drive:60};

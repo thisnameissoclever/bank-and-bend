@@ -409,3 +409,16 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-27: Lincoln Access activated
 
 - [[COVERAGE]](COVERAGE.md) counts 28 Salem additions, 25 active and 3 inactive, and 656 locations. The three inactive additions are Dallas City Park, Bluegill Lake, and Eola Bend. The [Lincoln Access and Bluegill Lake recheck](research/2026-12-27-lincoln-bluegill-recheck.md) records the entrance, lot, and path evidence for Lincoln Access, its new parking pin, and why Bluegill Lake stays inactive. The [follow-up ledger](../data/coverage-followup-2026-12-27-lincoln-bluegill.json) holds both decisions and the current counts.
+
+## 2026-12-27: finding Daybreak
+
+- [[lessons-learned]](lessons-learned.md) records how to check earlier access decisions and search for both banks by the full park and launch name.
+
+## 2026-12-27: correct water-level availability
+
+- [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md) requires a confirmed access barrier before high water changes an existing verified listing.
+- The [water-level availability review](research/2026-12-27-water-level-availability.md) records the catalog corrections, shared availability changes, and remaining access questions.
+
+## December 28, 2026. Deep snow and fishing access
+
+- [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md) records when credible local estimates can justify an unavailable listing and how to explain uncertainty.

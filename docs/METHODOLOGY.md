@@ -2,7 +2,7 @@
 title: Research methodology
 type: guide
 created: 2026-12-19
-updated: 2026-12-27
+updated: 2026-12-28
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
@@ -86,7 +86,8 @@ Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limi
 | A general rule that allows fishing only in designated places, with no list of those places | Leave the spot off unless the manager promotes that site, or the one beside it, for fishing and no notice bars it. When both hold, it can be active, and the reason states the rule. A ban beside boat ramps or on docks still applies. |
 | Private land where permission was withdrawn or never documented | Set `accessAudit` to `blocked` when evidence shows the obstacle and `unresolved` when permission is an open question. A documented paid or member arrangement stays eligible and gets a `paidFishing` record. |
 | Stocking stopped, or a year passed with no plants | Update `stocking.status` and the monthly prospects. A stocking change alone never changes availability. |
-| Seasonal water levels, high river gauges, or modeled flood forecasts | Record river-level context in spot notes and keep an open public bank active. Never trigger an automated deactivation gate from modeled water levels ([[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md)). |
+| High or low water, gauge readings, forecasts, or a lack of imagery at a particular water level | Record river-level context in the spot notes. Keep previously verified access and supported pins unless dated evidence confirms an actual obstacle at the bank or on its route. Follow [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md). |
+| Credible local estimates of deep snow at a previously verified spot | Marking the spot unavailable is justified when the estimates indicate that access is likely impractical. Explain what was measured, what was estimated, and how snow likely affects this access. Follow [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md). |
 | An unverified report, such as a forum post about a locked gate | Treat it as a lead and check the manager. Log it in `unknowns` or `researchLog` with a near `nextReviewAt`. Change the status when a manager source or direct evidence confirms it. |
 | A closure notice that expired | Look for a dated reopening notice or a current open status before reactivating. The expiry alone leaves the question open. |
 | A supported route with an unknown exact pin | The spot can be active. Keep the pin `null` with a `pinGaps` explanation. |
@@ -150,7 +151,7 @@ Goal: find deliveries, plans, and newly published schedules that the saved recor
 Candidates are all spots whose effective availability is inactive. Start with those whose `nextReviewAt` is due, those with a closure whose `through` date passed, and those whose season is about to open.
 
 1. Read the stated obstacle in `availability.reason`, `accessAudit.summary`, or the closure reason.
-2. Look for dated evidence that addresses that obstacle. Examples: a manager's reopening notice, a season rule now in effect with no emergency closure, a refill notice after a drawdown, or new evidence for a corrected route.
+2. Look for dated evidence that addresses that obstacle. Sources include a manager's reopening notice, current season rules, or direct evidence that a blocked route is usable again. For a hold based only on water levels, recover the earlier supported access evidence and check current rules and notices. Restore that access when the check finds no confirmed barrier.
 3. Before reactivating, verify these again:
    - The access audit is `supported` with `routeVerified: true`, and each shown pin is verified.
    - No other closure applies: scheduled closures, emergency rules, and the facility's own season.
@@ -168,7 +169,7 @@ These signals are insufficient alone: an expired notice, a favorable seasonal sc
 Candidates are all active spots. Start with those whose `nextReviewAt` is due, facilities with seasonal schedules, reaches under emergency rules, and sites with construction or closure notices.
 
 1. Check the manager's notices and alerts, the state's emergency rules, and the facility's seasonal schedule.
-2. When the sources report nothing new and nothing casts doubt on the route, the spot is verified unchanged: save its new dates as the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) describe and move on. Otherwise decide what the new fact blocks: legal parking, the route, the usable bank, or all fishing at the bank. If it blocks none of these, record it where it belongs and leave availability alone.
+2. If the sources report nothing new and the route remains supported, save new dates under the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) and move on. Otherwise identify the effect on legal parking, the route, the usable bank, or permission to fish there. For [water levels](adr/0012-no-automated-high-water-gate.md), require a confirmed obstacle at that access. For [deep snow](adr/0027-deep-snow-and-access.md), credible local estimates can justify deactivation when they indicate access is likely impractical. Explain the uncertainty. For other conditions, keep the spot active unless the evidence establishes an obstacle or restriction.
 3. Choose the mechanism from the [table above](#active-inactive-and-temporarily-closed).
 4. Write the reason in plain sentences. Name the affected access and the obstacle, give the dates, and cite the sources.
 5. Set `nextReviewAt` to when the obstacle could plausibly change.
