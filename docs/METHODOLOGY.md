@@ -2,7 +2,7 @@
 title: Research methodology
 type: guide
 created: 2026-12-19
-updated: 2026-12-24
+updated: 2026-12-27
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
@@ -78,7 +78,7 @@ Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limi
 | A holiday or seasonal facility closure with posted dates | Add a `scheduledClosures` entry and leave `availability.active` as it was. Add `inactiveFrom` on the first closed day only when reopening needs a gate or notice check. |
 | A fishing rule closes the bank to all fishing between posted dates | Add a `scheduledClosures` entry that cites the rule. Recheck each year's rule before carrying it forward. |
 | The harvest season is closed for every accepted species the bank offers, and the access is open | Make the spot inactive until the season reopens, even when catch and release is legal. With confirmed first and last closed days, use a `scheduledClosures` entry that cites the rule. Otherwise use the availability record and set `nextReviewAt` near the expected opening. |
-| The harvest season is closed for some of the bank's species | Keep the spot active. Lower the monthly prospects to reflect what can legally be kept. |
+| The harvest season is closed for some of the bank's species | Keep the spot active. Lower the monthly prospects to reflect what can legally be kept. Follow [AGENTS.md](../AGENTS.md). |
 | An emergency closure "until further notice" | Make the spot inactive from the first closed day and set a near `nextReviewAt`. Reopen on a new notice. |
 | A health authority advises catch and release | Record it in `waterQuality` with `status: "active"` and `mealAdvice: "catch-and-release"`. The spot stays active and its keeper score shows as unknown. |
 | A swim or water-contact advisory | Record it in `waterQuality`. Check whether the same notice also restricts fishing or closes the park. |

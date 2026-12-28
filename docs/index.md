@@ -56,6 +56,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0023-mobile-position-at-launch]](adr/0023-mobile-position-at-launch.md) records reading the position when the app opens.
 - [[0024-unsaved-notification-settings]](adr/0024-unsaved-notification-settings.md) records the prompt before leaving unsaved notification settings.
 - [[0025-mobile-map-and-menu]](adr/0025-mobile-map-and-menu.md) covers individual mobile markers and the collapsed menu.
+- [[0026-best-effort-parking-and-latest-imagery]](adr/0026-best-effort-parking-and-latest-imagery.md) records best-effort parking pins and inspection on the latest available imagery.
 
 ## History
 
