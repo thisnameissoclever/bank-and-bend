@@ -6,7 +6,7 @@ This review covers the 208 spots with an availability, water-quality, or status 
 | --- | --- | --- |
 | Deep Lake, Millersylvania State Park | Available. The park closure notice is gone. | January 11 |
 | Columbia Slough, Kelley Point Park canoe access | Available. The trail project is finished. | January 11 |
-| Rooster Rock lagoon | Available through December 31. Closed January 1 through April 30 unless ODFW confirms that the lagoon is open. | January 11 |
+| Rooster Rock lagoon | Bank & Bend will mark the lagoon unavailable from January 1 through April 30 unless ODFW confirms fishing is allowed there. | January 11 |
 
 ## High water
 
@@ -36,4 +36,6 @@ The ledger lists 52 spots with an open access question. Most need a confirmed pa
 
 ## Requests that failed
 
-Some city, county, and river-gauge pages refused automated requests. A web reader opened the Linn County and City of Tillamook pages. The ledger lists every failed request and the spots it affects.
+The ledger records failed requests and the sources used in their place. [Metro’s code](https://ecode360.com/49319939) and [December rules](https://www.oregonmetro.gov/sites/default/files/2026-12/metro-administrative-rules-complete-20261209.pdf) cover Broughton Beach. [Clackamas County](https://www.clackamas.us/engineering/closures.html) listed no closure on the approach to Meadowbrook Bridge. [Tillamook County](https://tillamookcounty.gov/1500/Boat-Launches) lists Mapes Creek and Aldervale, where footing away from the ramps still needs confirmation.
+
+Two snow station requests failed. Only water quality was due at those spots, so their December 22 snow assessments and availability dates remain unchanged.

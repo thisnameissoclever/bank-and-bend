@@ -426,4 +426,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 ## 2026-12-28: due spot review
 
-- The [due spot review](research/2026-12-28-due-spot-review.md) covers 208 spots due by December 30. Deep Lake at Millersylvania and the Kelley Point canoe access are available again. The Rooster Rock lagoon closes January 1 through April 30.
+- The [due spot review](research/2026-12-28-due-spot-review.md) covers 208 spots due by December 30. Deep Lake at Millersylvania and the Kelley Point canoe access are available again. Bank & Bend will mark Rooster Rock lagoon unavailable from January 1 through April 30 unless Oregon confirms fishing is allowed there.
