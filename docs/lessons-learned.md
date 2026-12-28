@@ -8,6 +8,10 @@ verified_at: 705a357
 
 # Lessons learned
 
+## Update a shared audit guide at its source
+
+Editing the generated Claude copy of the spot audit made Agent Kit Sync treat it as independently maintained. It stopped tracking both files in that skill. Check the [copy list](../.agents/agent-kit-sync-copies.json) before editing a skill. Change the source, then verify after sync that both files still appear in the list and match their sources. Check relative links from both directories because the overdue audit lives only under `.agents/skills`.
+
 ## Explain the evidence behind a snow decision
 
 The Coldwater Lake explanation described snow covering the trail as a fact. It cited a measurement four miles away and omitted the model's estimate at the shore. The reviewer had inferred conditions along the walk. Compare the explanation with the dated sources and check that it distinguishes the observation, the estimate, and the likely effect on access. Follow [the snow access decision](adr/0027-deep-snow-and-access.md).

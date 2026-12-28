@@ -422,3 +422,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## December 28, 2026. Deep snow and fishing access
 
 - [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md) records when credible local estimates can justify an unavailable listing and how to explain uncertainty.
+- [[lessons-learned]](lessons-learned.md) explains how to keep both copies of the spot audit current.
