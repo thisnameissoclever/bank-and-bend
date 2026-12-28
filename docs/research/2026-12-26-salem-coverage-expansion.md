@@ -17,6 +17,7 @@
 - [December 27 leftover-lead decisions](#december-27-leftover-lead-decisions)
 - [December 27 remaining inactive review](#december-27-remaining-inactive-review)
 - [December 27 latest imagery recheck](#december-27-latest-imagery-recheck)
+- [December 27 Lincoln Access and Bluegill Lake recheck](#december-27-lincoln-access-and-bluegill-lake-recheck)
 
 ## Scope and method
 
@@ -390,3 +391,30 @@ Twelve listings still cited only 2024 imagery after newer Esri dates were availa
 | St. Louis Ponds | September 16, 2025 | The moved fishing pin is on the paved fishing platform |
 | Sheridan Pond | June 5, 2025 | The earlier moved pin sat in the water. The pin is now on the pale shore beside the small structure, at `45.08810, -123.38972` |
 | Woodburn Pond | September 16, 2025 | The fishing pin sits on the southeast bank beside a small pale opening. Trees shade part of that bank. The pins and the active status did not change |
+
+## December 27 Lincoln Access and Bluegill Lake recheck
+
+This recheck activated Lincoln Access and kept Bluegill Lake inactive. The 28 additions are now 25 active and 3 inactive: Dallas City Park, Bluegill Lake, and Eola Bend. Twenty-five access audits are `supported`, one is `unresolved`, and two are `blocked`. The 20-mile circle holds 57 listings, 52 active and 5 inactive. The 20.5-mile buffer holds 59 listings, 54 active and 5 inactive.
+
+### Lincoln Access
+
+Lincoln Access (`willamette-lincoln-access-bank`) was inactive because the walk to a usable standing place was treated as unconfirmed. The evidence supports the entrance, the lot, and the path to the water:
+
+- **Entrance:** [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&pano=8ULwUksz0rfh2FHdm1YMBQ&heading=26&pitch=0&fov=80) from June 2026 shows the entrance at the bend in Lincoln Road NW. The day-use lane passes an open gate and runs into the trees. A white sign there reads "Day Use Area, Willamette River Greenway," and a brown sign beside it says hunting is prohibited. The fenced dirt driveway next to the lane, marked "Posted," is private.
+- **Lot:** state aerial images from [2018](https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2018/OSIP_2018_WM/ImageServer/exportImage?bbox=-13701005.19,5624965.72,-13700855.19,5625115.72&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image) and [2022](https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2022/OSIP_2022_WM/ImageServer/exportImage?bbox=-13701005.19,5624965.72,-13700855.19,5625115.72&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image) show a vehicle in a small clearing at `45.02259, -123.07774`, inside the state parcel. Google satellite imagery shows the same clearing. The Oregon Parklands layer lists 12 parking spaces and general water access.
+- **Path and bank:** a [May 23, 2025 post](http://www.casingoregon.com/2025/05/finding-oregons-roots-lincoln-and.html) says the path "leads to a small side branch of the Willamette." Its photo of the side branch, dated May 10, 2025 in the file name, was taken at the water's edge. The channel is about 50 meters from the lot in a straight line. The [2004 Willamette River Trail inventory](https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf) lists primitive paths and a gravel shore.
+- **Permission:** no manager rule or notice that bars fishing or closes the bank was found. The [State Parks Greenway page](https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=194) says some Greenway lands protect "places where you can pull your canoe to shore, fish or walk along the river." It does not name Lincoln Access.
+
+The parking pin moved from the Doaks Ferry lot at `45.01822, -123.07731` to the day-use lot. The walk is 1 to 3 minutes. The ease-of-access score rose from 4 to 6 because the walk no longer starts at Doaks Ferry, and the research-confidence score rose from 3 to 4. Trees hide the exact standing place, so the fishing pin stays withheld. The separate pools seen in summer 2024 are seasonal low water, and the season notes and monthly scores carry them. Doaks Ferry Access is a separate listing for the main-river bank.
+
+County taxlots place about the first 35 meters of the lane outside the state parcel. The state sign and the gate support public entry there, and the easement or road document was not found. No catch report for this property was found. The posted hours, the room to stand, and the fish in the channel are still unknown.
+
+### Bluegill Lake
+
+Bluegill Lake (`bluegill-lake-cascades-gateway-bank`) stays inactive, with its access audit `blocked`. The [city page](https://www.cityofsalem.net/cascades-gateway-park), read December 27, says the west side of Cascades Gateway Park is open, including Wirth Lake Access. It says the east side is closed, including the Mill Creek area, the playground, the Blue Gill Shelter, the Beaver Grove Shelter, and the park restrooms. The lake, its lot, and the walk between them are on the east side. The footbridge from the west side leads into the closed area.
+
+[Google satellite imagery](https://www.google.com/maps/@44.91424,-122.99132,200m/data=!3m1!1e3) marked 2026 was inspected December 27. Its capture date is unknown. It shows the lake, the lawn and lot to its east, and Mill Creek to its west and south. Trees still hide the shore, as they do in the February 3, 2024 Esri image and the summer 2024 state image. The fishing pin stays withheld, and the city closure is still the reason the listing is inactive.
+
+The listing had understated the catches. [Fishbrain](https://fishbrain.com/fishing-waters/V3rdu_z0/bluegill-lake), reread December 27, shows 50 logged catches and lists bank fishing. The top species are largemouth bass, common carp, and bluegill, and yellow perch is among the recent reports. The page shows no catch dates, so the scores did not change. Walter Wirth Lake is the open fishery in the same park.
+
+Neither listing has a saved shared availability record, so `data/spots.json` sets their status on the live site after publication.

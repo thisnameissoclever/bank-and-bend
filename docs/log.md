@@ -405,3 +405,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 - [[COVERAGE]](COVERAGE.md) and the Salem coverage expansion give 20.08 miles for Sheridan Pond and 20.11 miles for Lafayette Locks, measured to the parking pins.
 - The status text at Luckiamute West Pond carries the reported request to keep back from the turtle-nesting area. The listing stays active.
 - The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) counts 17 older audit rows updated. The expansion ledger gives 20.08 miles for Sheridan Pond and 20.11 miles for Lafayette Locks.
+
+## 2026-12-27: Lincoln Access activated
+
+- [[COVERAGE]](COVERAGE.md) counts 28 Salem additions, 25 active and 3 inactive, and 656 locations. The three inactive additions are Dallas City Park, Bluegill Lake, and Eola Bend. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-lincoln-access-and-bluegill-lake-recheck) records the entrance, lot, and path evidence for Lincoln Access, its new parking pin, and why Bluegill Lake stays inactive.
