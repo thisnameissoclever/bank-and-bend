@@ -17,3 +17,5 @@ The county's construction notice scheduled the lower park to reopen October 15. 
 The state's rules for the lower East Fork allow retention of hatchery Chinook and coho through December 31. Winter trout rules continue through March 15, with wild rainbow and all cutthroat released. The emergency-rule list returned no entries for the Lewis River and its forks. The existing 2027 fishing closure dates still apply. [State fishing rules](https://www.eregulations.com/washington/fishing/columbia-basin-rivers-special-rules-l-n) · [Emergency rules filtered to the Lewis River](https://wdfw.wa.gov/fishing/regulations/emergency-rules?type=26746&river=26924)
 
 Both records had no saved shared availability revision when checked. Publishing the revised catalog will apply the updated availability.
+
+The previous lower-bank record estimated a 5 to 12 minute walk and assigned ratings for the amount of bank, access, current, privacy, and physical space by assuming openings along the restored trail. Research confirmed the walk to the overlook. The walk duration to a fishing position and the ratings that depend on that position are now unknown.

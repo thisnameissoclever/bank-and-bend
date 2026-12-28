@@ -10,7 +10,7 @@ verified_at: 705a357
 
 ## Check what anglers can find after an access decision changes
 
-The December 21 review hid both Daybreak banks. The December 23 correction covered the spots paused in that day's work, leaving earlier decisions in place. When an access rule changes, look for earlier decisions based on the same evidence. Check the walk and footing at each bank separately under the [high-water decision](adr/0012-no-automated-high-water-gate.md).
+The December 21 review hid previously verified banks based on high-water readings. The December 23 correction covered the spots paused in that day's work, leaving earlier decisions in place. When an access rule changes, scan inactive records, unresolved audits, and shared availability for older decisions based on the same evidence. Review each affected bank and verify the published status and directions under the [high-water decision](adr/0012-no-automated-high-water-gate.md).
 
 Neither bank matched a search for “Daybreak Regional Park and Boat Launch” even with filters cleared. Check the full facility name in Explore on the website and mobile app. With filters cleared, each associated bank should appear. With default filters, check which banks qualify and why.
 

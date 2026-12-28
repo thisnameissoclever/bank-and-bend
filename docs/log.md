@@ -409,3 +409,8 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-27: finding Daybreak
 
 - [[lessons-learned]](lessons-learned.md) records how to check earlier access decisions and search for both banks by the full park and launch name.
+
+## 2026-12-27: correct water-level availability
+
+- [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md) requires a confirmed access barrier before high water changes an existing verified listing.
+- The [water-level availability review](research/2026-12-27-water-level-availability.md) records the catalog corrections, shared availability changes, and remaining access questions.
