@@ -262222,26 +262222,26 @@
     "species": [
       "smallmouth bass"
     ],
-    "description": "A wooded state Greenway property at the old Lincoln townsite, beside a side channel of the Willamette. The map marker shows the general area of its south end.",
+    "description": "A wooded state Greenway day-use area at the old Lincoln townsite, beside a side channel of the Willamette. The map marker shows the general area of its south end.",
     "scores": {
       "seclusion": 8,
       "bankQuantity": null,
       "bankQuality": null,
-      "accessEase": 4,
+      "accessEase": 6,
       "waterManageability": 7,
       "scenery": 7,
       "seasonalProspects": null,
-      "evidence": 3
+      "evidence": 4
     },
     "scoreReasons": {
       "seclusion": "Woods surround the channel, and the main river is on the far side of a wooded strip.",
       "bankQuantity": "No score because trees hide the bank.",
       "bankQuality": "No score because trees hide the bank.",
-      "accessEase": "Park at the Doaks Ferry lot. The path to the side channel is longer than the Doaks river path.",
+      "accessEase": "The side channel is about 50 meters from the day-use lot in a straight line, by a path through trees. The surface and slope of the path are unknown.",
       "waterManageability": "The channel is narrow and had little or no current in summer 2024.",
       "scenery": "A quiet, wooded side channel at an old river townsite.",
       "seasonalProspects": "In Bank & Bend's opinion, bass fishing in this part of the river is best from late spring through early fall. The side channel may be too low in summer.",
-      "evidence": "State parks owns the property, and a 2025 visitor describes the path. No source names fishing here."
+      "evidence": "A state sign marks the day-use area, aerial images show the lot, and a 2025 visitor photographed the channel from the water's edge. Trees hide the bank, and no catch report was found."
     },
     "sources": [
       {
@@ -262258,7 +262258,7 @@
         "url": "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
         "checkedAt": "2026-12-27",
         "kind": "manager",
-        "supports": "Lists Lincoln Access as state-owned Greenway land with 12 parking spaces. The map marker is inside the parcel."
+        "supports": "Lists Lincoln Access as state-owned Greenway land with 12 parking spaces and general water access. The map marker and the parking pin are inside the parcel."
       },
       {
         "id": "water-trail-2004-20261227",
@@ -262266,7 +262266,7 @@
         "url": "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
         "checkedAt": "2026-12-27",
         "kind": "access",
-        "supports": "Lists drive-in and walk-in entry, parking, primitive paths, and a gravel shore at Lincoln."
+        "supports": "Lists drive-in and walk-in entry, parking, primitive paths, and a gravel shore at Lincoln. Its gravel-shore point is about 235 meters east of the day-use lot, toward the main river."
       },
       {
         "id": "blog-lincoln-20261227",
@@ -262274,7 +262274,7 @@
         "url": "http://www.casingoregon.com/2025/05/finding-oregons-roots-lincoln-and.html",
         "checkedAt": "2026-12-27",
         "kind": "access",
-        "supports": "The May 23, 2025 post describes a sign reading \"Doaks Lincoln\" across Highway 221 and a small road to a T. At the other side of the T from the Doaks Ferry lot, \"the path here leads to a small side branch of the Willamette.\"",
+        "supports": "The May 23, 2025 post describes a sign reading \"Doaks Lincoln\" across Highway 221 and a small road to a T. At the other side of the T from the Doaks Ferry lot, \"the path here leads to a small side branch of the Willamette.\" A photo captioned \"Side branch of the Willamette\" shows open water from the water's edge. Its file name carries the date May 10, 2025.",
         "publishedAt": "2025-05-23"
       },
       {
@@ -262340,7 +262340,7 @@
         "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13701918.69,5624907.00,-13699518.69,5627307.00&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
-        "supports": "Esri dates this image February 3, 2024. The side channel joins the river at both ends. The river was high that day. No parking lot is visible."
+        "supports": "Esri dates this image February 3, 2024. The side channel joins the river at both ends. The river was high that day. Trees hide the lot in this wide view."
       },
       {
         "id": "state-site-20261227",
@@ -262348,7 +262348,7 @@
         "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13701358.11,5624597.47,-13700424.36,5625531.22&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
-        "supports": "Open water in the side channel ends before it reaches the river, with plants filling the gap. Trees hide the path and the banks."
+        "supports": "Open water in the side channel ends before it reaches the river, with plants filling the gap. Trees hide the path and the banks. The road turns south at the foot of the day-use lane, and the side channel lies just east of the lane."
       },
       {
         "id": "state-channel-20261227",
@@ -262359,63 +262359,125 @@
         "supports": "The channel is a string of separate pools with plants between them."
       },
       {
-        "id": "doaks-esri-20261227",
-        "title": "Esri World Imagery, February 3, 2024: Doaks Ferry Access",
-        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13701020.01,5624190.15,-13700688.98,5624521.18&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "id": "oprd-greenway-fishing-20261227",
+        "title": "Oregon State Parks: Willamette River Greenway and Water Trail",
+        "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=194",
         "checkedAt": "2026-12-27",
-        "kind": "aerial imagery",
-        "supports": "Esri dates this image February 3, 2024. The gravel lot that serves the Doaks Lincoln T is visible."
+        "kind": "manager",
+        "supports": "Says some Greenway lands protect \"places where you can pull your canoe to shore, fish or walk along the river.\" A check of the page found no closure or fishing ban at Lincoln Access."
       },
       {
-        "id": "doaks-state-20261227",
-        "title": "Oregon state aerial imagery, summer 2024: Doaks Ferry Access",
-        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700939.38,5624270.78,-13700769.62,5624440.54&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "id": "google-street-view-20261227",
+        "title": "Google Street View, June 2026: Lincoln Access entrance, Lincoln Road NW",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=8ULwUksz0rfh2FHdm1YMBQ&heading=26&pitch=0&fov=80",
+        "checkedAt": "2026-12-27",
+        "kind": "street view",
+        "supports": "A white sign reads \"Day Use Area, Willamette River Greenway.\" A brown sign beside it says hunting is prohibited. The signed lane passes a gate that appears to be swung open and runs into the trees. A fence separates it from a private dirt driveway, where a sign on the fence reads \"Posted.\""
+      },
+      {
+        "id": "google-satellite-20261227",
+        "title": "Google Maps satellite: Lincoln Access day-use lot",
+        "url": "https://www.google.com/maps/@45.02259,-123.07774,200m/data=!3m1!1e3",
         "checkedAt": "2026-12-27",
         "kind": "aerial imagery",
-        "supports": "The parking pin is on the gravel lot at the Doaks Lincoln T."
+        "supports": "Shows a clearing in the trees at the parking pin, the side channel to the east, and the river farther east. Trees hide the path and the bank. The photo date is unknown."
+      },
+      {
+        "id": "state-lot-2018-20261227",
+        "title": "Oregon state aerial imagery, 2018: Lincoln Access day-use lot",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2018/OSIP_2018_WM/ImageServer/exportImage?bbox=-13701005.19,5624965.72,-13700855.19,5625115.72&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "A lane runs north through the trees to a small clearing with what looks like a parked vehicle in it. The side channel is about 50 meters to the east."
+      },
+      {
+        "id": "state-lot-2022-20261227",
+        "title": "Oregon state aerial imagery, 2022: Lincoln Access day-use lot",
+        "url": "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2022/OSIP_2022_WM/ImageServer/exportImage?bbox=-13701005.19,5624965.72,-13700855.19,5625115.72&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Shows what looks like a parked vehicle in the same clearing. Trees hide the path to the side channel."
+      },
+      {
+        "id": "oprd-park-rules-20261227",
+        "title": "Oregon Administrative Rules, chapter 736, division 10: state park rules",
+        "url": "https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3414",
+        "checkedAt": "2026-12-27",
+        "kind": "regulations",
+        "supports": "The general park rules bar entry to a closed area. A search of these rules found no fishing ban at Lincoln Access. Day-use hours are dawn to dusk unless posted otherwise. Hunting is allowed on some Greenway properties, and the brown sign at this entrance says hunting is prohibited."
+      },
+      {
+        "id": "polk-taxlots-20261227",
+        "title": "Polk County: taxlot layer",
+        "url": "https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Acct_35/FeatureServer/0",
+        "checkedAt": "2026-12-27",
+        "kind": "agency",
+        "supports": "County taxlots place about the first 35 meters of the signed lane on a private parcel. The day-use lot pin at 45.02259, -123.07774 is on the state parcel. The state sign and the gate mark the lane as the public entrance. No easement document was found."
+      },
+      {
+        "id": "osmb-guide-2007-20261227",
+        "title": "Oregon State Marine Board: Willamette River Recreation Guide, December 2007",
+        "url": "https://www.oregon.gov/OSMB/forms-library/Documents/Publications/WillametteRiverGuide07.pdf",
+        "checkedAt": "2026-12-27",
+        "kind": "fishery",
+        "supports": "Says many sloughs and side channels between Albany and St. Paul lure anglers for bass, crappie, and other panfish. Its Lincoln Access entry at river mile 77 covers only the town's history."
+      },
+      {
+        "id": "odfw-smallmouth-layer-20261227",
+        "title": "ODFW: smallmouth bass distribution, Willamette River at Lincoln Access",
+        "url": "https://nrimp.dfw.state.or.us/arcgis/rest/services/FHD/OregonFishHabitatDistribution/FeatureServer/89/query?geometry=-123.0768%2C45.0231&geometryType=esriGeometryPoint&inSR=4326&distance=30&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-27",
+        "kind": "fishery",
+        "supports": "Draws the Willamette River line for smallmouth bass along part of this channel. The basis is documented 2013 seine and electrofishing observations for the Willamette as a whole, revised March 27, 2019."
       }
     ],
     "parking": {
-      "lat": 45.01822,
-      "lng": -123.07731,
-      "label": "Doaks Ferry gravel lot",
-      "confidence": "Best-effort pin in the lot that serves the Doaks Lincoln T",
-      "notes": "From Highway 221, follow the Doaks Lincoln sign to the T. The lot is on the right. The Lincoln path is on the other side of the T.",
+      "lat": 45.02259,
+      "lng": -123.07774,
+      "label": "Lincoln Access day-use lot",
+      "confidence": "Best-effort pin in the small lot visible in state aerial images from 2018 and 2022",
+      "notes": "Small unpaved lot in a clearing among the trees.",
       "sourceIds": [
-        "blog-lincoln-20261227",
+        "google-street-view-20261227",
         "oprd-parklands-20261227",
-        "doaks-esri-20261227",
-        "doaks-state-20261227"
+        "state-lot-2018-20261227",
+        "state-lot-2022-20261227",
+        "google-satellite-20261227"
       ]
     },
     "fishing": null,
     "pinGaps": {
-      "fishing": "Trees hide the side-channel bank in the latest Esri image, dated February 3, 2024. A 2025 visitor describes a path to the side channel."
+      "fishing": "A 2025 visitor reached the side channel by path and photographed it from the water's edge. Trees hide that spot in aerial images, so the exact standing place is not pinned."
     },
     "visualVerification": {
       "status": "partial",
-      "method": "Latest Esri World Imagery dated February 3, 2024, and state aerial imagery from summer 2024.",
-      "notes": "The Doaks Ferry gravel lot and the side channel are visible. Trees hide the side-channel bank.",
+      "method": "Google Street View from June 2026, Google satellite imagery with no photo date, Esri World Imagery dated February 3, 2024, and state aerial imagery from 2018, 2022, and summer 2024.",
+      "notes": "The signed entrance, the gate, the lot, and the side channel are visible. Trees hide the path and the bank. Trees cover most of the lot in the 2024 images, and the summer 2024 state image still shows openings in the canopy there.",
       "sourceIds": [
+        "google-street-view-20261227",
+        "google-satellite-20261227",
+        "state-lot-2018-20261227",
+        "state-lot-2022-20261227",
         "esri-site-20261227",
-        "doaks-esri-20261227",
-        "doaks-state-20261227",
         "state-site-20261227",
         "state-channel-20261227"
       ]
     },
     "walk": {
-      "minutes": null,
-      "description": "From the lot, take the path on the other side of the T to the side channel. The walk is longer than the Doaks river path."
+      "minutes": [
+        1,
+        3
+      ],
+      "description": "The side channel is about 50 meters east of the lot in a straight line, reached by a path through the trees."
     },
-    "accessNotes": "From Highway 221, follow the road signed \"Doaks Lincoln\" to the T. Doaks Ferry is to the right, and the Lincoln path is at the other side. Doaks Ferry Access is the main-river bank from the same lot.",
+    "accessNotes": "From Highway 221, follow the road signed \"Doaks Lincoln\" to the bend. Take the signed day-use lane into the trees. The fenced driveway beside it, marked Posted, is private. Doaks Ferry Access, farther along the road, has its own lot and a rocky bank on the main river.",
     "retentionNotes": "Smallmouth bass have no daily limit. Release all trout. An Oregon license is required.",
     "seasonNotes": "Smallmouth bass are usually most active from May through October. The channel shrank to separate pools in summer 2024.",
-    "crowdNotes": "The shared lot is small, which likely keeps use light.",
-    "fishingBackground": "No catch report or other mention of fishing at this property was found.",
+    "crowdNotes": "State parks lists 12 parking spaces, and the visible clearing is small. No crowd report was found.",
+    "fishingBackground": "No catch report for this property was found. The Marine Board's 2007 river guide says many sloughs and side channels between Albany and St. Paul draw anglers for bass, crappie, and other panfish. State parks says some Greenway lands along the river are places to fish.",
     "currentStatus": {
-      "label": "Standing place unconfirmed",
-      "summary": "Lincoln Access is public Greenway land, and a 2025 visitor describes a path from the Doaks Ferry T to a side channel. Trees hide the bank. The walk to a usable standing place still needs confirmation.",
+      "label": "",
+      "summary": "This state Greenway day-use area has a signed entrance, a small lot, and a path to a side channel of the Willamette. A visitor photographed the channel from the water's edge in May 2025. No closure or fishing ban was found.",
       "checkedAt": "2026-12-27"
     },
     "history": {
@@ -262423,52 +262485,73 @@
       "notes": ""
     },
     "unknowns": [
-      "Where the path meets the water, and whether there is room to stand.",
-      "Whether the channel holds bass, and when it connects to the river."
+      "Where along the channel there is the most room to stand and cast.",
+      "The posted hours, and whether the gate is ever closed.",
+      "Whether the channel holds bass, and when it connects to the river.",
+      "Which easement or road document covers the first 35 meters of the lane, on a private parcel. None was found."
     ],
     "researchLog": [
       "2026-12-27: Added as inactive with both pins withheld. State ownership and a 2025 account of the path support the listing. The summer 2024 state image shows the side channel as separate pools, so a usable bank and a connected channel still need confirmation.",
       "2026-12-27: Set active. Lincoln Access is public Greenway land. Parklands lists 12 parking spaces. A May 23, 2025 visitor describes the Doaks Lincoln road to a T, with the small lot on the right and a path on the other side to a side branch of the Willamette. Parking uses the Doaks Ferry gravel lot at 45.01822, -123.07731. Trees hide the side-channel bank in the February 3, 2024 Esri image, so the fishing pin stays withheld. Summer 2024 low water is seasonal.",
-      "2026-12-27: Set inactive. A 2025 visitor describes a path to the side channel. Trees hide the bank in the February 3, 2024 Esri image. The record still asks where the path meets the water and whether there is room to stand. Doaks Ferry Access already covers the confirmed main-river bank from the same lot."
+      "2026-12-27: Set inactive. A 2025 visitor describes a path to the side channel. Trees hide the bank in the February 3, 2024 Esri image. The record still asks where the path meets the water and whether there is room to stand. Doaks Ferry Access already covers the confirmed main-river bank from the same lot.",
+      "2026-12-27: Set active, with the access audit supported. Google Street View from June 2026 shows a Willamette River Greenway day-use sign and a gate at the bend in Lincoln Road NW, on the lane into the trees. The gate appears to be swung open. The fenced driveway beside it, marked Posted, is private. State images from 2018 and 2022 show what looks like a parked vehicle in a small lot at 45.02259, -123.07774, inside the state parcel. A visitor photographed the side channel from the water's edge on May 10, 2025. The parking pin moved to that lot from the Doaks Ferry lot at 45.01822, -123.07731. County taxlots place about the first 35 meters of the lane outside the state parcel; the state sign and gate support public entry there. No manager rule or notice that bars fishing or closes the bank was found. Trees hide the exact standing place, so the fishing pin stays withheld. The separate pools seen in summer 2024 are seasonal low water.",
+      "2026-12-27: Searched for a rule or notice that closes this bank or bars fishing there. The search covered the State Parks Willamette River Greenway page, the Oregon Parklands layer, Oregon Administrative Rules (OAR) chapter 736 division 10, ODFW Willamette Zone rules, and emergency closure notices. None of those closed the bank or barred fishing there, so bank fishing is treated as allowed. Day-use hours in OAR 736-010-0020 are dawn to dusk unless posted otherwise, and no posted hours were found. Added the park rules and the Polk County taxlot layer as sources. The taxlots place about the first 35 meters of the signed lane on a private parcel and the lot pin on the state parcel. No easement document was found. The gravel-shore point in the 2004 inventory is about 235 meters east of the lot, toward the main river. The evidence for the side-channel bank is the May 2025 photo from the water's edge, the public day-use entrance, and the lot. The road from Highway 221 runs east to the bend. South from the bend is the Doaks Ferry lot. North from the bend is the signed day-use lane, and the only side channel at that junction lies just east of the lane. The visitor's \"other side of the T\" is therefore the day-use lane. The visitor's account places the path on that side of the junction, and trees hide where the path leaves the lot.",
+      "2026-12-27: Added two fishery sources. The Marine Board's December 2007 river guide says many sloughs and side channels between Albany and St. Paul lure anglers for bass, crappie, and other panfish. ODFW's smallmouth bass habitat map draws the Willamette River line along part of this channel, based on 2013 seine and electrofishing observations for the river as a whole. This evidence is indirect. No catch report, angler account, or State Parks page that names fishing at Lincoln Access was found. The fishery sources left the scores unchanged. On December 27, 2026, the owner chose to activate Lincoln Access with this indirect fishing evidence.",
+      "2026-12-27: Recorded two score changes made with the activation. Ease of access rose from 4 to 6 because the walk starts at the day-use lot. Research confidence rose from 3 to 4 because the entrance and lot are now documented. Trees cover most of the lot in the 2024 images, and the summer 2024 state image still shows openings in the canopy there. Retired sources doaks-esri-20261227 and doaks-state-20261227, which show the Doaks Ferry lot, because parking is now pinned at the day-use lot."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
-      "status": "unresolved",
+      "status": "supported",
       "checkedAt": "2026-12-27",
-      "summary": "The Doaks Ferry lot and a 2025 path account support the listing. Trees hide the bank, and the standing place still needs confirmation.",
+      "summary": "Take the lane with the Day Use Area sign, park in the small lot, and follow the path to the side channel. Trees hide the exact standing place, so only the parking is pinned.",
       "parkingVerified": true,
       "fishingVerified": false,
-      "routeVerified": false,
+      "routeVerified": true,
       "sourceIds": [
         "oprd-parklands-20261227",
+        "oprd-greenway-fishing-20261227",
         "water-trail-2004-20261227",
         "blog-lincoln-20261227",
+        "google-street-view-20261227",
+        "google-satellite-20261227",
+        "state-lot-2018-20261227",
+        "state-lot-2022-20261227",
         "esri-site-20261227",
-        "doaks-esri-20261227",
-        "doaks-state-20261227",
         "state-site-20261227",
-        "state-channel-20261227"
+        "state-channel-20261227",
+        "oprd-park-rules-20261227",
+        "polk-taxlots-20261227"
       ],
       "findings": [
-        "The state lists Lincoln Access as Greenway land with 12 parking spaces.",
-        "A May 23, 2025 visitor describes the Doaks Lincoln road to a T: right is the small lot, and the other side of the T has a path to a small side branch of the Willamette.",
-        "Doaks Ferry Access already uses that lot at 45.01822, -123.07731.",
-        "Trees hide the side-channel bank in the February 3, 2024 Esri image.",
-        "The walk to a usable standing place still needs confirmation."
+        "State parks lists Lincoln Access as Greenway land with 12 parking spaces and general water access.",
+        "Google Street View from June 2026 shows a day-use sign and a gate at the entrance, beside a private driveway. The gate appears to be swung open.",
+        "State images from 2018 and 2022 show what looks like a parked vehicle in the small lot, inside the state parcel.",
+        "County taxlots place about the first 35 meters of the lane on a private parcel. The state day-use sign and the gate mark it as the public entrance. No easement document was found.",
+        "The 2004 Willamette River Trail inventory lists drive-in and walk-in entry, parking, and primitive paths. Its gravel-shore point is about 235 meters east of the lot, toward the main river.",
+        "A May 23, 2025 post says a path leads to a small side branch of the Willamette, and its photo was taken at the water's edge.",
+        "The day-use lane leaves the north side of the bend, and the side channel lies just east of it.",
+        "Trees hide the exact standing place in aerial images.",
+        "No manager rule or notice that bars fishing or closes the bank was found."
       ]
     },
     "availability": {
-      "active": false,
-      "reason": "Lincoln Access is public Greenway land, and a 2025 visitor describes a path from the Doaks Ferry T to a side channel. Trees hide the bank. The walk to a usable standing place still needs confirmation.",
+      "active": true,
+      "reason": "This state Greenway day-use area has a signed entrance, a small lot, and a path to a side channel of the Willamette. A visitor photographed the channel from the water's edge in May 2025. No closure or fishing ban was found.",
       "checkedAt": "2026-12-27",
-      "nextReviewAt": "2027-03-15",
+      "nextReviewAt": "2027-01-26",
       "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=194",
         "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
         "http://www.casingoregon.com/2025/05/finding-oregons-roots-lincoln-and.html",
+        "https://www.google.com/maps/@?api=1&map_action=pano&pano=8ULwUksz0rfh2FHdm1YMBQ&heading=26&pitch=0&fov=80",
+        "https://www.google.com/maps/@45.02259,-123.07774,200m/data=!3m1!1e3",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2018/OSIP_2018_WM/ImageServer/exportImage?bbox=-13701005.19,5624965.72,-13700855.19,5625115.72&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2022/OSIP_2022_WM/ImageServer/exportImage?bbox=-13701005.19,5624965.72,-13700855.19,5625115.72&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13701918.69,5624907.00,-13699518.69,5627307.00&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13701020.01,5624190.15,-13700688.98,5624521.18&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700939.38,5624270.78,-13700769.62,5624440.54&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13701358.11,5624597.47,-13700424.36,5625531.22&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13701358.11,5624597.47,-13700424.36,5625531.22&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=3414",
+        "https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Acct_35/FeatureServer/0"
       ]
     },
     "privacyReview": {
@@ -262521,7 +262604,9 @@
         "odfw-zone-20261226",
         "odfw-2027-20261226",
         "odfw-warmwater-20261226",
-        "state-channel-20261227"
+        "state-channel-20261227",
+        "osmb-guide-2007-20261227",
+        "odfw-smallmouth-layer-20261227"
       ],
       "reviewedAt": "2026-12-27"
     }
@@ -262564,8 +262649,8 @@
       "accessEase": "The east-shore lawn is about 70 meters from the lot in a straight line.",
       "waterManageability": "Still water in a small lake.",
       "scenery": "A tree-lined lake in a city park beside a freeway.",
-      "seasonalProspects": "Perch and crappie may be kept all year. Few catch reports were found.",
-      "evidence": "A fishing app logs a yellow perch here and lists bank fishing. ODFW records an undocumented observation of black crappie."
+      "seasonalProspects": "Perch and crappie may be kept all year. Fishbrain shows 50 logged catches without dates, led by largemouth bass, common carp, and bluegill.",
+      "evidence": "Fishbrain shows 50 logged catches, including yellow perch, and lists bank fishing. ODFW has an undocumented observation of black crappie."
     },
     "sources": [
       {
@@ -262582,7 +262667,7 @@
         "url": "https://fishbrain.com/fishing-waters/V3rdu_z0/bluegill-lake",
         "checkedAt": "2026-12-27",
         "kind": "fishery",
-        "supports": "Logs a yellow perch at the lake and lists bank fishing."
+        "supports": "Shows 50 logged catches. The top species are largemouth bass, common carp, and bluegill, and yellow perch is among the recent reports. Lists bank fishing. The page shows no catch dates."
       },
       {
         "id": "fishbyte-bluegill-20261227",
@@ -262671,15 +262756,41 @@
         "checkedAt": "2026-12-27",
         "kind": "agency",
         "supports": "Records black crappie in Blue Gill Lake as an undocumented observation, revised February 19, 2019."
+      },
+      {
+        "id": "google-satellite-20261227",
+        "title": "Google Maps satellite: Bluegill Lake",
+        "url": "https://www.google.com/maps/@44.91424,-122.99132,200m/data=!3m1!1e3",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Shows the lake, the lawn and parking lot to its east, and Mill Creek to its west and south. Trees hide the shore. The footer reads Imagery ©2026 Airbus, Maxar Technologies, and the capture date is unknown."
+      },
+      {
+        "id": "google-satellite-wide-20261227",
+        "title": "Google Maps satellite: Bluegill Lake, Mill Creek, and Walter Wirth Lake",
+        "url": "https://www.google.com/maps/@44.9130,-122.9905,800m/data=!3m1!1e3",
+        "checkedAt": "2026-12-27",
+        "kind": "aerial imagery",
+        "supports": "Shows Blue Gill Lake north of Mill Creek, the dog park and Walter Wirth Lake south of the creek, and the footbridge across the creek. The footer reads Imagery ©2026 Airbus, Maxar Technologies, and the capture date is unknown."
+      },
+      {
+        "id": "salem-reporter-2022-20261227",
+        "title": "Salem Reporter: Cascades Gateway Park to reopen Monday, July 29, 2022",
+        "url": "https://www.salemreporter.com/2022/07/29/cascades-gateway-park-to-reopen-monday-a-year-after-city-officially-ended-sanctioned-homeless-camping/",
+        "checkedAt": "2026-12-27",
+        "kind": "local reporting",
+        "supports": "Says the park had been closed to the public since August 19, 2021, and that the west side was scheduled to reopen August 1, 2022.",
+        "publishedAt": "2022-07-29"
       }
     ],
     "parking": {
       "lat": 44.91415,
       "lng": -122.99044,
       "label": "East-side lot near Bluegill Lake",
-      "confidence": "Confirmed on Oregon state aerial imagery from summer 2024 and Esri World Imagery from February 3, 2024",
+      "confidence": "Confirmed on Oregon state aerial imagery from summer 2024 and Esri World Imagery from February 3, 2024. The lot is also visible in Google satellite imagery inspected December 27, 2026.",
       "notes": "The city has closed this side of the park.",
       "sourceIds": [
+        "google-satellite-20261227",
         "state-site-20261227",
         "esri-site-20261227",
         "salem-cascades-20261227"
@@ -262687,13 +262798,15 @@
     },
     "fishing": null,
     "pinGaps": {
-      "fishing": "Trees hide the lake shore in Esri and state aerial images from 2024, so no clear standing place could be confirmed."
+      "fishing": "Trees hide the lake shore in Google satellite imagery inspected December 27, 2026, and in Esri and state aerial images from 2024, so no clear standing place could be confirmed."
     },
     "visualVerification": {
       "status": "partial",
-      "method": "Latest Esri World Imagery dated February 3, 2024, and centered state aerial imagery from summer 2024.",
-      "notes": "The lot and the lawn are visible. Trees hide the shore.",
+      "method": "Google satellite imagery inspected December 27, 2026, Esri World Imagery dated February 3, 2024, and centered state aerial imagery from summer 2024.",
+      "notes": "The Google imagery is marked 2026, and its capture date is unknown. It shows the lot and the lawn. Trees hide the shore there and in the 2024 images. A wider Google view shows the footbridge across Mill Creek.",
       "sourceIds": [
+        "google-satellite-20261227",
+        "google-satellite-wide-20261227",
         "esri-site-20261227",
         "state-site-20261227"
       ]
@@ -262709,7 +262822,7 @@
     "retentionNotes": "Perch and crappie have no daily limit. An Oregon license is required.",
     "seasonNotes": "Perch and crappie may be kept all year.",
     "crowdNotes": "No crowd report was found.",
-    "fishingBackground": "A fishing app logs a yellow perch here and lists bank fishing. ODFW's fish records include black crappie from an undocumented observation.",
+    "fishingBackground": "Fishbrain shows 50 logged catches here, including largemouth bass, common carp, bluegill, and yellow perch, and lists bank fishing. ODFW's fish records include black crappie from an undocumented observation.",
     "currentStatus": {
       "label": "Unavailable",
       "summary": "Salem has closed the east side of Cascades Gateway Park, including the Blue Gill Shelter beside this lake, for maintenance and repairs. No reopening date is posted.",
@@ -262725,7 +262838,10 @@
       "Whether anglers catch crappie here. No crappie catch report was found."
     ],
     "researchLog": [
-      "2026-12-27: Added as inactive because the city has closed the east side of the park. The lot is pinned for when it reopens. One catch log supports perch. Crappie rest on an undocumented observation in ODFW's fish distribution service and one app listing."
+      "2026-12-27: Added as inactive because the city has closed the east side of the park. The lot is pinned for when it reopens. One catch log supports perch. Crappie rest on an undocumented observation in ODFW's fish distribution service and one app listing.",
+      "2026-12-27: Kept inactive. The city page still says the east side of the park is closed. A wider Google satellite view shows Blue Gill Lake north of Mill Creek, with its lot and lawn on its east side. It shows the dog park and Walter Wirth Lake south of the creek, and a footbridge across it. The footbridge from the open west side leads into the closed area. The lake, its lot, and the walk between them are on the closed east side. Fishbrain shows 50 logged catches, with largemouth bass, common carp, and bluegill as the top species and yellow perch among the recent reports. The page shows no catch dates, so the scores did not change.",
+      "2026-12-27: Inspected Google satellite imagery marked 2026. Its capture date is unknown. The lake, the lawn, and the lot are visible. Trees hide the shore, so the fishing pin stays withheld. The listing stays inactive because the city has closed the east side of the park.",
+      "2026-12-27: Added a July 29, 2022 Salem Reporter article. It says the park had been closed to the public since August 19, 2021, and that the west side was scheduled to reopen August 1, 2022. No report of an east-side reopening was found. The listing stays inactive."
     ],
     "checkedAt": "2026-12-27",
     "accessAudit": {
@@ -262737,14 +262853,18 @@
       "routeVerified": false,
       "sourceIds": [
         "salem-cascades-20261227",
+        "salem-reporter-2022-20261227",
         "fishbrain-bluegill-20261227",
+        "google-satellite-20261227",
+        "google-satellite-wide-20261227",
         "esri-site-20261227",
         "state-site-20261227"
       ],
       "findings": [
         "The city says the east side of the park is closed for maintenance and repairs, including the Blue Gill Shelter.",
         "The lake's parking lot is on the closed side.",
-        "Trees hide the shore in Esri and state aerial images from 2024."
+        "The footbridge across Mill Creek from the open west side leads into the closed area.",
+        "Trees hide the shore in Google satellite imagery inspected December 27, 2026, and in Esri and state aerial images from 2024."
       ]
     },
     "availability": {
@@ -262802,7 +262922,7 @@
         4,
         4
       ],
-      "rationale": "Perch and crappie may be kept all year. Only one catch log was found, so the outlook is modest.",
+      "rationale": "Perch and crappie may be kept all year. Fishbrain shows 50 logged catches without dates. Its top species are largemouth bass, common carp, and bluegill, so the outlook for perch and crappie is modest.",
       "sourceIds": [
         "fishbrain-bluegill-20261227",
         "fishbyte-bluegill-20261227",
