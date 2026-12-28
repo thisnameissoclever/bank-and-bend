@@ -350,16 +350,68 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[ARCHITECTURE]](ARCHITECTURE.md) and [[lessons-learned]](lessons-learned.md) explain how Expo builds get the fishing catalog and how to check it before a paid build.
 
+## 2026-12-26: Salem 20-mile coverage expansion
+
+- [[COVERAGE]](COVERAGE.md) adds the 20-mile search around Salem to the geographic scope and evidence history. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) holds the decisions, sources, and open questions.
+
 ## 2026-12-27: website deployment inputs
 
 - [[ARCHITECTURE]](ARCHITECTURE.md#website-deployments) and [[lessons-learned]](lessons-learned.md) describe when Vercel skips a website build and how to check the decision.
 
+## 2026-12-27: Salem expansion, review and pin corrections
+
+- [[COVERAGE]](COVERAGE.md) counts 20 Salem additions, 7 active and 13 inactive, and 648 locations. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) records 137 decisions and 13 activated existing banks. Hall's Ferry is off the map. The one angler account found, from 2013, describes carp and little bank access, and no source names bank fishing there for an accepted species.
+- [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) lists the 12 parking and bank pins corrected on centered 2024 state imagery, plus the two moved in a later check. It also updates the Independence trail notice and the Sports Park land sale.
+- The later check moved the Sheridan Pond fishing pin off a small roofed structure and the Filbert Grove parking pin out of the accessible stall. It restored the opening on the southeast bank of Woodburn Pond, corrected the dog rule at Spong's Landing, and updated the Sports Park ramp and parking notes. Parking for bank anglers at Sports Park is unconfirmed.
+
+## 2026-12-27: best-effort parking and latest imagery
+
+- [[0026-best-effort-parking-and-latest-imagery]](adr/0026-best-effort-parking-and-latest-imagery.md) records the owner's decision that a parking pin is a best-effort position in the legal parking area, and that access reviews use the latest available imagery. [[ACCESS]](ACCESS.md), [[DATA-MODEL]](DATA-MODEL.md), and [AGENTS.md](../AGENTS.md) carry the same rules.
+
+## 2026-12-27: Salem access rejudgment
+
+- [[COVERAGE]](COVERAGE.md) counts 22 Salem additions, 19 active and 3 inactive, 650 locations, and 37 unresolved leads. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-access-rejudgment) lists the 17 activated listings, the two added banks, the listings kept inactive, and the withheld pins.
+
+## 2026-12-27: Salem leftover-lead decisions
+
+- [[COVERAGE]](COVERAGE.md) counts 28 Salem additions, 23 active and 5 inactive, 656 locations, and no unresolved leads. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-leftover-lead-decisions) records the activation of Walling Pond, the Jefferson ramp, and Upper Mill Creek BLM Park, the six added listings, and the missing fact behind each of the 30 excluded leads.
+
+## 2026-12-27: Salem remaining inactive review
+
+- [[COVERAGE]](COVERAGE.md) counts 28 Salem additions, 25 active and 3 inactive, and 656 locations. The three inactive additions are Dallas City Park, Bluegill Lake, and Luckiamute West Pond. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-remaining-inactive-review) records that Eola Bend and Lincoln Access became active, that Walling Pond now lists trout, and why six listings stayed inactive.
+
+## 2026-12-27: Independence Sports Park and Luckiamute West Pond activated
+
+- [[COVERAGE]](COVERAGE.md) counts 28 Salem additions, 26 active and 2 inactive, and 656 locations. The two inactive additions are Dallas City Park and Bluegill Lake. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-remaining-inactive-review) records why Independence Sports Park and Luckiamute West Pond became active, the new West Pond bank pin, and the reasons and latest image dates for the four inactive listings in the circle: Bluegill Lake, Dallas City Park, Turner Lake at the Oregon Fishing Club, and Joe Dancer Park.
+- [[METHODOLOGY]](METHODOLOGY.md) links AGENTS.md with a regular Markdown link.
+
+## 2026-12-27: latest imagery recheck
+
+- Twelve listings that still cited only 2024 imagery were rechecked on the latest Esri image. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-latest-imagery-recheck) names each image date and what the image shows. Woodburn Pond was rechecked later the same day on the September 16, 2025 Esri image.
+
+## 2026-12-27: Eola Bend, Lincoln Access, and latest pond pins
+
+- [[COVERAGE]](COVERAGE.md) counts 28 Salem additions, 24 active and 4 inactive, and 656 locations. The four inactive additions are Dallas City Park, Bluegill Lake, Eola Bend, and Lincoln Access. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-remaining-inactive-review) records why those two banks stay inactive, the 20-mile and 20.5-mile circle totals, the West Pond sign wording, and the latest-image checks of the St. Louis and Sheridan fishing pins.
+- [[0026-best-effort-parking-and-latest-imagery]](adr/0026-best-effort-parking-and-latest-imagery.md) is numbered after the mobile-map record already on `main`.
+
+## 2026-12-27: Salem expansion, source and wording repairs
+
+- The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) marks its two inactive-additions tables and its list of seven inactive listings as second-review results. It says the update stays unfinished until the December 27 proposal is applied and the review backlog check exits 0, and it cites two accounts of the short, steep path at Mill Creek Park.
+- Silverton Reservoir and Stayton Riverfront Park have their earlier source records and retrieval dates back. The newer Stayton findings have their own source IDs. Mill Creek Park and Nesmith Park cite sources for the walk to the creek. The status reasons at Woodburn Pond and Luckiamute West Pond no longer include dated imagery sentences.
+
+## 2026-12-27: Salem imagery sources and border distances
+
+- Nineteen listings that named a dated Esri image now cite that image. Walling Pond also cites the later summer 2024 state image. The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md#december-27-latest-imagery-recheck) says where high water or trees hide the bank. No pin moved.
+- [[COVERAGE]](COVERAGE.md) and the Salem coverage expansion give 20.08 miles for Sheridan Pond and 20.11 miles for Lafayette Locks, measured to the parking pins.
+- The status text at Luckiamute West Pond carries the reported request to keep back from the turtle-nesting area. The listing stays active.
+- The [Salem coverage expansion](research/2026-12-26-salem-coverage-expansion.md) counts 17 older audit rows updated. The expansion ledger gives 20.08 miles for Sheridan Pond and 20.11 miles for Lafayette Locks.
+
 ## 2026-12-27: mobile map score spacing
 
-- [[0026-mobile-map-score-spacing]](adr/0026-mobile-map-score-spacing.md) describes the shared Explore and Stocking setting and how each choice affects crowded maps.
+- [[0027-mobile-map-score-spacing]](adr/0027-mobile-map-score-spacing.md) describes the shared Explore and Stocking setting and how each choice affects crowded maps.
 
 ## 2026-12-27: mobile Settings review
 
 - [[lessons-learned]](lessons-learned.md#read-each-alert-switch-without-its-heading) covers alert switches, permission actions, heading spacing, and slider gestures.
-- [[0027-mobile-settings-and-drive-filter]](adr/0027-mobile-settings-and-drive-filter.md) records the new Settings page and the position of Maximum drive in Filters.
-- [[0028-mobile-map-and-results]](adr/0028-mobile-map-and-results.md) records the connected map and list, the selected spot preview, and the empty results bar.
+- [[0028-mobile-settings-and-drive-filter]](adr/0028-mobile-settings-and-drive-filter.md) records the new Settings page and the position of Maximum drive in Filters.
+- [[0029-mobile-map-and-results]](adr/0029-mobile-map-and-results.md) records the connected map and list, the selected spot preview, and the empty results bar.

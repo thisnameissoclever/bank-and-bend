@@ -56,9 +56,10 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0023-mobile-position-at-launch]](adr/0023-mobile-position-at-launch.md) records reading the position when the app opens.
 - [[0024-unsaved-notification-settings]](adr/0024-unsaved-notification-settings.md) records the prompt before leaving unsaved notification settings.
 - [[0025-mobile-map-and-menu]](adr/0025-mobile-map-and-menu.md) covers individual mobile markers and the collapsed menu.
-- [[0026-mobile-map-score-spacing]](adr/0026-mobile-map-score-spacing.md) covers Comfy, Balanced, and Dense on the Explore and Stocking maps.
-- [[0027-mobile-settings-and-drive-filter]](adr/0027-mobile-settings-and-drive-filter.md) explains where app preferences and the drive filter belong.
-- [[0028-mobile-map-and-results]](adr/0028-mobile-map-and-results.md) covers spot selection, map framing, and clearing filters while keeping the search.
+- [[0026-best-effort-parking-and-latest-imagery]](adr/0026-best-effort-parking-and-latest-imagery.md) records best-effort parking pins and inspection on the latest available imagery.
+- [[0027-mobile-map-score-spacing]](adr/0027-mobile-map-score-spacing.md) covers Comfy, Balanced, and Dense on the Explore and Stocking maps.
+- [[0028-mobile-settings-and-drive-filter]](adr/0028-mobile-settings-and-drive-filter.md) explains where app preferences and the drive filter belong.
+- [[0029-mobile-map-and-results]](adr/0029-mobile-map-and-results.md) covers spot selection, map framing, and clearing filters while keeping the search.
 
 ## History
 

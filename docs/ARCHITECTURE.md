@@ -151,7 +151,7 @@ Favorite notification preferences, push subscriptions, and the server run baseli
 
 Configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, optional `VAPID_SUBJECT`, and `CRON_SECRET` on the server before turning on push delivery. `GET` or `POST /api/notifications/run` requires `Authorization: Bearer <CRON_SECRET>` and executes once each Pacific day through the `vercel.json` cron entry (`15 14 * * *`). Saving an availability revision through `/api/availability` or `scripts/apply-availability.mjs --apply`, and running `npm run notifications:run` after a research publish, invoke the same job, which acquires a leased row in `notification_job_lock`, records `last_lock_token` alongside `run_version` on `notification_run_state` inside a single transaction, and guards every user baseline update and subscription deletion by `last_lock_token` so an expired run cannot overwrite newer state. Account deletion removes `notification_settings` and `push_subscriptions` rows belonging to the deleted account inside the same transaction while leaving unbound Expo tokens untouched; baseline updates during a job run never re-insert a deleted account's row.
 
-Website visitors manage browser push and favorite rules at `/account/notifications` using `public/sw.js` and verify endpoint ownership against `webEndpoints` returned for the signed-in account. Web sign-out and account deletion clean up and unsubscribe the active browser push endpoint (`lib/browser-push-cleanup.ts`). App users open [Settings](adr/0027-mobile-settings-and-drive-filter.md) from the menu or, when signed in, from **Account**. Each user's first server run records a baseline without sending earlier events, and turning a rule on or changing a threshold intersects the stored baseline flags so no backlog fires.
+Website visitors manage browser push and favorite rules at `/account/notifications` using `public/sw.js` and verify endpoint ownership against `webEndpoints` returned for the signed-in account. Web sign-out and account deletion clean up and unsubscribe the active browser push endpoint (`lib/browser-push-cleanup.ts`). App users open [Settings](adr/0028-mobile-settings-and-drive-filter.md) from the menu or, when signed in, from **Account**. Each user's first server run records a baseline without sending earlier events, and turning a rule on or changing a threshold intersects the stored baseline flags so no backlog fires.
 
 ### On-device nearby notifications and background refresh
 
@@ -187,7 +187,7 @@ When the app returns to the foreground, it shows the in-memory catalog immediate
 
 ## Mobile development
 
-The app stores [map score spacing](adr/0026-mobile-map-score-spacing.md) separately in SQLite under `map-score-spacing-v1`. Older preferences can supply the initial value from `mapScoreSpacing` in `explore-preferences`.
+The app stores [map score spacing](adr/0027-mobile-map-score-spacing.md) separately in SQLite under `map-score-spacing-v1`. Older preferences can supply the initial value from `mapScoreSpacing` in `explore-preferences`.
 
 For mobile sign-in, set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `mobile/.env.local` or in the environment that builds the app. Use the same project URL and publishable key as the website. Expo includes these values in the app, so never use a service key. Check both settings in the built app before distributing it.
 
@@ -203,7 +203,7 @@ The app reassembles each spot before it calculates scores or filters results. Ac
 
 Explore and Stocking draw local pins while Google loads the map. Panning, zooming, and selecting a spot work on this surface even on a first launch in airplane mode. When Google finishes loading, the map uses the current position and zoom. If the connection drops after that, the app keeps the loaded map in place so any imagery the SDK still holds can stay visible.
 
-Both maps read the same [[0026-mobile-map-score-spacing]](adr/0026-mobile-map-score-spacing.md) choice from the device's Explore preferences. Changing the spacing leaves the scoring weights and filters alone.
+Both maps read the same [[0027-mobile-map-score-spacing]](adr/0027-mobile-map-score-spacing.md) choice from the device's Explore preferences. Changing the spacing leaves the scoring weights and filters alone.
 
 After changing Expo plugins, run `pnpm exec expo prebuild --platform android --no-install --no-clean` from `mobile` to update an existing Android project in place. The catalog plugin tells Gradle to rebuild the bundle when the generated catalog or shared TypeScript changes.
 

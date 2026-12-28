@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-10-28",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24) and December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26).",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), and December 26, 2026 Salem 20-mile expansion from 628 to 656 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,13 +43,13 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 526,
-    "existing": 161,
-    "excluded": 335,
-    "deferred": 157,
-    "outside-range": 112,
+    "added": 556,
+    "existing": 162,
+    "excluded": 398,
+    "deferred": 155,
+    "outside-range": 121,
     "unresolved": 95,
-    "duplicate": 14
+    "duplicate": 19
   },
   "candidates": [
     {
@@ -5909,7 +5909,7 @@
       "region": "Willamette Valley",
       "status": "added",
       "matchedSpotId": "or-san-salvador-bank",
-      "reason": "Public land access and an accepted keepable fishery support a separate candidate. Public access remains available for the described bank fishery.",
+      "reason": "Public land access and an accepted keepable fishery support a separate candidate. Public access remains available for the described bank fishery. 2026-12-27 note: The earlier parking pin was on the opposite bank and has been replaced. The listing is active with approximate parking and a pin on the small south-bank beach.",
       "sourceUrls": [
         "https://willamettewatertrail.org/map/san-salvador-park/",
         "https://myodfw.com/articles/warmwater-fishing-north-willamette-area",
@@ -5987,11 +5987,12 @@
       "region": "Willamette Valley",
       "status": "added",
       "matchedSpotId": "or-wallace-bank",
-      "reason": "Public land access and an accepted keepable fishery support a separate candidate. Public access remains available for the described bank fishery.",
+      "reason": "Public land access and an accepted keepable fishery support a separate candidate. Public access remains available for the described bank fishery. 2026-12-26 note: The Marine Board's Wallace Marine Park Hand Launch (44.946785, -123.044094) is 0.19 miles from or-wallace-bank, which covers it.",
       "sourceUrls": [
         "https://www.cityofsalem.net/community/things-to-do/parks/find-a-park",
         "https://myodfw.com/articles/warmwater-fishing-north-willamette-area",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
       "auditRegion": "or-south"
     },
@@ -6013,11 +6014,17 @@
       "region": "Willamette Valley",
       "status": "added",
       "matchedSpotId": "or-walling-bank",
-      "reason": "Public land access and an accepted keepable fishery support a separate candidate. Public access remains available for the described bank fishery.",
+      "reason": "The pond is private, and the owners still welcome day-use fishing. Concrete barriers close the old lot, so park on the 16th Street shoulder and walk to the west bank.",
       "sourceUrls": [
         "https://www.bestfishinginamerica.com/or-walter-wirth-lake-walling-pond-fishing-salem-oregon.html",
         "https://myodfw.com/articles/easy-angling-willamette-zone",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.aol.com/articles/residents-push-save-historic-salem-163841000.html",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13695261.72,5608505.50,-13694894.54,5608872.67&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.reddit.com/r/SALEM/comments/1p9hef5/walling_pond_any_fishers/",
+        "https://www.oregonfishreports.com/lakes/1371/walling-pond.php",
+        "https://www.fishingtipsdaily.com/fishing-locations/oregon/walling-pond/",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
       ],
       "auditRegion": "or-south"
     },
@@ -6028,7 +6035,7 @@
       "matchedSpotId": "or-silverton-bank",
       "reason": "Public land access and an accepted keepable fishery support a separate candidate. Public access remains available for the described bank fishery.",
       "sourceUrls": [
-        "https://www.silverton.or.us/publicworks/page/silverton-reservoir-marine-park",
+        "https://www.silvertonoregon.gov/1384/Silverton-Reservoir-Marine-Park",
         "https://myodfw.com/articles/easy-angling-willamette-zone",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
@@ -6419,8 +6426,8 @@
     {
       "name": "Pettit Reservoir",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "October 14, 2026 reporting says the public trail is under construction, with November completion and a December opening planned. Parking is still being arranged. OHA also has a current advisory. Recheck in December and establish an accepted keepable species before adding a dinner-fishing record.",
+      "status": "excluded",
+      "reason": "October 14, 2026 reporting says the public trail is under construction, with November completion and a December opening planned. Parking is still being arranged. OHA also has a current advisory. Recheck in December and establish an accepted keepable species before adding a dinner-fishing record. 2026-12-26 note: The Salem expansion excluded Pettit Reservoir because recorded catches are largemouth bass, bluegill, and spotted bass, all outside the accepted species.",
       "sourceUrls": [
         "https://ourtownlive.com/ourtown/?p=21634",
         "https://content.govdelivery.com/accounts/ORHA/bulletins/41fff97"
@@ -6430,8 +6437,9 @@
     {
       "name": "Goose Lake, Willamette Mission",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "State Parks confirms crappie fishing but describes an undeveloped, flood-prone access trail. The park map and guide favor carried watercraft; a practical shoreline casting opening was not established. This is an explicit unresolved bank-access candidate, not an omitted lake.",
+      "status": "added",
+      "matchedSpotId": "goose-lake-willamette-mission-bank",
+      "reason": "State Parks confirms crappie fishing but describes an undeveloped, flood-prone access trail. The park map and guide favor carried watercraft; a practical shoreline casting opening was not established. This is an explicit unresolved bank-access candidate, not an omitted lake. 2026-12-26 note: The Salem expansion added Goose Lake as goose-lake-willamette-mission-bank, inactive, at a general area marker. 2026-12-27 note: The listing is active with approximate parking and lake-shore pins.",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99",
         "https://www.oregonhikers.org/field_guide/Willamette_Vision_Loop_Accessibility_Information"
@@ -11285,7 +11293,7 @@
       "region": "or-mid-willamette",
       "status": "deferred",
       "matchedSpotId": null,
-      "reason": "The Marine Board now reports the gate open to the public without a key through June 2027. The ODFW access notice confirms its road from Densmore and a public lot before the gate. New aerials show the east-side approach turning south from the bridge road. The road router returned 95 minutes and snapped to Jefferson-Scio Drive. Thick trees cover the final ramp and both shore margins. Farms and homes occupy the other bridge approaches.",
+      "reason": "The Marine Board now reports the gate open to the public without a key through June 2027. The ODFW access notice confirms its road from Densmore and a public lot before the gate. New aerials show the east-side approach turning south from the bridge road. The road router returned 95 minutes and snapped to Jefferson-Scio Drive. Thick trees cover the final ramp and both shore margins. Farms and homes occupy the other bridge approaches. 2026-12-27 note: The site is on the map as north-santiam-greens-bridge-angler-access, now active with parking and bank pins.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://www.dfw.state.or.us/news/2023/05_May/052623b.asp",
@@ -15243,14 +15251,21 @@
       "region": "Independence · Polk County",
       "status": "added",
       "matchedSpotId": "willamette-independence-sports-park-bank",
-      "reason": "Inactive because a usable casting position clear of the ramp and a route to it need confirmation. The December 18 notice leaves the reopening date for this site unclear.",
+      "reason": "The city said parks would reopen the week of December 21. The boat ramp stayed open during the park closures. The city kept the ramp, the trail, and the riverbank when it sold the sports fields. Park in the striped lot at 10 DeAnn Drive and walk north of the ramp to the rocky bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
         "https://www.ci.independence.or.us/independence-sports-park/",
         "https://www.ci.independence.or.us/wp-content/uploads/2023/01/parkreservationpacket.updated2021_2.pdf#page=4",
-        "https://www.ci.independence.or.us/city-parks-to-reopen/"
+        "https://www.ci.independence.or.us/city-parks-to-reopen/",
+        "https://www.ci.independence.or.us/closure-faq/",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13712042.82,5600038.26,-13711873.52,5600207.56&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13711926.38,5599962.25,-13711757.08,5600131.55&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.polkio.com/news/indy-sells-sports-park-land-to-salem-soccer-club/article_97cfe6e7-9146-485a-b817-dfef0016b41c.html",
+        "https://independenceor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8797,plainText=false)",
+        "https://www.ci.independence.or.us/willamette-river-trail/",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13712291.73,5599596.90,-13711391.73,5600496.90&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
       ],
       "auditRegion": "or-omissions-2026-12-22"
     },
@@ -15276,7 +15291,7 @@
       "region": "Jefferson · Marion County",
       "status": "added",
       "matchedSpotId": "santiam-rest-area-boat-ramp-bank",
-      "reason": "Inactive while a public approach and a casting position clear of the boat ramp need confirmation.",
+      "reason": "Inactive while a public approach and a casting position clear of the boat ramp need confirmation. 2026-12-26 note: The Marine Board's Santiam Rest Area (Old Ramp) (44.737845, -123.054054) is 0.02 miles from santiam-rest-area-boat-ramp-bank, which covers it. 2026-12-27 note: now active. The service road reaches the ramp, and a 2024 state image shows an open gravel bar just west of it.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
@@ -15290,7 +15305,7 @@
       "region": "Stayton · Linn County",
       "status": "added",
       "matchedSpotId": "north-santiam-stayton-bridge-ramp-bank",
-      "reason": "Inactive because the former fishing pin lies within about 35 feet of the bridge and a usable point outside the county setback is unconfirmed.",
+      "reason": "Inactive because the former fishing pin lies within about 35 feet of the bridge and a usable point outside the county setback is unconfirmed. 2026-12-27 note: now active. A 2024 state image shows a grass bank about 32 meters from the bridge and 67 meters from the ramp, outside the county setback.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
@@ -15306,7 +15321,7 @@
       "region": "Stayton · Linn County",
       "status": "added",
       "matchedSpotId": "north-santiam-buell-miller-ramp-bank",
-      "reason": "Inactive while the approach and a usable bank position outside the county setback need confirmation.",
+      "reason": "Inactive while the approach and a usable bank position outside the county setback need confirmation. 2026-12-27 note: The listing is active. Linn County lists bank fishing at the ramp. The fishing pin is withheld because the strip is narrow and trees hide the bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
@@ -15697,7 +15712,7 @@
       "region": "Monmouth · Polk County",
       "status": "added",
       "matchedSpotId": "luckiamute-sarah-helmick-park-bank",
-      "reason": "Added as an inactive general-area listing during Oregon interior coverage-gaps pass.",
+      "reason": "Added as an inactive general-area listing during Oregon interior coverage-gaps pass. 2026-12-27 note: activated after state imagery showed an open sand beach and a newspaper article and visitor reviews described trails to it.",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=98",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
@@ -15876,7 +15891,7 @@
       "region": "Marion, Polk, Linn, and Benton Counties",
       "status": "existing",
       "matchedSpotId": "willamette-buena-vista-park-bank",
-      "reason": "Already represented by baseline catalog spots without adding duplicate map records.",
+      "reason": "Already represented by baseline catalog spots without adding duplicate map records. 2026-12-26 note: The December 22 ledger counted the Marine Board's Halls Ferry Landing in this group as Social Security Hole. They are separate accesses. Halls Ferry Landing is an Oregon Parks and Recreation Department site in Marion County (44.888741, -123.132792). It is no longer part of this group and is an unresolved lead of its own, off the map. The seven Marine Board rows in this group are Wallace Marine Park Hand Launch, Fishermens Bend Recreation Site, Mongold Low-Water Ramp, Detroit Lake State Park G Ramp, Kanes Marina, Claude Cox Day Use Ramp, and Sunnyside Marina. Social Security Hole, which the Marine Board lists as Emil Marx-Lloyd Strange Access in Polk County (44.88622, -123.140135), was already mapped as willamette-social-security-hole-bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
@@ -15898,9 +15913,9 @@
     {
       "name": "Jefferson Boat Ramp (Santiam River)",
       "region": "Jefferson · Marion County",
-      "status": "excluded",
-      "matchedSpotId": null,
-      "reason": "The gated approach requires contacting City Hall to arrange entry. The Santiam Rest Area ramp 2.5 miles downstream is inactive while a public approach to a casting position clear of the ramp needs confirmation.",
+      "status": "added",
+      "matchedSpotId": "santiam-jefferson-ramp-bank",
+      "reason": "The Salem expansion maps this ramp as santiam-jefferson-ramp-bank. The state lists the Jefferson ramp as open. It is gated, so call City Hall at 541-327-2768 for access before you go.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://jeffersonoregon.org/",
@@ -15913,7 +15928,7 @@
       "region": "Marion, Polk, Linn, and Clackamas Counties",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Excluded because sites are private, locked/gated, boat-in only, duplicate immediate neighboring added parks, or sit on catch-and-release-only technical whitewater creeks.",
+      "reason": "Excluded because sites are private, locked/gated, boat-in only, duplicate immediate neighboring added parks, or sit on catch-and-release-only technical whitewater creeks. 2026-12-26 note: The Salem expansion lists Luckiamute Paddle Access as an unresolved lead off the map. It mapped the Luckiamute north tract as luckiamute-north-tract-bank and Silver Creek at Silver Falls State Park as silver-creek-silver-falls-bank, both inactive. 2026-12-27 note: Luckiamute Paddle Access is on the map as luckiamute-paddle-access-bank. It, the Luckiamute north tract, and Silver Falls are active.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
@@ -15927,7 +15942,7 @@
       "region": "Marion, Polk, and Benton Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Kept off the map as unresolved pending funding/trail completion or public route verification.",
+      "reason": "Kept off the map as unresolved pending funding/trail completion or public route verification. 2026-12-26 note: The Salem expansion added Goose Lake as goose-lake-willamette-mission-bank, inactive. 2026-12-27 note: The Goose Lake listing is active.",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
@@ -16047,7 +16062,7 @@
       "region": "Yamhill and Polk Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Kept off the map as unresolved because seasonal winter trout closures alone do not exclude a fishery, while bank-fishing permission, safe dry casting shoreline, and whether an established May 22 through October 31 keeper fishery exists at each site still need direct confirmation.",
+      "reason": "Kept off the map as unresolved because seasonal winter trout closures alone do not exclude a fishery, while bank-fishing permission, safe dry casting shoreline, and whether an established May 22 through October 31 keeper fishery exists at each site still need direct confirmation. 2026-12-26 note: The Salem expansion added Buell Park as mill-creek-buell-park-bank and Mill Creek Park as mill-creek-polk-park-bank, both inactive. 2026-12-27 note: Both listings are active, with dated closures through May 21 for the park season and the trout release.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.yamhillcounty.gov/Facilities/Facility/Details/Stuart-Grenfell-Park-18",
@@ -17790,6 +17805,1795 @@
       "auditRegion": "or-expansion-harrisburg-2026-12-23",
       "checkedAt": "2026-12-23",
       "state": "OR"
+    },
+    {
+      "name": "E.E. Wilson Pond · south pier",
+      "region": "Salem 20-mile area · Benton County",
+      "status": "added",
+      "matchedSpotId": "ee-wilson-pond-south-pier",
+      "reason": "The pond is open all year, with a public lot, an accessible path, and three fishing piers.",
+      "sourceUrls": [
+        "https://myodfw.com/e-e-wilson-wildlife-area-visitors-guide",
+        "https://myodfw.com/sites/default/files/2025-12/EE%20Wilson%20features%20and%20ownership%20map.pdf",
+        "https://www.google.com/maps/d/viewer?mid=1c18-ERSRieLiap8HLStqH_OGPpI",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://myodfw.com/articles/buying-odfw-wildlife-area-parking-permit",
+        "https://myodfw.com/visit-odfw-wildlife-areas",
+        "https://www.oregonfishreports.com/fish_reports/238963/trout-season-has-ended.php",
+        "https://outdoorsadventures4u.com/2026/11/14/ee-wilson-pond-fishing-camp-adair/",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Willamette River · Sunset Park bank",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "willamette-sunset-park-keizer-bank",
+      "reason": "The city lists river access and street parking here, and its parks plan says bank fishing continues in winter.",
+      "sourceUrls": [
+        "https://www.keizeror.gov/DocumentCenter/View/908/Parks-Master-Plan-PDF",
+        "https://library.municode.com/or/keizer/codes/code_of_ordinances?nodeId=PTIICOOR_CH28PARE_ARTIIPUCOPA_S28-31ANPE",
+        "https://willamettewatertrail.org/map/sunset-park/",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://www.keizer.org/maps/location/SunsetPark",
+        "https://library.municode.com/or/keizer/codes/code_of_ordinances?nodeId=PTIICOOR_CH28PARE",
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Willamette River · Wallace House Park bank",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "willamette-wallace-house-park-bank",
+      "reason": "Keizer keeps Wallace House Park open to the river. A dirt path from the north end leads to a brushy shoreline.",
+      "sourceUrls": [
+        "https://www.keizeror.gov/DocumentCenter/View/908/Parks-Master-Plan-PDF",
+        "https://library.municode.com/or/keizer/codes/code_of_ordinances?nodeId=PTIICOOR_CH28PARE_ARTIIPUCOPA_S28-31ANPE",
+        "https://willamettewatertrail.org/map/rivers-edge-park/",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://www.keizeror.gov/Facilities/Facility/Details/Wallace-House-Park-38",
+        "https://exa.ai/library/place/612ljxcvbt8",
+        "https://library.municode.com/or/keizer/codes/code_of_ordinances?nodeId=PTIICOOR_CH28PARE",
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.flashalert.net/id/CityofSalem",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13696444.12,5617851.32,-13696076.56,5618218.87&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13696452.42,5617943.21,-13696268.64,5618126.98&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Willamette River · Palma Ciea Park bank",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "willamette-palma-ciea-park-bank",
+      "reason": "The city lists this park with river frontage, walk-in access, and a small lot, and no closure or fishing ban was found. A trail leads down to the river, and a 2024 visitor describes bank fishing. Trees hide the exact spot, so only the parking is pinned.",
+      "sourceUrls": [
+        "https://www.keizeror.gov/DocumentCenter/View/908/Parks-Master-Plan-PDF",
+        "https://www.keizer.org/maps/location/PalmaCieaPark",
+        "https://exa.ai/library/place/n5hsjnws4dw",
+        "https://willamettewatertrail.org/map/palma-ciea-park/",
+        "https://www.keizeror.gov/DocumentCenter/View/663/Concept-Master-Plan-Map-original-PDF?bidId=",
+        "https://library.municode.com/or/keizer/codes/code_of_ordinances?nodeId=PTIICOOR_CH28PARE",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.keizeror.gov/Facilities/Facility/Details/Palma-Ciea-Park-35",
+        "https://keizeror.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2583,plainText=false)",
+        "https://www.statesmanjournal.com/story/news/local/2023/01/09/meet-our-mid-valley-teen-works-to-build-river-trail-for-keizer/69771680007/",
+        "https://www.runningtrails.net/trail/palma-ciea-park-keizer-or/",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13696842.78,5619848.32,-13696673.10,5620018.00&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2022/OSIP_2022_WM/ImageServer/exportImage?bbox=-13696934.12,5619827.11,-13696722.02,5620039.21&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Willamette River · Darrow Bar bank",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "willamette-darrow-bar-bank",
+      "reason": "This state river access is open. A short trail through the woods leads down to the river. Other paths to the water are steep. Trees hide the bank, so the fishing pin is withheld.",
+      "sourceUrls": [
+        "https://willamettewatertrail.org/map/darrow-bar-access/",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://ecbirds.org/birding-locations/darrow-bar-willamette-river-access/",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=194",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13701088.60,5622874.89,-13700876.43,5623087.06&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.flashalert.net/id/CityofSalem",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13701152.25,5622811.24,-13700812.78,5623150.71&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Willamette River · Hall's Ferry bank",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Marine Board and the water trail list a hand launch here. The one angler account found, from 2013, describes carp and says there is not much bank access. No source names bank fishing here for an accepted species.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://willamettewatertrail.org/map/halls-ferry-landing/",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://exa.ai/library/place/pqvtwcqjbbp",
+        "https://www.oregonfishingforum.com/threads/carp-fishing-date.29102/",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=194",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Rickreall Creek · Nesmith Park bank",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "rickreall-nesmith-park-bank",
+      "reason": "Polk County lists fishing at Nesmith Park. The park opens May 1, weather permitting. Trout must be released until May 22. Trees hide the bank, so the fishing pin is withheld.",
+      "sourceUrls": [
+        "https://www.polkcountyor.gov/709/Nesmith",
+        "https://www.bestfishinginamerica.com/or-oregon-county-polk-fishing-near-dallas-monmouth-independence.html",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://www.polkcountyor.gov/DocumentCenter/View/3601/Outdoor-Activities-Brochure",
+        "https://www.oregon.gov/deq/wq/Documents/RickreallCrkCoolWaterMemo.pdf",
+        "https://exa.ai/library/place/4m7fd5drb1f",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13717594.66,5609794.65,-13717227.43,5610161.88&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13717531.10,5610010.72,-13717290.99,5610250.84&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Willamette River · Grand Island Access bank",
+      "region": "Salem 20-mile area · Yamhill County",
+      "status": "added",
+      "matchedSpotId": "willamette-grand-island-access-bank",
+      "reason": "State parks owns this public access, and no closure or fishing ban was found. The gravel lot off Upper Island Road, the track, and open sand and gravel at the side channel are confirmed. The road closes in high water.",
+      "sourceUrls": [
+        "https://willamettewatertrail.org/map/grand-island-access/",
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://traveloregon.com/things-to-do/grand-island-greenway/",
+        "https://ecbirds.org/birding-locations/grand-island-greenway/",
+        "http://cascaderamblings.blogspot.com/2015/11/grand-island-access.html",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://www.jack-n-jill.net/blog/2021/7/grand-island---yamhill-county",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13694861.46,5637909.20,-13694691.44,5638079.22&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13694850.33,5637696.29,-13694680.31,5637866.30&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Luckiamute and Willamette rivers · north trail",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "luckiamute-north-tract-bank",
+      "reason": "The north trailhead is open. The loop reaches a small Willamette beach by the water-trail campsites. Parts of the trail can flood.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=192",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://www.oregon.gov/OSMB/forms-library/Documents/Publications/WillametteRiverGuide07.pdf",
+        "https://willamettewatertrail.org/map/luckiamute-landing/",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13709416.22,5579323.06,-13709148.77,5579590.52&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13709623.78,5579021.89,-13709123.78,5579521.89&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.oregonhikers.org/field_guide/Luckiamute_Landing_Hike",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13707888.65,5581687.05,-13707719.69,5581856.01&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.flashalert.net/id/CityofSalem",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13707944.97,5581630.73,-13707663.37,5581912.33&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.oregon.gov/dsl/waterways/pages/public-use.aspx",
+        "https://www.oregon.gov/dsl/waterways/Documents/OregonOwnedWaterwaysListWebsite.pdf"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Silver Creek · Silver Falls State Park",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "silver-creek-silver-falls-bank",
+      "reason": "Silver Falls State Park allows fishing in Silver Creek and asks anglers to stay on the trails. A day-use parking permit is required.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=151",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://www.tripcheck.com/DynamicReports/Report/RoadConditions",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13654065.32,5601814.55,-13653416.18,5602463.69&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13653885.15,5601775.61,-13653729.93,5601930.83&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Mill Creek · Mill Creek Park bank",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "mill-creek-polk-park-bank",
+      "reason": "Polk County lists fishing at Mill Creek Park. The park opens May 1, weather permitting. Trout must be released until May 22. A July 2022 visitor account on My Backyard and Beyond and a July 22, 2008 Polk County Itemizer-Observer article describe a short, steep path to the creek. Trees hide the bank, so the fishing pin is withheld.",
+      "sourceUrls": [
+        "https://www.polkcountyor.gov/710/Mill-Creek",
+        "https://www.bestfishinginamerica.com/or-oregon-county-polk-fishing-near-dallas-monmouth-independence.html",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://exa.ai/library/place/5g8mk7vtn41",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13739760.82,5619464.27,-13739424.31,5619800.79&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13739670.33,5619554.76,-13739514.80,5619710.30&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://mybackyardandbeyond.com/mill-creek-swimming-hole-willamette-valley-oregon-2/",
+        "https://www.polkio.com/archive/beating-the-seasonal-heat----swimming-hole/article_f0b2c5f1-07d8-5c82-96d4-d32e537e1096.html"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Mill Creek · Buell Park bank",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "mill-creek-buell-park-bank",
+      "reason": "Polk County lists fishing at Buell Park and maps it at the north gravel bar. The park opens May 1, weather permitting. Trout must be released until May 22.",
+      "sourceUrls": [
+        "https://www.polkcountyor.gov/713/Buell",
+        "https://www.bestfishinginamerica.com/or-oregon-county-polk-fishing-near-dallas-monmouth-independence.html",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://www.polkcountyor.gov/DocumentCenter/View/3601/Outdoor-Activities-Brochure",
+        "https://www.polkcountyor.gov/DocumentCenter/View/4615",
+        "https://exa.ai/library/place/ggw9qmhyczn",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13739042.84,5624948.71,-13738748.57,5625242.98&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13738956.82,5625065.28,-13738801.20,5625220.91&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Eola Bend County Park",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "willamette-eola-bend-county-park-bank",
+      "reason": "Marion County code bars capturing fish in a county park, and the county brochure does not mark fishing at Eola Bend. Trails near the Willamette were closed for erosion in January 2025, and the riverside trail was still losing slope in January 2026. Trees hide the bank.",
+      "sourceUrls": [
+        "https://www.co.marion.or.us/PW/Parks/Documents/ParksBrochure_Map.pdf",
+        "https://www.co.marion.or.us/PW/Parks/parkscommission/Documents/2018.07.19.ParksCommMtg.pdf",
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.statesmanjournal.com/story/travel/outdoors/2018/10/26/eola-bend-beautiful-and-rustic-hidden-gem-park/1724481002/",
+        "https://park-marioncounty.hub.arcgis.com/pages/EolaBend",
+        "https://www.oregonhikers.org/field_guide/Minto-Brown_Island_Loop_Hike",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://co.marion.or.us/PW/Parks/descriptions/Pages/eolabend.aspx",
+        "https://www.cityofsalem.net/Home/Components/FacilityDirectory/FacilityDirectory/122/599",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700520.68,5609539.77,-13700351.19,5609709.25&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://www.flashalert.net/id/CityofSalem",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13703596.83,5609186.76,-13701796.83,5610986.76&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13702628.53,5609769.94,-13701781.07,5610617.40&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.codepublishing.com/OR/MarionCounty/html/MarionCounty12/MarionCounty1205.html",
+        "https://co.marion.or.us/PW/Parks/parkscommission/Documents/2025-01-16%20Parks%20Commission%20Meeting%20Minutes.pdf",
+        "https://www.co.marion.or.us/PW/Parks/parkscommission/PublishingImages/Pages/agendaminutes/2026-01-15%20Parks%20Commission%20Meeting%20Minutes.pdf"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Goose Lake · Willamette Mission",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "goose-lake-willamette-mission-bank",
+      "reason": "State parks names Goose Lake for crappie fishing. A gravel pullout serves the Goose Lake Trailhead, and a fishing trail leads toward the lake. The undeveloped trail can flood in winter and spring.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99",
+        "https://www.oregonhikers.org/field_guide/Willamette_Mission_Loop_Hike",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13697683.58,5632596.00,-13697230.47,5633049.12&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13697607.26,5632877.09,-13697451.50,5633032.85&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13697476.71,5632598.12,-13697292.63,5632782.19&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Willamette River · Filbert Grove gravel bar",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "willamette-filbert-grove-gravel-bar",
+      "reason": "State parks maps two trails from the Filbert Grove lot to an open gravel bar. Flooding closed the lot and trails through January 2.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=99",
+        "https://stateparks.oregon.gov/index.cfm?do=main.loadFile&load=_siteFiles%2Fpublications%2FWillamette_Mission_brochure_LOW_RES105832.pdf",
+        "http://www.pnwhiker.org/zmaps/ore/willamette_mission.pdf",
+        "https://www.oregonhikers.org/field_guide/Willamette_Mission_Loop_Hike",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.flashalert.net/id/CityofSalem",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13699191.76,5634460.61,-13699021.81,5634630.56&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13698609.33,5634332.12,-13698439.38,5634502.07&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Rickreall Creek · Dallas City Park bank",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "rickreall-dallas-city-park-bank",
+      "reason": "Dallas bars entry to the creek banks along the Rickreall Creek Trail, which runs through the park.",
+      "sourceUrls": [
+        "https://www.dallasor.gov/399/Rickreall-Creek-Trail-System",
+        "https://www.dallasor.gov/377/Dallas-City-Park",
+        "https://www.dallasor.gov/DocumentCenter/View/334/City-Parks-Rules",
+        "https://www.oregonhikers.org/field_guide/Dallas_City_Park_East_Trailhead",
+        "https://www.bestfishinginamerica.com/or-oregon-county-polk-fishing-near-dallas-monmouth-independence.html",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13728188.42,5609712.54,-13727688.42,5610212.54&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Lincoln Access",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "willamette-lincoln-access-bank",
+      "reason": "Lincoln Access is public Greenway land, and a 2025 visitor describes a path from the Doaks Ferry T to a side channel. Trees hide the bank. The walk to a usable standing place still needs confirmation.",
+      "sourceUrls": [
+        "https://willamettewatertrail.org/map/lincoln-access/",
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=194",
+        "http://www.casingoregon.com/2025/05/finding-oregons-roots-lincoln-and.html",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://myodfw.com/articles/warmwater-fishing-north-willamette-area",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://www.flashalert.net/id/CityofSalem",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13701918.69,5624907.00,-13699518.69,5627307.00&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13701358.11,5624597.47,-13700424.36,5625531.22&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13701915.05,5624861.41,-13699934.20,5626842.26&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Mill Creek · Upper Mill Creek BLM Park bank",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "mill-creek-upper-blm-bank",
+      "reason": "Polk County lists fishing at this public park. The park opens May 1 through September 30, weather permitting.",
+      "sourceUrls": [
+        "https://www.polkcountyor.gov/715/BLM-Upper-Mill-Creek",
+        "https://www.bestfishinginamerica.com/or-oregon-county-polk-fishing-near-dallas-monmouth-independence.html",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.polkcountyor.gov/DocumentCenter/View/4542",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13740190.11,5619090.16,-13739930.11,5619350.16&bboxSR=3857&imageSR=3857&size=1200,1200&format=jpg&f=image",
+        "https://www.blm.gov/visit/mill-creek-recreation-site",
+        "https://mybackyardandbeyond.com/mill-creek-swimming-hole-willamette-valley-oregon-2/",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13740317.27,5619050.45,-13740034.50,5619333.21&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Aumsville Ponds County Park, Young Lake",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "aumsville-ponds-young-lake-bank",
+      "reason": "The county park is open all year from sunrise to sunset, and Marion County lists fishing there. The gravel lot and the open lawn along the north shore are confirmed.",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/aumsvilleponds",
+        "https://www.co.marion.or.us/PW/Parks/Documents/ParksBrochure_Map.pdf",
+        "https://co.marion.or.us/PW/Parks/descriptions/Pages/aumsvilleponds.aspx",
+        "https://www.codepublishing.com/OR/MarionCounty/html/MarionCounty12/MarionCounty1205.html",
+        "https://www.aumsville.us/media/9711",
+        "https://www.statesmanjournal.com/story/travel/outdoors/2014/04/13/trail-circles-fish-filled-aumsville-pond/7663785/",
+        "https://fishbrain.com/fishing-waters/Mfjq9pkW/young-lake",
+        "https://myodfw.com/articles/how-fish-crappie",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=AUMSVILLE&field_zone_value=All",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=YOUNG&field_zone_value=All",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13676626.79,5595073.38,-13676486.79,5595213.38&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13676712.26,5594786.41,-13676312.26,5595186.41&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.oregonfishingforum.com/threads/state-and-70th-in-salem-a-pond.15233/",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Bluegill Lake, Cascades Gateway Park",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "bluegill-lake-cascades-gateway-bank",
+      "reason": "Salem has closed the east side of Cascades Gateway Park, including the Blue Gill Shelter beside this lake, for maintenance and repairs. No reopening date is posted.",
+      "sourceUrls": [
+        "https://www.cityofsalem.net/cascades-gateway-park",
+        "https://fishbyte.app/fishing/oregon/blue-gill-lake",
+        "https://www.bestfishinginamerica.com/or-walter-wirth-lake-walling-pond-fishing-salem-oregon.html",
+        "https://fishbrain.com/fishing-waters/V3rdu_z0/bluegill-lake",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2026-12-31&field_waterbody_name_value_1=BLUEGILL&field_zone_value=All",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=BLUEGILL&field_zone_value=All",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=25",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13691893.60,5607682.73,-13691053.60,5608522.73&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13691282.58,5607966.85,-13691183.73,5608065.69&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://nrimp.dfw.state.or.us/arcgis/rest/services/FHD/OregonFishHabitatDistribution/FeatureServer/98/query?geometry=-122.9914%2C44.9142&geometryType=esriGeometryPoint&inSR=4326&distance=250&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Luckiamute State Natural Area, south unit West Pond",
+      "region": "Salem 20-mile area · Benton County",
+      "status": "added",
+      "matchedSpotId": "luckiamute-west-pond-bank",
+      "reason": "Luckiamute Landing's south parcel is public state park land. State parks invites fishing and a half-mile walk from the South Trailhead to West Pond. Oregon Hikers, edited April 28, 2026, says signs ask visitors not to approach the pond too closely because turtles nest there. Follow posted habitat signs.",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=192",
+        "https://www.oregonhikers.org/field_guide/South_Luckiamute_Loop_Hike",
+        "https://www.fishangler.com/fishing-waters/us/oregon/luckiamute-landing-state-natural-area/6421439",
+        "https://www.oregonhikers.org/field_guide/South_Luckiamute_Accessibility_Information",
+        "https://www.oregonhikers.org/field_guide/South_Luckiamute_Trailhead",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2026-12-31&field_waterbody_name_value_1=LUCKIAMUTE&field_zone_value=All",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=LUCKIAMUTE&field_zone_value=All",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13711036.88,5576235.60,-13709836.88,5577435.60&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13710530.04,5576649.86,-13709798.26,5577381.64&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13710488.36,5576825.51,-13710389.85,5576924.02&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13710359.75,5576765.86,-13710019.75,5577105.86&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Jefferson boat ramp and Ferry Street bank",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "santiam-jefferson-ramp-bank",
+      "reason": "The state lists the Jefferson ramp as open. It is gated, so call City Hall at 541-327-2768 for access before you go.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
+        "https://jeffersonoregon.org/",
+        "https://www.oregonfishingforum.com/threads/n-santiam-anyone.3285/",
+        "https://www.oregonfishingforum.com/threads/santiam-bank-access.3365/",
+        "https://www.oregonfishingforum.com/threads/santiam-fishing-tips.11590/",
+        "https://www.reddit.com/r/oregon/comments/1ulqdjd/jefferson_boat_ramp_closure/",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13693811.25,5576891.92,-13693698.66,5577004.50&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13693896.75,5576785.86,-13693596.75,5577085.86&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Pettit Reservoir",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Recorded catches are largemouth bass, bluegill, and spotted bass, none of which is an accepted species. The trail and parking opened December 11, 2026. An algae advisory has been in effect since July 10, 2026.",
+      "sourceUrls": [
+        "https://www.oregon.gov/oha/erd/pages/recreational-use-advisory-issued-for-pettit-reservoir-july-10-07.10.2026.aspx",
+        "https://ourtownlive.com/ourtown/?p=22642",
+        "https://www.oregonvma.org/toxic-algae-advisories",
+        "https://www.statesmanjournal.com/story/travel/outdoors/2026/12/12/new-hiking-trail-opens-around-pettit-lake-silverton/93197254007/",
+        "https://fishbrain.com/fishing-waters/m3C0nSVK/pettit-reservoir"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Darrow Rock's Landing",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The water trail describes an undeveloped site with a small gravel beach. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://willamettewatertrail.org/map/darrow-rocks-landing/",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Sidney Access",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The water trail says the site has no trail access and a very steep bank.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://willamettewatertrail.org/map/sidney-access/",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Doaks Ferry Access",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "willamette-doaks-ferry-access-bank",
+      "reason": "This state Greenway access has a small lot and a path to the rocky edge of the river across from Spong's Landing. No closure or fishing ban was found.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "https://theoutdoorsapp.com/parks/doaks-ferry-access-willamette-river-greenway-368",
+        "https://www.flashalert.net/id/CityofSalem",
+        "http://www.casingoregon.com/2025/05/finding-oregons-roots-lincoln-and.html",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13701020.01,5624190.15,-13700688.98,5624521.18&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700939.38,5624270.78,-13700769.62,5624440.54&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Windsor Island Landing",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "State parks maps this river parcel. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://willamettewatertrail.org/map/windsor-island-access/",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Spring Hill Greenway parcel",
+      "region": "Salem 20-mile area · Benton County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "State parks maps this river parcel. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Mill Creek Park, Aumsville",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "mill-creek-aumsville-mill-creek-park-bank",
+      "reason": "Aumsville lists access to Mill Creek at this park. Trout must be released until May 22.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer",
+        "https://www.aumsville.us/parksrec/park/mill-creek-park-brian-haney-memorial-skate-park",
+        "https://www.aumsville.us/parksrec/page/city-parks",
+        "https://www.aumsville.us/media/9711",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13678894.13,5596105.04,-13678494.13,5596505.04&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13678826.99,5596134.21,-13678516.73,5596444.47&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13678736.43,5596243.07,-13678694.12,5596285.37&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "5th Street Park, Turner",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "mill-creek-turner-david-sawyer-park-bank",
+      "reason": "Turner says this park includes creek access, and an open grass bank is near the gravel lot. Trout must be released until May 22.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer",
+        "https://turneroregon.gov/parks",
+        "https://turneroregon.gov/vertical/sites/%7B85E5A386-9024-4192-A152-0B30E6890600%7D/uploads/December_Newsletter.pdf",
+        "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/006e95fd-1625-4754-8fcf-a9860c63d90e/content",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13687955.53,5598004.82,-13687555.53,5598404.82&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13687955.22,5597986.85,-13687644.90,5598297.17&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13687840.14,5598064.33,-13687797.83,5598106.64&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Mill Creek Park, Stayton",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The city bought 23 acres in 2017, and the creek crosses the north part. No manager page names creek access, parking, or fishing here.",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "P. Boone Park, Aumsville",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "mill-creek-porter-boone-bank",
+      "reason": "Aumsville lists access to Mill Creek at Porter Boone Park. Trout must be released until May 22. Trees hide the bank, so the fishing pin is withheld.",
+      "sourceUrls": [
+        "https://www.aumsville.us/parksrec/park/porter-boone-park",
+        "https://www.aumsville.us/media/9711",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13678921.11,5596464.83,-13678801.11,5596584.83&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13679069.03,5596363.43,-13678809.03,5596623.43&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13679059.51,5596312.72,-13678729.50,5596642.73&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Community Center Park, Stayton",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "A city brochure describes a paved path along the Salem Ditch and names fishing only at Riverfront Park. The Santiam Water Control District owns the ditch, and no source gives permission to fish it.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.staytonoregon.gov/upload/page/0172/docs/Public%20Works/Parks%20Brochure%20v2.0.pdf"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Pioneer Park, Stayton",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "A footbridge crosses the Salem Ditch here. The Santiam Water Control District owns the ditch, and no source gives permission to fish it or names a fishery at this park.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Wilderness Park, Stayton",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Stayton Municipal Code 8.12.040 bars fishing in the Stayton Ditch. A February 2025 city document says a fence blocks access at this park.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.staytonoregon.gov/upload/page/0233/docs",
+        "https://www.staytonoregon.gov/upload/page/0081/01%20Agenda%202.4.2025.pdf"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Mill Race and Civic Center, Salem",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The state parks layer flags water here. A 2010 angler reports trout in nearby Mill Creek. No source names fishing at either park.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Bush's Pasture Park, Salem",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "A 2000 survey found cutthroat in the park's creeks. No source names fishing here, and the general stream rule allows no trout harvest.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.watershedcouncils.net/pringlecreek/Chapter9.pdf"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Clark Creek Park, Salem",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "A 2000 survey reports no trout in this creek upstream of Commercial Street. No source names a fishery at the park.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.watershedcouncils.net/pringlecreek/Chapter9.pdf"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Carson Springs, Salem",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The state parks layer flags water here. No source names a fishery, parking, or a bank.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Woodmansee Park, Salem",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The city page names the West Fork of Pringle Creek and lists no fishing. No source names a fishery at the park.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.cityofsalem.net/woodmansee-park"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Claggett Creek Natural Area",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "A search summary of a 1999 city survey says no trout were observed. No source names a fishery here.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Gentle Woods Park, Monmouth",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "A 2026 draft plan from the Ash Creek district says low flows limit summer and fall fish to small warmwater species, and some sections dry up. No source names a fishery at the park.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.ashcreekwcd.com/files/77d6d06b6/2026+ACWCD+10YP+Draft+1.pdf"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Winegar Park, Monmouth",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The city describes a playground park divided by a small creek. No source names a fishery there.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.ci.monmouth.or.us/pview.aspx?catid=552&id=4744"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Dog Park, Woodburn",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The state parks layer flags water here. No source names a fishery at this dog park.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Galen McBee Airport Park, McMinnville",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The city and a hiking guide describe trails over a small creek. Neither mentions fish or fishing.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.mcminnvilleoregon.gov/parksrec/page/galen-mcbee-airport-park"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Heather Hollow, McMinnville",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The state parks layer flags water here. No source names a fishery at the park.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.mcminnvilleoregon.gov/parksrec/page/heather-hollow"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Eola Heights and Ballston County Parks",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The county lists no fishing at either park. Eola Heights is 3.2 miles from the center, and Ballston is 16.6 miles.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.polkcountyor.gov/711/Eola-Heights",
+        "https://www.polkcountyor.gov/714"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Scotts Mills County Park",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The trout harvest rule for Butte Creek applies only above Butte Creek Falls, and the park is outside that reach.",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://park-marioncounty.hub.arcgis.com/pages/Scotts-Mills"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Town Square, Coolidge-McClaine, and Old Mill parks, Silverton",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Silver Creek below the reservoir has no exception, so the zone rule is catch and release.",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Oregon 213 Bridge, Butte Creek",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Marine Board lists private management, and this reach is catch and release.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Abiqua Road Bridge, Abiqua Creek",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Below Abiqua Falls, where the zone rule is catch and release. The Marine Board lists no manager.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Highway 22 Bridge, Mill Creek",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Marine Board lists private management. Buell Park covers the public bank nearby.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Rickreall River (RM 20)",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Marine Board lists no manager and no parking.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Monroe Landing, Yamhill River",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The prior audit found that Yamhill County lists it as undeveloped land. The Marine Board lists no parking.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Upper Bennett Dam Slide, North Santiam River",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "A boat slide at a water district dam, with no parking listed.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Kiwanis Park, McMinnville",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The prior audit found that the ramp hillside collapsed. Joe Dancer Park covers the supported bank nearby.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Beardsley Bar Landing",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "duplicate",
+      "matchedSpotId": "or-keizer-bank",
+      "reason": "Keizer describes Beardsley Bar as the former name of the state land inside Keizer Rapids Park.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.keizeror.gov/DocumentCenter/View/663/Concept-Master-Plan-Map-original-PDF?bidId=",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Luckiamute Landing boat-in campsite",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Paddle-in campsite. The land approach belongs to luckiamute-north-tract-bank.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "McLane Island Landing",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The landing is on a river island, so anglers need a boat.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://willamettewatertrail.org/map/mclane-island/",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Independence Bar Access",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The water trail describes a rough rock beach on this state parcel. A 2011 post about fishing below the Independence bridge may concern another property. No public route by land was found.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://willamettewatertrail.org/map/independence-bar/",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://www.oregonfishingforum.com/threads/plunking-for-springers-above-the-falls.18199/page-2"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "American Bottom Landing",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The water trail describes a riverside campsite and a fairly steep gravel beach. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://willamettewatertrail.org/map/american-bottom/",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Black Dog Landing",
+      "region": "Salem 20-mile area · Linn County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The water trail calls this a rustic Greenway site. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://willamettewatertrail.org/map/black-dog-landing/",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Jackson Bend Landing",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "State parks maps this river parcel. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Yamhill Landing",
+      "region": "Salem 20-mile area · Yamhill County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The water trail describes an undeveloped landing for shoreline camping. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://willamettewatertrail.org/map/yamhill-landing/",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Eldridge Bar Landing",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The water trail describes a paddle-in campsite reached by a back channel. No land route was found.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://willamettewatertrail.org/map/eldridge-bar/",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Lambert Bar, Willamette River",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The 2004 parcel inventory lists it for boat-in use, with no parking. No public route by land was found.",
+      "sourceUrls": [
+        "https://people.wou.edu/~taylors/eisi/Willamette_River_Trail_Middle_Reach.pdf",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Mouth of Mill Creek",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Salem inventory lists 1.7 open acres and no fishing amenity. No land route to a bank and no fishing account were found.",
+      "sourceUrls": [
+        "https://services.arcgis.com/kIA6yS9KDGqZL7U3/arcgis/rest/services/ParksAndRec/FeatureServer/0",
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Wallace Natural Area",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Salem inventory lists open land and no fishing amenity. No land route to a bank and no fishing account were found.",
+      "sourceUrls": [
+        "https://services.arcgis.com/kIA6yS9KDGqZL7U3/arcgis/rest/services/ParksAndRec/FeatureServer/0",
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Eola Boaters Tract",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Salem inventory lists two open acres and no fishing amenity. No land route to a bank and no fishing account were found.",
+      "sourceUrls": [
+        "https://services.arcgis.com/kIA6yS9KDGqZL7U3/arcgis/rest/services/ParksAndRec/FeatureServer/0",
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "State Greenway parcel W42",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "State parks lists the parcel in its map layer. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "State Greenway parcel W29",
+      "region": "Salem 20-mile area · Yamhill County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "State parks lists the parcel in its map layer. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "State Greenway parcel W26",
+      "region": "Salem 20-mile area · Yamhill County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "State parks lists the parcel in its map layer. No public route by land to this bank was found, and no source describes fishing from it.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Holman State Wayside",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "This hillside north of Highway 22 has no riverbank access and has been closed to vehicles since 2007.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Holman_State_Wayside",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Gail Achterman Wildlife Area",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "ODFW limits public access to arrival by water.",
+      "sourceUrls": [
+        "https://dfw.state.or.us/habitat/WWMP/docs/GAWA_MP_FINAL.pdf",
+        "https://www.dfw.state.or.us/news/2016/06_June/062716b.asp"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Maud Williamson State Recreation Site",
+      "region": "Salem 20-mile area · Yamhill County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The search established no river frontage at this park.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Ankeny National Wildlife Refuge",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Fish and Wildlife Service prohibits fishing.",
+      "sourceUrls": [
+        "https://www.fws.gov/refuge/ankeny/visit-us/rules-policies"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Wheatland Bar",
+      "region": "Salem 20-mile area · Yamhill County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The site is a river island, so anglers need a boat.",
+      "sourceUrls": [
+        "https://willamettewatertrail.org/map/wheatland-bar/"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Baskett Slough National Wildlife Refuge",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Fish and Wildlife Service prohibits fishing.",
+      "sourceUrls": [
+        "https://www.fws.gov/locations/baskett-slough-national-wildlife-refuge/rules-and-policies"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Wells Island",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The site is a river island, so anglers need a boat.",
+      "sourceUrls": [
+        "https://willamettewatertrail.org/map/wells-island/"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Wiseman Island",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The county island is reached by boat. No public land route was found.",
+      "sourceUrls": [
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Candiani Bar",
+      "region": "Salem 20-mile area",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The site is a river island, so anglers need a boat.",
+      "sourceUrls": [
+        "https://willamettewatertrail.org/map/candiani-bar/"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Abiqua Falls",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "No public bank was found, and the approach crosses private land and has closures. The water open to trout harvest is above the falls.",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Bonesteele, Joryville, Labish Village, Parkdale, Denny, and Rogers Wayside County Parks",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The search established no fishable water at these six county parks.",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Lakeshore Terraces lake and the pond at State Street and 70th",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Anglers describe both as private.",
+      "sourceUrls": [
+        "https://www.oregonfishingforum.com/threads/state-and-70th-in-salem-a-pond.15233/"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Emil Marx-Lloyd Strange Access",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "duplicate",
+      "matchedSpotId": "willamette-social-security-hole-bank",
+      "reason": "An alias of Social Security Hole.",
+      "sourceUrls": [
+        "https://www.gameandfishmag.com/editorial/fishing_salmon-steelhead-fishing_wo_aa045603a/190843"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Greenway bank 12 miles downriver from West Salem",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "duplicate",
+      "matchedSpotId": "or-spring-valley-bank",
+      "reason": "An article describes more than 300 yards of bank across from a school. The match to Spring Valley is inferred from that description.",
+      "sourceUrls": [
+        "https://www.gameandfishmag.com/editorial/fishing_salmon-steelhead-fishing_wo_aa045603a/190843"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "North Riverfront Park, Independence",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "duplicate",
+      "matchedSpotId": "willamette-independence-sports-park-bank",
+      "reason": "An alias of Independence Sports Park.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Fay Wilson Memorial Park, Falls City",
+      "region": "Salem 20-mile area",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "The nearest edge is about 20.3 miles from the center.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Adair County Park",
+      "region": "Salem 20-mile area · Benton County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "The park is about 20.5 miles from the center. The state sets a limit of 10 crappie a day at Adair Pond, so it merits a check in a later Corvallis review.",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Simpson Lakes Access",
+      "region": "Salem 20-mile area · Linn County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "The state parcel is beyond 20 miles.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Stuart Grenfell Park",
+      "region": "Salem 20-mile area · Yamhill County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "This county park with water access to Mill Creek is 21.79 miles from the Salem center point, beyond the 20-mile circle.",
+      "sourceUrls": [
+        "https://theperfectfishingspot.com/oregon/yamhill-county/stuart-grenfell-park/",
+        "https://www.yamhillcounty.gov/DocumentCenter/View/18535/Yamhill-County-Park-System-Plan-PDF"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Oregon Fishing Club Tom and Molly Ponds",
+      "region": "Salem 20-mile area",
+      "status": "outside-range",
+      "matchedSpotId": "ofc-tom-molly-ponds",
+      "reason": "This members-only property is already in the catalog and beyond 20 miles.",
+      "sourceUrls": [
+        "https://oregonfishingclub.com/property/tom-molly-ponds/"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Oregon Fishing Club Pudding River at Pat's Acres",
+      "region": "Salem 20-mile area",
+      "status": "outside-range",
+      "matchedSpotId": "ofc-pudding-river-at-pats-acres",
+      "reason": "This members-only property is already in the catalog and beyond 20 miles.",
+      "sourceUrls": [
+        "https://oregonfishingclub.com/property/pudding-river-at-pats-acres/"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Aaron Mercer Reservoir",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "The reservoir is about 8 miles west of Dallas, roughly 22 miles from the center. Bank fishing is allowed. Vehicles may enter only in November; other visits need a walk or bicycle ride of 6 to 7 miles.",
+      "sourceUrls": [
+        "https://www.dallasor.gov/441/Rickreall-Watershed-and-Invasive-Species",
+        "https://oregonsheriffs.org/articles/fishing-with-a-deputy/",
+        "https://www.oregonfishingforum.com/threads/aaron-mercer-reservoir.604891/",
+        "https://statefishingspots.com/oregon/towns/dallas/"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "North Albany Park",
+      "region": "Salem 20-mile area · Benton County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "This Benton County park is about 19.4 miles from the center and has no fishable water.",
+      "sourceUrls": [
+        "https://nape.bentoncountyor.gov/directory/"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Luckiamute Paddle Access",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "added",
+      "matchedSpotId": "luckiamute-paddle-access-bank",
+      "reason": "State parks owns this hand launch on the lower Luckiamute, and the Marine Board lists it as open all year with parking. A short path leads to the river. Trees hide the bank, so only the parking is pinned.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=192",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://docslib.org/doc/4738960/some-lesser-known-or-underutilized-warmwater-opportunities-near-portland-an-addendum-to-the-july-2014-obpc-presentation",
+        "https://www.oregonfishingforum.com/threads/luckiamute-smallies.6122/",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13710668.99,5579598.72,-13710376.19,5579891.52&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13710586.34,5579692.72,-13710487.80,5579791.26&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "North Trailhead Luckiamute Paddle Access",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "duplicate",
+      "matchedSpotId": "luckiamute-north-tract-bank",
+      "reason": "This is the Marine Board hand launch at the North Trailhead, which the north-tract listing already covers. The Marine Board lists parking and marks the launch as withheld from public display.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=192"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Buena Vista Ferry Ramp",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The Marine Board point serves the vehicle ferry, and its entry lists no parking. No separate pedestrian casting area outside the ferry operation was established. The nearby park bank is willamette-buena-vista-park-bank.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/529",
+        "https://www.polkcountyor.gov/443/Buena-Vista-Ferry",
+        "https://apps.co.marion.or.us/PW/RoadStatus/CurrentStatus.aspx?location=Buena+Vista+Ferry"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Silver Falls State Park (Marine Board hand launch)",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "existing",
+      "matchedSpotId": "silver-creek-silver-falls-bank",
+      "reason": "Covered by silver-creek-silver-falls-bank, 0.80 miles away in the same state park. The Marine Board lists a hand-carry launch there on Silver Creek Reservoir and withholds the entry from public display. State parks allows fishing in Silver Creek and names no separate launch or reservoir.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=151",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Simpson Park, Albany",
+      "region": "Salem 20-mile area · Linn County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "The gravel lot on Waverly Drive NE is 20.69 miles from the center. The 2024 aerial shows the whole lot between 20.67 and 20.71 miles and no other lot in the park. The nearest park edge is 19.60 miles away, so part of the park is inside the circle. The city lists fishing and a lake here, so the park merits a check in a later Albany review.",
+      "sourceUrls": [
+        "https://albanyoregon.gov/parks/facilities/map",
+        "https://albanyoregon.gov/parks/facilities/trails",
+        "https://traveloregon.com/things-to-do/simpson-park/",
+        "https://www.oregonhikers.org/field_guide/Simpson_Park_Trailhead",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Riverview Heights Park, Albany",
+      "region": "Salem 20-mile area · Benton County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "The street beside the park measures 20.01 to 20.06 miles from the center, beyond the 20-mile limit, and the 2024 aerial shows no parking lot. The whole park lies 19.99 to 20.08 miles from the center. The city lists a 1-acre neighborhood park with a basketball court, grills, picnic tables, a playground, and a seasonal portable toilet. Its list names no fishing, and the 2024 aerial shows no open water.",
+      "sourceUrls": [
+        "https://albanyoregon.gov/parks/facilities/map",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Rivenes Park, Hubbard",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The water feature in the state parks layer is the Memorial Springs splash fountain, which recirculates treated water from an underground tank. The city page describes a playground, a basketball court, and picnic areas, and names no fishing.",
+      "sourceUrls": [
+        "https://www.cityofhubbard.org/publicworks/page/rivenes-park-0",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Downtown Plaza, Woodburn",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "The water feature in the state parks layer is a decorative fountain. The city parks plan lists the fountain in this 0.46-acre paved plaza, and the 2024 aerial shows one small round basin and no other water.",
+      "sourceUrls": [
+        "https://www.woodburn-or.gov/702/Downtown-Plaza",
+        "https://www.woodburn-or.gov/DocumentCenter/View/929/2024-Adopted-Parks-and-Recreation-Master-Plan",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Falls City High School",
+      "region": "Salem 20-mile area · Polk County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "These are school grounds beside the Little Luckiamute River, which has a trout season. The state parks layer lists general water access here, and no source found names this bank for fishing. The district's 2026-27 high school handbook bars everyone from entering any part of the school premises for purposes that school officials have not authorized, and it prohibits loitering by non-students. The nearest marked stall on North Main Street is 19.98 miles from the center. The grounds lie 19.96 to 20.08 miles from the center.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3078/Fcsd/c770cf7a-fe0d-4112-b84f-58e2d6c09d4f/26-27-HS-Student-Handbook.docx.pdf?disposition=inline",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-26",
+      "state": "OR"
+    },
+    {
+      "name": "Oxbow Slough · Minto-Brown Lot 3 bank",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "minto-brown-oxbow-lot-3-bank",
+      "reason": "The city says visitors can fish Oxbow Slough, and no closure was found. Parking Lot 3, the path west, and a small landing on the slough are confirmed.",
+      "sourceUrls": [
+        "https://www.cityofsalem.net/Home/Components/FacilityDirectory/FacilityDirectory/122/599",
+        "https://www.cityofsalem.net/community/natural-environment-climate/environmental-planning-management/streams-wetlands/restoring-the-willamette-river",
+        "https://www.statesmanjournal.com/story/travel/outdoors/hunting-fishing/2015/07/09/valley-trout-fishing-may-keep-rod-handy/29866855/",
+        "https://greatruns.com/wp-content/uploads/2026/10/Minto-Brown-Island-Park-Trail-Map20170928.pdf",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700520.68,5609539.77,-13700351.19,5609709.25&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700705.24,5609479.40,-13700535.76,5609648.88&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700683.69,5609439.28,-13700372.97,5609750.00&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2022/OSIP_2022_WM/ImageServer/exportImage?bbox=-13700705.24,5609479.40,-13700535.76,5609648.88&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://myodfw.com/articles/how-fish-crappie",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=OXBOW&field_zone_value=All"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
+    },
+    {
+      "name": "Willamette River · Minto-Brown Island Park bank",
+      "region": "Salem 20-mile area · Marion County",
+      "status": "added",
+      "matchedSpotId": "willamette-minto-brown-river-bank",
+      "reason": "Minto-Brown Island Park is open from sunrise to sunset, and no closure or fishing ban was found for this bank. Parking Lot 3, the trail to the river, and an open rock and gravel bank are confirmed.",
+      "sourceUrls": [
+        "https://www.cityofsalem.net/Home/Components/FacilityDirectory/FacilityDirectory/122/599",
+        "https://www.statesmanjournal.com/story/travel/outdoors/hunting-fishing/2015/07/09/valley-trout-fishing-may-keep-rod-handy/29866855/",
+        "https://www.oregonfishingforum.com/threads/willamette-along-minto-brown.31981/",
+        "https://www.cityofsalem.net/home/showpublisheddocument/25270/638696087830300000",
+        "https://gis.co.marion.or.us/arcgis/rest/services/Public/Parcels/MapServer/0",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700520.68,5609539.77,-13700351.19,5609709.25&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13700023.09,5610338.49,-13699853.59,5610507.98&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2022/OSIP_2022_WM/ImageServer/exportImage?bbox=-13700580.25,5609644.16,-13699732.80,5610491.61&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://myodfw.com/articles/warmwater-fishing-north-willamette-area",
+        "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://www.flashalert.net/id/CityofSalem"
+      ],
+      "auditRegion": "or-expansion-salem-2026-12-26",
+      "checkedAt": "2026-12-27",
+      "state": "OR"
     }
   ],
   "researchReports": [
@@ -17815,9 +19619,10 @@
     "docs/research/2026-12-16-research-refresh.md",
     "docs/research/2026-12-22-coverage-expansion.md",
     "docs/research/2026-12-22-coverage-omissions.md",
-    "docs/research/2026-12-23-eugene-harrisburg-coverage-expansion.md"
+    "docs/research/2026-12-23-eugene-harrisburg-coverage-expansion.md",
+    "docs/research/2026-12-26-salem-coverage-expansion.md"
   ],
-  "latestUpdateAt": "2026-12-23",
+  "latestUpdateAt": "2026-12-27",
   "latestAccessFollowup": {
     "checkedAt": "2026-12-14",
     "report": "docs/research/2026-12-14-shore-fishing-coverage.md",
@@ -17861,7 +19666,7 @@
     },
     "supplementalOregonAreas": 3
   },
-  "latestExpansion": "data/coverage-expansion-2026-12-23.json",
+  "latestExpansion": "data/coverage-expansion-2026-12-26.json",
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
