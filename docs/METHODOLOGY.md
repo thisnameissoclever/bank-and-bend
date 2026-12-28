@@ -2,7 +2,7 @@
 title: Research methodology
 type: guide
 created: 2026-12-19
-updated: 2026-12-27
+updated: 2026-12-28
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
@@ -87,6 +87,7 @@ Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limi
 | Private land where permission was withdrawn or never documented | Set `accessAudit` to `blocked` when evidence shows the obstacle and `unresolved` when permission is an open question. A documented paid or member arrangement stays eligible and gets a `paidFishing` record. |
 | Stocking stopped, or a year passed with no plants | Update `stocking.status` and the monthly prospects. A stocking change alone never changes availability. |
 | High or low water, gauge readings, forecasts, or a lack of imagery at a particular water level | Record river-level context in the spot notes. Keep previously verified access and supported pins unless dated evidence confirms an actual obstacle at the bank or on its route. Follow [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md). |
+| Credible local estimates of deep snow at a previously verified spot | Marking the spot unavailable is justified when the estimates indicate that access is likely impractical. Explain what was measured, what was estimated, and how snow likely affects this access. Follow [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md). |
 | An unverified report, such as a forum post about a locked gate | Treat it as a lead and check the manager. Log it in `unknowns` or `researchLog` with a near `nextReviewAt`. Change the status when a manager source or direct evidence confirms it. |
 | A closure notice that expired | Look for a dated reopening notice or a current open status before reactivating. The expiry alone leaves the question open. |
 | A supported route with an unknown exact pin | The spot can be active. Keep the pin `null` with a `pinGaps` explanation. |

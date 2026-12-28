@@ -2,11 +2,15 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-27
+updated: 2026-12-28
 verified_at: 705a357
 ---
 
 # Lessons learned
+
+## Explain the evidence behind a snow decision
+
+The Coldwater Lake explanation described snow covering the trail as a fact. It cited a measurement four miles away and omitted the model's estimate at the shore. The reviewer had inferred conditions along the walk. Compare the explanation with the dated sources and check that it distinguishes the observation, the estimate, and the likely effect on access. Follow [the snow access decision](adr/0027-deep-snow-and-access.md).
 
 ## Check what anglers can find after an access decision changes
 

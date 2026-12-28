@@ -414,3 +414,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - [[0012-no-automated-high-water-gate]](adr/0012-no-automated-high-water-gate.md) requires a confirmed access barrier before high water changes an existing verified listing.
 - The [water-level availability review](research/2026-12-27-water-level-availability.md) records the catalog corrections, shared availability changes, and remaining access questions.
+
+## December 28, 2026. Deep snow and fishing access
+
+- [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md) records when credible local estimates can justify an unavailable listing and how to explain uncertainty.
