@@ -9,20 +9,20 @@
   "scope": "Bank & Bend records screened for a water-level availability restriction, including Daybreak Regional Park and Boat Launch.",
   "evidenceReport": "docs/research/2026-12-27-water-level-availability.md",
   "availabilityProposal": "data/availability-proposals-2026-12-28.json",
-  "listedAccesses": 235,
-  "coveredAccesses": 235,
+  "listedAccesses": 234,
+  "coveredAccesses": 234,
   "batches": [
     "daybreak",
     "water-level review"
   ],
   "countsByState": {
-    "WA": 93,
+    "WA": 92,
     "OR": 142
   },
   "dispositionsByState": {
     "WA": {
       "confirmed inactive": 21,
-      "unresolved": 37,
+      "unresolved": 36,
       "changed": 35
     },
     "OR": {
@@ -34,7 +34,7 @@
   "effectiveAvailabilityByState": {
     "WA": {
       "active": 35,
-      "inactive": 58
+      "inactive": 57
     },
     "OR": {
       "active": 72,
@@ -1240,12 +1240,6 @@
       "id": "white-river-keeps-mill-campground-bank",
       "open": [
         "The Bureau of Land Management documents Forest Road 2120 to Keeps Mill Campground. Passenger-car access, a legal parking spot, and the walk to a clear bank position still need verification."
-      ]
-    },
-    {
-      "id": "coldwater-lake-designated-shore",
-      "open": [
-        "Confirm a fishing designation on the boat-launch display or in a dated Forest Service map before setting a directions pin."
       ]
     }
   ],
@@ -8062,51 +8056,6 @@
       ]
     },
     {
-      "id": "coldwater-lake-designated-shore",
-      "name": "Coldwater Lake shore access",
-      "state": "WA",
-      "batch": "water-level review",
-      "researchedAt": "2026-12-27",
-      "disposition": "unresolved",
-      "activeAtBaseline": false,
-      "effectiveActive": false,
-      "liveOverrideRevision": 0,
-      "nextReviewAt": "2027-01-10",
-      "checks": {
-        "access": "Washington permits shore fishing only at designated spots on Coldwater Lake. The Lakes Trail is open to the mapped gravel point, and the Forest Service guide lists it for swimming and wading. The exact shore fishing spots still need confirmation."
-      },
-      "sourceUrls": [
-        "https://nfs.fs2c.usda.gov/r06/giffordpinchot/recreation/mount-st-helens-national-volcanic-monument-surrounding-area",
-        "https://nfs.fs2c.usda.gov/r06/giffordpinchot/recreation/trails/trail-211-lakes",
-        "https://www.mshinstitute.org/current-conditions",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/coldwater-lake",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
-        "https://hikingwashington.com/hikes/coldwater-lake/",
-        "https://www.fs.usda.gov/media/151011#page=2",
-        "https://www.backpacker.com/trips/mount-st-helens-nvm-wa-coldwater-lake/"
-      ],
-      "remaining": [
-        "Confirm a fishing designation on the boat-launch display or in a dated Forest Service map before setting a directions pin."
-      ],
-      "changedFields": [
-        "name",
-        "generalAreaName",
-        "lat",
-        "lng",
-        "fishing",
-        "visualVerification",
-        "walk",
-        "accessNotes",
-        "currentStatus",
-        "unknowns",
-        "researchLog",
-        "availability",
-        "accessAudit",
-        "pinGaps"
-      ]
-    },
-    {
       "id": "skookumchuck-wilbur-parkins-bank",
       "name": "Skookumchuck River · Wilbur Parkins Park",
       "state": "WA",
@@ -9180,6 +9129,10 @@
     {
       "id": "mill-creek-turner-david-sawyer-park-bank",
       "reason": "Trout must be released until May 22."
+    },
+    {
+      "id": "coldwater-lake-designated-shore",
+      "reason": "The current restriction cites reported snow on the approach and shore. That is outside the water-level correction. The state also limits shore fishing to designated spots, whose locations still need confirmation for any separate access review."
     }
   ],
   "openingBacklog": {
