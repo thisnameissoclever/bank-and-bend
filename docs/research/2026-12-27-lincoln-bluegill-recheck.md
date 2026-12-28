@@ -37,3 +37,45 @@ The listing had understated the catches. [Fishbrain](https://fishbrain.com/fishi
 ## Publication
 
 Neither listing has a saved shared availability record, so `data/spots.json` sets their status on the live site after publication.
+
+The live `/api/availability` response and the `availability_overrides` table were read on December 27, 2026. Neither held a record for Lincoln Access or Bluegill Lake.
+
+The review backlog check for availability, status, water quality, and proposals, run December 27, listed items outside this recheck, so the catalog-wide update is unfinished. No proposal was open, and no availability review was due. The blocker is the same for every item below: this recheck covered only Lincoln Access and Bluegill Lake, and these records wait for a catalog-wide refresh.
+
+### Status checks due
+
+- Lake Lytle · US 101 fishing deck (`lake-lytle-highway-fishing-deck`)
+- Loren's Pond · east fishing pad (`lorens-pond-east-fishing-pad`)
+- Lost Lake (Clatsop) · east inlet bank (`lost-lake-clatsop-east-inlet-bank`)
+- Necanicum River · Quatat Park fishing dock (`necanicum-quatat-fishing-dock`)
+- Yale Reservoir · Yale Park south shore (`yale-park-south-bank`)
+- Columbia River · Tanner Creek fishing area (`columbia-tanner-creek-fishing-area`)
+
+### Water-quality checks due
+
+- Cape Meares Lake · Bayocean fishing dock (`cape-meares-lake-bayocean-fishing-dock`)
+- Cape Meares Lake · Bayocean roadside bank (`cape-meares-lake-bayocean-roadside-bank`)
+- Willamette River · Cathedral Park upstream fishing pier (`cathedral-park-upstream-fishing-pier`)
+- Columbia River · Tanner Creek fishing area (`columbia-tanner-creek-fishing-area`)
+- Gilbert River · Big Eddy fishing pier (`gilbert-river-big-eddy-fishing-pier`)
+- John Day River · Clatsop County Park fishing dock (`john-day-clatsop-county-park-fishing-dock`)
+- Lake Lytle · 12th Avenue north shore (`lake-lytle-12th-avenue-north-shore`)
+- Lake Lytle · US 101 fishing deck (`lake-lytle-highway-fishing-deck`)
+- Lewis and Clark River · North Netul Landing bank (`lewis-clark-river-north-netul-bank`)
+- Little Nestucca River · Refuge Highway 130 bank (`little-nestucca-refuge-highway-130-bank`)
+- Loren's Pond · east fishing pad (`lorens-pond-east-fishing-pad`)
+- Lost Lake (Clatsop) · east inlet bank (`lost-lake-clatsop-east-inlet-bank`)
+- Necanicum River · Klootchy Creek County Park gravel bank (`necanicum-klootchy-creek-park-bank`)
+- Necanicum River · Quatat Park fishing dock (`necanicum-quatat-fishing-dock`)
+- Nestucca Bay · Two Rivers Refuge bank (`nestucca-bay-two-rivers-refuge-bank`)
+- Nestucca River · Mugg County Park fishing deck (`nestucca-mugg-county-park-fishing-deck`)
+- Nestucca River · Raines Resort guest fishing dock (`nestucca-raines-resort-fishing-dock`)
+- North Fork Nehalem River · county park bank (`north-fork-nehalem-county-park-bank`)
+- North Santiam River · Fishermen’s Bend fishing overlook (`north-santiam-fishermens-bend-overlook`)
+- Small Fry Lake · Promontory Park youth bank (`small-fry-lake-promontory-youth-bank`)
+- Tillamook River · Brad Dawson Tidewater fishing platform (`tillamook-brad-dawson-tidewater-fishing-platform`)
+- Timothy Lake · The Cove day-use bank (`timothy-lake-cove-day-use-bank`)
+- Timothy Lake · Pine Point fishing deck (`timothy-lake-pine-point-fishing-deck`)
+- Timothy Lake · West Shore day-use bank (`timothy-lake-west-shore-day-use-bank`)
+- Town Lake · Tillamook fishing dock (`town-lake-tillamook-fishing-dock`)
+- Wilson River · Mills Bridge gravel bank (`wilson-mills-bridge-gravel-bank`)
