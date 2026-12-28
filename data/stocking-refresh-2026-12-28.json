@@ -1,0 +1,2002 @@
+{
+  "checkedAt": "2026-12-28",
+  "nextReviewAt": "2027-01-04",
+  "baselineCommit": "60fa8b2",
+  "comparisonAudit": {
+    "previous": "data/stocking-refresh-2026-12-24.json",
+    "dueAtStart": []
+  },
+  "liveReadback": {
+    "corpusSpots": 656,
+    "availabilityRevision": 712
+  },
+  "inventory": {
+    "scope": "All mapped stillwaters and all other stocking-tracked records in Washington and Oregon",
+    "waterGroupsReviewed": 160,
+    "waterGroupsTotal": 176,
+    "accessesSwept": 227,
+    "totalStockingTrackedAccesses": 243,
+    "accessesUnresolvedPrivateStocking": 16,
+    "nonStockingFailedClubRecords": 14,
+    "failedClubAndFarmRecordsTotal": 30
+  },
+  "confirmedPlantsAdded": [
+    {
+      "waterbody": "Lake St. Clair",
+      "county": "Thurston",
+      "state": "WA",
+      "accessIds": [
+        "saint-clair-lake-wdfw-bank",
+        "saint-clair-lake-wdfw-east-bank"
+      ],
+      "date": "2026-12-24",
+      "species": "coastal cutthroat trout",
+      "quantity": 324,
+      "fishPerPound": 0.54,
+      "hatchery": "Eells Springs Hatchery",
+      "sourceUrl": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+      "notes": "Confirmed in the live Washington Department of Fish and Wildlife (WDFW) catchable trout table before syncing to data.wa.gov."
+    },
+    {
+      "waterbody": "Icehouse Lake",
+      "county": "Skamania",
+      "state": "WA",
+      "accessIds": [
+        "icehouse-lake-roadside-bank"
+      ],
+      "date": "2026-12-23",
+      "species": "rainbow trout",
+      "quantity": 30,
+      "fishPerPound": 0.1,
+      "hatchery": "Goldendale Hatchery",
+      "sourceUrl": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+      "notes": "Jumbo release (~10 lb each) confirmed in the live WDFW catchable trout table.",
+      "deliveryId": "icehouse-2026-12-23-rainbow-30-jumbo"
+    },
+    {
+      "waterbody": "Icehouse Lake",
+      "county": "Skamania",
+      "state": "WA",
+      "accessIds": [
+        "icehouse-lake-roadside-bank"
+      ],
+      "date": "2026-12-23",
+      "species": "rainbow trout",
+      "quantity": 60,
+      "fishPerPound": 0.2,
+      "hatchery": "Goldendale Hatchery",
+      "sourceUrl": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+      "notes": "Jumbo release (~5 lb each) confirmed in the live WDFW catchable trout table.",
+      "deliveryId": "icehouse-2026-12-23-rainbow-60-jumbo"
+    },
+    {
+      "waterbody": "Little Ash Lake",
+      "county": "Skamania",
+      "state": "WA",
+      "accessIds": [
+        "little-ash-lake-shore"
+      ],
+      "date": "2026-12-23",
+      "species": "rainbow trout",
+      "quantity": 60,
+      "fishPerPound": 0.2,
+      "hatchery": "Goldendale Hatchery",
+      "sourceUrl": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+      "notes": "Jumbo release (~5 lb each) confirmed in the live WDFW catchable trout table.",
+      "deliveryId": "little-ash-2026-12-23-rainbow-60-jumbo"
+    },
+    {
+      "waterbody": "Little Ash Lake",
+      "county": "Skamania",
+      "state": "WA",
+      "accessIds": [
+        "little-ash-lake-shore"
+      ],
+      "date": "2026-12-23",
+      "species": "rainbow trout",
+      "quantity": 30,
+      "fishPerPound": 0.1,
+      "hatchery": "Goldendale Hatchery",
+      "sourceUrl": "https://wdfw.wa.gov/fishing/reports/stocking/trout-plants/all",
+      "notes": "Jumbo release (~10 lb each) confirmed in the live WDFW catchable trout table.",
+      "deliveryId": "little-ash-2026-12-23-rainbow-30-jumbo"
+    }
+  ],
+  "siblingParityFixes": [
+    {
+      "waterbody": "Foster Reservoir",
+      "state": "OR",
+      "accessIds": [
+        "foster-reservoir-sunnyside-bank",
+        "foster-reservoir-lewis-creek-bank",
+        "foster-reservoir-calkins-park-bank",
+        "foster-reservoir-gedney-creek-bank"
+      ],
+      "fix": "Normalized size wording with thousands commas across all 4 sibling records."
+    }
+  ],
+  "agencyDatasetFreshness": {
+    "wdfwRowsUpdatedAt": "2026-12-28T11:24:22.000Z",
+    "wdfwStatewideRowsSinceDecember15": 11,
+    "wdfwRegionalAndBlankCountyRows2026": 1208,
+    "wdfwCatchableTableRows": 25,
+    "odfw2026ScheduleRows": 958,
+    "odfw2027ScheduleRows": 1019,
+    "odfwWindowsTruncatedAt500": 0
+  },
+  "failedSources": [
+    {
+      "url": "https://www.indianspringstroutfarm.com/",
+      "result": "Network fetch failed.",
+      "affects": [
+        "indian-springs-trout-farm"
+      ],
+      "handling": "Retained prior checkedAt and nextReviewAt dates."
+    },
+    {
+      "url": "https://www.oregonfishingclub.com/ponds",
+      "result": "HTTP 403.",
+      "affects": [
+        "ofc-howell-ponds",
+        "ofc-salmon-river-otis",
+        "ofc-south-santiam-bates-bridge",
+        "ofc-north-santiam-park",
+        "ofc-rainier-lakes-pond",
+        "ofc-big-little-tree-lakes",
+        "ofc-wilson-river",
+        "ofc-molalla-river",
+        "ofc-hartland-lake",
+        "ofc-clackamas-river",
+        "ofc-turner-lake",
+        "ofc-schmadeke-pond",
+        "ofc-big-creek",
+        "ofc-north-santiam-river",
+        "ofc-highland-ponds",
+        "ofc-washougal-river",
+        "ofc-blue-den-lake-pond",
+        "ofc-eagle-creek-3",
+        "ofc-twin-oaks-pond",
+        "ofc-summerlin-ponds",
+        "ofc-brookside-inn-pond",
+        "ofc-crabtree-creek-pond",
+        "ofc-burdick-pond",
+        "ofc-north-santiam-pond",
+        "ofc-tom-molly-ponds",
+        "ofc-pudding-river-at-pats-acres",
+        "ofc-trask-river-2",
+        "ofc-nestucca-pipeline",
+        "ofc-nestucca-river-1"
+      ],
+      "handling": "Retained prior checkedAt and nextReviewAt dates."
+    }
+  ],
+  "waterGroups": [
+    {
+      "state": "WA",
+      "waterbody": "Horseshoe Lake (Cowlitz County)",
+      "accessIds": [
+        "horseshoe-lake-woodland"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake Sacajawea",
+      "accessIds": [
+        "lake-sacajawea-longview",
+        "lake-sacajawea-south-hemlock-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Silver Lake (Cowlitz County)",
+      "accessIds": [
+        "silver-lake-resort-docks",
+        "silver-lake-kerr-road-bank",
+        "silver-lake-streeters-docks",
+        "silver-cove-resort"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Wallace Pond / South Lewis County Park Pond",
+      "accessIds": [
+        "wallace-pond-toledo",
+        "wallace-pond-ray-road-north-pier"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Mayfield Reservoir",
+      "accessIds": [
+        "mayfield-ike-kinswa",
+        "mayfield-lake-park-bank",
+        "mayfield-mossyrock-hatchery-bank",
+        "mayfield-lake-resort-guest-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Henry Hagg Lake",
+      "accessIds": [
+        "hagg-lake-sain-creek",
+        "hagg-a-bank",
+        "hagg-c-bank",
+        "hagg-dam-bank",
+        "hagg-elks-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Vernonia Lake",
+      "accessIds": [
+        "vernonia-lake"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Trojan Pond",
+      "accessIds": [
+        "trojan-pond"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "St. Louis Ponds",
+      "accessIds": [
+        "st-louis-ponds"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Commonwealth Lake",
+      "accessIds": [
+        "commonwealth-lake"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Blue Lake",
+      "accessIds": [
+        "blue-lake-regional-park"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Kress Lake",
+      "accessIds": [
+        "kress-lake"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Battle Ground Lake",
+      "accessIds": [
+        "battle-ground-lake"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Klineline Pond (main pond)",
+      "accessIds": [
+        "klineline-pond"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Rowland Lake",
+      "accessIds": [
+        "rowland-lake-north-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Horsethief Lake",
+      "accessIds": [
+        "horsethief-lake-day-use-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Icehouse Lake",
+      "accessIds": [
+        "icehouse-lake-roadside-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lacamas Lake",
+      "accessIds": [
+        "lacamas-lake-heritage-park",
+        "lacamas-leadbetter-launch-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Carlisle Lake",
+      "accessIds": [
+        "carlisle-lake-onalaska"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Fort Borst Pond",
+      "accessIds": [
+        "fort-borst-pond"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Dorman Pond",
+      "accessIds": [
+        "dorman-pond"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Bethany Lake",
+      "accessIds": [
+        "bethany-lake"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Progress Lake",
+      "accessIds": [
+        "progress-lake"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Faraday Lake",
+      "accessIds": [
+        "faraday-lake-north-shore"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "North Fork Reservoir",
+      "accessIds": [
+        "north-fork-reservoir-lower-bank",
+        "or-promontory-bank",
+        "or-culvert-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Benson Lake",
+      "accessIds": [
+        "benson-lake-west-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Hartman Pond (Wahkeena Lake)",
+      "accessIds": [
+        "hartman-pond-east-dock"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Trillium Lake",
+      "accessIds": [
+        "trillium-lake-dam-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Spearfish Lake",
+      "accessIds": [
+        "spearfish-lake-southwest-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Drano Lake",
+      "accessIds": [
+        "drano-lake-hatchery-road-bank",
+        "drano-county-launch-shore"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Riffe Lake",
+      "accessIds": [
+        "riffe-lake-north-shore",
+        "riffe-mossyrock-park-bank",
+        "riffe-lake-taidnapam-fishing-bridge",
+        "riffe-lake-taidnapam-north-fishing-trail"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Swofford Pond",
+      "accessIds": [
+        "swofford-pond-northeast-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Deep Lake (Thurston County)",
+      "accessIds": [
+        "deep-lake-millersylvania-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "West Salish Pond",
+      "accessIds": [
+        "west-salish-pond-northwest-platform"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Sheridan Pond",
+      "accessIds": [
+        "sheridan-pond-south-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Haldeman Pond",
+      "accessIds": [
+        "haldeman-pond-south-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mirror Pond, Columbia Gorge",
+      "accessIds": [
+        "mirror-pond-north-entry"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Sturgeon Lake, Sauvie Island",
+      "accessIds": [
+        "sturgeon-lake-oak-island-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Round Lake (Camas)",
+      "accessIds": [
+        "round-lake-west-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Rock Cove",
+      "accessIds": [
+        "rock-cove-fairgrounds-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Vancouver Lake",
+      "accessIds": [
+        "vancouver-lake-regional-park-bank",
+        "vancouver-lake-wdfw-south-bank",
+        "vancouver-lake-flushing-channel-shore"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake Merwin",
+      "accessIds": [
+        "merwin-park-reservoir-bank",
+        "merwin-speelyai-bay-bank",
+        "merwin-cresap-bay-bank",
+        "merwin-yale-bridge-stairs-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Yale Reservoir",
+      "accessIds": [
+        "yale-saddle-dam-bank",
+        "yale-park-south-bank",
+        "yale-cougar-park-peninsula-bank",
+        "yale-beaver-bay-day-use-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Swift Reservoir",
+      "accessIds": [
+        "swift-forest-camp-day-use-bank",
+        "swift-eagle-cliff-bridge-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Swift Power Canal",
+      "accessIds": [
+        "swift-power-canal-pier-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Plummer Lake",
+      "accessIds": [
+        "plummer-brick-wagner-bank",
+        "plummer-lake-lewis-street-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Little Ash Lake",
+      "accessIds": [
+        "little-ash-lake-shore"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Ashes Lake",
+      "accessIds": [
+        "ashes-lake-culvert-bank"
+      ],
+      "status": "discontinued",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Tunnel Lake",
+      "accessIds": [
+        "tunnel-lake-west-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Greenleaf Lake / Slough",
+      "accessIds": [
+        "greenleaf-lake-city-launch"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Gillette Lake (Skamania County)",
+      "accessIds": [
+        "gillette-lake-pct-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Smith and Bybee lakes",
+      "accessIds": [
+        "smith-bybee-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Fairview Lake",
+      "accessIds": [
+        "fairview-lakeshore-platform"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Little McNary Lake, Sauvie Island",
+      "accessIds": [
+        "sauvie-little-mcnary"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Steelman Lake",
+      "accessIds": [
+        "sauvie-steelman-west"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Horning's Hideout trout lake",
+      "accessIds": [
+        "hornings-hideout-trout"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mud Lake, Sauvie Island",
+      "accessIds": [
+        "sauvie-mud-lake-trail-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Estacada Lake",
+      "accessIds": [
+        "or-timber-bank",
+        "or-estacada-mciver-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Clackamette Cove",
+      "accessIds": [
+        "or-cove-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Wilsonville Pond",
+      "accessIds": [
+        "or-wilsonville-pond-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Woodburn Pond",
+      "accessIds": [
+        "or-woodburn-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mission Lake",
+      "accessIds": [
+        "or-mission-lake-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Walter Wirth Lake",
+      "accessIds": [
+        "or-walter-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Walling Pond",
+      "accessIds": [
+        "or-walling-bank"
+      ],
+      "status": "discontinued",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Silverton Reservoir",
+      "accessIds": [
+        "or-silverton-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Turner Lake",
+      "accessIds": [
+        "or-turner-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Minto-Brown sloughs",
+      "accessIds": [
+        "or-minto-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Oswego Lake",
+      "accessIds": [
+        "or-oswego-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mt. Hood Community College Pond",
+      "accessIds": [
+        "mt-hood-pond-north-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "East Salish Pond",
+      "accessIds": [
+        "east-salish-pond-north-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Rainbow Trout Farm (Sandy)",
+      "accessIds": [
+        "rainbow-trout-farm-sandy"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Kingsley Reservoir",
+      "accessIds": [
+        "kingsley-reservoir-day-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Frog Lake",
+      "accessIds": [
+        "frog-lake-west-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Mirror Lake (Mt. Hood)",
+      "accessIds": [
+        "mirror-lake-loop-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lower Twin Lake (Mt. Hood)",
+      "accessIds": [
+        "lower-twin-lake-shore"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Clear Lake (Mt. Hood)",
+      "accessIds": [
+        "clear-lake-hood-day-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "East Pond at Klineline",
+      "accessIds": [
+        "east-pond-klineline"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Howell Ponds",
+      "accessIds": [
+        "ofc-howell-ponds"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Erickson Lakes & Pond",
+      "accessIds": [
+        "ofc-rainier-lakes-pond"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Big Little Tree Lakes",
+      "accessIds": [
+        "ofc-big-little-tree-lakes"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Hartland Lake",
+      "accessIds": [
+        "ofc-hartland-lake"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Turner Lake (Oregon Fishing Club, near Dallas)",
+      "accessIds": [
+        "ofc-turner-lake"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-27",
+      "nextReviewAt": "2027-01-03"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Schmadeke Pond",
+      "accessIds": [
+        "ofc-schmadeke-pond"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Highland Ponds",
+      "accessIds": [
+        "ofc-highland-ponds"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Blue Den Lake & Ponds",
+      "accessIds": [
+        "ofc-blue-den-lake-pond"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Twin Oaks Pond",
+      "accessIds": [
+        "ofc-twin-oaks-pond"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Summerlin Ponds",
+      "accessIds": [
+        "ofc-summerlin-ponds"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Brookside Inn Pond",
+      "accessIds": [
+        "ofc-brookside-inn-pond"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Crabtree Creek & Pond",
+      "accessIds": [
+        "ofc-crabtree-creek-pond"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Burdick Pond / Trask River #3",
+      "accessIds": [
+        "ofc-burdick-pond"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "North Santiam Pond",
+      "accessIds": [
+        "ofc-north-santiam-pond"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Tom & Molly Ponds",
+      "accessIds": [
+        "ofc-tom-molly-ponds"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Indian Springs Trout Farm",
+      "accessIds": [
+        "indian-springs-trout-farm"
+      ],
+      "status": "private-managed",
+      "checkedAt": "2026-12-24",
+      "nextReviewAt": "2026-12-31"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Zeek Creek",
+      "accessIds": [
+        "zeek-creek"
+      ],
+      "status": "unavailable",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Offutt Lake (Thurston)",
+      "accessIds": [
+        "offut-lake-resort",
+        "offutt-lake-wdfw-public-ramp-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Black Lake (Thurston)",
+      "accessIds": [
+        "columbus-park",
+        "salmon-shores",
+        "black-lake-grocery",
+        "black-lake-thurston-wdfw-bank",
+        "black-lake-kenneydell-park-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Hicks Lake",
+      "accessIds": [
+        "hicks-lake-wanschers-bank",
+        "hicks-lake-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Ward Lake",
+      "accessIds": [
+        "ward-lake-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Long’s Pond",
+      "accessIds": [
+        "longs-pond-woodland-fishing-dock"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Long Lake",
+      "accessIds": [
+        "long-lake-thurston-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake St. Clair",
+      "accessIds": [
+        "saint-clair-lake-wdfw-bank",
+        "saint-clair-lake-wdfw-east-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Pattison Lake",
+      "accessIds": [
+        "pattison-lake-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Devils Lake",
+      "accessIds": [
+        "devils-lake-regatta-bank",
+        "devils-lake-holmes-road-bank",
+        "devils-lake-east-day-use-bank",
+        "devils-lake-west-campground-dock",
+        "devils-lake-sandpoint-park-bank",
+        "devils-lake-d-river-paddle-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Foster Reservoir",
+      "accessIds": [
+        "foster-reservoir-sunnyside-bank",
+        "foster-reservoir-lewis-creek-bank",
+        "foster-reservoir-calkins-park-bank",
+        "foster-reservoir-gedney-creek-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Waverly Lake",
+      "accessIds": [
+        "waverly-lake-park-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Freeway Lakes",
+      "accessIds": [
+        "freeway-lakes-east-park-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Summit Lake (Thurston County)",
+      "accessIds": [
+        "summit-lake-thurston-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Loren's Pond",
+      "accessIds": [
+        "lorens-pond-east-fishing-pad"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Gilbert River",
+      "accessIds": [
+        "gilbert-river-big-eddy-fishing-pier"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lake Lytle",
+      "accessIds": [
+        "lake-lytle-highway-fishing-deck",
+        "lake-lytle-12th-avenue-north-shore"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lewis and Clark River",
+      "accessIds": [
+        "lewis-clark-river-north-netul-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Little Nestucca River",
+      "accessIds": [
+        "little-nestucca-refuge-highway-130-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lost Lake (Clatsop)",
+      "accessIds": [
+        "lost-lake-clatsop-east-inlet-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Necanicum River",
+      "accessIds": [
+        "necanicum-klootchy-creek-park-bank",
+        "necanicum-quatat-fishing-dock"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Nestucca Bay",
+      "accessIds": [
+        "nestucca-bay-two-rivers-refuge-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Nestucca River",
+      "accessIds": [
+        "nestucca-raines-resort-fishing-dock"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "North Santiam River",
+      "accessIds": [
+        "north-santiam-stayton-riverfront-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Tillamook River",
+      "accessIds": [
+        "tillamook-brad-dawson-tidewater-fishing-platform"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Timothy Lake",
+      "accessIds": [
+        "timothy-lake-cove-day-use-bank",
+        "timothy-lake-pine-point-fishing-deck",
+        "timothy-lake-west-shore-day-use-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Town Lake, Tillamook County",
+      "accessIds": [
+        "town-lake-tillamook-fishing-dock"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Willamette River at Buena Vista",
+      "accessIds": [
+        "willamette-buena-vista-park-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Willamette River",
+      "accessIds": [
+        "willamette-social-security-hole-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Wilson River",
+      "accessIds": [
+        "wilson-mills-bridge-gravel-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Goose Lake (Skamania)",
+      "accessIds": [
+        "goose-lake-skamania-day-use-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake Lawrence (Thurston)",
+      "accessIds": [
+        "lake-lawrence-wdfw-west-ramp-bank",
+        "lake-lawrence-county-shore"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Skookumchuck River at Schaefer County Park",
+      "accessIds": [
+        "skookumchuck-schaefer-county-park-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Cape Meares Lake",
+      "accessIds": [
+        "cape-meares-lake-bayocean-fishing-dock",
+        "cape-meares-lake-bayocean-roadside-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Small Fry Lake",
+      "accessIds": [
+        "small-fry-lake-promontory-youth-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Chambers Lake (Thurston)",
+      "accessIds": [
+        "chambers-lake-chehalis-western-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Timber Linn Lake",
+      "accessIds": [
+        "timber-linn-lake-north-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Coldwater Lake",
+      "accessIds": [
+        "coldwater-lake-designated-shore"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Rowland Lake south basin",
+      "accessIds": [
+        "rowland-lake-south-highway-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Cheadle Lake",
+      "accessIds": [
+        "cheadle-lake-main-park-fishing-access"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Nedonna Pond",
+      "accessIds": [
+        "nedonna-pond-west-side-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Bikini Pond",
+      "accessIds": [
+        "bikini-pond-mayer-state-park-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Brooks Slough refuge pumping-station pond",
+      "accessIds": [
+        "brooks-slough-refuge-pump-pond"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "American Lake",
+      "accessIds": [
+        "american-lake-wdfw-south-bank",
+        "american-lake-park-north-bank",
+        "american-lake-harry-todd-pier"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Lake Louise",
+      "accessIds": [
+        "lake-louise-104th-street-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Alder Lake",
+      "accessIds": [
+        "alder-lake-rocky-point-bank",
+        "alder-lake-sunny-beach-point-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Isabella Lake",
+      "accessIds": [
+        "isabella-lake-wdfw-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Vance Creek Pond 2 (Lake Inez)",
+      "accessIds": [
+        "vance-creek-inez-lake-park-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Vance Creek Pond 1 (Bowers Lake)",
+      "accessIds": [
+        "vance-creek-bowers-lake-park-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Mineral Lake",
+      "accessIds": [
+        "mineral-lake-wdfw-public-dock",
+        "mineral-lake-lions-den-docks",
+        "mineral-lake-resort-docks"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Maryhill Pond",
+      "accessIds": [
+        "maryhill-pond-state-park-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Coffenbury Lake",
+      "accessIds": [
+        "coffenbury-lake-north-ramp-bank",
+        "coffenbury-lake-south-picnic-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Crabapple Lake",
+      "accessIds": [
+        "crabapple-lake-fort-stevens-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Cullaby Lake",
+      "accessIds": [
+        "cullaby-lake-county-park-bank",
+        "cullaby-lake-carnahan-park-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Sunset Lake (North Coast Range)",
+      "accessIds": [
+        "sunset-lake-clatsop-park-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Smith Lake (Clatsop)",
+      "accessIds": [
+        "smith-lake-clatsop-access-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Detroit Reservoir",
+      "accessIds": [
+        "detroit-lake-mongold-day-use-bank",
+        "detroit-lake-state-park-dock",
+        "detroit-lake-flats-day-use-bank",
+        "detroit-lake-hoover-campground-pier"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Rock Creek Reservoir (Wasco)",
+      "accessIds": [
+        "rock-creek-reservoir-wasco-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Huddleston Pond (formerly Hampton Pond)",
+      "accessIds": [
+        "huddleston-pond-willamina-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Taylor Lake (Wasco)",
+      "accessIds": [
+        "taylor-lake-wasco-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Laurance Lake",
+      "accessIds": [
+        "laurance-lake-kinnikinnick-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "McIntosh Lake (MCINTOSH LK (THUR))",
+      "accessIds": [
+        "mcintosh-lake-wdfw-north-bank",
+        "mcintosh-lake-yelm-tenino-south-bank"
+      ],
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "WA",
+      "waterbody": "Skookumchuck Reservoir",
+      "accessIds": [
+        "skookumchuck-reservoir-vail-hike-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "HARRIET LK",
+      "accessIds": [
+        "lake-harriet-day-use-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "ROARING RVR PARK PD",
+      "accessIds": [
+        "roaring-river-county-park-pond-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "LOST LK (Hood River)",
+      "accessIds": [
+        "lost-lake-hood-river-usfs-shore"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Wahtum Lake",
+      "accessIds": [
+        "wahtum-lake-usfs-campground-shore"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "SALMONBERRY LK",
+      "accessIds": [
+        "salmonberry-reservoir-st-helens-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "MIDDLE FK PD (HOOD R)",
+      "accessIds": [
+        "middle-fork-pond-hood-river-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Junction City Pond",
+      "accessIds": [
+        "or-junction-city-pond-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Alton Baker Canal",
+      "accessIds": [
+        "or-alton-baker-canal-day-island-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Delta Ponds",
+      "accessIds": [
+        "or-delta-ponds-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Fern Ridge Lake",
+      "accessIds": [
+        "fern-ridge-coyote-creek-access",
+        "fern-ridge-perkins-peninsula-pier",
+        "fern-ridge-orchard-point-bank",
+        "fern-ridge-zumwalt-park-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Dexter Reservoir",
+      "accessIds": [
+        "dexter-reservoir-state-park-bank",
+        "dexter-reservoir-lowell-park-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Fall Creek Reservoir",
+      "accessIds": [
+        "fall-creek-north-shore-bank",
+        "fall-creek-winberry-bank"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Lookout Point Reservoir",
+      "accessIds": [
+        "lookout-point-meridian-park-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Bond Butte Pond",
+      "accessIds": [
+        "bond-butte-pond-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "E.E. Wilson Pond",
+      "accessIds": [
+        "ee-wilson-pond-south-pier"
+      ],
+      "status": "schedule-only",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Goose Lake",
+      "accessIds": [
+        "goose-lake-willamette-mission-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Aumsville Ponds",
+      "accessIds": [
+        "aumsville-ponds-young-lake-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Oxbow Slough, Minto-Brown Island Park",
+      "accessIds": [
+        "minto-brown-oxbow-lot-3-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Bluegill Lake",
+      "accessIds": [
+        "bluegill-lake-cascades-gateway-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    },
+    {
+      "state": "OR",
+      "waterbody": "Luckiamute West Pond",
+      "accessIds": [
+        "luckiamute-west-pond-bank"
+      ],
+      "status": "no-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04"
+    }
+  ]
+}

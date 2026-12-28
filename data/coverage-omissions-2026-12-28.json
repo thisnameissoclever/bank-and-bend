@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-28",
+  "baselineCommit": "60fa8b2",
+  "scope": "Interior coverage-gaps check inside the existing 656-spot Washington and Oregon convex hull (zero outward buffer).",
+  "deferredOutwardExpansion": "At baseline commit 60fa8b2, expansion across Corvallis, Albany, and the South Santiam and Calapooia corridor was deferred from this refresh. Outward expansion pull requests #94, #95, and #97 landed separately on December 28, 2026.",
+  "gisInventoryCountsInEnvelope": {
+    "bbox": "-124.01367,43.86148,-120.727614,47.166907",
+    "wdfwLocatorsInHull": 108,
+    "wdfwLocatorsEditedSinceDec21": 0,
+    "wdfwLocatorsUnmatchedByNameOr0_75mi": 0,
+    "wdfwShoreInHull": 59,
+    "wdfwShoreEditedSinceDec21": 0,
+    "wdfwShoreUnmatchedKnownTypoRow": 1,
+    "wdfwShoreNote": "The single unmatched row is the known Washington Department of Fish and Wildlife (WDFW) coordinate typo for Rowland, South (45.7091, -122.3755 vs actual -121.37534), already reconciled in data/coverage-omissions-2026-12-22.json.",
+    "osmbInHull": 733,
+    "osmbEditedSinceDec21": 14,
+    "osmbEditedNote": "Twelve Oregon State Marine Board edits dated December 28, 2026 cover existing mapped sites (Mongold, Cascade Locks, Gedney, Lewis Creek, Sunnyside, Calkins, North Shore Fall Creek, Cheadle Lake) plus Green Peter sites (Thistle Creek ramps, Whitcomb Creek) screened as outside the 150-minute road screen in pull request #94; two December 21 edits cover Kinnikinnick (Laurance Lake).",
+    "orShoreInHull": 627,
+    "orShoreEditedSinceDec21": 0
+  },
+  "plannedSearches": [
+    {
+      "state": "WA",
+      "bounds": "656-spot convex hull (Clark, Cowlitz, Wahkiakum, Skamania, Klickitat, Lewis, Thurston, south Pierce, south Mason)",
+      "source": "WDFW Fish Plants 2026 (1,208 rows) and WDFW catchable trout table (25 rows)",
+      "date": "2026-12-28",
+      "leadsFound": 0,
+      "notes": "All in-hull stocked lowland lakes matched existing records; alpine and excluded lakes (Merrill, Munn, Noel Cole, Spud, 6030 Ponds, Olallie) remained excluded or outside the road screen. Spencer Lake, Bradley Lake, and Cases Pond sat outside the 656-spot hull at baseline and were screened as outside the 150-minute road screen in pull requests #95 and #97."
+    },
+    {
+      "state": "OR",
+      "bounds": "656-spot convex hull (Multnomah, Clackamas, Washington, Columbia, Clatsop, Tillamook, Lincoln, Yamhill, Polk, Marion, Linn, Benton, Lane, Hood River, Wasco, Sherman)",
+      "source": "Oregon Department of Fish and Wildlife printable stocking schedule 2026 (958 rows) and 2027 (1,019 rows)",
+      "date": "2026-12-28",
+      "leadsFound": 0,
+      "notes": "No new in-hull stocked stillwater missing from the catalog was found. Coastal Newport-district waters (Buck, Carter, Cleawox, Dune, Eckman, Elbow, Mercer, Munsel, Siltcoos, Sutton, Thissel, Woahink) sit outside the current 150-minute screen, and Breitenbush River and Quartzville Creek sit east of the current hull."
+    },
+    {
+      "state": "OR",
+      "bounds": "Oregon Health Authority harmful algal blooms live ArcGIS FeatureServer (64 features, 27 non-lifted)",
+      "source": "HABs_Advisories_(Points) FeatureServer",
+      "date": "2026-12-28",
+      "leadsFound": 0,
+      "notes": "Clackamas Cove matched existing spot or-cove-bank (Clackamette Cove east trail bank). Pettit Reservoir remains excluded per the December 26 Salem ledger."
+    },
+    {
+      "state": "OR",
+      "bounds": "U.S. Army Corps of Engineers Columbia River recreation areas (Bonneville)",
+      "source": "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+      "date": "2026-12-28",
+      "leadsFound": 0,
+      "notes": "Robins Island Recreation Area is already excluded in data/coverage-audit.json because of angling prohibitions and closed navigation lock areas."
+    }
+  ],
+  "addedSpotIds": [],
+  "openLeadsInAuditAtStart": 250
+}
