@@ -1,0 +1,433 @@
+{
+  "checkedAt": "2026-12-28",
+  "sourceRetrievalWindow": "2026-12-28",
+  "baselineCommit": "78e4d33",
+  "baselineLocations": 669,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "black-lake-ilwaco-dock",
+    "chehalis-river-fuller-bridge-bank",
+    "satsop-river-double-bridges-bank",
+    "satsop-river-wharton-bank"
+  ],
+  "newLocations": 4,
+  "totalLocations": 673,
+  "newActiveLocations": 0,
+  "newInactiveLocations": 4,
+  "newSupportedAccesses": 0,
+  "newUnresolvedAccesses": 4,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 246,
+    "OR": 427
+  },
+  "scope": "Southwest Washington Coast, Lower Chehalis River, and Lower Satsop River across Grays Harbor and Pacific counties inside existing 43.8 to 48.0 north, 125.0 to 120.0 west bounds and the 150-minute non-live Open Source Routing Machine road screening limit.",
+  "routeMethod": "Non-live Open Source Routing Machine table API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking pin, dock coordinate, or candidate entrance.",
+  "borderCheck": [
+    {
+      "name": "black-lake-ilwaco-east-pullout",
+      "lat": 46.3145,
+      "lng": -124.0426,
+      "mins": 149.8,
+      "mi": 104.8
+    },
+    {
+      "name": "black-lake-ilwaco-pier",
+      "lat": 46.3143,
+      "lng": -124.04212,
+      "mins": 149.9,
+      "mi": 104.8
+    },
+    {
+      "name": "black-lake-ilwaco-north-platform",
+      "lat": 46.31673,
+      "lng": -124.04342,
+      "mins": 150.1,
+      "mi": 105
+    },
+    {
+      "name": "black-lake-ilwaco-south-picnic",
+      "lat": 46.31335,
+      "lng": -124.04225,
+      "mins": 150.2,
+      "mi": 104.7
+    },
+    {
+      "name": "fuller-bridge-lot",
+      "lat": 46.979106,
+      "lng": -123.478548,
+      "mins": 144.4,
+      "mi": 118.4
+    },
+    {
+      "name": "double-bridges-lot",
+      "lat": 46.999408,
+      "lng": -123.491952,
+      "mins": 145.1,
+      "mi": 119.8
+    },
+    {
+      "name": "wharton-ref",
+      "lat": 46.988268,
+      "lng": -123.492448,
+      "mins": 148.2,
+      "mi": 120.2
+    }
+  ],
+  "screenedCount": 31,
+  "screenedDispositionCounts": {
+    "added": 4,
+    "unresolved": 2,
+    "excluded": 1,
+    "prior-unresolved": 4,
+    "prior-excluded": 1,
+    "outside-range": 19
+  },
+  "screenedCandidates": [
+    {
+      "name": "black-lake-ilwaco-dock",
+      "lat": 46.3143,
+      "lng": -124.04212,
+      "osrmMinutes": 149.9,
+      "osrmMiles": 104.8,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "black-lake-ilwaco-dock"
+    },
+    {
+      "name": "fuller-bridge-chehalis",
+      "lat": 46.979106,
+      "lng": -123.478548,
+      "osrmMinutes": 144.4,
+      "osrmMiles": 118.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "chehalis-river-fuller-bridge-bank"
+    },
+    {
+      "name": "double-bridges-satsop",
+      "lat": 46.999408,
+      "lng": -123.491952,
+      "osrmMinutes": 145.1,
+      "osrmMiles": 119.8,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "satsop-river-double-bridges-bank"
+    },
+    {
+      "name": "wharton-satsop",
+      "lat": 46.988268,
+      "lng": -123.492448,
+      "osrmMinutes": 148.2,
+      "osrmMiles": 120.2,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "satsop-river-wharton-bank"
+    },
+    {
+      "name": "pit-site-satsop",
+      "lat": 46.995532,
+      "lng": -123.490598,
+      "osrmMinutes": 146.3,
+      "osrmMiles": 119.7,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Pit Site (Satsop River)"
+    },
+    {
+      "name": "willis-easement-satsop",
+      "lat": 46.995437,
+      "lng": -123.490812,
+      "osrmMinutes": 146.3,
+      "osrmMiles": 119.7,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Willis Easement (Satsop River)"
+    },
+    {
+      "name": "willapa-nwr",
+      "lat": 46.41472,
+      "lng": -123.935,
+      "osrmMinutes": 142.8,
+      "osrmMiles": 105.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Willapa National Wildlife Refuge"
+    },
+    {
+      "name": "old-naselle-bridge",
+      "lat": 46.36602,
+      "lng": -123.809874,
+      "osrmMinutes": 130.8,
+      "osrmMiles": 97.2,
+      "within150Minutes": true,
+      "disposition": "prior-unresolved",
+      "record": "Old Naselle Bridge / Resort Hotel Washington Department of Fish and Wildlife Access (object ID 366), Knappton Washington Department of Fish and Wildlife Access (object ID 650), and Bear River Washington Department of Fish and Wildlife Access (object ID 360)"
+    },
+    {
+      "name": "knappton",
+      "lat": 46.272884,
+      "lng": -123.815861,
+      "osrmMinutes": 136.4,
+      "osrmMiles": 97.4,
+      "within150Minutes": true,
+      "disposition": "prior-unresolved",
+      "record": "Old Naselle Bridge / Resort Hotel Washington Department of Fish and Wildlife Access (object ID 366), Knappton Washington Department of Fish and Wildlife Access (object ID 650), and Bear River Washington Department of Fish and Wildlife Access (object ID 360)"
+    },
+    {
+      "name": "bear-river",
+      "lat": 46.348178,
+      "lng": -123.956807,
+      "osrmMinutes": 149.6,
+      "osrmMiles": 105.8,
+      "within150Minutes": true,
+      "disposition": "prior-unresolved",
+      "record": "Old Naselle Bridge / Resort Hotel Washington Department of Fish and Wildlife Access (object ID 366), Knappton Washington Department of Fish and Wildlife Access (object ID 650), and Bear River Washington Department of Fish and Wildlife Access (object ID 360)"
+    },
+    {
+      "name": "old-highway-9-oakville",
+      "lat": 46.829961,
+      "lng": -123.185509,
+      "osrmMinutes": 110.3,
+      "osrmMiles": 96,
+      "within150Minutes": true,
+      "disposition": "prior-unresolved",
+      "record": "Black River Washington Department of Fish and Wildlife launches: Gate / School Land Road (object ID 511), Littlerock (object ID 514), and Old Highway 9 / Oakville (object ID 187)"
+    },
+    {
+      "name": "chinook-county-park",
+      "lat": 46.26917,
+      "lng": -123.9425,
+      "osrmMinutes": 136.9,
+      "osrmMiles": 97.3,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Port of Chinook, Chinook County Park, and Fort Columbia State Park"
+    },
+    {
+      "name": "black-lake-north-platform",
+      "lat": 46.31673,
+      "lng": -124.04342,
+      "osrmMinutes": 150.1,
+      "osrmMiles": 105,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Black Lake (Pacific County) north platform"
+    },
+    {
+      "name": "black-lake-south-picnic",
+      "lat": 46.31335,
+      "lng": -124.04225,
+      "osrmMinutes": 150.2,
+      "osrmMiles": 104.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Black Lake (Pacific County) south picnic area"
+    },
+    {
+      "name": "ferbrache-chehalis",
+      "lat": 46.96956,
+      "lng": -123.52898,
+      "osrmMinutes": 150.4,
+      "osrmMiles": 120.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Ferbrache (Chehalis River)"
+    },
+    {
+      "name": "west-branch-satsop",
+      "lat": 47.03639,
+      "lng": -123.52917,
+      "osrmMinutes": 150.4,
+      "osrmMiles": 121.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "West Branch Satsop River access"
+    },
+    {
+      "name": "ilwaco-boat-launch",
+      "lat": 46.30278,
+      "lng": -124.03611,
+      "osrmMinutes": 150.4,
+      "osrmMiles": 104.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Ilwaco Boat Launch (Port of Ilwaco)"
+    },
+    {
+      "name": "nemah-tidelands",
+      "lat": 46.56452,
+      "lng": -123.91124,
+      "osrmMinutes": 150.7,
+      "osrmMiles": 111.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Nemah Tidelands (Pacific County)"
+    },
+    {
+      "name": "south-montesano-bridge",
+      "lat": 46.96308,
+      "lng": -123.60323,
+      "osrmMinutes": 150.8,
+      "osrmMiles": 123.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "South Montesano Bridge (Chehalis River)"
+    },
+    {
+      "name": "west-fork-satsop",
+      "lat": 47.03668,
+      "lng": -123.52857,
+      "osrmMinutes": 151,
+      "osrmMiles": 121.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "West Fork Satsop River access"
+    },
+    {
+      "name": "moon-slough",
+      "lat": 46.96701,
+      "lng": -123.54622,
+      "osrmMinutes": 151.5,
+      "osrmMiles": 121.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Moon Slough (Chehalis River)"
+    },
+    {
+      "name": "palix-river",
+      "lat": 46.60874,
+      "lng": -123.9153,
+      "osrmMinutes": 153.8,
+      "osrmMiles": 114.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Palix River (Pacific County)"
+    },
+    {
+      "name": "sylvia-lake",
+      "lat": 46.99662,
+      "lng": -123.59597,
+      "osrmMinutes": 155.3,
+      "osrmMiles": 124.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Sylvia Lake (Grays Harbor County)"
+    },
+    {
+      "name": "black-creek",
+      "lat": 47.01057,
+      "lng": -123.65339,
+      "osrmMinutes": 155.6,
+      "osrmMiles": 127,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Black Creek (Wynoochee River)"
+    },
+    {
+      "name": "friends-landing",
+      "lat": 46.94583,
+      "lng": -123.64056,
+      "osrmMinutes": 159.3,
+      "osrmMiles": 127,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Friends Landing (Grays Harbor County)"
+    },
+    {
+      "name": "ward-creek",
+      "lat": 46.67774,
+      "lng": -123.67035,
+      "osrmMinutes": 159.4,
+      "osrmMiles": 127.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Ward Creek, South Fork Willapa, Cases Pond, and Radar Hill Ponds"
+    },
+    {
+      "name": "lake-aberdeen",
+      "lat": 46.98082,
+      "lng": -123.74121,
+      "osrmMinutes": 161.3,
+      "osrmMiles": 130.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lake Aberdeen (Grays Harbor County)"
+    },
+    {
+      "name": "south-fork-willapa",
+      "lat": 46.65018,
+      "lng": -123.72136,
+      "osrmMinutes": 161.8,
+      "osrmMiles": 127.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Ward Creek, South Fork Willapa, Cases Pond, and Radar Hill Ponds"
+    },
+    {
+      "name": "cases-pond",
+      "lat": 46.678,
+      "lng": -123.732,
+      "osrmMinutes": 162,
+      "osrmMiles": 128.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Ward Creek, South Fork Willapa, Cases Pond, and Radar Hill Ponds"
+    },
+    {
+      "name": "schafer-state-park",
+      "lat": 47.09833,
+      "lng": -123.46361,
+      "osrmMinutes": 162.6,
+      "osrmMiles": 125.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Schafer State Park (Satsop River)"
+    },
+    {
+      "name": "loomis-lake",
+      "lat": 46.43839,
+      "lng": -124.04493,
+      "osrmMinutes": 165,
+      "osrmMiles": 112.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Loomis Lake (Pacific County)"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Fuller Bridge Washington Department of Fish and Wildlife boat ramp (Chehalis River)",
+      "westSide": "Riparian shrubs edge the riverbank immediately below the bridge abutment; dry casting room clear of the ramp lane needs confirmation.",
+      "eastSide": "Shrubs cover the riverbank east of the concrete ramp and turnaround apron; no cleared casting opening is confirmed (added inactive as chehalis-river-fuller-bridge-bank)."
+    },
+    {
+      "launch": "Double Bridges Washington Department of Fish and Wildlife boat ramp (Satsop River)",
+      "westSide": "Opposite private riverbank across the river channel; not accessible from the parking lot.",
+      "eastSide": "Wide gravel parking lot verified south of United States Highway 12, with sparse shrubs edging the gravel bar below the lot (added inactive as satsop-river-double-bridges-bank)."
+    },
+    {
+      "launch": "Old Naselle Bridge / Resort Hotel boat ramp (Naselle River)",
+      "westSide": "Gravel corner and narrow ramp adjacent to structures; brush obscures continuity to a separate dry bank (kept in existing unresolved audit entry).",
+      "eastSide": "Across the main river channel with no confirmed public shore approach from Knappton Road (kept in existing unresolved audit entry)."
+    },
+    {
+      "launch": "Knappton Washington Department of Fish and Wildlife boat launch (Columbia River estuary)",
+      "westSide": "Very rough tidal estuary launch shoreline with underwater hazards and limited parking (kept in existing unresolved audit entry).",
+      "eastSide": "Highway-side riprap and tidal brush with no confirmed dry casting opening clear of launch traffic (kept in existing unresolved audit entry)."
+    },
+    {
+      "launch": "Old Highway 9 / Black River-Oakville boat ramp (Black River)",
+      "northSide": "Riparian brush and narrow launch lane off Highway 12 with no confirmed dry bank casting opening (kept in existing unresolved audit entry).",
+      "southSide": "Wetland margin and dense shoreline cover along the closed-river Black River reach (kept in existing unresolved audit entry)."
+    }
+  ],
+  "wdfwConfirmedStockingEventsAdded": 19,
+  "limitations": [
+    "Washington State Toxic Algae lists no monitoring station for Black Lake in Pacific County, and Pacific County Public Health had no active surface-water advisory feed entry posted after May 2025.",
+    "Grays Harbor County Public Health website displays an under-construction notice with no water-advisory feed; absence of a posted advisory is not a recent toxin sample.",
+    "Washington Department of Fish and Wildlife Fish Plants dataset uses trailing spaces on Pacific County names; queries were verified directly against count(*).",
+    "All 31 screened candidate coordinates were queried directly against the non-live Open Source Routing Machine table API on December 28, 2026."
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-10-28",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, and December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, and December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,12 +43,12 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 569,
+    "added": 573,
     "existing": 164,
     "excluded": 409,
     "deferred": 155,
-    "outside-range": 131,
-    "unresolved": 93,
+    "outside-range": 147,
+    "unresolved": 95,
     "duplicate": 20
   },
   "candidates": [
@@ -13167,12 +13167,15 @@
       "region": "Pacific County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "USFWS prohibits fishing in all refuge freshwater streams, sloughs, and impoundments; only saltwater Willapa Bay is open under refuge rules, and WDFW closed Marine Area 2-1 on October 24, 2026.",
+      "reason": "Reconfirmed excluded: United States Fish and Wildlife Service refuge rules permit fishing only from the saltwater shoreline of Willapa Bay and prohibit fishing on refuge streams and interior sloughs.",
       "sourceUrls": [
         "https://www.fws.gov/locations/willapa-national-wildlife-refuge/fishing",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/marine-area-2-1-willapa-bay-close-all-recreational-fishing-2026-10"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/marine-area-2-1-willapa-bay-close-all-recreational-fishing-2026-10",
+        "https://www.fws.gov/refuge/willapa"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "checkedAt": "2026-12-28",
+      "state": "WA"
     },
     {
       "name": "Bear River WDFW Access (OID 360)",
@@ -20108,6 +20111,308 @@
       "checkedAt": "2026-12-28",
       "state": "WA",
       "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Black Lake · Ilwaco southwest dock",
+      "status": "added",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": "black-lake-ilwaco-dock",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-pacific",
+        "https://www.ilwaco-wa.gov/black-lake",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%3D'BLACK%20LK%20(PACI)'%20and%20release_year%20%3E%3D%20'2025'&$order=release_start_date%20ASC&$limit=500",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-124.042820,46.313600,-124.041420,46.315000&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image"
+      ],
+      "reason": "Added inactive unresolved listing: wooden dock and 19 confirmed 2025-2026 Nemah Hatchery rainbow trout releases verified; legal public parking inside 150 minutes and walking route through trees still need confirmation.",
+      "region": "Ilwaco · Pacific County"
+    },
+    {
+      "name": "Chehalis River · Fuller Bridge state access",
+      "status": "added",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": "chehalis-river-fuller-bridge-bank",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.479348,46.978306,-123.477748,46.979906&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image"
+      ],
+      "reason": "Added inactive unresolved listing: gravel turnaround lot and restrooms verified off Keys Road; riparian shrubs cover both sides of the concrete boat ramp with no confirmed dry casting bank clear of launch traffic.",
+      "region": "Montesano · Grays Harbor County"
+    },
+    {
+      "name": "Satsop River · Double Bridges state access",
+      "status": "added",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": "satsop-river-double-bridges-bank",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.492752,46.998608,-123.491152,47.000208&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image"
+      ],
+      "reason": "Added inactive unresolved listing: large gravel lot verified southeast of the twin United States Highway 12 bridges; sparse shrubs border the gravel bar below the lot with dry casting footing clear of launch traffic unconfirmed.",
+      "region": "Satsop · Grays Harbor County"
+    },
+    {
+      "name": "Satsop River · Wharton walk-in access",
+      "status": "added",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": "satsop-river-wharton-bank",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.494448,46.986668,-123.490448,46.989868&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image"
+      ],
+      "reason": "Added inactive unresolved general-area listing: state inventory lists limited onsite parking and walk-in river access at the end of Hiram Hall Road; marked public parking and cleared trail to dry bank footing need confirmation.",
+      "region": "Elma · Grays Harbor County"
+    },
+    {
+      "name": "Pit Site (Satsop River)",
+      "status": "unresolved",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11"
+      ],
+      "reason": "Inside 150 minutes (146.3 minutes, 119.7 miles); state inventory object ID 189 marks road closed, walk-in only on wildlife area land with no boating or fishing facilities and no confirmed parking or route.",
+      "region": "Satsop · Grays Harbor County"
+    },
+    {
+      "name": "Willis Easement (Satsop River)",
+      "status": "unresolved",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11"
+      ],
+      "reason": "Inside 150 minutes (146.3 minutes, 119.7 miles); state inventory object ID 200 sits about 25 meters from Pit Site and lists walk-in access only with no published parking or cleared bank route.",
+      "region": "Satsop · Grays Harbor County"
+    },
+    {
+      "name": "Black Lake (Pacific County) north platform",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-pacific"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (150.1 minutes, 105.0 miles) at Shore Fishing Sites object ID 57 along United States Highway 101.",
+      "region": "Ilwaco · Pacific County"
+    },
+    {
+      "name": "Black Lake (Pacific County) south picnic area",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.ilwaco-wa.gov/black-lake"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (150.2 minutes, 104.7 miles) near Provo Street Northeast on the south shore.",
+      "region": "Ilwaco · Pacific County"
+    },
+    {
+      "name": "Ferbrache (Chehalis River)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (150.4 minutes from Vancouver, Washington city center; state water-access site in Grays Harbor County).",
+      "region": "Satsop · Grays Harbor County"
+    },
+    {
+      "name": "West Branch Satsop River access",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (150.4 minutes from Vancouver, Washington city center; Ecology 1997 coordinate).",
+      "region": "Satsop · Grays Harbor County"
+    },
+    {
+      "name": "Ilwaco Boat Launch (Port of Ilwaco)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (150.4 minutes from Vancouver, Washington city center; saltwater port launch).",
+      "region": "Ilwaco · Pacific County"
+    },
+    {
+      "name": "Nemah Tidelands (Pacific County)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (150.7 minutes from Vancouver, Washington city center; saltwater tidelands).",
+      "region": "Nemah · Pacific County"
+    },
+    {
+      "name": "South Montesano Bridge (Chehalis River)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (150.8 minutes from Vancouver, Washington city center; state water-access site).",
+      "region": "Montesano · Grays Harbor County"
+    },
+    {
+      "name": "West Fork Satsop River access",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (151.0 minutes from Vancouver, Washington city center; state water-access site).",
+      "region": "Satsop · Grays Harbor County"
+    },
+    {
+      "name": "Moon Slough (Chehalis River)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (151.5 minutes from Vancouver, Washington city center; state water-access site).",
+      "region": "Montesano · Grays Harbor County"
+    },
+    {
+      "name": "Palix River (Pacific County)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (153.8 minutes from Vancouver, Washington city center; state water-access site).",
+      "region": "Bay Center · Pacific County"
+    },
+    {
+      "name": "Sylvia Lake (Grays Harbor County)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (155.3 minutes from Vancouver, Washington city center; state shore-fishing site).",
+      "region": "Montesano · Grays Harbor County"
+    },
+    {
+      "name": "Black Creek (Wynoochee River)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (155.6 minutes from Vancouver, Washington city center; state water-access site).",
+      "region": "Montesano · Grays Harbor County"
+    },
+    {
+      "name": "Friends Landing (Grays Harbor County)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (159.3 minutes from Vancouver, Washington city center; county park).",
+      "region": "Montesano · Grays Harbor County"
+    },
+    {
+      "name": "Lake Aberdeen (Grays Harbor County)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (161.3 minutes from Vancouver, Washington city center; state shore-fishing site).",
+      "region": "Aberdeen · Grays Harbor County"
+    },
+    {
+      "name": "Schafer State Park (Satsop River)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (162.6 minutes from Vancouver, Washington city center; state park).",
+      "region": "Elma · Mason County"
+    },
+    {
+      "name": "Loomis Lake (Pacific County)",
+      "status": "outside-range",
+      "state": "WA",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (165.0 minutes from Vancouver, Washington city center; state water-access site).",
+      "region": "Ocean Park · Pacific County"
     }
   ],
   "researchReports": [
@@ -20137,7 +20442,8 @@
     "docs/research/2026-12-26-salem-coverage-expansion.md",
     "docs/research/2026-12-27-lincoln-bluegill-recheck.md",
     "docs/research/2026-12-28-corvallis-albany-linn-coverage-expansion.md",
-    "docs/research/2026-12-28-south-puget-mason-coverage-expansion.md"
+    "docs/research/2026-12-28-south-puget-mason-coverage-expansion.md",
+    "docs/research/2026-12-28-sw-wa-coast-lower-chehalis-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-28",
   "latestAccessFollowup": {
@@ -20183,7 +20489,22 @@
     },
     "supplementalOregonAreas": 3
   },
-  "latestExpansion": "data/coverage-expansion-2026-12-28-south-puget-mason.json",
+  "latestExpansion": {
+    "checkedAt": "2026-12-28",
+    "baselineCommit": "78e4d33",
+    "report": "docs/research/2026-12-28-sw-wa-coast-lower-chehalis-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-28-sw-wa-coast-lower-chehalis.json",
+    "baselineLocations": 669,
+    "addedLocations": 4,
+    "totalLocations": 673,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 4,
+    "countsByState": {
+      "WA": 246,
+      "OR": 427
+    },
+    "screenedCount": 31
+  },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
@@ -21329,5 +21650,6 @@
     },
     "unnamedQuestionsCount": 1,
     "currentCandidateDecisionRows": 1024
-  }
+  },
+  "previousExpansionSouthPugetMason20261228": "data/coverage-expansion-2026-12-28-south-puget-mason.json"
 }
