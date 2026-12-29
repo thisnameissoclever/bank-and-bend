@@ -273665,5 +273665,1222 @@
       ],
       "reviewedAt": "2026-12-28"
     }
+  },
+  {
+    "id": "black-lake-ilwaco-dock",
+    "name": "Black Lake · Ilwaco southwest dock",
+    "generalAreaName": "Black Lake, City of Ilwaco",
+    "state": "WA",
+    "region": "Ilwaco · Pacific County",
+    "waterType": "lake",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-28",
+    "lat": 46.3143,
+    "lng": -124.04212,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "perch"
+    ],
+    "description": "Small year-round lowland lake along United States Highway 101 in Ilwaco with no gas-powered motors allowed. Washington Department of Fish and Wildlife stocks rainbow trout heavily from Nemah Hatchery alongside yellow perch and largemouth bass.",
+    "scores": {
+      "seclusion": 3,
+      "bankQuantity": 3,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": 8,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "United States Highway 101 runs directly along the west shoreline beside the public fishing dock.",
+      "bankQuantity": "Fishing from shore is limited around the lake, with one straight wooden dock documented at this southwest-shore location.",
+      "bankQuality": "No basis yet until the shoreline entry and dock surface condition are confirmed.",
+      "accessEase": "No basis yet until legal public parking and a safe crossing or trail to the dock are confirmed.",
+      "waterManageability": "Small sheltered coastal lake with gas-powered motors prohibited, though summer weed growth can hinder casts.",
+      "scenery": "Coastal conifer hills frame the lake along the edge of Ilwaco.",
+      "seasonalProspects": "No basis yet until legal public parking and the walking route to the dock are confirmed.",
+      "evidence": "State lowland-lake, shore-fishing, and stocking records confirm the fish and wooden dock, while legal public parking and trail continuity through trees from the highway remain unconfirmed."
+    },
+    "sources": [
+      {
+        "id": "wdfw-black-pacific-20261228",
+        "title": "Washington Department of Fish and Wildlife: Black Lake (Pacific County)",
+        "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-pacific",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms year-round season, planted rainbow trout, yellow perch, largemouth bass, limited highway shore access, two docks, and summer weed growth."
+      },
+      {
+        "id": "ilwaco-black-lake-20261228",
+        "title": "City of Ilwaco: Black Lake",
+        "url": "https://www.ilwaco-wa.gov/black-lake",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms year-round fishing season, ban on gas-powered motors, covered picnic area and public bathrooms on the south side, and surrounding walking and biking paths."
+      },
+      {
+        "id": "wdfw-shore-56-20261228",
+        "title": "Washington Department of Fish and Wildlife: Shore Fishing Sites (OBJECTID 56)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0/query?objectIds=56&outFields=LakeName,County,Description,Latitude,Longitude&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Documents the public dock and shore-fishing point at Black Lake in Pacific County."
+      },
+      {
+        "id": "wdfw-emerg-20261228",
+        "title": "Washington Department of Fish and Wildlife: Emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Lists no active emergency closure order for Black Lake (Pacific County) on December 28, 2026."
+      },
+      {
+        "id": "wdfw-plants-black-pacific-20261228",
+        "title": "Washington Department of Fish and Wildlife: Fish Plants data (Black Lake, Pacific County)",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%3D'BLACK%20LK%20(PACI)'%20and%20release_year%20%3E%3D%20'2025'&$order=release_start_date%20ASC&$limit=500",
+        "checkedAt": "2026-12-28",
+        "kind": "stocking",
+        "supports": "Confirms 19 rainbow trout releases totaling 22,407 fish in 2025 and 2026 from Nemah Hatchery, most recently 1,900 fish on November 23, 2026."
+      },
+      {
+        "id": "pac-health-20261228",
+        "title": "Pacific County Public Health and Human Services",
+        "url": "https://www.pacificcountyhealth.com/",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Checked December 28, 2026; no active surface-water advisory posted for Black Lake in Ilwaco."
+      },
+      {
+        "id": "doh-fish-20261228",
+        "title": "Washington Department of Health: Fish consumption advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Statewide mercury advisory limits largemouth and smallmouth bass to two meals per month for sensitive groups and advises against eating northern pikeminnow."
+      },
+      {
+        "id": "nwta-portal-20261228",
+        "title": "Washington State Toxic Algae monitoring portal",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Checked December 28, 2026; no monitoring station is listed for Black Lake in Pacific County."
+      },
+      {
+        "id": "esri-black-pier-20261228",
+        "title": "Esri World Imagery: Black Lake Ilwaco southwest wooden dock",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-124.042820,46.313600,-124.041420,46.315000&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Centers on the straight wooden fishing dock extending north into Black Lake beside United States Highway 101."
+      }
+    ],
+    "parking": null,
+    "fishing": {
+      "lat": 46.3143,
+      "lng": -124.04212,
+      "label": "Southwest shore wooden fishing dock",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Straight wooden public fishing dock jutting north into Black Lake from the tree-lined southwest shore just east of United States Highway 101.",
+      "sourceIds": [
+        "esri-black-pier-20261228",
+        "wdfw-shore-56-20261228"
+      ]
+    },
+    "pinGaps": {
+      "parking": "Legal public parking within the 150-minute screen is unconfirmed. The east United States Highway 101 gravel shoulder shows no verified parking authorization or cleared trail through trees to the dock, the west paved lot across the highway is not confirmed as city-owned park parking, and both the south picnic area and north shore platform sit just past 150 minutes."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on the wooden dock and adjacent highway shoulders.",
+      "notes": "The wooden dock is clearly visible at center. Dense trees separate the dock from the east gravel shoulder of United States Highway 101, and no signed park lot is verified on the west side within 150 minutes.",
+      "sourceIds": [
+        "esri-black-pier-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Approach to the wooden dock from legal public parking needs confirmation."
+    },
+    "accessNotes": "No gas-powered motors are allowed on Black Lake. Confirm legal park parking and a safe pedestrian approach before visiting.",
+    "retentionNotes": "Open year-round under statewide rules: five trout per day and statewide warmwater limits for yellow perch and largemouth bass.",
+    "seasonNotes": "Heavily stocked with Nemah Hatchery rainbow trout in spring and November, with yellow perch and largemouth bass more active in warmer months; aquatic weeds thicken in summer.",
+    "crowdNotes": "Ilwaco hosts an annual Opening Day youth-only fishing derby; highway roadside pullouts are tight near the dock.",
+    "currentStatus": {
+      "label": "Parking and route need confirmation",
+      "summary": "The wooden fishing dock and 19 confirmed 2025-2026 trout deliveries are verified, but legal public parking within 150 minutes and the trail approach from the highway still need confirmation.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm official public parking ownership and legal pedestrian access to the southwest wooden dock off United States Highway 101.",
+      "Confirm the City of Ilwaco parcel boundary relative to the west paved lot and the south picnic area.",
+      "Washington State Toxic Algae lists no monitoring station for Black Lake in Pacific County."
+    ],
+    "researchLog": [
+      "2026-12-28: Added as inactive unresolved listing during Southwest Washington Coast, Lower Chehalis, and Satsop expansion. Wooden dock pin verified alongside 19 confirmed 2025-2026 Nemah Hatchery rainbow trout releases; parking and walking route need confirmation."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "The wooden public dock and fish stocking are verified, while legal public parking within 150 minutes and a continuous dry walking route from the highway shoulder remain unconfirmed.",
+      "parkingVerified": false,
+      "fishingVerified": true,
+      "routeVerified": false,
+      "sourceIds": [
+        "wdfw-black-pacific-20261228",
+        "ilwaco-black-lake-20261228",
+        "wdfw-shore-56-20261228",
+        "esri-black-pier-20261228"
+      ],
+      "findings": [
+        "State shore-fishing data and Esri World Imagery confirm the southwest-shore wooden dock.",
+        "No signed public parking lot and continuous cleared path to this dock are confirmed inside the 150-minute screen."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "The southwest-shore wooden dock is visible, but legal public parking inside the 150-minute screen and a safe cleared walking route from the highway shoulder still need confirmation.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-02-01",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-pacific",
+        "https://www.ilwaco-wa.gov/black-lake",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "esri-black-pier-20261228"
+      ],
+      "limitations": [
+        "Parking location and foot traffic across the tree line are not yet confirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Dock length is visible, while usable standing space along the shoreline entry is unconfirmed."
+    },
+    "waterQuality": {
+      "status": "caution",
+      "category": "combined",
+      "summary": "No active Pacific County public health water advisory was found for Black Lake on December 28, 2026. Washington Department of Health statewide mercury advice limits largemouth and smallmouth bass to two meals per month for sensitive groups and advises against northern pikeminnow; rainbow trout and yellow perch are outside those limits.",
+      "limitation": "Washington State Toxic Algae lists no monitoring station for Black Lake in Pacific County, so absence of an advisory is not a recent toxin sample.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Pacific County Public Health, Washington Department of Health, and Washington State Toxic Algae records.",
+      "sourceIds": [
+        "pac-health-20261228",
+        "doh-fish-20261228",
+        "nwta-portal-20261228"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Black Lake (Pacific County)",
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "summary": "Confirmed 19 rainbow trout releases from Nemah Hatchery across 2025 (9 plants, 11,035 fish) and 2026 (10 plants, 11,372 fish), most recently 1,900 fish at 0.8 fish per pound on November 23, 2026.",
+      "sourceIds": [
+        "wdfw-plants-black-pacific-20261228"
+      ],
+      "events": [
+        {
+          "date": "2025-03-26",
+          "through": "2025-03-26",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1500,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2025-03-26-1500-0",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 2.33
+        },
+        {
+          "date": "2025-04-02",
+          "through": "2025-04-02",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1500,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2025-04-02-1500-1",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 2.3
+        },
+        {
+          "date": "2025-04-02",
+          "through": "2025-04-02",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 50,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2025-04-02-50-2",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 0.33
+        },
+        {
+          "date": "2025-04-21",
+          "through": "2025-04-21",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 3000,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2025-04-21-3000-3",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 2.3
+        },
+        {
+          "date": "2025-04-23",
+          "through": "2025-04-23",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 305,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2025-04-23-305-4",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 0.33
+        },
+        {
+          "date": "2025-04-24",
+          "through": "2025-04-24",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 155,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2025-04-24-155-5",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 0.33
+        },
+        {
+          "date": "2025-05-13",
+          "through": "2025-05-13",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1900,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2025-05-13-1900-6",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 1.9
+        },
+        {
+          "date": "2025-05-19",
+          "through": "2025-05-19",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 950,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2025-05-19-950-7",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 1.9
+        },
+        {
+          "date": "2025-11-04",
+          "through": "2025-11-04",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1675,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2025-11-04-1675-8",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 0.81
+        },
+        {
+          "date": "2026-03-16",
+          "through": "2026-03-16",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1500,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-03-16-1500-9",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 2.5
+        },
+        {
+          "date": "2026-04-06",
+          "through": "2026-04-06",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1035,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-04-06-1035-10",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 2.3
+        },
+        {
+          "date": "2026-04-07",
+          "through": "2026-04-07",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 465,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-04-07-465-11",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 2.3
+        },
+        {
+          "date": "2026-04-07",
+          "through": "2026-04-07",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 50,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-04-07-50-12",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 0.35
+        },
+        {
+          "date": "2026-04-20",
+          "through": "2026-04-20",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 3000,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-04-20-3000-13",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 2.3
+        },
+        {
+          "date": "2026-04-21",
+          "through": "2026-04-21",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 267,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-04-21-267-14",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 0.22
+        },
+        {
+          "date": "2026-04-22",
+          "through": "2026-04-22",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 155,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-04-22-155-15",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 0.33
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-11",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2000,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-05-11-2000-16",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 2
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-18",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1000,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-05-18-1000-17",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 2
+        },
+        {
+          "date": "2026-11-23",
+          "through": "2026-11-23",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1900,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "black-paci-2026-11-23-1900-18",
+          "sourceIds": [
+            "wdfw-plants-black-pacific-20261228"
+          ],
+          "fishPerPound": 0.8
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until legal public parking and the walking route to the dock are confirmed.",
+      "sourceIds": [
+        "wdfw-black-pacific-20261228",
+        "wdfw-plants-black-pacific-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "chehalis-river-fuller-bridge-bank",
+    "name": "Chehalis River · Fuller Bridge state access",
+    "generalAreaName": "Fuller Bridge Washington Department of Fish and Wildlife Access",
+    "state": "WA",
+    "region": "Montesano · Grays Harbor County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 46.979106,
+    "lng": -123.478548,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Year-round Washington Department of Fish and Wildlife boat launch and gravel turnaround loop off Keys Road at Fuller Bridge on the lower Chehalis River, with accessible restrooms and a concrete ramp.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 8
+    },
+    "scoreReasons": {
+      "seclusion": "Visibility cannot be judged until a usable shore-casting position clear of the boat ramp is confirmed.",
+      "bankQuantity": "Usable shoreline length outside the concrete launch lane still needs confirmation.",
+      "bankQuality": "Footing along the riparian bank edge still needs confirmation.",
+      "accessEase": "The route from the gravel turnaround to a usable dry casting spot still needs confirmation.",
+      "waterManageability": "Casting conditions at a confirmed standing position still need confirmation.",
+      "scenery": "Broad lower Chehalis valley bordered by open farmland, riparian shrubs, and timbered ridges.",
+      "seasonalProspects": "No basis yet until a dry shore-casting position outside the boat-launch lane is confirmed.",
+      "evidence": "Official state access metadata, aerial imagery of the gravel loop and concrete ramp, permanent regulations, and active emergency rules are verified; dry bank footing clear of the ramp lane still needs confirmation."
+    },
+    "sources": [
+      {
+        "id": "wdfw-access-179-20261228",
+        "title": "Washington Department of Fish and Wildlife: Water access sites (OBJECTID 179)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?objectIds=179&outFields=FacilityName,CountyName,OpenDates,Launch,LaunchType,Restrooms,ADARestroom,ADABoatLaunch,Directions,Comments&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms Fuller Bridge year-round boat launch off Keys Road with restrooms, accessible boat launch, and low-water ramp length caution."
+      },
+      {
+        "id": "wac-220-312-020-20261228",
+        "title": "Washington Coastal Region freshwater fishing rules (Washington Administrative Code 220-312-020)",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Chehalis River reaches below and above Fuller Bridge open the Saturday before Memorial Day through March 31, closing April 1 through the Friday before Memorial Day."
+      },
+      {
+        "id": "wdfw-em-chehalis-20261125",
+        "title": "Washington Department of Fish and Wildlife emergency rule: Chehalis and Satsop rivers Nov. 29 reopening",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "checkedAt": "2026-12-28",
+        "publishedAt": "2026-11-25",
+        "kind": "regulations",
+        "supports": "Opens the Chehalis River from the mouth to the Skookumchuck River starting November 29, 2026 under selective gear rules, with hatchery coho open through December 31 and game fish under permanent rules."
+      },
+      {
+        "id": "wdfw-alerts-20261228",
+        "title": "Washington Department of Fish and Wildlife: Water access alerts",
+        "url": "https://wdfw.wa.gov/places-to-go/alerts",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Checked December 28, 2026; no active closure alert posted for Fuller Bridge."
+      },
+      {
+        "id": "gh-health-20261228",
+        "title": "Grays Harbor County Public Health",
+        "url": "https://www.healthygh.org/",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Checked December 28, 2026; no active water advisory posted for the lower Chehalis River at Fuller Bridge."
+      },
+      {
+        "id": "doh-fish-20261228",
+        "title": "Washington Department of Health: Fish consumption advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Statewide mercury advisory limits largemouth and smallmouth bass to two meals per month for sensitive groups and advises against eating northern pikeminnow."
+      },
+      {
+        "id": "nwta-portal-20261228",
+        "title": "Washington State Toxic Algae monitoring portal",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Statewide freshwater cyanobacteria monitoring portal checked December 28, 2026."
+      },
+      {
+        "id": "esri-fuller-park-20261228",
+        "title": "Esri World Imagery: Fuller Bridge gravel lot and ramp",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.479348,46.978306,-123.477748,46.979906&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Centers on the gravel turnaround parking lot northeast of Fuller Bridge beside the concrete boat ramp and riparian brush."
+      }
+    ],
+    "parking": {
+      "lat": 46.979106,
+      "lng": -123.478548,
+      "label": "State gravel turnaround lot",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Large gravel turnaround off Keys Road just north of Fuller Bridge with restrooms; Discover Pass required.",
+      "sourceIds": [
+        "esri-fuller-park-20261228",
+        "wdfw-access-179-20261228"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Riparian shrubs border both sides of the concrete boat ramp; a continuous dry public casting bank clear of the launch lane still needs confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on the gravel parking loop and concrete boat ramp.",
+      "notes": "The gravel loop, restroom pad, and concrete ramp are clear. Shrubs cover the adjacent riverbanks east and west of the launch lane.",
+      "sourceIds": [
+        "esri-fuller-park-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk from the gravel lot toward the river edge; a dry public casting position clear of boat-launch traffic needs confirmation."
+    },
+    "accessNotes": "Enter off Keys Road south of Highway 8 before Fuller Bridge. Discover Pass required. State notes caution for ramp length when launching at low water.",
+    "retentionNotes": "Open the Saturday before Memorial Day through March 31 under permanent rules; the November 25, 2026 emergency rule sets selective gear rules, permanent game-fish limits, and hatchery coho through December 31 (daily limit 6, at most 1 adult, release Chinook and wild coho).",
+    "seasonNotes": "Closed April 1 through the Friday before Memorial Day; fall coho and winter steelhead draw peak effort from October through February.",
+    "crowdNotes": "Shared boat-launch turnaround sees steady trailer traffic during salmon and steelhead openings.",
+    "currentStatus": {
+      "label": "Dry casting bank needs confirmation",
+      "summary": "State gravel parking and restrooms are verified, but riparian brush lines both sides of the concrete ramp with no confirmed dry shore-casting bank clear of the launch lane.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm a dry public shore-casting position clear of the concrete boat ramp and riparian brush."
+    ],
+    "researchLog": [
+      "2026-12-28: Added as inactive unresolved listing during Southwest Washington Coast, Lower Chehalis, and Satsop expansion; gravel lot verified while shoreline shrubs cover banks beside the concrete ramp."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "The state gravel parking loop is verified, while a continuous dry public casting bank outside the launch lane remains unconfirmed.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "wdfw-access-179-20261228",
+        "esri-fuller-park-20261228"
+      ],
+      "findings": [
+        "State access inventory confirms a year-round boat launch with restrooms off Keys Road.",
+        "Aerial imagery shows riparian brush lining the riverbanks on both sides of the concrete ramp."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "The gravel parking loop is verified, but riparian shrubs line both sides of the concrete ramp, so a dry casting bank clear of launch traffic still needs confirmation.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-02-01",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "https://wdfw.wa.gov/places-to-go/alerts"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "esri-fuller-park-20261228"
+      ],
+      "limitations": [
+        "Visibility and usable shoreline length cannot be scored until a dry casting spot is confirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until a dry public casting position clear of the launch lane is located."
+    },
+    "waterQuality": {
+      "status": "caution",
+      "category": "combined",
+      "summary": "No active Grays Harbor County public health water advisory was found for the Chehalis River at Fuller Bridge. Washington Department of Health statewide mercury advice applies: limit largemouth and smallmouth bass to two meals per month for sensitive groups and avoid northern pikeminnow.",
+      "limitation": "Absence of a posted advisory is not a recent sample clearance; salmon and trout are outside the statewide bass and pikeminnow limits.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Grays Harbor County Public Health and Washington Department of Health advisories.",
+      "sourceIds": [
+        "gh-health-20261228",
+        "doh-fish-20261228",
+        "nwta-portal-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until a dry casting bank clear of the boat ramp is confirmed.",
+      "sourceIds": [
+        "wdfw-em-chehalis-20261125",
+        "wac-220-312-020-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    },
+    "scheduledClosures": [
+      {
+        "from": "2027-04-01",
+        "through": "2027-05-28",
+        "checkedAt": "2026-12-28",
+        "reason": "Chehalis River closes April 1 through the Friday before Memorial Day under Washington Administrative Code 220-312-020(18)(b) and (c).",
+        "sourceIds": [
+          "wac-220-312-020-20261228"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "satsop-river-double-bridges-bank",
+    "name": "Satsop River · Double Bridges state access",
+    "generalAreaName": "Double Bridges Washington Department of Fish and Wildlife Access",
+    "state": "WA",
+    "region": "Satsop · Grays Harbor County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 46.999408,
+    "lng": -123.491952,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Large year-round Washington Department of Fish and Wildlife gravel lot and boat launch southeast of the twin United States Highway 12 bridges on the lower Satsop River, with restrooms.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 6,
+      "seasonalProspects": null,
+      "evidence": 8
+    },
+    "scoreReasons": {
+      "seclusion": "Visibility cannot be judged until a dry shore-casting position below the lot is confirmed.",
+      "bankQuantity": "Usable shoreline length clear of launch lanes and brush still needs confirmation.",
+      "bankQuality": "Footing along the gravel bar margin below the lot still needs confirmation.",
+      "accessEase": "Continuous dry path from the parking lot edge to a casting bar still needs confirmation.",
+      "waterManageability": "Casting conditions at a confirmed standing position still need confirmation.",
+      "scenery": "Broad gravel-bar river bend directly beside twin United States Highway 12 bridges and riparian willows.",
+      "seasonalProspects": "No basis yet until a dry shore-casting position clear of the launch lane is confirmed.",
+      "evidence": "Official state access metadata, aerial imagery of the gravel lot, permanent regulations, and active emergency rules are verified; dry casting footing beyond sparse shoreline brush needs confirmation."
+    },
+    "sources": [
+      {
+        "id": "wdfw-access-587-20261228",
+        "title": "Washington Department of Fish and Wildlife: Water access sites (OBJECTID 587)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?objectIds=587&outFields=FacilityName,CountyName,OpenDates,Launch,LaunchType,Restrooms,Directions&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms Double Bridges year-round boat launch and restrooms just south of the Satsop River bridge on United States Highway 12."
+      },
+      {
+        "id": "wac-220-312-020-20261228",
+        "title": "Washington Coastal Region freshwater fishing rules (Washington Administrative Code 220-312-020)",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Satsop River from the mouth to Schafer State Park opens the Saturday before Memorial Day through March 31, closing April 1 through the Friday before Memorial Day."
+      },
+      {
+        "id": "wdfw-em-chehalis-20261125",
+        "title": "Washington Department of Fish and Wildlife emergency rule: Chehalis and Satsop rivers Nov. 29 reopening",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "checkedAt": "2026-12-28",
+        "publishedAt": "2026-11-25",
+        "kind": "regulations",
+        "supports": "Opens the Satsop River and East Fork from the mouth to the bridge at Schafer State Park starting November 29, 2026 under selective gear rules, with hatchery coho open through December 31 and game fish under permanent rules."
+      },
+      {
+        "id": "wdfw-alerts-20261228",
+        "title": "Washington Department of Fish and Wildlife: Water access alerts",
+        "url": "https://wdfw.wa.gov/places-to-go/alerts",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Checked December 28, 2026; no active closure alert posted for Double Bridges."
+      },
+      {
+        "id": "gh-health-20261228",
+        "title": "Grays Harbor County Public Health",
+        "url": "https://www.healthygh.org/",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Checked December 28, 2026; no active water advisory posted for the lower Satsop River at Double Bridges."
+      },
+      {
+        "id": "doh-fish-20261228",
+        "title": "Washington Department of Health: Fish consumption advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Statewide mercury advisory limits largemouth and smallmouth bass to two meals per month for sensitive groups and advises against eating northern pikeminnow."
+      },
+      {
+        "id": "nwta-portal-20261228",
+        "title": "Washington State Toxic Algae monitoring portal",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Statewide freshwater cyanobacteria monitoring portal checked December 28, 2026."
+      },
+      {
+        "id": "esri-double-park-20261228",
+        "title": "Esri World Imagery: Double Bridges gravel lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.492752,46.998608,-123.491152,47.000208&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Centers on the large sandy-gravel parking lot southeast of the twin United States Highway 12 bridges over the Satsop River."
+      }
+    ],
+    "parking": {
+      "lat": 46.999408,
+      "lng": -123.491952,
+      "label": "State gravel lot at Double Bridges",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Large gravel parking area southeast of the twin United States Highway 12 bridges with restrooms; Discover Pass required.",
+      "sourceIds": [
+        "esri-double-park-20261228",
+        "wdfw-access-587-20261228"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Sparse shoreline shrubs and brush border the gravel bar below the parking lot; a dry casting edge clear of the launch lane and vegetation still needs confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on the gravel parking lot and adjacent east river margin.",
+      "notes": "The wide gravel parking lot is clear south of the highway bridges. Scattered shrubs sit between the gravel apron and the water edge.",
+      "sourceIds": [
+        "esri-double-park-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk from the gravel lot edge toward the east river margin; continuous dry footing clear of boat traffic and brush needs confirmation."
+    },
+    "accessNotes": "East of Montesano on United States Highway 12, turn south immediately after the Satsop River bridges. Discover Pass required.",
+    "retentionNotes": "Open the Saturday before Memorial Day through March 31 under permanent rules; the November 25, 2026 emergency rule sets selective gear rules, permanent game-fish limits, and hatchery coho through December 31 (daily limit 6, at most 1 adult, release Chinook and wild coho).",
+    "seasonNotes": "Closed April 1 through the Friday before Memorial Day; fall salmon and winter steelhead drive main season demand.",
+    "crowdNotes": "Heavy boat-trailer staging and highway noise occur during peak salmon and steelhead runs.",
+    "currentStatus": {
+      "label": "Dry casting bank needs confirmation",
+      "summary": "The large state gravel lot is verified, but sparse shrubs edge the gravel bar below the lot and continuous dry footing clear of the launch lane needs confirmation.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm a dry public shore-casting bar clear of launch traffic and shoreline brush below the gravel lot."
+    ],
+    "researchLog": [
+      "2026-12-28: Added as inactive unresolved listing during Southwest Washington Coast, Lower Chehalis, and Satsop expansion; large gravel lot verified while exact dry bank footing beyond shoreline brush still needs confirmation."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "The large state gravel lot is verified, while a continuous dry casting edge clear of launch traffic and vegetation remains unconfirmed.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "wdfw-access-587-20261228",
+        "esri-double-park-20261228"
+      ],
+      "findings": [
+        "State access inventory confirms a year-round boat launch with restrooms off United States Highway 12.",
+        "Aerial imagery shows sparse shrubs and brush along the bank margin between the lot and water."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "The large gravel parking lot is verified, but sparse shrubs border the gravel bar below the lot, so continuous dry footing clear of launch traffic still needs confirmation.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-02-01",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "https://wdfw.wa.gov/places-to-go/alerts"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "esri-double-park-20261228"
+      ],
+      "limitations": [
+        "Visibility and usable bank space need confirmation at the shoreline position."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until a dry public casting bar clear of launch traffic is confirmed."
+    },
+    "waterQuality": {
+      "status": "caution",
+      "category": "combined",
+      "summary": "No active Grays Harbor County public health water advisory was found for the Satsop River at Double Bridges. Washington Department of Health statewide mercury advice applies: limit largemouth and smallmouth bass to two meals per month for sensitive groups and avoid northern pikeminnow.",
+      "limitation": "Absence of a posted advisory is not a recent sample clearance; salmon and trout are outside the statewide bass and pikeminnow limits.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Grays Harbor County Public Health and Washington Department of Health advisories.",
+      "sourceIds": [
+        "gh-health-20261228",
+        "doh-fish-20261228",
+        "nwta-portal-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until a dry casting edge clear of the launch lane is confirmed.",
+      "sourceIds": [
+        "wdfw-em-chehalis-20261125",
+        "wac-220-312-020-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    },
+    "scheduledClosures": [
+      {
+        "from": "2027-04-01",
+        "through": "2027-05-28",
+        "checkedAt": "2026-12-28",
+        "reason": "Satsop River closes April 1 through the Friday before Memorial Day under Washington Administrative Code 220-312-020(84)(a).",
+        "sourceIds": [
+          "wac-220-312-020-20261228"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "satsop-river-wharton-bank",
+    "name": "Satsop River · Wharton walk-in access",
+    "generalAreaName": "Wharton Washington Department of Fish and Wildlife Access",
+    "state": "WA",
+    "region": "Elma · Grays Harbor County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 46.988268,
+    "lng": -123.492448,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Year-round Washington Department of Fish and Wildlife walk-in river access off Hiram Hall Road on the lower Satsop River, listed with limited onsite parking and no boat launch or restrooms.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Visibility cannot be judged until legal parking and the standing river position are confirmed.",
+      "bankQuantity": "Usable bank length along the wooded river corridor needs confirmation.",
+      "bankQuality": "Footing along the wooded river margin needs confirmation.",
+      "accessEase": "Exact parking pullout capacity and walking trail continuity from Hiram Hall Road need confirmation.",
+      "waterManageability": "Casting conditions at the river edge need confirmation.",
+      "scenery": "Quiet agricultural floodplain and timbered lower Satsop River bend away from highway traffic.",
+      "seasonalProspects": "No basis yet until public parking and the river casting position are confirmed.",
+      "evidence": "Official state access metadata confirms a year-round walk-in site with limited parking; aerial imagery shows rural farmland and dense riparian trees with no marked lot or visible trail."
+    },
+    "sources": [
+      {
+        "id": "wdfw-access-199-20261228",
+        "title": "Washington Department of Fish and Wildlife: Water access sites (OBJECTID 199)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?objectIds=199&outFields=FacilityName,CountyName,OpenDates,Launch,Restrooms,Directions,PublicNotes,Comments&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms Wharton year-round walk-in access off Hiram Hall Road with limited onsite parking and no boat launch."
+      },
+      {
+        "id": "wac-220-312-020-20261228",
+        "title": "Washington Coastal Region freshwater fishing rules (Washington Administrative Code 220-312-020)",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-020",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Satsop River from the mouth to Schafer State Park opens the Saturday before Memorial Day through March 31, closing April 1 through the Friday before Memorial Day."
+      },
+      {
+        "id": "wdfw-em-chehalis-20261125",
+        "title": "Washington Department of Fish and Wildlife emergency rule: Chehalis and Satsop rivers Nov. 29 reopening",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "checkedAt": "2026-12-28",
+        "publishedAt": "2026-11-25",
+        "kind": "regulations",
+        "supports": "Opens the Satsop River and East Fork from the mouth to the bridge at Schafer State Park starting November 29, 2026 under selective gear rules, with hatchery coho open through December 31 and game fish under permanent rules."
+      },
+      {
+        "id": "wdfw-alerts-20261228",
+        "title": "Washington Department of Fish and Wildlife: Water access alerts",
+        "url": "https://wdfw.wa.gov/places-to-go/alerts",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Checked December 28, 2026; no active closure alert posted for Wharton."
+      },
+      {
+        "id": "gh-health-20261228",
+        "title": "Grays Harbor County Public Health",
+        "url": "https://www.healthygh.org/",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Checked December 28, 2026; no active water advisory posted for the lower Satsop River."
+      },
+      {
+        "id": "doh-fish-20261228",
+        "title": "Washington Department of Health: Fish consumption advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Statewide mercury advisory limits largemouth and smallmouth bass to two meals per month for sensitive groups and advises against eating northern pikeminnow."
+      },
+      {
+        "id": "nwta-portal-20261228",
+        "title": "Washington State Toxic Algae monitoring portal",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Statewide freshwater cyanobacteria monitoring portal checked December 28, 2026."
+      },
+      {
+        "id": "esri-wharton-20261228",
+        "title": "Esri World Imagery: Wharton access corridor",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.494448,46.986668,-123.490448,46.989868&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows rural agricultural fields, the end of Hiram Hall Road, and dense riparian forest along the Satsop River."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "State metadata lists limited onsite parking at the end of Hiram Hall Road, and aerial imagery shows rural farm lanes without a clearly delineated public parking lot.",
+      "fishing": "Dense riparian trees obscure the river margin and dry casting bar below the access road."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery overview centered on the state access coordinate near Hiram Hall Road.",
+      "notes": "Aerial view shows farmland, farm buildings, and wooded riverbank without a marked public parking pad or cleared trail.",
+      "sourceIds": [
+        "esri-wharton-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk-in route from Hiram Hall Road to the Satsop River edge needs confirmation."
+    },
+    "accessNotes": "State directions route west from Elma on Highway 12, south on Monte-Brady Road, east on Brady Loop Road, and left to the end of Hiram Hall Road. Confirm posted signs and Discover Pass requirements.",
+    "retentionNotes": "Open the Saturday before Memorial Day through March 31 under permanent rules; the November 25, 2026 emergency rule sets selective gear rules, permanent game-fish limits, and hatchery coho through December 31 (daily limit 6, at most 1 adult, release Chinook and wild coho).",
+    "seasonNotes": "Closed April 1 through the Friday before Memorial Day; fall salmon and winter steelhead drive main season effort.",
+    "crowdNotes": "No boat launch or restrooms; limited space for roadside parking.",
+    "currentStatus": {
+      "label": "Parking and bank route need confirmation",
+      "summary": "State records list a year-round walk-in access with limited parking, but aerial imagery shows neither a marked lot nor a clear wooded trail to dry riverbank footing.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm legal public parking boundaries at the end of Hiram Hall Road and a cleared public trail to the river."
+    ],
+    "researchLog": [
+      "2026-12-28: Added as inactive general-area listing during Southwest Washington Coast, Lower Chehalis, and Satsop expansion; state records list limited parking and walk-in river access."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "State inventory lists walk-in access with limited parking, while neither the exact legal parking area nor a continuous dry trail to the river is confirmed.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "wdfw-access-199-20261228",
+        "esri-wharton-20261228"
+      ],
+      "findings": [
+        "State inventory lists Wharton as year-round walk-in access with limited onsite parking and no launch.",
+        "Aerial imagery shows agricultural fields and dense riparian forest with no clear public parking pad or trail opening."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "State records list limited parking and walk-in access off Hiram Hall Road, but neither the exact public parking area nor a cleared walking route to the river bank is confirmed.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-02-01",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "https://wdfw.wa.gov/places-to-go/alerts"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "esri-wharton-20261228"
+      ],
+      "limitations": [
+        "Parking, trail corridor, and riverbank visibility are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the public river bank position is located."
+    },
+    "waterQuality": {
+      "status": "caution",
+      "category": "combined",
+      "summary": "No active Grays Harbor County public health water advisory was found for the lower Satsop River. Washington Department of Health statewide mercury advice applies: limit largemouth and smallmouth bass to two meals per month for sensitive groups and avoid northern pikeminnow.",
+      "limitation": "Absence of a posted advisory is not a recent sample clearance; salmon and trout are outside the statewide bass and pikeminnow limits.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Grays Harbor County Public Health and Washington Department of Health advisories.",
+      "sourceIds": [
+        "gh-health-20261228",
+        "doh-fish-20261228",
+        "nwta-portal-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until public parking and the river bank route are confirmed.",
+      "sourceIds": [
+        "wdfw-em-chehalis-20261125",
+        "wac-220-312-020-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    },
+    "scheduledClosures": [
+      {
+        "from": "2027-04-01",
+        "through": "2027-05-28",
+        "checkedAt": "2026-12-28",
+        "reason": "Satsop River closes April 1 through the Friday before Memorial Day under Washington Administrative Code 220-312-020(84)(a).",
+        "sourceIds": [
+          "wac-220-312-020-20261228"
+        ]
+      }
+    ]
   }
 ]
