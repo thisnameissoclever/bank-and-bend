@@ -43,12 +43,12 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 619,
-    "existing": 171,
-    "excluded": 444,
-    "deferred": 148,
-    "outside-range": 259,
-    "unresolved": 110,
+    "added": 625,
+    "existing": 176,
+    "excluded": 449,
+    "deferred": 142,
+    "outside-range": 294,
+    "unresolved": 78,
     "duplicate": 38
   },
   "candidates": [
@@ -6390,24 +6390,35 @@
     {
       "name": "Roehr Park",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "City rules prohibit fishing from Roehr docks. The park path and aerial frame do not resolve a separate safe public ground-level casting edge; do not direct anglers to private apartment banks.",
+      "status": "unresolved",
+      "reason": "Cleared from deferred to unresolved inside the 150-minute non-live road screen. Lake Oswego Park Rules Section V.1.a prohibit fishing from the Roehr Park boat dock and City Code bars fishing from pathways and boardwalks, while Section III.8 bars park bank fishing only where signs are posted. Oregon Department of Fish and Wildlife lists Roehr Waterfront Park for boat dock and launch access without naming a separate bank-fishing edge, and March 2026 aerial imagery leaves off-dock, off-pathway public shore footing clear of private property unconfirmed.",
       "sourceUrls": [
         "https://www.ci.oswego.or.us/parksrec/parks-rules",
-        "https://www.ci.oswego.or.us/parksrec/roehr-park"
+        "https://www.ci.oswego.or.us/parksrec/roehr-park",
+        "https://ecode360.com/43065059",
+        "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Foothills Park",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "City dock fishing prohibition is explicit. Reports of a rocky bank below the path do not establish a legal and practical descent from public parking, so a precise fishing pin remains unresolved.",
+      "status": "unresolved",
+      "reason": "Cleared from deferred to unresolved inside the 150-minute non-live road screen. Lake Oswego Park Rules Section V.1.a prohibit fishing from the Foothills Park transient boat dock and City Code bars fishing from pathways and boardwalks, while Section III.8 bars park bank fishing only where signs are posted. No source confirms an eligible shore fishery or a safe, unsigned ground-level bank descent off the dock and pathways on March 2026 aerial imagery.",
       "sourceUrls": [
         "https://www.ci.oswego.or.us/parksrec/parks-rules",
-        "https://www.ci.oswego.or.us/parksrec/foothills-park"
+        "https://www.ci.oswego.or.us/parksrec/foothills-park",
+        "https://ecode360.com/43065059",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Tulip Road Estacada Lake launch",
@@ -6440,13 +6451,16 @@
     {
       "name": "Glen Avon Bridge",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "River users describe a put-in and parking, but the Marine Board record has no owner or public parking and its coordinate falls downstream of the bridge. Aerial inspection shows private homes near the actual crossing. A lawful land route to a distinct fishing bank remains unresolved.",
+      "status": "excluded",
+      "reason": "Oregon State Marine Board marks Glen Avon Bridge non-public with no owner or parking, Bureau of Land Management land status classifies the crossing as private undefined land, and June 2025 imagery shows private homes bordering the banks.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.americanwhitewater.org/content/River/view/river-detail/5021/main"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Eagle Creek National Fish Hatchery bank below deadline",
@@ -6468,14 +6482,15 @@
       "name": "Snuffin Road / Eagle Creek take-out",
       "region": "Oregon south coverage",
       "status": "unresolved",
-      "reason": "Reconfirmed on July 2025 aerial imagery as a steep narrow bridge pullout lacking verified public parking outside neighboring property; Eagle Fern Park covers the nearby supported access.",
+      "reason": "Reconfirmed inside the 150-minute non-live road screen as a steep narrow bridge pullout lacking verified public parking outside neighboring property; Eagle Fern Park covers nearby supported access.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.clackamas.us/parks"
       ],
-      "auditRegion": "or-south",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
       "checkedAt": "2026-12-29",
-      "state": "OR"
+      "state": "OR",
+      "matchedSpotId": null
     },
     {
       "name": "Pettit Reservoir",
@@ -6590,12 +6605,13 @@
       "name": "Butte Creek Falls upper access",
       "region": "Oregon south coverage",
       "status": "unresolved",
-      "reason": "Re-screened inside the 150-minute road screen. Oregon Department of Fish and Wildlife allows year-round trout harvest above Butte Creek Falls (two per day, 8-inch minimum length), while Santiam State Forest post-fire eastern road access and a designated public casting bank above the falls require confirmation.",
+      "reason": "Reconfirmed inside the 150-minute non-live road screen; Oregon Department of Forestry lists parts of Santiam State Forest still closed following the 2020 Labor Day wildfires, and May 2024 aerial imagery shows dense canopy hiding any designated public casting bank above Butte Creek Falls.",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
-        "https://www.oregon.gov/odf/recreation/pages/camp.aspx"
+        "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
+        "https://www.oregon.gov/odf/recreation/pages/santiam-state-forest.aspx"
       ],
-      "auditRegion": "or-south",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
       "matchedSpotId": null,
       "checkedAt": "2026-12-29",
       "state": "OR"
@@ -7036,13 +7052,16 @@
     {
       "name": "Turner Bridge",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "Public BLM river access exists near the Molalla salmon-fishing boundary. The exact bank side relative to Turner Creek Bridge and a current parking-to-bank pin need resolution before adding a keeper-salmon candidate.",
+      "status": "existing",
+      "reason": "Matched existing catalog record molalla-turner-bridge-blm-bank covering the Bureau of Land Management Molalla River access at Turner Bridge.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "matchedSpotId": "molalla-turner-bridge-blm-bank",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Gravel Pit",
@@ -7126,24 +7145,32 @@
     {
       "name": "Butte Creek Access RM 34",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "Keep this as a specific outer-area follow-up.",
+      "status": "unresolved",
+      "reason": "Inside the 150-minute non-live road screen on Santiam State Forest land; July 2025 aerial imagery shows continuous dense conifer canopy over Butte Creek at River Mile 34 with no verified public pullout or safe casting bank after the 2020 wildfire recovery.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/odf/recreation/pages/santiam-state-forest.aspx"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Butte Creek Access RM 27",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "Keep this as a specific outer-area follow-up.",
+      "status": "unresolved",
+      "reason": "Inside the 150-minute non-live road screen on Santiam State Forest land; July 2025 aerial imagery shows continuous dense conifer canopy over Butte Creek at River Mile 27 with no verified public pullout or safe casting bank after the 2020 wildfire recovery.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/odf/recreation/pages/santiam-state-forest.aspx"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Butte Creek Access RM 15",
@@ -16394,17 +16421,20 @@
     {
       "name": "Alton Baker midpoint pond",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "Live 65 Places names a midpoint pond that offers good fishing and leaves that pond's species unnamed. The metro trout assignment lacks a pond-specific official species list. Keep proposed record or-alton-baker-midpoint-pond-bank unpublished.",
+      "status": "added",
+      "matchedSpotId": "alton-baker-midpoint-pond-bank",
+      "reason": "Added as active supported listing alton-baker-midpoint-pond-bank after verifying City of Eugene park pages and public land ownership, Oregon Department of Fish and Wildlife disabled-angler species record, 66 scheduled trout stocking entries, and August 31, 2025 aerial pins.",
       "sourceUrls": [
         "https://myodfw.com/articles/65-places-go-fishing-lane-county",
         "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
         "https://myodfw.com/articles/easy-angling-willamette-zone",
-        "https://www.eugene-or.gov/Facilities/Facility/Details/Alton-Baker-Park-29"
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Alton-Baker-Park-29",
+        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Land/MapServer/17",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Disabled_Angling_Access_Points/FeatureServer/0",
+        "https://www.eugene-or.gov/1096/Park-Rules"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16428,29 +16458,32 @@
     {
       "name": "Alton Baker east launch / Autzen canal bank",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "Imagery shows a lot, canal, and paths near Autzen. A distinct listing still needs a confirmed public lot, route, and standing position separate from the Day Island canal record.",
+      "status": "existing",
+      "matchedSpotId": "alton-baker-midpoint-pond-bank",
+      "reason": "Leo Harris Parkway and Autzen-side canal entry is now covered by alton-baker-midpoint-pond-bank (using the public City of Eugene Leo Harris Parkway lot south of University of Oregon stadium lots).",
       "sourceUrls": [
         "https://myodfw.com/articles/easy-angling-willamette-zone",
-        "https://www.eugene-or.gov/Facilities/Facility/Details/Alton-Baker-Park-29"
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Alton-Baker-Park-29",
+        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Land/MapServer/17"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Canoe Launch",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "The Marine Board lists a canoe launch near Alton Baker. A launch is a lead. Bank fishing still needs a legal parking-to-bank route and a casting position that keeps the launch lane clear.",
+      "status": "existing",
+      "matchedSpotId": "alton-baker-midpoint-pond-bank",
+      "reason": "Oregon State Marine Board OBJECTID 1512 Canoe Launch sits inside the same Alton Baker Canoe Canal complex served by alton-baker-midpoint-pond-bank and or-alton-baker-canal-day-island-bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Alton-Baker-Park-29",
+        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Land/MapServer/17"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16506,14 +16539,17 @@
     {
       "name": "Valley River Willamette launch",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "The Marine Board lists Valley River as a City of Eugene launch. Metro treated this as a different point from ODFW Beltline Landing. Mall lots are unconfirmed as legal fishing parking.",
+      "status": "added",
+      "matchedSpotId": "willamette-valley-river-greenway-bank",
+      "reason": "Added as inactive unresolved listing willamette-valley-river-greenway-bank backed by Oregon State Marine Board OBJECTID 775 and City of Eugene ownership of the 6.01-acre greenway strip (taxlot 1703302001004); legal public parking off private mall lots needs confirmation.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Land/MapServer/17",
+        "https://www.eugene-or.gov/1096/Park-Rules",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16564,32 +16600,33 @@
     {
       "name": "Kirk Pond / West Kirk Park",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "ODFW names bluegill immediately below the dam in Kirk Pond. Trout and crappie stay unnamed at that pond. Proposed record fern-ridge-kirk-park-bank has an empty species list and stays out of the catalog.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
         "https://myodfw.com/fern-ridge-wildlife-area-visitors-guide",
         "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf"
+        "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
+        "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Ruth Bascom Riverbank Path System",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "excluded",
       "matchedSpotId": null,
-      "reason": "ODFW names the path system from Island Park to Beltline as a bank fishery. The path is a corridor. Named parks along the path stay separate records. Leave the path off as one listing.",
+      "reason": "Linear multi-use bike and pedestrian path corridor spanning multiple named parks; individual public parks along the route hold standalone catalog records.",
       "sourceUrls": [
         "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
         "https://myodfw.com/articles/65-places-go-fishing-lane-county"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16611,15 +16648,16 @@
     {
       "name": "Maurie Jacobs Park",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The city page lists a parking lot, path, and restrooms. Fishing is absent from the feature list. A distinct standing bank separate from West Bank Park and the Ruth Bascom corridor still needs confirmation.",
+      "reason": "Fir Lane park lot sits outside the 150-minute non-live road screen from Vancouver, Washington; adjacent West Bank Park frontage is already covered by or-west-bank-park-willamette-bank.",
       "sourceUrls": [
         "https://www.eugene-or.gov/facilities/facility/details/Maurie-Jacobs-Park-114",
-        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16690,29 +16728,29 @@
     {
       "name": "Browns Landing",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "This is an in-radius Willamette launch toward Harrisburg. Bank fishing evidence and a confirmed legal parking-to-bank route are still incomplete.",
+      "status": "existing",
+      "matchedSpotId": "willamette-browns-landing-bank",
+      "reason": "Matched existing inactive unresolved catalog record willamette-browns-landing-bank added in the December 23, 2026 Harrisburg corridor expansion.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.dfw.state.or.us/news/2013/august/080113.asp"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Christensens Landing",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "Launch and parking are visible on the east bank opposite Marshall Island. A manager statement naming bank fishing at this landing is still missing.",
+      "status": "existing",
+      "matchedSpotId": "willamette-christensens-landing-bank",
+      "reason": "Matched existing inactive unresolved catalog record willamette-christensens-landing-bank added in the December 23, 2026 Harrisburg corridor expansion.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=194"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16801,15 +16839,18 @@
     {
       "name": "Deadmonds Ferry Landing",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "The county master plan names a boat slide and gravel parking. Trees hide the lot and boat skid. The county fishing list omits Deadmonds.",
+      "status": "added",
+      "matchedSpotId": "mckenzie-deadmonds-ferry-landing-bank",
+      "reason": "Added as inactive unresolved listing mckenzie-deadmonds-ferry-landing-bank after retrieving the Lane County Parks overview map PDF and rules alongside Oregon State Marine Board OBJECTID 215 and Oregon Parklands OBJECTID 23857.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_3585797/File/Government/County%20Departments/Public%20Works/Parks/MP%20Parks%20Masterplan%20Update/Lane%20County%20Parks%20DRAFT%20Master%20Plan%20Update%20August%202015.pdf"
+        "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_3585797/File/Government/County%20Departments/Public%20Works/Parks/MP%20Parks%20Masterplan%20Update/Lane%20County%20Parks%20DRAFT%20Master%20Plan%20Update%20August%202015.pdf",
+        "https://lcmaps.lanecounty.org/PDF/Parks/Overview/DeadmondsFerry.pdf",
+        "https://www.lanecountyor.gov/government/county_departments/public_works/parks/park_rules",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16864,54 +16905,54 @@
     {
       "name": "Vickery Park",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The county parking-pass list includes Vickery with no pass required. The county omits fishing. Candidate parking is 44.066507, -122.894259. The trail to the McKenzie and a usable bank still need confirmation.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://lcmaps.lanecounty.org/PDF/Parks/Overview/Vickery.pdf"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Walterville landing",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The Marine Board lists Walterville, managed by EWEB. Bank fishing evidence and legal parking are unconfirmed. Walterville Canal is a different water.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Taylor Landing",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "This is a BLM launch inside 15 miles of Springfield. Parking, a bank, and bank fishing evidence are unconfirmed.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Emmerich Landing Slide",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "This is a county boat slide inside 15 miles of Springfield. Bank fishing evidence and an imagery inspection are still open.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16997,15 +17038,15 @@
     {
       "name": "Dilley Landing",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "This is an ODFW-managed Coast Fork launch under the Highway 58 bridge. A standing bank off the launch lane and a manager statement that bank fishing is allowed still need confirmation.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://myodfw.com/articles/65-places-go-fishing-lane-county"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17029,14 +17070,14 @@
     {
       "name": "Coast Fork and Middle Fork confluence",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The Marine Board lists an unnamed confluence point with no manager. No named public parking or bank permission was found.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17057,33 +17098,33 @@
     {
       "name": "Middle Fork boat launch below Dexter Dam",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The Marine Board lists the Middle Fork boat launch below Dexter Dam open. Bank fishing evidence is still missing. Keep unresolved.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=179",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Dexter hand launch / South Shore Park",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "A legal bank outside the north-shore closure from Dexter Dam downstream about 700 feet still needs a pin and a route. Pass-2 marked this included. The reservoir pass left it unresolved. Keep unresolved.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=179",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17167,30 +17208,32 @@
     {
       "name": "Golden Gardens Park ponds",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The city lists fishing. Official pages retrieved on 2026-12-23 leave trout, smallmouth bass, salmon, crappie, and perch unnamed at Golden Gardens.",
+      "reason": "Golden Gardens Park ponds sit outside the 150-minute non-live road screen from Vancouver, Washington; City of Eugene lists fishing while official accepted species remain unnamed.",
       "sourceUrls": [
         "https://www.eugene-or.gov/Facilities/Facility/Details/Golden-Gardens-Park-68",
         "https://www.eugene-or.gov/DocumentCenter/View/65098/2022-Golden-Gardens-Map",
-        "https://www.dfw.state.or.us/fish/RE/projects/cycle_15-5_applications/15-065_app_w_att_Redacted.pdf"
+        "https://www.dfw.state.or.us/fish/RE/projects/cycle_15-5_applications/15-065_app_w_att_Redacted.pdf",
+        "https://myodfw.com/articles/65-places-go-fishing-lane-county"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Walnut Grove Park pond",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "This is a public park pond. The city page omits fishing. Angler-app reports of white crappie are leads only.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; City of Eugene lists Walnut Grove Park as a western pond turtle natural area.",
       "sourceUrls": [
         "https://www.eugene-or.gov/facilities/facility/details/Walnut-Grove-Park-95",
-        "https://www.eugene-or.gov/645/Waterways"
+        "https://www.eugene-or.gov/645/Waterways",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17198,13 +17241,14 @@
       "region": "Eugene / Springfield · Lane County",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "This is a public pond. Species and fishing permission are still missing. Angler reports that name largemouth are leads only.",
+      "reason": "Reconfirmed inside the 150-minute non-live road screen; bank fishing is treated as allowed under open City of Eugene Park Rules, which contain no fishing prohibition, while the City of Eugene page read live in a background browser lists only a loop trail around the 4.7-acre pond with no accepted fish species or usable bank footing documented.",
       "sourceUrls": [
         "https://www.eugene-or.gov/Facilities/Facility/Details/67",
-        "https://www.eugene-or.gov/645/Waterways"
+        "https://www.eugene-or.gov/645/Waterways",
+        "https://www.eugene-or.gov/1096/Park-Rules"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17212,12 +17256,13 @@
       "region": "Eugene / Springfield · Lane County",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "This is a public pond. Species and whether visitors may fish the bank are still missing.",
+      "reason": "Reconfirmed inside the 150-minute non-live road screen; bank fishing is treated as allowed under open City of Eugene Park Rules, which contain no fishing prohibition, while the City of Eugene page read live in a background browser describes Empire Pond as a 5.8-acre undeveloped natural area with no accepted fish species or usable bank footing documented.",
       "sourceUrls": [
-        "https://www.eugene-or.gov/facilities/facility/details/Empire-Pond-167"
+        "https://www.eugene-or.gov/facilities/facility/details/Empire-Pond-167",
+        "https://www.eugene-or.gov/1096/Park-Rules"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17293,55 +17338,55 @@
     {
       "name": "Below the Dam Access, Long Tom River",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "This is a launch lead with no manager. It may overlap Kirk Park. Landowner and bank evidence are still missing.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "High Pass Road Launch",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "excluded",
       "matchedSpotId": null,
-      "reason": "This is a county launch lead with no parking listed. Legal parking, bank access, and species still need evidence.",
+      "reason": "Duplicate of excluded Harrisburg corridor record for High Pass Road Launch: Oregon State Marine Board OBJECTID 656 marks public display disabled and no parking at a narrow rural bridge crossing.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Jeans Park",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The Army Corps lists this park on Jeans Road, open year-round, with limited parking. Bank fishing, coordinates, and an in-radius check still need evidence.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
         "https://myodfw.com/articles/warmwater-fishing-south-willamette-area"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Shore Lane Park",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The Army Corps describes a paddle site open mid-May to early September. Bank fishing, coordinates, and an in-radius check still need evidence.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
         "https://myodfw.com/articles/warmwater-fishing-south-willamette-area"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17407,9 +17452,9 @@
     {
       "name": "Richardson Park",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Pass-2 marked this included. The reservoir pass left it unresolved because winter vehicle access to legal parking is unconfirmed. The day-use area stays closed to vehicles in the off season.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://www.lanecountyor.gov/government/county_departments/public_works/parks/our_parks/richardson_park",
         "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
@@ -17417,8 +17462,8 @@
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://myodfw.com/fern-ridge-wildlife-area-visitors-guide"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17438,30 +17483,30 @@
     {
       "name": "Fern Ridge dam face",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "ODFW names bank fishing and crappie along the dam face. A legal parking point and a standing position on the dam rock still need a manager map and a pin. Pass-2 marked this included. The reservoir pass left it unresolved. Keep unresolved until parking and a standing position are sourced.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://myodfw.com/articles/65-places-go-fishing-lane-county",
         "https://myodfw.com/articles/warmwater-fishing-south-willamette-area",
         "https://www.dfw.state.or.us/wildlife/management_plans/wildlife_areas/docs/FRWA%20Management%20Plan%202020.pdf"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Fern Ridge Wildlife Area canoe access / Long Tom River Nature Trail",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "ODFW names a canoe launch at the Long Tom River Nature Trail parking area. The named lot, winter access, and a bank pin still need a map-based recenter.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://myodfw.com/fern-ridge-wildlife-area-visitors-guide",
         "https://myodfw.com/articles/warmwater-fishing-south-willamette-area"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17504,27 +17549,27 @@
     {
       "name": "Dexter Lake Orchard Park",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The Army Corps lists Orchard Park on Dexter Lake open mid-May to mid-September. Coordinates, in-radius status, and bank fishing still need evidence.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Dexter causeway picnic bank",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The ODFW easy-angling page names bank fishing from the picnic area on the causeway near the Lowell covered bridge. Parking and a pin still need evidence.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://myodfw.com/articles/easy-angling-willamette-zone"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17566,83 +17611,83 @@
     {
       "name": "Cascara Campground",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "ODFW names bank fishing at Cascara for trout, bass, and crappie. Pass-2 marked this included with an approximate distance. A sourced coordinate and in-radius check are still missing, and no proposed record exists.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://myodfw.com/articles/65-places-go-fishing-lane-county",
         "https://myodfw.com/sites/default/files/2026-04/65PlacetoFishLaneCty.pdf",
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176",
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Fall Creek Free Meadow",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Oregon State Parks names Free Meadow. Coordinates, the radius check, and bank evidence are still missing.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Fall Creek Lakeside 1",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Oregon State Parks names Lakeside 1. Coordinates, the radius check, and bank evidence are still missing.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Fall Creek Lakeside 2",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Oregon State Parks names Lakeside 2. Coordinates, the radius check, and bank evidence are still missing.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Fall Creek Fisherman's Point",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Oregon State Parks names Fisherman's Point. Coordinates, the radius check, and bank evidence are still missing.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Tufti Park",
       "region": "Eugene / Springfield · Lane County",
-      "status": "unresolved",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The Army Corps lists Tufti Park as a day-use park on Fall Creek, open year-round. Distance, parking, and bank fishing still need a check.",
+      "reason": "Outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=176"
       ],
-      "auditRegion": "or-expansion-eugene-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17935,14 +17980,14 @@
       "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "City of Harrisburg documents two linked lower ponds and a third smaller pond inside Eagle Park with planned RTP trail access, but neither ODFW nor the city names any fish species or stocking in those separate lower ponds.",
+      "reason": "Reconfirmed inside the 150-minute non-live road screen; City of Harrisburg documents separate lower ponds inside Eagle Park without naming fish species or stocking in those ponds.",
       "sourceUrls": [
         "https://www.ci.harrisburg.or.us/parksrec/page/eagle-park-no-camping-or-fires",
         "https://www.ci.harrisburg.or.us/parksrec/page/eagle-park-grants-development-planned",
         "https://www.ci.harrisburg.or.us/parksrec"
       ],
-      "auditRegion": "or-expansion-harrisburg-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -17950,28 +17995,29 @@
       "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "USFWS states fishing is allowed at the Snag Boat Bend Unit under state regulations and notes high-water boat entry into Lake Creek from Peoria boat launch, but names no bank-fishing spot or accepted shore species and closes trails beyond the boardwalk seasonally from October 1 through January 31.",
+      "reason": "Reconfirmed inside the 150-minute non-live road screen; U.S. Fish and Wildlife Service permits fishing at the Snag Boat Bend Unit under state rules while naming no bank-fishing spot or accepted shore species and seasonally restricting trails beyond the boardwalk.",
       "sourceUrls": [
         "https://www.fws.gov/refuge/william-l-finley/visit-us/activities/fishing",
         "https://www.fws.gov/refuge/william-l-finley"
       ],
-      "auditRegion": "or-expansion-harrisburg-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Monroe City Park Launch (Long Tom River)",
       "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "OSMB lists this Long Tom River hand-carry launch with public_display=No and PARKING=No; Benton County GIS shows City of Monroe riverfront parcels around the Monroe drop structure, but city park pages did not confirm public bank-fishing permission, parking, or safe footing around the low-head dam.",
+      "status": "added",
+      "matchedSpotId": "long-tom-monroe-city-park-bank",
+      "reason": "Added as inactive unresolved listing long-tom-monroe-city-park-bank backed by contiguous Benton County taxlots 145330000200 (25.61 acres at 24811 Highway 99W) and 145330000100 (16.02 acres), Oregon State Marine Board OBJECTID 655, and U.S. Geological Survey white crappie records; public parking and safe footing beside the low-head drop structure need confirmation.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/MapServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://nas.er.usgs.gov/api/v2/occurrence/search?state=OR&county=Lane&limit=500"
       ],
-      "auditRegion": "or-expansion-harrisburg-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -18018,12 +18064,12 @@
       "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Lane County RLID shows a small Lane County parcel (1504160000101) and a Willamette Riverkeeper parcel (1504160001200) near the west bridge approach, with a dirt pullout south of Hwy 99E, but no manager page or signage documents lawful public parking or shore-fishing access there.",
+      "reason": "Reconfirmed inside the 150-minute non-live road screen; April 30, 2025 aerial imagery shows agricultural ground and a small approach road west of the Highway 99E bridge with no manager page or signage confirming lawful public parking or shore-fishing entry.",
       "sourceUrls": [
         "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Default/MapServer/4"
       ],
-      "auditRegion": "or-expansion-harrisburg-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -23823,6 +23869,184 @@
       "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
       "checkedAt": "2026-12-29",
       "state": "OR"
+    },
+    {
+      "name": "Alton Baker Canoe Canal · Eastgate Woodlands bank",
+      "region": "Springfield · Lane County",
+      "status": "added",
+      "matchedSpotId": "alton-baker-canal-eastgate-woodlands-bank",
+      "reason": "Added as inactive unresolved listing for the Willamalane-managed east end of the Alton Baker Canoe Canal; Aspen Street public parking boundaries and dry casting openings under woodland canopy need confirmation.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-willamette-zone",
+        "https://www.willamalane.org/places/west-d-street-greenway",
+        "https://www.willamalane.org/rules",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Willamette River · Downtown Riverfront Park bank",
+      "region": "Eugene · Lane County",
+      "status": "added",
+      "matchedSpotId": "willamette-downtown-riverfront-park-bank",
+      "reason": "Added as inactive unresolved listing for the City of Eugene park at 701 East 8th Avenue; dedicated park visitor parking separate from neighboring utility office lots and a ground-level casting edge clear of overlooks need confirmation.",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/Facilities/Facility/Details/Downtown-Riverfront-Park-171",
+        "https://www.eugene-or.gov/3506/Downtown-Riverfront",
+        "https://www.eugene-or.gov/1096/Park-Rules",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Franklin Park",
+      "region": "Eugene · Lane County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "City of Eugene facility page describes Franklin Park as a forested natural area between Franklin Boulevard and the railroad tracks with no access or recreational facilities.",
+      "sourceUrls": [
+        "https://www.eugene-or.gov/Facilities/Facility/Details/53",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Ayers Pond",
+      "region": "Eugene · Lane County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "U.S. Geological Survey records established white crappie and largemouth bass at Ayers Pond, while City of Eugene Public Owned Properties and Oregon Parklands show zero public park ownership or public entry there.",
+      "sourceUrls": [
+        "https://nas.er.usgs.gov/api/v2/occurrence/search?state=OR&county=Lane&limit=500",
+        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Land/MapServer/17",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Dorris Ranch",
+      "region": "Springfield · Lane County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Oregon Parklands OBJECTID 12343 sits outside the 150-minute non-live road screen from Vancouver, Washington; see dated expansion ledger for screening figures.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Leaburg Landing",
+      "region": "Leaburg · Lane County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Oregon State Marine Board OBJECTID 899 on the lower McKenzie River sits outside the 150-minute non-live road screen from Vancouver, Washington.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Lloyd Knox Park",
+      "region": "Leaburg · Lane County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Oregon State Marine Board OBJECTID 233 at Leaburg Lake sits outside the 150-minute non-live road screen from Vancouver, Washington.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Goodpasture Boat Ramp",
+      "region": "Leaburg · Lane County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Oregon State Marine Board OBJECTID 1381 at Leaburg Lake sits outside the 150-minute non-live road screen from Vancouver, Washington.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Landax Park",
+      "region": "Lowell · Lane County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "U.S. Army Corps of Engineers recreation area OBJECTID 842 on Lookout Point Lake sits outside the 150-minute non-live road screen from Vancouver, Washington.",
+      "sourceUrls": [
+        "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Signal Point Boat Ramp",
+      "region": "Lowell · Lane County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Oregon State Marine Board OBJECTID 308 on Lookout Point Lake sits outside the 150-minute non-live road screen from Vancouver, Washington.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Triangle Lake Landing",
+      "region": "Blachly · Lane County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Oregon State Marine Board OBJECTID 1309 at Triangle Lake sits outside the 150-minute non-live road screen from Vancouver, Washington.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Hult Reservoir",
+      "region": "Horton · Lane County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Oregon State Marine Board OBJECTID 864 at Hult Reservoir sits outside the 150-minute non-live road screen from Vancouver, Washington.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Saddle Dam Boat Ramp",
+      "region": "Blue River · Lane County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Oregon State Marine Board OBJECTID 1296 at Blue River Lake sits outside the 150-minute non-live road screen from Vancouver, Washington.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     }
   ],
   "researchReports": [
@@ -23860,7 +24084,8 @@
     "docs/research/2026-12-29-lincoln-central-coast-coverage-expansion.md",
     "docs/research/2026-12-29-santiam-detroit-foster-coverage-expansion.md",
     "docs/research/2026-12-29-north-pierce-south-king-kitsap-coverage-expansion.md",
-    "docs/research/2026-12-29-yamhill-molalla-upper-clackamas-coverage-expansion.md"
+    "docs/research/2026-12-29-yamhill-molalla-upper-clackamas-coverage-expansion.md",
+    "docs/research/2026-12-29-lane-mckenzie-eugene-revisit-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-29",
   "latestAccessFollowup": {
@@ -23908,19 +24133,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-29",
-    "baselineCommit": "6553e39",
-    "report": "docs/research/2026-12-29-yamhill-molalla-upper-clackamas-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-29-yamhill-molalla-upper-clackamas.json",
-    "baselineLocations": 709,
-    "addedLocations": 10,
-    "totalLocations": 719,
-    "activeLocationsAdded": 0,
-    "inactiveLocationsAdded": 10,
+    "baselineCommit": "4ac9a44",
+    "report": "docs/research/2026-12-29-lane-mckenzie-eugene-revisit-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-lane-mckenzie-eugene-revisit.json",
+    "baselineLocations": 719,
+    "addedLocations": 6,
+    "totalLocations": 725,
+    "activeLocationsAdded": 1,
+    "inactiveLocationsAdded": 5,
     "countsByState": {
       "WA": 255,
-      "OR": 464
+      "OR": 470
     },
-    "screenedCount": 39
+    "screenedCount": 62
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
@@ -25104,5 +25329,21 @@
       "OR": 454
     },
     "screenedCount": 66
+  },
+  "previousExpansionYamhillMolallaUpperClackamas20261229": {
+    "checkedAt": "2026-12-29",
+    "baselineCommit": "6553e39",
+    "report": "docs/research/2026-12-29-yamhill-molalla-upper-clackamas-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-yamhill-molalla-upper-clackamas.json",
+    "baselineLocations": 709,
+    "addedLocations": 10,
+    "totalLocations": 719,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 10,
+    "countsByState": {
+      "WA": 255,
+      "OR": 464
+    },
+    "screenedCount": 39
   }
 }

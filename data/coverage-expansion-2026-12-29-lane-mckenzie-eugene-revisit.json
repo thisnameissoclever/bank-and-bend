@@ -1,0 +1,799 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceRetrievalWindow": "2026-12-29",
+  "baselineCommit": "4ac9a44",
+  "baselineLocations": 719,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "alton-baker-midpoint-pond-bank",
+    "alton-baker-canal-eastgate-woodlands-bank",
+    "willamette-downtown-riverfront-park-bank",
+    "willamette-valley-river-greenway-bank",
+    "mckenzie-deadmonds-ferry-landing-bank",
+    "long-tom-monroe-city-park-bank"
+  ],
+  "newLocations": 6,
+  "totalLocations": 725,
+  "newActiveLocations": 1,
+  "newInactiveLocations": 5,
+  "newSupportedAccesses": 1,
+  "newUnresolvedAccesses": 5,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 255,
+    "OR": 470
+  },
+  "scope": "Revisit of all 37 Eugene and Springfield unresolved leads, all 4 Harrisburg and Willamette corridor unresolved leads, and all 8 Oregon south coverage deferred and unresolved leads inside existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and the 150-minute non-live Open Source Routing Machine road screen, plus statewide agency sweeps across Lane County, McKenzie River, Dexter, Lookout Point, and Fall Creek Reservoirs.",
+  "routeMethod": "Non-live Open Source Routing Machine route API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking pin or candidate coordinate.",
+  "borderCheck": [
+    {
+      "name": "alton-baker-midpoint-pond",
+      "lat": 44.05482,
+      "lng": -123.06615,
+      "mins": 147.5,
+      "mi": 119.2
+    },
+    {
+      "name": "alton-baker-eastgate-woodlands",
+      "lat": 44.0493,
+      "lng": -123.0492,
+      "mins": 146.6,
+      "mi": 119.8
+    },
+    {
+      "name": "downtown-riverfront-park",
+      "lat": 44.0544,
+      "lng": -123.0846,
+      "mins": 146.7,
+      "mi": 118.5
+    },
+    {
+      "name": "valley-river-launch",
+      "lat": 44.06628,
+      "lng": -123.10758,
+      "mins": 148.4,
+      "mi": 119.5
+    },
+    {
+      "name": "deadmonds-ferry-landing",
+      "lat": 44.09062,
+      "lng": -123.02452,
+      "mins": 144.1,
+      "mi": 116.4
+    },
+    {
+      "name": "monroe-city-park-launch",
+      "lat": 44.3155,
+      "lng": -123.29585,
+      "mins": 146.2,
+      "mi": 110.1
+    },
+    {
+      "name": "empire-pond",
+      "lat": 44.08551,
+      "lng": -123.15593,
+      "mins": 149.7,
+      "mi": 121.6
+    },
+    {
+      "name": "walnut-grove-park-pond",
+      "lat": 44.0858,
+      "lng": -123.1445,
+      "mins": 150.3,
+      "mi": 120.7
+    },
+    {
+      "name": "maurie-jacobs-park",
+      "lat": 44.06582,
+      "lng": -123.11463,
+      "mins": 151.1,
+      "mi": 121.4
+    },
+    {
+      "name": "dorris-ranch",
+      "lat": 44.02658,
+      "lng": -123.02052,
+      "mins": 151.1,
+      "mi": 120.4
+    }
+  ],
+  "screenedCount": 62,
+  "screenedDispositionCounts": {
+    "unresolved": 11,
+    "excluded": 5,
+    "existing": 5,
+    "added": 6,
+    "outside-range": 35
+  },
+  "screenedCandidates": [
+    {
+      "name": "foothills-park",
+      "lat": 45.42021,
+      "lng": -122.65638,
+      "osrmMinutes": 30,
+      "osrmMiles": 17.1,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Foothills Park"
+    },
+    {
+      "name": "roehr-park",
+      "lat": 45.41583,
+      "lng": -122.65801,
+      "osrmMinutes": 30.1,
+      "osrmMiles": 16.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Roehr Park"
+    },
+    {
+      "name": "snuffin-road-eagle-creek",
+      "lat": 45.349,
+      "lng": -122.393,
+      "osrmMinutes": 56.7,
+      "osrmMiles": 34.5,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Snuffin Road / Eagle Creek take-out"
+    },
+    {
+      "name": "glen-avon-bridge",
+      "lat": 45.0775,
+      "lng": -122.48502,
+      "osrmMinutes": 80.1,
+      "osrmMiles": 49.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Glen Avon Bridge"
+    },
+    {
+      "name": "turner-bridge-molalla",
+      "lat": 44.97762,
+      "lng": -122.48233,
+      "osrmMinutes": 97.9,
+      "osrmMiles": 58,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "molalla-turner-bridge-blm-bank"
+    },
+    {
+      "name": "butte-creek-rm-27",
+      "lat": 44.918,
+      "lng": -122.5,
+      "osrmMinutes": 104.8,
+      "osrmMiles": 61,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Butte Creek Access RM 27"
+    },
+    {
+      "name": "butte-creek-falls-upper",
+      "lat": 44.9188,
+      "lng": -122.5177,
+      "osrmMinutes": 118,
+      "osrmMiles": 62.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Butte Creek Falls upper access"
+    },
+    {
+      "name": "harrisburg-99e-west-bank",
+      "lat": 44.2695,
+      "lng": -123.1765,
+      "osrmMinutes": 136,
+      "osrmMiles": 106.1,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "West bank of Willamette River at Hwy 99E bridge (Harrisburg)"
+    },
+    {
+      "name": "eagle-park-lower-ponds",
+      "lat": 44.2535,
+      "lng": -123.1715,
+      "osrmMinutes": 140.5,
+      "osrmMiles": 107.2,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Eagle Park lower ponds (former gravel-mine ponds)"
+    },
+    {
+      "name": "snag-boat-bend-unit",
+      "lat": 44.4316,
+      "lng": -123.2266,
+      "osrmMinutes": 142.2,
+      "osrmMiles": 103.3,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Snag Boat Bend Unit (William L. Finley National Wildlife Refuge)"
+    },
+    {
+      "name": "butte-creek-rm-34",
+      "lat": 44.9122,
+      "lng": -122.453,
+      "osrmMinutes": 143.9,
+      "osrmMiles": 62.1,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Butte Creek Access RM 34"
+    },
+    {
+      "name": "deadmonds-ferry-landing",
+      "lat": 44.09062,
+      "lng": -123.02452,
+      "osrmMinutes": 144.1,
+      "osrmMiles": 116.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "mckenzie-deadmonds-ferry-landing-bank"
+    },
+    {
+      "name": "ayers-pond-eugene",
+      "lat": 44.0938,
+      "lng": -123.095,
+      "osrmMinutes": 144.6,
+      "osrmMiles": 117.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Ayers Pond"
+    },
+    {
+      "name": "sorrel-pond",
+      "lat": 44.0639,
+      "lng": -123.0715,
+      "osrmMinutes": 145.1,
+      "osrmMiles": 118,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Sorrel Pond"
+    },
+    {
+      "name": "browns-landing",
+      "lat": 44.19817,
+      "lng": -123.16422,
+      "osrmMinutes": 146.1,
+      "osrmMiles": 111.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "willamette-browns-landing-bank"
+    },
+    {
+      "name": "high-pass-road-launch",
+      "lat": 44.21531,
+      "lng": -123.26889,
+      "osrmMinutes": 146.2,
+      "osrmMiles": 113.2,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "High Pass Road Launch"
+    },
+    {
+      "name": "monroe-city-park-launch",
+      "lat": 44.3155,
+      "lng": -123.29585,
+      "osrmMinutes": 146.2,
+      "osrmMiles": 110.1,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "long-tom-monroe-city-park-bank"
+    },
+    {
+      "name": "christensens-landing",
+      "lat": 44.18825,
+      "lng": -123.1439,
+      "osrmMinutes": 146.5,
+      "osrmMiles": 112.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "willamette-christensens-landing-bank"
+    },
+    {
+      "name": "alton-baker-eastgate-woodlands",
+      "lat": 44.0493,
+      "lng": -123.0492,
+      "osrmMinutes": 146.6,
+      "osrmMiles": 119.8,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "alton-baker-canal-eastgate-woodlands-bank"
+    },
+    {
+      "name": "ruth-bascom-path",
+      "lat": 44.0562,
+      "lng": -123.0906,
+      "osrmMinutes": 146.6,
+      "osrmMiles": 118.6,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Ruth Bascom Riverbank Path System"
+    },
+    {
+      "name": "downtown-riverfront-park",
+      "lat": 44.0544,
+      "lng": -123.0846,
+      "osrmMinutes": 146.7,
+      "osrmMiles": 118.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "willamette-downtown-riverfront-park-bank"
+    },
+    {
+      "name": "franklin-park-eugene",
+      "lat": 44.04519,
+      "lng": -123.05724,
+      "osrmMinutes": 146.8,
+      "osrmMiles": 119.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Franklin Park"
+    },
+    {
+      "name": "alton-baker-midpoint-pond",
+      "lat": 44.05482,
+      "lng": -123.06615,
+      "osrmMinutes": 147.5,
+      "osrmMiles": 119.2,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "alton-baker-midpoint-pond-bank"
+    },
+    {
+      "name": "willamalane-canoe-launch",
+      "lat": 44.05592,
+      "lng": -123.06896,
+      "osrmMinutes": 147.6,
+      "osrmMiles": 119.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "alton-baker-midpoint-pond-bank"
+    },
+    {
+      "name": "alton-baker-east-autzen",
+      "lat": 44.0575,
+      "lng": -123.0669,
+      "osrmMinutes": 148.2,
+      "osrmMiles": 119.3,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "alton-baker-midpoint-pond-bank"
+    },
+    {
+      "name": "valley-river-launch",
+      "lat": 44.06628,
+      "lng": -123.10758,
+      "osrmMinutes": 148.4,
+      "osrmMiles": 119.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "willamette-valley-river-greenway-bank"
+    },
+    {
+      "name": "empire-pond",
+      "lat": 44.08551,
+      "lng": -123.15593,
+      "osrmMinutes": 149.7,
+      "osrmMiles": 121.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Empire Pond"
+    },
+    {
+      "name": "walnut-grove-park-pond",
+      "lat": 44.0858,
+      "lng": -123.1445,
+      "osrmMinutes": 150.3,
+      "osrmMiles": 120.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Walnut Grove Park pond"
+    },
+    {
+      "name": "dorris-ranch",
+      "lat": 44.02658,
+      "lng": -123.02052,
+      "osrmMinutes": 151.1,
+      "osrmMiles": 120.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Dorris Ranch"
+    },
+    {
+      "name": "maurie-jacobs-park",
+      "lat": 44.06582,
+      "lng": -123.11463,
+      "osrmMinutes": 151.1,
+      "osrmMiles": 121.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Maurie Jacobs Park"
+    },
+    {
+      "name": "coast-middle-fork-confluence",
+      "lat": 44.0233,
+      "lng": -123.0225,
+      "osrmMinutes": 151.2,
+      "osrmMiles": 120.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Coast Fork and Middle Fork confluence"
+    },
+    {
+      "name": "golden-gardens-park-ponds",
+      "lat": 44.0914,
+      "lng": -123.1782,
+      "osrmMinutes": 152.1,
+      "osrmMiles": 122.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Golden Gardens Park ponds"
+    },
+    {
+      "name": "dilley-landing",
+      "lat": 43.98089,
+      "lng": -122.96668,
+      "osrmMinutes": 153.2,
+      "osrmMiles": 124.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Dilley Landing"
+    },
+    {
+      "name": "vickery-park",
+      "lat": 44.06651,
+      "lng": -122.89426,
+      "osrmMinutes": 156.7,
+      "osrmMiles": 125.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Vickery Park"
+    },
+    {
+      "name": "fern-ridge-dam-face",
+      "lat": 44.1205,
+      "lng": -123.298,
+      "osrmMinutes": 158.2,
+      "osrmMiles": 122,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Fern Ridge dam face"
+    },
+    {
+      "name": "kirk-pond-west-kirk",
+      "lat": 44.12088,
+      "lng": -123.29995,
+      "osrmMinutes": 158.3,
+      "osrmMiles": 121.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Kirk Pond / West Kirk Park"
+    },
+    {
+      "name": "below-the-dam-long-tom",
+      "lat": 44.123,
+      "lng": -123.3,
+      "osrmMinutes": 159.2,
+      "osrmMiles": 122.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Below the Dam Access, Long Tom River"
+    },
+    {
+      "name": "shore-lane-park",
+      "lat": 44.09982,
+      "lng": -123.27215,
+      "osrmMinutes": 159.3,
+      "osrmMiles": 127.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Shore Lane Park"
+    },
+    {
+      "name": "richardson-park",
+      "lat": 44.12187,
+      "lng": -123.31413,
+      "osrmMinutes": 161,
+      "osrmMiles": 122,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Richardson Park"
+    },
+    {
+      "name": "fern-ridge-long-tom-trail",
+      "lat": 44.085,
+      "lng": -123.249,
+      "osrmMinutes": 162.5,
+      "osrmMiles": 126.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Fern Ridge Wildlife Area canoe access / Long Tom River Nature Trail"
+    },
+    {
+      "name": "walterville-landing",
+      "lat": 44.07686,
+      "lng": -122.76486,
+      "osrmMinutes": 164.9,
+      "osrmMiles": 131.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Walterville landing"
+    },
+    {
+      "name": "emmerich-landing-slide",
+      "lat": 44.07059,
+      "lng": -122.77178,
+      "osrmMinutes": 165.9,
+      "osrmMiles": 131.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Emmerich Landing Slide"
+    },
+    {
+      "name": "taylor-landing",
+      "lat": 44.07607,
+      "lng": -122.74293,
+      "osrmMinutes": 167,
+      "osrmMiles": 133.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Taylor Landing"
+    },
+    {
+      "name": "dexter-causeway-picnic",
+      "lat": 43.90953,
+      "lng": -122.77934,
+      "osrmMinutes": 168.1,
+      "osrmMiles": 135,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Dexter causeway picnic bank"
+    },
+    {
+      "name": "jeans-park",
+      "lat": 44.07485,
+      "lng": -123.30572,
+      "osrmMinutes": 169.8,
+      "osrmMiles": 133.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Jeans Park"
+    },
+    {
+      "name": "dexter-hand-launch-south-shore",
+      "lat": 43.92362,
+      "lng": -122.80803,
+      "osrmMinutes": 170.8,
+      "osrmMiles": 133.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Dexter hand launch / South Shore Park"
+    },
+    {
+      "name": "dexter-orchard-park",
+      "lat": 43.91472,
+      "lng": -122.77154,
+      "osrmMinutes": 170.9,
+      "osrmMiles": 136.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Dexter Lake Orchard Park"
+    },
+    {
+      "name": "leaburg-landing",
+      "lat": 44.10446,
+      "lng": -122.6809,
+      "osrmMinutes": 171.4,
+      "osrmMiles": 136.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Leaburg Landing"
+    },
+    {
+      "name": "middle-fork-launch-below-dexter",
+      "lat": 43.92535,
+      "lng": -122.81143,
+      "osrmMinutes": 173.7,
+      "osrmMiles": 137.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Middle Fork boat launch below Dexter Dam"
+    },
+    {
+      "name": "tufti-park",
+      "lat": 43.94528,
+      "lng": -122.76383,
+      "osrmMinutes": 174.4,
+      "osrmMiles": 138.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Tufti Park"
+    },
+    {
+      "name": "fall-creek-free-meadow",
+      "lat": 43.9565,
+      "lng": -122.7395,
+      "osrmMinutes": 177.5,
+      "osrmMiles": 140.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Fall Creek Free Meadow"
+    },
+    {
+      "name": "lloyd-knox-park",
+      "lat": 44.1386,
+      "lng": -122.61131,
+      "osrmMinutes": 178.2,
+      "osrmMiles": 140.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lloyd Knox Park"
+    },
+    {
+      "name": "fall-creek-lakeside-1",
+      "lat": 43.957,
+      "lng": -122.722,
+      "osrmMinutes": 178.8,
+      "osrmMiles": 141.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Fall Creek Lakeside 1"
+    },
+    {
+      "name": "triangle-lake-landing",
+      "lat": 44.17392,
+      "lng": -123.58096,
+      "osrmMinutes": 178.8,
+      "osrmMiles": 136.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Triangle Lake Landing"
+    },
+    {
+      "name": "fall-creek-lakeside-2",
+      "lat": 43.959,
+      "lng": -122.707,
+      "osrmMinutes": 179.9,
+      "osrmMiles": 142.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Fall Creek Lakeside 2"
+    },
+    {
+      "name": "goodpasture-boat-ramp",
+      "lat": 44.14499,
+      "lng": -122.58991,
+      "osrmMinutes": 180.3,
+      "osrmMiles": 142.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Goodpasture Boat Ramp"
+    },
+    {
+      "name": "fall-creek-fishermans-point",
+      "lat": 43.963,
+      "lng": -122.695,
+      "osrmMinutes": 180.8,
+      "osrmMiles": 142.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Fall Creek Fisherman's Point"
+    },
+    {
+      "name": "landax-park",
+      "lat": 43.89635,
+      "lng": -122.70073,
+      "osrmMinutes": 181.8,
+      "osrmMiles": 140.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Landax Park"
+    },
+    {
+      "name": "hult-reservoir",
+      "lat": 44.24118,
+      "lng": -123.49525,
+      "osrmMinutes": 185.6,
+      "osrmMiles": 136.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Hult Reservoir"
+    },
+    {
+      "name": "signal-point-boat-ramp",
+      "lat": 43.8838,
+      "lng": -122.68859,
+      "osrmMinutes": 185.8,
+      "osrmMiles": 142.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Signal Point Boat Ramp"
+    },
+    {
+      "name": "cascara-campground",
+      "lat": 43.97076,
+      "lng": -122.66855,
+      "osrmMinutes": 186.1,
+      "osrmMiles": 145.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Cascara Campground"
+    },
+    {
+      "name": "saddle-dam-boat-ramp",
+      "lat": 44.17542,
+      "lng": -122.28183,
+      "osrmMinutes": 207.1,
+      "osrmMiles": 161.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Saddle Dam Boat Ramp"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Canoe Launch (OBJECTID 1512, Alton Baker Canoe Canal, Lane County)",
+      "northSide": "Covered by alton-baker-midpoint-pond-bank via the Leo Harris Parkway City of Eugene park lot south of Autzen Stadium lots.",
+      "southSide": "Same canal system connects west to or-alton-baker-canal-day-island-bank and east to alton-baker-canal-eastgate-woodlands-bank."
+    },
+    {
+      "launch": "Valley River (OBJECTID 775, Willamette River, Eugene)",
+      "northSide": "Private Valley River Center shopping-center parking lots sit outside City of Eugene parcel 1703302001004; legal public parking stays unconfirmed.",
+      "southSide": "September 19, 2025 imagery shows one small bare-dirt launch cove inside a wooded greenway strip; casting room clear of the cove needs on-site confirmation."
+    },
+    {
+      "launch": "Deadmonds Ferry Landing (OBJECTID 215, McKenzie River, Lane County)",
+      "northSide": "Lane County overview map PDF shows a 0.1-acre right-of-way with gravel parking for one car and trailer; tree canopy hides non-trailer parking boundaries.",
+      "southSide": "Private residences border both sides of the narrow county boat skid; dry public casting footing clear of the skid needs on-site confirmation."
+    },
+    {
+      "launch": "Monroe City Park Launch (OBJECTID 655, Long Tom River, Benton County)",
+      "northSide": "Oregon State Marine Board lists no public parking and disables public display; City of Monroe website lacks a park parking map.",
+      "southSide": "Wooded east bank beside the concrete low-head Monroe drop structure requires on-site safety and footing confirmation."
+    },
+    {
+      "launch": "High Pass Road Launch (OBJECTID 656, Long Tom River, Lane County)",
+      "northSide": "Oregon State Marine Board marks public display disabled and no parking at a narrow rural highway bridge crossing.",
+      "southSide": "Flanked by private agricultural parcels; duplicate of excluded Harrisburg corridor entry."
+    },
+    {
+      "launch": "Roehr Park and Foothills Park docks (Willamette River, Lake Oswego)",
+      "northSide": "City of Lake Oswego Park Rules Section V.1.a expressly bar fishing from both docks, and City Code bars fishing from pathways and boardwalks.",
+      "southSide": "Lake Oswego Park Rules Section III.8 bar bank fishing only where signs are posted; both parks stay unresolved pending on-site confirmation of whether any unsigned ground-level casting edge exists off the docks and pathways."
+    }
+  ],
+  "limitations": [
+    "City of Eugene CivicPlus pages block direct automated requests behind a security screen; Alton Baker Park, Downtown Riverfront Park, Park Rules, Maurie Jacobs Park, Golden Gardens Park, Walnut Grove Park, Sorrel Pond, Empire Pond, and Franklin Park, plus City of Lake Oswego Park Rules, Roehr Park, and Foothills Park, were verified in a hidden background incognito browser session.",
+    "U.S. Army Corps of Engineers usace_recreation_areas polygon records populate project and site names in RECPROJECTSITEAREANAME with null FEATURENAME attributes; all 37 Lane-corridor polygons were checked.",
+    "Twenty-six legacy Eugene and Springfield unresolved rows sit past the 150-minute non-live Open Source Routing Machine road screen from Vancouver, Washington city center and were reclassified outside-range without altering the 719 baseline catalog records.",
+    "Willamalane Park and Recreation District lists Harvest Landing temporarily closed while Lane County lists Rodakowski Landing open year-round; baseline record or-rodakowski-landing-mckenzie-bank stays unmodified.",
+    "Parking pin screening for alton-baker-midpoint-pond-bank uses the Leo Harris Parkway City of Eugene lot (44.05482, -123.06615, 147.5 minutes, 119.2 miles, snap 43 meters). The south pond fishing pin (44.05141, -123.06355) alone routes via a 340-meter snap (148.0 minutes, 118.1 miles).",
+    "City of Monroe publishes no online park rules or parking map; safe footing near the low-head drop structure needs field confirmation."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Oregon State Marine Board Boating Access Sites layer (Boating_Access_Sites_OA, 158 regional rows at or north of 43.8 degrees north; 122 more than 0.25 miles from existing catalog records screened by Open Source Routing Machine)",
+      "Oregon Parks and Recreation Department Oregon Parklands layer (115 water-access park polygons across Lane, southern Linn, and southern Benton counties, plus targeted name queries for all unresolved parks)",
+      "U.S. Army Corps of Engineers recreation areas layer (37 Willamette Valley project polygons screened across Fern Ridge, Dexter, Fall Creek, Lookout Point, Cougar, and Blue River)",
+      "Oregon Department of Fish and Wildlife Disabled Angler Access Points layer (7 regional rows including Alton Baker Pond and Canoe Canal OBJECTID 3), 65 Places to Go Fishing in Lane County, Easy Angling in the Willamette Zone, Warmwater Fishing in the South Willamette Area, Willamette Zone regulations, regulation updates, and 2026 and 2027 trout stocking schedules",
+      "Oregon Health Authority live cyanobacteria advisories layer (64 statewide records reviewed December 29, 2026) and fish consumption advisories",
+      "U.S. Geological Survey Nonindigenous Aquatic Species records for Lane County (confirming established white crappie in the Long Tom River and Ayers Pond)"
+    ],
+    "pass2OperatorAndLocalInventories": [
+      "City of Eugene park pages and Park Rules read via hidden background browser session, plus City of Eugene Public Owned Properties layer (PWE/Land/MapServer/17)",
+      "Willamalane Park and Recreation District West D Street Greenway, Harvest Landing, and Ordinance 100 Park and Facility Rules (updated July 8, 2026)",
+      "Lane County Parks fishing directory, Park Rules and Fees, Rodakowski Landing, and DeadmondsFerry.pdf overview map",
+      "Benton County TaxlotOwners layer for Monroe City Park (parcels 145330000200 and 145330000100), Oregon Department of Forestry Santiam State Forest recovery status, Bureau of Land Management Oregon ownership for Glen Avon Bridge and Butte Creek, U.S. Fish and Wildlife Service Finley National Wildlife Refuge fishing page, and City of Lake Oswego Park Rules, Roehr Park, and Foothills Park pages read via hidden background browser session",
+      "Centered Esri World Imagery exports (Vantor Vivid Advanced, Vantor Vivid, and Nearmap Metro) with capture-date metadata for all added locations and reference sites"
+    ],
+    "reconciliationSummary": "Cross-checking Pass 1 agency and Geographic Information System inventories against Pass 2 municipal, county, federal, advisory, imagery, and non-live Open Source Routing Machine checks reconciled 62 screened candidates (27 inside 150 minutes and 35 outside), updated 49 existing audit rows in place without dropping prior source URLs, appended 13 new audit rows (1,789 to 1,802), and added 6 Oregon listings (1 active supported and 5 inactive unresolved)."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1802,
+    "added": 625,
+    "existing": 176,
+    "excluded": 449,
+    "deferred": 142,
+    "outside-range": 294,
+    "unresolved": 78,
+    "duplicate": 38
+  }
+}
