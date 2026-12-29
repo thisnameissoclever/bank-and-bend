@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-12-29",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, and December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, and December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,13 +43,13 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 594,
+    "added": 607,
     "existing": 169,
-    "excluded": 419,
+    "excluded": 429,
     "deferred": 152,
-    "outside-range": 206,
-    "unresolved": 105,
-    "duplicate": 27
+    "outside-range": 217,
+    "unresolved": 107,
+    "duplicate": 28
   },
   "candidates": [
     {
@@ -13427,14 +13427,16 @@
     },
     {
       "name": "Piety Island Boat In Site",
-      "region": "Marion · 10-mile expansion band",
+      "region": "Detroit · Marion County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Boat-in-only island on Detroit Lake with no lawful year-round land route.",
+      "reason": "Reconfirmed excluded as boat-in only beyond the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon State Marine Board OBJECTID 118 maps a U.S. Forest Service island site on Detroit Lake reachable only by watercraft.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Mongold Low-Water Ramp",
@@ -13526,14 +13528,17 @@
     },
     {
       "name": "Cove Creek Campground",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Detroit · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 275 and U.S. Forest Service recareaid 4216 also note seasonal closure.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Detroit Lake State Park - F Dock",
@@ -13574,25 +13579,29 @@
     },
     {
       "name": "Thistle Creek Upper Ramp",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Foster · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 290 also notes ramp closure.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Whitcomb Creek County Park",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Foster · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 291 also notes ramp closure.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Dory Launch",
@@ -13730,27 +13739,29 @@
     },
     {
       "name": "South Santiam River Confluence Access",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Cascadia · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 451 lists no owner or manager.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Edgewater County Marina",
-      "region": "Foster · Linn County",
+      "region": "Sweet Home · Linn County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Private-slip marina on Foster Lake with no confirmed public bank-fishing area separate from existing Foster Reservoir park listings.",
+      "reason": "Reconfirmed excluded inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): leased marina facility on Foster Lake (Oregon State Marine Board OBJECTID 488) with no public shore-fishing designation; active supported Foster Reservoir access is tracked at foster-reservoir-sunnyside-bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
       ],
-      "auditRegion": "or-expansion-corvallis-albany-2026-12-28",
-      "checkedAt": "2026-12-28",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -13804,14 +13815,16 @@
     },
     {
       "name": "Upper Whitcomb Creek Park",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Foster · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 540.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Sunnyside Marina",
@@ -13849,15 +13862,17 @@
     },
     {
       "name": "River Bend County Park",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Sweet Home · Linn County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Excluded: South Fork Santiam River above Foster Dam has no legal retention season for any accepted Bank & Bend species under ODFW Willamette Zone rules.",
+      "reason": "Reconfirmed excluded inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon State Marine Board OBJECTID 720 sits on the South Fork Santiam River upstream of Foster Dam, where Willamette Zone rules list no keeper salmon, steelhead, or trout exception (trout are catch-and-release only May 22 through October 31 with artificial flies and lures).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Thistle Creek Lower Ramp",
@@ -14026,14 +14041,17 @@
     },
     {
       "name": "Southshore Day Use Area",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Detroit · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 1302 and U.S. Forest Service recareaid 4227 also note seasonal closure.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "D River Paddle Access",
@@ -14155,15 +14173,15 @@
     },
     {
       "name": "Below Green Peter Dam",
-      "region": "Sweet Home · Linn County",
+      "region": "Foster · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "158.1 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 1422 lists no owner or manager.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-corvallis-albany-2026-12-28",
-      "checkedAt": "2026-12-28",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -14180,36 +14198,43 @@
     },
     {
       "name": "NF 2231 Bridge",
-      "region": "Marion · 10-mile expansion band",
+      "region": "Detroit · Marion County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen on the Breitenbush River in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 1428 lists no owner or manager.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Boulder Creek Access",
-      "region": "Marion · 10-mile expansion band",
+      "region": "Detroit · Marion County",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Unresolved: rounded coordinate sits on timbered hillside without verified road access or public bank position; upper North Santiam general area is represented at McCoy Creek Rd Bridge.",
+      "reason": "Reconfirmed unresolved inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon State Marine Board OBJECTID 1430 lists no owner or manager on Boulder Creek (Santiam River tributary), and lawful public parking, right of entry, and walkable bank footing still need confirmation.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Quartzville Creek at NF 11 bridge",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Sweet Home · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 1438 lists no owner or manager.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Canal Creek Access",
@@ -14346,25 +14371,29 @@
     },
     {
       "name": "Detroit Lake Marina",
-      "region": "Marion · 10-mile expansion band",
+      "region": "Detroit · Marion County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Excluded: private boat moorage and rental marina with customer-only docks.",
+      "reason": "Reconfirmed excluded inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): private commercial marina (Oregon State Marine Board OBJECTID 1679, closed for the season) with no verified public bank-fishing access; active supported Detroit Lake access is tracked at detroit-lake-state-park-dock.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Kanes Marina",
-      "region": "Marion · 10-mile expansion band",
+      "region": "Detroit · Marion County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Excluded: private boat moorage and rental marina with customer-only docks.",
+      "reason": "Reconfirmed excluded inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): private commercial marina and launch (Oregon State Marine Board OBJECTID 1680, closed for the season) with no verified public bank-fishing access; active supported Detroit Lake access is tracked at detroit-lake-state-park-dock.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Detroit Lake (Breitenbush Arm) Floating Restroom",
@@ -19992,26 +20021,26 @@
       "region": "Cascadia · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "155.3 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json).",
       "sourceUrls": [
         "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "state": "OR",
-      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29"
     },
     {
       "name": "Billings Park (Green Peter Lake)",
-      "region": "Sweet Home · Linn County",
+      "region": "Foster · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "156.7 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json); Oregon State Marine Board OBJECTID 142.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "state": "OR",
-      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29"
     },
     {
       "name": "Marys River at Harris Road Bridge",
@@ -20058,13 +20087,13 @@
       "region": "Sweet Home · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "179.5 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "reason": "Reconfirmed outside-range beyond the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json).",
       "sourceUrls": [
         "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "state": "OR",
-      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29"
     },
     {
       "name": "Wapato Lake · Pavilion fishing dock",
@@ -22053,6 +22082,554 @@
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
       "reason": "Outside the 150-minute road screen in Lincoln County (see data/coverage-expansion-2026-12-29-lincoln-central-coast.json)."
+    },
+    {
+      "name": "Little North Santiam River · Canyon Creek Recreation Site bank",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "little-north-santiam-canyon-creek-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/elkhorn-valley-recreation-site",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.481800,44.799300,-122.476800,44.802900&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as active supported listing little-north-santiam-canyon-creek-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). Bureau of Land Management confirms day-use fishing (artificial flies and lures year-round for all species), and July 2025 aerial imagery verifies parking and the broad dry inside-bend gravel bar."
+    },
+    {
+      "name": "Little North Santiam River · Elkhorn Valley Recreation Site bank",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "little-north-santiam-elkhorn-valley-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/elkhorn-valley-recreation-site",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.456940,44.797270,-122.451940,44.800870&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing little-north-santiam-elkhorn-valley-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). First day-use loop is verified open while camping stays closed (artificial flies and lures year-round); rocky ledge footing and closure boundaries need on-site confirmation."
+    },
+    {
+      "name": "Little North Santiam River · North Fork Park bank",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "little-north-santiam-north-fork-park-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/NorthFork",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.568740,44.795650,-122.563740,44.799250&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing little-north-santiam-north-fork-park-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). Marion County Parks Hub page confirms April 1 through October 31 day use (closed November 1 through March 31) with fishing on its feature graphic, and Marion County Parks Public Access OBJECTID 7 maps the 15-acre park boundary; May 2024 imagery verifies the paved river-bend lot while winter closure and dry west gravel-bar footing await spring reopening confirmation."
+    },
+    {
+      "name": "Little North Santiam River · Bear Creek Park bank",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "little-north-santiam-bear-creek-park-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/BearCreek",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.471990,44.798840,-122.466990,44.802440&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing little-north-santiam-bear-creek-park-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). Marion County Parks Hub page confirms April 1 through October 31 day use (closed November 1 through March 31) with no camping currently available, and Marion County Parks Public Access OBJECTID 2 and Oregon Parklands OBJECTID 4579 map the park boundary; July 2025 imagery verifies the paved day-use parking bay while winter closure and brush-covered trails to the gravel bars keep the fishing pin withheld."
+    },
+    {
+      "name": "Little North Santiam River · Salmon Falls Park bank",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "little-north-santiam-salmon-falls-park-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/Salmon-Falls",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.371200,44.830840,-122.366200,44.834440&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing little-north-santiam-salmon-falls-park-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). Marion County Parks Hub page confirms April through October day use (closed November through March), Marion County Parks Public Access OBJECTID 12 and Oregon Parklands OBJECTID 4592 map the park boundary, and Oregon State Marine Board OBJECTID 1417 maps a hand-carry boat launch; September 2023 imagery predates recent updates and pool footing needs confirmation."
+    },
+    {
+      "name": "North Santiam River · Hammond Park bank",
+      "region": "Mill City · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "north-santiam-hammond-park-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.480350,44.753870,-122.475350,44.757470&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing north-santiam-hammond-park-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json) on the north bank opposite active supported listing north-santiam-kimmel-park-bank. Legal parking, dry bank footing, and posted closure markers need on-site confirmation."
+    },
+    {
+      "name": "North Santiam River · Minto County Park bank",
+      "region": "Gates · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "north-santiam-minto-county-park-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/Minto",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.398890,44.752850,-122.393890,44.756450&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing north-santiam-minto-county-park-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). Marion County Parks Hub page and Marion County Parks Public Access OBJECTID 8 confirm year-round day use with parking, fishing, and dogs allowed downstream (west) of inactive unresolved listing north-santiam-packsaddle-park-bank, inside the open Stayton-Scio Bridge to Packsaddle Park reach, and Oregon Parklands OBJECTID 4586 maps the park boundary; gravel turnaround lot verified while branching river trails and dry casting footing need on-site confirmation."
+    },
+    {
+      "name": "North Santiam River · Niagara County Park bank",
+      "region": "Gates · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "north-santiam-niagara-county-park-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/Niagara",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.333400,44.755170,-122.328400,44.758770&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive blocked listing north-santiam-niagara-county-park-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). Marion County Parks Hub page confirms park hours and parking are closed due to wildfire damage, Marion County Parks Public Access OBJECTID 9 records wildfire closure across open days, hours, and season, and Oregon Parklands OBJECTID 4587 maps the park boundary along the Minto Dam to Big Cliff Dam reach (artificial flies and lures year-round)."
+    },
+    {
+      "name": "Big Cliff Reservoir · hand-carry portage bank",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "big-cliff-reservoir-hand-launch-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.nwp.usace.army.mil/Locations/Willamette-Valley/Detroit/",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule?field_waterbody_name_value_1=BIG+CLIFF&field_zone_value=All&field_planned_stocking_date_value=2025-01-01&field_planned_stocking_date_end_value=2027-12-31",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.265380,44.729300,-122.260380,44.732900&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing big-cliff-reservoir-hand-launch-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). Oregon State Marine Board OBJECTID 1322 maps a hand-carry launch with zero trailer ramp lanes and live 2025 through 2027 Big Cliff stocking search returned no rows; public vehicle permission on the lower shoreline gravel pad below Highway 22 and steep bank footing need on-site confirmation."
+    },
+    {
+      "name": "Detroit Lake · Upper Arm Day Use shore",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "detroit-lake-upper-arm-day-use-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/willamette/recreation/upper-arm-day-use-area",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://content.govdelivery.com/accounts/ORHA/bulletins/4348cb0",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=24",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.144920,44.746050,-122.139920,44.749650&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing detroit-lake-upper-arm-day-use-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). U.S. Forest Service confirms closed for 2026 season (opening spring 2027, April through October season); paved double loop verified and 16-event Detroit Reservoir stocking schedule copied from active supported listing detroit-lake-state-park-dock."
+    },
+    {
+      "name": "Detroit Lake · Santiam Flats Campground bank",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "detroit-lake-santiam-flats-campground-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/willamette/recreation/santiam-flats-campground",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://content.govdelivery.com/accounts/ORHA/bulletins/4348cb0",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=24",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.113100,44.708180,-122.108100,44.711780&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing detroit-lake-santiam-flats-campground-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). U.S. Forest Service confirms closed for 2026 season (opening spring 2027, April through September season), and 16-event Detroit Reservoir stocking schedule is copied from active supported listing detroit-lake-state-park-dock."
+    },
+    {
+      "name": "Breitenbush River · Humbug Campground bank",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "breitenbush-river-humbug-campground-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/willamette/recreation/humbug-campground",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.081050,44.770480,-122.076050,44.774080&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing breitenbush-river-humbug-campground-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). U.S. Forest Service confirms closed for 2026 season (opening spring 2027, April through September season) and rainbow trout fishing; conifer canopy conceals parking areas and shoreline."
+    },
+    {
+      "name": "Foster Reservoir · Shea Point bank",
+      "region": "Sweet Home · Linn County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "foster-reservoir-shea-point-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.655950,44.408770,-122.650950,44.412370&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added as inactive unresolved listing foster-reservoir-shea-point-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). U.S. Army Corps of Engineers names Shea Point Viewpoint as Linn County-operated and maps OBJECTID 836 enclosing the verified July 2025 paved lot; 20-event Foster Reservoir stocking schedule copied from sibling listings while winter gate status and drawdown footing need confirmation."
+    },
+    {
+      "name": "7th Street Ramp (Mill City, North Santiam River)",
+      "region": "Mill City · Marion County",
+      "state": "OR",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Established facts: Oregon State Marine Board OBJECTID 1232 maps a City of Mill City trailered boat launch with fees listed as Yes on the north bank opposite active supported listing north-santiam-kimmel-park-bank inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json). Unanswered question: whether lawful public parking and dry bank casting footing exist along the narrow residential street approach without blocking boat launching."
+    },
+    {
+      "name": "Big Cliff - Lower put-in (North Santiam River)",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Established facts: Oregon State Marine Board OBJECTID 1425 maps a hand-carry put-in with no listed owner or manager on the North Santiam River below Big Cliff Dam inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json), noting the closed section extending 400 feet downstream from Big Cliff Dam. Unanswered question: whether lawful roadside parking, public ownership, and safe dry footing exist down the steep gorge bank."
+    },
+    {
+      "name": "North Santiam State Recreation Area (Oregon State Marine Board OBJECTID 1336)",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "duplicate",
+      "matchedSpotId": "north-santiam-county-park-bank",
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "reason": "Duplicate legacy Oregon Parks and Recreation Department entry (Oregon State Marine Board OBJECTID 1336) at the park transferred to Marion County, 22 meters from inactive unresolved listing north-santiam-county-park-bank (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Mill City Falls Park (North Santiam River)",
+      "region": "Mill City · Marion County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon Parklands OBJECTID 14256 lists zero off-street parking and no water access, and Oregon Department of Fish and Wildlife Willamette Zone rules close angling from markers between the foot bridge and 1st Avenue Bridge up to Mill City Falls."
+    },
+    {
+      "name": "Jordan Covered Bridge (Thomas Creek)",
+      "region": "Scio · Linn County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): historic covered-bridge roadside pullout on Thomas Creek with no Willamette Zone keeper exception (stream trout are catch-and-release only) and no documented public fishing easement."
+    },
+    {
+      "name": "Shimanek Covered Bridge (Thomas Creek)",
+      "region": "Scio · Linn County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): historic covered-bridge pullout on Thomas Creek with no Willamette Zone keeper exception and no documented public fishing access."
+    },
+    {
+      "name": "Hannah Covered Bridge (Thomas Creek)",
+      "region": "Scio · Linn County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): historic covered-bridge pullout on Thomas Creek with no Willamette Zone keeper exception and no documented public fishing access."
+    },
+    {
+      "name": "Thomas Creek (River Mile 27)",
+      "region": "Lyons · Linn County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon State Marine Board OBJECTID 1437 lists no owner or manager and Thomas Creek has no Willamette Zone keeper exception (trout are catch-and-release only)."
+    },
+    {
+      "name": "Larwood Wayside Park (Crabtree Creek)",
+      "region": "Scio · Linn County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon State Marine Board OBJECTID 454 lists no owner or manager and Crabtree Creek has no Willamette Zone keeper exception; nearby stocked stillwater is tracked separately at inactive unresolved listing roaring-river-county-park-pond-bank."
+    },
+    {
+      "name": "Concrete Bridge Locked Gate (Crabtree Creek)",
+      "region": "Scio · Linn County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon State Marine Board OBJECTID 455 explicitly notes a locked gate, no listed manager, and Crabtree Creek has no Willamette Zone keeper exception."
+    },
+    {
+      "name": "Sankey Park (Ames Creek, Sweet Home)",
+      "region": "Sweet Home · Linn County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): municipal neighborhood park along Ames Creek with no documented fishing facility and no Willamette Zone keeper exception."
+    },
+    {
+      "name": "Sardine Creek put-in (Sardine Creek)",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon State Marine Board OBJECTID 1427 maps an Oregon Department of Forestry whitewater put-in on Sardine Creek with no Willamette Zone keeper exception."
+    },
+    {
+      "name": "Henline Creek Take-out (Henline Creek)",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "reason": "Inside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon State Marine Board OBJECTID 730 lists no owner or manager for a steep technical creek take-out with no Willamette Zone keeper exception."
+    },
+    {
+      "name": "Whispering Falls Campground (Upper North Santiam)",
+      "region": "Idanha · Marion County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Cleator Bend Group Campground (Breitenbush River)",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Breitenbush Campground (Willamette National Forest)",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Riverside Campground (Upper North Santiam)",
+      "region": "Idanha · Linn County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Marion Forks Campground (Upper North Santiam)",
+      "region": "Marion Forks · Linn County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Dunlap Lake (Willamette National Forest)",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "House Rock Campground (Upper South Santiam)",
+      "region": "Cascadia · Linn County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Linn County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Elk Lake Campground (Willamette National Forest)",
+      "region": "Detroit · Marion County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Shady Cove Campground (Little North Santiam)",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Three Pools Day Use Area (Little North Santiam)",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Jawbone Flat and Opal Creek (Little North Santiam)",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
     }
   ],
   "researchReports": [
@@ -22087,7 +22664,8 @@
     "docs/research/2026-12-28-oregon-north-central-coast-coverage-expansion.md",
     "docs/research/2026-12-28-upper-cowlitz-coverage-expansion.md",
     "docs/research/2026-12-28-eastern-columbia-gorge-coverage-expansion.md",
-    "docs/research/2026-12-29-lincoln-central-coast-coverage-expansion.md"
+    "docs/research/2026-12-29-lincoln-central-coast-coverage-expansion.md",
+    "docs/research/2026-12-29-santiam-detroit-foster-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-29",
   "latestAccessFollowup": {
@@ -22135,19 +22713,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-29",
-    "baselineCommit": "a3852ef",
-    "report": "docs/research/2026-12-29-lincoln-central-coast-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-29-lincoln-central-coast.json",
-    "baselineLocations": 692,
-    "addedLocations": 2,
-    "totalLocations": 694,
-    "activeLocationsAdded": 0,
-    "inactiveLocationsAdded": 2,
+    "baselineCommit": "bbfa495",
+    "report": "docs/research/2026-12-29-santiam-detroit-foster-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-santiam-detroit-foster.json",
+    "baselineLocations": 694,
+    "addedLocations": 13,
+    "totalLocations": 707,
+    "activeLocationsAdded": 1,
+    "inactiveLocationsAdded": 12,
     "countsByState": {
       "WA": 253,
-      "OR": 441
+      "OR": 454
     },
-    "screenedCount": 53
+    "screenedCount": 55
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
@@ -23298,5 +23876,6 @@
   "previousExpansionSouthPugetMason20261228": "data/coverage-expansion-2026-12-28-south-puget-mason.json",
   "previousExpansionOregonNorthCoast20261228": "data/coverage-expansion-2026-12-28-oregon-north-central-coast.json",
   "previousExpansionUpperCowlitz20261228": "data/coverage-expansion-2026-12-28-upper-cowlitz.json",
-  "previousExpansionEasternColumbiaGorge20261228": "data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json"
+  "previousExpansionEasternColumbiaGorge20261228": "data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json",
+  "previousExpansionLincolnCentralCoast20261229": "data/coverage-expansion-2026-12-29-lincoln-central-coast.json"
 }
