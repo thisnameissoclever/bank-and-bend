@@ -1,0 +1,689 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceRetrievalWindow": "2026-12-29",
+  "baselineCommit": "a3852ef",
+  "baselineLocations": 692,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "salmon-river-hatchery-bank",
+    "salmon-river-van-duzer-wayside-bank"
+  ],
+  "newLocations": 2,
+  "totalLocations": 694,
+  "newActiveLocations": 0,
+  "newInactiveLocations": 2,
+  "newSupportedAccesses": 0,
+  "newUnresolvedAccesses": 2,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 253,
+    "OR": 441
+  },
+  "scope": "Lincoln County and Oregon Central Coast corridor (Salmon River, Devils Lake, Lincoln City, Siletz Bay and River, Depoe Bay, Yaquina River and Newport, Olalla Reservoir, and Alsea River) plus bordering Tillamook and Benton county boundary checks inside existing 43.8 to 48.0 north, 125.0 to 120.0 west bounds and the 150-minute non-live Open Source Routing Machine road screening limit.",
+  "routeMethod": "Non-live Open Source Routing Machine table API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking lot, boat ramp, trailhead, or candidate facility.",
+  "borderCheck": [
+    {
+      "name": "hostetler-park-d-river",
+      "lat": 44.96742,
+      "lng": -124.01747,
+      "mins": 147.1,
+      "mi": 96.9
+    },
+    {
+      "name": "george-r-vogel-group-camp",
+      "lat": 45.06032,
+      "lng": -123.90082,
+      "mins": 148.2,
+      "mi": 96.5
+    },
+    {
+      "name": "north-fork-alsea-bridge",
+      "lat": 44.4157,
+      "lng": -123.563,
+      "mins": 148.3,
+      "mi": 112.6
+    },
+    {
+      "name": "alsea-river-hatchery",
+      "lat": 44.42064,
+      "lng": -123.5632,
+      "mins": 150.3,
+      "mi": 113.2
+    },
+    {
+      "name": "clemens-park-alsea",
+      "lat": 44.4092,
+      "lng": -123.5677,
+      "mins": 151,
+      "mi": 113.5
+    },
+    {
+      "name": "siletz-bay-park-taft",
+      "lat": 44.92692,
+      "lng": -124.01444,
+      "mins": 154.6,
+      "mi": 100.2
+    }
+  ],
+  "screenedCount": 53,
+  "screenedDispositionCounts": {
+    "added": 2,
+    "excluded": 6,
+    "duplicate": 1,
+    "existing": 1,
+    "unresolved": 1,
+    "outside-range": 42
+  },
+  "screenedCandidates": [
+    {
+      "name": "salmon-river-van-duzer-wayside-bank",
+      "lat": 45.0381,
+      "lng": -123.80865,
+      "osrmMinutes": 123.2,
+      "osrmMiles": 82.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "salmon-river-van-duzer-wayside-bank"
+    },
+    {
+      "name": "salmon-river-hatchery-bank",
+      "lat": 45.01688,
+      "lng": -123.93772,
+      "osrmMinutes": 138.1,
+      "osrmMiles": 91.9,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "salmon-river-hatchery-bank"
+    },
+    {
+      "name": "three-rocks-rd-pixieland",
+      "lat": 45.0309,
+      "lng": -123.9722,
+      "osrmMinutes": 140.1,
+      "osrmMiles": 93,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Three Rocks Road and Pixieland tidal marsh (Salmon River)"
+    },
+    {
+      "name": "blue-heron-landing-devils-lake",
+      "lat": 44.99583,
+      "lng": -123.99656,
+      "osrmMinutes": 141.1,
+      "osrmMiles": 94.4,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Blue Heron Landing (Devils Lake)"
+    },
+    {
+      "name": "spring-lake-open-space",
+      "lat": 44.9983,
+      "lng": -124.0005,
+      "osrmMinutes": 141.4,
+      "osrmMiles": 94.5,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Spring Lake Open Space (Lincoln City)"
+    },
+    {
+      "name": "sand-point-boat-ramp-devils-lake",
+      "lat": 44.98885,
+      "lng": -123.98568,
+      "osrmMinutes": 142.4,
+      "osrmMiles": 94.7,
+      "within150Minutes": true,
+      "disposition": "duplicate",
+      "record": "Sand Point Boat Ramp (NE Loop Drive, Devils Lake)"
+    },
+    {
+      "name": "kirtsis-park-lincoln-city",
+      "lat": 44.9799,
+      "lng": -123.9922,
+      "osrmMinutes": 144.7,
+      "osrmMiles": 95.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Kirtsis Park (Lincoln City)"
+    },
+    {
+      "name": "cascade-head-tnc-lower-trailhead",
+      "lat": 45.0439,
+      "lng": -123.9977,
+      "osrmMinutes": 145.1,
+      "osrmMiles": 94.8,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Cascade Head Nature Conservancy lower trailhead"
+    },
+    {
+      "name": "hostetler-park-d-river",
+      "lat": 44.96742,
+      "lng": -124.01747,
+      "osrmMinutes": 147.1,
+      "osrmMiles": 96.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "Hostetler Park (D River, Lincoln City)"
+    },
+    {
+      "name": "george-r-vogel-group-camp",
+      "lat": 45.06032,
+      "lng": -123.90082,
+      "osrmMinutes": 148.2,
+      "osrmMiles": 96.5,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "George R. Vogel Group Camp (Siuslaw National Forest)"
+    },
+    {
+      "name": "north-fork-alsea-bridge",
+      "lat": 44.4157,
+      "lng": -123.563,
+      "osrmMinutes": 148.3,
+      "osrmMiles": 112.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "North Fork Alsea Bridge Put-in (Highway 34 Milepost 43)"
+    },
+    {
+      "name": "alsea-river-hatchery",
+      "lat": 44.42064,
+      "lng": -123.5632,
+      "osrmMinutes": 150.3,
+      "osrmMiles": 113.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Alsea River Fish Hatchery (North Fork Alsea)"
+    },
+    {
+      "name": "clemens-park-alsea",
+      "lat": 44.4092,
+      "lng": -123.5677,
+      "osrmMinutes": 151,
+      "osrmMiles": 113.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Clemens Park (Alsea River)"
+    },
+    {
+      "name": "siletz-bay-park-taft",
+      "lat": 44.92692,
+      "lng": -124.01444,
+      "osrmMinutes": 154.6,
+      "osrmMiles": 100.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Siletz Bay Park and Taft Waterfront"
+    },
+    {
+      "name": "mill-creek-boat-landing-alsea",
+      "lat": 44.38486,
+      "lng": -123.62832,
+      "osrmMinutes": 155.7,
+      "osrmMiles": 117.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Mill Creek Boat Landing (Alsea River)"
+    },
+    {
+      "name": "josephine-young-memorial-park",
+      "lat": 44.91694,
+      "lng": -124.01898,
+      "osrmMinutes": 156.7,
+      "osrmMiles": 101,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Josephine Young Memorial Park (Taft)"
+    },
+    {
+      "name": "siletz-moorage",
+      "lat": 44.90027,
+      "lng": -124.00688,
+      "osrmMinutes": 158.3,
+      "osrmMiles": 102.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Siletz Moorage"
+    },
+    {
+      "name": "alder-island-access",
+      "lat": 44.89539,
+      "lng": -124.00838,
+      "osrmMinutes": 158.9,
+      "osrmMiles": 102.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Alder Island Access"
+    },
+    {
+      "name": "campbell-park-alsea",
+      "lat": 44.36581,
+      "lng": -123.68944,
+      "osrmMinutes": 160.8,
+      "osrmMiles": 121,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Campbell Park (Alsea River)"
+    },
+    {
+      "name": "siletz-bay-south-shoreline-group",
+      "lat": 44.88263,
+      "lng": -124.03634,
+      "osrmMinutes": 161.5,
+      "osrmMiles": 104.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Siletz Bay / Lincoln City south shoreline accesses"
+    },
+    {
+      "name": "coyote-rock-rv-marina",
+      "lat": 44.88142,
+      "lng": -123.97785,
+      "osrmMinutes": 161.7,
+      "osrmMiles": 104.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Coyote Rock RV Park and Marina"
+    },
+    {
+      "name": "eddyville-bridge-yaquina",
+      "lat": 44.6348,
+      "lng": -123.77632,
+      "osrmMinutes": 163.1,
+      "osrmMiles": 123.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Eddyville Bridge (Yaquina River)"
+    },
+    {
+      "name": "salmonberry-park-alsea",
+      "lat": 44.3428,
+      "lng": -123.68657,
+      "osrmMinutes": 163.7,
+      "osrmMiles": 122.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Salmonberry Park (Alsea River)"
+    },
+    {
+      "name": "fogarty-creek-sra",
+      "lat": 44.8391,
+      "lng": -124.05056,
+      "osrmMinutes": 165,
+      "osrmMiles": 107.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Fogarty Creek State Recreation Area"
+    },
+    {
+      "name": "sportsmans-landing-siletz",
+      "lat": 44.88434,
+      "lng": -123.94208,
+      "osrmMinutes": 165.1,
+      "osrmMiles": 106.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Sportsmans Landing"
+    },
+    {
+      "name": "sunset-landing-rv-siletz",
+      "lat": 44.8848,
+      "lng": -123.93444,
+      "osrmMinutes": 166.1,
+      "osrmMiles": 106.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Sunset Landing RV Park & Campground"
+    },
+    {
+      "name": "boiler-bay-viewpoint",
+      "lat": 44.8312,
+      "lng": -124.0604,
+      "osrmMinutes": 166.2,
+      "osrmMiles": 107.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Boiler Bay State Scenic Viewpoint"
+    },
+    {
+      "name": "chinook-bend-rv-siletz",
+      "lat": 44.88067,
+      "lng": -123.96382,
+      "osrmMinutes": 166.3,
+      "osrmMiles": 105.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Chinook Bend RV and Marina"
+    },
+    {
+      "name": "missouri-bend-slide-alsea",
+      "lat": 44.34616,
+      "lng": -123.72155,
+      "osrmMinutes": 166.5,
+      "osrmMiles": 124.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Missouri Bend Slide (Alsea River)"
+    },
+    {
+      "name": "ichwhit-park-siletz",
+      "lat": 44.87204,
+      "lng": -123.92224,
+      "osrmMinutes": 169,
+      "osrmMiles": 108.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Ichwhit Park"
+    },
+    {
+      "name": "depoe-bay-harbor",
+      "lat": 44.80791,
+      "lng": -124.06017,
+      "osrmMinutes": 171.7,
+      "osrmMiles": 110.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Depoe Bay Harbor"
+    },
+    {
+      "name": "riveredge-slide-alsea",
+      "lat": 44.37771,
+      "lng": -123.80277,
+      "osrmMinutes": 176.8,
+      "osrmMiles": 132.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Riveredge Slide (Alsea River)"
+    },
+    {
+      "name": "thissel-pond-alsea",
+      "lat": 44.399,
+      "lng": -123.758,
+      "osrmMinutes": 177,
+      "osrmMiles": 130.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Thissel Pond (Alsea)"
+    },
+    {
+      "name": "beverly-beach-state-park",
+      "lat": 44.7285,
+      "lng": -124.0575,
+      "osrmMinutes": 179,
+      "osrmMiles": 115.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Beverly Beach State Park"
+    },
+    {
+      "name": "port-of-toledo-waterfront",
+      "lat": 44.62083,
+      "lng": -123.94137,
+      "osrmMinutes": 181.2,
+      "osrmMiles": 135.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Port of Toledo Waterfront Park"
+    },
+    {
+      "name": "elk-city-park-yaquina",
+      "lat": 44.62046,
+      "lng": -123.87454,
+      "osrmMinutes": 181.4,
+      "osrmMiles": 133,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Elk City Park (Yaquina River)"
+    },
+    {
+      "name": "sawyer-landing-yaquina",
+      "lat": 44.61941,
+      "lng": -123.93862,
+      "osrmMinutes": 181.9,
+      "osrmMiles": 135.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Sawyer Landing (Yaquina River)"
+    },
+    {
+      "name": "olalla-reservoir-toledo",
+      "lat": 44.6743,
+      "lng": -123.9277,
+      "osrmMinutes": 187.9,
+      "osrmMiles": 136.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Olalla Reservoir (Toledo)"
+    },
+    {
+      "name": "big-creek-reservoir-newport",
+      "lat": 44.65816,
+      "lng": -124.03171,
+      "osrmMinutes": 191.6,
+      "osrmMiles": 122.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Big Creek Reservoir (Newport)"
+    },
+    {
+      "name": "twin-bridges-park-ramp",
+      "lat": 44.71919,
+      "lng": -123.91673,
+      "osrmMinutes": 192.1,
+      "osrmMiles": 142.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Twin Bridges Park Ramp"
+    },
+    {
+      "name": "south-beach-state-park",
+      "lat": 44.6181,
+      "lng": -124.0528,
+      "osrmMinutes": 192.6,
+      "osrmMiles": 142.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "South Beach State Park (Newport)"
+    },
+    {
+      "name": "strome-park-siletz",
+      "lat": 44.72485,
+      "lng": -123.91566,
+      "osrmMinutes": 193.2,
+      "osrmMiles": 142.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Strome Park"
+    },
+    {
+      "name": "port-of-newport-yaquina-bay",
+      "lat": 44.62276,
+      "lng": -124.05059,
+      "osrmMinutes": 195,
+      "osrmMiles": 143.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Port of Newport and Yaquina Bay Marina"
+    },
+    {
+      "name": "ojalla-bridge-slide",
+      "lat": 44.7646,
+      "lng": -123.91392,
+      "osrmMinutes": 197.5,
+      "osrmMiles": 145.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Ojalla Bridge Slide"
+    },
+    {
+      "name": "don-lindly-park-alsea",
+      "lat": 44.40625,
+      "lng": -123.94428,
+      "osrmMinutes": 198.3,
+      "osrmMiles": 148.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Don Lindly Park (Alsea River)"
+    },
+    {
+      "name": "moonshine-park-ramp",
+      "lat": 44.77909,
+      "lng": -123.83241,
+      "osrmMinutes": 199.7,
+      "osrmMiles": 134.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Moonshine Park Ramp"
+    },
+    {
+      "name": "beaver-creek-day-use",
+      "lat": 44.5204,
+      "lng": -124.06966,
+      "osrmMinutes": 202.6,
+      "osrmMiles": 149.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Beaver Creek State Natural Area Day Use"
+    },
+    {
+      "name": "jack-morgan-park",
+      "lat": 44.79972,
+      "lng": -123.906,
+      "osrmMinutes": 203.3,
+      "osrmMiles": 148.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Jack Morgan Park"
+    },
+    {
+      "name": "eckman-lake-wb-nelson",
+      "lat": 44.41526,
+      "lng": -124.03476,
+      "osrmMinutes": 204.6,
+      "osrmMiles": 153.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Eckman Lake (W.B. Nelson State Recreation Site)"
+    },
+    {
+      "name": "euchre-creek-access",
+      "lat": 44.799,
+      "lng": -123.87,
+      "osrmMinutes": 208.2,
+      "osrmMiles": 149.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Euchre Creek Access"
+    },
+    {
+      "name": "port-of-alsea-ramp",
+      "lat": 44.43481,
+      "lng": -124.05991,
+      "osrmMinutes": 209.1,
+      "osrmMiles": 155.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Port of Alsea Ramp (Waldport)"
+    },
+    {
+      "name": "upper-yaquina-put-in",
+      "lat": 44.7099,
+      "lng": -123.59,
+      "osrmMinutes": 222.2,
+      "osrmMiles": 121.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Upper Yaquina - put-in"
+    },
+    {
+      "name": "drift-creek-access-siletz",
+      "lat": 44.8985,
+      "lng": -123.908,
+      "osrmMinutes": 283.4,
+      "osrmMiles": 113.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Drift Creek Access (Siletz)"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Van Duzer Rest Area (Salmon River, Lincoln County, OR)",
+      "northSide": "Highway 18 right-of-way and westbound rest-area turnout surrounded by dense old-growth conifer canopy; no verified dry bank casting stance.",
+      "southSide": "Eastbound paved rest-area loop verified on aerial imagery; canopy conceals any stream trail and trout season is closed November 1 through May 21 (added inactive as salmon-river-van-duzer-wayside-bank)."
+    },
+    {
+      "launch": "Blue Heron Landing (Devils Lake, Lincoln County, OR)",
+      "westSide": "Private watercraft-rental business parking and Highway 101 frontage with no documented public bank-fishing area.",
+      "eastSide": "Leased private boat slips and marina docks; Devils Lake Water Improvement District directs public shore anglers to Regatta Park, Holmes Road Park, and East Devils Lake State Park (excluded)."
+    },
+    {
+      "launch": "Sand Point Boat Ramp (NE Loop Drive, Devils Lake, Lincoln County, OR)",
+      "westSide": "Shares the same NE Loop Drive park parcel as blocked listing devils-lake-sandpoint-park-bank, where Lincoln City Municipal Code 12.16.065(B) requires city approval for fishing in parks.",
+      "eastSide": "Designated swimming beach and shoreline; reconciled as duplicate of devils-lake-sandpoint-park-bank."
+    },
+    {
+      "launch": "Knight Park boat ramp (Salmon River, Lincoln County, OR)",
+      "westSide": "Active tidal boat-launch apron and ferry approach already tracked as inactive unresolved listing salmon-river-knight-park-bank.",
+      "eastSide": "Tidal shoreline shifts with tides and borders the ramp gear-rule boundary; bank stance remains pending confirmation on the existing record."
+    },
+    {
+      "launch": "Regatta Park boat ramp (Devils Lake, Lincoln County, OR)",
+      "northSide": "Already mapped as active supported dock listing devils-lake-regatta-bank.",
+      "southSide": "Protected swimming area and launch lane."
+    },
+    {
+      "launch": "Holmes Road Park boat ramp (Devils Lake, Lincoln County, OR)",
+      "northSide": "Already mapped as active supported dock listing devils-lake-holmes-road-bank.",
+      "southSide": "Steep residential parcel margin adjacent to the boat-launch chute."
+    },
+    {
+      "launch": "East Devils Lake State Park boat ramp (Devils Lake, Lincoln County, OR)",
+      "westSide": "Already mapped as active supported dock listing devils-lake-east-day-use-bank.",
+      "eastSide": "Private shoreline east of the state park tree line."
+    },
+    {
+      "launch": "D River Paddle Access (Devils Lake outlet, Lincoln County, OR)",
+      "northSide": "Adjacent commercial lots and Hostetler Park boardwalk already tracked under inactive unresolved listing devils-lake-d-river-paddle-bank.",
+      "southSide": "Marshy outlet channel lacking a confirmed dry casting position from dedicated visitor parking."
+    },
+    {
+      "launch": "North Fork Alsea Bridge Put-in (Benton County, OR)",
+      "northSide": "Private fenced pasture borders the north approach on centered March 2024 aerial imagery with no marked public lot.",
+      "southSide": "Narrow bridge turnout on Highway 34 without verified shoreline easement or safe parking; kept unresolved."
+    }
+  ],
+  "limitations": [
+    "Lincoln County pages https://www.co.lincoln.or.us/157/Parks and https://www.co.lincoln.or.us/hhs returned a Cloudflare bot-verification challenge (Just a moment...) to automated fetches and were omitted from new citations; alternatives used were Oregon State Marine Board Boating Access Sites, Oregon Shoreline Access Inventory, Devils Lake Water Improvement District, Oregon Health Authority fish and harmful algae sources, Oregon Parks and Recreation Department, and Esri World Imagery.",
+    "City page https://www.lincolncity.org/departments/parks-recreation/parks-open-spaces returned HTTP 403 Forbidden to automated fetches; alternatives used were https://www.dlwid.org/recreation, https://explorelincolncity.com/parks/, and https://www.lincolncityparksandrec.org/parks-1/sandpoint-park.",
+    "Direct script fetches to https://myodfw.com/fishing/species/trout/stocking-schedule-print returned HTTP 403 Forbidden; alternatives used were https://myodfw.com/salmon-river-hatchery-visitors-guide, https://www.eregulations.com/oregon/fishing/northwest-zone, and existing baseline Devils Lake stocking records (neither new Salmon River addition is a stocked stillwater).",
+    "The live Oregon Health Authority harmful algae layer lists an active microcystin precaution on Devils Lake (0.36 micrograms per liter, issued August 6, 2026) and lists the Eckman Lake advisory as lifted; all six baseline Devils Lake spots carry waterQuality.status caution for the precaution (all six cite the visible bloom, low toxin levels, and 0.36 measurement: three in waterQuality.summary and three in waterQuality.limitation).",
+    "All 53 screened candidates were queried directly against the non-live Open Source Routing Machine table API from Vancouver, Washington city center (45.6387, -122.6615) on December 29, 2026."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Oregon State Marine Board Boating Access Sites (Boating_Access_Sites_OA FeatureServer layer 0, 85 envelope records screened)",
+      "Oregon Shoreline Access Inventory (Shoreline_Access_Inventory FeatureServer layer 0, 232 envelope records screened; ocean surf beaches excluded outside freshwater and estuary scope)",
+      "Oregon Department of Fish and Wildlife Northwest Zone eRegulations, General Statewide Regulations, and December 18, 2026 Regulation Updates",
+      "Oregon Health Authority harmful algae bloom Advisories ArcGIS layer and fish consumption advisories page"
+    ],
+    "pass2OperatorAndLocalInventories": [
+      "Oregon Department of Fish and Wildlife Salmon River Hatchery and Alsea Hatchery visitors guides and September 8, 2025 Salmon River Hatchery notice",
+      "Oregon Department of Transportation TripCheck Rest Areas listing and Oregon Parks and Recreation Department profiles",
+      "Devils Lake Water Improvement District recreation page, Lincoln City parks pages, and The Nature Conservancy Cascade Head page",
+      "Prior data/coverage-audit.json Lincoln County and Central Coast outside-range entries (16 updated in place)"
+    ],
+    "reconciliationSummary": "Cross-checking Pass 1 state Geographic Information System and regulation inventories against Pass 2 hatchery, state park, lake district, municipal, and prior audit records reconciled 53 screened entries (11 inside 150 minutes and 42 outside 150 minutes), updated 16 existing outside-range audit rows in place without dropping sourceUrls, appended 37 new audit entries, and added 2 inactive unresolved Oregon listings."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1672,
+    "added": 594,
+    "existing": 169,
+    "excluded": 419,
+    "deferred": 152,
+    "outside-range": 206,
+    "unresolved": 105,
+    "duplicate": 27
+  }
+}

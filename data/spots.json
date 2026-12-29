@@ -280533,5 +280533,482 @@
       ],
       "reviewedAt": "2026-12-28"
     }
+  },
+  {
+    "id": "salmon-river-hatchery-bank",
+    "name": "Salmon River · Salmon River Hatchery bank",
+    "generalAreaName": "Salmon River Hatchery",
+    "state": "OR",
+    "region": "Otis · Lincoln County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.01688,
+    "lng": -123.93772,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Oregon Department of Fish and Wildlife hatchery site on North Bank Road near Otis where public and fishing access stays open dawn to dusk with paved parking, restrooms, picnic area, and volunteer host presence after core fish rearing shifted to other facilities.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until the exact permitted casting bank outside the 200-foot weir and fishway buffer is confirmed.",
+      "bankQuantity": "No basis yet because posted sanctuary signs around the hatchery weir and fishway define the usable shoreline.",
+      "bankQuality": "No basis yet because dense streamside trees cover the lower river margin on aerial imagery.",
+      "accessEase": "No basis yet; paved visitor parking off North Bank Road is verified, while the walking route to a confirmed legal casting position outside the 200-foot weir and fishway buffer is unconfirmed.",
+      "waterManageability": "No basis yet until the exact casting position relative to the concrete weir pool is confirmed.",
+      "scenery": "Forested coastal river valley beside the Salmon River and nearby Cascade Head slopes.",
+      "seasonalProspects": "No basis yet until the legal casting stretch clear of the hatchery fishway deadline is confirmed.",
+      "evidence": "Oregon Department of Fish and Wildlife visitors guide and news release confirm public and fishing access, Oregon Shoreline Access Inventory lists OBJECTID 951, and centered Esri World Imagery verifies the paved lot and river weir."
+    },
+    "sources": [
+      {
+        "id": "odfw-salmon-hatchery-guide-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Salmon River Hatchery Visitors Guide",
+        "url": "https://myodfw.com/salmon-river-hatchery-visitors-guide",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Salmon River Hatchery at 575 N. North Bank Road, Otis, Oregon 97368 stays open dawn to dusk seven days a week for public and fishing access with camp host, picnic area, and restroom after fish production shifts to other facilities."
+      },
+      {
+        "id": "odfw-salmon-hatchery-news-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Salmon River Hatchery Production Shift Notice",
+        "url": "https://myodfw.com/news/odfw-shifting-fish-production-minimize-impact-lost-funding-salmon-river-hatchery-no-hatchery",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-09-08",
+        "kind": "agency",
+        "supports": "Announces that core rearing at Salmon River Hatchery shifts to other hatcheries following 2025-2027 budget changes while keeping public and fishing access open."
+      },
+      {
+        "id": "or-shoreline-salmon-hatchery-20261229",
+        "title": "Oregon Shoreline Access Inventory Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "OBJECTID 951 records Oregon Department of Fish and Wildlife ownership at Salmon River Fish Hatchery (45.01929, -123.93666)."
+      },
+      {
+        "id": "odfw-nw-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets Salmon River rules between Knight Park boat ramp and the bridge near Milepost 9 on Highway 18: wild steelhead (1 per day and 3 per year) and hatchery steelhead open January 1 through March 31 and August 1 through December 31; Chinook salmon open August 1 through December 31 with single-point hook metal-based lures, fly fishing, or bobber fishing required September 1 through December 31; general stream trout open May 22 through October 31 (2 per day, 8-inch minimum, artificial flies and lures above tidewater May 22 through August 31)."
+      },
+      {
+        "id": "odfw-statewide-general-20261229",
+        "title": "Oregon Department of Fish and Wildlife: General Statewide Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Prohibits trespassing on a fishway, weir, or fish trap, and bars angling within 200 feet above and 200 feet below a weir or the entrance or exit of a public or private fishway or fish trap."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation Updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-12-18",
+        "kind": "regulations",
+        "supports": "Caps adult wild Chinook salmon retention on the Salmon River from the mouth to the bridge near Milepost 9 on Highway 18 at no more than 10 fish for August 1 through December 31, 2026."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no site-specific fish consumption advisory for the Salmon River."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no active cyanobacteria advisory for the Salmon River."
+      },
+      {
+        "id": "esri-salmon-hatchery-20261229",
+        "title": "Esri World Imagery aerial export: Salmon River Hatchery parking lot and weir",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.939660,45.015500,-123.935740,45.018300&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2024-07-23",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2024-07-23, inspected 2026-12-29) verifies the paved visitor parking lot in front of the hatchery office building and shows the concrete weir and fishway across the Salmon River immediately south of the complex, with dense trees lining the bank."
+      }
+    ],
+    "parking": {
+      "lat": 45.01688,
+      "lng": -123.93772,
+      "label": "Salmon River Hatchery paved visitor lot",
+      "confidence": "Documented paved parking lot",
+      "notes": "Open dawn to dusk seven days a week off North Bank Road. Obey posted volunteer-host and operational signage around hatchery raceways.",
+      "sourceIds": [
+        "odfw-salmon-hatchery-guide-20261229",
+        "odfw-salmon-hatchery-news-20261229",
+        "esri-salmon-hatchery-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Oregon statewide rules prohibit angling within 200 feet above and below hatchery weirs, traps, and fishways, and dense streamside trees obscure the bank on aerial imagery. On-site verification of posted deadline signs and a clear dry casting position is needed before placing a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the hatchery complex, visitor lot, and river weir.",
+      "notes": "Paved visitor parking lot and concrete river weir are clear; riparian canopy and unverified deadline sign locations leave the exact casting position unconfirmed.",
+      "sourceIds": [
+        "esri-salmon-hatchery-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk south from the paved visitor parking lot toward the Salmon River; exact legal casting stance outside the 200-foot weir and fishway deadline still needs confirmation."
+    },
+    "accessNotes": "Take Highway 18 to Otis, turn north onto Scenic Drive for half a mile, turn right onto North Bank Road for half a mile, and enter at the hatchery sign. Open dawn to dusk seven days a week. Do not enter raceways or fish inside the posted 200-foot weir and fishway buffer.",
+    "retentionNotes": "Between Knight Park boat ramp and the bridge near Milepost 9 on Highway 18, the Salmon River is open for wild steelhead (1 per day and 3 per year) and hatchery steelhead January 1 through March 31 and August 1 through December 31, and open for Chinook salmon August 1 through December 31 (capped at no more than 10 adult wild Chinook retained for the August 1 through December 31, 2026 period under the December 18, 2026 regulation update). From September 1 through December 31, angling is restricted to single-point hook metal-based lures, fly fishing, or bobber fishing. Stream trout are open May 22 through October 31 (2 per day, 8-inch minimum, artificial flies and lures only above tidewater May 22 through August 31). Angling is prohibited within 200 feet above and below the hatchery weir, trap, and fishway.",
+    "seasonNotes": "Fall Chinook run peaks September through November; winter steelhead follow in January through March.",
+    "crowdNotes": "Popular fall fishing destination with modest parking capacity shared with hatchery visitors and hikers heading toward nearby Cascade Head.",
+    "currentStatus": {
+      "label": "Fishway deadline needs confirmation",
+      "summary": "Oregon Department of Fish and Wildlife keeps Salmon River Hatchery grounds open dawn to dusk; posted 200-foot weir deadline markers and clear bank footing need on-site confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm exact downstream and upstream locations of the posted 200-foot weir and fishway deadline signs.",
+      "Confirm dry casting footing clear of riparian trees and operational gates along the hatchery frontage."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Lincoln County and Oregon Central Coast coverage expansion; road screening results are recorded in data/coverage-expansion-2026-12-29-lincoln-central-coast.json. Lincoln County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Paved visitor parking and public fishing permission are confirmed, while posted 200-foot weir deadline markers and tree-covered river footing need confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "odfw-salmon-hatchery-guide-20261229",
+        "odfw-salmon-hatchery-news-20261229",
+        "or-shoreline-salmon-hatchery-20261229",
+        "odfw-statewide-general-20261229",
+        "esri-salmon-hatchery-20261229"
+      ],
+      "findings": [
+        "Oregon Department of Fish and Wildlife confirms public and fishing access stays open dawn to dusk despite shifted rearing operations.",
+        "Centered July 2024 aerial imagery confirms the paved visitor lot immediately north of the concrete river weir and fishway.",
+        "Posted locations of the statewide 200-foot weir and fishway deadline signs and unobstructed dry bank footing are not visible through tree cover."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Oregon Department of Fish and Wildlife keeps Salmon River Hatchery open dawn to dusk for public and fishing access, while posted 200-foot weir and fishway deadline signs and dry casting footing need on-site confirmation before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-15",
+      "sourceUrls": [
+        "https://myodfw.com/salmon-river-hatchery-visitors-guide",
+        "https://myodfw.com/news/odfw-shifting-fish-production-minimize-impact-lost-funding-salmon-river-hatchery-no-hatchery",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-salmon-hatchery-20261229"
+      ],
+      "limitations": [
+        "Public casting stance and sightlines from the hatchery office and North Bank Road are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the legal casting stretch outside the 200-foot fishway buffer is confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "Oregon Health Authority lists no active cyanobacteria advisory and no site-specific fish consumption advisory for the Salmon River.",
+      "limitation": "Absence of a posted advisory does not replace day-of-visit water checks or recent sampling.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish advisories and the harmful algae layer.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until the legal casting stretch clear of the hatchery weir and fishway buffer is confirmed.",
+      "sourceIds": [
+        "odfw-nw-zone-20261229",
+        "odfw-updates-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "salmon-river-van-duzer-wayside-bank",
+    "name": "Salmon River · H.B. Van Duzer Wayside bank",
+    "generalAreaName": "H.B. Van Duzer Forest State Scenic Corridor",
+    "state": "OR",
+    "region": "Otis · Lincoln County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.0381,
+    "lng": -123.80865,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "Oregon Parks and Recreation Department roadside rest area and scenic corridor along Highway 18 at Milepost 9.7 beside the upper Salmon River, with paved parking, accessible restrooms, picnic tables, and drinking water.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until a lawful walk-in bank opening through the forested corridor is confirmed.",
+      "bankQuantity": "No basis yet because old-growth Douglas-fir canopy hides the entire river corridor on aerial imagery.",
+      "bankQuality": "No basis yet until footing down to the narrow Coast Range stream bank is confirmed.",
+      "accessEase": "No basis yet; paved rest-area parking off Highway 18 at Milepost 9.7 is verified, while old-growth canopy conceals any walking route down to dry bank footing.",
+      "waterManageability": "No basis yet until stream width and wading or casting room are confirmed.",
+      "scenery": "Towering old-growth Douglas-fir forest along the Coast Range highway corridor.",
+      "seasonalProspects": "No basis yet; salmon and steelhead are closed above Sulphur Creek and trout close November 1 through May 21.",
+      "evidence": "Oregon TripCheck confirms the Oregon Parks and Recreation Department rest area, Oregon State Marine Board maps OBJECTID 1450, and centered aerial imagery verifies the paved parking loop while canopy conceals the river."
+    },
+    "sources": [
+      {
+        "id": "odot-tripcheck-rest-areas-20261229",
+        "title": "Oregon Department of Transportation TripCheck: Rest Areas",
+        "url": "https://www.tripcheck.com/Pages/Rest-Areas",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Oregon Parks and Recreation Department operates Van Duzer Corridor State Park eastbound and westbound access along Oregon Highway 18 at Milepost 9.7 (13 miles east of Lincoln City) with restrooms, picnic tables, drinking water, and accessible facilities."
+      },
+      {
+        "id": "osmb-van-duzer-20261229",
+        "title": "Oregon State Marine Board: Boating Access Sites Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "OBJECTID 1450 records Van Duzer Rest Area on the Salmon River in Lincoln County (45.03830, -123.80900)."
+      },
+      {
+        "id": "odfw-nw-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Closes the Salmon River upstream of the Sulphur Creek confluence west of the Van Duzer Corridor to salmon and steelhead angling, leaving Northwest Zone general stream trout rules in effect (open May 22 through October 31, 2 per day, 8-inch minimum, artificial flies and lures only May 22 through August 31)."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation Updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-12-18",
+        "kind": "regulations",
+        "supports": "Checked December 29, 2026; lists no opening for salmon or steelhead upstream of the bridge near Milepost 9 on Highway 18."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no site-specific fish consumption advisory for the upper Salmon River."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no active cyanobacteria advisory for the Salmon River."
+      },
+      {
+        "id": "esri-van-duzer-20261229",
+        "title": "Esri World Imagery aerial export: H.B. Van Duzer rest area parking loop",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.811520,45.036500,-123.806480,45.040100&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2019-08-22",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2019-08-22, inspected 2026-12-29) verifies the paved eastbound rest-area parking loop south of Highway 18 while dense old-growth conifer canopy completely hides the Salmon River shoreline."
+      }
+    ],
+    "parking": {
+      "lat": 45.0381,
+      "lng": -123.80865,
+      "label": "H.B. Van Duzer eastbound rest-area loop",
+      "confidence": "Documented paved parking lot",
+      "notes": "Free Oregon Parks and Recreation Department roadside rest-area parking off Highway 18 at Milepost 9.7 with restrooms, picnic tables, and drinking water.",
+      "sourceIds": [
+        "odot-tripcheck-rest-areas-20261229",
+        "osmb-van-duzer-20261229",
+        "esri-van-duzer-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Dense old-growth Douglas-fir canopy hides the upper Salmon River bank south of the Highway 18 Milepost 9.7 rest-area loop on August 2019 aerial imagery, leaving a continuous path and dry standing position unconfirmed."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the Highway 18 rest-area loop and surrounding forest corridor.",
+      "notes": "Paved rest-area parking loop is clear; mature conifer canopy covers the stream channel and footpath.",
+      "sourceIds": [
+        "esri-van-duzer-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short corridor area south of the Highway 18 rest-area loop; a continuous footpath to dry stream footing still needs confirmation."
+    },
+    "accessNotes": "Free roadside rest area on Highway 18 at Milepost 9.7, 13 miles east of Lincoln City. Check park signage for creek access boundaries and stay off steep eroded slopes.",
+    "retentionNotes": "At Highway 18 Milepost 9.7, the Salmon River sits upstream of the Sulphur Creek confluence west of the Van Duzer Corridor, where salmon and steelhead angling is closed. Only Northwest Zone general stream trout angling applies: open May 22 through October 31, 2 trout per day, 8-inch minimum length, and artificial flies and lures only from May 22 through August 31. Closed to all angling November 1 through May 21.",
+    "seasonNotes": "Closed November 1 through May 21; trout season runs May 22 through October 31 in a cool forested Coast Range channel.",
+    "crowdNotes": "Steady highway rest-stop vehicle traffic; sparse stream angler use compared with the lower Salmon River.",
+    "currentStatus": {
+      "label": "Closed seasonally and bank hidden",
+      "summary": "Upper Salmon River trout season is closed November 1 through May 21, and old-growth canopy hides the stream bank from aerial imagery.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm whether a maintained path reaches usable dry trout-casting bank from the rest-area parking loop.",
+      "Confirm highway-corridor property lines and any posted habitat-restoration closures along the upper Salmon River."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Lincoln County and Oregon Central Coast coverage expansion; road screening results are recorded in data/coverage-expansion-2026-12-29-lincoln-central-coast.json. Lincoln County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Paved rest-area parking is verified, while the trout season is closed November 1 through May 21 and old-growth canopy conceals the stream path and bank.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "odot-tripcheck-rest-areas-20261229",
+        "osmb-van-duzer-20261229",
+        "odfw-nw-zone-20261229",
+        "esri-van-duzer-20261229"
+      ],
+      "findings": [
+        "Oregon Department of Transportation TripCheck confirms Oregon Parks and Recreation Department operates eastbound and westbound rest-area access at Highway 18 Milepost 9.7.",
+        "Oregon State Marine Board maps OBJECTID 1450 at the rest area on the Salmon River.",
+        "Old-growth conifer canopy conceals the stream bank and any walking route on August 2019 aerial imagery."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "The Salmon River upstream of Sulphur Creek is closed to salmon and steelhead year-round and closed to trout from November 1 through May 21 under Oregon Department of Fish and Wildlife Northwest Zone rules, and dense conifer canopy conceals the bank path.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-15",
+      "sourceUrls": [
+        "https://www.tripcheck.com/Pages/Rest-Areas",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-05-21",
+        "checkedAt": "2026-12-29",
+        "reason": "Upstream of the Sulphur Creek confluence west of the Van Duzer Corridor, the Salmon River is closed to salmon and steelhead year-round and closed to trout from November 1 through May 21 under Oregon Department of Fish and Wildlife Northwest Zone stream rules.",
+        "sourceIds": [
+          "odfw-nw-zone-20261229"
+        ]
+      }
+    ],
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-van-duzer-20261229"
+      ],
+      "limitations": [
+        "Exact stream-bank position and sightlines from Highway 18 and the rest-area loop are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until a usable dry bank along the upper Salmon River is confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "Oregon Health Authority lists no active cyanobacteria advisory and no site-specific fish consumption advisory for the upper Salmon River.",
+      "limitation": "Absence of a posted advisory does not replace day-of-visit water checks or recent sampling.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish advisories and the harmful algae layer.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until a usable stream-bank approach is confirmed; trout fishing is closed November 1 through May 21.",
+      "sourceIds": [
+        "odfw-nw-zone-20261229",
+        "odfw-updates-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
   }
 ]
