@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-12-28",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, and December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, and December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,13 +43,13 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 583,
-    "existing": 167,
-    "excluded": 410,
-    "deferred": 155,
-    "outside-range": 144,
-    "unresolved": 102,
-    "duplicate": 21
+    "added": 586,
+    "existing": 168,
+    "excluded": 407,
+    "deferred": 154,
+    "outside-range": 165,
+    "unresolved": 103,
+    "duplicate": 23
   },
   "candidates": [
     {
@@ -9366,12 +9366,16 @@
       "name": "Davis Lake",
       "county": "Lewis",
       "status": "excluded",
-      "reason": "WDFW describes shore access as almost nonexistent and directs anglers to small watercraft. Its generic shoreline rating is inconsistent with the detailed fishery access notes.",
+      "reason": "Reconfirmed excluded inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json): Washington Department of Fish and Wildlife notes shoreline access is almost nonexistent and requires small watercraft; aerial imagery shows lily-pad marshland surrounding the 16.3-acre basin.",
       "sourceUrls": [
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/davis-lake-lewis"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/davis-lake-lewis",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.254860,46.538187,-122.246860,46.544473&bboxSR=4326&imageSR=4326&size=700,550&format=png&f=image"
       ],
-      "checkedAt": "2026-12-12",
-      "region": "Lewis"
+      "checkedAt": "2026-12-28",
+      "region": "Morton · Lewis County",
+      "matchedSpotId": null,
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "state": "WA"
     },
     {
       "name": "Skookumchuck Reservoir hike-in bank",
@@ -9387,27 +9391,34 @@
     {
       "name": "Taidnapam Park fishing bridge",
       "county": "Lewis",
-      "status": "unresolved",
-      "reason": "Tacoma Power park rules identify a fishing bridge and seasonal park closure Dec 20 through Jan 1. WDFW identifies bank access independently of the closed launch. Recheck the earlier broad outside-range decision against the current road limit and confirm the day-use lot to bridge route.",
+      "status": "existing",
+      "reason": "Already mapped as riffe-lake-taidnapam-fishing-bridge (supported and normally active; closed December 20, 2026 through January 1, 2027 under Tacoma Power scheduled holiday closure).",
       "sourceUrls": [
         "https://www.mytpu.org/community-environment-parks/parks-recreation/taidnapam-park/",
         "https://www.mytpu.org/community-environment-parks/parks-recreation/park-rules/",
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/riffe-lake"
       ],
-      "checkedAt": "2026-12-12",
-      "region": "Lewis"
+      "checkedAt": "2026-12-28",
+      "region": "Glenoma · Lewis County",
+      "matchedSpotId": "riffe-lake-taidnapam-fishing-bridge",
+      "state": "WA",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28"
     },
     {
       "name": "Lake Scanewa day-use bank",
       "county": "Lewis",
-      "status": "unresolved",
-      "reason": "WDFW identifies limited shoreline access and the public day-use approach on Falls Road. Existing older range exclusion covered several upper Cowlitz sites together. Individual road screening, current county public utility district terms, and the exact bank still need review.",
+      "status": "duplicate",
+      "reason": "Duplicate of Lake Scanewa Falls Road day-use launch (Cowlitz Falls Day Use Park), reconciled on December 28, 2026 as outside-range beyond the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json).",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-scanewa",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://www.lcpud.org/recreation/day-use-park/"
       ],
-      "checkedAt": "2026-12-12",
-      "region": "Lewis"
+      "checkedAt": "2026-12-28",
+      "region": "Randle · Lewis County",
+      "matchedSpotId": null,
+      "state": "WA",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28"
     },
     {
       "name": "Julia Butler Hansen Refuge Columbia wildlife drive bank",
@@ -10177,44 +10188,45 @@
     },
     {
       "name": "Kosmos ramp and former mill banks",
-      "region": "Kalama and Cowlitz corridors",
+      "region": "Glenoma · Lewis County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Tacoma Power lists the launch and lot closed. Ecology separately identifies the former Kosmos mill cleanup grounds as closed to public access because of contaminated soil. This closure applies in the cleanup area, not to the whole lake.",
+      "reason": "Reconfirmed excluded inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json): Tacoma Power still lists the Kosmos boat launch and parking lot closed on December 28, 2026 (updated October 1, 2026), and Department of Ecology cleanup records keep the former Kosmos mill grounds closed.",
       "sourceUrls": [
         "https://www.mytpu.org/community-environment-parks/parks-recreation/river-flows-lake-levels/",
         "https://apps.ecology.wa.gov/cleanupsearch/site/9890"
       ],
-      "auditRegion": "Kalama and Cowlitz corridors",
-      "checkedAt": "2026-12-12",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "WA"
     },
     {
       "name": "Cowlitz Falls Dam downstream fishing access",
-      "region": "Kalama and Cowlitz corridors",
-      "status": "excluded",
+      "region": "Randle · Lewis County",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "The PUD confirms dawn-to-dusk public access from 1379 Falls Road. OSRM returned 163.42 minutes and 121.60 miles to Falls Road by the published address. Formal Riffe rules additionally close the first approximately 800 feet below the dam up to the posted PUD safety marker.",
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json); permanent rules also close the first approximately 800 feet below the dam.",
       "sourceUrls": [
         "https://www.lcpud.org/recreation/fishing-access/",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
       ],
-      "auditRegion": "Kalama and Cowlitz corridors",
-      "checkedAt": "2026-12-12",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "WA"
     },
     {
       "name": "Lake Scanewa Falls Road day-use launch",
-      "region": "Kalama and Cowlitz corridors",
-      "status": "excluded",
+      "region": "Randle · Lewis County",
+      "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "PUD places the ramp in the day-use park at the Cispus-Cowlitz confluence. The exact visitor lot screened at 158.73 minutes from the public reference point, beyond the standing 150-minute limit. The dam turn-in was a separate destination.",
+      "reason": "Outside the 150-minute road screen to the centered Day Use Park lot on Falls Road (see data/coverage-expansion-2026-12-28-upper-cowlitz.json).",
       "sourceUrls": [
         "https://www.lcpud.org/recreation/day-use-park/",
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-scanewa"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-scanewa",
+        "https://www.lcpud.org/wp-content/uploads/PUD_Recreational_Sites.pdf"
       ],
-      "auditRegion": "Kalama and Cowlitz corridors",
-      "checkedAt": "2026-12-12",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "WA"
     },
     {
@@ -10726,16 +10738,18 @@
     },
     {
       "name": "Harmony Lakeside RV Park launch on Mayfield Lake",
-      "region": "Kalama and Cowlitz corridors",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "Historic Ecology export lists this resort separately from the public state and utility parks. The available modern listings did not establish day-access or stay-access bank fishing, exact visitor parking or a route away from launch lanes.",
+      "region": "Silver Creek · Lewis County",
+      "status": "added",
+      "matchedSpotId": "mayfield-harmony-lakeside-guest-bank",
+      "reason": "Added inactive private resort listing (upgraded from deferred): operator site confirms overnight recreational vehicle sites, cabins, daily boat dock rentals, and guest fishing on Mayfield Lake inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json). Non-guest day access, guest fishing parking, and shore casting spots clear of moored slips still need operator confirmation.",
       "sourceUrls": [
         "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
-        "https://whitepassbyway.com/activities/boating/"
+        "https://whitepassbyway.com/activities/boating/",
+        "https://www.rvinnstyleresorts.com/harmony-lakeside-rv-park/",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.504930,46.555850,-122.502530,46.558250&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image"
       ],
-      "auditRegion": "Kalama and Cowlitz corridors",
-      "checkedAt": "2026-12-12",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "WA"
     },
     {
@@ -11049,17 +11063,21 @@
     },
     {
       "name": "Leonard Bud Allen Park signed campground access",
-      "region": "Kalama and Cowlitz corridors",
-      "status": "excluded",
-      "matchedSpotId": null,
-      "reason": "County PUD places the campground launch into the river arm east of the main lake day-use site. The current parking lot access screened at 152.07 minutes from the public reference point. Dense canopy hides the water edge near both visible turnouts.",
+      "region": "Randle · Lewis County",
+      "status": "added",
+      "matchedSpotId": "cowlitz-river-bud-allen-park-bank",
+      "reason": "Added inactive listing inside the 150-minute road screen, superseding prior outside-range exclusion (see data/coverage-expansion-2026-12-28-upper-cowlitz.json): entrance day-use lot and riverfront boat-launch parking lot are verified, Lewis County Public Utility District lists the park closed outside May 15 through September 13, 2026, and riparian conifers obscure adjacent casting banks.",
       "sourceUrls": [
         "https://www.lcpud.org/recreation/day-use-park/",
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/lake-scanewa",
-        "https://lewiscountywa.gov/documents/8183/LC_Parks_PROS_Plan_FINAL_2022_05_08.pdf#page=40"
+        "https://lewiscountywa.gov/documents/8183/LC_Parks_PROS_Plan_FINAL_2022_05_08.pdf#page=40",
+        "https://www.lcpud.org/recreation/campground/",
+        "https://www.lcpud.org/wp-content/uploads/2017_campground_sitemap.pdf",
+        "https://www.lcpud.org/wp-content/uploads/PUD_Recreational_Sites.pdf",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.015872,46.498773,-122.014072,46.500573&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image"
       ],
-      "auditRegion": "Kalama and Cowlitz corridors",
-      "checkedAt": "2026-12-12",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "WA"
     },
     {
@@ -13029,11 +13047,14 @@
       "region": "Eatonville · Pierce County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Main Tacoma Power Alder Lake Park entrance falls beyond the maintained travel range; Rocky Point and Sunny Beach Point are closer and added.",
+      "reason": "Main Tacoma Power Alder Lake Park entrance falls beyond the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json; Washington Department of Ecology Coastal Atlas OBJECTID 805); Rocky Point and Sunny Beach Point are closer and already mapped.",
       "sourceUrls": [
-        "https://www.mytpu.org/community-environment-parks/parks-recreation/alder-lake-park/"
+        "https://www.mytpu.org/community-environment-parks/parks-recreation/alder-lake-park/",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "wa-expansion-2026-12-22",
+      "checkedAt": "2026-12-28",
+      "state": "WA"
     },
     {
       "name": "Clear Lake, Ohop Lake, Rapjohn Lake, Tanwax Lake, and Silver Lake (Pierce)",
@@ -13227,14 +13248,17 @@
     },
     {
       "name": "Chapman WDFW parcel (Lewis County)",
-      "region": "Lewis County",
+      "region": "Morton · Lewis County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "WDFW LocatorsWM marks WebReady=0, Launch=0, no O&M performed, and removed from the agency website in April 2020.",
+      "reason": "Reconfirmed excluded inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json): Washington Department of Fish and Wildlife water-access metadata keeps WebReady=0 and Launch=0 with no operations performed and removed from the website in April 2020; aerial imagery shows dense trees and neighboring homes.",
       "sourceUrls": [
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.306580,46.555167,-122.298580,46.561453&bboxSR=4326&imageSR=4326&size=700,550&format=png&f=image"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "checkedAt": "2026-12-28",
+      "state": "WA"
     },
     {
       "name": "Billy Frank Jr. Nisqually National Wildlife Refuge",
@@ -20704,6 +20728,334 @@
       "auditRegion": "or-expansion-2026-12-28-north-coast",
       "checkedAt": "2026-12-28",
       "state": "OR"
+    },
+    {
+      "name": "Cowlitz River · Maple Grove Resort guest bank",
+      "status": "added",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": "cowlitz-river-maple-grove-guest-bank",
+      "sourceUrls": [
+        "https://kmresorts.com/maple-grove/",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.957000,46.529200,-121.951000,46.535200&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image"
+      ],
+      "reason": "Added inactive private resort listing inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json): KM Resorts lists 1,400 feet of Upper Cowlitz River frontage south of the State Route 131 bridge; non-member access, guest parking, and wooded bank trail need confirmation."
+    },
+    {
+      "name": "Bremer Bridge (State Route 508, Tilton River)",
+      "status": "unresolved",
+      "state": "WA",
+      "region": "Morton · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.291890,46.557363,-122.285890,46.562077&bboxSR=4326&imageSR=4326&size=700,550&format=png&f=image"
+      ],
+      "reason": "Established facts: State Route 508 crosses the Tilton River inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json) in a reach governed by Washington Administrative Code 220-312-030(76), including closed waters within posted signs around adult fish release sites. Unanswered question: whether a legal public parking lot, shoreline easement, and dry casting bank exist outside the highway right-of-way and any closed-waters markers. Additional sources checked: Washington Department of Fish and Wildlife Water Access Sites and Shore Fishing Sites, Washington Department of Ecology Coastal Atlas, Lewis County Public Utility District recreation pages, and Tacoma Power park pages list no public access site here."
+    },
+    {
+      "name": "Rainey Creek (mouth to United States Highway 12, Glenoma)",
+      "status": "unresolved",
+      "state": "WA",
+      "region": "Glenoma · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27RAINEY+CR++++26.0651%27&%24order=release_start_date+DESC&%24limit=50",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.209211,46.483499,-122.193211,46.499499&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "reason": "Established facts: Rainey Creek sits inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json) with confirmed 2025-2026 Mossyrock Hatchery catchable rainbow trout releases (2,500 on June 23, 2026, and 2,750 on July 14, 2026) under Washington Administrative Code 220-312-030(60). Unanswered question: whether any public parking lot, county parcel, or legal bank easement reaches the stocked creek without crossing private farmland. Additional sources checked: Washington Department of Fish and Wildlife Water Access Sites and Shore Fishing Sites, Washington Department of Ecology Coastal Atlas, Lewis County Public Utility District recreation inventories, and Tacoma Power park pages list no public access facility here."
+    },
+    {
+      "name": "State Route 131 Cowlitz River bridge right-of-way (Randle)",
+      "status": "unresolved",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.958500,46.527500,-121.950500,46.535500&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image"
+      ],
+      "reason": "Established facts: State Route 131 crosses the Upper Cowlitz River inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json) in a year-round fishery under Washington Administrative Code 220-312-030(18)(e). Unanswered question: whether narrow roadside pullouts beside private riverfront property and Maple Grove Recreational Vehicle Resort include dedicated public parking or a lawful public path down to the river bar. Additional sources checked: Washington Department of Fish and Wildlife Water Access Sites and Shore Fishing Sites, Washington Department of Ecology Coastal Atlas, and Lewis County Public Utility District recreation inventories list no designated public river access at the bridge."
+    },
+    {
+      "name": "Icehouse Lake (Washington Department of Fish and Wildlife Shore Fishing Sites OBJECTID 265 coordinate error)",
+      "status": "duplicate",
+      "state": "WA",
+      "region": "Stevenson · Skamania County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": "icehouse-lake-roadside-bank",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "reason": "State Shore Fishing Sites OBJECTID 265 stores latitude 46.661441 instead of 45.661441 (1 degree north typo), placing Icehouse Lake inside the Upper Cowlitz query box; matches existing catalog record icehouse-lake-roadside-bank in Skamania County."
+    },
+    {
+      "name": "Woods Creek Watchable Wildlife Area (Gifford Pinchot National Forest)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://visitrainier.com/woods-creek-watchable-wildlife-trail/"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json); interpretive wildlife-viewing trail with no designated fishing access."
+    },
+    {
+      "name": "Copper Canyon Creek Take-Out Site (Cispus River)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.lcpud.org/recreation/copper-canyon-creek-take-out/",
+        "https://www.lcpud.org/wp-content/uploads/PUD_Recreational_Sites.pdf"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json); Lewis County Public Utility District also hosts a Port Blakely private forest-road closure notice for the 200, 300, and 340 approach roads."
+    },
+    {
+      "name": "Silverbrook / United States Highway 12 Cowlitz River corridor",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Iron Creek Campground (Cispus River)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.fs.usda.gov/giffordpinchot"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Cora Bridge (United States Highway 12, Upper Cowlitz River)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Packwood · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Pipeline Washington Department of Fish and Wildlife parcel (OBJECTID 640)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Packwood · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json); state metadata also marks WebReady=0 and Launch=0."
+    },
+    {
+      "name": "Packwood (United States Highway 12, Upper Cowlitz River)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Packwood · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Skate Creek / High Bridge (Packwood)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Packwood · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "La Wis Wis Campground (Clear Fork Cowlitz and Ohanapecosh rivers)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Packwood · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.fs.usda.gov/giffordpinchot"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "North Fork Cispus Campground",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.fs.usda.gov/giffordpinchot"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Tower Rock / Cispus River (Forest Road 28)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.fs.usda.gov/giffordpinchot"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Ohanapecosh Campground (Mount Rainier National Park)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Packwood · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.nps.gov/mora/"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Forest Road 25 Cispus River bridge",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.lcpud.org/wp-content/uploads/PUD_Recreational_Sites.pdf"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Packwood Lake Trailhead",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Packwood · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.fs.usda.gov/giffordpinchot"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Leech Lake (White Pass)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "White Pass · Yakima County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2"
+      ],
+      "reason": "Outside the 150-minute road screen in Yakima County (Washington Department of Fish and Wildlife OBJECTID 41885 at 46.64269, -121.38730; see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Dog Lake (White Pass)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "White Pass · Yakima County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "reason": "Outside the 150-minute road screen in Yakima County (verified via Federal Communications Commission Census Area API; see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Walupt Lake Campground (Gifford Pinchot National Forest)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Packwood · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Long Lake (Lewis County, Gifford Pinchot National Forest)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Randle · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Big Creek Campground (Gifford Pinchot National Forest)",
+      "status": "outside-range",
+      "state": "WA",
+      "region": "Ashford · Lewis County",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-upper-cowlitz-2026-12-28",
+      "matchedSpotId": null,
+      "sourceUrls": [
+        "https://www.fs.usda.gov/giffordpinchot"
+      ],
+      "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
     }
   ],
   "researchReports": [
@@ -20735,7 +21087,8 @@
     "docs/research/2026-12-28-corvallis-albany-linn-coverage-expansion.md",
     "docs/research/2026-12-28-south-puget-mason-coverage-expansion.md",
     "docs/research/2026-12-28-sw-wa-coast-lower-chehalis-coverage-expansion.md",
-    "docs/research/2026-12-28-oregon-north-central-coast-coverage-expansion.md"
+    "docs/research/2026-12-28-oregon-north-central-coast-coverage-expansion.md",
+    "docs/research/2026-12-28-upper-cowlitz-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-28",
   "latestAccessFollowup": {
@@ -20783,19 +21136,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-28",
-    "baselineCommit": "bad9977",
-    "report": "docs/research/2026-12-28-oregon-north-central-coast-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-28-oregon-north-central-coast.json",
-    "baselineLocations": 673,
-    "addedLocations": 10,
-    "totalLocations": 683,
-    "activeLocationsAdded": 1,
-    "inactiveLocationsAdded": 9,
+    "baselineCommit": "d801e73",
+    "report": "docs/research/2026-12-28-upper-cowlitz-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-28-upper-cowlitz.json",
+    "baselineLocations": 683,
+    "addedLocations": 3,
+    "totalLocations": 686,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 3,
     "countsByState": {
-      "WA": 246,
+      "WA": 249,
       "OR": 437
     },
-    "screenedCount": 22
+    "screenedCount": 33
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
@@ -21943,5 +22296,6 @@
     "unnamedQuestionsCount": 1,
     "currentCandidateDecisionRows": 1024
   },
-  "previousExpansionSouthPugetMason20261228": "data/coverage-expansion-2026-12-28-south-puget-mason.json"
+  "previousExpansionSouthPugetMason20261228": "data/coverage-expansion-2026-12-28-south-puget-mason.json",
+  "previousExpansionOregonNorthCoast20261228": "data/coverage-expansion-2026-12-28-oregon-north-central-coast.json"
 }
