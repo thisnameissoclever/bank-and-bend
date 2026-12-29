@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-12-29",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, and December 29, 2026 Washington interior coverage revisit from 725 to 735 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, December 29, 2026 Washington interior coverage revisit from 725 to 735 locations, and December 29, 2026 Portland Metro, Columbia Gorge, Clark County, and west-side deferred backlog revisit from 735 to 740 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,12 +43,12 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 635,
-    "existing": 227,
-    "excluded": 453,
-    "deferred": 84,
+    "added": 640,
+    "existing": 251,
+    "excluded": 460,
+    "deferred": 33,
     "outside-range": 294,
-    "unresolved": 74,
+    "unresolved": 89,
     "duplicate": 38
   },
   "candidates": [
@@ -776,46 +776,59 @@
     {
       "name": "Canyon Creek Healy Road / FR 54 put-in",
       "region": "Clark County / Lewis watershed",
-      "status": "deferred",
+      "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "American Whitewater reports private timber ownership and restricted access/parking at the traditional put-in. No lawful public parking-to-bank alternative was established for this exact entrance.",
+      "reason": "Left off the map as unresolved because map inclusion lacks verified public land ownership or an established public fishing easement at the Healy Road put-in. Clark County TaxlotsPublic returns taxable industrial and rural-residential forest-coded parcels (274346000, 274352000, and 274403000) matching American Whitewater reports of private timber ownership and restricted access.",
       "sourceUrls": [
-        "https://www.americanwhitewater.org/project/canyon-creek-wa/"
+        "https://www.americanwhitewater.org/project/canyon-creek-wa/",
+        "https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
       ],
-      "auditRegion": "wa-clark"
+      "auditRegion": "wa-clark",
+      "state": "WA",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Canyon Creek former campground",
       "region": "Clark County / Lewis watershed",
-      "status": "deferred",
+      "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Former campground is decommissioned and access-road status is uncertain. Searches did not establish a currently lawful, maintained parking approach and bank within the requested drive range.",
+      "reason": "Left off the map as unresolved because map inclusion lacks evidence confirming whether a historic Canyon Creek campground remains open as a usable public river-access facility. Clark County TaxlotsPublic shows taxable rural-residential parcels along Northeast Healy Road (281136000, 281155000, and 281160000) and current Gifford Pinchot National Forest listings omit an active campground there.",
       "sourceUrls": [
-        "https://www.fs.usda.gov/r06/giffordpinchot"
+        "https://www.fs.usda.gov/r06/giffordpinchot",
+        "https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0"
       ],
-      "auditRegion": "wa-clark"
+      "auditRegion": "wa-clark",
+      "state": "WA",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Cedar Creek Wildlife Area tributary banks",
       "region": "Clark County / Lewis watershed",
-      "status": "deferred",
+      "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Public wildlife land is documented, but no specific practical keepable-fish bank with a supported walking route was established. The excellent named Cedar Creek launch on the main North Fork is included separately.",
+      "reason": "Left off the map as unresolved because map inclusion lacks evidence establishing a distinct accepted-species tributary bank fishery separate from lewis-cedar-creek-launch-bank. The Washington Department of Fish and Wildlife wildlife-area publication (pages 56 and 57) lists the 139-acre Cedar Creek Unit strictly for hunting, hiking, and wildlife viewing, and Washington Administrative Code 220-312-030 closes Grist Mill Bridge to 100 feet above the falls.",
       "sourceUrls": [
-        "https://wdfw.wa.gov/sites/default/files/publications/02059/wdfw02059.pdf"
+        "https://wdfw.wa.gov/sites/default/files/publications/02059/wdfw02059.pdf",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
       ],
-      "auditRegion": "wa-clark"
+      "auditRegion": "wa-clark",
+      "state": "WA",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Lacamas Creek lower trail",
       "region": "Clark County / Lewis watershed",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "County trails are public, but searches did not establish a separate useful keeper-fishing bank outside falls, dam structures and dense vegetation. Round Lake and both Lacamas lake launches already cover the supported options.",
+      "status": "existing",
+      "matchedSpotId": "lacamas-creek-third-avenue-bank",
+      "reason": "Matched to existing inactive catalog listing lacamas-creek-third-avenue-bank, which already tracks the Third Avenue trailhead and lower Lacamas Creek access audit.",
       "sourceUrls": [
-        "https://clark.wa.gov/public-works/lacamas-regional-park"
+        "https://clark.wa.gov/public-works/lacamas-regional-park",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
       ],
-      "auditRegion": "wa-clark"
+      "auditRegion": "wa-clark",
+      "state": "WA",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Vancouver Lake Sailing Club and private moorages",
@@ -4254,12 +4267,15 @@
     {
       "name": "Marineland at Pier 99",
       "region": "Multnomah",
-      "status": "deferred",
-      "reason": "Marine Board lead checked but no independently supported public standing bank and accepted keeper fishery identified. Review the named access before any future inclusion.",
+      "status": "excluded",
+      "reason": "Excluded as a private commercial marina. Oregon State Marine Board OBJECTID 508 lists private management and zero public parking, and PortlandMaps confirms Pier 99 LLC ownership (R951340820, 1.67 acres; R941030400, 6.79 acres) with no public or paid bank-fishing permission.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Rivers Bend Marina",
@@ -4457,13 +4473,18 @@
     {
       "name": "Huddleston Pond Ramp",
       "region": "Yamhill",
-      "status": "deferred",
-      "reason": "Useful stocked trout pond beyond 110 minutes, but the December 2025 embankment work notice anticipated more work in late 2026. No current manager clearance or dated construction status was found; current access deserves follow-up before adding a trip-ready record.",
+      "status": "existing",
+      "reason": "Matched to existing active catalog listing huddleston-pond-willamina-bank in Willamina, which already tracks the public pond bank, ramp, and scheduled Oregon Department of Fish and Wildlife trout stocking.",
       "sourceUrls": [
         "https://newsregister.com/article?articleTitle=huddleston-pond-remains-closed--1765903976--53922--west-valley",
-        "https://www.oregonfishreports.com/lakes/1382/huddleston-pond.php"
+        "https://www.oregonfishreports.com/lakes/1382/huddleston-pond.php",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29",
+      "matchedSpotId": "huddleston-pond-willamina-bank"
     },
     {
       "name": "King City Community Park",
@@ -4543,13 +4564,17 @@
     {
       "name": "Cochran Pond",
       "region": "Washington",
-      "status": "deferred",
-      "reason": "Mapped boat access and trout reports exist, but the public parking/shore route through surrounding forest ownership and current road permission was not established. Also routes beyond 100 minutes.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks public ownership or owner permission for land-based fishing. PortlandMaps confirms private Stimson Lumber Co. ownership (3N6000000401, R2019413, 206.99 acres) directly under Cochran Pond, flanked by private JROC LLC (R833593) and Port of Tillamook Bay rail-corridor land (R2232713); Oregon State Marine Board OBJECTID 718 lists unknown owner and manager.",
       "sourceUrls": [
         "https://fishbrain.com/fishing-waters/ryOwJFgk/cochran-pond",
-        "https://www.oregon.gov/odf/Recreation/Pages/default.aspx"
+        "https://www.oregon.gov/odf/Recreation/Pages/default.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Stark Community Boat Ramp",
@@ -4751,12 +4776,14 @@
     {
       "name": "McCuddys Landing",
       "region": "Columbia",
-      "status": "deferred",
-      "reason": "Marine Board lead checked but no independently supported public standing bank and accepted keeper fishery identified. Review the named access before any future inclusion.",
+      "status": "excluded",
+      "reason": "Excluded as a private marina and floating-home community. Oregon State Marine Board OBJECTID 1226 lists private management and ownership on Multnomah Channel, and the marina operator website lists gated moorage slips and tenant amenities without a public bank-fishing agreement.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Hadleys Landing",
@@ -4955,13 +4982,18 @@
     {
       "name": "Webster Pond Hand Launch",
       "region": "Multnomah",
-      "status": "deferred",
-      "reason": "The public seasonal launch is mapped, but pond-specific accepted fish evidence remained absent after ODFW, community guides, angler searches and the launch inventory. No current bank-dinner prospect is invented.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks pond-specific evidence of an accepted harvestable fishery. Oregon Department of Fish and Wildlife owns the parcel (R981330010, 191.07 acres) and Oregon State Marine Board OBJECTID 1373 lists the seasonal hand launch, while both the state visitors guide and Sauvie Island Community Association fishing page omit Webster Pond from their named fishing waters (listing Gilbert River, Haldeman Pond, McNary Lakes, Mud Lake, and Multnomah Channel).",
       "sourceUrls": [
         "https://myodfw.com/sauvie-island-wildlife-area-visitors-guide",
-        "https://www.sauvieisland.org/waterways"
+        "https://www.sauvieisland.org/waterways",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "https://www.sauvieisland.org/hunting-fishing/"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Schwitter Landing",
@@ -5287,62 +5319,91 @@
     {
       "name": "Balm Grove former park",
       "region": "Oregon west/central",
-      "status": "deferred",
-      "reason": "The former dam was removed and habitat restored. No current public fishing entrance or parking permission was established on the purchased restoration property.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks public-land ownership or established owner permission after dam removal. PortlandMaps parcels around the dam-removal reach are taxable private timberlands (Weyerhaeuser Timber Holdings Inc. and Jamieson Land and Timber LLC), and the Tualatin River Watershed Council project page documents habitat restoration.",
       "sourceUrls": [
-        "https://trwc.org/our-work/projects/balm-grove-dam-removal"
+        "https://trwc.org/our-work/projects/balm-grove-dam-removal",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Datis Park",
       "region": "Oregon west/central",
-      "status": "deferred",
-      "reason": "The city identifies a tiny waterfront viewpoint and a planned dock. An existing practical standing bank or completed fishing dock was not established.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks an established shore-fishing facility separate from nearby columbia-pixie-bank (0.13 miles north). The City of Columbia City parks page describes Datis Park (Oregon Parklands OBJECTID 2784, 0.14 acres) strictly as a viewpoint with a planned future fishing dock, and April 14, 2025 imagery shows residential waterfront edges.",
       "sourceUrls": [
-        "https://columbia-city.org/our-community/city-parks-and-recreation/"
+        "https://columbia-city.org/our-community/city-parks-and-recreation/",
+        "https://www.columbia-city.org/city-parks-and-recreation/",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Laurel Beach",
       "region": "Oregon west/central",
-      "status": "deferred",
-      "reason": "Rainier lists Laurelwood Road beach access, but the exact public road-end parking and descent could not be distinguished from neighboring property.",
+      "status": "added",
+      "reason": "Added as inactive unresolved listing columbia-laurel-beach-rainier-bank at verified interior parcel point 46.07120, -122.89960 (Columbia County 7N2W23C0 500, 1.93 acres), contiguous with Oregon Department of Fish and Wildlife parcel 7N2W23C0 200 (0.59 acres, centroid 46.07109, -122.89868). Legal road-end parking clear of driveways, a lawful crossing over the active railroad corridor, and April 1 through May 15 Rocky Point-Tongue Point to Interstate 5 bridge closure scheduling are recorded.",
       "sourceUrls": [
-        "https://cityofrainier.com/beach-access/"
+        "https://cityofrainier.com/beach-access/",
+        "https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29",
+      "matchedSpotId": "columbia-laurel-beach-rainier-bank"
     },
     {
       "name": "Dalton Lake",
       "region": "Oregon west/central",
-      "status": "deferred",
-      "reason": "Public trails and juvenile-salmon restoration are documented. Searches returned many catches from a different Washington Dalton Lake; adult accepted keeper fish and a practical shore entry were not established here.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks agency or corroborated catch evidence for an accepted adult harvestable fishery. Oregon Parklands OBJECTID 2750 lists Dalton Lake as a nature park with zero developed water access, and public restoration material documents off-channel juvenile-salmon rearing habitat.",
       "sourceUrls": [
-        "https://wildcolumbia.org/2023/04/06/its-all-for-the-salmon-dalton-lakes-new-bridge/"
+        "https://wildcolumbia.org/2023/04/06/its-all-for-the-salmon-dalton-lakes-new-bridge/",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Hudson-Parcher Park",
       "region": "Oregon west/central",
-      "status": "deferred",
-      "reason": "Public county park beside a small Beaver Creek reach, but a usable creek fishing opening and dinner-sized accepted fish were not established by park or fishing sources.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks confirmation of whether Beaver Creek at this park lies downstream of the lower falls migration barrier or supports accepted harvestable species beyond crawdads and unverified small trout. Columbia County owns the 27.67-acre park (7N3W1300 1000, 46.09156, -122.99697) and mentions casual fishing and crawdads; Oregon Northwest Zone rules open Beaver Creek only from the mouth to 200 feet below the lower falls for hatchery salmon and steelhead.",
       "sourceUrls": [
-        "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/parks"
+        "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/parks",
+        "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/hudson-parcher-park",
+        "https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Scappoose RV Park",
       "region": "Oregon west/central",
-      "status": "deferred",
-      "reason": "Public camping next to Scappoose Creek is documented. The vegetated creek edge and property boundary do not establish a usable public fishing position from the mapped campground.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks an accepted harvestable fishery under current Oregon Willamette Zone rules. Columbia County Tax Map shows private ownership directly under the Scappoose recreational vehicle park coordinate (3N1W 6B0 1701, private individual ownership, 3.22 acres), adjacent to Port of St. Helens parcels (3N1W 6B0 1600, 3.22 acres; 3N1W 600 300, 171.83 acres); Willamette Zone rules list no harvest exception for Scappoose Creek, leaving unnamed Willamette streams catch and release only for trout.",
       "sourceUrls": [
-        "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/parks"
+        "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/parks",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Camp Wilkerson",
@@ -8116,36 +8177,45 @@
     {
       "name": "Bull Run River Access",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "The inventory point is at the former power facility, with no manager or permission URL. Paddling access descriptions report no-trespassing signs. Legal hatchery retention exists below the watershed boundary, but that does not authorize this private/gated approach; Dodge Park supplies the supported lower-river option.",
+      "status": "excluded",
+      "reason": "Excluded as restricted water-supply property. PortlandMaps confirms City of Portland ownership at the former powerhouse (00686975, 52.7 acres; 00686902, 369.18 acres), with no-trespassing signs reported. Public lower Bull Run River access is supplied downstream at sandy-dodge-confluence-bank.",
       "sourceUrls": [
         "https://mthoodh2o.blogspot.com/2010/03/back-to-bull-run.html",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Corbett Station",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "The old ODOT ramp has been gated since 1999. The estuary access guide describes unofficial parking; no lawful land-parking and bank route was established. Boat landing permission does not resolve land access.",
+      "status": "excluded",
+      "reason": "Excluded as a gated, closed state highway boat ramp. PortlandMaps confirms Oregon highway commission ownership (R177900210, 0.34 acres) on Oregon State Marine Board OBJECTID 633; the Estuary Partnership confirms the ramp has been gated since 1999 with only unofficial parking.",
       "sourceUrls": [
         "https://www.estuarypartnership.org/locations/launch-point/corbett-station",
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "The Fishery",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "Private marina and boat ramp at Dodson. Boat launch use is documented, but a public or paid bank-fishing agreement was not found. Do not assume the dock or ramp may be occupied by anglers.",
+      "status": "excluded",
+      "reason": "Excluded as a private commercial marina. Oregon State Marine Board OBJECTID 1304 lists private ownership and management, and PortlandMaps confirms The Fishery Inc. ownership (R956350030, 3.74 acres) with no public or paid bank-fishing agreement.",
       "sourceUrls": [
         "https://www.bestfishinginamerica.com/or-shad-fishing-in-oregon.html",
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Multnomah Falls",
@@ -8210,13 +8280,16 @@
     {
       "name": "Tanner Creek mouth",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "Potential seasonal hatchery salmon bank fishery, but Tanner Creek below the railroad is closed August 16 through November 30. The neighboring Columbia boundary has a separate shorter closure. Exact public shore entry and marker line were not resolved sufficiently to send a beginner here.",
+      "status": "existing",
+      "reason": "Matched to existing active catalog listing columbia-tanner-creek-fishing-area, which covers the U.S. Army Corps of Engineers gravel bank and parking lot near Tanner Creek mouth.",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
         "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29",
+      "matchedSpotId": "columbia-tanner-creek-fishing-area"
     },
     {
       "name": "Bradford Island Recreation Area",
@@ -8244,45 +8317,65 @@
     {
       "name": "Eagle Creek mouth, Columbia Gorge",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "Seasonal salmon angling exists below the railroad, but road/trail access to the lawful mouth bank was not established independently of the rail corridor. The inland hiking creek is not a substitute for a keepable fishery.",
+      "status": "added",
+      "reason": "Added as inactive unresolved listing columbia-eagle-creek-mouth-bank at verified interior federal point 45.64227, -121.93086 (PortlandMaps parcel R957220110, United States of America, 35.74 acres). Interstate 84 and the active Union Pacific Railroad run behind the shoreline spit; legal parking and a lawful pedestrian crossing need on-site confirmation.",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
-        "https://www.eregulations.com/oregon/fishing/central-zone"
+        "https://www.eregulations.com/oregon/fishing/central-zone",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29",
+      "matchedSpotId": "columbia-eagle-creek-mouth-bank"
     },
     {
       "name": "Government Cove peninsula",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "The eastern peninsula is Confederated Tribes of Warm Springs land, with 2025 closure signs reported. Port-owned western launch references do not authorize the whole peninsula. Keep outside public map until the permitted parking-to-bank corridor is resolved.",
+      "status": "excluded",
+      "reason": "Excluded as tribal fee-title land with reported closures. Confederated Tribes of the Warm Springs owns the Government Cove peninsula east of the port business park, with 2025 closure signs documented in the Oregon Department of Energy recreation exhibit and no public bank-fishing authorization.",
       "sourceUrls": [
         "https://www.oregon.gov/energy/facilities/Facilities%20library/2026-02-27-CRTAPPDoc01-12-pASC-Recreation-Exhibit.pdf",
         "https://www.portofcascadelocks.gov/business-park"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Sharon Nesbit Heritage Park / Sandy Riverfront Park / Depot Park",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "The city confirms a new park opened in 2026, legal parking and a raised riverside walkway/viewing platform. Available aerial imagery predates that work. A dry shore fishing position reachable from the new path has not yet been established; a viewing platform alone is insufficient.",
+      "status": "added",
+      "reason": "Added as inactive unresolved listing sandy-sharon-nesbit-heritage-park-bank on the west bank of the Sandy River opposite lewis-clark-sandy-north-bank on the east bank. Municipal Depot Park parcels directly abut the private commercial event-venue lot at 411 East Historic Columbia River Highway; public parking boundaries and a signed descent off the raised boardwalk to dry cobble footing need on-site confirmation.",
       "sourceUrls": [
         "https://www.troutdaleoregon.gov/publicworks/page/sharon-nesbit-heritage-park",
-        "https://www.troutdaleoregon.gov/commdev/page/park-and-trail-projects"
+        "https://www.troutdaleoregon.gov/commdev/page/park-and-trail-projects",
+        "https://www.troutdaleoregon.gov/407/Sharon-Nesbit-Heritage-Park",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29",
+      "matchedSpotId": "sandy-sharon-nesbit-heritage-park-bank"
     },
     {
       "name": "Wahkeena Pond",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "Named in the fishing regulations with Hartman-type limits, but no manager-supported parking-to-shore route was found separate from the highway and railroad corridor. Do not add a random pond coordinate as bank access.",
+      "status": "existing",
+      "reason": "Matched to existing active catalog listing hartman-pond-east-dock. Live Oregon Department of Fish and Wildlife Columbia River Zone regulations explicitly direct Wahkeena Pond to the Hartman Pond entry, and centered imagery confirms no separate second pond west of Hartman Pond inside Benson State Recreation Area.",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29",
+      "matchedSpotId": "hartman-pond-east-dock"
     },
     {
       "name": "Waterfront Park",
@@ -8452,24 +8545,29 @@
     {
       "name": "Hood River Access (RM 6)",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "Marine Board lists a roadside Hood River put-in, but manager and legal parking details are absent. County Tucker Park is a supported nearby shore alternative. No private orchard crossing or random road pullout is assumed.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks verified public shoreline ownership or a documented manager for the roadside Hood River river-mile-6 point. Oregon State Marine Board OBJECTID 1457 omits manager, owner, parking, and web link, and July 25, 2025 aerial imagery shows steep bridge and orchard slopes 0.65 miles east of hood-tucker-park-bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.hoodrivercounty.gov/tuckerpark2"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Upper Twin Lake, Mt. Hood",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "deferred",
-      "reason": "Public trail access established. Unlike Lower Twin, the lake was not found in the current ODFW high-lake fishery list; searches repeatedly conflated it with other Twin Lakes. Fish presence and a useful keeper population remain unresolved.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks primary Oregon Department of Fish and Wildlife fishery confirmation for Mount Hood Upper Twin Lake. The live Mid-Columbia high-lakes stocking list includes Lower Twin Lake (lower-twin-lake-shore) and omits Mount Hood Upper Twin Lake; the Willamette Zone brook-trout exception for Upper Twin applies specifically to Bull of the Woods Wilderness Area.",
       "sourceUrls": [
         "https://myodfw.com/articles/high-lakes-stocking-schedule-mid-columbia-district",
-        "https://www.onxmaps.com/backcountry/trails/hiking/us/oregon/twin-lakes-trail-495-7861kp1xpzlm"
+        "https://www.onxmaps.com/backcountry/trails/hiking/us/oregon/twin-lakes-trail-495-7861kp1xpzlm",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Salmon River above Final Falls",
@@ -9205,54 +9303,67 @@
       "name": "Bonnie Lure Clackamas mainstem bank",
       "region": "Upper Clackamas and Estacada",
       "auditRegion": "or-south",
-      "status": "deferred",
-      "reason": "ODFW identifies Bonnie Lure for mainstem bank fishing. Its newer habitat survey maps the public confluence and several wood-filled or seasonally wet channels. Aerials do not establish a continuous dry trail across those channels to a separate mainstem casting point.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks evidence of a separate bank corridor distinct from existing active listing or-bonnie-bank inside the same 33-acre Bonnie Lure State Recreation Site (Oregon Parklands OBJECTID 21720). October 15, 2025 imagery shows wood-filled seasonal side channels and private north and west parcels.",
       "sourceUrls": [
         "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
         "https://odfw-aqi.forestry.oregonstate.edu/sites/default/files/2023-11/2024%20Clack%20FIP%20Progress%20Report%20FINAL.pdf",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.385,45.3489,-122.375,45.3559&bboxSR=4326&imageSR=4326&size=900,630&format=jpg&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.385,45.3489,-122.375,45.3559&bboxSR=4326&imageSR=4326&size=900,630&format=jpg&f=image",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "McIver Dog Creek and hatchery intake banks",
       "region": "Upper Clackamas and Estacada",
       "auditRegion": "or-south",
-      "status": "deferred",
-      "reason": "The park map and ground account support fishing near the Riverside day-use bend. The exact junction and dry casting position need confirmation before listing a distinct bank beyond the already mapped upper ramp.",
+      "status": "added",
+      "reason": "Added as inactive unresolved listing clackamas-mciver-hatchery-intake-bank covering the mid-park Clackamas River mainstem reach between or-mciver-upper-bank and milo-mciver-riverbend-bank on Oregon Parks and Recreation Department parcels (00933468, 00933299, and 00912622). Dog Creek itself is closed to all angling; exact intake markers and day-use angler parking boundaries need on-site confirmation.",
       "sourceUrls": [
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=102",
         "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland",
-        "https://www.oregonhikers.org/field_guide/Milo_McIver_Riverside_Loop_Hike"
+        "https://www.oregonhikers.org/field_guide/Milo_McIver_Riverside_Loop_Hike",
+        "https://myodfw.com/clackamas-hatchery-visitors-guide",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx"
       ],
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-29",
+      "state": "OR",
+      "matchedSpotId": "clackamas-mciver-hatchery-intake-bank"
     },
     {
       "name": "River Mill north bank and Faraday powerhouse reach",
       "region": "Upper Clackamas and Estacada",
       "auditRegion": "or-south",
-      "status": "deferred",
-      "reason": "The historic state inventory describes bank fishing. Current PGE access information identifies the lake approach and the 2026 rules map restricted powerhouse and dam reaches. A current public parking-to-dry-bank route for the separate historic banks has not been established.",
+      "status": "unresolved",
+      "reason": "Left off the map as unresolved because map inclusion lacks evidence of a current public bank-fishing corridor distinct from or-mciver-upper-bank, or-estacada-mciver-bank, and faraday-lake-north-shore. June 9, 2025 imagery shows River Mill Dam spillway booms, utility infrastructure, and private frontage along the north bank.",
       "sourceUrls": [
         "https://docs.streamnetlibrary.org/StreamNet_References/ORsn60514.pdf",
         "https://www.ferc.gov/sites/default/files/2020-06/P-2195-161-EA.pdf",
         "https://portlandgeneral.com/about/parks-campgrounds/faraday-lake",
         "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
       ],
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Riverside Trail south-end roadside approach",
       "region": "Upper Clackamas and Estacada",
       "auditRegion": "or-south",
-      "status": "deferred",
-      "reason": "A March 2025 field account documents a separate shoulder pullout, a small sandy spur and a rocky opening farther downstream. The Forest Service trail map does not establish designated parking at this pullout. Current slide damage and the two dry stances need confirmation.",
+      "status": "existing",
+      "reason": "Matched to existing inactive catalog listing upper-clackamas-riverside-trail-bank, which already records the Forest Road 4600-039 parking gap and cobble beach reach. The U.S. Forest Service trail page (updated November 24, 2026) still warns of fire-damaged trees and slides.",
       "sourceUrls": [
         "https://www.mywildadventure.com/post/south-end-of-riverside-trail-723",
         "https://www.fs.usda.gov/r06/mthood/recreation/trails/riverside-trail-723",
         "https://www.fs.usda.gov/r06/mthood/alerts/clackamas-river-rd-fires"
       ],
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-29",
+      "state": "OR",
+      "matchedSpotId": "upper-clackamas-riverside-trail-bank"
     },
     {
       "name": "Summit Lake · southwest launch bank",
@@ -9825,24 +9936,18 @@
       "name": "Cathedral Park upstream fishing pier",
       "region": "Multnomah County and lower Willamette",
       "pass": "both",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
-      "evidence": "Portland designates the upstream pier for fishing and light watercraft. The existing Cathedral Bank entry uses a different position. Bridge repair persists near North Crawford Street through December.",
+      "checkedAt": "2026-12-29",
       "sourceUrls": [
         "https://www.portland.gov/parks/fishing-portland-parks",
         "https://stage.oregon.gov/odot/projects/pages/project-details.aspx?project=37899"
       ],
-      "matchedSpotId": "cathedral-park-downstream-bank",
+      "matchedSpotId": "cathedral-park-upstream-fishing-pier",
       "marineBoardAssetIds": [
         389
       ],
-      "launchSides": {
-        "mapped bank": "Existing downstream bank approach has its own record.",
-        "upstream pier": "Separate permitted structure. Current construction-safe route needs verification."
-      },
-      "remainingEvidence": "Verify a current legal parking-to-pier route clear of construction. The existing downstream-bank record does not settle this pier.",
-      "status": "deferred",
-      "reason": "Portland designates the upstream pier for fishing and light watercraft. The existing Cathedral Bank entry uses a different position. Bridge repair persists near North Crawford Street through December."
+      "status": "existing",
+      "reason": "Matched to existing inactive catalog listing cathedral-park-upstream-fishing-pier, which already tracks the upstream fishing pier and Oregon Department of Transportation bridge-work access status.",
+      "state": "OR"
     },
     {
       "name": "Duckworth Memorial Dock signed area",
@@ -9863,25 +9968,19 @@
       "name": "Kelley Point outer canoe launch",
       "region": "Multnomah County and Columbia Slough",
       "pass": "both",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
-      "evidence": "Portland's project notice closes the small canoe lot and launch area during trail construction. The Willamette bank record uses the open interior lot.",
+      "checkedAt": "2026-12-29",
       "sourceUrls": [
         "https://www.portland.gov/parks/construction/kelley-point-park-trail-project",
         "https://www.portland.gov/parks/fishing-portland-parks",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
       ],
-      "matchedSpotId": "kelley-point-willamette-bank",
+      "matchedSpotId": "kelley-point-columbia-slough-bank",
       "marineBoardAssetIds": [
         36
       ],
-      "launchSides": {
-        "pond-ward path": "No current separate legal dry position established during construction.",
-        "road-ward access": "The paved park path has open sections. Its approach to a dry slough stance was not confirmed."
-      },
-      "remainingEvidence": "Find a dated reopening, and establish casting access outside the active canoe lane.",
-      "status": "deferred",
-      "reason": "Portland's project notice closes the small canoe lot and launch area during trail construction. The Willamette bank record uses the open interior lot."
+      "status": "existing",
+      "reason": "Matched to existing active catalog listing kelley-point-columbia-slough-bank covering the outer Columbia Slough canoe launch and bank inside Kelley Point Park.",
+      "state": "OR"
     },
     {
       "name": "Roehr and Foothills docks",
@@ -9902,34 +10001,32 @@
       "name": "Small Fry Lake",
       "region": "Clackamas County and upper Clackamas",
       "pass": "both",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
-      "evidence": "Published fishing rules permit youth trout angling year-round. Portland General Electric closes Promontory Park seasonally. This is a separate children's pond rather than the reservoir at the campground-side dock.",
+      "checkedAt": "2026-12-29",
       "sourceUrls": [
         "https://portlandgeneral.com/about/parks-campgrounds/promontory-park",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://myodfw.com/articles/50-places-go-fishing-within-60-minutes-portland"
       ],
-      "remainingEvidence": "Check the warm-season entrance route, legal public parking, and shore when the campground opens.",
-      "status": "deferred",
-      "reason": "Published fishing rules permit youth trout angling year-round. Portland General Electric closes Promontory Park seasonally. This is a separate children's pond rather than the reservoir at the campground-side dock."
+      "status": "existing",
+      "reason": "Matched to existing inactive catalog listing small-fry-lake-promontory-youth-bank covering the youth-only Small Fry Lake pond inside Promontory Park.",
+      "state": "OR",
+      "matchedSpotId": "small-fry-lake-promontory-youth-bank"
     },
     {
       "name": "Sauvie Island Big Eddy fishing platform",
       "region": "Multnomah County and Gilbert River",
       "pass": "both",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
-      "evidence": "Oregon Fish and Wildlife photographs identify the Gilbert River platform. Aerial imagery shows the parking area and deck. The named Gilbert River winter angling ban applies upstream of the confluence pier. The year-round wildlife-area exception names a disabled anglers pier, without confirming this upstream property can be reached legally in winter.",
+      "checkedAt": "2026-12-29",
       "sourceUrls": [
         "https://www.flickr.com/photos/odfw/16468173094",
         "https://www.oregonhikers.org/field_guide/Big_Eddy_Trailhead",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://myodfw.com/sauvie-island-wildlife-area-visitors-guide"
       ],
-      "remainingEvidence": "Confirm whether the upstream platform has seasonal access separate from the confluence pier, and verify who may fish from it.",
-      "status": "deferred",
-      "reason": "Oregon Fish and Wildlife photographs identify the Gilbert River platform. Aerial imagery shows the parking area and deck. The named Gilbert River winter angling ban applies upstream of the confluence pier. The year-round wildlife-area exception names a disabled anglers pier, without confirming this upstream property can be reached legally in winter."
+      "status": "existing",
+      "reason": "Matched to existing inactive catalog listing gilbert-river-big-eddy-fishing-pier covering the Sauvie Island Big Eddy accessible fishing platform.",
+      "state": "OR",
+      "matchedSpotId": "gilbert-river-big-eddy-fishing-pier"
     },
     {
       "name": "Cheadle Lake Regional Park",
@@ -10091,9 +10188,9 @@
     {
       "name": "Astoria Sixth Street Riverwalk land margins",
       "region": "or-portland-columbia",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The Riverwalk reaches the foot of Sixth Street. The aerial shows low riprap immediately west of the viewing platform and built-over-water frontage immediately east.",
+      "status": "added",
+      "matchedSpotId": "columbia-astoria-sixth-street-riverwalk-bank",
+      "reason": "Added as inactive unresolved listing columbia-astoria-sixth-street-riverwalk-bank on City of Astoria parklands (Oregon Parklands OBJECTID 2438) along the open public Riverwalk with zero stated fishing ban. Public parking limits, west riprap parcel boundaries, and safe casting space clear of foot traffic and commercial piers need on-site confirmation.",
       "sourceUrls": [
         "https://www.astoria.gov/Parks/River_Walk.aspx?deptid=14",
         "https://www.astoria.gov/Assets/dept_14/pm/pdf/astoria%20parks%20and%20recreation%20comprehensive%20master%20plan%202016.pdf#page=295",
@@ -10102,29 +10199,32 @@
         "https://myodfw.com/recreation-report/fishing-report/columbia-zone",
         "https://www.astoria.gov/Riverwalk.aspx?deptid=14",
         "https://www.astoria.gov/6th_Street_Viewing_Platform.aspx?deptid=14",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13785540.027%2C5810939.943%2C-13785310.027%2C5811112.443&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13785540.027%2C5810939.943%2C-13785310.027%2C5811112.443&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx"
       ],
       "auditRegion": "or-portland-columbia",
-      "checkedAt": "2026-12-12",
-      "state": "OR",
-      "remainingEvidence": "Confirm the City’s public boundary at the west rock margin, a defensible dry stance at ordinary tides, and a public walk from an identified parking space."
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Astoria Fourteenth Street Riverwalk land margins",
       "region": "or-portland-columbia",
-      "status": "deferred",
+      "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "The Riverwalk crosses the street end behind raised structures. The aerial shows a very short strip of rock between the pier entrance and the building to the east. West of the entrance, over-water commercial frontage occupies the edge.",
+      "reason": "Left off the map as unresolved because map inclusion lacks evidence of a public shore-fishing bank separate from over-water commercial frontage. Oregon Parklands lists zero municipal park parcel at Fourteenth Street, and July 7, 2025 aerial imagery shows over-water commercial structures occupying the shoreline beside a narrow rock strip at the street end.",
       "sourceUrls": [
         "https://www.astoria.gov/Riverwalk.aspx?deptid=14",
         "https://d3n9y02raazwpg.cloudfront.net/astoria/6f969b5b-470a-11ec-a798-0050569183fa-6130c732-0c17-4c02-8841-f0d149b4bb37-1662150728.pdf#page=35",
         "https://www.astoria.gov/assets/dept_14/pm/images/IMG_0578.jpeg",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13784726.225%2C5810737.341%2C-13784436.225%2C5810954.841&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13784726.225%2C5810737.341%2C-13784436.225%2C5810954.841&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
       "auditRegion": "or-portland-columbia",
-      "checkedAt": "2026-12-12",
-      "state": "OR",
-      "remainingEvidence": "Identify a city-authorized casting position on land and a continuous public approach at the street end."
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Mugg County Park casting deck",
@@ -10605,31 +10705,31 @@
     {
       "name": "Klickitat Mineral Springs ramp",
       "region": "Columbia Gorge",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "WDFW acquired this unit for public fishing and documents visitor parking, a campground and boat launch. The public route estimate is 130.32 minutes. The aerial shows a gravel lot and thick bank vegetation, with possible narrow gravel at the bend. Exact dry stance and the ladder of reach restrictions need a focused higher-resolution and signage check.",
+      "status": "existing",
+      "matchedSpotId": "klickitat-mineral-springs-campground-bank",
+      "reason": "Matched to existing inactive catalog listing klickitat-mineral-springs-campground-bank covering the Washington Department of Fish and Wildlife Mineral Springs ramp and campground.",
       "sourceUrls": [
         "https://wdfw.wa.gov/places-to-go/water-access-sites/mineral-springs-1655",
         "https://wdfw.wa.gov/places-to-go/wildlife-areas/mineral-springs-wildlife-area-unit",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
       ],
       "auditRegion": "Columbia Gorge",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
       "name": "Klickitat Turkey Hole take-out",
       "region": "Columbia Gorge",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "WDFW identifies the official river mile 4.8 take-out and warns of hazardous conditions and active treaty fishing farther downstream. The route is 109.56 minutes. Image shows a campground clearing under a narrow wooded river margin. Establish the exact station relative to the fishway closure and the bank descent.",
+      "status": "existing",
+      "matchedSpotId": "klickitat-turkey-hole-bank",
+      "reason": "Matched to existing inactive catalog listing klickitat-turkey-hole-bank covering the Washington Department of Fish and Wildlife Turkey Hole take-out at river mile 4.8.",
       "sourceUrls": [
         "https://wdfw.wa.gov/places-to-go/water-access-sites/turkey-hole-1534",
         "https://wdfw.wa.gov/sites/default/files/publications/01846/wdfw01846.pdf#page=45",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
       ],
       "auditRegion": "Columbia Gorge",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -10683,15 +10783,15 @@
     {
       "name": "Columbia Hills separate Columbia River ramp",
       "region": "Columbia Gorge",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "State Parks confirms a second ramp on the mainstem. The lake bank ID is a different waterbody. A lawful land-based casting lane away from launch traffic remains open on the available evidence.",
+      "status": "existing",
+      "matchedSpotId": "columbia-hills-state-park-river-launch-bank",
+      "reason": "Matched to existing active catalog listing columbia-hills-state-park-river-launch-bank covering the separate Columbia River mainstem boat ramp at Columbia Hills Historical State Park.",
       "sourceUrls": [
         "https://parks.wa.gov/find-parks/state-parks/columbia-hills-historical-state-park",
         "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
       ],
       "auditRegion": "Columbia Gorge",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -10779,9 +10879,9 @@
     {
       "name": "Lacamas Creek lower trail",
       "region": "Clark local waters",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "Camas identifies a gravel trailhead at Third Avenue and a public lower-falls bridge. A 2024 closure ended. Clark County documents separate 2026 work involving a northeast trail bridge. The public path runs above the creek, and the last descent to a safe bank with legal keeper prospects still needs direct inspection.",
+      "status": "existing",
+      "matchedSpotId": "lacamas-creek-third-avenue-bank",
+      "reason": "Matched to existing inactive catalog listing lacamas-creek-third-avenue-bank, duplicate of legacy row 63 for the lower Lacamas Creek trailhead.",
       "sourceUrls": [
         "https://www.cityofcamas.us/parksrec/page/lacamas-creek-trail",
         "https://clark.wa.gov/public-works/lacamas-regional-park",
@@ -10789,7 +10889,7 @@
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
       ],
       "auditRegion": "Clark local waters",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -10823,15 +10923,15 @@
     {
       "name": "Ridgefield Division Street shore launch",
       "region": "Clark local waters",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "Water trail identifies a distinct shore launch. Port and city materials do not distinguish a legal casting stance clear of boats and haven’t established the entire walk from visitor parking to that separate margin.",
+      "status": "existing",
+      "matchedSpotId": "lake-river-division-street-bank",
+      "reason": "Matched to existing active catalog listing lake-river-division-street-bank covering the Division Street hand-carry launch and shore edge in Ridgefield.",
       "sourceUrls": [
         "https://www.estuarypartnership.org/locations/launch-point/division-streetridgefield-shore-launch",
         "https://portridgefield.org/boat-and-kayak-launch-1"
       ],
       "auditRegion": "Clark local waters",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -11071,15 +11171,15 @@
     {
       "name": "Avery Park shared ramp",
       "region": "Columbia Gorge",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "Corps allows ramp use outside Treaty commercial fishing seasons and closes the west side to vehicles while allowing day use. The current commercial dates and legal foot route to a dry standing spot need site confirmation. The area’s parking limits apply independently of state sport fishing rules.",
+      "status": "existing",
+      "matchedSpotId": "columbia-avery-park-bank",
+      "reason": "Matched to existing inactive catalog listing columbia-avery-park-bank covering the U.S. Army Corps of Engineers Avery Park shared launch and shoreline.",
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
         "https://www.oregon.gov/odot/RPTD/STIFDiscretionary/52_2_MAP-CRITFC_fishing-access-sites.pdf#page=1"
       ],
       "auditRegion": "Columbia Gorge",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -11206,15 +11306,15 @@
     {
       "name": "Oklahoma Campground upper Little White Salmon",
       "region": "Columbia Gorge",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "Forest Service posted the campground temporarily closed. Road screen is 111.57 minutes to the camp. The aerial shows riparian canopy and hides the exact permissible stopping place and dry riverbank. Confirm a site manager reopening before using the campground route.",
+      "status": "existing",
+      "matchedSpotId": "little-white-salmon-oklahoma-campground-bank",
+      "reason": "Matched to existing inactive catalog listing little-white-salmon-oklahoma-campground-bank covering the closed U.S. Forest Service Oklahoma Campground reach.",
       "sourceUrls": [
         "https://www.fs.usda.gov/r06/giffordpinchot/recreation/oklahoma-campground",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
       ],
       "auditRegion": "Columbia Gorge",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -11235,15 +11335,15 @@
     {
       "name": "The Dalles Dam North Shore launch",
       "region": "Columbia Gorge",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "Corps advertises fishing, launch, overlook and day use. The current view shows paved parking and a long structure enclosing the launch. A mapped sport-fishing zone that is outside the restricted dam or treaty facilities and a dry casting position clear of the ramp could not be verified. Road screen to the facility is 112.01 minutes.",
+      "status": "existing",
+      "matchedSpotId": "columbia-the-dalles-north-shore-bank",
+      "reason": "Matched to existing inactive catalog listing columbia-the-dalles-north-shore-bank covering The Dalles Dam North Shore launch and park.",
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060"
       ],
       "auditRegion": "Columbia Gorge",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -11338,9 +11438,9 @@
     {
       "name": "Ridgefield River S bridge and refuge bank designations",
       "region": "Clark local waters",
-      "status": "deferred",
+      "status": "excluded",
       "matchedSpotId": null,
-      "reason": "50 CFR permits designated refuge fishing March 1 through September 30. The old refuge plan specifies a bank north of the entrance bridge, replaced in 2019 and 2020. The current Friends rules prohibit fishing throughout the refuge and the current official rules page does not identify a signed bank. Site-level manager designation and a current public route are required before mapping.",
+      "reason": "Excluded because current refuge rules bar fishing across the unit. Verified live in a hidden browser session on December 29, 2026: the U.S. Fish and Wildlife Service rules page (updated November 2, 2026) omits fishing and confines visitors to designated walking trails, 50 Code of Federal Regulations 32.66(i)(4) allows fishing only in designated areas (none currently named), and Friends of Ridgefield National Wildlife Refuge posts No Fishing.",
       "sourceUrls": [
         "https://www.ecfr.gov/current/title-50/chapter-I/subchapter-C/part-32/subpart-B/section-32.66#p-32.66(i)(4)",
         "https://www.govinfo.gov/content/pkg/GOVPUB-I49-PURL-gpo7865/pdf/GOVPUB-I49-PURL-gpo7865.pdf#page=135",
@@ -11348,7 +11448,7 @@
         "https://www.fws.gov/locations/ridgefield-national-wildlife-refuge/rules-and-policies"
       ],
       "auditRegion": "Clark local waters",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -11461,9 +11561,9 @@
     {
       "name": "Rowland Lake south SR 14 fishing turnout",
       "region": "Columbia Gorge",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "State shore inventory describes south-side gravel parking with shoreline access east and west and prohibits using the railroad side. The corrected exact aerial shows an independent public-looking turnout with dry grass and gravel, separated from the north lake by SR 14. WDFW stocks trout only in north Rowland. Its fisheries survey did not sample the south basin and species there lack specific keeper crappie proof.",
+      "status": "existing",
+      "matchedSpotId": "rowland-lake-south-highway-bank",
+      "reason": "Matched to existing active catalog listing rowland-lake-south-highway-bank covering the south State Route 14 fishing turnout at Rowland Lake.",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/rowland-lake",
         "https://wdfw.wa.gov/sites/default/files/publications/00317/wdfw00317.pdf#page=7",
@@ -11471,15 +11571,15 @@
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
       ],
       "auditRegion": "Columbia Gorge",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
       "name": "Vancouver Lake flushing channel lake-side shoreline",
       "region": "Clark local waters",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "County access plan and WDFW inventory identify a bank fishery at the lake outlet. WDFW restricts lake shore within 400 feet of the outlet April 1 through May 31. Modern aerial shows small dry-looking ground beside the road, close to culverts and rowing club property. A manager-supported approach from legal parking clear of traffic and the tidal structure is still needed.",
+      "status": "existing",
+      "matchedSpotId": "vancouver-lake-flushing-channel-shore",
+      "reason": "Matched to existing active catalog listing vancouver-lake-flushing-channel-shore covering the Vancouver Lake flushing channel bank and seasonal 400-foot outlet closure.",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/vancouver-lake",
         "https://clark.wa.gov/sites/default/files/media/document/2024-01/2023%20Vancouver_Lake_Management_Plan.pdf#page=39",
@@ -11487,7 +11587,7 @@
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
       ],
       "auditRegion": "Clark local waters",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -11553,9 +11653,9 @@
     {
       "name": "Kelley Point canoe launch and slough margins",
       "region": "or-portland-columbia",
-      "status": "deferred",
-      "matchedSpotId": "kelley-point-willamette-bank",
-      "reason": "Portland permits bank fishing in this park and identifies the small Columbia Slough lot and gravel launch as affected by the trail project. The current manager and Marine Board pages still carry the closure. The west-bank record has its own interior lot and Willamette beach.",
+      "status": "existing",
+      "matchedSpotId": "kelley-point-columbia-slough-bank",
+      "reason": "Matched to existing active catalog listing kelley-point-columbia-slough-bank, duplicate of legacy row 815 for the Kelley Point Columbia Slough launch.",
       "sourceUrls": [
         "https://www.portland.gov/parks/fishing-portland-parks",
         "https://www.portland.gov/parks/kelley-point-park",
@@ -11563,7 +11663,7 @@
         "https://www.accesstrails.org/overview/kelley-point/ewExternalFiles/Kelley%20Point%20Park%20map.pdf"
       ],
       "auditRegion": "or-portland-columbia",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -11583,9 +11683,9 @@
     {
       "name": "Small Fry Lake",
       "region": "or-clackamas-hood",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "ODFW specifies youth-only fishing and a daily limit of two trout without a minimum length. The owner's age ceiling is 17. The posted state season is year-round and the Marine Board reports Promontory campground, marina, and ramp closed for winter. PGE calls the pond a separate day-use area and describes early summer stocking. The existing Promontory access is a reservoir dock.",
+      "status": "existing",
+      "matchedSpotId": "small-fry-lake-promontory-youth-bank",
+      "reason": "Matched to existing inactive catalog listing small-fry-lake-promontory-youth-bank, duplicate of legacy row 817 for the youth-only Small Fry Lake pond.",
       "sourceUrls": [
         "https://myodfw.com/articles/fishing-opportunities-youth-and-disabled-anglers",
         "https://portlandgeneral.com/about/parks-campgrounds/promontory-park",
@@ -11593,7 +11693,7 @@
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
       ],
       "auditRegion": "or-clackamas-hood",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -11943,16 +12043,16 @@
     {
       "name": "Cathedral Park upstream 2024 fishing pier",
       "region": "or-portland-columbia",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The city names the upstream pier for fishing, separate from the downstream bank. Centered imagery establishes the floating deck and gangway. ODOT confirms Cathedral Park remains open with temporary closures and detours at bridge columns. The December 2026 to March 2027 work postcard places current activity on both sides of N Crawford. The agency illustration shows enclosing fencing beside paths and gives no current uninterrupted route from the nearby city lots.",
+      "status": "existing",
+      "matchedSpotId": "cathedral-park-upstream-fishing-pier",
+      "reason": "Matched to existing inactive catalog listing cathedral-park-upstream-fishing-pier, duplicate of legacy row 813 for the upstream Cathedral Park fishing pier.",
       "sourceUrls": [
         "https://www.portland.gov/parks/fishing-portland-parks",
         "https://www.oregon.gov/odot/projects/pages/project-details.aspx?project=37899",
         "https://www.oregon.gov/odot/Projects/Project%20Documents/SJB%20Work%20Resumes%20Postcard%20WEB%20%282024%29.pdf#page=1"
       ],
       "auditRegion": "or-portland-columbia",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -12019,9 +12119,9 @@
     {
       "name": "Tanner Creek mouth and Bradford Island Oregon-bank access",
       "region": "or-gorge-east",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "USACE describes recreational fishing on parts of Bradford Island and the trail alignment at Tanner Creek. Oregon’s 2026 Columbia rule defines shore closures and seasonal brackets around both dam infrastructure and Tanner Creek. Oregon Health Authority advises against eating resident fish in the Bradford Island-to-Ruckel Creek reach. ODFW’s December 10 report identifies release-only sturgeon and closed creel monitoring. The June report of legal shad fishing supports a seasonal lead.",
+      "status": "existing",
+      "matchedSpotId": "columbia-tanner-creek-fishing-area",
+      "reason": "Matched to existing active catalog listing columbia-tanner-creek-fishing-area covering the U.S. Army Corps of Engineers Tanner Creek mouth shore below Bonneville Dam. Separate Bradford Island dam-side bank restrictions and the zero-meal resident-fish consumption advisory remain documented in that record.",
       "sourceUrls": [
         "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
         "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
@@ -12030,7 +12130,7 @@
         "https://www.youtube.com/watch?v=WL2vLhHTvUQ"
       ],
       "auditRegion": "or-gorge-east",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -12524,9 +12624,9 @@
     {
       "name": "John Day County Park near Astoria, fishing and transit dock",
       "region": "or-portland-columbia",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The county plan identifies fishing and a fishing/transit dock, with a paved fee lot. The independent Estuary Partnership describes moderate tide and a busy public launch. The 115.2-minute approach leads to the paved lot. Aerial inspection identifies a single boarding structure extending into the inner channel and a narrow grass edge at the launch. The far bank is separated by water. The Northwest exception for John Day River in Clatsop County specifies year-round hatchery steelhead and hatchery Chinook and allows bait. Regulations for the eastern Oregon John Day are a different entry.",
+      "status": "existing",
+      "matchedSpotId": "john-day-clatsop-county-park-fishing-dock",
+      "reason": "Matched to existing inactive catalog listing john-day-clatsop-county-park-fishing-dock covering the Clatsop County Park fishing and transit dock near Astoria.",
       "sourceUrls": [
         "https://www.clatsopcounty.gov/media/11356#page=5",
         "https://www.clatsopcounty.gov/media/11356#page=20",
@@ -12535,7 +12635,7 @@
         "https://www.eregulations.com/oregon/fishing/northwest-zone"
       ],
       "auditRegion": "or-portland-columbia",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16163,12 +16263,18 @@
       "region": "Multnomah and Columbia Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Kept off the map as unresolved because map inclusion still lacks evidence of an accepted keeper shore fishery or lawful road-end bank entry.",
+      "reason": "Superseded summary row. All six named Columbia County and Sauvie Island leads are individually updated as of December 29, 2026: Laurel Beach is mapped as inactive unresolved listing columbia-laurel-beach-rainier-bank; Webster Pond, Datis Park, Dalton Lake, Hudson-Parcher Park, and Scappoose recreational vehicle park stay individually unresolved with missing map-inclusion facts recorded on their primary audit rows.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.cityofrainier.com/beach-access/",
+        "https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0",
+        "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/hudson-parcher-park",
+        "https://www.columbia-city.org/city-parks-and-recreation/"
       ],
-      "auditRegion": "or-omissions-2026-12-22"
+      "auditRegion": "or-omissions-2026-12-22",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Clackamas and Sandy Oregon State Marine Board launches matching existing baseline parks (9 Oregon State Marine Board rows + 2 prior deferred)",
@@ -16199,11 +16305,15 @@
       "region": "Clackamas and East Multnomah Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Seven remaining prior deferred leads stay unresolved; Eagle Creek National Fish Hatchery bank is now individually mapped as inactive unresolved listing eagle-creek-hatchery-below-deadline-bank.",
+      "reason": "Superseded summary row. Eight named Clackamas, Sandy, and Gorge leads are individually updated as of December 29, 2026: Eagle Creek National Fish Hatchery bank (eagle-creek-hatchery-below-deadline-bank), Sharon Nesbit Heritage Park (sandy-sharon-nesbit-heritage-park-bank), Milo McIver Hatchery and Riverside reach (clackamas-mciver-hatchery-intake-bank), and Eagle Creek mouth (columbia-eagle-creek-mouth-bank) are individually mapped as inactive unresolved listings; Riverside Trail south pullout matches upper-clackamas-riverside-trail-bank; Wahkeena Pond matches hartman-pond-east-dock; Bonnie Lure mainstem and River Mill/Faraday reach stay individually unresolved on their primary audit rows.",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://myodfw.com/articles/regulation-updates",
-        "https://www.fws.gov/locations/eagle-creek-national-fish-hatchery"
+        "https://www.fws.gov/locations/eagle-creek-national-fish-hatchery",
+        "https://www.troutdaleoregon.gov/407/Sharon-Nesbit-Heritage-Park",
+        "https://myodfw.com/clackamas-hatchery-visitors-guide",
+        "https://www.fs.usda.gov/r06/mthood/recreation/trails/riverside-trail-723",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
       "auditRegion": "or-omissions-2026-12-22",
       "checkedAt": "2026-12-29",
@@ -16238,12 +16348,15 @@
       "region": "Timber · Washington County",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Kept off the map as unresolved because public road and shore permission through surrounding forest ownership is not established.",
+      "reason": "Duplicate unresolved tracking row for Cochran Pond (primary row 382). PortlandMaps confirms private Stimson Lumber Co. ownership (3N6000000401, R2019413, 206.99 acres) under the pond, flanked by private JROC LLC and Port of Tillamook Bay rail-corridor parcels; public road and shore permission are not established.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
-      "auditRegion": "or-omissions-2026-12-22"
+      "auditRegion": "or-omissions-2026-12-22",
+      "state": "OR",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Mid-Willamette and Santiam prior deferred rows already mapped in baseline (11 prior open rows + 7 Oregon State Marine Board rows)",
@@ -24213,7 +24326,8 @@
     "docs/research/2026-12-29-north-pierce-south-king-kitsap-coverage-expansion.md",
     "docs/research/2026-12-29-yamhill-molalla-upper-clackamas-coverage-expansion.md",
     "docs/research/2026-12-29-lane-mckenzie-eugene-revisit-coverage-expansion.md",
-    "docs/research/2026-12-29-wa-interior-revisit-coverage-expansion.md"
+    "docs/research/2026-12-29-wa-interior-revisit-coverage-expansion.md",
+    "docs/research/2026-12-29-metro-gorge-west-revisit-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-29",
   "latestAccessFollowup": {
@@ -24261,19 +24375,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-29",
-    "baselineCommit": "5fb2e4a",
-    "report": "docs/research/2026-12-29-wa-interior-revisit-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-29-wa-interior-revisit.json",
-    "baselineLocations": 725,
-    "addedLocations": 10,
-    "totalLocations": 735,
-    "activeLocationsAdded": 1,
-    "inactiveLocationsAdded": 9,
+    "baselineCommit": "965f669",
+    "report": "docs/research/2026-12-29-metro-gorge-west-revisit-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-metro-gorge-west-revisit.json",
+    "baselineLocations": 735,
+    "addedLocations": 5,
+    "totalLocations": 740,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 5,
     "countsByState": {
       "WA": 265,
-      "OR": 470
+      "OR": 475
     },
-    "screenedCount": 30
+    "screenedCount": 51
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
@@ -25473,5 +25587,21 @@
       "OR": 464
     },
     "screenedCount": 39
+  },
+  "previousExpansionWaInteriorRevisit20261229": {
+    "checkedAt": "2026-12-29",
+    "baselineCommit": "5fb2e4a",
+    "report": "docs/research/2026-12-29-wa-interior-revisit-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-wa-interior-revisit.json",
+    "baselineLocations": 725,
+    "addedLocations": 10,
+    "totalLocations": 735,
+    "activeLocationsAdded": 1,
+    "inactiveLocationsAdded": 9,
+    "countsByState": {
+      "WA": 265,
+      "OR": 470
+    },
+    "screenedCount": 30
   }
 }

@@ -294450,5 +294450,1265 @@
       ],
       "reviewedAt": "2026-12-29"
     }
+  },
+  {
+    "id": "columbia-laurel-beach-rainier-bank",
+    "name": "Columbia River · Laurel Beach",
+    "generalAreaName": "Laurel Beach public shoreline south of Rainier",
+    "state": "OR",
+    "region": "Rainier · Columbia County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 46.0712,
+    "lng": -122.8996,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "Public sandy Columbia River beach about 1.5 miles south of Rainier off Laurelwood Road, separate from Prescott Beach to the southeast and Rainier Riverfront Park to the northwest.",
+    "scores": {
+      "seclusion": 6,
+      "bankQuantity": 7,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Trees and residential lots sit behind the railroad corridor away from the larger Rainier waterfront park.",
+      "bankQuantity": "June 10, 2025 aerial imagery shows a wide sandy shoreline extending along contiguous public Columbia County and state wildlife parcels.",
+      "bankQuality": "Dry footing and public descent past the active railroad track behind the beach need on-site confirmation.",
+      "accessEase": "Public road-end parking clear of neighboring residential driveways along Laurelwood Road needs confirmation.",
+      "waterManageability": "Tidal swings, ship wakes, and seasonal Columbia River current were not checked on site.",
+      "scenery": "Open lower Columbia River view flanked by forested shoreline and across-river Washington hills.",
+      "seasonalProspects": "Follows Rocky Point-Tongue Point line up to the Interstate 5 bridge rules for hatchery Chinook, hatchery coho, and hatchery steelhead, closing to salmon and steelhead retention April 1 through May 15; white sturgeon are catch and release only.",
+      "evidence": "Supported by the City of Rainier beach access listing, Columbia County tax-map public ownership records, Oregon fishing regulations, and June 10, 2025 aerial imagery."
+    },
+    "sources": [
+      {
+        "id": "rainier-beach-access-20261229",
+        "title": "City of Rainier: Beach Access and Day Use Parks",
+        "url": "https://www.cityofrainier.com/beach-access/",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Lists Laurel Beach off Laurelwood Road 1.5 miles south of Rainier on Highway 30 as a public Columbia River beach access."
+      },
+      {
+        "id": "columbia-county-tax-laurel-20261229",
+        "title": "Columbia County Assessor: Public tax-map ownership layer",
+        "url": "https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "ownership",
+        "supports": "Confirms two contiguous public shoreline parcels at Laurel Beach owned by Columbia County (1.93 acres) and the Oregon Department of Fish and Wildlife (0.59 acres), bordered by private residential and forest lots inland."
+      },
+      {
+        "id": "odfw-columbia-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Columbia River Zone regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Covers Rocky Point-Tongue Point line up to the Interstate 5 bridge salmon, steelhead, catch-and-release white sturgeon, and warmwater rules, closing salmon and steelhead retention from April 1 through May 15 on that reach (reopening May 16 through July 31 for hatchery jack Chinook and hatchery steelhead)."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Tracks in-season lower Columbia River salmon, steelhead, and white sturgeon emergency adjustments."
+      },
+      {
+        "id": "odfw-2027-regs-20261229",
+        "title": "Oregon Department of Fish and Wildlife: 2027 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Confirms 2027 licensing, Combined Angling Tag, Columbia River Basin Endorsement, barbless-hook salmon and steelhead rules, winter/spring openings, and the April 1 through May 15, 2027 salmon and steelhead closure on the Rocky Point-Tongue Point line up to the Interstate 5 bridge reach."
+      },
+      {
+        "id": "esri-laurel-beach-20261229",
+        "title": "Esri World Imagery centered on Laurel Beach south of Rainier",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.902000,46.069200,-122.896400,46.072800&bboxSR=4326&imageSR=4326&size=768,512&format=png&f=image",
+        "publishedAt": "2025-06-10",
+        "checkedAt": "2026-12-29",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, 0.5-meter resolution, captured 2025-06-10, inspected 2026-12-29) shows Highway 30 inland, Laurelwood Road descending through trees and neighboring homes, an active railroad track directly behind the shoreline, and a broad sandy beach."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Lists lower Columbia River white sturgeon (4 meals per month for vulnerable groups, 6 for everyone else), Columbia River and Oregon tributaries Pacific lamprey (2 and 4), and statewide bass (2 and 6) meal limits."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Cyanobacteria harmful algae bloom advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Confirms no active cyanobacteria advisory names the lower Columbia River at Rainier on December 29, 2026."
+      },
+      {
+        "id": "oha-habs-api-20261229",
+        "title": "Oregon Health Authority: Harmful algae bloom advisory points service",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Returns 64 advisory records on December 29, 2026 with zero active alerts for the lower Columbia River near Rainier."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Public road-end parking clear of neighboring residential driveways along Laurelwood Road needs on-site confirmation.",
+      "fishing": "A lawful public crossing across the active railroad right-of-way behind the beach and the public-parcel descent to dry sand need field verification."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export (Vantor Vivid, captured June 10, 2025).",
+      "notes": "June 10, 2025 imagery shows Highway 30 inland, tree-shaded residential lanes descending off Laurelwood Road, an active rail line immediately behind the bank, and a wide sandy Columbia River beach.",
+      "sourceIds": [
+        "esri-laurel-beach-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "On-site verification is required to confirm a lawful public pedestrian crossing over the rail corridor and the descent onto public shoreline sand."
+    },
+    "accessNotes": "Contiguous Columbia County and Oregon Department of Fish and Wildlife shoreline parcels sit behind the beach. Do not park in residential driveways or cross posted railroad property outside a lawful public crossing.",
+    "retentionNotes": "Rocky Point-Tongue Point line up to the Interstate 5 bridge: through December 31, 2026, hatchery coho and hatchery steelhead rules apply (release Chinook). From January 1 through March 31, 2027, hatchery Chinook and hatchery steelhead may be kept. Salmon and steelhead retention closes April 1 through May 15, 2027, reopening May 16 through July 31 for hatchery jack Chinook and hatchery steelhead; check in-season updates before summer and fall runs. White sturgeon are catch and release only. An Oregon angling license, Combined Angling Tag, and Columbia River Basin Endorsement are required for salmon, steelhead, or sturgeon.",
+    "seasonNotes": "Rocky Point-Tongue Point line up to the Interstate 5 bridge: winter/spring hatchery Chinook and steelhead run January 1 through March 31, 2027; closed to salmon and steelhead retention April 1 through May 15, 2027.",
+    "crowdNotes": "Expected to draw lighter traffic than Rainier Riverfront Park because road-end parking is narrow and unmarked online.",
+    "currentStatus": {
+      "label": "Inactive (access needs field check)",
+      "summary": "Public shoreline ownership is confirmed, while legal road-end parking and a lawful railroad crossing onto the beach need confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Exact public parking space clear of residential driveways along Laurelwood Road.",
+      "Whether a signed public pedestrian crossing spans the active railroad corridor behind Laurel Beach."
+    ],
+    "researchLog": [
+      "December 29, 2026: Verified City of Rainier beach access page listing Laurel Beach at Laurelwood Road, 1.5 miles south of Rainier on Highway 30.",
+      "Verified Columbia County Tax Map parcels via point-in-polygon queries: 7N2W23C0 500 (COLUMBIA COUNTY, 1.93 acres, verified interior point 46.07120, -122.89960) and contiguous 7N2W23C0 200 (OREGON DEPARTMENT OF FISH & WILDLIFE, 0.59 acres, verified interior centroid 46.07109, -122.89868). Adjacent upland parcels belong to private owners.",
+      "Inspected June 10, 2025 Esri World Imagery / Vantor Vivid (0.5-meter resolution) centered at 46.07100, -122.89920; shows wide sandy beach separated from Highway 30 by wooded residential lots and an active railroad track.",
+      "Distance check: 1.16 miles northwest of prescott-beach-bank and 2.38 miles southeast of columbia-rainier-bank.",
+      "Checked Oregon Health Authority fish consumption advisories and live harmful algae bloom ArcGIS service (64 records) on December 29, 2026."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Contiguous public shoreline ownership and lower Columbia River angling rules are verified, while legal road-end parking and a lawful crossing over the railroad corridor require on-site confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "rainier-beach-access-20261229",
+        "columbia-county-tax-laurel-20261229",
+        "esri-laurel-beach-20261229",
+        "odfw-columbia-zone-20261229"
+      ],
+      "findings": [
+        "Columbia County and the Oregon Department of Fish and Wildlife own contiguous public parcels along the Laurel Beach riverfront.",
+        "June 10, 2025 imagery shows an active railroad corridor directly behind the sandy beach and residential drives inland.",
+        "Public road-end parking clear of private drives and a lawful pedestrian crossing over the tracks need field confirmation."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Contiguous public shoreline ownership is verified, while legal road-end parking clear of neighboring driveways, a lawful pedestrian crossing across the railroad corridor, and the descent to dry sand need confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-02-15",
+      "sourceUrls": [
+        "https://www.cityofrainier.com/beach-access/",
+        "https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-laurel-beach-20261229",
+        "rainier-beach-access-20261229"
+      ],
+      "limitations": [
+        "Assessed from June 10, 2025 aerial imagery and municipal listings; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Tree cover behind the railroad corridor separates the sandy beach from Highway 30, with scattered residences inland."
+    },
+    "waterQuality": {
+      "status": "active",
+      "category": "fish-consumption",
+      "summary": "For children under 6 and people who are pregnant, may become pregnant, or are nursing, Oregon Health Authority recommends up to 4 white sturgeon meals and 2 Pacific lamprey meals per month from the lower Columbia. For everyone else, monthly limits are 6 white sturgeon meals and 4 Pacific lamprey meals. Statewide bass advice is 2 meals per month for vulnerable groups and 6 for everyone else.",
+      "limitation": "These meal limits use regional fish tissue data. No active Oregon Health Authority cyanobacteria advisory names this reach on December 29, 2026.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229",
+        "oha-habs-api-20261229"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2027-04-01",
+        "through": "2027-05-15",
+        "checkedAt": "2026-12-29",
+        "reason": "Oregon 2027 Columbia River Zone rules close salmon and steelhead retention on the Rocky Point-Tongue Point line up to the Interstate 5 bridge reach from April 1 through May 15.",
+        "sourceIds": [
+          "odfw-2027-regs-20261229",
+          "odfw-columbia-zone-20261229"
+        ]
+      }
+    ],
+    "seasonality": {
+      "monthlyScores": [
+        4,
+        5,
+        6,
+        1,
+        2,
+        5,
+        5,
+        6,
+        7,
+        6,
+        5,
+        4
+      ],
+      "rationale": "Lower Columbia River hatchery Chinook and steelhead open January through March; April 1 through May 15 closes to salmon and steelhead retention pending in-season summer and fall updates.",
+      "sourceIds": [
+        "odfw-columbia-zone-20261229",
+        "odfw-2027-regs-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "sandy-sharon-nesbit-heritage-park-bank",
+    "name": "Sandy River · Sharon Nesbit Heritage Park",
+    "generalAreaName": "Sharon Nesbit Heritage Park west bank in Troutdale",
+    "state": "OR",
+    "region": "Troutdale · Multnomah County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.5424,
+    "lng": -122.3831,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Newly opened Troutdale riverfront park on the west bank of the lower Sandy River, directly across the main channel from Lewis and Clark State Recreation Site on the east bank and downstream of Glenn Otto Community Park.",
+    "scores": {
+      "seclusion": 3,
+      "bankQuantity": 5,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 6,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "Paved multi-use urban greenway beside the historic highway bridge, railroad bridge, and Troutdale commercial district.",
+      "bankQuantity": "Quarter-mile paved waterfront trail with riverfront plazas and west-bank cobble margin visible below the railroad bridge.",
+      "bankQuality": "Needs confirmation of a signed public descent off the elevated boardwalk and paved trail to dry west-bank cobble footing.",
+      "accessEase": "Municipal Visitor Center and Depot Park parcels directly abut a private commercial event-venue lot; public parking boundaries need on-site confirmation.",
+      "waterManageability": "Lower Sandy River flow and cobble footing along the west bank were not verified on site.",
+      "scenery": "Views of the Sandy River, Broughton Bluff, Beaver Creek mouth, and historic steel railroad bridge.",
+      "seasonalProspects": "Lower Sandy River from mouth to Salmon River confluence is open all year for hatchery salmon and hatchery steelhead, and May 22 through October 31 for hatchery trout.",
+      "evidence": "Supported by the City of Troutdale park page, PortlandMaps municipal ownership records, Oregon Willamette Zone rules, and March 22, 2026 high-resolution aerial imagery."
+    },
+    "sources": [
+      {
+        "id": "troutdale-sharon-nesbit-20261229",
+        "title": "City of Troutdale: Sharon Nesbit Heritage Park",
+        "url": "https://www.troutdaleoregon.gov/407/Sharon-Nesbit-Heritage-Park",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Sharon Nesbit Heritage Park at 473 East Historic Columbia River Highway is open along the Sandy River west bank with a 12-foot paved trail, parking described at both ends, summer hours 8 a.m. to 9 p.m. April through September, winter hours 8 a.m. to 6 p.m. October through March, and leashed dogs allowed."
+      },
+      {
+        "id": "portlandmaps-nesbit-20261229",
+        "title": "PortlandMaps: Public taxlot ownership layer",
+        "url": "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "ownership",
+        "supports": "Confirms public ownership along the west-bank corridor across City of Troutdale Depot Park parcels, Troutdale Urban Renewal Agency riverfront land, and Oregon State shoreline land, directly abutting a private commercial event-venue parcel at 411 East Historic Columbia River Highway."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Lower Sandy River from mouth to Oregon Department of Fish and Wildlife markers at the Salmon River confluence is open all year for hatchery salmon and hatchery steelhead (combined daily limit 3) and May 22 through October 31 under the general Willamette Zone stream trout season for 5 hatchery trout per day with no minimum length; bait allowed."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Tracks in-season Sandy River hatchery salmon and steelhead updates."
+      },
+      {
+        "id": "odfw-2027-regs-20261229",
+        "title": "Oregon Department of Fish and Wildlife: 2027 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Confirms 2027 Oregon angling license, Combined Angling Tag, and Columbia River Basin Endorsement requirements."
+      },
+      {
+        "id": "esri-nesbit-corridor-20261229",
+        "title": "Esri World Imagery centered on Troutdale Depot Park and trailhead approach",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.386000,45.538800,-122.380400,45.542800&bboxSR=4326&imageSR=4326&size=768,512&format=png&f=image",
+        "publishedAt": "2026-03-22",
+        "checkedAt": "2026-12-29",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Nearmap Metro, 0.069-meter resolution, captured 2026-03-22, inspected 2026-12-29) shows municipal Depot Park grounds directly abutting the private commercial event-venue lot at 411 East Historic Columbia River Highway and the paved trailhead curving east onto the south boardwalk approach."
+      },
+      {
+        "id": "esri-nesbit-boardwalk-20261229",
+        "title": "Esri World Imagery centered on Sharon Nesbit Heritage Park boardwalk and west bank",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.384400,45.541600,-122.380000,45.544600&bboxSR=4326&imageSR=4326&size=768,512&format=png&f=image",
+        "publishedAt": "2026-03-22",
+        "checkedAt": "2026-12-29",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Nearmap Metro, 0.069-meter resolution, captured 2026-03-22, inspected 2026-12-29) confirms the completed curved elevated boardwalk under the railroad bridge, riverfront plaza loop, and west-bank cobble shoreline opposite Lewis and Clark State Recreation Site on the east bank."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Columbia River tributary Pacific lamprey advisory for the Sandy River limits meals to 2 per month for vulnerable groups and 4 for everyone else; statewide bass advice is 2 and 6."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Cyanobacteria harmful algae bloom advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Confirms no active cyanobacteria advisory names the Sandy River on December 29, 2026."
+      },
+      {
+        "id": "oha-habs-api-20261229",
+        "title": "Oregon Health Authority: Harmful algae bloom advisory points service",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Returns 64 advisory records on December 29, 2026 with zero active alerts for the Sandy River."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "The City of Troutdale lists parking at both ends (Gateway to the Gorge Visitor Center and Depot Park at 473 East Historic Columbia River Highway, plus Northwest 257th Way), while parcel boundaries show municipal Depot Park lots directly abutting the private commercial event-venue lot at 411 East Historic Columbia River Highway; designated public municipal stalls need on-site confirmation.",
+      "fishing": "March 22, 2026 aerial imagery and the Troutdale park page show an elevated boardwalk and overlook plaza; a signed public descent to dry west-bank cobble footing clear of railings needs on-site confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Two centered Esri World Imagery exports (Nearmap Metro, captured March 22, 2026).",
+      "notes": "March 22, 2026 imagery shows Depot Park next to the private commercial lot at 411 East Historic Columbia River Highway, the completed curved boardwalk under the railroad bridge, the north overlook plaza, and west-bank cobble shoreline opposite the east-bank Lewis and Clark park.",
+      "sourceIds": [
+        "esri-nesbit-corridor-20261229",
+        "esri-nesbit-boardwalk-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Confirm signed public municipal parking before walking east onto the 12-foot paved trail and raised boardwalk under the railroad bridge; safe descent to the waterline needs field verification."
+    },
+    "accessNotes": "West-bank Sandy River park opposite Lewis and Clark State Recreation Site on the east bank. Confirm posted public-parking signage so you avoid the neighboring private commercial event-venue lot, and confirm signage before descending off the raised walkway.",
+    "retentionNotes": "Lower Sandy River (mouth to Oregon Department of Fish and Wildlife markers at the Salmon River confluence): open all year for hatchery salmon and hatchery steelhead (combined daily limit 3). Hatchery trout follow the Willamette Zone stream season, May 22 through October 31 (5 per day, no minimum length). Bait is allowed. Release wild salmon, steelhead, and trout. An Oregon angling license, Combined Angling Tag, and Columbia River Basin Endorsement are required.",
+    "seasonNotes": "Hatchery salmon and hatchery steelhead open all year; hatchery trout open May 22 through October 31. Park gates run 8 a.m. to 9 p.m. April through September and 8 a.m. to 6 p.m. October through March.",
+    "crowdNotes": "Busy urban walking and viewing corridor in summer afternoons and weekends; early mornings are quieter.",
+    "currentStatus": {
+      "label": "Inactive (access needs field check)",
+      "summary": "Park is open; public municipal parking boundaries next to the private event venue and west-bank shore entry off the elevated boardwalk need confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Which paved stalls near Depot Park and Northwest 257th Way carry signed public park parking separate from the adjacent private event-venue lot at 411 East Historic Columbia River Highway.",
+      "Whether a signed public path leads from the paved greenway down to dry west-bank cobble footing below the railroad bridge.",
+      "Whether bank angling is permitted from or alongside the elevated boardwalk railings."
+    ],
+    "researchLog": [
+      "December 29, 2026: Verified City of Troutdale Sharon Nesbit Heritage Park page (473 E Historic Columbia River Hwy) confirming park is open, 12-foot paved trail, parking described at both ends (Depot Park Visitor Center and NW 257th Way), leashed dogs allowed, and seasonal hours.",
+      "Verified PortlandMaps Public Taxlots: R649885770 (0.56 acres, 471-475 E Hist Columbia River Hwy) and R649885780 (1.50 acres) owned by TROUTDALE CITY OF, R843700040 (0.47 acres) owned by TROUTDALE CITY OF to the west, R649930330 (2.09 acres) and R649930350 (1.31 acres) owned by URBAN RENEWAL AGENCY OF THE CITY OF TROUTDALE, and R943251320 (5.80 acres) owned by OREGON STATE OF(HWY COMM). Private commercial parcel R943250340 (THE TROUTDALE HOUSE BY THE SANDY RI, 0.605 acres, 411 E Hist Columbia River Hwy) sits immediately between R843700040 and R649885770, so no parking pin is placed until municipal stalls are verified on site.",
+      "Inspected March 22, 2026 Esri World Imagery / Nearmap Metro (0.069-meter resolution): wide corridor export confirms Depot Park next to private parcel R943250340; boardwalk export confirms curved raised boardwalk under the railroad bridge and west-bank cobble margin.",
+      "Verified live Willamette Zone rules: lower Sandy River is open all year for hatchery salmon and hatchery steelhead (combined daily limit 3), and May 22 through October 31 for 5 hatchery trout per day with no minimum length.",
+      "Opposite-bank separation check: sits 0.072 miles across the Sandy River channel on the west bank from lewis-clark-sandy-north-bank on the east bank, and 0.45 miles downstream of sandy-glenn-otto-beach.",
+      "Checked Oregon Health Authority fish consumption advisories and live harmful algae bloom ArcGIS service (64 records) on December 29, 2026."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Public west-bank park ownership and lower Sandy River rules are verified across the channel from Lewis and Clark State Recreation Site on the east bank, while public municipal parking boundaries beside the private event venue and a signed shoreline descent off the elevated boardwalk need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "troutdale-sharon-nesbit-20261229",
+        "portlandmaps-nesbit-20261229",
+        "esri-nesbit-corridor-20261229",
+        "esri-nesbit-boardwalk-20261229",
+        "odfw-willamette-zone-20261229"
+      ],
+      "findings": [
+        "City of Troutdale, Troutdale Urban Renewal Agency, and Oregon State own the contiguous west-bank park and trail corridor.",
+        "Municipal Depot Park parcels directly abut the private event-venue parcel at 411 East Historic Columbia River Highway; public parking boundaries need on-site confirmation.",
+        "March 22, 2026 imagery confirms the completed raised boardwalk under the railroad bridge; a signed public descent to dry cobble footing along the west bank needs field confirmation."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Park hours and municipal corridor ownership are verified, while public parking boundaries beside the neighboring private commercial venue and a signed public descent from the raised boardwalk to dry west-bank cobble footing need confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-02-15",
+      "sourceUrls": [
+        "https://www.troutdaleoregon.gov/407/Sharon-Nesbit-Heritage-Park",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-nesbit-boardwalk-20261229",
+        "troutdale-sharon-nesbit-20261229"
+      ],
+      "limitations": [
+        "Assessed from March 22, 2026 aerial imagery and municipal park descriptions; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "Short urban trail corridor directly beside the railroad bridge, Historic Columbia River Highway bridge, and trail users."
+    },
+    "waterQuality": {
+      "status": "active",
+      "category": "fish-consumption",
+      "summary": "Oregon Health Authority Columbia tributary advisory limits Pacific lamprey from the Sandy River to 2 meals per month for children under 6 and people who are pregnant, may become pregnant, or are nursing, and 4 for everyone else. Statewide bass advice is 2 and 6 meals per month.",
+      "limitation": "Lamprey limits use regional whole-fish samples. No active Oregon Health Authority cyanobacteria advisory names the Sandy River on December 29, 2026.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229",
+        "oha-habs-api-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        5,
+        5,
+        5,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        5,
+        5
+      ],
+      "rationale": "Lower Sandy River stays open all year for hatchery salmon and hatchery steelhead; hatchery trout open May 22 through October 31.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-2027-regs-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "clackamas-mciver-hatchery-intake-bank",
+    "name": "Clackamas River · Milo McIver Hatchery and Riverside reach",
+    "generalAreaName": "Clackamas River mainstem between upper ramp and Riverbend inside Milo McIver State Park",
+    "state": "OR",
+    "region": "Estacada · Clackamas County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.3025,
+    "lng": -122.37,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Dedicated bank-angling mainstem reach of the Clackamas River inside Milo McIver State Park between the upper ramp and Riverbend launch, near Clackamas Fish Hatchery and downstream of the closed Dog Creek mouth.",
+    "scores": {
+      "seclusion": 5,
+      "bankQuantity": 6,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "Forested state-park river bend set away from Estacada streets, with seasonal bank-angler pressure during hatchery salmon and steelhead runs.",
+      "bankQuantity": "Gravel bars and side-channel margins extend along the mid-park Clackamas mainstem where floating-device angling is barred above the hatchery intake markers.",
+      "bankQuality": "Exact dry casting footing clear of forested side channels and hatchery deadline markers needs on-site confirmation.",
+      "accessEase": "State-park day-use parking boundaries versus hatchery-visitor-only spaces near the Riverside loop need on-site confirmation.",
+      "waterManageability": "Clackamas mainstem flow, side-channel depth, and footing along the gravel bar were not checked on site.",
+      "scenery": "Conifer-lined Clackamas River bend inside Milo McIver State Park.",
+      "seasonalProspects": "Open all year for hatchery salmon and hatchery steelhead (combined daily limit 3) and May 22 through October 31 for 5 hatchery trout; Dog Creek itself is closed to all angling.",
+      "evidence": "Supported by Oregon Parks and Recreation Department, Oregon Department of Fish and Wildlife hatchery and Willamette Zone rules, public ownership layers, and June 9, 2025 aerial imagery."
+    },
+    "sources": [
+      {
+        "id": "oprd-mciver-20261229",
+        "title": "Oregon Parks and Recreation Department: Milo McIver State Park",
+        "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=102",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Milo McIver State Park is open year-round for day use with river access and a park day-use parking permit requirement."
+      },
+      {
+        "id": "odfw-clackamas-hatchery-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Clackamas Hatchery Visitors Guide",
+        "url": "https://myodfw.com/clackamas-hatchery-visitors-guide",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Documents hatchery grounds inside Milo McIver State Park at 24500 South Entrance Road (open daylight hours, visitor center 7:30 a.m. to 4 p.m.), spring Chinook, winter steelhead, and coho production, and notes no parking pass is required when visiting the hatchery alone while day-use park parking requires a permit."
+      },
+      {
+        "id": "or-parklands-mciver-20261229",
+        "title": "Oregon Parks and Recreation Department: Oregon Parklands ownership layer",
+        "url": "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "ownership",
+        "supports": "Confirms Milo McIver State Park public parklands status and state park ownership along the Clackamas River corridor."
+      },
+      {
+        "id": "portlandmaps-mciver-20261229",
+        "title": "PortlandMaps: Public taxlot ownership layer",
+        "url": "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "ownership",
+        "supports": "Confirms contiguous Oregon Parks and Recreation Department ownership across the main Milo McIver State Park grounds, hatchery corridor, and mid-park riverbank."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Clackamas River from mouth to River Mill Dam is open all year for hatchery salmon and hatchery steelhead (combined daily limit 3) and May 22 through October 31 for 5 hatchery trout per day; bait allowed; no angling from a floating device between River Mill Dam and Oregon Department of Fish and Wildlife markers approximately 100 feet above the Clackamas Hatchery water intake. Dog Creek is closed to all angling."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Tracks in-season Clackamas River salmon and steelhead updates."
+      },
+      {
+        "id": "odfw-2027-regs-20261229",
+        "title": "Oregon Department of Fish and Wildlife: 2027 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Confirms 2027 Oregon angling license, Combined Angling Tag, and Columbia River Basin Endorsement requirements."
+      },
+      {
+        "id": "esri-mciver-hatchery-20261229",
+        "title": "Esri World Imagery centered on Milo McIver mid-park hatchery and Riverside reach",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.374000,45.299700,-122.366000,45.305300&bboxSR=4326&imageSR=4326&size=768,512&format=png&f=image",
+        "publishedAt": "2025-06-09",
+        "checkedAt": "2026-12-29",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, 0.34-meter resolution, captured 2025-06-09, inspected 2026-12-29) shows Milo McIver park lawns and roads, forested side channels, an island gravel bar, and the mainstem Clackamas River downstream of the upper launch."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Statewide bass advice recommends up to 2 meals per month for vulnerable groups and 6 for everyone else; no named advisory applies to the Clackamas River mainstem at Milo McIver State Park."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Cyanobacteria harmful algae bloom advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Confirms no active cyanobacteria advisory names the Clackamas River mainstem at Milo McIver State Park on December 29, 2026."
+      },
+      {
+        "id": "oha-habs-api-20261229",
+        "title": "Oregon Health Authority: Harmful algae bloom advisory points service",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Returns 64 advisory records on December 29, 2026; the listed Clackamas Cove precaution applies to a separate downstream off-channel cove near Oregon City."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Angler parking boundaries separating permitted state-park day-use stalls (permit required) from hatchery-visitor-only spaces near the Riverside loop need on-site confirmation.",
+      "fishing": "Exact marker positions approximately 100 feet above the Clackamas Hatchery water intake, the closed mouth of Dog Creek, and dry mainstem casting footing past the forested side channels need field verification."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export (Vantor Vivid, captured June 9, 2025).",
+      "notes": "June 9, 2025 imagery shows Milo McIver park lawns and paved loops, forested side channels, an island gravel bar, and the mainstem Clackamas River between the upper ramp and Riverbend.",
+      "sourceIds": [
+        "esri-mciver-hatchery-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Confirm day-use parking rules and posted intake and Dog Creek boundary signs before walking the Riverside loop trails to the mainstem bank."
+    },
+    "accessNotes": "Distinct mid-park mainstem reach between the upper ramp and Riverbend launch. Dog Creek is closed to all angling; stay strictly on the open Clackamas River mainstem and obey posted hatchery intake signs. A state-park day-use permit is required for fishing parking.",
+    "retentionNotes": "Clackamas River mainstem from mouth to River Mill Dam: open all year for hatchery salmon and hatchery steelhead (combined daily limit 3), and open May 22 through October 31 for 5 hatchery trout per day with no minimum length. Bait is allowed. Release wild salmon, steelhead, and trout. Angling from a floating device is prohibited between River Mill Dam and markers approximately 100 feet above the Clackamas Hatchery water intake. Dog Creek is closed to all angling. An Oregon angling license, Combined Angling Tag, and Columbia River Basin Endorsement are required.",
+    "seasonNotes": "Hatchery salmon and hatchery steelhead remain open all year on the Clackamas River mainstem; hatchery trout runs May 22 through October 31; Dog Creek stays closed all year.",
+    "crowdNotes": "Moderate to high bank pressure during spring Chinook and winter steelhead runs inside Milo McIver State Park.",
+    "currentStatus": {
+      "label": "Inactive (access needs field check)",
+      "summary": "State-park ownership and year-round mainstem rules are verified, while intake marker positions, closed Dog Creek limits, and angler parking boundaries need confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Exact shoreline positions of the angling-deadline markers approximately 100 feet above the hatchery water intake.",
+      "Designated day-use angler parking area separate from hatchery-visitor-only spaces near the Riverside loop."
+    ],
+    "researchLog": [
+      "December 29, 2026: Verified Oregon Parks and Recreation Department Milo McIver State Park profile (parkId=102) and Oregon Department of Fish and Wildlife Clackamas Hatchery Visitors Guide (24500 S Entrance Rd).",
+      "Verified public ownership via Oregon Parklands OBJECTID 21902 and PortlandMaps Public Taxlots: 00933468 (368.3 acres, 24101 S Entrance Rd), 00933299 (99.37 acres), and 00912622 (240.33 acres), all owned by OREGON PARKS & RECREATION DEPT.",
+      "Verified live Willamette Zone rules: Dog Creek is closed to all angling, while the Clackamas mainstem from mouth to River Mill Dam is open year-round for hatchery salmon and steelhead, with no angling from a floating device between River Mill Dam and markers about 100 ft above the Clackamas Hatchery water intake.",
+      "Inspected June 9, 2025 Esri World Imagery / Vantor Vivid (0.34-meter resolution) centered at 45.30250, -122.37000. Distinct reach 0.49 miles downstream of or-mciver-upper-bank and 0.87 miles upstream of milo-mciver-riverbend-bank.",
+      "Checked Oregon Health Authority harmful algae bloom ArcGIS service (64 records) on December 29, 2026; Clackamas Cove Precaution applies strictly to a separate downstream off-channel cove near Oregon City."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "State-park ownership and year-round Clackamas mainstem angling rules are verified between the upper ramp and Riverbend launch, while exact hatchery intake marker positions, closed Dog Creek boundaries, and day-use angler parking need on-site confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "oprd-mciver-20261229",
+        "odfw-clackamas-hatchery-20261229",
+        "or-parklands-mciver-20261229",
+        "portlandmaps-mciver-20261229",
+        "esri-mciver-hatchery-20261229",
+        "odfw-willamette-zone-20261229"
+      ],
+      "findings": [
+        "Oregon Parks and Recreation Department owns the full mid-park Clackamas River corridor between the upper ramp and Riverbend launch.",
+        "Dog Creek is closed to all angling, while the adjacent mainstem reach is a year-round hatchery salmon and steelhead fishery where floating-device angling is barred above the hatchery intake markers.",
+        "On-site marker locations, dry mainstem bank footing, and day-use angler parking limits versus hatchery-visitor spaces need confirmation."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "State-park ownership and year-round mainstem rules are verified, while exact intake marker locations, closed Dog Creek boundaries, angler day-use parking versus hatchery-visitor spaces, and dry mainstem footing need confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-02-15",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=102",
+        "https://myodfw.com/clackamas-hatchery-visitors-guide",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-mciver-hatchery-20261229",
+        "oprd-mciver-20261229"
+      ],
+      "limitations": [
+        "Assessed from June 9, 2025 aerial imagery and agency descriptions; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Forested state-park river bend offers good separation between casting openings outside peak hatchery runs."
+    },
+    "waterQuality": {
+      "status": "active",
+      "category": "fish-consumption",
+      "summary": "Oregon Health Authority statewide bass advice recommends up to 2 meals per month for children under 6 and people who are pregnant, may become pregnant, or are nursing, and 6 for everyone else. No named fish-consumption or cyanobacteria advisory applies to the Clackamas River mainstem at Milo McIver State Park on December 29, 2026.",
+      "limitation": "Absence of a mainstem advisory listing does not confirm recent day-of-visit water testing.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229",
+        "oha-habs-api-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5,
+        6,
+        6,
+        5,
+        5
+      ],
+      "rationale": "Clackamas River mainstem stays open year-round for hatchery salmon and steelhead, with spring Chinook peaking late spring through summer and winter steelhead December through April.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-clackamas-hatchery-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "columbia-eagle-creek-mouth-bank",
+    "name": "Columbia River · Eagle Creek mouth",
+    "generalAreaName": "Federal Columbia River shoreline at Eagle Creek mouth east of Bonneville Dam",
+    "state": "OR",
+    "region": "Bonneville · Multnomah County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.64227,
+    "lng": -121.93086,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "Wooded federal Columbia River shoreline spit at the mouth of Eagle Creek below the mainline railroad bridge, east of Bonneville Dam and upstream of Tanner Creek.",
+    "scores": {
+      "seclusion": 6,
+      "bankQuantity": 5,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Wooded river spit screened by trees from Interstate 84 and the rail corridor, with sightlines mostly limited to passing river boats and opposite-shore views.",
+      "bankQuantity": "April 23, 2025 aerial imagery shows a wooded point and narrow rocky edge facing the Bonneville Pool mainstem.",
+      "bankQuality": "Dry casting footing along the wooded spit below the railroad corridor needs on-site confirmation.",
+      "accessEase": "Interstate 84 and the active Union Pacific Railroad run directly behind the spit; legal parking and a lawful pedestrian crossing need on-site confirmation.",
+      "waterManageability": "Bonneville Pool currents, wind waves, and rocky shoreline footing were not checked on site.",
+      "scenery": "Forested Columbia River Gorge cliffs above the pool east of Bonneville Dam.",
+      "seasonalProspects": "Follows Bonneville Pool mainstem salmon and steelhead seasons with hatchery steelhead open January 1 through March 31, June 16 through July 31, and November 1 through December 31; closed April 1 through June 15.",
+      "evidence": "Supported by PortlandMaps federal ownership records, Oregon Columbia River and Central Zone rules, Oregon Health Authority advisories, and April 23, 2025 aerial imagery."
+    },
+    "sources": [
+      {
+        "id": "portlandmaps-eagle-mouth-20261229",
+        "title": "PortlandMaps: Public taxlot ownership layer",
+        "url": "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "ownership",
+        "supports": "Confirms United States of America federal ownership across the wooded Eagle Creek mouth shoreline spit (35.74 acres) and adjacent inland parcels."
+      },
+      {
+        "id": "odfw-columbia-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Columbia River Zone regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Eagle Creek from mouth to mainline railroad bridge follows adjacent Bonneville Dam to The Dalles Dam mainstem rules (wild coho release required): hatchery steelhead open January 1 through March 31, June 16 through July 31, and November 1 through December 31; closed April 1 through June 15. Thermal angling sanctuary rules may apply July 15 through September 15."
+      },
+      {
+        "id": "odfw-central-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Central Zone regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/central-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Covers Eagle Creek upstream of the mainline railroad bridge and notes July 15 through September 15 thermal angling sanctuary guidance near the mouth."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Tracks in-season Bonneville Pool salmon, steelhead, and thermal angling sanctuary updates."
+      },
+      {
+        "id": "odfw-2027-regs-20261229",
+        "title": "Oregon Department of Fish and Wildlife: 2027 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Confirms 2027 Oregon angling license, Combined Angling Tag, Columbia River Basin Endorsement, and the April 1 through June 15 closure between Bonneville and The Dalles dams."
+      },
+      {
+        "id": "esri-eagle-mouth-20261229",
+        "title": "Esri World Imagery centered on Eagle Creek mouth and Cascade Hatchery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.934500,45.640000,-121.926500,45.646000&bboxSR=4326&imageSR=4326&size=768,512&format=png&f=image",
+        "publishedAt": "2025-04-23",
+        "checkedAt": "2026-12-29",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, 0.34-meter resolution, captured 2025-04-23, inspected 2026-12-29) shows Cascade Hatchery raceways inland, Interstate 84 and the active Union Pacific Railroad running directly behind the shoreline, and the wooded federal spit extending into the Columbia River."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Advises zero meals per month of all resident fish (including sturgeon) from Bonneville Dam at Bradford Island extending one mile upstream to Ruckel Creek; Mid-Columbia River from Ruckel Creek to McNary Dam limits all resident fish to 4 meals per month; Columbia River Pacific lamprey limits are 2 and 4; statewide bass limits are 2 and 6."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Cyanobacteria harmful algae bloom advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Confirms no active cyanobacteria advisory names the Columbia River at Eagle Creek mouth on December 29, 2026."
+      },
+      {
+        "id": "oha-habs-api-20261229",
+        "title": "Oregon Health Authority: Harmful algae bloom advisory points service",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Returns 64 advisory records on December 29, 2026 with zero active alerts for the Bonneville Pool near Eagle Creek."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Interstate 84 and the active railroad corridor separate the shoreline spit from inland parking near Cascade Hatchery and Eagle Creek Trailhead; legal angler parking needs on-site confirmation.",
+      "fishing": "A lawful public pedestrian crossing over Interstate 84 and the active Union Pacific Railroad tracks, plus dry casting footing on the wooded federal spit, need field verification."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export (Vantor Vivid, captured April 23, 2025).",
+      "notes": "April 23, 2025 imagery shows Cascade Hatchery raceways inland, Interstate 84 and the active railroad running parallel to the shore, and the wooded federal spit extending into the Columbia River.",
+      "sourceIds": [
+        "esri-eagle-mouth-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Never cross Interstate 84 or active railroad tracks outside a signed lawful crossing; on-site verification is required to establish a legal approach to the mouth bank."
+    },
+    "accessNotes": "Wooded federal land lies riverward of Interstate 84 and the active railroad line. Check posted seasonal thermal sanctuary notices July 15 through September 15 before fishing near the creek mouth.",
+    "retentionNotes": "Eagle Creek from mouth to the mainline railroad bridge follows adjacent Bonneville Dam to The Dalles Dam mainstem rules, with wild coho release always required. Hatchery steelhead open January 1 through March 31, June 16 through July 31, and November 1 through December 31. Closed to salmon and steelhead retention April 1 through June 15. Thermal angling sanctuary rules may apply July 15 through September 15. An Oregon angling license, Combined Angling Tag, and Columbia River Basin Endorsement are required.",
+    "seasonNotes": "Closed April 1 through June 15; additional thermal sanctuary restrictions may apply July 15 through September 15.",
+    "crowdNotes": "Likely quiet if a lawful crossing exists because the spit sits off the main road.",
+    "currentStatus": {
+      "label": "Inactive (access needs field check)",
+      "summary": "Federal shoreline ownership and seasonal Columbia Zone rules are verified, while legal parking and a lawful pedestrian crossing over the highway and railroad need confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Whether a signed lawful pedestrian crossing spans Interstate 84 and the Union Pacific Railroad between inland trails and the shoreline spit.",
+      "Exact dry casting footing along the wooded point at Bonneville Pool water levels."
+    ],
+    "researchLog": [
+      "December 29, 2026: Verified federal ownership via PortlandMaps Public Taxlots point-in-polygon query: R957220110 (2N7E22 400, 35.74 acres, UNITED STATES OF AMERICA) confirmed at 45.64227, -121.93086, adjacent to federal parcels R957220040 (272.42 acres) and R957220080 (1.72 acres).",
+      "Verified live Oregon Department of Fish and Wildlife Columbia River Zone and Central Zone rules for Eagle Creek (mouth to mainline railroad bridge) and adjacent Bonneville Dam to The Dalles Dam mainstem, including the April 1 through June 15 closure and July 15 through September 15 thermal angling sanctuary guidance.",
+      "Inspected April 23, 2025 Esri World Imagery / Vantor Vivid (0.34-meter resolution) centered at bbox=-121.934500,45.640000,-121.926500,45.646000; shows Cascade Hatchery raceways, Interstate 84, Union Pacific Railroad, and the wooded river spit.",
+      "Distance check: 1.61 miles east of columbia-tanner-creek-fishing-area and 1.36 miles southeast of bonneville-north-shore-bank.",
+      "Checked Oregon Health Authority fish consumption advisories (noting both the Bradford Island to Ruckel Creek 0-meal resident-fish polychlorinated biphenyls zone and Mid-Columbia 4-meal resident-fish zone) and live harmful algae bloom ArcGIS service (64 records)."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Federal shoreline ownership and Bonneville Pool salmon and steelhead rules are verified, while legal parking and a lawful crossing over Interstate 84 and the active railroad corridor need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "portlandmaps-eagle-mouth-20261229",
+        "odfw-columbia-zone-20261229",
+        "odfw-central-zone-20261229",
+        "esri-eagle-mouth-20261229"
+      ],
+      "findings": [
+        "United States of America owns the shoreline spit at Eagle Creek mouth and adjacent inland parcels.",
+        "April 23, 2025 aerial imagery shows Interstate 84 and the active Union Pacific Railroad running directly between inland roads and the shoreline spit.",
+        "Legal angler parking, a lawful pedestrian crossing, and dry casting footing need on-site verification."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Federal shoreline ownership is confirmed, while legal angler parking, a lawful pedestrian crossing past Interstate 84 and the active railroad corridor, and dry casting footing at the mouth spit need confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-02-15",
+      "sourceUrls": [
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://www.eregulations.com/oregon/fishing/central-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-eagle-mouth-20261229"
+      ],
+      "limitations": [
+        "Assessed from April 23, 2025 aerial imagery; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Wooded river spit stands clear of neighboring houses while sitting close to highway and rail corridors."
+    },
+    "waterQuality": {
+      "status": "active",
+      "category": "fish-consumption",
+      "summary": "Oregon Health Authority advises zero meals per month of all resident fish (including sturgeon) from Bonneville Dam at Bradford Island extending one mile upstream to Ruckel Creek. Upstream from Ruckel Creek to McNary Dam, all resident fish are limited to 4 meals per month. Columbia River Pacific lamprey limits are 2 meals per month for vulnerable groups and 4 for everyone else, and statewide bass advice is 2 and 6.",
+      "limitation": "Verify exact Bradford Island to Ruckel Creek boundary signs before retaining resident fish. No active cyanobacteria advisory names this reach on December 29, 2026.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229",
+        "oha-habs-api-20261229"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2027-04-01",
+        "through": "2027-06-15",
+        "checkedAt": "2026-12-29",
+        "reason": "Oregon 2027 Columbia River rules close salmon and steelhead retention between Bonneville and The Dalles dams from April 1 through June 15.",
+        "sourceIds": [
+          "odfw-2027-regs-20261229",
+          "odfw-columbia-zone-20261229"
+        ]
+      }
+    ],
+    "seasonality": {
+      "monthlyScores": [
+        5,
+        5,
+        5,
+        1,
+        1,
+        4,
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "rationale": "Bonneville Pool hatchery steelhead open January through March, June 16 through July 31, and November through December; closed April 1 through June 15, with thermal sanctuary notices possible July 15 through September 15.",
+      "sourceIds": [
+        "odfw-columbia-zone-20261229",
+        "odfw-2027-regs-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "columbia-astoria-sixth-street-riverwalk-bank",
+    "name": "Columbia River · Astoria Sixth Street Riverwalk",
+    "generalAreaName": "Public Riverwalk and Sixth Street Viewing Platform frontage in Astoria",
+    "state": "OR",
+    "region": "Astoria · Clatsop County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 46.19149,
+    "lng": -123.83664,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "City of Astoria public waterfront site where the Riverwalk passes the two-story wooden Sixth Street Viewing Platform, with a narrow grassy and riprap edge immediately west between the platform and a commercial pier.",
+    "scores": {
+      "seclusion": 2,
+      "bankQuantity": 3,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Urban waterfront walkway beside the Astoria trolley corridor, businesses, and sea-lion viewing crowds.",
+      "bankQuantity": "July 7, 2025 aerial imagery shows a short strip of grass and riprap west of the platform, bounded by commercial piers and buildings east.",
+      "bankQuality": "Safe footing on the west riprap margin at ordinary tides and usable casting clearance off the viewing platform need on-site confirmation.",
+      "accessEase": "Public street-end parking limits along Sixth Street and nearby blocks clear of commercial stalls need on-site confirmation.",
+      "waterManageability": "Estuary tides, strong lower Columbia current, and submerged pilings were not checked on site.",
+      "scenery": "Broad lower Columbia River estuary vista across to Washington hills.",
+      "seasonalProspects": "Follows Buoy 10 line up to the Rocky Point-Tongue Point line rules: permanent 2027 rules open hatchery Chinook and hatchery steelhead January 1 through March 31 and hatchery steelhead November 1 through December 31, with no permanent salmon or steelhead opening April 1 through October 31 unless added by annual in-season summer and Buoy 10 fall rules.",
+      "evidence": "Supported by City of Astoria park pages, Oregon Parklands ownership records, Oregon Columbia River Zone rules, and July 7, 2025 aerial imagery."
+    },
+    "sources": [
+      {
+        "id": "astoria-6th-platform-20261229",
+        "title": "City of Astoria: 6th Street Viewing Platform",
+        "url": "https://www.astoria.gov/6th_Street_Viewing_Platform.aspx?deptid=14",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms public two-story wooden waterfront viewing platform at Sixth Street and the Riverwalk with zero stated fishing prohibition."
+      },
+      {
+        "id": "astoria-riverwalk-20261229",
+        "title": "City of Astoria: Riverwalk",
+        "url": "https://www.astoria.gov/Riverwalk.aspx?deptid=14",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms continuous public municipal waterfront walkway along Astoria Columbia River shoreline with zero stated fishing ban."
+      },
+      {
+        "id": "or-parklands-astoria-6th-20261229",
+        "title": "Oregon Parks and Recreation Department: Oregon Parklands ownership layer",
+        "url": "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "ownership",
+        "supports": "Confirms City of Astoria public parklands ownership for the Sixth Street Viewing Platform site along the lower Columbia River."
+      },
+      {
+        "id": "odfw-columbia-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Columbia River Zone regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Buoy 10 line up to Rocky Point-Tongue Point line: hatchery Chinook and hatchery steelhead open January 1 through March 31, and hatchery steelhead open November 1 through December 31. Permanent rules provide no salmon or steelhead retention opening April 1 through October 31; summer and Buoy 10 fall openings are set annually. White sturgeon are catch and release only."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Tracks in-season lower Columbia River estuary salmon, steelhead, and white sturgeon adjustments."
+      },
+      {
+        "id": "odfw-2027-regs-20261229",
+        "title": "Oregon Department of Fish and Wildlife: 2027 Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Confirms 2027 Oregon angling license, Combined Angling Tag, Columbia River Basin Endorsement, and the permanent Buoy 10 line to Rocky Point-Tongue Point line salmon and steelhead schedule (open January 1 through March 31 and November 1 through December 31, with no permanent opening April 1 through October 31 unless added in-season)."
+      },
+      {
+        "id": "esri-astoria-6th-20261229",
+        "title": "Esri World Imagery centered on Astoria Sixth Street Viewing Platform",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.839000,46.189800,-123.834200,46.193200&bboxSR=4326&imageSR=4326&size=768,512&format=png&f=image",
+        "publishedAt": "2025-07-07",
+        "checkedAt": "2026-12-29",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, 0.34-meter resolution, captured 2025-07-07, inspected 2026-12-29) shows the Riverwalk trolley corridor, Sixth Street Viewing Platform over the water, submerged pilings and a short grassy and riprap strip immediately west, and over-water commercial piers immediately east."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Lists lower Columbia River white sturgeon (4 meals per month for vulnerable groups, 6 for everyone else), Columbia River and Oregon tributaries Pacific lamprey (2 and 4), and statewide bass (2 and 6) meal limits."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Cyanobacteria harmful algae bloom advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/harmfulalgaeblooms/pages/blue-greenalgaeadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Confirms no active cyanobacteria advisory names the lower Columbia River at Astoria on December 29, 2026."
+      },
+      {
+        "id": "oha-habs-api-20261229",
+        "title": "Oregon Health Authority: Harmful algae bloom advisory points service",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Returns 64 advisory records on December 29, 2026 with zero active alerts for Astoria."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Public street-end parking duration and boundaries along Sixth Street clear of commercial business lots need on-site confirmation.",
+      "fishing": "Municipal property lines along the west riprap margin, safe footing at ordinary estuary tides, and casting clearance away from Riverwalk pedestrian traffic and neighboring commercial piers need field verification."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export (Vantor Vivid, captured July 7, 2025).",
+      "notes": "July 7, 2025 imagery shows the Sixth Street Viewing Platform jutting over the river, a narrow grass and riprap strip with submerged pilings immediately west, an L-shaped commercial pier farther west, and built-over-water commercial frontage immediately east.",
+      "sourceIds": [
+        "esri-astoria-6th-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Access runs along the paved Astoria Riverwalk at the foot of Sixth Street; safe casting footing clear of pedestrian traffic and trolley tracks needs field verification."
+    },
+    "accessNotes": "Keep gear clear of Riverwalk pedestrian lanes and trolley tracks, obey Astoria park cleanliness rules, and stay off adjacent private commercial piers. Bank fishing from the Oregon shore requires an Oregon angling license.",
+    "retentionNotes": "Columbia River Buoy 10 line up to the Rocky Point-Tongue Point line: hatchery Chinook and hatchery steelhead open January 1 through March 31, and hatchery steelhead open November 1 through December 31. Permanent 2027 rules provide no salmon or steelhead retention opening April 1 through October 31; additional summer and Buoy 10 fall salmon seasons are set annually by in-season rules. White sturgeon are catch and release only. An Oregon angling license, Combined Angling Tag, and Columbia River Basin Endorsement are required for salmon, steelhead, or sturgeon.",
+    "seasonNotes": "Open January 1 through March 31 (hatchery Chinook and hatchery steelhead) and November 1 through December 31 (hatchery steelhead); no permanent salmon or steelhead opening April 1 through October 31 unless added by annual in-season summer and Buoy 10 fall rules.",
+    "crowdNotes": "Heavy downtown Riverwalk foot traffic during summer weekends and cruise calls.",
+    "currentStatus": {
+      "label": "Inactive (access needs field check)",
+      "summary": "City park ownership and absence of a posted fishing ban are confirmed, while public street parking, west riprap boundaries, and safe casting space clear of foot traffic need confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Exact municipal property boundary along the grassy and riprap strip west of the Sixth Street platform.",
+      "Safe casting clearance around trolley tracks, pedestrians, and submerged pilings at low and high tides."
+    ],
+    "researchLog": [
+      "December 29, 2026: Verified City of Astoria Sixth Street Viewing Platform and Riverwalk pages; zero stated fishing ban found on either municipal page.",
+      "Verified Oregon Parklands ownership layer OBJECTID 2438 (6th Street Viewing Platform, City of Astoria, Nature Park, centered at 46.19149, -123.83664).",
+      "Inspected July 7, 2025 Esri World Imagery / Vantor Vivid (0.34-meter resolution) centered at bbox=-123.839000,46.189800,-123.834200,46.193200; shows the wooden platform, narrow west riprap strip with submerged pilings, and commercial piers east and farther west.",
+      "Distance check: 4.20 miles west of john-day-clatsop-county-park-fishing-dock.",
+      "Checked Oregon Health Authority lower Columbia River fish consumption advisories and live harmful algae bloom ArcGIS service (64 records) on December 29, 2026."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Public City of Astoria park ownership and lower Columbia River estuary rules are verified with zero stated fishing ban, while west-margin property lines, street parking limits, and safe casting space clear of foot traffic need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "astoria-6th-platform-20261229",
+        "astoria-riverwalk-20261229",
+        "or-parklands-astoria-6th-20261229",
+        "esri-astoria-6th-20261229",
+        "odfw-columbia-zone-20261229"
+      ],
+      "findings": [
+        "City of Astoria owns the Sixth Street Viewing Platform site along the open public Riverwalk with zero stated fishing prohibition.",
+        "July 7, 2025 imagery shows a short riprap and grass strip west of the platform beside submerged pilings and adjacent commercial piers.",
+        "Public parking limits, exact riprap parcel lines, and casting clearance around trolley tracks and foot traffic need on-site confirmation."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Public City of Astoria park ownership is confirmed with zero stated fishing ban, while public parking limits, exact property boundaries along the west riprap strip, and safe casting space clear of pedestrian traffic and commercial piers need confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-02-15",
+      "sourceUrls": [
+        "https://www.astoria.gov/6th_Street_Viewing_Platform.aspx?deptid=14",
+        "https://www.astoria.gov/Riverwalk.aspx?deptid=14",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-astoria-6th-20261229",
+        "astoria-6th-platform-20261229"
+      ],
+      "limitations": [
+        "Assessed from July 7, 2025 aerial imagery and municipal listings; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 3,
+      "physicalSpaceReason": "Tight downtown waterfront strip beside Riverwalk foot traffic, trolley tracks, and neighboring commercial piers."
+    },
+    "waterQuality": {
+      "status": "active",
+      "category": "fish-consumption",
+      "summary": "For children under 6 and people who are pregnant, may become pregnant, or are nursing, Oregon Health Authority recommends up to 4 white sturgeon meals and 2 Pacific lamprey meals per month from the lower Columbia. For everyone else, monthly limits are 6 white sturgeon meals and 4 Pacific lamprey meals. Statewide bass advice is 2 meals per month for vulnerable groups and 6 for everyone else.",
+      "limitation": "These meal limits use regional fish tissue data. No active Oregon Health Authority cyanobacteria advisory names Astoria on December 29, 2026.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229",
+        "oha-habs-api-20261229"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2027-04-01",
+        "through": "2027-10-31",
+        "checkedAt": "2026-12-29",
+        "reason": "Permanent 2027 Oregon Columbia River Zone rules provide no salmon or steelhead retention opening between Buoy 10 and the Rocky Point-Tongue Point line from April 1 through October 31; annual in-season summer and Buoy 10 fall openings are set separately.",
+        "sourceIds": [
+          "odfw-2027-regs-20261229",
+          "odfw-columbia-zone-20261229"
+        ]
+      }
+    ],
+    "seasonality": {
+      "monthlyScores": [
+        5,
+        5,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5
+      ],
+      "rationale": "Permanent 2027 rules open hatchery Chinook and hatchery steelhead January through March and hatchery steelhead November through December; April 1 through October 31 stays closed under permanent rules pending any annual in-season summer and Buoy 10 fall announcements.",
+      "sourceIds": [
+        "odfw-columbia-zone-20261229",
+        "odfw-2027-regs-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
   }
 ]
