@@ -1,0 +1,298 @@
+{
+  "checkedAt": "2026-12-28",
+  "sourceRetrievalWindow": "2026-12-28",
+  "baselineCommit": "a857cc0",
+  "baselineLocations": 666,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "wapato-lake-park-dock",
+    "edgewater-park-steilacoom-lake-bank",
+    "island-lake-mason-wdfw-bank"
+  ],
+  "newLocations": 3,
+  "totalLocations": 669,
+  "newActiveLocations": 2,
+  "newInactiveLocations": 1,
+  "newSupportedAccesses": 2,
+  "newUnresolvedAccesses": 1,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 242,
+    "OR": 427
+  },
+  "scope": "South Pierce, Thurston, and South Mason counties inside existing 43.8 to 48.0 north, 125.0 to 120.0 west bounds and the 150-minute non-live Open Source Routing Machine road screening limit.",
+  "routeMethod": "Non-live Open Source Routing Machine table API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking pin or candidate entrance coordinate.",
+  "borderCheck": [
+    {
+      "name": "wapato-park",
+      "lat": 47.194574,
+      "lng": -122.453926,
+      "mins": 147.3,
+      "mi": 128.6
+    },
+    {
+      "name": "edgewater-park",
+      "lat": 47.172732,
+      "lng": -122.534112,
+      "mins": 147.7,
+      "mi": 126.3
+    },
+    {
+      "name": "island-lot",
+      "lat": 47.249992,
+      "lng": -123.119102,
+      "mins": 147,
+      "mi": 126.8
+    }
+  ],
+  "screenedCount": 21,
+  "screenedDispositionCounts": {
+    "added": 3,
+    "excluded": 3,
+    "prior-excluded": 3,
+    "prior-unresolved": 2,
+    "prior-existing": 1,
+    "outside-range": 9
+  },
+  "screenedCandidates": [
+    {
+      "name": "wapato-lake-park",
+      "lat": 47.194574,
+      "lng": -122.453926,
+      "osrmMinutes": 147.3,
+      "osrmMiles": 128.6,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "wapato-lake-park-dock"
+    },
+    {
+      "name": "edgewater-park-steilacoom-lake",
+      "lat": 47.172732,
+      "lng": -122.534112,
+      "osrmMinutes": 147.7,
+      "osrmMiles": 126.3,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "edgewater-park-steilacoom-lake-bank"
+    },
+    {
+      "name": "island-lake-mason-wdfw",
+      "lat": 47.249992,
+      "lng": -123.119102,
+      "osrmMinutes": 147,
+      "osrmMiles": 126.8,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "island-lake-mason-wdfw-bank"
+    },
+    {
+      "name": "long-lake-park-lacey",
+      "lat": 47.0222,
+      "lng": -122.7859,
+      "osrmMinutes": 128.3,
+      "osrmMiles": 111.3,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Long Lake Park (City of Lacey, Thurston County)"
+    },
+    {
+      "name": "wards-lake-park-lakewood",
+      "lat": 47.180336,
+      "lng": -122.473712,
+      "osrmMinutes": 146.4,
+      "osrmMiles": 128,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Wards Lake Park (Lakewood)"
+    },
+    {
+      "name": "shelton-boat-ramp",
+      "lat": 47.21444,
+      "lng": -123.08806,
+      "osrmMinutes": 144.1,
+      "osrmMiles": 123.4,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Shelton Boat Ramp (Oakland Bay)"
+    },
+    {
+      "name": "munn-lake-wdfw",
+      "lat": 46.98787,
+      "lng": -122.87832,
+      "osrmMinutes": 117,
+      "osrmMiles": 102.5,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Munn Lake (Thurston County Washington Department of Fish and Wildlife access)"
+    },
+    {
+      "name": "heritage-park-capitol-lake",
+      "lat": 47.02333,
+      "lng": -122.90389,
+      "osrmMinutes": 113.9,
+      "osrmMiles": 103,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Heritage Park / Capitol Lake (Thurston County)"
+    },
+    {
+      "name": "black-river-gate-wdfw",
+      "lat": 46.82938,
+      "lng": -123.13384,
+      "osrmMinutes": 108.5,
+      "osrmMiles": 93.9,
+      "within150Minutes": true,
+      "disposition": "prior-unresolved",
+      "record": "Black River Washington Department of Fish and Wildlife launches: Gate / School Land Road (object ID 511), Littlerock (object ID 514), and Old Highway 9 / Oakville (object ID 187)"
+    },
+    {
+      "name": "black-river-littlerock-wdfw",
+      "lat": 46.87313,
+      "lng": -123.0238,
+      "osrmMinutes": 109,
+      "osrmMiles": 93.5,
+      "within150Minutes": true,
+      "disposition": "prior-unresolved",
+      "record": "Black River Washington Department of Fish and Wildlife launches: Gate / School Land Road (object ID 511), Littlerock (object ID 514), and Old Highway 9 / Oakville (object ID 187)"
+    },
+    {
+      "name": "chambers-lake-ecology-north",
+      "lat": 47.04972,
+      "lng": -122.83889,
+      "osrmMinutes": 122,
+      "osrmMiles": 107.1,
+      "within150Minutes": true,
+      "disposition": "prior-existing",
+      "record": "chambers-lake-chehalis-western-bank"
+    },
+    {
+      "name": "boston-harbor-marine13",
+      "lat": 47.13965,
+      "lng": -122.90549,
+      "osrmMinutes": 135.6,
+      "osrmMiles": 112.5,
+      "within150Minutes": true,
+      "disposition": "prior-excluded",
+      "record": "Luhr's Landing, Boston Harbor, East Bay Marina, Puget Marina, Steilacoom Boat Launch, Sunnyside Beach Park, and Tolmie State Park"
+    },
+    {
+      "name": "waughop-lake-north-lot",
+      "lat": 47.1753,
+      "lng": -122.5594,
+      "osrmMinutes": 150.2,
+      "osrmMiles": 127.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Waughop Lake (Fort Steilacoom Park)"
+    },
+    {
+      "name": "clear-lake-thurston-wdfw",
+      "lat": 46.81772,
+      "lng": -122.47642,
+      "osrmMinutes": 150.3,
+      "osrmMiles": 117.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Clear Lake Thurston (Washington Department of Fish and Wildlife object ID 510 / Ecology object ID 220)"
+    },
+    {
+      "name": "harts-lake-wdfw",
+      "lat": 46.89387,
+      "lng": -122.46446,
+      "osrmMinutes": 150.7,
+      "osrmMiles": 117.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Harts Lake Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "spanaway-park-north",
+      "lat": 47.11389,
+      "lng": -122.44556,
+      "osrmMinutes": 153.1,
+      "osrmMiles": 128.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Spanaway Park (Spanaway Lake)"
+    },
+    {
+      "name": "bradley-lake-puyallup",
+      "lat": 47.16232,
+      "lng": -122.28499,
+      "osrmMinutes": 156.3,
+      "osrmMiles": 135.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Bradley Lake (Puyallup)"
+    },
+    {
+      "name": "oakland-bay-wdfw",
+      "lat": 47.24977,
+      "lng": -123.04175,
+      "osrmMinutes": 150.2,
+      "osrmMiles": 126.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Oakland Bay Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "lake-limerick-wdfw",
+      "lat": 47.28058,
+      "lng": -123.05095,
+      "osrmMinutes": 157.6,
+      "osrmMiles": 130.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lake Limerick (Mason County)"
+    },
+    {
+      "name": "spencer-lake-wdfw",
+      "lat": 47.26211,
+      "lng": -122.9687,
+      "osrmMinutes": 160.9,
+      "osrmMiles": 132.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Spencer Lake (Mason County)"
+    },
+    {
+      "name": "lost-lake-mason-wdfw",
+      "lat": 47.16432,
+      "lng": -123.24653,
+      "osrmMinutes": 161.5,
+      "osrmMiles": 131.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lost Lake (Mason County)"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Edgewater Park primitive ramp (Lake Steilacoom)",
+      "northSide": "Brush- and tree-lined roadside shoreline edge along Edgewater Drive Southwest north of the primitive launch (not mapped separately).",
+      "southSide": "Open mowed grassy lawn and shoreline point south-southwest of the launch, north of private residential yards and trees farther south (added active as edgewater-park-steilacoom-lake-bank)."
+    },
+    {
+      "launch": "Island Lake Washington Department of Fish and Wildlife boat launch (Mason County)",
+      "northSide": "Conifers overhang the narrow ramp edge beside private residential parcels; exact public casting edge needs confirmation (added inactive as island-lake-mason-wdfw-bank).",
+      "southSide": "Borders private residential docks and lawns south of the turnaround; excluded."
+    },
+    {
+      "launch": "Shelton Boat Ramp (Oakland Bay)",
+      "westSide": "Saltwater Marine Area 13 facility outside freshwater scope (excluded).",
+      "eastSide": "Saltwater Marine Area 13 shoreline outside freshwater scope (excluded)."
+    },
+    {
+      "launch": "Black River Gate and Littlerock Washington Department of Fish and Wildlife launches",
+      "northSide": "Aerial imagery confirms brush-lined narrow launch pullouts along a meandering wetland channel (kept in existing unresolved audit entry).",
+      "southSide": "Dense riparian brush and narrow ramp footprint without a confirmed dry casting opening (kept in existing unresolved audit entry)."
+    }
+  ],
+  "wdfwConfirmedStockingEventsAdded": 21,
+  "limitations": [
+    "Direct Parks Tacoma page returned HTTP 403 on December 28, 2026; Wapato Lake relies on live Washington Department of Fish and Wildlife records, Washington Administrative Code 220-312-040(303), live Tacoma-Pierce County Health Department advisories, and centered Esri World Imagery.",
+    "Island Lake (Mason County) has no Washington State Toxic Algae sample recorded after June 22, 2020.",
+    "Washington Department of Fish and Wildlife Fish Plants dataset uses trailing spaces on county names (Pierce, Thurston, and Mason); queries were verified directly against count(*)."
+  ]
+}

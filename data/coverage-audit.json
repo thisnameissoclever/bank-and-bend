@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-10-28",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, and December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, and December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,13 +43,13 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 566,
+    "added": 569,
     "existing": 164,
-    "excluded": 406,
+    "excluded": 409,
     "deferred": 155,
-    "outside-range": 126,
-    "unresolved": 94,
-    "duplicate": 19
+    "outside-range": 131,
+    "unresolved": 93,
+    "duplicate": 20
   },
   "candidates": [
     {
@@ -12998,15 +12998,18 @@
       "auditRegion": "wa-expansion-2026-12-22"
     },
     {
-      "name": "Harts Lake WDFW Access",
+      "name": "Harts Lake Washington Department of Fish and Wildlife Access",
       "region": "McKenna · Pierce County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "WDFW access and Templin Road parking entrance fall beyond the maintained travel range.",
+      "reason": "150.7 min by non-live Open Source Routing Machine road estimate from Vancouver city center to the Washington Department of Fish and Wildlife ramp (object ID 385), outside the 150-minute screen.",
       "sourceUrls": [
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/harts-lake"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28",
+      "checkedAt": "2026-12-28",
+      "state": "WA"
     },
     {
       "name": "Alder Lake Park main entrance (Tacoma Power)",
@@ -13044,26 +13047,31 @@
     {
       "name": "Waughop Lake, Lake Steilacoom, and Spanaway Lake",
       "region": "Lakewood and Spanaway · Pierce County",
-      "status": "outside-range",
+      "status": "duplicate",
       "matchedSpotId": null,
-      "reason": "Fall beyond the ten-mile outward expansion buffer around the prior catalog.",
+      "reason": "Superseded by separate December 28, 2026 records: Steilacoom Lake · Edgewater Park bank (added as edgewater-park-steilacoom-lake-bank), Waughop Lake (Fort Steilacoom Park) (outside-range), and Spanaway Park (Spanaway Lake) (outside-range).",
       "sourceUrls": [
         "https://cityoflakewood.us/fort-steilacoom-park/",
         "https://cityoflakewood.us/lakefrontstreetends/",
         "https://tpchd.org/environment/surface-water/advisories/"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28",
+      "checkedAt": "2026-12-28",
+      "state": "WA"
     },
     {
       "name": "Lost Lake (Mason County)",
       "region": "Shelton · Mason County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Falls beyond the maintained travel range.",
+      "reason": "161.5 min by non-live Open Source Routing Machine road estimate from Vancouver city center, outside the 150-minute screen.",
       "sourceUrls": [
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2"
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/ApplicationServices/FishWA_2014_AllLakes_PROD/MapServer/2",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28",
+      "checkedAt": "2026-12-28",
+      "state": "WA"
     },
     {
       "name": "Ward Creek, South Fork Willapa, Cases Pond, and Radar Hill Ponds",
@@ -15004,13 +15012,17 @@
     {
       "name": "Long Lake Park (City of Lacey, Thurston County)",
       "region": "Lacey · Thurston County",
-      "status": "unresolved",
+      "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Left off the map pending direct City of Lacey bank-fishing rules confirmation; public fishing on Long Lake is served by existing long-lake-thurston-wdfw-bank.",
+      "reason": "City of Lacey park rules permit fishing under state law except in designated swim areas; aerial imagery and the city park page confirm the 285-foot frontage is a roped swimming beach with no separate bank-fishing shoreline. Nearby Long Lake Washington Department of Fish and Wildlife bank access is already mapped as long-lake-thurston-wdfw-bank.",
       "sourceUrls": [
-        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/long-lake"
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/long-lake",
+        "https://laceyparks.org/parks/long-lake-park/",
+        "https://laceyparks.org/parkrules/"
       ],
-      "auditRegion": "wa-omissions-2026-12-22"
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28",
+      "checkedAt": "2026-12-28",
+      "state": "WA"
     },
     {
       "name": "Seaquest State Park (Silver Lake, Cowlitz County)",
@@ -15095,12 +15107,15 @@
       "region": "Yelm · Thurston County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Exceeds the fixed 150-minute public Vancouver city-center Open Source Routing Machine road screen at its actual road entrance.",
+      "reason": "150.3 min by non-live Open Source Routing Machine road estimate from Vancouver city center to the Washington Department of Fish and Wildlife ramp (object ID 510), outside the 150-minute screen.",
       "sourceUrls": [
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/clear-lake-thurston"
       ],
-      "auditRegion": "wa-omissions-2026-12-22"
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28",
+      "checkedAt": "2026-12-28",
+      "state": "WA"
     },
     {
       "name": "Deschutes Falls Park (Thurston County)",
@@ -19940,6 +19955,159 @@
       "checkedAt": "2026-12-28",
       "state": "OR",
       "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Wapato Lake · Pavilion fishing dock",
+      "region": "Tacoma · Pierce County",
+      "status": "added",
+      "matchedSpotId": "wapato-lake-park-dock",
+      "reason": "Added active with verified parking and fishing pins (Open year-round under state rules with no active closure or county algae advisory listed on December 28, 2026. Only anglers under 15, anglers 70 or older, and anglers with a disability who carry a designated harvester companion card may fish here.)",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/wapato-lake-pierce",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://tpchd.org/advisories"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Steilacoom Lake · Edgewater Park bank",
+      "region": "Lakewood · Pierce County",
+      "status": "added",
+      "matchedSpotId": "edgewater-park-steilacoom-lake-bank",
+      "reason": "Added active with verified parking and fishing pins (Open year-round for bank fishing with no active closure or toxic-algae advisory listed on December 28, 2026.)",
+      "sourceUrls": [
+        "https://cityoflakewood.us/edgewater-park/",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/steilacoom-lake",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://tpchd.org/advisories"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Island Lake · State launch shore",
+      "region": "Shelton · Mason County",
+      "status": "added",
+      "matchedSpotId": "island-lake-mason-wdfw-bank",
+      "reason": "Added inactive pending open shoreline boundary verification (The state gravel parking lot is verified, but conifer canopy obscures the narrow launch margin between private yards, so a dry public casting edge clear of boat traffic needs confirmation.)",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/island-lake-mason",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?objectIds=287&outFields=FacilityName,CountyName,OpenDates,Launch,LaunchType&returnGeometry=false&f=json",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Wards Lake Park (Lakewood)",
+      "region": "Lakewood · Pierce County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Newly renovated 22-acre City of Lakewood park (146.4 min non-live Open Source Routing Machine) with a new parking circle and white T-shaped pier visible on aerial imagery, but Washington Department of Fish and Wildlife lists no lowland-lake page, no stocking records, and no confirmed presence of an accepted species.",
+      "sourceUrls": [
+        "https://cityoflakewood.us/wards-lake-park/"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Shelton Boat Ramp (Oakland Bay)",
+      "region": "Shelton · Mason County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Port of Shelton saltwater boat ramp (144.1 min non-live Open Source Routing Machine) on Oakland Bay in Marine Area 13, outside Bank & Bend freshwater scope.",
+      "sourceUrls": [
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Waughop Lake (Fort Steilacoom Park)",
+      "region": "Lakewood · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "150.2 min (north lot) and 151.0 min (east lot) by non-live Open Source Routing Machine road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/waughop-lake",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Spanaway Park (Spanaway Lake)",
+      "region": "Spanaway · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "153.1 min by non-live Open Source Routing Machine road estimate from Vancouver city center, outside the 150-minute screen. Also under an active Tacoma-Pierce County Health Department toxic-algae caution advisory (posted August 13, 2026).",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/spanaway-lake",
+        "https://tpchd.org/advisories"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Bradley Lake (Puyallup)",
+      "region": "Puyallup · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "156.3 min by non-live Open Source Routing Machine road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Oakland Bay Washington Department of Fish and Wildlife Access",
+      "region": "Shelton · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "150.2 min by non-live Open Source Routing Machine road estimate from Vancouver city center, outside the 150-minute screen, and saltwater Marine Area 13.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Lake Limerick (Mason County)",
+      "region": "Shelton · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "157.6 min by non-live Open Source Routing Machine road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+    },
+    {
+      "name": "Spencer Lake (Mason County)",
+      "region": "Shelton · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "160.9 min by non-live Open Source Routing Machine road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "WA",
+      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
     }
   ],
   "researchReports": [
@@ -19968,7 +20136,8 @@
     "docs/research/2026-12-23-eugene-harrisburg-coverage-expansion.md",
     "docs/research/2026-12-26-salem-coverage-expansion.md",
     "docs/research/2026-12-27-lincoln-bluegill-recheck.md",
-    "docs/research/2026-12-28-corvallis-albany-linn-coverage-expansion.md"
+    "docs/research/2026-12-28-corvallis-albany-linn-coverage-expansion.md",
+    "docs/research/2026-12-28-south-puget-mason-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-28",
   "latestAccessFollowup": {
@@ -20014,7 +20183,7 @@
     },
     "supplementalOregonAreas": 3
   },
-  "latestExpansion": "data/coverage-expansion-2026-12-28-corvallis-albany-linn.json",
+  "latestExpansion": "data/coverage-expansion-2026-12-28-south-puget-mason.json",
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",

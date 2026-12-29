@@ -272595,5 +272595,1075 @@
       ],
       "reviewedAt": "2026-12-28"
     }
+  },
+  {
+    "id": "wapato-lake-park-dock",
+    "name": "Wapato Lake · Pavilion fishing dock",
+    "generalAreaName": "Wapato Lake, Tacoma",
+    "state": "WA",
+    "region": "Tacoma · Pierce County",
+    "waterType": "lake",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-28",
+    "lat": 47.194728,
+    "lng": -122.455312,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "Twenty-six-acre urban lake in south Tacoma with a T-shaped public fishing dock behind the east-side pavilion and a paved perimeter walking trail. Restricted by state rule to juvenile anglers under 15, senior anglers 70 or older, and anglers with a disability carrying a designated harvester companion card.",
+    "scores": {
+      "seclusion": 3,
+      "bankQuantity": 8,
+      "bankQuality": 8,
+      "accessEase": 9,
+      "waterManageability": 9,
+      "scenery": 6,
+      "seasonalProspects": null,
+      "evidence": 8
+    },
+    "scoreReasons": {
+      "seclusion": "Busy urban park pathways, playground lawns, and east-side parking keep sightlines wide open around the pavilion dock.",
+      "bankQuantity": "One large T-shaped public fishing dock and a paved perimeter trail span much of the 26-acre shoreline.",
+      "bankQuality": "Stable decked dock footing clears emergent edge vegetation behind the historic pavilion.",
+      "accessEase": "A short paved walk connects the striped east parking lot directly around the pavilion to the dock.",
+      "waterManageability": "Sheltered urban lake with calm still water.",
+      "scenery": "Mature evergreen trees border an open water basin surrounded by south Tacoma neighborhoods.",
+      "seasonalProspects": "Based on spring rainbow trout stocking and year-round open season for eligible anglers.",
+      "evidence": "Live Washington Administrative Code rule 220-312-040(303), Washington Department of Fish and Wildlife stocking and shore-fishing records, county health advisories, and centered Esri World Imagery verify the lot, dock, and rules."
+    },
+    "sources": [
+      {
+        "id": "wdfw-wapato-20261228",
+        "title": "Washington Department of Fish and Wildlife: Wapato Lake (Pierce County)",
+        "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/wapato-lake-pierce",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms 26.5-acre lake in Pierce County, spring rainbow trout stocking, good shoreline access, and two-pole fishing not allowed."
+      },
+      {
+        "id": "wdfw-shore-wapato-20261228",
+        "title": "Washington Department of Fish and Wildlife: Shore Fishing Sites (OBJECTID 703)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0/query?objectIds=703&outFields=LakeName,County,Description,Latitude,Longitude&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Documents a public dock and shore fishing on the east side of Wapato Lake."
+      },
+      {
+        "id": "wac-220-312-040-20261228",
+        "title": "Washington Administrative Code 220-312-040",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Subsection (303) restricts Wapato Lake (Pierce County) to juvenile anglers, senior anglers, and anglers with a disability carrying a designated harvester companion card."
+      },
+      {
+        "id": "wdfw-emerg-20261228",
+        "title": "Washington Department of Fish and Wildlife: Emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Lists no active emergency closure order for Wapato Lake on December 28, 2026."
+      },
+      {
+        "id": "wdfw-plants-wapato-20261228",
+        "title": "Washington Department of Fish and Wildlife: Fish Plants data (Wapato Lake)",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%3D'WAPATO%20LK%20(PIER)'%20and%20release_year%20%3E%3D%20'2025'&$order=release_start_date%20ASC&$limit=500",
+        "checkedAt": "2026-12-28",
+        "kind": "stocking",
+        "supports": "Confirms four rainbow trout releases in 2025 and 2026, including 2,100 legal-size fish on May 19, 2026."
+      },
+      {
+        "id": "tpchd-adv-20261228",
+        "title": "Tacoma-Pierce County Health Department: Current Surface Water Advisories",
+        "url": "https://tpchd.org/advisories",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Lists no active surface-water or toxic-algae advisory for Wapato Lake on December 28, 2026."
+      },
+      {
+        "id": "doh-fish-20261228",
+        "title": "Washington Department of Health: Fish consumption advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Lists no lake-specific fish consumption advisory for Wapato Lake rainbow trout."
+      },
+      {
+        "id": "esri-wapato-park-20261228",
+        "title": "Esri World Imagery: Wapato Lake east parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.454826,47.193674,-122.453026,47.195474&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows the paved striped public parking lot east of the pavilion with parked vehicles."
+      },
+      {
+        "id": "esri-wapato-fish-20261228",
+        "title": "Esri World Imagery: Wapato Lake pavilion dock",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.456062,47.193978,-122.454562,47.195478&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows the T-shaped public fishing dock extending west from the east shore behind the pavilion."
+      }
+    ],
+    "parking": {
+      "lat": 47.194574,
+      "lng": -122.453926,
+      "label": "East pavilion parking lot",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Striped paved public lot inside Wapato Park east of the pavilion loop.",
+      "sourceIds": [
+        "esri-wapato-park-20261228",
+        "wdfw-wapato-20261228"
+      ]
+    },
+    "fishing": {
+      "lat": 47.194728,
+      "lng": -122.455312,
+      "label": "Pavilion T-shaped fishing dock",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Public T-shaped dock extending west into Wapato Lake behind the pavilion.",
+      "sourceIds": [
+        "esri-wapato-fish-20261228",
+        "wdfw-shore-wapato-20261228"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Esri World Imagery centered on the east parking lot and pavilion fishing dock.",
+      "notes": "Shows the striped paved lot filled with cars and the clear T-shaped wooden dock behind the pavilion connected to paved park walkways.",
+      "sourceIds": [
+        "esri-wapato-park-20261228",
+        "esri-wapato-fish-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": [
+        2,
+        4
+      ],
+      "description": "Follow the paved path west from the east parking lot around the pavilion lawn straight onto the T-shaped dock."
+    },
+    "accessNotes": "Enter Wapato Park from South 65th Street or South Sheridan Avenue. Only anglers under 15, anglers 70 or older, and anglers with a disability who carry a designated harvester companion card may fish here.",
+    "retentionNotes": "Only anglers under 15, anglers 70 or older, and anglers with a disability who carry a designated harvester companion card may fish here. Statewide trout limits apply (five trout per day, no minimum size), and two-pole fishing is not allowed.",
+    "seasonNotes": "Open year-round for eligible anglers; stocked each spring with hatchery rainbow trout.",
+    "crowdNotes": "Heavy family and neighborhood park traffic around the pavilion, loop trail, and fishing dock during spring stocking.",
+    "currentStatus": {
+      "label": "Open to eligible anglers",
+      "summary": "No active closure or toxic-algae advisory was listed on December 28, 2026. Only anglers under 15, anglers 70 or older, and anglers with a disability who carry a designated harvester companion card may fish here.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Direct Parks Tacoma page could not be retrieved on December 28, 2026, so verify posted park opening and closing hours and any seasonal water-quality signs on arrival."
+    ],
+    "researchLog": [
+      "2026-12-28: Added during South Pierce, Thurston, and Mason expansion following the existing eligible-angler lake precedent of Long’s Pond; verified east lot and T-shaped dock on centered Esri World Imagery and four confirmed 2025-2026 rainbow trout releases."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-12-28",
+      "summary": "A striped public lot, paved path, and T-shaped public fishing dock are confirmed on centered Esri World Imagery and Washington Department of Fish and Wildlife records.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
+      "sourceIds": [
+        "wdfw-wapato-20261228",
+        "wdfw-shore-wapato-20261228",
+        "wac-220-312-040-20261228",
+        "esri-wapato-park-20261228",
+        "esri-wapato-fish-20261228"
+      ],
+      "findings": [
+        "State fishing rules restrict Wapato Lake to juvenile, senior, and disabled anglers.",
+        "Agency shore-fishing inventory documents the public dock.",
+        "Centered aerial imagery shows the striped east lot, paved paths, and T-shaped dock."
+      ]
+    },
+    "availability": {
+      "active": true,
+      "reason": "Open year-round under state rules with no active closure or county algae advisory listed on December 28, 2026. Only anglers under 15, anglers 70 or older, and anglers with a disability who carry a designated harvester companion card may fish here.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/wapato-lake-pierce",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://tpchd.org/advisories"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "esri-wapato-fish-20261228",
+        "wdfw-shore-wapato-20261228"
+      ],
+      "limitations": [
+        "No field visit recorded; sightlines come from aerial imagery."
+      ],
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "One wide T-shaped dock plus a paved perimeter trail around the 26-acre lake spread anglers well."
+    },
+    "waterQuality": {
+      "status": "none-reported",
+      "category": "combined",
+      "summary": "Tacoma-Pierce County Health Department lists no active surface-water or toxic-algae advisory for Wapato Lake on December 28, 2026, and Washington Department of Health lists no lake-specific trout advisory. Because Wapato Lake experiences recurring summer blooms, check posted signs before visiting.",
+      "limitation": "Seasonal algae advisories can return quickly in warm weather.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Tacoma-Pierce County Health Department and Washington Department of Health advisories.",
+      "sourceIds": [
+        "tpchd-adv-20261228",
+        "doh-fish-20261228"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Wapato Lake",
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "summary": "Four confirmed spring rainbow trout releases in 2025 and 2026 from Puyallup Hatchery, most recently 2,100 fish on May 19, 2026.",
+      "sourceIds": [
+        "wdfw-plants-wapato-20261228"
+      ],
+      "events": [
+        {
+          "date": "2025-04-10",
+          "through": "2025-04-10",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2500,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "wapato-2025-04-10-2500-0",
+          "sourceIds": [
+            "wdfw-plants-wapato-20261228"
+          ],
+          "fishPerPound": 2.4
+        },
+        {
+          "date": "2025-05-15",
+          "through": "2025-05-15",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1150,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "wapato-2025-05-15-1150-1",
+          "sourceIds": [
+            "wdfw-plants-wapato-20261228"
+          ],
+          "fishPerPound": 2.3
+        },
+        {
+          "date": "2026-03-31",
+          "through": "2026-03-31",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2000,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "wapato-2026-03-31-2000-2",
+          "sourceIds": [
+            "wdfw-plants-wapato-20261228"
+          ],
+          "fishPerPound": 2.5
+        },
+        {
+          "date": "2026-05-19",
+          "through": "2026-05-19",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2100,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "wapato-2026-05-19-2100-3",
+          "sourceIds": [
+            "wdfw-plants-wapato-20261228"
+          ],
+          "fishPerPound": 2.1
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        3,
+        3,
+        5,
+        7,
+        8,
+        6,
+        4,
+        3,
+        4,
+        5,
+        4,
+        3
+      ],
+      "rationale": "Spring rainbow trout plants drive strong April through June fishing for eligible anglers, while warm summer temperatures and periodic algae blooms slow action until cooler fall weather returns.",
+      "sourceIds": [
+        "wdfw-wapato-20261228",
+        "wdfw-plants-wapato-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "edgewater-park-steilacoom-lake-bank",
+    "name": "Steilacoom Lake · Edgewater Park bank",
+    "generalAreaName": "Edgewater Park, Lakewood",
+    "state": "WA",
+    "region": "Lakewood · Pierce County",
+    "waterType": "lake",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-28",
+    "lat": 47.1726,
+    "lng": -122.53452,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "smallmouth bass"
+    ],
+    "description": "City of Lakewood waterfront park at 9102 Edgewater Drive Southwest on the east shore of 306-acre Lake Steilacoom, with parking, a primitive public boat ramp, and open mowed bank access.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": 5,
+      "bankQuality": 6,
+      "accessEase": 8,
+      "waterManageability": 9,
+      "scenery": 6,
+      "seasonalProspects": null,
+      "evidence": 8
+    },
+    "scoreReasons": {
+      "seclusion": "Neighborhood homes border both sides of the small lakeside park and launch loop.",
+      "bankQuantity": "Open mowed lawn fronts a compact shoreline opening beside the primitive boat launch.",
+      "bankQuality": "Level grass slopes gently to open water with clear casting angles north of neighboring trees.",
+      "accessEase": "Paved turnaround parking sits steps from the open shoreline and launch.",
+      "waterManageability": "Large sheltered lowland lake with calm still water.",
+      "scenery": "Broad residential lake views with evergreen tree lines along opposite peninsulas.",
+      "seasonalProspects": "Based on heavy spring rainbow trout stocking and year-round smallmouth bass opportunity.",
+      "evidence": "Live City of Lakewood park page, Washington Administrative Code rule 220-312-040(259), eight confirmed 2025-2026 trout deliveries, county health advisories, and centered Esri World Imagery verify the access and rules."
+    },
+    "sources": [
+      {
+        "id": "lakewood-edgewater-20261228",
+        "title": "City of Lakewood: Edgewater Park",
+        "url": "https://cityoflakewood.us/edgewater-park/",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Confirms City of Lakewood operates Edgewater Park on Lake Steilacoom."
+      },
+      {
+        "id": "wdfw-steilacoom-20261228",
+        "title": "Washington Department of Fish and Wildlife: Steilacoom Lake",
+        "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/steilacoom-lake",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms 306.2-acre lake, good shoreline access at City of Lakewood Edgewater Park with primitive boat ramp and parking, spring rainbow trout stocking, and two-pole fishing allowed."
+      },
+      {
+        "id": "wdfw-shore-steilacoom-20261228",
+        "title": "Washington Department of Fish and Wildlife: Shore Fishing Sites (OBJECTID 657)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0/query?objectIds=657&outFields=LakeName,County,Description,Latitude,Longitude&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Records public shore fishing on the east side of Steilacoom Lake."
+      },
+      {
+        "id": "wac-220-312-040-20261228",
+        "title": "Washington Administrative Code 220-312-040",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Subsection (259) sets Steilacoom Lake rules: smallmouth bass 15/day (no minimum size, 1 over 14 inches), largemouth bass 10/day (under 12 inches except 1 over 17 inches), channel catfish 10/day, and statewide trout rules."
+      },
+      {
+        "id": "wdfw-emerg-20261228",
+        "title": "Washington Department of Fish and Wildlife: Emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Lists no active emergency closure order for Steilacoom Lake on December 28, 2026."
+      },
+      {
+        "id": "wdfw-plants-steilacoom-20261228",
+        "title": "Washington Department of Fish and Wildlife: Fish Plants data (Steilacoom Lake)",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%3D'STEILACOOM%20LK%20(PIER)'%20and%20release_year%20%3E%3D%20'2025'&$order=release_start_date%20ASC&$limit=500",
+        "checkedAt": "2026-12-28",
+        "kind": "stocking",
+        "supports": "Confirms eight rainbow trout deliveries in 2025 and 2026, including 13,004 fish in March and April 2026."
+      },
+      {
+        "id": "tpchd-adv-20261228",
+        "title": "Tacoma-Pierce County Health Department: Current Surface Water Advisories",
+        "url": "https://tpchd.org/advisories",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Lists no active surface-water or toxic-algae advisory for Steilacoom Lake on December 28, 2026."
+      },
+      {
+        "id": "doh-fish-20261228",
+        "title": "Washington Department of Health: Fish consumption advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Statewide mercury advisory limits smallmouth and largemouth bass to two meals per month for sensitive groups."
+      },
+      {
+        "id": "esri-edgewater-park-20261228",
+        "title": "Esri World Imagery: Edgewater Park parking turnaround",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.534862,47.171982,-122.533362,47.173482&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows the paved turnaround parking area and launch lane off Edgewater Drive Southwest."
+      },
+      {
+        "id": "esri-edgewater-fish-20261228",
+        "title": "Esri World Imagery: Edgewater Park shoreline opening",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.535195,47.171925,-122.533845,47.173275&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows the open mowed grass shoreline point south-southwest of the primitive launch and turnaround lot, north of the southern tree line."
+      }
+    ],
+    "parking": {
+      "lat": 47.172732,
+      "lng": -122.534112,
+      "label": "Edgewater Park turnaround lot",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Small paved turnaround parking area and primitive launch lane off Edgewater Drive Southwest.",
+      "sourceIds": [
+        "esri-edgewater-park-20261228",
+        "lakewood-edgewater-20261228"
+      ]
+    },
+    "fishing": {
+      "lat": 47.1726,
+      "lng": -122.53452,
+      "label": "East-shore park lawn opening",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Open mowed grass shoreline point south-southwest of the primitive boat launch, clear of neighboring private yards and trees farther south.",
+      "sourceIds": [
+        "esri-edgewater-fish-20261228",
+        "wdfw-steilacoom-20261228"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Esri World Imagery centered on the Edgewater Park turnaround lot and open grassy shoreline point.",
+      "notes": "Clear paved lot and ramp lane sit immediately east of the open grass shore clear of private homes and docks.",
+      "sourceIds": [
+        "esri-edgewater-park-20261228",
+        "esri-edgewater-fish-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": [
+        1,
+        2
+      ],
+      "description": "Step southwest across the flat park lawn from the turnaround parking area to the open grass shoreline point south of the launch and north of the neighboring trees."
+    },
+    "accessNotes": "Follow Edgewater Drive Southwest to the Lakewood park turnaround lot. Stay north of neighboring private yards and clear of boats launching or retrieving at the primitive ramp.",
+    "retentionNotes": "Open year-round. Statewide trout limits apply (five trout per day, no minimum size, two-pole allowed). Smallmouth bass daily limit is 15 with no minimum length, only one over 14 inches.",
+    "seasonNotes": "Stocked heavily in late March and early April with hatchery rainbow trout; smallmouth bass remain active from late spring through early fall.",
+    "crowdNotes": "Compact parking lot fills quickly on warm spring stocking weekends and summer afternoons.",
+    "currentStatus": {
+      "label": "Open",
+      "summary": "Open year-round for bank fishing and primitive launching with no active closure or toxic-algae advisory listed on December 28, 2026.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm posted seasonal park gate hours and parking stall count during an on-site visit."
+    ],
+    "researchLog": [
+      "2026-12-28: Added during South Pierce, Thurston, and Mason expansion; moved from prior ten-mile buffer exclusion into the 150-minute road screen after verifying Edgewater Park lot and shoreline on centered Esri World Imagery."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-12-28",
+      "summary": "City of Lakewood park ownership, Washington Department of Fish and Wildlife shore-fishing documentation, and centered Esri World Imagery confirm the public lot and open grassy bank.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
+      "sourceIds": [
+        "lakewood-edgewater-20261228",
+        "wdfw-steilacoom-20261228",
+        "wdfw-shore-steilacoom-20261228",
+        "esri-edgewater-park-20261228",
+        "esri-edgewater-fish-20261228"
+      ],
+      "findings": [
+        "Lakewood operates Edgewater Park with free public shoreline access and a primitive boat launch.",
+        "Centered aerial imagery confirms the turnaround parking area and open grass shoreline clear of private docks."
+      ]
+    },
+    "availability": {
+      "active": true,
+      "reason": "Open year-round for bank fishing with no active closure or toxic-algae advisory listed on December 28, 2026.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "sourceUrls": [
+        "https://cityoflakewood.us/edgewater-park/",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/steilacoom-lake",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://tpchd.org/advisories"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "esri-edgewater-fish-20261228"
+      ],
+      "limitations": [
+        "No field visit recorded; sightlines come from aerial imagery."
+      ],
+      "physicalSpaceScore": 5,
+      "physicalSpaceReason": "Compact park shoreline between the primitive boat launch and adjacent residential properties limits spacing."
+    },
+    "waterQuality": {
+      "status": "caution",
+      "category": "combined",
+      "summary": "Tacoma-Pierce County Health Department lists no active surface-water or toxic-algae advisory for Steilacoom Lake on December 28, 2026. Washington Department of Health statewide mercury advice limits smallmouth and largemouth bass to two meals per month for women who are or may become pregnant, nursing mothers, and children.",
+      "limitation": "Absence from the active county advisory list does not confirm recent winter water testing.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Tacoma-Pierce County Health Department and Washington Department of Health advisories.",
+      "sourceIds": [
+        "tpchd-adv-20261228",
+        "doh-fish-20261228"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Steilacoom Lake",
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "summary": "Eight confirmed spring rainbow trout releases in 2025 and 2026 from Chambers Creek and Puyallup hatcheries, totaling 13,004 fish in March and April 2026.",
+      "sourceIds": [
+        "wdfw-plants-steilacoom-20261228"
+      ],
+      "events": [
+        {
+          "date": "2025-03-24",
+          "through": "2025-03-24",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 5144,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "steilacoom-2025-03-24-5144-0",
+          "sourceIds": [
+            "wdfw-plants-steilacoom-20261228"
+          ],
+          "fishPerPound": 2.7
+        },
+        {
+          "date": "2025-04-08",
+          "through": "2025-04-08",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 4000,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "steilacoom-2025-04-08-4000-1",
+          "sourceIds": [
+            "wdfw-plants-steilacoom-20261228"
+          ],
+          "fishPerPound": 2.4
+        },
+        {
+          "date": "2025-04-09",
+          "through": "2025-04-09",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 4300,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "steilacoom-2025-04-09-4300-2",
+          "sourceIds": [
+            "wdfw-plants-steilacoom-20261228"
+          ],
+          "fishPerPound": 2.4
+        },
+        {
+          "date": "2025-04-10",
+          "through": "2025-04-10",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 4700,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "steilacoom-2025-04-10-4700-3",
+          "sourceIds": [
+            "wdfw-plants-steilacoom-20261228"
+          ],
+          "fishPerPound": 2.4
+        },
+        {
+          "date": "2025-04-10",
+          "through": "2025-04-10",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2300,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "steilacoom-2025-04-10-2300-4",
+          "sourceIds": [
+            "wdfw-plants-steilacoom-20261228"
+          ],
+          "fishPerPound": 2.4
+        },
+        {
+          "date": "2026-03-23",
+          "through": "2026-03-23",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 5004,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "steilacoom-2026-03-23-5004-5",
+          "sourceIds": [
+            "wdfw-plants-steilacoom-20261228"
+          ],
+          "fishPerPound": 2.4
+        },
+        {
+          "date": "2026-03-31",
+          "through": "2026-03-31",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 4500,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "steilacoom-2026-03-31-4500-6",
+          "sourceIds": [
+            "wdfw-plants-steilacoom-20261228"
+          ],
+          "fishPerPound": 2.5
+        },
+        {
+          "date": "2026-04-02",
+          "through": "2026-04-02",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 3500,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "steilacoom-2026-04-02-3500-7",
+          "sourceIds": [
+            "wdfw-plants-steilacoom-20261228"
+          ],
+          "fishPerPound": 2
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        3,
+        3,
+        7,
+        9,
+        8,
+        7,
+        6,
+        5,
+        5,
+        4,
+        3,
+        3
+      ],
+      "rationale": "Heavy March and April rainbow trout plants spark strong spring catches, while smallmouth bass extend solid warm-season action through summer and early fall before cooling water slows winter bites.",
+      "sourceIds": [
+        "wdfw-steilacoom-20261228",
+        "wdfw-plants-steilacoom-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "island-lake-mason-wdfw-bank",
+    "name": "Island Lake · State launch shore",
+    "generalAreaName": "Island Lake Washington Department of Fish and Wildlife Access, Shelton",
+    "state": "WA",
+    "region": "Shelton · Mason County",
+    "waterType": "lake",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-28",
+    "lat": 47.249992,
+    "lng": -123.119102,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "smallmouth bass",
+      "perch"
+    ],
+    "description": "One-hundred-five-acre lowland lake north of Shelton with a year-round Washington Department of Fish and Wildlife boat launch and parking area off East Island Lake Drive. Stocked with rainbow trout and holding smallmouth bass and yellow perch.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": 7,
+      "waterManageability": 9,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "Residential homes flank the narrow state boat launch and gravel turnaround along East Island Lake Drive.",
+      "bankQuantity": "No basis yet until the exact public casting space clear of the ramp and private yards is confirmed.",
+      "bankQuality": "No basis yet because conifer canopy hides the launch-side footing in aerial imagery.",
+      "accessEase": "Year-round gravel parking lot sits directly off East Island Lake Drive.",
+      "waterManageability": "Sheltered lowland lake with calm still water.",
+      "scenery": "Clear dark-water lake framed by conifers and residential docks.",
+      "seasonalProspects": "No basis yet until the usable public shore position is confirmed.",
+      "evidence": "Live Washington Department of Fish and Wildlife access, shore-fishing, lowland-lake, and stocking records confirm the facility and fish, while tree cover hides exact public shoreline bounds beside neighboring homes."
+    },
+    "sources": [
+      {
+        "id": "wdfw-island-20261228",
+        "title": "Washington Department of Fish and Wildlife: Island Lake (Mason County)",
+        "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/island-lake-mason",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms 104.9-acre lake, rainbow trout stocking, fair smallmouth bass, good yellow perch, and shore fishing only at the state boat launch."
+      },
+      {
+        "id": "wdfw-access-287-20261228",
+        "title": "Washington Department of Fish and Wildlife: Water access sites (OBJECTID 287)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?objectIds=287&outFields=FacilityName,CountyName,OpenDates,Launch,LaunchType&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms Island Lake Washington Department of Fish and Wildlife boat launch in Mason County open year-round."
+      },
+      {
+        "id": "wdfw-shore-268-20261228",
+        "title": "Washington Department of Fish and Wildlife: Shore Fishing Sites (OBJECTID 268)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0/query?objectIds=268&outFields=LakeName,County,Description,Latitude,Longitude&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Documents limited shore fishing at the Island Lake boat launch."
+      },
+      {
+        "id": "wdfw-emerg-20261228",
+        "title": "Washington Department of Fish and Wildlife: Emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Lists no active emergency closure order for Island Lake (Mason County) on December 28, 2026."
+      },
+      {
+        "id": "wdfw-plants-island-20261228",
+        "title": "Washington Department of Fish and Wildlife: Fish Plants data (Island Lake)",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%3D'ISLAND%20LK%20(MASO)'%20and%20release_year%20%3E%3D%20'2025'&$order=release_start_date%20ASC&$limit=500",
+        "checkedAt": "2026-12-28",
+        "kind": "stocking",
+        "supports": "Confirms nine rainbow trout releases in 2025 and 2026, including 6,598 fish in October 2026."
+      },
+      {
+        "id": "doh-fish-20261228",
+        "title": "Washington Department of Health: Fish consumption advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Statewide mercury advisory limits smallmouth and largemouth bass to two meals per month for sensitive groups."
+      },
+      {
+        "id": "nwta-island-20261228",
+        "title": "Washington State Toxic Algae: Island Lake, Mason (SiteID 358)",
+        "url": "https://www.nwtoxicalgae.org/Data.aspx?SiteID=358",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Most recent recorded toxin sample on June 22, 2020 showed anatoxin-a at 0.015 micrograms per liter and other toxins below detection limits; no recent sampling is listed."
+      },
+      {
+        "id": "esri-island-park-20261228",
+        "title": "Esri World Imagery: Island Lake Washington Department of Fish and Wildlife gravel lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.119852,47.249242,-123.118352,47.250742&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows the gravel parking turnaround off East Island Lake Drive framed by conifers and neighboring private homes."
+      }
+    ],
+    "parking": {
+      "lat": 47.249992,
+      "lng": -123.119102,
+      "label": "State launch gravel turnaround",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Gravel parking area off East Island Lake Drive at the state boat launch; Discover Pass required.",
+      "sourceIds": [
+        "esri-island-park-20261228",
+        "wdfw-access-287-20261228"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Conifer canopy overhangs the narrow shoreline at the launch between neighboring private lawns and docks; a dry public casting position clear of boat-launch traffic and private parcels needs confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on the Washington Department of Fish and Wildlife gravel turnaround and launch margin.",
+      "notes": "Parking turnaround is clear, while conifers hide the public shoreline boundary beside private homes and docks north and south of the launch.",
+      "sourceIds": [
+        "esri-island-park-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short walk from the gravel turnaround toward the shoreline; the exact dry casting edge clear of boat traffic and private property needs confirmation."
+    },
+    "accessNotes": "Enter off East Island Lake Drive. A Discover Pass is required at Washington Department of Fish and Wildlife access sites. Respect neighboring private yards and docks on both sides.",
+    "retentionNotes": "Open year-round under statewide rules: five trout per day, two-pole fishing allowed, and statewide warmwater limits for smallmouth bass and yellow perch.",
+    "seasonNotes": "Stocked in spring and fall with rainbow trout; yellow perch and smallmouth bass peak from late spring through early fall.",
+    "crowdNotes": "Boat-launch trailers share the tight turnaround and shore margin during trout stocking and warm weekends.",
+    "currentStatus": {
+      "label": "Casting edge needs confirmation",
+      "summary": "State parking is verified and open year-round, but conifer canopy hides the public shoreline boundary clear of boat traffic and private yards.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm exact parcel boundaries and a dry public standing position clear of the boat-launch lane and adjacent private docks.",
+      "No Mason County toxic-algae sample has been posted in Washington State Toxic Algae since June 22, 2020."
+    ],
+    "researchLog": [
+      "2026-12-28: Added as inactive general-area listing during South Pierce, Thurston, and Mason expansion; gravel parking turnaround verified alongside nine confirmed 2025-2026 rainbow trout releases while tree canopy hid exact public shore bounds."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "The state gravel parking turnaround is confirmed, while conifer cover leaves the dry public casting edge clear of launch traffic and private homes unconfirmed.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "wdfw-island-20261228",
+        "wdfw-access-287-20261228",
+        "wdfw-shore-268-20261228",
+        "esri-island-park-20261228"
+      ],
+      "findings": [
+        "State access inventory lists a year-round boat launch with limited shore fishing.",
+        "Aerial imagery shows private homes bordering both sides and conifers obscuring the launch shoreline."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "The state gravel parking lot is verified, but conifer canopy obscures the narrow launch margin between private yards, so a dry public casting edge clear of boat traffic needs confirmation.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-02-01",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/island-lake-mason",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/query?objectIds=287&outFields=FacilityName,CountyName,OpenDates,Launch,LaunchType&returnGeometry=false&f=json",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "esri-island-park-20261228"
+      ],
+      "limitations": [
+        "The exact public casting position is unconfirmed under conifers."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the public casting edge is located."
+    },
+    "waterQuality": {
+      "status": "caution",
+      "category": "combined",
+      "summary": "Washington Department of Health statewide mercury advice limits smallmouth and largemouth bass to two meals per month for women who are or may become pregnant, nursing mothers, and children. The latest Washington State Toxic Algae entry (June 22, 2020) showed toxins below recreational guidelines; no recent sampling is recorded.",
+      "limitation": "Latest listed toxin sample dates from June 22, 2020.",
+      "lastSampleDate": "2020-06-22",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Washington Department of Health and Washington State Toxic Algae records.",
+      "sourceIds": [
+        "doh-fish-20261228",
+        "nwta-island-20261228"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Island Lake",
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "summary": "Nine confirmed rainbow trout releases in 2025 and 2026 from Eells Springs and Lakewood hatcheries, most recently two fry plants totaling 6,598 fish (4,380 and 2,218) on October 5, 2026 from Eells Springs Hatchery.",
+      "sourceIds": [
+        "wdfw-plants-island-20261228"
+      ],
+      "events": [
+        {
+          "date": "2025-04-01",
+          "through": "2025-04-01",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 4406,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "island-2025-04-01-4406-0",
+          "sourceIds": [
+            "wdfw-plants-island-20261228"
+          ],
+          "fishPerPound": 2.16
+        },
+        {
+          "date": "2025-04-01",
+          "through": "2025-04-01",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2185,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "island-2025-04-01-2185-1",
+          "sourceIds": [
+            "wdfw-plants-island-20261228"
+          ],
+          "fishPerPound": 1.15
+        },
+        {
+          "date": "2025-09-22",
+          "through": "2025-09-22",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2021,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "island-2025-09-22-2021-2",
+          "sourceIds": [
+            "wdfw-plants-island-20261228"
+          ],
+          "fishPerPound": 0.93
+        },
+        {
+          "date": "2025-10-06",
+          "through": "2025-10-06",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 6542,
+          "size": "fry",
+          "lifeStage": "Fry",
+          "deliveryId": "island-2025-10-06-6542-3",
+          "sourceIds": [
+            "wdfw-plants-island-20261228"
+          ],
+          "fishPerPound": 11.6
+        },
+        {
+          "date": "2026-03-16",
+          "through": "2026-03-16",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2195,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "island-2026-03-16-2195-4",
+          "sourceIds": [
+            "wdfw-plants-island-20261228"
+          ],
+          "fishPerPound": 1.38
+        },
+        {
+          "date": "2026-04-08",
+          "through": "2026-04-08",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 4360,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "island-2026-04-08-4360-5",
+          "sourceIds": [
+            "wdfw-plants-island-20261228"
+          ],
+          "fishPerPound": 2.46
+        },
+        {
+          "date": "2026-09-28",
+          "through": "2026-09-28",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2000,
+          "size": "legals",
+          "lifeStage": "Legals",
+          "deliveryId": "island-2026-09-28-2000-6",
+          "sourceIds": [
+            "wdfw-plants-island-20261228"
+          ],
+          "fishPerPound": 0.95
+        },
+        {
+          "date": "2026-10-05",
+          "through": "2026-10-05",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 4380,
+          "size": "fry",
+          "lifeStage": "Fry",
+          "deliveryId": "island-2026-10-05-4380-7",
+          "sourceIds": [
+            "wdfw-plants-island-20261228"
+          ],
+          "fishPerPound": 11.3
+        },
+        {
+          "date": "2026-10-05",
+          "through": "2026-10-05",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 2218,
+          "size": "fry",
+          "lifeStage": "Fry",
+          "deliveryId": "island-2026-10-05-2218-8",
+          "sourceIds": [
+            "wdfw-plants-island-20261228"
+          ],
+          "fishPerPound": 15.4
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until a usable public casting position is confirmed.",
+      "sourceIds": [
+        "wdfw-island-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
   }
 ]
