@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
-  "completedAt": "2026-10-28",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, and December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations.",
+  "completedAt": "2026-12-28",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, and December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,13 +43,13 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 573,
-    "existing": 164,
-    "excluded": 409,
+    "added": 583,
+    "existing": 167,
+    "excluded": 410,
     "deferred": 155,
-    "outside-range": 147,
-    "unresolved": 95,
-    "duplicate": 20
+    "outside-range": 144,
+    "unresolved": 102,
+    "duplicate": 21
   },
   "candidates": [
     {
@@ -3943,13 +3943,17 @@
     },
     {
       "name": "Pope-Meeker Drift Boat Access",
-      "region": "Clatsop",
-      "status": "outside-range",
-      "reason": "Official access routes to 98.7 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "region": "Jewell · Clatsop County",
+      "status": "unresolved",
+      "reason": "Re-screened at 87.4 minutes non-live Open Source Routing Machine road time from Vancouver city center (inside the 150-minute screen). Kept off the map because aerial imagery shows a dirt lane ending under canopy opposite a private building with no published Oregon Department of Fish and Wildlife page confirming bank-casting permission clear of drift-boat launch traffic.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "state": "OR"
     },
     {
       "name": "Sturgeon Lake Access",
@@ -4017,13 +4021,17 @@
     },
     {
       "name": "Vanderzanden Slide",
-      "region": "Tillamook",
-      "status": "outside-range",
-      "reason": "Official access routes to 111.8 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "region": "Tillamook · Tillamook County",
+      "status": "unresolved",
+      "reason": "Re-screened at 100.5 minutes non-live Open Source Routing Machine road time from Vancouver city center (inside the 150-minute screen). Kept off the map because dense conifers hide the west bank, terrain is a steep boat slide, and no published Oregon Department of Fish and Wildlife bank-fishing designation covers this slide.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "state": "OR"
     },
     {
       "name": "Columbia St. Dock",
@@ -4779,13 +4787,18 @@
     },
     {
       "name": "Siskeyville Slide",
-      "region": "Tillamook",
-      "status": "outside-range",
-      "reason": "Official access routes to 113.6 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "reason": "Re-screened at 102.3 minutes non-live Open Source Routing Machine road time from Vancouver city center (inside the 150-minute screen). Oregon Department of Fish and Wildlife Easy Angling Northwest Zone names Siskeyville for bank access; added inactive pending ground check of pullout limits and steep slide slope.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/articles/easy-angling-northwest-zone",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "matchedSpotId": "wilson-siskeyville-slide-bank",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
     },
     {
       "name": "Blue Lake Park Ramp",
@@ -16095,16 +16108,19 @@
     {
       "name": "North Coast public launches, campgrounds, and legacy leads needing bank-margin confirmation: Pope-Meeker Drift Boat Access, Morrison Eddy Campground, Roy Creek Park, Burtons Bridge Boat Launch, Steiner Boat Launch, Parks Landing, Fourth Bridge, Bixby Road Access, Condor Bridge / Jackson's Drift, and Tillamook Smith Lake (8 Oregon State Marine Board rows + 2 prior open rows)",
       "region": "Clatsop and Tillamook Counties",
-      "status": "unresolved",
+      "status": "duplicate",
       "matchedSpotId": null,
-      "reason": "Kept off the map as unresolved because public ownership or prior lead history is documented, while usable dry bank-casting shoreline clear of boat-ramp lanes, diked pasture edges, and dense canopy still needs individual confirmation.",
+      "reason": "Superseded on December 28, 2026 and split into individual entries: six added inactive listings (Morrison Eddy Campground, Roy Creek Boat Launch, Burton Fraser Boat Launch, Steiner Boat Launch, Parks Landing, and Bixby Boat Launch), two individual unresolved listings (Pope-Meeker Drift Boat Access and Fourth Bridge), standalone deferred Condor Bridge and Jackson's Drift, and standalone unresolved Smith Lake (Tillamook County).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://tillamookcounty.gov/1500/Boat-Launches",
         "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
-        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items?$select=Id,Title,COVID_x002d_19_x0020_Updates,Modified&$top=500&$format=json"
       ],
-      "auditRegion": "or-omissions-2026-12-22"
+      "auditRegion": "or-omissions-2026-12-22",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
     },
     {
       "name": "Cook Creek Put-in (Nehalem River tributary)",
@@ -20413,6 +20429,281 @@
       ],
       "reason": "Outside 150-minute non-live Open Source Routing Machine road screen (165.0 minutes from Vancouver, Washington city center; state water-access site).",
       "region": "Ocean Park · Pacific County"
+    },
+    {
+      "name": "Little Nestucca Boat Launch",
+      "region": "Pacific City · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "little-nestucca-county-ramp-bank",
+      "reason": "Added active with verified county gravel parking pin and open east-bank fishing pin clear of the boat ramp lane; hatchery steelhead stay open year-round between Highway 101 and Dolph.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Steiner Boat Launch",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "trask-steiner-boat-launch-bank",
+      "reason": "Added inactive with verified county gravel parking pin; brush separates the lot from the northeast gravel bar.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Roy Creek Boat Launch",
+      "region": "Nehalem · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "nehalem-roy-creek-boat-launch-bank",
+      "reason": "Added inactive with verified county gravel parking pin; dense alders hide the path to the southwest gravel bar.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Burton Fraser Boat Launch (Burtons Bridge Boat Launch)",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "tillamook-burton-fraser-launch-bank",
+      "reason": "Added inactive with verified county gravel parking pin; low shrubs edge the river margin north of the lot beside the plank launch.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Parks Landing Boat Launch",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "kilchis-parks-landing-bank",
+      "reason": "Added inactive with verified county gravel parking pin; dense trees and shrubs obscure both sides of the concrete ramp slot.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Bixby Boat Launch",
+      "region": "Beaver · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "nestucca-bixby-boat-launch-bank",
+      "reason": "Added inactive with verified county gravel turnaround pin; farm buildings border the pad and shrubs cover the river bank.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Sue H. Elmore Park (formerly Marine Park)",
+      "region": "Tillamook · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "hoquarten-sue-h-elmore-park-bank",
+      "reason": "Added inactive with verified city park parking pin; needs Oregon Department of Fish and Wildlife confirmation on Hoquarten Slough open status and safe non-dock footing.",
+      "sourceUrls": [
+        "https://www.tillamookor.gov/parks/page/sue-h-elmore-park-formerly-marine-park",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Morrison Eddy Campground",
+      "region": "Tillamook State Forest · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "nehalem-morrison-eddy-campground-bank",
+      "reason": "Added inactive because Oregon Department of Forestry live status item 40 lists Closed for season (modified October 5, 2026) and canopy obscures parking and the riverbar trail.",
+      "sourceUrls": [
+        "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items?$select=Id,Title,COVID_x002d_19_x0020_Updates,Modified&$top=500&$format=json",
+        "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Peninsula Day-use Area and Boat Launch (Upper Peninsula)",
+      "region": "Tillamook State Forest · Tillamook County",
+      "status": "added",
+      "matchedSpotId": "trask-upper-peninsula-bank",
+      "reason": "Added inactive general-area listing; Oregon Department of Forestry live status item 47 lists Open, while conifer canopy hides parking pad boundaries and bank footing.",
+      "sourceUrls": [
+        "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items?$select=Id,Title,COVID_x002d_19_x0020_Updates,Modified&$top=500&$format=json",
+        "https://www.oregon.gov/odf/recreation/Pages/fishhunt.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Broadway Park (Neawanna Creek)",
+      "region": "Seaside · Clatsop County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because 1300 Broadway (latitude 45.9937) sits upstream of the 12th Avenue Bridge (latitude 46.0015), and Oregon Department of Fish and Wildlife Northwest Zone rules close Neawanna Creek above the 12th Avenue Bridge to fishing. Nearby Quatat Park is already mapped.",
+      "sourceUrls": [
+        "https://www.cityofseaside.us/182/City-Parks",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Fourth Bridge (Nestucca River)",
+      "region": "Beaver · Tillamook County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Listed in Oregon State Marine Board boating inventory (object ID 332) at 139.1 minutes, yet absent from Tillamook County Parks live Boat Launches page; aerial shows a narrow crossing bordered by pasture and shrubs without verified public parking.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://tillamookcounty.gov/1500/Boat-Launches"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "SEF Johnson Tract (Necanicum River)",
+      "region": "Seaside · Clatsop County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Listed under the literal Oregon State Marine Board site name SEF Johnson Tract (object ID 913) at 115.5 minutes along Highway 101 south of Seaside; aerial shows highway corridor and riparian trees with no verified off-highway parking lot or safe bank-casting path.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Nip's Landing Slide (Trask River)",
+      "region": "Tillamook · Tillamook County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Steep Oregon Department of Fish and Wildlife drift-boat slide (object ID 723) at 121.5 minutes without a published bank-fishing designation or verified non-slide casting footing.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Peninsula Boat Slide (Trask River)",
+      "region": "Tillamook State Forest · Tillamook County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Steep Oregon Department of Fish and Wildlife boat slide (object ID 1331) at 127.1 minutes under heavy forest canopy with no verified safe bank-casting position clear of the slide lane.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Beaver Slide (Lower Nehalem River)",
+      "region": "Nehalem · Tillamook County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Long, unimproved steep boat slide (object ID 329) at 135.9 minutes under dense forest canopy with no confirmed safe bank-casting footing clear of slide rigging.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Borba Boat Slide (Nestucca River)",
+      "region": "Beaver · Tillamook County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Oregon Department of Fish and Wildlife drift-boat slide (object ID 1386) at 143.5 minutes along a narrow brushy bank with no published bank-fishing designation or verified non-slide parking.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Tillamook Tidewater Handicap Fishing Access",
+      "region": "Tillamook · Tillamook County",
+      "status": "existing",
+      "matchedSpotId": "tillamook-brad-dawson-tidewater-fishing-platform",
+      "reason": "Second-pass check of Tillamook County Parks Boat Launches page matched existing mapped record tillamook-brad-dawson-tidewater-fishing-platform.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Mugg Park (Nestucca River)",
+      "region": "Pacific City · Tillamook County",
+      "status": "existing",
+      "matchedSpotId": "nestucca-mugg-county-park-fishing-deck",
+      "reason": "Second-pass check of Tillamook County Parks Boat Launches page matched existing mapped record nestucca-mugg-county-park-fishing-deck.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
+    },
+    {
+      "name": "Cape Meares Boat Launch (Cape Meares Lake)",
+      "region": "Cape Meares · Tillamook County",
+      "status": "existing",
+      "matchedSpotId": "cape-meares-lake-bayocean-fishing-dock",
+      "reason": "Second-pass check of Tillamook County Parks Boat Launches page matched existing mapped Cape Meares Lake records.",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches"
+      ],
+      "auditRegion": "or-expansion-2026-12-28-north-coast",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
     }
   ],
   "researchReports": [
@@ -20443,7 +20734,8 @@
     "docs/research/2026-12-27-lincoln-bluegill-recheck.md",
     "docs/research/2026-12-28-corvallis-albany-linn-coverage-expansion.md",
     "docs/research/2026-12-28-south-puget-mason-coverage-expansion.md",
-    "docs/research/2026-12-28-sw-wa-coast-lower-chehalis-coverage-expansion.md"
+    "docs/research/2026-12-28-sw-wa-coast-lower-chehalis-coverage-expansion.md",
+    "docs/research/2026-12-28-oregon-north-central-coast-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-28",
   "latestAccessFollowup": {
@@ -20491,19 +20783,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-28",
-    "baselineCommit": "78e4d33",
-    "report": "docs/research/2026-12-28-sw-wa-coast-lower-chehalis-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-28-sw-wa-coast-lower-chehalis.json",
-    "baselineLocations": 669,
-    "addedLocations": 4,
-    "totalLocations": 673,
-    "activeLocationsAdded": 0,
-    "inactiveLocationsAdded": 4,
+    "baselineCommit": "bad9977",
+    "report": "docs/research/2026-12-28-oregon-north-central-coast-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-28-oregon-north-central-coast.json",
+    "baselineLocations": 673,
+    "addedLocations": 10,
+    "totalLocations": 683,
+    "activeLocationsAdded": 1,
+    "inactiveLocationsAdded": 9,
     "countsByState": {
       "WA": 246,
-      "OR": 427
+      "OR": 437
     },
-    "screenedCount": 31
+    "screenedCount": 22
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
