@@ -285257,5 +285257,3332 @@
       ],
       "reviewedAt": "2026-12-29"
     }
+  },
+  {
+    "id": "mill-creek-stuart-grenfell-park-bank",
+    "name": "Mill Creek · Stuart Grenfell Wayside Park",
+    "generalAreaName": "Mill Creek",
+    "state": "OR",
+    "region": "Sheridan · Yamhill County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.07843,
+    "lng": -123.43718,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "3.7-acre Yamhill County wayside park off Highway 18 and Harmony Road along lower Mill Creek, offering vault toilets, picnic tables, barbecue grills, stream fishing, and a wide gravel-and-paved roadside parking lot.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": 4,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 5,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "The parking lot sits directly beside Highway 18 with heavy passing traffic sightlines.",
+      "bankQuantity": "The park spans 3.7 acres along a short reach of Mill Creek with a single wayside access corridor.",
+      "bankQuality": "Deciduous riparian canopy obscures dry creekside footing and casting clearance on June 5, 2025 aerial imagery.",
+      "accessEase": "The county parking lot is verified on aerial imagery, while the walking route down to a usable dry casting spot needs on-site confirmation.",
+      "waterManageability": "Stream current at the specific casting position needs on-site observation.",
+      "scenery": "Mature deciduous shade trees screen the creek valley south of Highway 18.",
+      "seasonalProspects": "Oregon Department of Fish and Wildlife limits trout harvest to May 22 through October 31 with artificial flies and lures only; winter months are catch-and-release only.",
+      "evidence": "Yamhill County facility page, Oregon State Marine Board OBJECTID 773, Willamette Zone regulations, Oregon Health Authority advisory checks, and June 5, 2025 centered Esri World Imagery verify the park and parking lot."
+    },
+    "sources": [
+      {
+        "id": "yamhill-stuart-20261229",
+        "title": "Yamhill County: Stuart Grenfell Wayside Park",
+        "url": "https://www.yamhillcounty.gov/Facilities/Facility/Details/Stuart-Grenfell-Wayside-Park-23",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms 3.7-acre county park off Highway 18 and Harmony Road listing stream fishing, vault toilets, picnic tables, barbecue grills, and easy access to Mill Creek.",
+        "kind": "manager"
+      },
+      {
+        "id": "osmb-stuart-20261229",
+        "title": "Oregon State Marine Board Boating Access Sites layer (OBJECTID 773): Stuart Grenfell Park",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query?objectIds=773&outFields=ObjectId,name,waterway_name,county,manager,owner,oa_status&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Records Stuart Grenfell Park on Mill Creek as owned and managed by Yamhill County with no closure notice.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Under Yamhill River and Tributaries rules, Mill Creek (Yamhill County) is open all year for trout with harvest May 22 through October 31 (two per day, 8-inch minimum length), catch-and-release remainder of year, and artificial flies and lures only.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no emergency closure affecting Mill Creek in Yamhill County on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active cyanobacteria advisory for Mill Creek in Yamhill County on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no named fish-consumption advisory for Mill Creek in Yamhill County; statewide mercury guidance applies to bass.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-stuart-park-20261229",
+        "title": "Esri World Imagery centered on Stuart Grenfell Wayside Park parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.437880,45.077930,-123.436480,45.078930&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-06-05",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-06-05, inspected 2026-12-29) shows a wide open gravel-and-paved county parking lot with parked vehicles south of Highway 18, while dense deciduous canopy hides the creekside path and casting bank along Mill Creek.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": {
+      "lat": 45.07843,
+      "lng": -123.43718,
+      "label": "Stuart Grenfell Wayside Park lot off Highway 18",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Wide open public county parking lot immediately south of Highway 18 beside the park lawn and restrooms.",
+      "sourceIds": [
+        "esri-stuart-park-20261229",
+        "yamhill-stuart-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Deciduous riparian canopy screens the path down to Mill Creek and any dry gravel casting bar on June 5, 2025 aerial imagery. Confirm the creekside route and a dry legal casting position on site before assigning a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on the Stuart Grenfell Wayside Park parking lot and adjacent Mill Creek corridor.",
+      "notes": "June 5, 2025 imagery confirms the open county parking lot south of Highway 18, while tree canopy covers the creekbank path and shoreline footing.",
+      "sourceIds": [
+        "esri-stuart-park-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short walk from the county parking lot across the park lawn toward Mill Creek; exact path footing under riparian canopy needs on-site confirmation."
+    },
+    "accessNotes": "Turn off Highway 18 near Harmony Road into the Yamhill County wayside parking lot. The park offers vault toilets, picnic tables, barbecue grills, and stream fishing along Mill Creek.",
+    "retentionNotes": "Under Oregon Department of Fish and Wildlife Willamette Zone Yamhill River and Tributaries rules, Mill Creek (Yamhill County) is open all year for trout; harvest is allowed May 22 through October 31 (two trout per day, 8-inch minimum length), catch-and-release applies November 1 through May 21, and only artificial flies and lures are allowed. Check emergency rules before fishing.",
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-05-21",
+        "checkedAt": "2026-12-29",
+        "reason": "Trout, the only listed accepted species at Mill Creek, must be released November 1 through May 21 under Willamette Zone rules.",
+        "sourceIds": [
+          "odfw-willamette-20261229"
+        ]
+      }
+    ],
+    "seasonNotes": "Legal trout harvest runs May 22 through October 31 with artificial flies and lures only.",
+    "crowdNotes": "Visible roadside wayside off Highway 18 that sees steady rest-stop and picnic traffic.",
+    "currentStatus": {
+      "label": "Inactive (unresolved access)",
+      "summary": "Inactive because trout harvest is closed November 1 through May 21 and the creekside route and dry casting bank under tree canopy need on-site confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Verify the walking route from the county lot to Mill Creek and locate a dry casting position clear of overhanging branches."
+    ],
+    "researchLog": [
+      "2026-12-29: Added from the Yamhill County inventory and Oregon State Marine Board OBJECTID 773 (superseding the December 22 outside-range audit rows). Verified the county parking lot pin on June 5, 2025 Esri World Imagery (Vantor Vivid) and kept the fishing pin unset pending on-site confirmation under deciduous canopy."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "County ownership, public stream-fishing designation, and the roadside parking lot are confirmed; the creekside trail and dry casting position under canopy need on-site verification, and trout harvest is closed until May 22.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "yamhill-stuart-20261229",
+        "osmb-stuart-20261229",
+        "odfw-willamette-20261229",
+        "odfw-updates-20261229",
+        "esri-stuart-park-20261229"
+      ],
+      "findings": [
+        "Yamhill County lists stream fishing, vault toilets, picnic tables, and barbecue grills at the 3.7-acre wayside park.",
+        "June 5, 2025 Esri World Imagery confirms the wide county parking lot south of Highway 18, while deciduous trees conceal the creekbank edge."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Trout harvest on Mill Creek (Yamhill County) is closed November 1 through May 21, and the creekside path and dry casting bank under riparian canopy need on-site confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-22",
+      "sourceUrls": [
+        "https://www.yamhillcounty.gov/Facilities/Facility/Details/Stuart-Grenfell-Wayside-Park-23",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-stuart-park-20261229",
+        "yamhill-stuart-20261229"
+      ],
+      "limitations": [
+        "Assessed from June 5, 2025 aerial imagery and county park descriptions; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "Compact 3.7-acre wayside beside Highway 18 offers limited creek frontage between wooded banks."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "No active Oregon Health Authority cyanobacteria or fish-consumption advisory names Mill Creek in Yamhill County on December 29, 2026.",
+      "limitation": "Statewide bass mercury guidance does not apply to trout, and absence of a listing does not confirm recent water testing.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        1,
+        1
+      ],
+      "rationale": "Harvest is permitted only May 22 through October 31 with artificial flies and lures; November through May 21 is catch-and-release only.",
+      "sourceIds": [
+        "odfw-willamette-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "south-yamhill-morgan-street-park-bank",
+    "name": "South Yamhill River · Morgan Street Park",
+    "generalAreaName": "South Yamhill River",
+    "state": "OR",
+    "region": "Sheridan · Yamhill County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.09848,
+    "lng": -123.39605,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "City of Sheridan municipal riverfront park immediately west of South Bridge Street along the South Fork Yamhill River. The August 17, 2026 adopted Sheridan Parks Master Plan prioritizes future parking-lot and park improvements, and Oregon State Marine Board lists the site as a public river access.",
+    "scores": {
+      "seclusion": 2,
+      "bankQuantity": 4,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 4,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "The park sits directly inside downtown Sheridan beside South Bridge Street and commercial storefronts.",
+      "bankQuantity": "A single city block of riverfront lawn borders the South Fork Yamhill River.",
+      "bankQuality": "Riparian trees obscure the river bank edge and dry casting footing on June 5, 2025 aerial imagery.",
+      "accessEase": "Dedicated off-street public parking boundaries await Sheridan Parks Master Plan improvements and on-site verification.",
+      "waterManageability": "Current speed along this urban South Fork bank needs on-site observation.",
+      "scenery": "Mature riverside trees border a downtown lawn next to the historic South Bridge Street crossing.",
+      "seasonalProspects": "Trout harvest runs May 22 through October 31 and coho salmon runs August 1 through October 31, both with artificial flies and lures only.",
+      "evidence": "City of Sheridan parks page, August 17, 2026 adopted Parks Master Plan, Oregon State Marine Board OBJECTID 782, Willamette Zone rules, Oregon Health Authority advisories, and June 5, 2025 Esri World Imagery verify the park."
+    },
+    "sources": [
+      {
+        "id": "sheridan-parks-20261229",
+        "title": "City of Sheridan: City Parks",
+        "url": "https://www.cityofsheridanor.com/city-parks",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists City of Sheridan municipal parks and dawn-to-dusk park operating hours.",
+        "kind": "manager"
+      },
+      {
+        "id": "sheridan-plan-20261229",
+        "title": "City of Sheridan Ordinance 2026-01: Adopted Parks Master Plan (August 17, 2026)",
+        "url": "https://www.cityofsheridanor.com/vertical/sites/%7BEB0DD61B-914B-47DE-BD5C-E59130F53846%7D/uploads/Ordinance_2026-01_Parks_Master_Plan_Adopted_08_17_2026(1).pdf",
+        "publishedAt": "2026-08-17",
+        "checkedAt": "2026-12-29",
+        "supports": "Page 56 identifies Morgan Street Park alongside Hebert Memorial Pavilion and Chester Moore Park and prioritizes future Morgan Street Park parking-lot and park improvements.",
+        "kind": "manager"
+      },
+      {
+        "id": "osmb-morgan-20261229",
+        "title": "Oregon State Marine Board Boating Access Sites layer (OBJECTID 782): Morgan Street Park",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query?objectIds=782&outFields=ObjectId,name,waterway_name,county,manager,owner,oa_status&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Records Morgan Street Park on the South Yamhill River as owned and managed by the City of Sheridan.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Under South Fork Yamhill River (mouth to Rock Creek near Grand Ronde), trout harvest runs May 22 through October 31 (two per day, 8-inch minimum length) and coho salmon runs August 1 through October 31, artificial flies and lures only.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active emergency closure for the South Fork Yamhill River on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Oregon Health Authority cyanobacteria advisories layer (OBJECTID 147) records the September 1, 2026 Yamhill River visible-bloom precaution as lifted on September 2, 2026, with no active advisory on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no named fish-consumption advisory for the South Fork Yamhill River trout or coho salmon; statewide mercury guidance applies to bass.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-morgan-20261229",
+        "title": "Esri World Imagery centered on Morgan Street Park in Sheridan",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.397450,45.097480,-123.394650,45.099480&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-06-05",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-06-05, inspected 2026-12-29) shows an unmarked curved paved turnaround south of the open lawn west of South Bridge Street and continuous riparian trees concealing the South Fork Yamhill River shoreline.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "June 5, 2025 aerial imagery shows an unmarked curved paved turnaround beside the park lawn, while the August 17, 2026 City of Sheridan Parks Master Plan prioritizes future parking-lot improvements at Morgan Street Park. Confirm legal public off-street parking boundaries on site before assigning a parking pin.",
+      "fishing": "Riparian trees screen the shoreline drop-off and water edge along the South Fork Yamhill River on June 5, 2025 imagery. Confirm a safe dry casting position on site before assigning a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on Morgan Street Park immediately west of South Bridge Street in Sheridan.",
+      "notes": "June 5, 2025 imagery shows the open lawn and unmarked curved turnaround; riparian canopy covers the South Fork Yamhill River bank.",
+      "sourceIds": [
+        "esri-morgan-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short level crossing across the park lawn toward the river bank; legal parking boundary and safe bank descent require on-site confirmation."
+    },
+    "accessNotes": "City of Sheridan parks are open dawn to dusk. Morgan Street Park sits immediately west of South Bridge Street in downtown Sheridan.",
+    "retentionNotes": "Under Oregon Department of Fish and Wildlife Willamette Zone rules for the South Fork Yamhill River (mouth to Rock Creek near Grand Ronde), trout fishing is open all year with harvest May 22 through October 31 (two per day, 8-inch minimum length) and catch-and-release November 1 through May 21; coho salmon is open August 1 through October 31; artificial flies and lures only. Check emergency rules before fishing.",
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-05-21",
+        "checkedAt": "2026-12-29",
+        "reason": "Both trout harvest (May 22 through October 31) and coho salmon (August 1 through October 31) are closed November 1 through May 21.",
+        "sourceIds": [
+          "odfw-willamette-20261229"
+        ]
+      }
+    ],
+    "seasonNotes": "Trout harvest opens May 22 through October 31 and coho salmon opens August 1 through October 31, artificial flies and lures only.",
+    "crowdNotes": "Downtown location beside commercial storefronts and South Bridge Street traffic.",
+    "currentStatus": {
+      "label": "Inactive (unresolved access)",
+      "summary": "Inactive because both trout harvest and coho salmon seasons are closed November 1 through May 21 and dedicated parking boundaries plus a dry casting bank need on-site confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Verify whether public day-use parking is posted along the curved turnaround off South Bridge Street and locate a safe bank-fishing opening."
+    ],
+    "researchLog": [
+      "2026-12-29: Added from City of Sheridan parks documentation, Ordinance 2026-01 (August 17, 2026 Adopted Parks Master Plan, page 56), and Oregon State Marine Board OBJECTID 782 (superseding December 22 outside-range audit row). Both pins remain unset pending on-site confirmation after June 5, 2025 Esri World Imagery (Vantor Vivid) review."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "City ownership and dawn-to-dusk park status are confirmed; legal parking boundaries, dry shoreline footing under riparian trees, and seasonal harvest closures keep the site inactive.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "sheridan-parks-20261229",
+        "sheridan-plan-20261229",
+        "osmb-morgan-20261229",
+        "odfw-willamette-20261229",
+        "odfw-updates-20261229",
+        "esri-morgan-20261229"
+      ],
+      "findings": [
+        "City of Sheridan August 17, 2026 Adopted Parks Master Plan (page 56) prioritizes future parking-lot improvements at Morgan Street Park.",
+        "June 5, 2025 Esri World Imagery shows an unmarked paved turnaround beside the park lawn and riparian trees screening the South Fork Yamhill bank."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Both trout harvest and coho salmon are closed November 1 through May 21, and dedicated public parking boundaries and dry shoreline casting footing need on-site confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-22",
+      "sourceUrls": [
+        "https://www.cityofsheridanor.com/city-parks",
+        "https://www.cityofsheridanor.com/vertical/sites/%7BEB0DD61B-914B-47DE-BD5C-E59130F53846%7D/uploads/Ordinance_2026-01_Parks_Master_Plan_Adopted_08_17_2026(1).pdf",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-morgan-20261229"
+      ],
+      "limitations": [
+        "Assessed from June 5, 2025 aerial imagery and municipal plans; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "Single downtown riverfront lawn with limited wooded shoreline length."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "sourceUpdatedAt": "2026-09-02",
+      "summary": "Oregon Health Authority lifted a September 1, 2026 Yamhill River visible-bloom precaution on September 2, 2026 (OBJECTID 147), and no active cyanobacteria or named trout or salmon consumption advisory applies on December 29, 2026.",
+      "limitation": "Statewide bass mercury guidance applies if keeping bass, and absence of an active advisory does not confirm recent water testing.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        5,
+        4,
+        5,
+        6,
+        5,
+        1,
+        1
+      ],
+      "rationale": "Trout harvest opens May 22 through October 31 and coho salmon opens August 1 through October 31, artificial flies and lures only; November through May 21 is closed to harvest.",
+      "sourceIds": [
+        "odfw-willamette-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "willamina-creek-garden-spot-park-bank",
+    "name": "Willamina Creek · Garden Spot Park",
+    "generalAreaName": "Willamina Creek",
+    "state": "OR",
+    "region": "Willamina · Yamhill County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.07783,
+    "lng": -123.48439,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "City of Willamina municipal park featuring open green grass and creek access along lower Willamina Creek south of the railroad grade, listed as Willamina Access in the Oregon State Marine Board inventory. West Valley Community Campus sits immediately across the creek on the south bank.",
+    "scores": {
+      "seclusion": 3,
+      "bankQuantity": 4,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 4,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "The park borders downtown Willamina commercial blocks, the rail grade, and the community campus across the creek.",
+      "bankQuantity": "Open lawn reaches a short city-block segment of tree-lined Willamina Creek.",
+      "bankQuality": "Dense deciduous canopy completely hides Willamina Creek banks and dry footing on June 5, 2025 aerial imagery.",
+      "accessEase": "Dedicated municipal off-street parking boundaries north of the rail grade need on-site verification.",
+      "waterManageability": "Stream flow and depth at the creek edge need on-site observation.",
+      "scenery": "Open grassy park clearing flanked by mature deciduous creek trees in town.",
+      "seasonalProspects": "Trout harvest runs May 22 through October 31 with artificial flies and lures only; winter months are catch-and-release only.",
+      "evidence": "City of Willamina park pages, Oregon State Marine Board OBJECTID 780, Willamette Zone regulations, Oregon Health Authority advisories, and June 5, 2025 Esri World Imagery verify the park."
+    },
+    "sources": [
+      {
+        "id": "willamina-garden-20261229",
+        "title": "City of Willamina: Garden Spot Park",
+        "url": "https://www.willaminaoregon.gov/garden-spot-park/",
+        "checkedAt": "2026-12-29",
+        "supports": "Describes Garden Spot Park as a municipal park with green grass and access to Willamina Creek.",
+        "kind": "manager"
+      },
+      {
+        "id": "willamina-parks-20261229",
+        "title": "City of Willamina: Parks directory",
+        "url": "https://www.willaminaoregon.gov/parks/",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists Garden Spot Park and neighboring Lamson Park within City of Willamina public park facilities.",
+        "kind": "manager"
+      },
+      {
+        "id": "osmb-willamina-20261229",
+        "title": "Oregon State Marine Board Boating Access Sites layer (OBJECTID 780): Willamina Access",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query?objectIds=780&outFields=ObjectId,name,waterway_name,county,manager,owner,oa_status&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Records Willamina Access on Willamina Creek as owned and managed by the City of Willamina.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Willamina Creek from the mouth to 200 feet below Lower Willamina Falls is open all year for trout with harvest May 22 through October 31 (two per day, 8-inch minimum length), catch-and-release remainder of year, and artificial flies and lures only under Willamette Zone tributary rules.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active emergency closure affecting Willamina Creek on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active cyanobacteria advisory for Willamina Creek on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no named fish-consumption advisory for Willamina Creek trout; statewide mercury guidance applies to bass.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-willamina-20261229",
+        "title": "Esri World Imagery centered on Garden Spot Park and Willamina Creek",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.485990,45.076630,-123.482790,45.079030&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-06-05",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-06-05, inspected 2026-12-29) shows an open municipal park lawn and curving access path south of a gravel lot and rail grade, while dense deciduous trees conceal Willamina Creek banks.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "June 5, 2025 aerial imagery shows a gravel lot north of the railroad grade near the downtown street grid; confirm municipal public parking permission and the safe crossing route on site before assigning a parking pin.",
+      "fishing": "Continuous deciduous tree canopy obscures Willamina Creek shorelines and casting openings on June 5, 2025 imagery. Confirm dry public footing along the creek bank on site before assigning a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on Garden Spot Park and Willamina Creek.",
+      "notes": "June 5, 2025 imagery shows the open lawn and curving creek-access path; tree canopy covers both creekbanks, and parking ownership north of the rail grade needs confirmation.",
+      "sourceIds": [
+        "esri-willamina-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short walk across open park lawn toward Willamina Creek; legal parking and safe dry bank footing require on-site verification."
+    },
+    "accessNotes": "Garden Spot Park lies in downtown Willamina south of the railroad grade along Willamina Creek. Note that Huddleston Pond sits 0.39 miles east straight-line as an active year-round trout pond.",
+    "retentionNotes": "Under Oregon Department of Fish and Wildlife Willamette Zone rules, Willamina Creek from its mouth to 200 feet below Lower Willamina Falls is open all year for trout; harvest is allowed May 22 through October 31 (two per day, 8-inch minimum length), catch-and-release applies November 1 through May 21, and artificial flies and lures only apply under Willamette Zone tributary rules.",
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-05-21",
+        "checkedAt": "2026-12-29",
+        "reason": "Trout, the only listed accepted species on Willamina Creek, must be released November 1 through May 21.",
+        "sourceIds": [
+          "odfw-willamette-20261229"
+        ]
+      }
+    ],
+    "seasonNotes": "Trout harvest opens May 22 through October 31 with artificial flies and lures only.",
+    "crowdNotes": "Small town park near downtown Willamina blocks and the West Valley Community Campus.",
+    "currentStatus": {
+      "label": "Inactive (unresolved access)",
+      "summary": "Inactive because trout harvest is closed November 1 through May 21 and municipal parking boundaries plus dry creekside footing under tree canopy need on-site verification.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm public parking boundaries relative to the railroad grade and locate a clear dry casting spot on Willamina Creek."
+    ],
+    "researchLog": [
+      "2026-12-29: Added from City of Willamina parks pages and Oregon State Marine Board OBJECTID 780 (reconciling December 22 outside-range rows, with West Valley Community Campus OBJECTID 779 recorded as a duplicate across the creek). Both pins remain unset after June 5, 2025 Esri World Imagery (Vantor Vivid) review."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "City park ownership and creek access are confirmed; parking ownership north of the rail grade, dry bank footing under deciduous canopy, and the winter trout-harvest closure keep the listing inactive.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "willamina-garden-20261229",
+        "willamina-parks-20261229",
+        "osmb-willamina-20261229",
+        "odfw-willamette-20261229",
+        "odfw-updates-20261229",
+        "esri-willamina-20261229"
+      ],
+      "findings": [
+        "City of Willamina identifies Garden Spot Park as a public park with access to Willamina Creek.",
+        "June 5, 2025 Esri World Imagery confirms open park lawn while deciduous canopy conceals the creek shoreline and the gravel lot sits north of a railroad grade."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Trout harvest on Willamina Creek is closed November 1 through May 21, and public parking boundaries plus a dry casting opening under canopy need on-site confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-22",
+      "sourceUrls": [
+        "https://www.willaminaoregon.gov/garden-spot-park/",
+        "https://www.willaminaoregon.gov/parks/",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-willamina-20261229"
+      ],
+      "limitations": [
+        "Assessed from June 5, 2025 aerial imagery and city park pages; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "Compact in-town park frontage facing buildings and the campus across Willamina Creek."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "No active Oregon Health Authority cyanobacteria or fish-consumption advisory names Willamina Creek on December 29, 2026.",
+      "limitation": "Statewide bass mercury guidance does not apply to trout, and absence of a listing does not confirm recent water testing.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        1,
+        1
+      ],
+      "rationale": "Harvest is permitted May 22 through October 31 with artificial flies and lures; November through May 21 is catch-and-release only.",
+      "sourceIds": [
+        "odfw-willamette-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "south-yamhill-wallace-bridge-bank",
+    "name": "South Yamhill River · Wallace Bridge Oregon Department of Transportation access",
+    "generalAreaName": "South Yamhill River",
+    "state": "OR",
+    "region": "Willamina · Polk County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.05603,
+    "lng": -123.49342,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "Paved Oregon Department of Transportation parking lot beside Highway 18 and Highway 22 directly west of the old Wallace Bridge span over the South Fork Yamhill River in Polk County, listed in the Oregon State Marine Board boating-access inventory.",
+    "scores": {
+      "seclusion": 2,
+      "bankQuantity": 3,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 4,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "The paved lot sits directly beside the Highway 18 and Highway 22 junction.",
+      "bankQuantity": "Narrow bridge-side public corridor hemmed in by highway right-of-way and riparian woods.",
+      "bankQuality": "Dense riparian trees conceal the slope and bank footing down to the South Fork Yamhill River on June 5, 2025 imagery.",
+      "accessEase": "The paved parking lot is verified on aerial imagery; the footpath down the wooded bank to dry casting footing needs on-site confirmation.",
+      "waterManageability": "River depth and current beside the old bridge crossing need on-site observation.",
+      "scenery": "Wooded South Fork Yamhill River channel visible alongside highway infrastructure.",
+      "seasonalProspects": "Trout harvest runs May 22 through October 31 and coho salmon runs August 1 through October 31, artificial flies and lures only.",
+      "evidence": "Oregon State Marine Board OBJECTID 778, Willamette Zone regulations, Oregon Health Authority advisories, and June 5, 2025 centered Esri World Imagery verify the access lot."
+    },
+    "sources": [
+      {
+        "id": "osmb-wallace-20261229",
+        "title": "Oregon State Marine Board Boating Access Sites layer (OBJECTID 778): Wallace Bridge",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query?objectIds=778&outFields=ObjectId,name,waterway_name,county,manager,owner,oa_status&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Records Wallace Bridge on the South Yamhill River in Polk County as owned and managed by Oregon Department of Transportation with no closure notice.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Under South Fork Yamhill River (mouth to Rock Creek near Grand Ronde), trout harvest runs May 22 through October 31 (two per day, 8-inch minimum length) and coho salmon runs August 1 through October 31, artificial flies and lures only.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active emergency closure for the South Fork Yamhill River on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Oregon Health Authority cyanobacteria advisories layer (OBJECTID 147) records the September 1, 2026 Yamhill River visible-bloom precaution as lifted on September 2, 2026, with no active advisory on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no named fish-consumption advisory for South Fork Yamhill River trout or coho salmon; statewide mercury guidance applies to bass.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-wallace-park-20261229",
+        "title": "Esri World Imagery centered on Wallace Bridge Oregon Department of Transportation parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.494120,45.055530,-123.492720,45.056530&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-06-05",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-06-05, inspected 2026-12-29) shows a marked paved angled-stall public parking lot directly west of the old Wallace Bridge span over the South Fork Yamhill River, while dense riparian trees screen the riverbank slope.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": {
+      "lat": 45.05603,
+      "lng": -123.49342,
+      "label": "Wallace Bridge Oregon Department of Transportation paved lot",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Marked paved angled-stall public parking lot directly west of the old Wallace Bridge span beside Highway 18 and Highway 22.",
+      "sourceIds": [
+        "esri-wallace-park-20261229",
+        "osmb-wallace-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Dense riparian tree canopy hides the slope, trail, and shoreline footing down to the South Fork Yamhill River on June 5, 2025 aerial imagery. Confirm a safe public descent and dry casting position on site before assigning a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on the Wallace Bridge Oregon Department of Transportation lot and river crossing.",
+      "notes": "June 5, 2025 imagery confirms the paved angled-stall parking lot; riparian trees obscure the slope and shoreline edge.",
+      "sourceIds": [
+        "esri-wallace-park-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short descent from the paved highway lot east toward the river; bank slope safety and casting footing need on-site confirmation."
+    },
+    "accessNotes": "Access the paved lot immediately off the Highway 18 and Highway 22 junction north of the old Wallace Bridge span in Polk County. Watch for highway traffic exiting the lot.",
+    "retentionNotes": "Under Oregon Department of Fish and Wildlife Willamette Zone rules for the South Fork Yamhill River (mouth to Rock Creek near Grand Ronde), trout harvest runs May 22 through October 31 (two per day, 8-inch minimum length) with catch-and-release November 1 through May 21; coho salmon is open August 1 through October 31; artificial flies and lures only.",
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-05-21",
+        "checkedAt": "2026-12-29",
+        "reason": "Both trout harvest (May 22 through October 31) and coho salmon (August 1 through October 31) are closed November 1 through May 21.",
+        "sourceIds": [
+          "odfw-willamette-20261229"
+        ]
+      }
+    ],
+    "seasonNotes": "Trout harvest opens May 22 through October 31 and coho salmon opens August 1 through October 31, artificial flies and lures only.",
+    "crowdNotes": "Roadside highway junction lot with heavy passing traffic noise.",
+    "currentStatus": {
+      "label": "Inactive (unresolved access)",
+      "summary": "Inactive because trout harvest and coho salmon seasons are closed November 1 through May 21 and the wooded bank descent and dry casting position need on-site verification.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Verify a safe legal walking path from the paved lot down to dry South Fork Yamhill River shoreline clear of bridge piers."
+    ],
+    "researchLog": [
+      "2026-12-29: Added from Oregon State Marine Board OBJECTID 778 (reconciling the bundled December 22 Yamhill seasonal-trout audit row). Verified the paved angled-stall parking lot pin on June 5, 2025 Esri World Imagery (Vantor Vivid) and kept the fishing pin unset under riparian canopy."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Oregon Department of Transportation ownership and the paved angled-stall parking lot are confirmed; the wooded bank descent, dry casting position, and seasonal harvest closures keep the site inactive.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "osmb-wallace-20261229",
+        "odfw-willamette-20261229",
+        "odfw-updates-20261229",
+        "esri-wallace-park-20261229"
+      ],
+      "findings": [
+        "Oregon State Marine Board OBJECTID 778 lists Oregon Department of Transportation as owner and manager of Wallace Bridge access on the South Yamhill River.",
+        "June 5, 2025 Esri World Imagery confirms the marked paved lot west of the bridge while riparian canopy obscures the river bank."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Both trout harvest and coho salmon are closed November 1 through May 21, and the wooded bank route and dry casting footing need on-site confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-22",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-wallace-park-20261229"
+      ],
+      "limitations": [
+        "Assessed from June 5, 2025 aerial imagery; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 3,
+      "physicalSpaceReason": "Narrow highway bridge right-of-way corridor with limited river frontage."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "sourceUpdatedAt": "2026-09-02",
+      "summary": "Oregon Health Authority lifted a September 1, 2026 Yamhill River visible-bloom precaution on September 2, 2026 (OBJECTID 147), and no active cyanobacteria or named trout or salmon consumption advisory applies on December 29, 2026.",
+      "limitation": "Statewide bass mercury guidance applies if keeping bass, and absence of an active advisory does not confirm recent water testing.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        5,
+        4,
+        5,
+        6,
+        5,
+        1,
+        1
+      ],
+      "rationale": "Trout harvest opens May 22 through October 31 and coho salmon opens August 1 through October 31, artificial flies and lures only; November through May 21 is closed to harvest.",
+      "sourceIds": [
+        "odfw-willamette-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "molalla-three-bears-blm-bank",
+    "name": "Molalla River · Three Bears Campground cobble bank",
+    "generalAreaName": "Molalla River",
+    "state": "OR",
+    "region": "Molalla · Clackamas County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.04553,
+    "lng": -122.48946,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Bureau of Land Management walk-in campground four miles south of Glen Avon Bridge inside the Molalla River Recreation Area, offering 15 walk-in campsites, a central parking lot, vault toilets, fishing, and access to a broad west-bank cobble beach below Turner Creek Bridge.",
+    "scores": {
+      "seclusion": 6,
+      "bankQuantity": 6,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Forested corridor campground four miles upstream of Glen Avon Bridge with walk-in buffering from Molalla Forest Road.",
+      "bankQuantity": "Broad curved cobble bar sits along the west bank below the campground loop.",
+      "bankQuality": "Open cobble beach is visible on June 8, 2025 aerial imagery, while walk-in trail descent and wet-season footing need on-site verification.",
+      "accessEase": "Tall conifer canopy obscures the central campground parking lot, and Recreation.gov shows campground reservations closed December through April.",
+      "waterManageability": "River flow across the cobble bar varies seasonally and needs on-site observation.",
+      "scenery": "Conifer-framed mainstem Molalla River bend inside the recreation corridor.",
+      "seasonalProspects": "Below Turner Creek Bridge, hatchery Chinook salmon, hatchery steelhead, and coho salmon stay open all year.",
+      "evidence": "Bureau of Land Management campground page, Recreation.gov facility 262754, logjam notice, Willamette Zone regulations, Oregon Health Authority advisories, and June 8, 2025 Esri World Imagery verify the site."
+    },
+    "sources": [
+      {
+        "id": "blm-three-bears-20261229",
+        "title": "Bureau of Land Management: Three Bears Campground",
+        "url": "https://www.blm.gov/visit/three-bears-campground",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms 15 walk-in campsites four miles south of Glen Avon Bridge with central parking, vault toilets, fishing, water access, and a cobble beach along the Molalla River.",
+        "kind": "manager"
+      },
+      {
+        "id": "blm-molalla-area-20261229",
+        "title": "Bureau of Land Management: Molalla River Recreation Area",
+        "url": "https://www.blm.gov/visit/molalla-river-recreation-area",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms public Bureau of Land Management recreation corridor management along the Molalla River.",
+        "kind": "manager"
+      },
+      {
+        "id": "recgov-three-bears-20261229",
+        "title": "Recreation.gov: Three Bears Campground (facility 262754)",
+        "url": "https://www.recreation.gov/camping/campgrounds/262754",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms Three Bears Campground reservations are closed from December 2026 through April 2027 and reopen in May 2027.",
+        "kind": "manager"
+      },
+      {
+        "id": "blm-logjam-20261229",
+        "title": "Bureau of Land Management Molalla River logjam travel notice",
+        "url": "https://www.blm.gov/announcement/molalla-river-logjam-blocks-river-travel",
+        "checkedAt": "2026-12-29",
+        "supports": "Notes a Molalla River logjam blocking boat travel along the corridor; restricts river boat navigation while shoreline fishing rules and land access are governed separately.",
+        "kind": "advisory"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Molalla River from the mouth to Turner Creek Bridge is open all year for hatchery Chinook salmon, hatchery steelhead, and coho salmon; any steelhead July 1 through August 31; bait allowed May 15 through July 15.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no emergency angling closure affecting the Molalla River below Turner Creek Bridge on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Oregon Health Authority statewide bass and Columbia tributary Pacific lamprey meal limits apply to the Molalla River.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active cyanobacteria advisory for the Molalla River on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-three-bears-20261229",
+        "title": "Esri World Imagery centered on Three Bears Campground and Molalla River cobble bar",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.491360,45.044130,-122.487560,45.046930&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-06-08",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-06-08, inspected 2026-12-29) shows a broad open west-bank cobble beach on the Molalla River while tall conifer canopy completely obscures the central campground parking lot and walk-in trail.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Tall conifer canopy obscures the central campground parking lot on June 8, 2025 aerial imagery, and winter day-use gate access during the December through April campground closure needs Bureau of Land Management confirmation before assigning a parking pin.",
+      "fishing": "Although a broad dry cobble beach is visible on June 8, 2025 imagery, the connecting walk-in footpath from the central parking lot under conifers needs on-site confirmation before assigning a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on Three Bears Campground and adjacent Molalla River cobble bar.",
+      "notes": "June 8, 2025 imagery shows the open west-bank cobble beach clearly while conifer canopy hides the central campground parking lot and connecting walk-in path.",
+      "sourceIds": [
+        "esri-three-bears-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk-in route from the central campground lot under conifers down to the west-bank cobble beach; winter gate entry and path footing need confirmation."
+    },
+    "accessNotes": "Bureau of Land Management manages Three Bears Campground four miles south of Glen Avon Bridge along Molalla Forest Road with 15 walk-in sites and vault toilets. Campground reservations are closed December through April, reopening May 2027.",
+    "retentionNotes": "Molalla River from the mouth to Turner Creek Bridge is open all year for hatchery Chinook salmon, hatchery steelhead, and coho salmon; any steelhead may be kept July 1 through August 31, and bait is allowed May 15 through July 15. Upstream of Turner Creek Bridge is catch-and-release only for resident trout. Check current emergency rules before fishing.",
+    "seasonNotes": "Open all year under Molalla River mouth-to-Turner-Creek-Bridge rules; hatchery salmon and steelhead opportunities span winter through summer, while campground reservations operate May through November.",
+    "crowdNotes": "Popular summer swimming and walk-in camping destination on warm weekends.",
+    "currentStatus": {
+      "label": "Inactive (unresolved access)",
+      "summary": "Inactive because Recreation.gov shows the campground closed December through April (reopening May 2027) and conifer canopy hides the central parking lot and connecting trail on imagery.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm whether the campground entrance gate allows winter day-use parking and verify the central parking lot and walk-in route to the cobble bar."
+    ],
+    "researchLog": [
+      "2026-12-29: Added from Bureau of Land Management Molalla River Recreation Area inventory and Recreation.gov facility 262754. Reviewed June 8, 2025 Esri World Imagery (Vantor Vivid); both pins remain unset pending confirmation of winter day-use access and the conifer-shaded lot and trail."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Bureau of Land Management public fishing access and year-round angling rules below Turner Creek Bridge are confirmed; winter gate status, obscured central parking, and the connecting trail keep the listing inactive.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "blm-three-bears-20261229",
+        "blm-molalla-area-20261229",
+        "recgov-three-bears-20261229",
+        "blm-logjam-20261229",
+        "odfw-willamette-20261229",
+        "odfw-updates-20261229",
+        "esri-three-bears-20261229"
+      ],
+      "findings": [
+        "Bureau of Land Management lists fishing, water access, central parking, vault toilets, and a cobble beach at the 15-site walk-in campground.",
+        "Recreation.gov facility 262754 shows reservations closed December 2026 through April 2027, reopening May 2027.",
+        "June 8, 2025 Esri World Imagery shows the open west-bank cobble beach while conifers obscure the central parking lot and walk-in trail."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Recreation.gov shows Three Bears Campground closed December through April (reopening May 2027); winter day-use gate access, the conifer-shaded central parking lot, and the walk-in trail to the cobble beach need confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-01",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/three-bears-campground",
+        "https://www.recreation.gov/camping/campgrounds/262754",
+        "https://www.blm.gov/announcement/molalla-river-logjam-blocks-river-travel",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-three-bears-20261229",
+        "blm-three-bears-20261229"
+      ],
+      "limitations": [
+        "Assessed from June 8, 2025 aerial imagery and agency descriptions; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Curved cobble bar provides spreading room below walk-in campsites, though summer campers and swimmers share the beach."
+    },
+    "waterQuality": {
+      "status": "active",
+      "category": "fish-consumption",
+      "summary": "Oregon Health Authority statewide bass and Columbia tributary Pacific lamprey limits apply here. Monthly limits for children under six and people who are pregnant, may become pregnant, or are nursing are two bass meals and two whole Pacific lamprey meals. For everyone else, the limits are six bass meals and four whole Pacific lamprey meals.",
+      "limitation": "Meal limits apply to legally obtained fish; hatchery trout and migratory salmon and steelhead fall outside the bass mercury advisory. No bank-specific water or tissue sample was found, and no harmful algal bloom advisory lists the Molalla River on December 29, 2026.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption advisories and cyanobacteria advisories.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        5,
+        5,
+        4,
+        4,
+        6,
+        6,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "rationale": "Lower Molalla River below Turner Creek Bridge stays open all year for hatchery salmon and steelhead, peaking with winter and summer steelhead and spring through fall runs.",
+      "sourceIds": [
+        "odfw-willamette-20261229",
+        "blm-three-bears-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "molalla-cedar-grove-blm-bank",
+    "name": "Molalla River · Cedar Grove Campground bank",
+    "generalAreaName": "Molalla River",
+    "state": "OR",
+    "region": "Molalla · Clackamas County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.03339,
+    "lng": -122.48552,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Bureau of Land Management walk-in campground six miles south of Glen Avon Bridge inside the Molalla River Recreation Area, offering 10 walk-in campsites, central parking, vault toilets, a potable handpump, fishing, and water access below Turner Creek Bridge.",
+    "scores": {
+      "seclusion": 6,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Quiet conifer-shaded walk-in campground six miles upstream of Glen Avon Bridge.",
+      "bankQuantity": "Continuous conifer canopy obscures shoreline casting room on June 8, 2025 aerial imagery.",
+      "bankQuality": "Heavy forest canopy hides bank footing and casting clearance on June 8, 2025 imagery.",
+      "accessEase": "Central parking clearing is hidden under conifers, and Recreation.gov shows reservations closed December through April.",
+      "waterManageability": "Stream flow at the campground bank needs on-site observation.",
+      "scenery": "Mature cedar and Douglas-fir canopy bordering the Molalla River corridor.",
+      "seasonalProspects": "Below Turner Creek Bridge, hatchery Chinook salmon, hatchery steelhead, and coho salmon stay open all year.",
+      "evidence": "Bureau of Land Management campground page, Recreation.gov facility 262756, logjam notice, Willamette Zone regulations, Oregon Health Authority advisories, and June 8, 2025 Esri World Imagery verify the site."
+    },
+    "sources": [
+      {
+        "id": "blm-cedar-grove-20261229",
+        "title": "Bureau of Land Management: Cedar Grove Campground",
+        "url": "https://www.blm.gov/visit/cedar-grove-campground",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms 10 walk-in campsites six miles south of Glen Avon Bridge with central parking, vault toilets, potable handpump, fishing, and water access along the Molalla River.",
+        "kind": "manager"
+      },
+      {
+        "id": "blm-molalla-area-20261229",
+        "title": "Bureau of Land Management: Molalla River Recreation Area",
+        "url": "https://www.blm.gov/visit/molalla-river-recreation-area",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms public Bureau of Land Management recreation corridor management along the Molalla River.",
+        "kind": "manager"
+      },
+      {
+        "id": "recgov-cedar-grove-20261229",
+        "title": "Recreation.gov: Cedar Grove Campground (facility 262756)",
+        "url": "https://www.recreation.gov/camping/campgrounds/262756",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms Cedar Grove Campground reservations are closed from December 2026 through April 2027 and reopen in May 2027.",
+        "kind": "manager"
+      },
+      {
+        "id": "blm-logjam-20261229",
+        "title": "Bureau of Land Management Molalla River logjam travel notice",
+        "url": "https://www.blm.gov/announcement/molalla-river-logjam-blocks-river-travel",
+        "checkedAt": "2026-12-29",
+        "supports": "Notes a Molalla River logjam blocking boat travel along the corridor; restricts river boat navigation while shoreline fishing rules and land access are governed separately.",
+        "kind": "advisory"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Molalla River from the mouth to Turner Creek Bridge is open all year for hatchery Chinook salmon, hatchery steelhead, and coho salmon; any steelhead July 1 through August 31; bait allowed May 15 through July 15.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no emergency angling closure affecting the Molalla River below Turner Creek Bridge on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Oregon Health Authority statewide bass and Columbia tributary Pacific lamprey meal limits apply to the Molalla River.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active cyanobacteria advisory for the Molalla River on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-cedar-grove-20261229",
+        "title": "Esri World Imagery centered on Cedar Grove Campground",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.487420,45.031990,-122.483620,45.034790&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-06-08",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-06-08, inspected 2026-12-29) shows heavy conifer canopy concealing the central parking clearing, walk-in footpath, and Molalla River shoreline.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Heavy conifer canopy obscures the central campground parking clearing on June 8, 2025 aerial imagery, and winter day-use gate access during the December through April closure needs Bureau of Land Management confirmation before assigning a parking pin.",
+      "fishing": "Conifer canopy conceals the walk-in trail and riverbank casting openings on June 8, 2025 aerial imagery. Confirm dry public shoreline footing on site before assigning a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on Cedar Grove Campground along the Molalla River.",
+      "notes": "June 8, 2025 imagery shows continuous tall conifer canopy hiding the parking area, walk-in trail, and riverbank.",
+      "sourceIds": [
+        "esri-cedar-grove-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk-in path from central campground parking under conifers down to the Molalla River; footing and winter gate access need confirmation."
+    },
+    "accessNotes": "Bureau of Land Management manages Cedar Grove Campground six miles south of Glen Avon Bridge along Molalla Forest Road with 10 walk-in sites, vault toilets, and a handpump. Campground reservations are closed December through April, reopening May 2027.",
+    "retentionNotes": "Molalla River from the mouth to Turner Creek Bridge is open all year for hatchery Chinook salmon, hatchery steelhead, and coho salmon; any steelhead may be kept July 1 through August 31, and bait is allowed May 15 through July 15. Upstream of Turner Creek Bridge is catch-and-release only for resident trout. Check current emergency rules before fishing.",
+    "seasonNotes": "Open all year under Molalla River mouth-to-Turner-Creek-Bridge rules; campground reservations operate May through November.",
+    "crowdNotes": "Smaller and quieter than Three Bears Campground farther downstream.",
+    "currentStatus": {
+      "label": "Inactive (unresolved access)",
+      "summary": "Inactive because Recreation.gov shows the campground closed December through April (reopening May 2027) and conifer canopy hides both the central parking clearing and riverbank.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm winter day-use gate entry, central parking lot coordinates, and a dry shoreline casting position on site."
+    ],
+    "researchLog": [
+      "2026-12-29: Added from Bureau of Land Management Molalla River Recreation Area inventory and Recreation.gov facility 262756. Reviewed June 8, 2025 Esri World Imagery (Vantor Vivid); both pins remain unset under dense conifer canopy."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Bureau of Land Management public fishing access and year-round angling rules below Turner Creek Bridge are confirmed; winter gate status and dense conifer canopy over parking and shoreline keep the listing inactive.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "blm-cedar-grove-20261229",
+        "blm-molalla-area-20261229",
+        "recgov-cedar-grove-20261229",
+        "blm-logjam-20261229",
+        "odfw-willamette-20261229",
+        "odfw-updates-20261229",
+        "esri-cedar-grove-20261229"
+      ],
+      "findings": [
+        "Bureau of Land Management lists fishing, water access, central parking, vault toilets, and potable handpump at the 10-site walk-in campground.",
+        "Recreation.gov facility 262756 shows reservations closed December 2026 through April 2027, reopening May 2027.",
+        "June 8, 2025 Esri World Imagery shows continuous tall conifer canopy concealing both the central lot and river edge."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Recreation.gov shows Cedar Grove Campground closed December through April (reopening May 2027); winter day-use gate entry and conifer-obscured parking and shoreline footing need confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-01",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/cedar-grove-campground",
+        "https://www.recreation.gov/camping/campgrounds/262756",
+        "https://www.blm.gov/announcement/molalla-river-logjam-blocks-river-travel",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-cedar-grove-20261229",
+        "blm-cedar-grove-20261229"
+      ],
+      "limitations": [
+        "Assessed from June 8, 2025 aerial imagery and agency descriptions; no field visit is recorded."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Dense conifer canopy prevents estimating shoreline casting space from aerial imagery alone."
+    },
+    "waterQuality": {
+      "status": "active",
+      "category": "fish-consumption",
+      "summary": "Oregon Health Authority statewide bass and Columbia tributary Pacific lamprey limits apply here. Monthly limits for children under six and people who are pregnant, may become pregnant, or are nursing are two bass meals and two whole Pacific lamprey meals. For everyone else, the limits are six bass meals and four whole Pacific lamprey meals.",
+      "limitation": "Meal limits apply to legally obtained fish; hatchery trout and migratory salmon and steelhead fall outside the bass mercury advisory. No bank-specific water or tissue sample was found, and no harmful algal bloom advisory lists the Molalla River on December 29, 2026.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption advisories and cyanobacteria advisories.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        5,
+        5,
+        4,
+        4,
+        6,
+        6,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "rationale": "Lower Molalla River below Turner Creek Bridge stays open all year for hatchery salmon and steelhead, peaking with winter and summer steelhead and spring through fall runs.",
+      "sourceIds": [
+        "odfw-willamette-20261229",
+        "blm-cedar-grove-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "eagle-creek-hatchery-below-deadline-bank",
+    "name": "Eagle Creek · National Fish Hatchery Bureau of Land Management access",
+    "generalAreaName": "Eagle Creek",
+    "state": "OR",
+    "region": "Estacada · Clackamas County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.276,
+    "lng": -122.20432,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "Oregon State Marine Board hand-carry access point on Bureau of Land Management land adjacent to Eagle Creek National Fish Hatchery (34288 Southeast Rainbow Road), immediately downstream of the 200-foot hatchery fish-ladder outlet angling deadline on Eagle Creek.",
+    "scores": {
+      "seclusion": 5,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 6,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "Wooded creek canyon adjacent to weekday hatchery operations.",
+      "bankQuantity": "Forest canopy obscures the legal bank downstream of the 200-foot ladder deadline on July 18, 2025 imagery.",
+      "bankQuality": "Canyon slope and wet footing below the hatchery outlet need on-site verification.",
+      "accessEase": "Public angler parking rules on weekday hatchery grounds and the Bureau of Land Management trail below the deadline need confirmation.",
+      "waterManageability": "Stream flow below the hatchery raceway outlet needs on-site observation.",
+      "scenery": "Forested Clackamas-basin creek gorge below the federal hatchery complex.",
+      "seasonalProspects": "Open all year below the 200-foot ladder marker for hatchery salmon and hatchery steelhead (combined daily limit of three).",
+      "evidence": "U.S. Fish and Wildlife Service visitor page, Oregon State Marine Board OBJECTID 167, Willamette Zone and statewide regulations, Oregon Health Authority advisories, and July 18, 2025 Esri World Imagery verify the site."
+    },
+    "sources": [
+      {
+        "id": "usfws-eagle-20261229",
+        "title": "U.S. Fish and Wildlife Service: Eagle Creek National Fish Hatchery",
+        "url": "https://www.fws.gov/locations/eagle-creek-national-fish-hatchery",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists the hatchery at 34288 Southeast Rainbow Road with weekday visitor hours (Monday through Friday, 7:30 a.m. to 4:00 p.m. winter, 6:30 a.m. to 3:00 p.m. spring through fall) and fish-viewing access without confirming public angler parking boundaries or bank-fishing rules on hatchery grounds.",
+        "kind": "manager"
+      },
+      {
+        "id": "osmb-eagle-hatch-20261229",
+        "title": "Oregon State Marine Board Boating Access Sites layer (OBJECTID 167): Fish Hatchery",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query?objectIds=167&outFields=ObjectId,name,waterway_name,county,manager,owner,oa_status&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Records Fish Hatchery access on Eagle Creek in Clackamas County as owned and managed by the Bureau of Land Management.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Eagle Creek (Clackamas River) from the mouth to markers 200 feet below the hatchery ladder outlet is open all year for hatchery salmon and hatchery steelhead (combined daily limit of three), bait allowed, with 18-to-36-inch anti-snagging leaders required August 1 through December 31.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-statewide-20261229",
+        "title": "Oregon Department of Fish and Wildlife general statewide fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "checkedAt": "2026-12-29",
+        "supports": "Prohibits trespassing on a fishway, weir, or fish trap and bars angling within 200 feet above and 200 feet below a fishway or weir.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active emergency closure below the Eagle Creek Hatchery deadline on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active cyanobacteria advisory for Eagle Creek on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no named fish-consumption advisory for Eagle Creek salmon or steelhead.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-eagle-hatch-20261229",
+        "title": "Esri World Imagery centered on Eagle Creek National Fish Hatchery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.206220,45.274600,-122.202420,45.277400&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-07-18",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-07-18, inspected 2026-12-29) shows hatchery buildings, raceways, and service roads while dense forest canopy covers Eagle Creek downstream of the 200-foot hatchery ladder deadline.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "U.S. Fish and Wildlife Service visitor material lists weekday fish-viewing hours without confirming dedicated public angler parking spaces on hatchery grounds or at the Bureau of Land Management boundary. Confirm legal public angler parking on site before assigning a parking pin.",
+      "fishing": "Dense forest canopy covers Eagle Creek downstream of the posted 200-foot hatchery ladder deadline on July 18, 2025 aerial imagery. Confirm the legal deadline markers and dry shoreline casting footing on site before assigning a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on Eagle Creek National Fish Hatchery and adjacent canyon reach.",
+      "notes": "July 18, 2025 imagery shows hatchery raceways and access roads clearly while forest canopy conceals the creek shoreline below the 200-foot deadline.",
+      "sourceIds": [
+        "esri-eagle-hatch-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Route between hatchery-boundary parking and Eagle Creek below the 200-foot deadline markers needs on-site verification."
+    },
+    "accessNotes": "Located along Southeast Rainbow Road above Estacada. Check posted weekday hatchery hours and Bureau of Land Management boundary markers; never fish inside the 200-foot fish-ladder deadline.",
+    "retentionNotes": "Eagle Creek (Clackamas River) from the mouth to markers 200 feet below the hatchery ladder outlet is open all year for hatchery salmon and hatchery steelhead with a combined daily limit of three fish. Release wild trout, salmon, and steelhead. Bait is allowed. Anti-snagging leader lengths of 18 to 36 inches apply August 1 through December 31. An Oregon angling license, Combined Angling Tag, and Columbia River Basin Endorsement are required.",
+    "seasonNotes": "Open all year below the 200-foot ladder deadline markers for hatchery salmon and hatchery steelhead.",
+    "crowdNotes": "Hatchery fish returns draw seasonal anglers; posted access boundaries concentrate visitors along open bank segments.",
+    "currentStatus": {
+      "label": "Inactive (unresolved access)",
+      "summary": "Inactive until public angler parking rules on weekday hatchery grounds, Bureau of Land Management boundary access, and a legal bank below the 200-foot ladder deadline are confirmed on site.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm public angler parking permission relative to weekday hatchery hours and locate the exact 200-foot deadline marker and legal dry bank below it."
+    ],
+    "researchLog": [
+      "2026-12-29: Promoted from prior deferred audit row (December 12 and December 22 Clackamas deferred lists) using Oregon State Marine Board OBJECTID 167, U.S. Fish and Wildlife Service visitor page, and July 18, 2025 Esri World Imagery (Vantor Vivid). Both pins stay unset pending on-site access confirmation."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Year-round angling below the 200-foot ladder outlet is established in Oregon Department of Fish and Wildlife rules and Oregon State Marine Board lists a Bureau of Land Management hand-carry site, while angler parking rules and forest-shaded bank footing below the deadline need verification.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfws-eagle-20261229",
+        "osmb-eagle-hatch-20261229",
+        "odfw-willamette-20261229",
+        "odfw-statewide-20261229",
+        "odfw-updates-20261229",
+        "esri-eagle-hatch-20261229"
+      ],
+      "findings": [
+        "U.S. Fish and Wildlife Service lists weekday fish-viewing hours without confirming public angler parking on hatchery grounds.",
+        "Oregon State Marine Board OBJECTID 167 records Bureau of Land Management ownership adjacent to the hatchery reach.",
+        "July 18, 2025 Esri World Imagery shows raceways clearly while canopy hides the creek edge below the 200-foot deadline."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Public angler parking boundaries on weekday hatchery grounds, Bureau of Land Management entry below the fence, and legal dry footing downstream of the 200-foot ladder deadline need confirmation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-03-15",
+      "sourceUrls": [
+        "https://www.fws.gov/locations/eagle-creek-national-fish-hatchery",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.eregulations.com/oregon/fishing/general-statewide-regulations",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-eagle-hatch-20261229"
+      ],
+      "limitations": [
+        "Assessed from July 18, 2025 aerial imagery; no field visit is recorded."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Forest canopy hides the legal shoreline length below the 200-foot deadline."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "No active Oregon Health Authority cyanobacteria or fish-consumption advisory names Eagle Creek on December 29, 2026.",
+      "limitation": "Absence of an advisory listing does not confirm recent water testing.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        5,
+        5,
+        5,
+        4,
+        4,
+        3,
+        3,
+        4,
+        6,
+        7,
+        6,
+        5
+      ],
+      "rationale": "Hatchery coho salmon return in fall and hatchery steelhead enter during winter and spring below the 200-foot hatchery ladder deadline.",
+      "sourceIds": [
+        "odfw-willamette-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "timothy-lake-north-arm-bank",
+    "name": "Timothy Lake · North Arm Campground shore",
+    "generalAreaName": "Timothy Lake",
+    "state": "OR",
+    "region": "Government Camp · Clackamas County",
+    "waterType": "lake",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.14211,
+    "lng": -121.77111,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "Portland General Electric and U.S. Forest Service campground on the north shore of Timothy Lake offering tent, vehicle, and hike-to campsites, an improved boat launch and dock, fishing, swimming, and access to the Timothy Lake Trail. Seasonally closed for winter.",
+    "scores": {
+      "seclusion": 5,
+      "bankQuantity": 5,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": 8,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 8
+    },
+    "scoreReasons": {
+      "seclusion": "Tucked on the quieter north arm of Timothy Lake farther from Highway 26 day-use traffic than the south-shore areas.",
+      "bankQuantity": "Small cleared shoreline opening next to the boat ramp dock connects to forest trail frontage.",
+      "bankQuality": "Conifer shading and seasonal water drawdown leave shoreline footing near the launch lane requiring on-site confirmation.",
+      "accessEase": "Seasonally closed for winter; legal day-use parking boundaries inside the small conifer-shaded gravel turnaround clear of the boat ramp need confirmation after reopening.",
+      "waterManageability": "Sheltered north-arm cove offers calm still lake water.",
+      "scenery": "Forested north-shore cove with Mount Hood views across Timothy Lake.",
+      "seasonalProspects": "Stocked spring rainbow trout and kokanee peak late May through early summer; winter road and campground closures block seasonal access.",
+      "evidence": "U.S. Forest Service campground page, Portland General Electric pages and rules, Oregon State Marine Board OBJECTID 600, Oregon Department of Fish and Wildlife rules and stocking schedule, Oregon Health Authority lifted precaution, and August 29, 2025 Esri World Imagery verify the site."
+    },
+    "sources": [
+      {
+        "id": "usfs-north-arm-20261229",
+        "title": "U.S. Forest Service: North Arm Campground (Timothy Lake)",
+        "url": "https://www.fs.usda.gov/r06/mthood/recreation/north-arm-campground-timothy-lake",
+        "checkedAt": "2026-12-29",
+        "supports": "U.S. Forest Service page lists 12 campsites, four hike-to sites, improved boat launch and dock, parking, water, fishing, Timothy Lake Trail access, and winter Site Closed status (Portland General Electric 2026 rate sheet lists 19 sites total).",
+        "kind": "manager"
+      },
+      {
+        "id": "pge-timothy-20261229",
+        "title": "Portland General Electric: Timothy Lake parks and campgrounds",
+        "url": "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms Portland General Electric operates Timothy Lake recreation sites with U.S. Forest Service, seasonal operating window from the Friday before Memorial Day through the second weekend in September, winter closures, and a 10-dollar daily vehicle parking fee or accepted federal forest pass.",
+        "kind": "manager"
+      },
+      {
+        "id": "pge-rules-20261229",
+        "title": "Portland General Electric 2026 parks and recreation rules",
+        "url": "https://assets.ctfassets.net/416ywc1laqmd/6m9r5SEDiUqGsml4MyPt08/e6d5129ccbb0b39e98543b2e9eedb19a/PGE_Parks_and_Recreation_Rules_-_2026_-_FOR_PDF.pdf",
+        "checkedAt": "2026-12-29",
+        "supports": "Sets day-use parking permit requirements and shoreline recreation conduct across Portland General Electric parks at Timothy Lake.",
+        "kind": "manager"
+      },
+      {
+        "id": "pge-map-20261229",
+        "title": "Portland General Electric and U.S. Forest Service Timothy Lake access map",
+        "url": "https://assets.ctfassets.net/416ywc1laqmd/4CnWJIBq7L1r1AwmgMrpLz/95b66c23ceb3eedf489d20a9347130f5/11284_2024_Parks_Maps_Updates_PRB_Web_Timothy_Lake_R3.pdf",
+        "checkedAt": "2026-12-29",
+        "supports": "Shows North Arm Campground relative to Forest Road 57, day-use parking, boat launches, and the Timothy Lake Trail.",
+        "kind": "map"
+      },
+      {
+        "id": "osmb-timothy-site-20261229",
+        "title": "Oregon State Marine Board Boating Access Sites layer (OBJECTID 600): North Arm Campground",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query?objectIds=600&outFields=ObjectId,name,waterway_name,county,manager,owner,oa_status,oa_note&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists North Arm Campground on Timothy Lake in Clackamas County as managed by Portland General Electric on U.S. Forest Service land with seasonal status Closed for winter.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-easy-timothy-20261229",
+        "title": "Oregon Department of Fish and Wildlife easy angling guide: Timothy Lake",
+        "url": "https://myodfw.com/articles/easy-angling-willamette-zone#timothy-lake",
+        "checkedAt": "2026-12-29",
+        "supports": "Documents shoreline trout and kokanee fishing at Timothy Lake alongside winter snow access limitations.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Sets Timothy Lake exceptions: 25 kokanee per day with no size limit, five trout per day with no minimum length on hatchery trout, and no size or number limit on brook trout.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active emergency closure order modifying Timothy Lake trout or kokanee rules on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-timothy-stocking-20261229",
+        "title": "Oregon Department of Fish and Wildlife Timothy Lake trout stocking schedule",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TIMOTHY%20LK&field_zone_value=All",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists scheduled spring 2026 and spring 2027 Timothy Lake trout planting weeks through June 2027, distinguishing Clackamas-office and unassigned-office rows.",
+        "kind": "stocking schedule"
+      },
+      {
+        "id": "odfw-timothy-june-report-20261229",
+        "title": "Oregon Department of Fish and Wildlife June 11, 2026 Timothy Lake report (archived copy)",
+        "url": "https://www.oregonfishreports.com/fish_reports/239347/regular-trout-stockings.php",
+        "publishedAt": "2026-06-11",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms regular Timothy Lake trout stocking started in May 2026 without naming exact delivery dates, batch numbers, or fish counts.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-dec-report-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no December Timothy Lake stocking delivery and notes minimal winter trout releases across the Willamette Zone.",
+        "kind": "agency"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Oregon Health Authority cyanobacteria advisories layer (OBJECTID 94) records the Timothy Lake precaution issued July 14, 2026 as lifted on July 21, 2026, with no active bloom advisory on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no named fish-consumption advisory for Timothy Lake trout or kokanee on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-north-arm-20261229",
+        "title": "Esri World Imagery centered on Timothy Lake North Arm boat launch and shoreline",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.772710,45.140910,-121.769510,45.143310&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-08-29",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-08-29, inspected 2026-12-29) shows a narrow boat-launch road, small conifer-shaded gravel turnaround pad, floating dock, and narrow shoreline opening south of the dock.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "August 29, 2025 aerial imagery shows a small conifer-shaded gravel turnaround pad at the boat launch; confirm designated day-use parking boundaries clear of the boat-launch lane after seasonal reopening before assigning a parking pin.",
+      "fishing": "Shoreline casting space immediately south of the dock sits tightly beside the boat launch and conifer edge; confirm dry casting footing clear of launch traffic after seasonal reopening before assigning a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on the North Arm Campground boat launch and north-shore opening.",
+      "notes": "August 29, 2025 imagery shows the dock, launch road, and narrow south bank opening, while tall conifers shade the small turnaround pad.",
+      "sourceIds": [
+        "esri-north-arm-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short walk between the launch turnaround and south shore edge; designated day-use parking and casting clearance next to the ramp need on-site confirmation."
+    },
+    "accessNotes": "Operated by Portland General Electric on U.S. Forest Service land. Typical open season runs Friday before Memorial Day through the second weekend in September. Daily day-use fee is 10 dollars per vehicle (or accepted Northwest Forest Pass or Interagency Pass). Closed for winter.",
+    "retentionNotes": "Timothy Lake is open all year under Oregon Department of Fish and Wildlife lake regulations. Five trout per day under the general lake limit, with no minimum length on hatchery trout and no size or number limit on brook trout. Kokanee have a separate 25-fish daily limit with no minimum length. Oregon Department of Fish and Wildlife advises releasing wild cutthroat trout. Check current rules before fishing.",
+    "seasonNotes": "Closed for winter per Oregon State Marine Board OBJECTID 600, Portland General Electric, and U.S. Forest Service. Best fishing arrives late May through early summer after stocking and road reopening.",
+    "crowdNotes": "Quieter than Oak Fork and Stone Creek day-use lots, though summer launch users share the small turnaround.",
+    "currentStatus": {
+      "label": "Inactive (closed for winter)",
+      "summary": "Seasonally closed for winter; designated day-use parking boundaries clear of the ramp turnaround and dry shoreline footing need confirmation after reopening.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm designated day-use parking clear of boat-launch turnaround and dry casting clearance south of the dock after seasonal reopening."
+    ],
+    "researchLog": [
+      "2026-12-29: Added from U.S. Forest Service Enterprise Data Warehouse record 53436, Portland General Electric Timothy Lake page, and Oregon State Marine Board OBJECTID 600, copying all 22 stocking events from timothy-lake-cove-day-use-bank for exact lake parity. Reviewed August 29, 2025 Esri World Imagery (Vantor Vivid); both pins remain unset pending post-reopening confirmation."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Public shoreline fishing and improved launch exist at North Arm Campground, which is seasonally closed for winter; day-use parking clear of the small launch turnaround and dry casting space south of the dock need confirmation after reopening.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-north-arm-20261229",
+        "pge-timothy-20261229",
+        "pge-rules-20261229",
+        "pge-map-20261229",
+        "osmb-timothy-site-20261229",
+        "odfw-willamette-20261229",
+        "odfw-updates-20261229",
+        "esri-north-arm-20261229"
+      ],
+      "findings": [
+        "Oregon State Marine Board OBJECTID 600, Portland General Electric, and U.S. Forest Service report North Arm Campground and boat launch closed for winter.",
+        "August 29, 2025 Esri World Imagery shows a small conifer-shaded gravel turnaround and narrow south shore opening beside the dock."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "North Arm Campground and boat launch at Timothy Lake are closed for the winter season per Oregon State Marine Board, Portland General Electric, and U.S. Forest Service; confirm day-use parking and casting clearance after spring reopening.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-01",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/north-arm-campground-timothy-lake",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "https://assets.ctfassets.net/416ywc1laqmd/32D1DIg0CbyV9JbOH1bZ8a/13a57961644b2574a2ac1502d8fa330e/Park_Rates_2026_-_v1.pdf#page=2",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-north-arm-20261229",
+        "usfs-north-arm-20261229"
+      ],
+      "limitations": [
+        "Assessed from August 29, 2025 aerial imagery and agency descriptions; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 5,
+      "physicalSpaceReason": "Narrow cleared beach next to the ramp limits spreading room unless walking down the lakeshore trail."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "sourceUpdatedAt": "2026-07-21",
+      "summary": "Oregon Health Authority lifted the Timothy Lake cyanobacteria precaution on July 21, 2026. No later bloom posting or named Timothy Lake trout or kokanee consumption advisory appeared in the listings checked on December 29, 2026.",
+      "limitation": "It is not known whether this shoreline was tested recently.",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Timothy Lake",
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "summary": "Oregon Department of Fish and Wildlife reported that regular Timothy Lake trout stocking began in May 2026. The agency lists four May 2026 Clackamas planning weeks and a separate May 18 to 22 trophy row with no office named. The 2027 schedule begins May 3 to 7 with a plan for 2,100 legal-size and 1,670 trophy trout.",
+      "limitation": "Oregon Department of Fish and Wildlife gives no delivery date, batch, or count in its June 11, 2026 report. The dated quantities are plans, and weeks with two rows may overlap. The December Willamette Zone report identifies no new Timothy Lake delivery.",
+      "sourceIds": [
+        "odfw-timothy-stocking-20261229",
+        "odfw-dec-report-20261229",
+        "odfw-easy-timothy-20261229",
+        "odfw-timothy-june-report-20261229"
+      ],
+      "events": [
+        {
+          "date": "2026-05-01",
+          "through": "2026-05-31",
+          "datePrecision": "month",
+          "status": "confirmed",
+          "species": "trout",
+          "quantity": null,
+          "size": null,
+          "sourceIds": [
+            "odfw-timothy-june-report-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife reported on June 11 that regular trout stocking began in May. The first delivery day, fish size, and count were not reported."
+        },
+        {
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1950,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1400,
+          "size": "trophy, separate schedule row",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife leaves the office blank. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1000,
+          "size": "trophy, separate schedule row",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife leaves the office blank. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2027-05-03",
+          "through": "2027-05-07",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 3770,
+          "size": "2,100 legal-size and 1,670 trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2027-05-10",
+          "through": "2027-05-14",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1120,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife gives no office for this row. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-24",
+          "through": "2027-05-28",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 800,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife gives no office for this row. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        2,
+        2,
+        2,
+        3,
+        7,
+        7,
+        5,
+        5,
+        5,
+        4,
+        3,
+        2
+      ],
+      "rationale": "The north arm shore reaches stocked rainbow trout and kokanee best from late May through early summer after seasonal reopening. Winter road closures, cold water, and snow limit cold-season fishing.",
+      "sourceIds": [
+        "odfw-easy-timothy-20261229",
+        "odfw-timothy-stocking-20261229",
+        "odfw-dec-report-20261229",
+        "osmb-timothy-site-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "timothy-lake-oak-fork-bank",
+    "name": "Timothy Lake · Oak Fork Campground shore",
+    "generalAreaName": "Timothy Lake",
+    "state": "OR",
+    "region": "Government Camp · Clackamas County",
+    "waterType": "lake",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.11597,
+    "lng": -121.77148,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "Portland General Electric and U.S. Forest Service campground on the southeast shore of Timothy Lake featuring 36 campsites, eight hike-to sites, six cabins, a single-vehicle passenger-car parking row along the paved entry road (south of the separate nine-stall boat-trailer pull-through bay near the ramp), and a broad open sand-and-gravel beach east of the west-tip boat ramp and dock. Seasonally closed for winter.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": 7,
+      "bankQuality": 8,
+      "accessEase": 8,
+      "waterManageability": 8,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 8
+    },
+    "scoreReasons": {
+      "seclusion": "Large campground, cabin loop, and popular day-use beach draw steady summer families and boaters.",
+      "bankQuantity": "Broad open sandy shoreline spans east of the boat launch with connecting access to the Timothy Lake Trail.",
+      "bankQuality": "Open sunlit sand and gravel beach provides flat dry footing clear of overhead tree limbs and well clear of the west-tip boat ramp.",
+      "accessEase": "Standard single-vehicle angled parking stalls along the paved entry road sit roughly 650 feet south of the beach; closed for winter.",
+      "waterManageability": "Open bay along the southeast shore with calm still lake water in morning hours.",
+      "scenery": "Wide open sand beach looking north across Timothy Lake toward Mount Hood.",
+      "seasonalProspects": "Stocked spring rainbow trout and kokanee peak late May through early summer; winter closures suspend vehicle access.",
+      "evidence": "U.S. Forest Service campground page, Portland General Electric pages and rules, Oregon State Marine Board OBJECTID 1112, Oregon Department of Fish and Wildlife rules and stocking schedule, Oregon Health Authority lifted precaution, and August 29, 2025 centered Esri World Imagery verify both pins."
+    },
+    "sources": [
+      {
+        "id": "usfs-oak-fork-20261229",
+        "title": "U.S. Forest Service: Oak Fork Campground (Timothy Lake)",
+        "url": "https://www.fs.usda.gov/r06/mthood/recreation/oak-fork-campground-timothy-lake",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms large lakeshore boater parking lot, fishing, 36 single-family sites, eight hike-to sites, six cabins, barrier-free restrooms, and winter Site Closed status.",
+        "kind": "manager"
+      },
+      {
+        "id": "pge-timothy-20261229",
+        "title": "Portland General Electric: Timothy Lake parks and campgrounds",
+        "url": "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms Portland General Electric operates Timothy Lake recreation sites with U.S. Forest Service, seasonal operating window from the Friday before Memorial Day through the second weekend in September, winter closures, and a 10-dollar daily vehicle parking fee or accepted federal forest pass.",
+        "kind": "manager"
+      },
+      {
+        "id": "pge-rules-20261229",
+        "title": "Portland General Electric 2026 parks and recreation rules",
+        "url": "https://assets.ctfassets.net/416ywc1laqmd/6m9r5SEDiUqGsml4MyPt08/e6d5129ccbb0b39e98543b2e9eedb19a/PGE_Parks_and_Recreation_Rules_-_2026_-_FOR_PDF.pdf",
+        "checkedAt": "2026-12-29",
+        "supports": "Sets day-use parking permit requirements and shoreline recreation conduct across Portland General Electric parks at Timothy Lake.",
+        "kind": "manager"
+      },
+      {
+        "id": "pge-map-20261229",
+        "title": "Portland General Electric and U.S. Forest Service Timothy Lake access map",
+        "url": "https://assets.ctfassets.net/416ywc1laqmd/4CnWJIBq7L1r1AwmgMrpLz/95b66c23ceb3eedf489d20a9347130f5/11284_2024_Parks_Maps_Updates_PRB_Web_Timothy_Lake_R3.pdf",
+        "checkedAt": "2026-12-29",
+        "supports": "Shows Oak Fork Campground relative to Forest Road 57, day-use parking, boat launches, and the Timothy Lake Trail.",
+        "kind": "map"
+      },
+      {
+        "id": "osmb-timothy-site-20261229",
+        "title": "Oregon State Marine Board Boating Access Sites layer (OBJECTID 1112): Oak Fork Campground",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query?objectIds=1112&outFields=ObjectId,name,waterway_name,county,manager,owner,oa_status,oa_note&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists Oak Fork Campground on Timothy Lake in Clackamas County as managed by Portland General Electric on U.S. Forest Service land with seasonal status Closed for winter.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-easy-timothy-20261229",
+        "title": "Oregon Department of Fish and Wildlife easy angling guide: Timothy Lake",
+        "url": "https://myodfw.com/articles/easy-angling-willamette-zone#timothy-lake",
+        "checkedAt": "2026-12-29",
+        "supports": "Documents shoreline trout and kokanee fishing at Timothy Lake alongside winter snow access limitations.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Sets Timothy Lake exceptions: 25 kokanee per day with no size limit, five trout per day with no minimum length on hatchery trout, and no size or number limit on brook trout.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active emergency closure order modifying Timothy Lake trout or kokanee rules on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-timothy-stocking-20261229",
+        "title": "Oregon Department of Fish and Wildlife Timothy Lake trout stocking schedule",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TIMOTHY%20LK&field_zone_value=All",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists scheduled spring 2026 and spring 2027 Timothy Lake trout planting weeks through June 2027, distinguishing Clackamas-office and unassigned-office rows.",
+        "kind": "stocking schedule"
+      },
+      {
+        "id": "odfw-timothy-june-report-20261229",
+        "title": "Oregon Department of Fish and Wildlife June 11, 2026 Timothy Lake report (archived copy)",
+        "url": "https://www.oregonfishreports.com/fish_reports/239347/regular-trout-stockings.php",
+        "publishedAt": "2026-06-11",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms regular Timothy Lake trout stocking started in May 2026 without naming exact delivery dates, batch numbers, or fish counts.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-dec-report-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no December Timothy Lake stocking delivery and notes minimal winter trout releases across the Willamette Zone.",
+        "kind": "agency"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Oregon Health Authority cyanobacteria advisories layer (OBJECTID 94) records the Timothy Lake precaution issued July 14, 2026 as lifted on July 21, 2026, with no active bloom advisory on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no named fish-consumption advisory for Timothy Lake trout or kokanee on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-oak-fork-park-20261229",
+        "title": "Esri World Imagery centered on Oak Fork Campground single-vehicle passenger parking row",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.772100,45.113720,-121.770700,45.114720&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-08-29",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-08-29, inspected 2026-12-29) shows a striped row of standard single-vehicle angled passenger-car stalls along the east side of the paved Oak Fork entry road south of the separate boat-trailer pull-through bay.",
+        "kind": "aerial imagery"
+      },
+      {
+        "id": "esri-oak-fork-fish-20261229",
+        "title": "Esri World Imagery centered on Oak Fork Campground sand and gravel beach",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.772180,45.115470,-121.770780,45.116470&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-08-29",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-08-29, inspected 2026-12-29) shows open sunlit dry sand and gravel shoreline east of the west-tip boat ramp and floating dock, clear of launch traffic.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": {
+      "lat": 45.11422,
+      "lng": -121.7714,
+      "label": "Oak Fork Campground single-vehicle passenger parking row",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Striped row of standard single-vehicle angled passenger-car stalls along the east side of the paved entry road, south of the separate nine-stall boat-trailer pull-through bay near the ramp. Portland General Electric requires a 10-dollar daily vehicle permit or accepted federal forest pass during the open season.",
+      "sourceIds": [
+        "esri-oak-fork-park-20261229",
+        "usfs-oak-fork-20261229",
+        "pge-timothy-20261229",
+        "pge-rules-20261229"
+      ]
+    },
+    "fishing": {
+      "lat": 45.11597,
+      "lng": -121.77148,
+      "label": "Oak Fork open sand and gravel beach east of ramp",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Broad sunlit dry sand and gravel beach well east of the west-tip boat launch and dock, keeping boat launching lanes clear.",
+      "sourceIds": [
+        "esri-oak-fork-fish-20261229",
+        "usfs-oak-fork-20261229",
+        "odfw-easy-timothy-20261229"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Esri World Imagery centered on Oak Fork Campground day-use parking lot and open sand-and-gravel beach.",
+      "notes": "August 29, 2025 imagery confirms both the single-vehicle passenger-car parking row along the entry road (clear of the north boat-trailer pull-through bay) and the broad sunlit shoreline beach east of the boat ramp.",
+      "sourceIds": [
+        "esri-oak-fork-park-20261229",
+        "esri-oak-fork-fish-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": [
+        3,
+        4
+      ],
+      "description": "Walk roughly 650 feet north from the single-vehicle passenger-car stalls along the paved entry road and level clearing to the open sand-and-gravel beach."
+    },
+    "accessNotes": "Operated by Portland General Electric on U.S. Forest Service land. Typical season runs Friday before Memorial Day through the second weekend in September. Day-use parking costs 10 dollars per vehicle (or accepted Northwest Forest Pass or Interagency Pass). Closed for winter.",
+    "retentionNotes": "Timothy Lake is open all year under Oregon Department of Fish and Wildlife lake regulations. Five trout per day under the general lake limit, with no minimum length on hatchery trout and no size or number limit on brook trout. Kokanee have a separate 25-fish daily limit with no minimum length. Oregon Department of Fish and Wildlife advises releasing wild cutthroat trout. Check current rules before fishing.",
+    "seasonNotes": "Closed for winter per Oregon State Marine Board OBJECTID 1112, Portland General Electric, and U.S. Forest Service. Best shore prospects occur late May through early summer.",
+    "crowdNotes": "One of Timothy Lake's busiest summer beaches and boater lots on sunny weekends.",
+    "currentStatus": {
+      "label": "Inactive (closed for winter)",
+      "summary": "Parking and beach pins are verified on August 29, 2025 imagery, and Oak Fork Campground and boat launch are closed for the winter season.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Verify spring 2027 opening date and exact day-use gate hours when snow clears."
+    ],
+    "researchLog": [
+      "2026-12-29: Added from U.S. Forest Service Enterprise Data Warehouse record 53438, Portland General Electric Timothy Lake page, and Oregon State Marine Board OBJECTID 1112, copying all 22 stocking events from timothy-lake-cove-day-use-bank for exact lake parity. Verified both pins on August 29, 2025 centered Esri World Imagery (Vantor Vivid)."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-12-29",
+      "summary": "U.S. Forest Service description, Portland General Electric rules, Oregon State Marine Board OBJECTID 1112, and August 29, 2025 centered Esri World Imagery verify both the paved day-use parking lot and the broad sandy beach clear of the ramp. Inactive solely due to winter seasonal closure.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
+      "sourceIds": [
+        "usfs-oak-fork-20261229",
+        "pge-timothy-20261229",
+        "pge-rules-20261229",
+        "pge-map-20261229",
+        "osmb-timothy-site-20261229",
+        "odfw-willamette-20261229",
+        "odfw-updates-20261229",
+        "esri-oak-fork-park-20261229",
+        "esri-oak-fork-fish-20261229"
+      ],
+      "findings": [
+        "August 29, 2025 Esri World Imagery confirms the single-vehicle passenger-car stall row along the paved entry road (keeping the north boat-trailer pull-through bay clear) and the broad open sand-and-gravel beach east of the west-tip dock and ramp.",
+        "Oregon State Marine Board OBJECTID 1112, Portland General Electric, and U.S. Forest Service confirm the site is closed for winter."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Oak Fork Campground and day-use boat launch at Timothy Lake are closed for the winter season per Oregon State Marine Board, Portland General Electric, and U.S. Forest Service.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-01",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/oak-fork-campground-timothy-lake",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "https://assets.ctfassets.net/416ywc1laqmd/32D1DIg0CbyV9JbOH1bZ8a/13a57961644b2574a2ac1502d8fa330e/Park_Rates_2026_-_v1.pdf#page=2",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-oak-fork-fish-20261229",
+        "usfs-oak-fork-20261229"
+      ],
+      "limitations": [
+        "Assessed from August 29, 2025 aerial imagery and agency descriptions; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "Broad open sandy beach gives anglers substantial casting spacing east of the boat ramp, though summer swimmers and campers share the view."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "sourceUpdatedAt": "2026-07-21",
+      "summary": "Oregon Health Authority lifted the Timothy Lake cyanobacteria precaution on July 21, 2026. No later bloom posting or named Timothy Lake trout or kokanee consumption advisory appeared in the listings checked on December 29, 2026.",
+      "limitation": "It is not known whether this shoreline was tested recently.",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Timothy Lake",
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "summary": "Oregon Department of Fish and Wildlife reported that regular Timothy Lake trout stocking began in May 2026. The agency lists four May 2026 Clackamas planning weeks and a separate May 18 to 22 trophy row with no office named. The 2027 schedule begins May 3 to 7 with a plan for 2,100 legal-size and 1,670 trophy trout.",
+      "limitation": "Oregon Department of Fish and Wildlife gives no delivery date, batch, or count in its June 11, 2026 report. The dated quantities are plans, and weeks with two rows may overlap. The December Willamette Zone report identifies no new Timothy Lake delivery.",
+      "sourceIds": [
+        "odfw-timothy-stocking-20261229",
+        "odfw-dec-report-20261229",
+        "odfw-easy-timothy-20261229",
+        "odfw-timothy-june-report-20261229"
+      ],
+      "events": [
+        {
+          "date": "2026-05-01",
+          "through": "2026-05-31",
+          "datePrecision": "month",
+          "status": "confirmed",
+          "species": "trout",
+          "quantity": null,
+          "size": null,
+          "sourceIds": [
+            "odfw-timothy-june-report-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife reported on June 11 that regular trout stocking began in May. The first delivery day, fish size, and count were not reported."
+        },
+        {
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1950,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1400,
+          "size": "trophy, separate schedule row",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife leaves the office blank. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1000,
+          "size": "trophy, separate schedule row",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife leaves the office blank. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2027-05-03",
+          "through": "2027-05-07",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 3770,
+          "size": "2,100 legal-size and 1,670 trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2027-05-10",
+          "through": "2027-05-14",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1120,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife gives no office for this row. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-24",
+          "through": "2027-05-28",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 800,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife gives no office for this row. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        2,
+        2,
+        2,
+        3,
+        7,
+        7,
+        5,
+        5,
+        5,
+        4,
+        3,
+        2
+      ],
+      "rationale": "The Oak Fork southeast beach reaches stocked rainbow trout and kokanee best from late May through early summer after seasonal reopening. Winter road closures, cold water, and snow limit cold-season fishing.",
+      "sourceIds": [
+        "odfw-easy-timothy-20261229",
+        "odfw-timothy-stocking-20261229",
+        "odfw-dec-report-20261229",
+        "osmb-timothy-site-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "timothy-lake-stone-creek-bank",
+    "name": "Timothy Lake · Stone Creek Campground shore",
+    "generalAreaName": "Timothy Lake",
+    "state": "OR",
+    "region": "Government Camp · Clackamas County",
+    "waterType": "lake",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 45.10902,
+    "lng": -121.78405,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "Portland General Electric and U.S. Forest Service campground on the south shore of Timothy Lake featuring a large paved striped lakeshore day-use parking lot, an east turnaround loop, a small non-motorized launch dock, and an open sunlit sandy shoreline west of the dock. Seasonally closed for winter.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": 6,
+      "bankQuality": 8,
+      "accessEase": 8,
+      "waterManageability": 8,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 8
+    },
+    "scoreReasons": {
+      "seclusion": "Large campground and popular kayak day-use parking area draw steady summer visitors.",
+      "bankQuantity": "Open sandy wedge north of the turnaround loop and adjacent shoreline segments provide modest bank room.",
+      "bankQuality": "Open dry sandy shoreline sits directly off the turnaround loop clear of overhead trees and roughly 100 feet west of the small non-motorized dock.",
+      "accessEase": "Large paved striped lakeshore day-use parking lot connects directly via level ground to the shoreline; closed for winter.",
+      "waterManageability": "Calm sheltered south-shore bay limited to non-motorized launch traffic at the small dock.",
+      "scenery": "Open sunlit lakeshore framed by conifers looking north across Timothy Lake.",
+      "seasonalProspects": "Stocked spring rainbow trout and kokanee peak late May through early summer; winter closures suspend vehicle access.",
+      "evidence": "U.S. Forest Service campground page, Portland General Electric pages and rules, Oregon State Marine Board OBJECTID 1660, Oregon Department of Fish and Wildlife rules and stocking schedule, Oregon Health Authority lifted precaution, and August 29, 2025 centered Esri World Imagery verify both pins."
+    },
+    "sources": [
+      {
+        "id": "usfs-stone-creek-20261229",
+        "title": "U.S. Forest Service: Stone Creek Campground (Timothy Lake)",
+        "url": "https://www.fs.usda.gov/r06/mthood/recreation/stone-creek-campground-timothy-lake",
+        "checkedAt": "2026-12-29",
+        "supports": "U.S. Forest Service page lists a lakeshore day-use parking area, small non-motorized boat launch, fishing, 21 tent sites, 22 non-electric vehicle sites, barrier-free amenities, and winter Site Closed status (Portland General Electric 2026 rate sheet lists 41 sites total).",
+        "kind": "manager"
+      },
+      {
+        "id": "pge-timothy-20261229",
+        "title": "Portland General Electric: Timothy Lake parks and campgrounds",
+        "url": "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms Portland General Electric operates Timothy Lake recreation sites with U.S. Forest Service, seasonal operating window from the Friday before Memorial Day through the second weekend in September, winter closures, and a 10-dollar daily vehicle parking fee or accepted federal forest pass.",
+        "kind": "manager"
+      },
+      {
+        "id": "pge-rules-20261229",
+        "title": "Portland General Electric 2026 parks and recreation rules",
+        "url": "https://assets.ctfassets.net/416ywc1laqmd/6m9r5SEDiUqGsml4MyPt08/e6d5129ccbb0b39e98543b2e9eedb19a/PGE_Parks_and_Recreation_Rules_-_2026_-_FOR_PDF.pdf",
+        "checkedAt": "2026-12-29",
+        "supports": "Sets day-use parking permit requirements and shoreline recreation conduct across Portland General Electric parks at Timothy Lake.",
+        "kind": "manager"
+      },
+      {
+        "id": "pge-map-20261229",
+        "title": "Portland General Electric and U.S. Forest Service Timothy Lake access map",
+        "url": "https://assets.ctfassets.net/416ywc1laqmd/4CnWJIBq7L1r1AwmgMrpLz/95b66c23ceb3eedf489d20a9347130f5/11284_2024_Parks_Maps_Updates_PRB_Web_Timothy_Lake_R3.pdf",
+        "checkedAt": "2026-12-29",
+        "supports": "Shows Stone Creek Campground relative to Forest Road 57, day-use parking, boat launches, and the Timothy Lake Trail.",
+        "kind": "map"
+      },
+      {
+        "id": "osmb-timothy-site-20261229",
+        "title": "Oregon State Marine Board Boating Access Sites layer (OBJECTID 1660): Stone Creek Campground",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/query?objectIds=1660&outFields=ObjectId,name,waterway_name,county,manager,owner,oa_status,oa_note&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists Stone Creek Campground on Timothy Lake in Clackamas County as managed by Portland General Electric on U.S. Forest Service land with seasonal status Closed for winter.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-easy-timothy-20261229",
+        "title": "Oregon Department of Fish and Wildlife easy angling guide: Timothy Lake",
+        "url": "https://myodfw.com/articles/easy-angling-willamette-zone#timothy-lake",
+        "checkedAt": "2026-12-29",
+        "supports": "Documents shoreline trout and kokanee fishing at Timothy Lake alongside winter snow access limitations.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-willamette-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Sets Timothy Lake exceptions: 25 kokanee per day with no size limit, five trout per day with no minimum length on hatchery trout, and no size or number limit on brook trout.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife regulation updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active emergency closure order modifying Timothy Lake trout or kokanee rules on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "odfw-timothy-stocking-20261229",
+        "title": "Oregon Department of Fish and Wildlife Timothy Lake trout stocking schedule",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=TIMOTHY%20LK&field_zone_value=All",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists scheduled spring 2026 and spring 2027 Timothy Lake trout planting weeks through June 2027, distinguishing Clackamas-office and unassigned-office rows.",
+        "kind": "stocking schedule"
+      },
+      {
+        "id": "odfw-timothy-june-report-20261229",
+        "title": "Oregon Department of Fish and Wildlife June 11, 2026 Timothy Lake report (archived copy)",
+        "url": "https://www.oregonfishreports.com/fish_reports/239347/regular-trout-stockings.php",
+        "publishedAt": "2026-06-11",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms regular Timothy Lake trout stocking started in May 2026 without naming exact delivery dates, batch numbers, or fish counts.",
+        "kind": "agency"
+      },
+      {
+        "id": "odfw-dec-report-20261229",
+        "title": "Oregon Department of Fish and Wildlife Willamette Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no December Timothy Lake stocking delivery and notes minimal winter trout releases across the Willamette Zone.",
+        "kind": "agency"
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority cyanobacteria advisories layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Oregon Health Authority cyanobacteria advisories layer (OBJECTID 94) records the Timothy Lake precaution issued July 14, 2026 as lifted on July 21, 2026, with no active bloom advisory on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no named fish-consumption advisory for Timothy Lake trout or kokanee on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-stone-creek-park-20261229",
+        "title": "Esri World Imagery centered on Stone Creek Campground day-use parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.785450,45.108050,-121.784050,45.109050&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-08-29",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-08-29, inspected 2026-12-29) shows a large paved striped lakeshore day-use parking lot connecting directly to the east turnaround loop.",
+        "kind": "aerial imagery"
+      },
+      {
+        "id": "esri-stone-creek-fish-20261229",
+        "title": "Esri World Imagery centered on Stone Creek Campground sandy shoreline",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.784750,45.108520,-121.783350,45.109520&bboxSR=4326&imageSR=4326&size=512,512&format=png&f=image",
+        "publishedAt": "2025-08-29",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-08-29, inspected 2026-12-29) shows open sunlit dry sand directly north of the east turnaround loop and roughly 100 feet west of the small non-motorized floating dock.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": {
+      "lat": 45.10855,
+      "lng": -121.78475,
+      "label": "Stone Creek Campground lakeshore day-use lot",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Large paved striped lakeshore day-use parking lot with parked vehicles; Portland General Electric requires a 10-dollar daily vehicle permit or accepted federal forest pass during the open season.",
+      "sourceIds": [
+        "esri-stone-creek-park-20261229",
+        "usfs-stone-creek-20261229",
+        "pge-timothy-20261229",
+        "pge-rules-20261229"
+      ]
+    },
+    "fishing": {
+      "lat": 45.10902,
+      "lng": -121.78405,
+      "label": "Stone Creek open sandy bank north of turnaround loop",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Open sunlit dry sandy shoreline north of the east turnaround loop and roughly 100 feet west of the small non-motorized floating dock, keeping kayak and canoe launching clear.",
+      "sourceIds": [
+        "esri-stone-creek-fish-20261229",
+        "usfs-stone-creek-20261229",
+        "odfw-easy-timothy-20261229"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Esri World Imagery centered on Stone Creek Campground day-use parking lot and sandy lakeshore opening.",
+      "notes": "August 29, 2025 imagery confirms the paved striped day-use lot, turnaround loop, small floating dock, and open dry sand clear of asphalt and dock lanes.",
+      "sourceIds": [
+        "esri-stone-creek-park-20261229",
+        "esri-stone-creek-fish-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": [
+        2,
+        3
+      ],
+      "description": "Walk roughly 250 feet east along the paved parking lot and turnaround loop to the open sandy bank north of the loop."
+    },
+    "accessNotes": "Operated by Portland General Electric on U.S. Forest Service land. Typical season runs Friday before Memorial Day through the second weekend in September. Day-use parking costs 10 dollars per vehicle (or accepted Northwest Forest Pass or Interagency Pass). Closed for winter.",
+    "retentionNotes": "Timothy Lake is open all year under Oregon Department of Fish and Wildlife lake regulations. Five trout per day under the general lake limit, with no minimum length on hatchery trout and no size or number limit on brook trout. Kokanee have a separate 25-fish daily limit with no minimum length. Oregon Department of Fish and Wildlife advises releasing wild cutthroat trout. Check current rules before fishing.",
+    "seasonNotes": "Closed for winter per Oregon State Marine Board OBJECTID 1660, Portland General Electric, and U.S. Forest Service. Best shore prospects occur late May through early summer.",
+    "crowdNotes": "Popular summer non-motorized paddling and family campground access.",
+    "currentStatus": {
+      "label": "Inactive (closed for winter)",
+      "summary": "Parking and sandy-shore pins are verified on August 29, 2025 imagery, and Stone Creek Campground and launch are closed for the winter season.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Verify spring 2027 opening date and exact day-use gate hours when snow clears."
+    ],
+    "researchLog": [
+      "2026-12-29: Added from U.S. Forest Service Enterprise Data Warehouse record 84247, Portland General Electric Timothy Lake page, and Oregon State Marine Board OBJECTID 1660, copying all 22 stocking events from timothy-lake-cove-day-use-bank for exact lake parity. Verified both pins on August 29, 2025 centered Esri World Imagery (Vantor Vivid)."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-12-29",
+      "summary": "U.S. Forest Service description, Portland General Electric rules, Oregon State Marine Board OBJECTID 1660, and August 29, 2025 centered Esri World Imagery verify both the paved day-use parking lot and open sandy bank clear of the turnaround loop and dock. Inactive solely due to winter seasonal closure.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
+      "sourceIds": [
+        "usfs-stone-creek-20261229",
+        "pge-timothy-20261229",
+        "pge-rules-20261229",
+        "pge-map-20261229",
+        "osmb-timothy-site-20261229",
+        "odfw-willamette-20261229",
+        "odfw-updates-20261229",
+        "esri-stone-creek-park-20261229",
+        "esri-stone-creek-fish-20261229"
+      ],
+      "findings": [
+        "August 29, 2025 Esri World Imagery confirms the large paved striped day-use parking lot and open sunlit sandy shoreline north of the east turnaround loop and west of the small non-motorized dock.",
+        "Oregon State Marine Board OBJECTID 1660, Portland General Electric, and U.S. Forest Service confirm the site is closed for winter."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Stone Creek Campground and day-use non-motorized launch at Timothy Lake are closed for the winter season per Oregon State Marine Board, Portland General Electric, and U.S. Forest Service.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-01",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/stone-creek-campground-timothy-lake",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "https://assets.ctfassets.net/416ywc1laqmd/32D1DIg0CbyV9JbOH1bZ8a/13a57961644b2574a2ac1502d8fa330e/Park_Rates_2026_-_v1.pdf#page=2",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-stone-creek-fish-20261229",
+        "usfs-stone-creek-20261229"
+      ],
+      "limitations": [
+        "Assessed from August 29, 2025 aerial imagery and agency descriptions; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Open sandy bank beside the turnaround gives room for several anglers away from the non-motorized dock."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "sourceUpdatedAt": "2026-07-21",
+      "summary": "Oregon Health Authority lifted the Timothy Lake cyanobacteria precaution on July 21, 2026. No later bloom posting or named Timothy Lake trout or kokanee consumption advisory appeared in the listings checked on December 29, 2026.",
+      "limitation": "It is not known whether this shoreline was tested recently.",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria and fish consumption advisory listings.",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Timothy Lake",
+      "status": "confirmed-record",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "summary": "Oregon Department of Fish and Wildlife reported that regular Timothy Lake trout stocking began in May 2026. The agency lists four May 2026 Clackamas planning weeks and a separate May 18 to 22 trophy row with no office named. The 2027 schedule begins May 3 to 7 with a plan for 2,100 legal-size and 1,670 trophy trout.",
+      "limitation": "Oregon Department of Fish and Wildlife gives no delivery date, batch, or count in its June 11, 2026 report. The dated quantities are plans, and weeks with two rows may overlap. The December Willamette Zone report identifies no new Timothy Lake delivery.",
+      "sourceIds": [
+        "odfw-timothy-stocking-20261229",
+        "odfw-dec-report-20261229",
+        "odfw-easy-timothy-20261229",
+        "odfw-timothy-june-report-20261229"
+      ],
+      "events": [
+        {
+          "date": "2026-05-01",
+          "through": "2026-05-31",
+          "datePrecision": "month",
+          "status": "confirmed",
+          "species": "trout",
+          "quantity": null,
+          "size": null,
+          "sourceIds": [
+            "odfw-timothy-june-report-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife reported on June 11 that regular trout stocking began in May. The first delivery day, fish size, and count were not reported."
+        },
+        {
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1950,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1400,
+          "size": "trophy, separate schedule row",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife leaves the office blank. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Clackamas office row. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1000,
+          "size": "trophy, separate schedule row",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife leaves the office blank. Oregon Department of Fish and Wildlife’s schedule has two entries for this week, and they may overlap."
+        },
+        {
+          "date": "2027-05-03",
+          "through": "2027-05-07",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 3770,
+          "size": "2,100 legal-size and 1,670 trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2027-05-10",
+          "through": "2027-05-14",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 1120,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife gives no office for this row. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 1,120 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-24",
+          "through": "2027-05-28",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2650,
+          "size": "2,100 legal-size and 550 trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ]
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 2100,
+          "size": "legal-size",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 550,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife office: Clackamas. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "trout",
+          "quantity": 800,
+          "size": "trophy",
+          "sourceIds": [
+            "odfw-timothy-stocking-20261229"
+          ],
+          "notes": "Oregon Department of Fish and Wildlife gives no office for this row. Clackamas lists 2,100 legal-size and 550 trophy trout. A separate entry without an office lists 800 trophy trout. The combined quantity is unknown."
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        2,
+        2,
+        2,
+        3,
+        7,
+        7,
+        5,
+        5,
+        5,
+        4,
+        3,
+        2
+      ],
+      "rationale": "The Stone Creek south sandy bank reaches stocked rainbow trout and kokanee best from late May through early summer after seasonal reopening. Winter road closures, cold water, and snow limit cold-season fishing.",
+      "sourceIds": [
+        "odfw-easy-timothy-20261229",
+        "odfw-timothy-stocking-20261229",
+        "odfw-dec-report-20261229",
+        "osmb-timothy-site-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
   }
 ]

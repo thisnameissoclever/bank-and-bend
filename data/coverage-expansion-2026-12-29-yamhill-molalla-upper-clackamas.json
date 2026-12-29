@@ -1,0 +1,563 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceRetrievalWindow": "2026-12-29",
+  "baselineCommit": "6553e39",
+  "baselineLocations": 709,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "mill-creek-stuart-grenfell-park-bank",
+    "south-yamhill-morgan-street-park-bank",
+    "willamina-creek-garden-spot-park-bank",
+    "south-yamhill-wallace-bridge-bank",
+    "molalla-three-bears-blm-bank",
+    "molalla-cedar-grove-blm-bank",
+    "eagle-creek-hatchery-below-deadline-bank",
+    "timothy-lake-north-arm-bank",
+    "timothy-lake-oak-fork-bank",
+    "timothy-lake-stone-creek-bank"
+  ],
+  "newLocations": 10,
+  "totalLocations": 719,
+  "newActiveLocations": 0,
+  "newInactiveLocations": 10,
+  "newSupportedAccesses": 2,
+  "newUnresolvedAccesses": 8,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 255,
+    "OR": 464
+  },
+  "scope": "Yamhill, Molalla, Pudding River (including Butte Creek tributary), and Upper Clackamas / Mount Hood west-slope lakes inside the existing 43.8 to 48.0 degrees north and 125.0 to 120.0 degrees west bounds and the 150-minute non-live Open Source Routing Machine road screening limit. The Yamhill, Molalla, Pudding River, and Upper Clackamas corridor was selected over the McKenzie River, Dexter and Fall Creek Reservoirs, and outer Lane County at or north of 43.8 degrees north because Pass 1 inventory screening yielded 180 unmapped Oregon State Marine Board and U.S. Forest Service leads in this corridor versus 4 in the McKenzie and outer Lane County corridor.",
+  "routeMethod": "Non-live Open Source Routing Machine route API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking pin or candidate coordinate.",
+  "borderCheck": [
+    {
+      "name": "timothy-lake-oak-fork",
+      "lat": 45.11422,
+      "lng": -121.7714,
+      "mins": 131.8,
+      "mi": 81.6
+    },
+    {
+      "name": "timothy-lake-stone-creek",
+      "lat": 45.10855,
+      "lng": -121.78475,
+      "mins": 133.2,
+      "mi": 82.5
+    },
+    {
+      "name": "timothy-lake-north-arm",
+      "lat": 45.14211,
+      "lng": -121.77111,
+      "mins": 137.8,
+      "mi": 79.4
+    },
+    {
+      "name": "summit-lake-campground",
+      "lat": 45.03267,
+      "lng": -121.79075,
+      "mins": 153.9,
+      "mi": 85.7
+    },
+    {
+      "name": "shellrock-creek-campground",
+      "lat": 45.0843,
+      "lng": -121.92126,
+      "mins": 154.5,
+      "mi": 91.4
+    },
+    {
+      "name": "hideaway-lake-campground",
+      "lat": 45.12343,
+      "lng": -121.96728,
+      "mins": 177.6,
+      "mi": 95.2
+    }
+  ],
+  "screenedCount": 39,
+  "screenedDispositionCounts": {
+    "added": 10,
+    "existing": 1,
+    "duplicate": 1,
+    "unresolved": 4,
+    "excluded": 16,
+    "outside-range": 7
+  },
+  "screenedCandidates": [
+    {
+      "name": "pudding-river-hwy-99e",
+      "lat": 45.2389,
+      "lng": -122.7429,
+      "osrmMinutes": 47.5,
+      "osrmMiles": 32.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Pudding River Highway 99E and Highway 211 public bridge corridors"
+    },
+    {
+      "name": "estacada-lakeshore-access",
+      "lat": 45.28458,
+      "lng": -122.33594,
+      "osrmMinutes": 60,
+      "osrmMiles": 40,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Estacada Lakeshore Access"
+    },
+    {
+      "name": "snuffin-road-eagle-creek",
+      "lat": 45.31566,
+      "lng": -122.28151,
+      "osrmMinutes": 64.4,
+      "osrmMiles": 40.7,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Snuffin Road / Eagle Creek take-out"
+    },
+    {
+      "name": "metzler-park-clear-creek",
+      "lat": 45.22986,
+      "lng": -122.36781,
+      "osrmMinutes": 70.2,
+      "osrmMiles": 46.2,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Metzler Park / Clear Creek"
+    },
+    {
+      "name": "carter-bridge-paddle-launch",
+      "lat": 45.16644,
+      "lng": -122.15597,
+      "osrmMinutes": 81.9,
+      "osrmMiles": 55.8,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Carter Bridge Paddle Launch"
+    },
+    {
+      "name": "eagle-creek-hatchery-below-deadline",
+      "lat": 45.276,
+      "lng": -122.20432,
+      "osrmMinutes": 82.8,
+      "osrmMiles": 46.9,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "eagle-creek-hatchery-below-deadline-bank"
+    },
+    {
+      "name": "fish-creek-boat-slide",
+      "lat": 45.15761,
+      "lng": -122.15125,
+      "osrmMinutes": 83.7,
+      "osrmMiles": 56.5,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Fish Creek Boat Slide"
+    },
+    {
+      "name": "roaring-river-campground",
+      "lat": 45.1563,
+      "lng": -122.126,
+      "osrmMinutes": 85.4,
+      "osrmMiles": 58.3,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Roaring River Campground take-out"
+    },
+    {
+      "name": "monroe-landing-yamhill",
+      "lat": 45.15215,
+      "lng": -123.25355,
+      "osrmMinutes": 85.9,
+      "osrmMiles": 52.1,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Monroe Landing"
+    },
+    {
+      "name": "molalla-three-bears-blm",
+      "lat": 45.04553,
+      "lng": -122.48946,
+      "osrmMinutes": 86.1,
+      "osrmMiles": 52.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "molalla-three-bears-blm-bank"
+    },
+    {
+      "name": "molalla-cedar-grove-blm",
+      "lat": 45.03339,
+      "lng": -122.48552,
+      "osrmMinutes": 88.2,
+      "osrmMiles": 53.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "molalla-cedar-grove-blm-bank"
+    },
+    {
+      "name": "aquila-vista-recreation-site",
+      "lat": 45.0258,
+      "lng": -122.4785,
+      "osrmMinutes": 89.8,
+      "osrmMiles": 53.6,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Aquila Vista Recreation Site (Molalla River)"
+    },
+    {
+      "name": "deer-creek-prairie-park",
+      "lat": 45.2116,
+      "lng": -123.3142,
+      "osrmMinutes": 91.5,
+      "osrmMiles": 55.4,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Yamhill small parks: Huber, Ed Grenfell, Crabtree, Menefee, Blackwell, Deer Creek Prairie"
+    },
+    {
+      "name": "south-yamhill-morgan-street-park",
+      "lat": 45.09848,
+      "lng": -123.39605,
+      "osrmMinutes": 92.1,
+      "osrmMiles": 59.8,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "south-yamhill-morgan-street-park-bank"
+    },
+    {
+      "name": "charles-metsker-rainbow-lake",
+      "lat": 45.1585,
+      "lng": -123.3292,
+      "osrmMinutes": 93.3,
+      "osrmMiles": 55.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Charles Metsker Park and Rainbow Lake"
+    },
+    {
+      "name": "mill-creek-stuart-grenfell-park",
+      "lat": 45.07843,
+      "lng": -123.43718,
+      "osrmMinutes": 93.7,
+      "osrmMiles": 61.8,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "mill-creek-stuart-grenfell-park-bank"
+    },
+    {
+      "name": "willamina-creek-garden-spot-park",
+      "lat": 45.07783,
+      "lng": -123.48439,
+      "osrmMinutes": 98.6,
+      "osrmMiles": 64.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "willamina-creek-garden-spot-park-bank"
+    },
+    {
+      "name": "south-yamhill-wallace-bridge",
+      "lat": 45.05603,
+      "lng": -123.49342,
+      "osrmMinutes": 98.8,
+      "osrmMiles": 65.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "south-yamhill-wallace-bridge-bank"
+    },
+    {
+      "name": "ripplebrook-campground",
+      "lat": 45.0757,
+      "lng": -122.0493,
+      "osrmMinutes": 98.8,
+      "osrmMiles": 67.1,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Upper Clackamas fire-closed corridors (Ripplebrook, Sunstrip, and Forest Orders 06-06-05-27-03 and 06-06-05-26-02)"
+    },
+    {
+      "name": "willamina-west-valley-campus",
+      "lat": 45.07746,
+      "lng": -123.48388,
+      "osrmMinutes": 99.3,
+      "osrmMiles": 64.6,
+      "within150Minutes": true,
+      "disposition": "duplicate",
+      "record": "Willamina West Valley Community Campus"
+    },
+    {
+      "name": "two-rivers-picnic-area",
+      "lat": 45.03179,
+      "lng": -122.06096,
+      "osrmMinutes": 104,
+      "osrmMiles": 70.5,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Two Rivers Picnic Area"
+    },
+    {
+      "name": "frog-lake-dam-access",
+      "lat": 45.094,
+      "lng": -122.04366,
+      "osrmMinutes": 107.1,
+      "osrmMiles": 66.6,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Frog Lake Dam Access"
+    },
+    {
+      "name": "silver-falls-silver-creek-reservoir",
+      "lat": 44.88803,
+      "lng": -122.66222,
+      "osrmMinutes": 112.9,
+      "osrmMiles": 62.6,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "Silver Falls State Park (Marine Board hand launch)"
+    },
+    {
+      "name": "butte-creek-falls-rec-area",
+      "lat": 44.9154,
+      "lng": -122.5177,
+      "osrmMinutes": 120.5,
+      "osrmMiles": 62.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Butte Creek Falls upper access"
+    },
+    {
+      "name": "little-crater-lake",
+      "lat": 45.14903,
+      "lng": -121.74301,
+      "osrmMinutes": 122.9,
+      "osrmMiles": 78.2,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Little Crater Lake"
+    },
+    {
+      "name": "clackamas-lake-campground",
+      "lat": 45.09489,
+      "lng": -121.74944,
+      "osrmMinutes": 129.1,
+      "osrmMiles": 80.5,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Clackamas Lake Campground"
+    },
+    {
+      "name": "gravel-pit-molalla-river",
+      "lat": 44.98018,
+      "lng": -122.37069,
+      "osrmMinutes": 130.4,
+      "osrmMiles": 64.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Gravel Pit"
+    },
+    {
+      "name": "timothy-lake-oak-fork",
+      "lat": 45.11422,
+      "lng": -121.7714,
+      "osrmMinutes": 131.8,
+      "osrmMiles": 81.6,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "timothy-lake-oak-fork-bank"
+    },
+    {
+      "name": "timothy-lake-gone-creek",
+      "lat": 45.11325,
+      "lng": -121.77566,
+      "osrmMinutes": 132.5,
+      "osrmMiles": 81.8,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Timothy Lake · Gone Creek Campground"
+    },
+    {
+      "name": "timothy-lake-stone-creek",
+      "lat": 45.10855,
+      "lng": -121.78475,
+      "osrmMinutes": 133.2,
+      "osrmMiles": 82.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "timothy-lake-stone-creek-bank"
+    },
+    {
+      "name": "timothy-lake-hoodview",
+      "lat": 45.10817,
+      "lng": -121.79136,
+      "osrmMinutes": 133.9,
+      "osrmMiles": 82.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Timothy Lake · Hoodview Campground"
+    },
+    {
+      "name": "timothy-lake-north-arm",
+      "lat": 45.14211,
+      "lng": -121.77111,
+      "osrmMinutes": 137.8,
+      "osrmMiles": 79.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "timothy-lake-north-arm-bank"
+    },
+    {
+      "name": "summit-lake-campground",
+      "lat": 45.03267,
+      "lng": -121.79075,
+      "osrmMinutes": 153.9,
+      "osrmMiles": 85.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Summit Lake Campground"
+    },
+    {
+      "name": "shellrock-creek-campground",
+      "lat": 45.0843,
+      "lng": -121.92126,
+      "osrmMinutes": 154.5,
+      "osrmMiles": 91.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Shellrock Creek Campground (Oak Grove Fork)"
+    },
+    {
+      "name": "june-creek-bridge",
+      "lat": 45.01683,
+      "lng": -121.9192,
+      "osrmMinutes": 170.9,
+      "osrmMiles": 98.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "June Creek Bridge"
+    },
+    {
+      "name": "hideaway-lake-campground",
+      "lat": 45.12343,
+      "lng": -121.96728,
+      "osrmMinutes": 177.6,
+      "osrmMiles": 95.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Hideaway Lake Campground"
+    },
+    {
+      "name": "olallie-lake-day-use",
+      "lat": 44.8141,
+      "lng": -121.7889,
+      "osrmMinutes": 199.1,
+      "osrmMiles": 104.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Olallie Lake Day Use Area"
+    },
+    {
+      "name": "breitenbush-lake-campground",
+      "lat": 44.7678,
+      "lng": -121.7825,
+      "osrmMinutes": 226.7,
+      "osrmMiles": 109.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Breitenbush Lake Campground"
+    },
+    {
+      "name": "table-rock-confluence-molalla",
+      "lat": 44.95896,
+      "lng": -122.40605,
+      "osrmMinutes": 286.6,
+      "osrmMiles": 83,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Table Rock Confluence"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Stuart Grenfell Park (OBJECTID 773, Mill Creek, Yamhill County)",
+      "northSide": "Wide gravel-and-paved county parking lot sits immediately north of the riparian bank along Highway 18 (verified pin).",
+      "southSide": "Dense deciduous canopy screens the creekside path and bank edge on June 5, 2025 imagery; fishing pin stays unset."
+    },
+    {
+      "launch": "Morgan Street Park (OBJECTID 782, South Yamhill River, Sheridan)",
+      "northSide": "Open lawn borders riparian trees screening the South Fork Yamhill River north of the unmarked curved turnaround.",
+      "southSide": "August 17, 2026 adopted Sheridan Parks Master Plan prioritizes future parking-lot improvements; both pins stay unset."
+    },
+    {
+      "launch": "Willamina Access (OBJECTID 780) and West Valley Community Campus (OBJECTID 779, Willamina Creek)",
+      "northSide": "Garden Spot Park lawn sits north of dense deciduous creek canopy and south of the railroad grade; both pins stay unset.",
+      "southSide": "West Valley Community Campus sits directly across Willamina Creek and is recorded as a duplicate without separate public shore-fishing permission."
+    },
+    {
+      "launch": "Wallace Bridge (OBJECTID 778, South Yamhill River, Polk County)",
+      "northSide": "Paved angled-stall Oregon Department of Transportation lot sits directly west of the old bridge span (verified pin).",
+      "southSide": "Dense riparian trees conceal the slope down to dry shoreline footing; fishing pin stays unset."
+    },
+    {
+      "launch": "Fish Hatchery (OBJECTID 167, Eagle Creek, Clackamas County)",
+      "northSide": "Hatchery buildings and weekday visitor access roads sit above the creek canyon without confirmed public angler parking boundaries.",
+      "southSide": "Dense forest canopy covers Eagle Creek downstream of the 200-foot hatchery ladder outlet deadline; both pins stay unset."
+    },
+    {
+      "launch": "Timothy Lake · North Arm Campground (OBJECTID 600, Clackamas County)",
+      "northSide": "Small conifer-shaded gravel turnaround pad serves the boat ramp; day-use parking boundaries clear of launch traffic await confirmation.",
+      "southSide": "Narrow shoreline opening south of the dock sits beside the ramp; both pins stay unset pending reopening."
+    },
+    {
+      "launch": "Timothy Lake · Oak Fork Campground (OBJECTID 1112, Clackamas County)",
+      "northSide": "Broad sunlit dry sand-and-gravel beach extends east of the west-tip boat ramp and dock, well clear of launching lanes (verified fishing pin).",
+      "southSide": "Standard single-vehicle passenger-car stall row along the paved entry road south of the nine-stall boat-trailer pull-through bay (verified parking pin); closed for winter."
+    },
+    {
+      "launch": "Timothy Lake · Stone Creek Campground (OBJECTID 1660, Clackamas County)",
+      "northSide": "Open sunlit dry sandy bank north of the east turnaround loop sits roughly 100 feet west of the small non-motorized dock (verified fishing pin).",
+      "southSide": "Large paved striped lakeshore day-use parking lot feeds the turnaround loop (verified parking pin); closed for winter."
+    },
+    {
+      "launch": "Timothy Lake · Gone Creek (OBJECTID 978) and Hoodview (OBJECTID 1087) Campgrounds",
+      "northSide": "U.S. Forest Service records 53108 and 53392 confirm boat launches and shoreline access serve registered campers only.",
+      "southSide": "No separate public day-use parking or shore-fishing area is offered; both campgrounds are excluded."
+    },
+    {
+      "launch": "Estacada Lakeshore Access (OBJECTID 1671), Snuffin Road (OBJECTID 443), and Silver Falls (OBJECTID 652)",
+      "northSide": "Estacada Lakeshore remains unbuilt and nonpublic on June 2025 imagery (excluded); Silver Falls reservoir hand launch stays covered by silver-creek-silver-falls-bank.",
+      "southSide": "Snuffin Road stays a steep narrow bridge pullout without verified legal parking outside neighboring property (unresolved)."
+    }
+  ],
+  "limitations": [
+    "All 39 screened coordinates were queried directly against the non-live Open Source Routing Machine route API from Vancouver, Washington city center (45.6387, -122.6615) on December 29, 2026.",
+    "Additional secondary reference checks not given separate rows in screenedCandidates: Pudding River Highway 211 crossing measured 56.8 minutes (39.9 miles, snap 78 meters), Ed Grenfell Park measured 118.1 minutes (61.2 miles, snap 104 meters), Butte Creek River Mile 27 (OBJECTID 1406) measured 104.8 minutes (61.0 miles, snap 15 meters), and Sunstrip Campground measured 144.1 minutes (70.3 miles, snap 558 meters).",
+    "Hood River County north-slope sites (Lower Kingsley Access, Rainy Lake, and Black Lake) stay outside this Yamhill, Molalla, Pudding, and Upper Clackamas west-slope corridor pass.",
+    "June Creek Bridge (OBJECTID 166) snapped 4,784 meters to the nearest mapped road in Open Source Routing Machine routing, and Table Rock Confluence (OBJECTID 145) is also upstream of Turner Creek Bridge where resident trout are catch-and-release only.",
+    "Three Bears Campground and Cedar Grove Campground seasonal closures (December 2026 through April 2027, reopening May 2027) were confirmed live via Recreation.gov availability calendars for facilities 262754 and 262756.",
+    "U.S. Forest Service Mount Hood National Forest recreation pages and Portland General Electric Timothy Lake pages were verified in a hidden background browser tab because automated direct requests encountered access limits or client-side rendering."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Oregon State Marine Board Boating Access Sites layer (Boating_Access_Sites_OA, 174 regional rows swept; 97 more than 0.25 miles from existing catalog records)",
+      "U.S. Forest Service Recreation Opportunities layer (EDW_RecreationOpportunities_01, 218 Mount Hood sites swept; 124 more than 0.25 miles from existing records)",
+      "Oregon Recreation and Conservation Areas park layer and Oregon Department of Fish and Wildlife Willamette Zone and general statewide regulations, regulation updates, Easy Angling guide, and 2026-2027 trout stocking schedule",
+      "Oregon Health Authority live cyanobacteria advisories FeatureServer (64 features reviewed, confirming lifted Timothy Lake OBJECTID 94 and Yamhill River OBJECTID 147 precautions) and fish consumption advisories"
+    ],
+    "pass2OperatorAndLocalInventories": [
+      "Yamhill County Parks facility and undeveloped-property directories (Stuart Grenfell Wayside Park, Monroe Landing, Ed Grenfell Park, Deer Creek Prairie Park, and Charles Metsker Park)",
+      "City of Sheridan Parks page and Ordinance 2026-01 (August 17, 2026 Adopted Parks Master Plan, page 56) plus City of Willamina Garden Spot Park and Parks pages",
+      "Bureau of Land Management Molalla River Recreation Area pages (Three Bears, Cedar Grove, and logjam notice) and Recreation.gov availability calendars (262754, 262756, and 262759)",
+      "U.S. Fish and Wildlife Service Eagle Creek National Fish Hatchery visitor page, Portland General Electric Timothy Lake rules and access maps, and Mount Hood National Forest campground and fire-alert pages"
+    ],
+    "reconciliationSummary": "Cross-checking Pass 1 statewide agency and Geographic Information System inventories against Pass 2 county, city, federal, utility, health-advisory, and non-live Open Source Routing Machine checks reconciled 39 screened candidates (32 inside 150 minutes and 7 outside), updated 30 existing audit rows in place without dropping prior source URLs, appended 16 new audit rows, and added 10 Oregon listings (2 supported winter-closed Timothy Lake accesses and 8 unresolved accesses)."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1789,
+    "added": 619,
+    "existing": 171,
+    "excluded": 444,
+    "deferred": 148,
+    "outside-range": 259,
+    "unresolved": 110,
+    "duplicate": 38
+  }
+}
