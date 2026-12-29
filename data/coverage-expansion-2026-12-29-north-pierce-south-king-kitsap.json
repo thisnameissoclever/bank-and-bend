@@ -1,0 +1,802 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceRetrievalWindow": "2026-12-29",
+  "baselineCommit": "c03539c",
+  "baselineLocations": 707,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "waughop-lake-fort-steilacoom-bank",
+    "black-lake-guerin-park-bank"
+  ],
+  "newLocations": 2,
+  "totalLocations": 709,
+  "newActiveLocations": 1,
+  "newInactiveLocations": 1,
+  "newSupportedAccesses": 1,
+  "newUnresolvedAccesses": 1,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 255,
+    "OR": 454
+  },
+  "scope": "North Pierce, South King, Green and Puyallup River corridors, Kitsap Peninsula, and the northern Pierce, Thurston, and Mason county 150-minute non-live Open Source Routing Machine frontier inside existing 43.8 to 48.0 degrees north and 125.0 to 120.0 degrees west bounds.",
+  "routeMethod": "Non-live Open Source Routing Machine route API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking pin or candidate entrance coordinate.",
+  "borderCheck": [
+    {
+      "name": "black-lake-columbus-park",
+      "lat": 46.995492,
+      "lng": -122.98203,
+      "mins": 123.8,
+      "mi": 105.5
+    },
+    {
+      "name": "black-lake-guerin-park",
+      "lat": 46.989868,
+      "lng": -122.988703,
+      "mins": 124.3,
+      "mi": 106
+    },
+    {
+      "name": "waughop-lake-87th-entrance-bays",
+      "lat": 47.176758,
+      "lng": -122.555578,
+      "mins": 149.2,
+      "mi": 127.1
+    },
+    {
+      "name": "tule-lake-road-parkland-prairie",
+      "lat": 47.1408,
+      "lng": -122.447,
+      "mins": 149.4,
+      "mi": 128.7
+    },
+    {
+      "name": "puyallup-river-exit-135",
+      "lat": 47.2414,
+      "lng": -122.4114,
+      "mins": 152.6,
+      "mi": 133.5
+    },
+    {
+      "name": "chambers-creek-kobayashi-park",
+      "lat": 47.1965,
+      "lng": -122.548,
+      "mins": 153.7,
+      "mi": 127.3
+    },
+    {
+      "name": "lake-killarney-king-wdfw",
+      "lat": 47.2858,
+      "lng": -122.2916,
+      "mins": 163.8,
+      "mi": 141.5
+    },
+    {
+      "name": "horseshoe-lake-kitsap-wdfw",
+      "lat": 47.405,
+      "lng": -122.6625,
+      "mins": 175.5,
+      "mi": 148.7
+    }
+  ],
+  "screenedCount": 66,
+  "screenedDispositionCounts": {
+    "added": 2,
+    "existing": 2,
+    "duplicate": 1,
+    "excluded": 11,
+    "outside-range": 50
+  },
+  "screenedCandidates": [
+    {
+      "name": "black-lake-guerin-park",
+      "lat": 46.989868,
+      "lng": -122.988703,
+      "osrmMinutes": 124.3,
+      "osrmMiles": 106,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "black-lake-guerin-park-bank"
+    },
+    {
+      "name": "waughop-lake-87th-entrance-bays",
+      "lat": 47.176758,
+      "lng": -122.555578,
+      "osrmMinutes": 149.2,
+      "osrmMiles": 127.1,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "waughop-lake-fort-steilacoom-bank"
+    },
+    {
+      "name": "black-lake-columbus-park",
+      "lat": 46.995492,
+      "lng": -122.98203,
+      "osrmMinutes": 123.8,
+      "osrmMiles": 105.5,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "Black Lake · Columbus Park paid waterfront"
+    },
+    {
+      "name": "columbus-park-pond",
+      "lat": 46.9956,
+      "lng": -122.9826,
+      "osrmMinutes": 123.8,
+      "osrmMiles": 105.5,
+      "within150Minutes": true,
+      "disposition": "duplicate",
+      "record": "Columbus Park Pond (Bob's Kids Fishing Day youth pond)"
+    },
+    {
+      "name": "wapato-lake-south-west-shore",
+      "lat": 47.19279,
+      "lng": -122.45712,
+      "osrmMinutes": 146.4,
+      "osrmMiles": 128.3,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "Wapato Lake south and west shoreline (ShoreFishingSites Object ID 702)"
+    },
+    {
+      "name": "scott-lake-thurston",
+      "lat": 46.9235,
+      "lng": -122.931,
+      "osrmMinutes": 110.9,
+      "osrmMiles": 96.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Scott Lake (Thurston County)"
+    },
+    {
+      "name": "hewitt-lake-olympia",
+      "lat": 47.0124,
+      "lng": -122.8632,
+      "osrmMinutes": 120.1,
+      "osrmMiles": 104.6,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Hewitt Lake (Olympia)"
+    },
+    {
+      "name": "grass-lake-nature-park",
+      "lat": 47.052,
+      "lng": -122.9502,
+      "osrmMinutes": 121.4,
+      "osrmMiles": 106.4,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Grass Lake Nature Park (Olympia)"
+    },
+    {
+      "name": "burfoot-frye-cove-parks",
+      "lat": 47.1103,
+      "lng": -122.941,
+      "osrmMinutes": 128.3,
+      "osrmMiles": 110.1,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Burfoot Park and Frye Cove Park (Thurston County)"
+    },
+    {
+      "name": "mcallister-creek-steilacoom-rd",
+      "lat": 47.0589,
+      "lng": -122.7254,
+      "osrmMinutes": 131.9,
+      "osrmMiles": 114.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "McAllister Creek at Steilacoom Road bridge (Thurston County)"
+    },
+    {
+      "name": "sequalitchew-creek-old-fort-lake",
+      "lat": 47.0998,
+      "lng": -122.6378,
+      "osrmMinutes": 134.8,
+      "osrmMiles": 117.9,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Sequalitchew Creek Trail and Old Fort Lake (DuPont)"
+    },
+    {
+      "name": "nisqually-tank-crossing-jblm",
+      "lat": 46.9425,
+      "lng": -122.593,
+      "osrmMinutes": 135.7,
+      "osrmMiles": 110.1,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Nisqually River Military Tank Crossing Bridge (Joint Base Lewis-McChord)"
+    },
+    {
+      "name": "seeley-lake-park-lakewood",
+      "lat": 47.1525,
+      "lng": -122.5176,
+      "osrmMinutes": 143,
+      "osrmMiles": 124.5,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Seeley Lake Park (Lakewood)"
+    },
+    {
+      "name": "lakewood-street-ends-hill-top-lane",
+      "lat": 47.152,
+      "lng": -122.5315,
+      "osrmMinutes": 144.2,
+      "osrmMiles": 125,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Lakewood undeveloped lakefront street ends (Gravelly, Steilacoom, American, and Louise)"
+    },
+    {
+      "name": "clover-creek-lakewood",
+      "lat": 47.1636,
+      "lng": -122.5222,
+      "osrmMinutes": 144.8,
+      "osrmMiles": 125.2,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Clover Creek (mouth to Steilacoom Lake, Pierce County)"
+    },
+    {
+      "name": "tule-lake-road-parkland-prairie",
+      "lat": 47.1408,
+      "lng": -122.447,
+      "osrmMinutes": 149.4,
+      "osrmMiles": 128.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Tule Lake Road and Parkland Prairie wetlands (Parkland)"
+    },
+    {
+      "name": "puyallup-river-exit-135",
+      "lat": 47.2414,
+      "lng": -122.4114,
+      "osrmMinutes": 152.6,
+      "osrmMiles": 133.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Puyallup River at Puyallup Avenue / Exit 135 (Tacoma)"
+    },
+    {
+      "name": "bass-lake-thurston",
+      "lat": 46.817,
+      "lng": -122.47,
+      "osrmMinutes": 153.2,
+      "osrmMiles": 118.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Bass Lake (Thurston County)"
+    },
+    {
+      "name": "elbow-lake-thurston",
+      "lat": 46.8355,
+      "lng": -122.4565,
+      "osrmMinutes": 153.3,
+      "osrmMiles": 117.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Elbow Lake (Thurston County)"
+    },
+    {
+      "name": "chambers-creek-kobayashi-park",
+      "lat": 47.1965,
+      "lng": -122.548,
+      "osrmMinutes": 153.7,
+      "osrmMiles": 127.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Chambers Creek and Kobayashi Park (University Place)"
+    },
+    {
+      "name": "chambers-bay-regional-park",
+      "lat": 47.2038,
+      "lng": -122.5735,
+      "osrmMinutes": 154.3,
+      "osrmMiles": 127.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Chambers Bay Regional Park (University Place)"
+    },
+    {
+      "name": "snake-lake-tacoma",
+      "lat": 47.2374,
+      "lng": -122.4956,
+      "osrmMinutes": 155.9,
+      "osrmMiles": 133.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Snake Lake / Tacoma Nature Center (Tacoma)"
+    },
+    {
+      "name": "swan-creek-park-tacoma",
+      "lat": 47.2096,
+      "lng": -122.3935,
+      "osrmMinutes": 156.4,
+      "osrmMiles": 132.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Swan Creek Park (Tacoma)"
+    },
+    {
+      "name": "rapjohn-lake-wdfw",
+      "lat": 46.90555,
+      "lng": -122.34554,
+      "osrmMinutes": 157.7,
+      "osrmMiles": 124.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Rapjohn Lake Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "puyallup-river-e-11th-gog-le-hi-te",
+      "lat": 47.2498,
+      "lng": -122.4048,
+      "osrmMinutes": 158.4,
+      "osrmMiles": 135.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Puyallup River at East 11th Street / Gog-le-hi-te (Tacoma)"
+    },
+    {
+      "name": "silver-lake-resort-pierce",
+      "lat": 46.88399,
+      "lng": -122.36122,
+      "osrmMinutes": 158.6,
+      "osrmMiles": 124.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Silver Lake Resort (Pierce County)"
+    },
+    {
+      "name": "puyallup-riverwalk-trail",
+      "lat": 47.2007,
+      "lng": -122.2935,
+      "osrmMinutes": 159.3,
+      "osrmMiles": 137.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Puyallup Riverwalk Trail (Puyallup)"
+    },
+    {
+      "name": "deschutes-falls-park-thurston",
+      "lat": 46.826,
+      "lng": -122.4555,
+      "osrmMinutes": 160.1,
+      "osrmMiles": 119.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Deschutes Falls Park (Thurston County)"
+    },
+    {
+      "name": "clear-lake-pierce-wdfw",
+      "lat": 46.93187,
+      "lng": -122.28075,
+      "osrmMinutes": 160.9,
+      "osrmMiles": 125.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Clear Lake Pierce Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "nahwatzel-lake-mason-wdfw",
+      "lat": 47.24048,
+      "lng": -123.32659,
+      "osrmMinutes": 161.9,
+      "osrmMiles": 133.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Nahwatzel Lake Washington Department of Fish and Wildlife Access (Mason County)"
+    },
+    {
+      "name": "tanwax-lake-pierce-wdfw",
+      "lat": 46.94327,
+      "lng": -122.27411,
+      "osrmMinutes": 162.4,
+      "osrmMiles": 125.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Tanwax Lake Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "phillips-lake-mason-wdfw",
+      "lat": 47.25715,
+      "lng": -122.95405,
+      "osrmMinutes": 163,
+      "osrmMiles": 133.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Phillips Lake Washington Department of Fish and Wildlife Access (Mason County)"
+    },
+    {
+      "name": "lake-killarney-king-wdfw",
+      "lat": 47.2858,
+      "lng": -122.2916,
+      "osrmMinutes": 163.8,
+      "osrmMiles": 141.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lake Killarney Washington Department of Fish and Wildlife Access (Federal Way)"
+    },
+    {
+      "name": "ohop-lake-pierce-wdfw",
+      "lat": 46.88531,
+      "lng": -122.27942,
+      "osrmMinutes": 164.7,
+      "osrmMiles": 128.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Ohop Lake Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "puyallup-river-weiss-wdfw",
+      "lat": 47.15096,
+      "lng": -122.22128,
+      "osrmMinutes": 165,
+      "osrmMiles": 139.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Puyallup River Weiss Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "puyallup-river-sumner-sportsmens-wdfw",
+      "lat": 47.16986,
+      "lng": -122.21793,
+      "osrmMinutes": 165.7,
+      "osrmMiles": 140.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Puyallup River Sumner Sportsmen's Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "trout-lake-south-king-wdfw",
+      "lat": 47.26488,
+      "lng": -122.27966,
+      "osrmMinutes": 166,
+      "osrmMiles": 141.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Trout Lake Washington Department of Fish and Wildlife Access (South King County)"
+    },
+    {
+      "name": "fivemile-lake-park-king",
+      "lat": 47.27359,
+      "lng": -122.28418,
+      "osrmMinutes": 166.2,
+      "osrmMiles": 141.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Fivemile Lake Park (South King County)"
+    },
+    {
+      "name": "lake-geneva-king-wdfw",
+      "lat": 47.2912,
+      "lng": -122.2812,
+      "osrmMinutes": 166.8,
+      "osrmMiles": 142.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lake Geneva Washington Department of Fish and Wildlife Access (South King County)"
+    },
+    {
+      "name": "steel-lake-park-federal-way",
+      "lat": 47.3268,
+      "lng": -122.3037,
+      "osrmMinutes": 166.9,
+      "osrmMiles": 143.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Steel Lake Park (Federal Way)"
+    },
+    {
+      "name": "lake-kapowsin-pierce-wdfw",
+      "lat": 46.98505,
+      "lng": -122.21838,
+      "osrmMinutes": 168.6,
+      "osrmMiles": 131.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lake Kapowsin Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "bonney-lake-pierce-wdfw",
+      "lat": 47.19007,
+      "lng": -122.18701,
+      "osrmMinutes": 169.9,
+      "osrmMiles": 144.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Bonney Lake Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "lake-tapps-allan-yorke-park",
+      "lat": 47.18927,
+      "lng": -122.16678,
+      "osrmMinutes": 170.9,
+      "osrmMiles": 145,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lake Tapps Allan Yorke Park (Bonney Lake)"
+    },
+    {
+      "name": "green-river-fenster-nature-park",
+      "lat": 47.3095,
+      "lng": -122.2015,
+      "osrmMinutes": 171,
+      "osrmMiles": 146.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Green River Fenster Nature Park (Auburn)"
+    },
+    {
+      "name": "green-river-isaac-evans-park",
+      "lat": 47.3022,
+      "lng": -122.2102,
+      "osrmMinutes": 171.4,
+      "osrmMiles": 146.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Green River Isaac Evans Park (Auburn)"
+    },
+    {
+      "name": "mason-lake-mason",
+      "lat": 47.335,
+      "lng": -122.948,
+      "osrmMinutes": 171.5,
+      "osrmMiles": 138.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Mason Lake (Mason County)"
+    },
+    {
+      "name": "benson-lake-mason-wdfw",
+      "lat": 47.3396,
+      "lng": -122.9056,
+      "osrmMinutes": 172.3,
+      "osrmMiles": 136.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Benson Lake Washington Department of Fish and Wildlife Access (Mason County)"
+    },
+    {
+      "name": "cady-lake-mason-wdfw",
+      "lat": 47.3672,
+      "lng": -122.999,
+      "osrmMinutes": 173.4,
+      "osrmMiles": 141.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Cady Lake Washington Department of Fish and Wildlife Access (Mason County)"
+    },
+    {
+      "name": "lake-whitman-pierce-wdfw",
+      "lat": 46.96043,
+      "lng": -122.25814,
+      "osrmMinutes": 174.5,
+      "osrmMiles": 132,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lake Whitman Washington Department of Fish and Wildlife Access"
+    },
+    {
+      "name": "horseshoe-lake-kitsap-wdfw",
+      "lat": 47.405,
+      "lng": -122.6625,
+      "osrmMinutes": 175.5,
+      "osrmMiles": 148.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Horseshoe Lake Washington Department of Fish and Wildlife Access (Kitsap County)"
+    },
+    {
+      "name": "north-lake-tapps-county-park",
+      "lat": 47.24066,
+      "lng": -122.16983,
+      "osrmMinutes": 176.9,
+      "osrmMiles": 147.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "North Lake Tapps County Park"
+    },
+    {
+      "name": "florence-lake-anderson-island",
+      "lat": 47.16742,
+      "lng": -122.68937,
+      "osrmMinutes": 178.1,
+      "osrmMiles": 128.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Florence Lake / Lowell Johnson County Park (Anderson Island)"
+    },
+    {
+      "name": "long-lake-kitsap-wdfw",
+      "lat": 47.4795,
+      "lng": -122.596,
+      "osrmMinutes": 184.8,
+      "osrmMiles": 155.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Long Lake Washington Department of Fish and Wildlife Access (Port Orchard, Kitsap County)"
+    },
+    {
+      "name": "carney-lake-pierce-kitsap-wdfw",
+      "lat": 47.452,
+      "lng": -122.742,
+      "osrmMinutes": 187.6,
+      "osrmMiles": 156.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Carney Lake Washington Department of Fish and Wildlife Access (Pierce and Kitsap counties)"
+    },
+    {
+      "name": "wye-lake-kitsap-wdfw",
+      "lat": 47.422,
+      "lng": -122.765,
+      "osrmMinutes": 188.6,
+      "osrmMiles": 157.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Wye Lake Washington Department of Fish and Wildlife Access (Kitsap County)"
+    },
+    {
+      "name": "green-river-flaming-geyser-state-park",
+      "lat": 47.2756,
+      "lng": -122.0332,
+      "osrmMinutes": 189.2,
+      "osrmMiles": 157.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Green River Flaming Geyser State Park (King County)"
+    },
+    {
+      "name": "tiger-lake-kitsap-mason-wdfw",
+      "lat": 47.515,
+      "lng": -122.8385,
+      "osrmMinutes": 192.2,
+      "osrmMiles": 152.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Tiger Lake Washington Department of Fish and Wildlife Access (Kitsap and Mason counties)"
+    },
+    {
+      "name": "kitsap-lake-park-bremerton",
+      "lat": 47.5715,
+      "lng": -122.707,
+      "osrmMinutes": 194.9,
+      "osrmMiles": 164,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Kitsap Lake Park (Bremerton)"
+    },
+    {
+      "name": "bay-lake-key-peninsula-wdfw",
+      "lat": 47.2483,
+      "lng": -122.75913,
+      "osrmMinutes": 197.4,
+      "osrmMiles": 160.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Bay Lake Washington Department of Fish and Wildlife Access (Key Peninsula)"
+    },
+    {
+      "name": "jackson-lake-key-peninsula",
+      "lat": 47.2564,
+      "lng": -122.7905,
+      "osrmMinutes": 197.9,
+      "osrmMiles": 160.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Jackson Lake (Key Peninsula, Pierce County)"
+    },
+    {
+      "name": "longbranch-ramp-key-peninsula",
+      "lat": 47.191944,
+      "lng": -122.746389,
+      "osrmMinutes": 204.7,
+      "osrmMiles": 164.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Longbranch Ramp (Key Peninsula)"
+    },
+    {
+      "name": "wildcat-lake-county-park-kitsap",
+      "lat": 47.595,
+      "lng": -122.764,
+      "osrmMinutes": 204.8,
+      "osrmMiles": 168.5,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Wildcat Lake County Park (Kitsap County)"
+    },
+    {
+      "name": "hatchery-lake-tahuya-mason",
+      "lat": 47.3755,
+      "lng": -123.0598,
+      "osrmMinutes": 207.2,
+      "osrmMiles": 161.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Hatchery Lake Washington Department of Fish and Wildlife Access (Tahuya, Mason County)"
+    },
+    {
+      "name": "island-lake-park-silverdale-kitsap",
+      "lat": 47.678,
+      "lng": -122.659,
+      "osrmMinutes": 208.6,
+      "osrmMiles": 172.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Island Lake Park (Silverdale, Kitsap County)"
+    },
+    {
+      "name": "wood-lake-tahuya-mason",
+      "lat": 47.4418,
+      "lng": -123.0155,
+      "osrmMinutes": 208.9,
+      "osrmMiles": 158.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Wood Lake Washington Department of Fish and Wildlife Access (Tahuya, Mason County)"
+    },
+    {
+      "name": "aldrich-lake-tahuya-mason",
+      "lat": 47.432625,
+      "lng": -123.08225,
+      "osrmMinutes": 215.1,
+      "osrmMiles": 161,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Aldrich Lake (Tahuya Peninsula, Mason County)"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Columbus Park private boat launch (Black Lake, Olympia, Thurston County, Washington)",
+      "northSide": "Private lawn, terrace, and roped swimming beach north of the launch road; general day-use shore-fishing permission needs confirmation with the park office (already tracked as existing inactive unresolved listing columbus-park, kept unchanged in this pass).",
+      "southSide": "Protected salmon creek immediately south of the boat-launch road marked no wading and closed to disturbance; the launch dock itself is reserved for first-come tie-up while parking (covered by existing inactive unresolved listing columbus-park)."
+    },
+    {
+      "launch": "Remaining public freshwater launches inside 150 minutes (Pierce, Thurston, and South Mason counties)",
+      "northSide": "Existing catalog already covers American Lake (state south launch and City of Lakewood north launch), Edgewater Park on Steilacoom Lake, Black Lake state launch, Long Lake, Hicks Lake, Pattison Lake, Lake St. Clair, Ward Lake, Summit Lake, Lake Lawrence, Offutt Lake, McIntosh Lake, Island Lake, and Isabella Lake.",
+      "southSide": "Saltwater Marine Area 13 ramps (including Shelton Boat Ramp, Burfoot area / Boston Harbor, Luhr's Landing, and Steilacoom Boat Launch) remain excluded as saltwater marine facilities outside Bank & Bend freshwater scope."
+    }
+  ],
+  "limitations": [
+    "City of Lakewood municipal code URL https://lakewood.municipal.codes/LMC/8.76 (redirect target of codepublishing.com) presented an anti-bot challenge in automated requests and a real browser, so Chapter 8.76 park hours and fishing rules were verified from the official July 22, 2019 City of Lakewood council packet PDF (Ordinance 711, pages 66, 71, and 74), leaving any post-2019 posted gate clock-hour changes at Fort Steilacoom Park for an on-site check.",
+    "U.S. Fish and Wildlife Service Billy Frank Jr. Nisqually National Wildlife Refuge rules and policies page https://www.fws.gov/locations/billy-frank-jr-nisqually-national-wildlife-refuge/rules-and-policies (updated May 4, 2026) was verified directly in a real browser on December 29, 2026 and confirms fishing in the Nisqually Delta is boat-only with no walk-in or launch sites from refuge roads and trails (nearest launch Luhr's Landing), leaving the December 22 refuge exclusion in data/coverage-audit.json unchanged.",
+    "Waughop Lake's undated Washington Department of Fish and Wildlife lowland-lake profile still refers to hatchery rainbow trout, whereas live Fish Plants data shows zero deliveries after February 24, 2010 and the 2026 statewide trout stocking plan lists no allocation; Bank & Bend sets Waughop Lake stocking status to no-record and lists only naturally reproducing black crappie and yellow perch in the species list.",
+    "Waughop Lake's internal paved park lot (47.17183, -122.56066, 151.6 minutes), north ballfields lot (47.177822, -122.556304, 151.1 minutes), and Angle Lane lot (47.1753, -122.5594, 150.2 minutes) exceed 150.0 minutes under non-live Open Source Routing Machine routing, while the striped paved 87th Avenue Southwest entrance bays (47.176758, -122.555578) measure 149.2 minutes (snap distance 7 meters).",
+    "Baseline listing columbus-park (Columbus Park · Black Lake day access) stays byte-identical in data/spots.json to avoid baseline modification conflicts; fresh April 14, 2025 day-use parking confirmation and Columbus Park Pond youth-event notes are reconciled in data/coverage-audit.json without duplicating the spot record.",
+    "Spanaway Park (north lot 47.1257, -122.4445 measured 151.9 minutes; prior audit row uses 153.1 minutes at 47.11389, -122.44556) and Bradley Lake (47.1766, -122.283 measured 157.5 minutes; prior audit row uses 156.3 minutes at 47.16232, -122.28499) remain recorded in their December 28 outside-range audit entries without duplication.",
+    "Burfoot Park (47.1362, -122.9006) measured 134.5 minutes (112.2 miles) and was bundled with Frye Cove Park (47.1103, -122.941, 128.3 minutes, 110.1 miles) under the Marine Area 13 saltwater exclusion row.",
+    "All 66 screened candidates were queried directly against the non-live Open Source Routing Machine route API from Vancouver, Washington city center (45.6387, -122.6615) on December 29, 2026."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Washington Department of Fish and Wildlife water-access layer (LocatorsWM MapServer layer 10, 92 regional records screened)",
+      "Washington Department of Fish and Wildlife Major Fishing Areas layer (Major_Fishing_Area MapServer layer 0, 84 records screened)",
+      "Washington Department of Fish and Wildlife Shore Fishing Sites layer (ShoreFishingSites MapServer layer 0, 83 records screened; 39 south of 47.26 degrees north reviewed individually)",
+      "Washington Ecology Coastal Atlas public shoreline access layer (CoastalAtlas MapServer layer 40, 136 records screened)",
+      "Washington Department of Fish and Wildlife Fish Plants open data (2024 through 2026 across Pierce, Thurston, Mason, King, Kitsap, and blank counties), the 2026 statewide trout stocking plan, and Washington Administrative Code 220-312-040"
+    ],
+    "pass2OperatorAndLocalInventories": [
+      "City of Lakewood Parks directory, Municipal Code Chapter 8.76 (July 22, 2019 council packet PDF), Fort Steilacoom Park, Seeley Lake Park, Wards Lake Park, Edgewater Park, American Lake Park, Harry Todd Park, and Lakefront Street Ends report",
+      "Thurston County Parks and Trails directory (Guerin Park, Kenneydell Park, Burfoot Park, and Frye Cove Park) and Thurston County Parcels Geographic Information System layer (parcel 09860024001)",
+      "Columbus Park private operator pages (day use, day-use rules, plan your visit, park map, and Bob's Kids Fishing Day) and Billy Frank Jr. Nisqually National Wildlife Refuge rules and policies page",
+      "Tacoma-Pierce County Health Department advisories, Thurston County Water Recreation advisories, Washington State Toxic Algae database (SiteID 59 and 142), and Washington Department of Health fish consumption advisories",
+      "Non-live Open Source Routing Machine northern frontier sweep across North Pierce, Puyallup River, Lake Tapps, South King County, Green River, Kitsap Peninsula, and Tahuya Peninsula"
+    ],
+    "reconciliationSummary": "Cross-checking Pass 1 state Geographic Information System and stocking inventories against Pass 2 municipal, county, private operator, health-advisory, and non-live Open Source Routing Machine screening reconciled 66 candidates (16 inside 150 minutes and 50 outside 150 minutes), updated 5 existing audit rows in place without dropping prior source URLs, appended 64 new audit rows, and added 2 Washington listings (1 active supported and 1 inactive unresolved)."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1773,
+    "added": 609,
+    "existing": 171,
+    "excluded": 440,
+    "deferred": 152,
+    "outside-range": 263,
+    "unresolved": 107,
+    "duplicate": 31
+  }
+}

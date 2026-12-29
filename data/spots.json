@@ -284547,5 +284547,715 @@
       ],
       "reviewedAt": "2026-12-29"
     }
+  },
+  {
+    "id": "waughop-lake-fort-steilacoom-bank",
+    "name": "Waughop Lake · Fort Steilacoom Park east shore",
+    "generalAreaName": "Waughop Lake",
+    "state": "WA",
+    "region": "Lakewood · Pierce County",
+    "waterType": "lake",
+    "waterSpeed": [
+      "still"
+    ],
+    "waterSpeedBasis": "inferred",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 47.170372,
+    "lng": -122.561911,
+    "driveMinutes": null,
+    "species": [
+      "crappie",
+      "perch"
+    ],
+    "description": "30.1-acre urban lowland lake inside 340-acre City of Lakewood Fort Steilacoom Park, circled by the paved nearly one-mile Waughop Lake Trail loop with benches, two docks, and open shoreline openings. Washington Department of Fish and Wildlife documents naturally reproducing black crappie, yellow perch, largemouth bass, and brown bullhead catfish; although the undated agency profile still mentions hatchery rainbow trout, state stocking records end February 24, 2010, and the 2026 statewide trout stocking plan lists no allocation for Waughop Lake.",
+    "scores": {
+      "seclusion": 3,
+      "bankQuantity": 7,
+      "bankQuality": 7,
+      "accessEase": 7,
+      "waterManageability": 9,
+      "scenery": 6,
+      "seasonalProspects": null,
+      "evidence": 8
+    },
+    "scoreReasons": {
+      "seclusion": "Fort Steilacoom Park receives more than one million visitors per year, and runners, walkers, and dog owners share the paved loop trail beside the water.",
+      "bankQuantity": "Nearly one mile of paved loop trail circles the lake with broad open east-shore openings and two docks.",
+      "bankQuality": "Dry flat gravel and grass footing sits immediately off the paved loop trail with clear casting lanes free of overhead tree limbs.",
+      "accessEase": "Free striped public parking bays inside the 87th Avenue Southwest park entrance connect via flat park paths to the lake loop.",
+      "waterManageability": "Sheltered 30.1-acre urban lake with calm still water and no motorized boat wake.",
+      "scenery": "Open meadow and oak-dotted park grounds surround the lake inside Fort Steilacoom Park.",
+      "seasonalProspects": "Warmwater black crappie and yellow perch peak from late spring through early fall before cold winter temperatures slow catches.",
+      "evidence": "City of Lakewood park page, the July 22, 2019 council packet printing Lakewood Municipal Code Chapter 8.76, Washington Department of Fish and Wildlife lowland-lake profile and shore-fishing inventory, state stocking records and 2026 trout plan, county and toxic-algae advisory pages, and April 17, 2025 centered Esri World Imagery verify the access and rules."
+    },
+    "sources": [
+      {
+        "id": "lakewood-ftsteilacoom-20261229",
+        "title": "City of Lakewood: Fort Steilacoom Park",
+        "url": "https://cityoflakewood.us/fort-steilacoom-park/",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms 340-acre City of Lakewood park at 8714 87th Avenue Southwest, year-round bathrooms, nearly one-mile paved Waughop Lake Trail loop with benches, two docks, and leashed dogs allowed.",
+        "kind": "manager"
+      },
+      {
+        "id": "lakewood-code-20261229",
+        "title": "City of Lakewood Council Packet (July 22, 2019): Lakewood Municipal Code Chapter 8.76 (Park Code)",
+        "url": "https://cityoflakewood.us/wp-content/uploads/2019/07/2019-07-22-Council-Agenda.pdf",
+        "publishedAt": "2019-07-22",
+        "checkedAt": "2026-12-29",
+        "supports": "Pages 66, 71, and 74 print Chapter 8.76 through Ordinance 711: section 8.76.030 sets default dawn-to-dusk park hours unless otherwise posted, section 8.76.170 prohibits cleaning fish in park areas, section 8.76.190 limits parking to designated areas during open hours, and section 8.76.320 applies state game-fish rules and bars fishing only where signs prohibit it.",
+        "kind": "regulations"
+      },
+      {
+        "id": "wdfw-waughop-20261229",
+        "title": "Washington Department of Fish and Wildlife lowland-lake profile: Waughop Lake",
+        "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/waughop-lake",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms 30.10-acre surface area, year-round open season, two-pole fishing allowed, good shoreline access, hand-carry craft access, and naturally reproducing black crappie, yellow perch, largemouth bass, and brown bullhead populations.",
+        "kind": "agency"
+      },
+      {
+        "id": "wdfw-shore-waughop-20261229",
+        "title": "Washington Department of Fish and Wildlife Shore Fishing Sites layer (Object ID 713)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0/query?objectIds=713&outFields=LakeName,County,Description,Latitude,Longitude&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Records walking trail shore fishing around the entire perimeter of Waughop Lake in Pierce County at 47.17099, -122.56194.",
+        "kind": "agency"
+      },
+      {
+        "id": "wac-220-312-040-20261229",
+        "title": "Washington Administrative Code 220-312-040 (Puget Sound freshwater exceptions)",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no water-specific exception for Waughop Lake (Pierce County), so statewide Washington lowland-lake regulations apply.",
+        "kind": "regulations"
+      },
+      {
+        "id": "wac-220-310-090-20261229",
+        "title": "Washington Administrative Code 220-310-090 (Statewide freshwater game fish limits)",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-29",
+        "supports": "Sets statewide lowland-lake daily limits and minimum sizes applying to Waughop Lake, including statewide black crappie and yellow perch rules and largemouth bass slot limits.",
+        "kind": "regulations"
+      },
+      {
+        "id": "wdfw-emerg-20261229",
+        "title": "Washington Department of Fish and Wildlife emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active emergency closure order for Waughop Lake (Pierce County) on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "wdfw-plants-waughop-20261229",
+        "title": "Washington Department of Fish and Wildlife Fish Plants data: Waughop Lake (Pierce County)",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%3D%27WAUGHOP%20LK%20(PIER)%27&$order=release_start_date%20DESC&$limit=20",
+        "checkedAt": "2026-12-29",
+        "supports": "Records the most recent rainbow trout delivery on February 24, 2010 (1,000 legal fish at 3.5 fish per pound from Puyallup Hatchery), with zero deliveries from 2011 through 2026.",
+        "kind": "stocking"
+      },
+      {
+        "id": "wdfw-plan-waughop-20261229",
+        "title": "Washington Department of Fish and Wildlife 2026 statewide trout stocking plan",
+        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no 2026 catchable or jumbo trout allocation for Waughop Lake (Pierce County).",
+        "kind": "stocking plan"
+      },
+      {
+        "id": "tpchd-adv-20261229",
+        "title": "Tacoma-Pierce County Health Department current surface water advisories",
+        "url": "https://tpchd.org/advisories",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active surface-water or toxic-algae advisory for Waughop Lake on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "nwtox-waughop-20261229",
+        "title": "Washington State Toxic Algae data: Waughop Lake (Pierce County)",
+        "url": "https://www.nwtoxicalgae.org/Data.aspx?SiteID=59",
+        "checkedAt": "2026-12-29",
+        "supports": "Latest sample collected June 4, 2025 at the east-side beach access measured microcystin at 1.33 micrograms per liter (below the 8.0 micrograms per liter state recreational guideline) and anatoxin-a below detection (0.010 micrograms per liter). Earlier sample on September 6, 2018 exceeded the microcystin guideline at 31.80 micrograms per liter.",
+        "kind": "advisory"
+      },
+      {
+        "id": "doh-fish-20261229",
+        "title": "Washington Department of Health fish consumption advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-29",
+        "supports": "Statewide mercury advisory recommends at most two meals per month of largemouth bass or smallmouth bass for women who are or may become pregnant, nursing mothers, and children.",
+        "kind": "advisory"
+      },
+      {
+        "id": "lakewood-alum-20261229",
+        "title": "City of Lakewood: Waughop Lake alum treatment concludes",
+        "url": "https://cityoflakewood.us/waughop-lake-alum-treatment-concludes/",
+        "publishedAt": "2020-03-25",
+        "checkedAt": "2026-12-29",
+        "supports": "Documents March 2020 aluminum sulfate treatment applied to limit excess phosphorus in Waughop Lake.",
+        "kind": "manager"
+      },
+      {
+        "id": "esri-waughop-park-20261229",
+        "title": "Esri World Imagery centered on Fort Steilacoom Park 87th Avenue Southwest entrance bays",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.556978,47.175858,-122.554178,47.177658&bboxSR=4326&imageSR=4326&size=1024,1024&format=png&f=image",
+        "publishedAt": "2025-04-17",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid Advanced, captured 2025-04-17, inspected 2026-12-29) shows striped paved public parking bays along Waughop Lake Road Southwest immediately south of the turf baseball field.",
+        "kind": "aerial imagery"
+      },
+      {
+        "id": "esri-waughop-fish-20261229",
+        "title": "Esri World Imagery centered on Waughop Lake east shoreline",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.563311,47.169472,-122.560511,47.171272&bboxSR=4326&imageSR=4326&size=1024,1024&format=png&f=image",
+        "publishedAt": "2025-04-17",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid Advanced, captured 2025-04-17, inspected 2026-12-29) shows open dry gravel and grass east shoreline directly beside the paved Waughop Lake Trail loop clear of overhead canopy.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": {
+      "lat": 47.176758,
+      "lng": -122.555578,
+      "label": "Fort Steilacoom Park 87th Avenue Southwest entrance bays",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Striped paved public parking bays along Waughop Lake Road Southwest inside the 87th Avenue Southwest park entrance south of the turf baseball field, with free city park parking. Under Lakewood Municipal Code section 8.76.190 (printed July 22, 2019), parking is limited to designated areas during open park hours (default dawn to dusk unless otherwise posted). An internal paved park lot also sits closer to the northeast shore further west along Waughop Lake Road Southwest.",
+      "sourceIds": [
+        "esri-waughop-park-20261229",
+        "lakewood-ftsteilacoom-20261229",
+        "lakewood-code-20261229"
+      ]
+    },
+    "fishing": {
+      "lat": 47.170372,
+      "lng": -122.561911,
+      "label": "East shoreline along Waughop Lake Trail",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Open dry gravel and grass east shoreline directly beside the paved Waughop Lake Trail loop, clear of overhead tree canopy.",
+      "sourceIds": [
+        "esri-waughop-fish-20261229",
+        "wdfw-shore-waughop-20261229",
+        "wdfw-waughop-20261229"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Esri World Imagery centered on Fort Steilacoom Park 87th Avenue Southwest entrance bays and Waughop Lake east shoreline.",
+      "notes": "April 17, 2025 imagery confirms the striped paved parking bays along Waughop Lake Road Southwest and the open dry gravel and grass east shoreline beside the paved loop trail.",
+      "sourceIds": [
+        "esri-waughop-park-20261229",
+        "esri-waughop-fish-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": [
+        10,
+        12
+      ],
+      "description": "Walk about 0.55 miles southwest across flat Fort Steilacoom Park paths to the paved Waughop Lake Trail loop and open east shoreline; an internal park parking lot also lies closer to the northeast shore."
+    },
+    "accessNotes": "Enter Fort Steilacoom Park at 87th Avenue Southwest off Steilacoom Boulevard Southwest to reach the free paved parking bays south of the turf baseball field, then follow the flat park path southwest to the paved Waughop Lake Trail. Lakewood Municipal Code section 8.76.030 (printed July 22, 2019) sets default dawn-to-dusk park hours unless otherwise posted, and section 8.76.170 prohibits cleaning fish in city park areas. Year-round restrooms sit inside the park, and dogs are permitted on a leash.",
+    "retentionNotes": "Open year-round under Washington statewide lowland-lake rules. Lakewood Municipal Code section 8.76.320 applies state game-fish rules and bars fishing only where signs prohibit it; section 8.76.170 prohibits cleaning fish inside park areas. Two-pole fishing is allowed. Statewide limits apply for black crappie and yellow perch (no statewide daily limit or minimum size), largemouth bass (five per day; release bass between 12 and 17 inches; at most one over 17 inches), and brown bullhead. Check emergency rules before fishing.",
+    "seasonNotes": "Naturally reproducing black crappie, yellow perch, largemouth bass, and brown bullhead bite best from May through September, slowing during winter cold snaps.",
+    "crowdNotes": "Fort Steilacoom Park draws heavy foot traffic on sunny weekends, ballfield tournament days, and summer evenings.",
+    "currentStatus": {
+      "label": "Open",
+      "summary": "Open year-round for bank fishing inside Fort Steilacoom Park under statewide Washington lake rules; two-pole fishing is allowed, and no county toxic-algae advisory or emergency fishing closure is listed on December 29, 2026.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm any post-2019 posted park gate clock hours and current water-surface clarity during an on-site visit."
+    ],
+    "researchLog": [
+      "2026-12-29: Promoted from December 28 outside-range entry after confirming the Fort Steilacoom Park 87th Avenue Southwest entrance bays sit within the maintained travel screen and verifying both the parking pin and east-shore fishing pin on April 17, 2025 Esri World Imagery (Vantor Vivid Advanced). Live Fish Plants data records zero deliveries after February 24, 2010, and the 2026 statewide trout stocking plan lists no Waughop Lake allocation, so stocking status is set to no-record."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-12-29",
+      "summary": "City of Lakewood park ownership, Municipal Code Chapter 8.76 park rules, Washington Department of Fish and Wildlife shore-fishing records, and April 17, 2025 centered Esri World Imagery confirm the public parking bays and open east shoreline.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
+      "sourceIds": [
+        "lakewood-ftsteilacoom-20261229",
+        "lakewood-code-20261229",
+        "wdfw-waughop-20261229",
+        "wdfw-shore-waughop-20261229",
+        "wac-220-312-040-20261229",
+        "wac-220-310-090-20261229",
+        "wdfw-emerg-20261229",
+        "esri-waughop-park-20261229",
+        "esri-waughop-fish-20261229"
+      ],
+      "findings": [
+        "City of Lakewood owns and maintains 340-acre Fort Steilacoom Park with free public access and the nearly one-mile paved Waughop Lake Trail loop.",
+        "Lakewood Municipal Code Chapter 8.76 (council packet printed July 22, 2019, Ordinance 711) sets default dawn-to-dusk park hours unless otherwise posted, prohibits cleaning fish in park areas, and applies state game-fish rules wherever signs do not bar fishing.",
+        "Centered April 17, 2025 Esri World Imagery confirms striped paved entrance parking bays along Waughop Lake Road Southwest and dry open east shoreline beside the paved loop trail."
+      ]
+    },
+    "availability": {
+      "active": true,
+      "reason": "Open year-round for bank fishing inside Fort Steilacoom Park under statewide Washington lake rules; two-pole fishing is allowed, and no county toxic-algae advisory or emergency fishing closure is listed on December 29, 2026.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "sourceUrls": [
+        "https://cityoflakewood.us/fort-steilacoom-park/",
+        "https://cityoflakewood.us/wp-content/uploads/2019/07/2019-07-22-Council-Agenda.pdf",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/waughop-lake",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "https://tpchd.org/advisories"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-waughop-fish-20261229",
+        "lakewood-ftsteilacoom-20261229"
+      ],
+      "limitations": [
+        "Sightlines and shoreline spacing are assessed from April 17, 2025 aerial imagery and published park descriptions; no field visit is recorded."
+      ],
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "Nearly one mile of open public trail wraps around the lake and gives anglers wide spacing along the east bank, even though total park foot traffic stays high."
+    },
+    "waterQuality": {
+      "status": "caution",
+      "category": "combined",
+      "lastSampleDate": "2025-06-04",
+      "summary": "Tacoma-Pierce County Health Department lists no active surface-water or toxic-algae advisory for Waughop Lake on December 29, 2026. Washington Department of Health statewide mercury advice limits largemouth and smallmouth bass to two meals per month for women who are or may become pregnant, nursing mothers, and children.",
+      "limitation": "The latest state toxic-algae sample was collected June 4, 2025 at the east-side beach access (microcystin 1.33 micrograms per liter, below the 8.0 micrograms per liter state recreational guideline; anatoxin-a below detection at 0.010 micrograms per liter). Because the lake experienced a 2018 bloom and received a March 2020 alum treatment, check posted park signs on the day of visit.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Tacoma-Pierce County Health Department advisories, Washington State Toxic Algae samples, and Washington Department of Health updates.",
+      "sourceIds": [
+        "tpchd-adv-20261229",
+        "nwtox-waughop-20261229",
+        "doh-fish-20261229",
+        "lakewood-alum-20261229"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Waughop Lake (Pierce)",
+      "status": "no-record",
+      "summary": "No Washington Department of Fish and Wildlife deliveries appear from 2011 through 2026, and the 2026 statewide trout stocking plan lists no allocation for Waughop Lake. The most recent recorded delivery planted 1,000 legal rainbow trout on February 24, 2010 (3.5 fish per pound, about 0.29 pounds each). Although the undated agency lowland-lake profile still mentions hatchery rainbow trout, current fish availability relies on naturally reproducing warmwater species.",
+      "limitation": "Live Fish Plants data records zero deliveries after February 24, 2010, and no agency notice confirms permanent discontinuation.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-05",
+      "sourceIds": [
+        "wdfw-plants-waughop-20261229",
+        "wdfw-plan-waughop-20261229",
+        "wdfw-waughop-20261229"
+      ],
+      "events": [
+        {
+          "date": "2010-02-24",
+          "through": "2010-02-24",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1000,
+          "size": "3.5 fish per pound, about 0.29 pounds each; legals",
+          "fishPerPound": 3.5,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "wdfw-plants-waughop-20261229"
+          ],
+          "notes": "Puyallup Hatchery. Historical entry only; zero Washington Department of Fish and Wildlife plants are recorded after February 24, 2010."
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        2,
+        2,
+        3,
+        5,
+        7,
+        7,
+        7,
+        7,
+        6,
+        5,
+        3,
+        2
+      ],
+      "rationale": "Naturally reproducing black crappie, yellow perch, and warmwater species bite most actively from May through September and slow down during cold winter months.",
+      "sourceIds": [
+        "wdfw-waughop-20261229",
+        "wdfw-plants-waughop-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "black-lake-guerin-park-bank",
+    "name": "Black Lake · Guerin Park west shore",
+    "generalAreaName": "Black Lake",
+    "state": "WA",
+    "region": "Olympia · Thurston County",
+    "waterType": "lake",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-29",
+    "lat": 46.988101,
+    "lng": -122.9874,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "crappie",
+      "perch",
+      "smallmouth bass"
+    ],
+    "description": "Largely undeveloped 53.4-acre Thurston County day-use park at 6500 Nels Street Southwest on the west shore of Black Lake across from Kenneydell Park, with roughly 1,180 feet of mostly wetland shoreline reached by rustic wooded footpaths. Conifer canopy conceals the exact Nels Street Southwest gravel parking lot and dry lakeshore openings on April 14, 2025 aerial imagery.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "Left blank until a dry bank-fishing position is verified on site.",
+      "bankQuantity": "Left blank until usable dry openings along the 1,180-foot mostly wetland shoreline are confirmed.",
+      "bankQuality": "Left blank until bank footing and tree-root path hazards are inspected on site.",
+      "accessEase": "Left blank until the Nels Street Southwest gravel lot and trail to the lakeshore are verified on site.",
+      "waterManageability": "Left blank until a specific casting position is verified on site.",
+      "scenery": "Left blank until a specific casting position is verified on site.",
+      "seasonalProspects": "Based on four confirmed 2026 Black Lake rainbow trout releases plus resident black crappie, yellow perch, and smallmouth bass.",
+      "evidence": "Thurston County Parks page, county parcel ownership record 09860024001, Washington Department of Fish and Wildlife records, health advisory pages, and April 14, 2025 Esri World Imagery confirm ownership while canopy hides pins."
+    },
+    "sources": [
+      {
+        "id": "thurston-guerin-20261229",
+        "title": "Thurston County Parks and Trails: Guerin Park",
+        "url": "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails/guerin-park",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms 53.4-acre public county park at 6500 Nels Street Southwest, daily hours 9:00 a.m. to dusk with gates locked at dusk, approximately 1,180 feet of mostly wetland Black Lake shoreline, rustic footpaths with tree roots, main gate and gravel parking lot off Nels Street Southwest, and no park rule barring fishing.",
+        "kind": "manager"
+      },
+      {
+        "id": "thurston-parcel-guerin-20261229",
+        "title": "Thurston County Parcels Geographic Information System layer (Parcel 09860024001)",
+        "url": "https://tconline.co.thurston.wa.us/server/rest/services/Common_Layers/Parcels/MapServer/4/query?where=PARCEL_NO%3D%2709860024001%27&outFields=PARCEL_NO,OWNER_NAME,TOTAL_ACRES&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms public ownership by Thurston County Parks covering 53.42 acres along the west shore of Black Lake.",
+        "kind": "land records"
+      },
+      {
+        "id": "wdfw-black-20261229",
+        "title": "Washington Department of Fish and Wildlife lowland-lake profile: Black Lake (Thurston County)",
+        "url": "https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-thurston",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms year-round open season, rainbow trout stocking, and resident black crappie, yellow perch, and smallmouth bass populations in Black Lake (Thurston County).",
+        "kind": "agency"
+      },
+      {
+        "id": "wac-220-312-040-20261229",
+        "title": "Washington Administrative Code 220-312-040 (Puget Sound freshwater exceptions)",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "checkedAt": "2026-12-29",
+        "supports": "Subsection (22) sets the Thurston County Black Lake crappie rule: daily limit 10 with a 9-inch minimum length.",
+        "kind": "regulations"
+      },
+      {
+        "id": "wac-220-310-090-20261229",
+        "title": "Washington Administrative Code 220-310-090 (Statewide freshwater game fish limits)",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-29",
+        "supports": "Sets statewide lowland-lake limits applying at Black Lake (Thurston County) where subsection (22) makes no exception, including five trout per day with no minimum size.",
+        "kind": "regulations"
+      },
+      {
+        "id": "wdfw-emerg-20261229",
+        "title": "Washington Department of Fish and Wildlife emergency fishing rules",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists no active emergency closure order for Black Lake (Thurston County) on December 29, 2026.",
+        "kind": "regulations"
+      },
+      {
+        "id": "wdfw-plants-black-20261229",
+        "title": "Washington Department of Fish and Wildlife Fish Plants data: Black Lake (Thurston County)",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%3D%27BLACK%20LK%20(THUR)%27%20AND%20release_year%20%3E%3D%20%272026%27&$order=release_start_date%20DESC&$limit=50",
+        "checkedAt": "2026-12-29",
+        "supports": "Confirms four 2026 legal rainbow trout deliveries totaling 24,795 fish through November 23, 2026 (3,045 from Lakewood Hatchery on November 23; 100 on April 15; 14,635 from Eells Springs on March 23; and 7,015 on March 17).",
+        "kind": "stocking"
+      },
+      {
+        "id": "wdfw-plan-20261229",
+        "title": "Washington Department of Fish and Wildlife 2026 statewide trout stocking plan",
+        "url": "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+        "checkedAt": "2026-12-29",
+        "supports": "Allocates 36,000 catchable rainbow trout for March through May and 3,100 jumbo rainbow trout across April and November at Black Lake (Thurston County).",
+        "kind": "stocking plan"
+      },
+      {
+        "id": "thurston-water-20261229",
+        "title": "Thurston County Public Health water recreation advisories",
+        "url": "https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/water/water-recreation",
+        "checkedAt": "2026-12-29",
+        "supports": "Lists active advisories for Offutt Lake only (Pattison Lake lifted December 21, 2026) and reports no active algae advisory for Black Lake on December 29, 2026.",
+        "kind": "advisory"
+      },
+      {
+        "id": "nwtox-black-20261229",
+        "title": "Washington State Toxic Algae data: Black Lake (Thurston County)",
+        "url": "https://www.nwtoxicalgae.org/Data.aspx?SiteID=142",
+        "checkedAt": "2026-12-29",
+        "supports": "Latest sample collected October 12, 2026 at Kenneydell Park measured microcystin at 1.41 micrograms per liter (below the 8.0 micrograms per liter state recreational guideline) and anatoxin-a below detection (0.010 micrograms per liter). Earlier sample on October 11, 2022 was collected at Guerin Park.",
+        "kind": "advisory"
+      },
+      {
+        "id": "doh-fish-20261229",
+        "title": "Washington Department of Health fish consumption advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-29",
+        "supports": "Statewide mercury advisory recommends at most two meals per month of largemouth bass or smallmouth bass for women who are or may become pregnant, nursing mothers, and children.",
+        "kind": "advisory"
+      },
+      {
+        "id": "esri-guerin-20261229",
+        "title": "Esri World Imagery centered on Guerin Park west shore parcel",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.991900,46.985301,-122.982900,46.990901&bboxSR=4326&imageSR=4326&size=1024,1024&format=png&f=image",
+        "publishedAt": "2025-04-14",
+        "checkedAt": "2026-12-29",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid Advanced, captured 2025-04-14, inspected 2026-12-29) shows unbroken tall conifer canopy across parcel 09860024001 hiding the Nels Street Southwest gravel parking area and forested wetland lakeshore.",
+        "kind": "aerial imagery"
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Thurston County reports a main gate and gravel parking lot off Nels Street Southwest at 6500 Nels Street Southwest on county parcel 09860024001, and tall conifer canopy along Nels Street Southwest hides the exact public parking area on April 14, 2025 aerial imagery. Confirm the exact public lot location on site before assigning a parking pin.",
+      "fishing": "Thurston County describes 1,180 feet of mostly wetland Black Lake shoreline reached by rustic footpaths with tree-root hazards, and dense forest canopy obscures dry casting openings on April 14, 2025 aerial imagery. Confirm a dry legal casting position clear of wetlands before assigning a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Esri World Imagery centered on Thurston County parcel 09860024001 along the west shore of Black Lake.",
+      "notes": "April 14, 2025 imagery shows dense evergreen canopy across the park parcel and wetland shoreline fringe; exact public lot boundaries and dry casting spots require on-site inspection.",
+      "sourceIds": [
+        "esri-guerin-20261229",
+        "thurston-parcel-guerin-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Rustic forest footpaths with protruding tree roots run from the Nels Street Southwest gravel lot through 53.4 acres of woods toward the mostly wetland lakeshore; walking time to a dry casting spot requires on-site confirmation."
+    },
+    "accessNotes": "Access Guerin Park at 6500 Nels Street Southwest during county park hours (9:00 a.m. to dusk daily; gates lock at dusk). Remove vehicles before closing, stay on designated paths, and keep pets leashed.",
+    "retentionNotes": "Black Lake (Thurston County) is open year-round under Washington Administrative Code 220-312-040(22). Statewide limits apply except black crappie has a daily limit of 10 with a 9-inch minimum length; statewide trout limit is five per day with no minimum size.",
+    "seasonNotes": "Washington Department of Fish and Wildlife stocks rainbow trout in March, April, and late November, while crappie, yellow perch, and smallmouth bass sustain warm-season fishing.",
+    "crowdNotes": "Undeveloped natural county park receives lighter casual use than nearby developed boat launches and swim beaches.",
+    "currentStatus": {
+      "label": "Check on site",
+      "summary": "Free Thurston County day-use park (9:00 a.m. to dusk daily) on stocked Black Lake. Exact gravel lot location and dry casting openings along the wetland shoreline need on-site confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Locate the exact public gravel parking lot off Nels Street Southwest beneath tall conifer canopy.",
+      "Verify whether any dry legal shoreline casting opening exists along the 1,180 feet of mostly wetland frontage."
+    ],
+    "researchLog": [
+      "2026-12-29: Added inactive unresolved general-area listing during North Pierce, South King, and Kitsap frontier pass after confirming Thurston County Parks ownership (parcel 09860024001), daily hours, and absence of any fishing prohibition. April 14, 2025 Esri World Imagery (Vantor Vivid Advanced) shows unbroken conifer canopy hiding both the parking lot and shoreline openings."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Public county park ownership and hours are confirmed. Canopy obscures both the Nels Street Southwest gravel lot and potential dry shoreline openings on April 14, 2025 imagery.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "thurston-guerin-20261229",
+        "thurston-parcel-guerin-20261229",
+        "wac-220-312-040-20261229",
+        "wac-220-310-090-20261229",
+        "wdfw-emerg-20261229",
+        "esri-guerin-20261229"
+      ],
+      "findings": [
+        "Thurston County Parks owns and operates 53.4-acre Guerin Park open 9:00 a.m. to dusk daily with no rule barring fishing.",
+        "April 14, 2025 Esri World Imagery shows continuous tall conifer canopy concealing both the Nels Street Southwest gravel parking lot and potential dry shoreline openings."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Guerin Park is an undeveloped 53.4-acre Thurston County park open 9:00 a.m. to dusk daily with no rule barring fishing, though dense conifer canopy obscures the Nels Street Southwest gravel parking lot and whether dry legal casting openings exist along its 1,180 feet of mostly wetland Black Lake shoreline.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-02-15",
+      "sourceUrls": [
+        "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails/guerin-park",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-thurston",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-guerin-20261229"
+      ],
+      "limitations": [
+        "Specific fishing position and observer sightlines await on-site confirmation."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Left blank until a dry legal shoreline casting opening is verified."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "summary": "The state and Thurston County list no active algae warning for Black Lake on December 29, 2026. Washington advises eating no more than two meals of largemouth or smallmouth bass per month.",
+      "limitation": "The latest state sample was taken at Kenneydell Park on October 12, 2026 (microcystin 1.41 micrograms per liter, below the 8.0 micrograms per liter state guideline; anatoxin-a below detection). An earlier sample at Guerin Park dates to October 11, 2022; check posted signs before visiting.",
+      "nextReviewAction": "Recheck Thurston County Public Health, Washington State Toxic Algae, and Washington Department of Health advisories.",
+      "sourceIds": [
+        "thurston-water-20261229",
+        "nwtox-black-20261229",
+        "doh-fish-20261229"
+      ],
+      "lastSampleDate": "2026-10-12"
+    },
+    "stocking": {
+      "waterbody": "Black Lake (Thurston)",
+      "status": "confirmed-record",
+      "summary": "Washington Department of Fish and Wildlife confirms four 2026 Thurston County Black Lake rainbow trout deliveries totaling 24,795 fish through November 23, 2026. The latest delivered 3,045 trout averaging about two-thirds of a pound.",
+      "limitation": "Open-water releases cover all of Black Lake. Use posted county park signs and check water conditions before visiting.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-05",
+      "sourceIds": [
+        "wdfw-plants-black-20261229",
+        "wdfw-plan-20261229"
+      ],
+      "events": [
+        {
+          "date": "2026-11-23",
+          "through": "2026-11-23",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 3045,
+          "size": "1.5 fish per pound. Legals.",
+          "fishPerPound": 1.5,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "wdfw-plants-black-20261229"
+          ],
+          "notes": "Lakewood Hatchery. Released fish are not a count of fish remaining."
+        },
+        {
+          "date": "2026-04-15",
+          "through": "2026-04-15",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 100,
+          "size": "1.25 fish per pound. Legals.",
+          "fishPerPound": 1.25,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "wdfw-plants-black-20261229"
+          ],
+          "notes": "From Lakewood Hatchery."
+        },
+        {
+          "date": "2026-03-23",
+          "through": "2026-03-23",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 14635,
+          "size": "2.37 fish per pound. Legals.",
+          "fishPerPound": 2.37,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "wdfw-plants-black-20261229"
+          ],
+          "notes": "From Eells Springs Hatchery."
+        },
+        {
+          "date": "2026-03-17",
+          "through": "2026-03-17",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 7015,
+          "size": "2.5 fish per pound. Legals.",
+          "fishPerPound": 2.5,
+          "lifeStage": "Legals",
+          "sourceIds": [
+            "wdfw-plants-black-20261229"
+          ],
+          "notes": "From Eells Springs Hatchery."
+        },
+        {
+          "date": "2026-03-01",
+          "through": "2026-05-31",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 36000,
+          "size": "catchable rainbow",
+          "sourceIds": [
+            "wdfw-plan-20261229"
+          ],
+          "notes": "The annual plan allocates 36,000 catchables to March through May."
+        },
+        {
+          "date": "2026-04-01",
+          "through": "2026-04-30",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 pound",
+          "sourceIds": [
+            "wdfw-plan-20261229"
+          ],
+          "notes": "3,100 jumbos are allocated across April and November; the monthly split is unspecified."
+        },
+        {
+          "date": "2026-11-01",
+          "through": "2026-11-30",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": null,
+          "size": "jumbo rainbow, at least 1 pound",
+          "sourceIds": [
+            "wdfw-plan-20261229"
+          ],
+          "notes": "3,100 jumbos are allocated across April and November; the monthly split is unspecified."
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        4,
+        4,
+        7,
+        8,
+        7,
+        6,
+        5,
+        5,
+        5,
+        5,
+        7,
+        5
+      ],
+      "rationale": "Heavy March, April, and late-November rainbow trout stocking drives peak spring and late-fall catches, while crappie, yellow perch, and smallmouth bass sustain summer fishing.",
+      "sourceIds": [
+        "wdfw-black-20261229",
+        "wdfw-plants-black-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
   }
 ]
