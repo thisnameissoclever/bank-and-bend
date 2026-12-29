@@ -275280,5 +275280,2228 @@
         ]
       }
     ]
+  },
+  {
+    "id": "little-nestucca-county-ramp-bank",
+    "name": "Little Nestucca River · County boat launch bank",
+    "generalAreaName": "Little Nestucca Boat Launch",
+    "state": "OR",
+    "region": "Pacific City · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [
+      "slow"
+    ],
+    "lat": 45.15957,
+    "lng": -123.93458,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Open Tillamook County Parks boat launch off Meda Loop Road east of Pacific City on the lower tidal Little Nestucca River. A wide gravel lot sits south of the concrete and plank ramp, with a broad grassy and gravel shoreline extending east clear of launch traffic.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": 7,
+      "bankQuality": 7,
+      "accessEase": 8,
+      "waterManageability": 7,
+      "scenery": 7,
+      "evidence": 8,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "Open county boat-launch lot and flat meadow bank give clear sightlines to passing boaters and Meda Loop Road visitors.",
+      "bankQuantity": "Broad unobstructed shoreline runs both east and west of the launch ramp with plenty of room outside the ramp lane.",
+      "bankQuality": "Level grass and gravel footing with clean backcast space on the east bank.",
+      "accessEase": "Short flat walk from a spacious public gravel parking lot to the shoreline; day-use parking fee applies.",
+      "waterManageability": "Slow tidal lower-river reach with gentle shoreline slope, though tides and winter rain shift depth and color.",
+      "scenery": "Open coastal river valley pasture and tidal channel east of Pacific City.",
+      "seasonalProspects": "Calculated from the published winter steelhead and fall salmon fishing calendar.",
+      "evidence": "Verified against Tillamook County Parks boat-launch documentation, live Oregon Department of Fish and Wildlife rules, and centered aerial imagery for both pins."
+    },
+    "sources": [
+      {
+        "id": "ln-county-launches-20261228",
+        "title": "Tillamook County Parks: Boat Launches",
+        "url": "https://tillamookcounty.gov/1500/Boat-Launches",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Lists Little Nestucca Boat Launch off Meda Loop Road east of Pacific City as an open county motorized launch requiring a $10 single-day or $55 annual parking pass."
+      },
+      {
+        "id": "ln-county-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Little Nestucca Ramp (object ID 306) managed by Tillamook County with public parking and sanitation."
+      },
+      {
+        "id": "ln-parking-esri-20261228",
+        "title": "Esri World Imagery centered on Little Nestucca Boat Launch parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.935966,45.158658,-123.934526,45.160098&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows a wide, flat gravel parking lot south of the launch apron with open vehicle entry off Meda Loop Road."
+      },
+      {
+        "id": "ln-fishing-esri-20261228",
+        "title": "Esri World Imagery centered on Little Nestucca Boat Launch east bank",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.935300,45.158850,-123.933860,45.160290&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows flat open grass and gravel footing on the south bank east of the boat ramp lane, free of brush or overhead trees."
+      },
+      {
+        "id": "little-nestucca-county-ramp-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "little-nestucca-county-ramp-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "little-nestucca-county-ramp-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "little-nestucca-county-ramp-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "little-nestucca-county-ramp-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": {
+      "lat": 45.159378,
+      "lng": -123.935246,
+      "label": "County gravel lot south of ramp",
+      "confidence": "Centered on the open gravel parking pad visible in Esri World Imagery.",
+      "notes": "Display a $10 Tillamook County single-day parking pass or $55 annual hang tag on the dash, windshield, or rearview mirror.",
+      "sourceIds": [
+        "ln-county-launches-20261228",
+        "ln-parking-esri-20261228"
+      ]
+    },
+    "fishing": {
+      "lat": 45.15957,
+      "lng": -123.93458,
+      "label": "East grassy shoreline clear of ramp",
+      "confidence": "Centered on the unobstructed south-bank shoreline east of the ramp lane.",
+      "notes": "Stay east of the ramp lane and apron so trailered boats can launch and retrieve freely.",
+      "sourceIds": [
+        "ln-county-launches-20261228",
+        "ln-fishing-esri-20261228"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Centered 600-pixel Esri World Imagery exports (0.00072-degree half-width, World Geodetic System 1984) for both parking and east-bank pins.",
+      "notes": "Inspected December 28, 2026: open flat gravel lot south of the ramp, concrete and plank ramp lane in the center, and unobstructed flat grassy and gravel bank extending east and west of the launch lane. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "ln-parking-esri-20261228",
+        "ln-fishing-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": [
+        1,
+        2
+      ],
+      "description": "Short level walk across the gravel lot onto the flat grassy and gravel bank east of the boat ramp lane."
+    },
+    "accessNotes": "Public county boat launch off Meda Loop Road, about a quarter mile east of Highway 101. No bank-fishing prohibition appears in Tillamook County Parks boat-launch rules or ordinances. Keep the launch lane clear for boaters.",
+    "retentionNotes": "Between Highway 101 and the U.S. Forest Service bridge at Dolph: open all year for hatchery steelhead (release wild steelhead; bait allowed). Temporary 2026 rules prohibit Chinook salmon targeting and retention December 1 through December 31, 2026. Statewide salmon and steelhead endorsement applies.",
+    "seasonNotes": "Early winter hatchery steelhead offer limited December opportunity while Chinook salmon remain closed. Incoming tides and cleaner water levels generally improve fishing between January and March.",
+    "crowdNotes": "Shared with motorized and drift-boat launch traffic, especially during fall salmon seasons and winter steelhead weekends.",
+    "currentStatus": {
+      "label": "open",
+      "summary": "Tillamook County lists the launch open with a $10 single-day or $55 annual parking pass. Hatchery steelhead stay open year-round; Chinook salmon are closed through December 31, 2026.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Exact high-tide water line along the lower east bank during king tides and winter storms."
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an active Oregon North Coast expansion spot after confirming open Tillamook County management, year-round hatchery steelhead rules, and unobstructed east-bank and parking pins on Esri World Imagery."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-12-28",
+      "summary": "Open county lot, short level walk, and flat unobstructed south bank east of the boat ramp lane are supported by manager documentation and aerial imagery.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
+      "sourceIds": [
+        "ln-county-launches-20261228",
+        "ln-parking-esri-20261228",
+        "ln-fishing-esri-20261228",
+        "little-nestucca-county-ramp-ereg-nw-20261228"
+      ],
+      "findings": [
+        "Tillamook County Parks lists Little Nestucca Boat Launch as an open public facility requiring a $10 day-use or $55 annual pass.",
+        "Centered aerial images verify the open gravel parking pad and the flat grass and gravel shoreline clear of the ramp lane on the east side.",
+        "Oregon Department of Fish and Wildlife rules keep hatchery steelhead open year-round from Highway 101 to Dolph."
+      ]
+    },
+    "availability": {
+      "active": true,
+      "reason": "Tillamook County Parks lists Little Nestucca Boat Launch open with a $10 day-use or $55 annual pass, and hatchery steelhead remain legally open between Highway 101 and Dolph.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-01",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://myodfw.com/recreation-report/fishing-report/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "ln-parking-esri-20261228",
+        "ln-fishing-esri-20261228"
+      ],
+      "limitations": [
+        "Sightlines depend on boat-launch traffic and passing vehicles on Meda Loop Road."
+      ],
+      "physicalSpaceScore": 7,
+      "physicalSpaceReason": "Broad open south shoreline provides ample spacing east of the ramp apron."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "little-nestucca-county-ramp-oha-habs-20261228",
+        "little-nestucca-county-ramp-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        5,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        5,
+        6,
+        6,
+        5,
+        3
+      ],
+      "rationale": "Matches the adjacent Little Nestucca Highway 130 reach 0.64 miles upstream: limited early hatchery steelhead in December while Chinook salmon are closed, improving in winter and peaking during fall salmon and sea-run trout runs.",
+      "sourceIds": [
+        "little-nestucca-county-ramp-ereg-nw-20261228",
+        "little-nestucca-county-ramp-odfw-report-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "trask-steiner-boat-launch-bank",
+    "name": "Trask River · Steiner Boat Launch bank",
+    "generalAreaName": "Steiner Boat Launch",
+    "state": "OR",
+    "region": "Tillamook · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.430095,
+    "lng": -123.818475,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Tillamook County Parks unimproved motorized boat launch on Long Prairie Road, a quarter mile east of Highway 101 on the lower Trask River.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "evidence": 5,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet because the exact bank fishing position is not confirmed.",
+      "bankQuantity": "No basis yet.",
+      "bankQuality": "No basis yet.",
+      "accessEase": "No basis yet.",
+      "waterManageability": "No basis yet.",
+      "scenery": "No basis yet.",
+      "seasonalProspects": "No basis yet.",
+      "evidence": "Official public access and fishing regulations are verified, while the exact bank position and path still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "steiner-county-launches-20261228",
+        "title": "Tillamook County Parks: Boat Launches",
+        "url": "https://tillamookcounty.gov/1500/Boat-Launches",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Lists Steiner Boat Launch off Long Prairie Road on the Trask River as an unimproved motorized launch requiring a $10 single-day or $55 annual parking pass."
+      },
+      {
+        "id": "steiner-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Steiner Boat Launch (object ID 1273) managed by Tillamook County with parking and sanitation."
+      },
+      {
+        "id": "steiner-parking-esri-20261228",
+        "title": "Esri World Imagery centered on Steiner Boat Launch parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.818933,45.429137,-123.817493,45.430577&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows a large gravel parking lot south of the Trask River and an open gravel bar northeast separated by a narrow brush strip."
+      },
+      {
+        "id": "trask-steiner-boat-launch-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "trask-steiner-boat-launch-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "trask-steiner-boat-launch-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "trask-steiner-boat-launch-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "trask-steiner-boat-launch-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": {
+      "lat": 45.429857,
+      "lng": -123.818213,
+      "label": "County gravel lot off Long Prairie Road",
+      "confidence": "Centered on the large gravel parking lot visible in Esri World Imagery.",
+      "notes": "Display a $10 single-day or $55 annual Tillamook County parking pass.",
+      "sourceIds": [
+        "steiner-county-launches-20261228",
+        "steiner-parking-esri-20261228"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Dense brush separates the northeast edge of the gravel lot from the dry river bar, so a safe bank-casting position clear of the boat ramp lane is unconfirmed."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered 600-pixel Esri World Imagery export (0.00072-degree half-width, World Geodetic System 1984) on the gravel lot plus 800-pixel tight river overview.",
+      "notes": "Inspected December 28, 2026: gravel parking lot and northwest ramp lane are clear; shrubs and trees block sight of any trail connecting the lot to the northeast gravel bar. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "steiner-parking-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Parking lot verified; walkable non-launch path through riparian brush to the northeast gravel bar needs confirmation."
+    },
+    "accessNotes": "Tillamook County Parks boat launch requiring a $10 single-day or $55 annual parking pass.",
+    "retentionNotes": "Trask River mainstem from Highway 101 to the forks is open all year for hatchery steelhead (release wild steelhead; bait allowed). Temporary 2026 rules prohibit Chinook salmon targeting and retention December 1 through December 31, 2026.",
+    "seasonNotes": "Early winter hatchery steelhead move through in December; hatchery coho are winding down.",
+    "crowdNotes": "Heavy drift-boat and sled-boat launch pressure during salmon and steelhead peaks.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "County parking lot is verified, while a walkable shoreline path clear of the boat ramp lane still needs confirmation.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Does an established public trail cut through the brush from the northeast lot edge to the gravel bar?"
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an inactive general-area listing with verified county parking pin; bank path to the northeast gravel bar remains obscured by riparian brush."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "Public county parking is verified, while a safe walkable path through brush to a fishing bank clear of the ramp lane needs confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "steiner-county-launches-20261228",
+        "steiner-parking-esri-20261228"
+      ],
+      "findings": [
+        "Tillamook County Parks lists Steiner Boat Launch as a public launch requiring a day-use or annual pass.",
+        "Aerial imagery shows a gravel lot and a dry northeast gravel bar separated by brush with no clearly visible trail."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Public parking at Steiner Boat Launch is verified, while a safe walking path through riparian brush to a casting position clear of the boat ramp lane still needs confirmation.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-28",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "steiner-parking-esri-20261228"
+      ],
+      "limitations": [
+        "The exact bank position is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the bank fishing position is confirmed."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "trask-steiner-boat-launch-oha-habs-20261228",
+        "trask-steiner-boat-launch-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet for a monthly pattern at this unconfirmed bank position.",
+      "sourceIds": [
+        "trask-steiner-boat-launch-ereg-nw-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "nehalem-roy-creek-boat-launch-bank",
+    "name": "Nehalem River · Roy Creek Boat Launch bank",
+    "generalAreaName": "Roy Creek Boat Launch",
+    "state": "OR",
+    "region": "Nehalem · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.702535,
+    "lng": -123.838325,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Tillamook County Parks unimproved motorized boat launch on Foss Road, a quarter mile east of Miami Foley Road on the lower Nehalem River.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "evidence": 5,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet because the exact bank fishing position is not confirmed.",
+      "bankQuantity": "No basis yet.",
+      "bankQuality": "No basis yet.",
+      "accessEase": "No basis yet.",
+      "waterManageability": "No basis yet.",
+      "scenery": "No basis yet.",
+      "seasonalProspects": "No basis yet.",
+      "evidence": "Official public access and fishing regulations are verified, while the exact bank position and path still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "roy-county-launches-20261228",
+        "title": "Tillamook County Parks: Boat Launches",
+        "url": "https://tillamookcounty.gov/1500/Boat-Launches",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Lists Roy Creek Boat Launch on Foss Road as an unimproved motorized launch requiring a $10 single-day or $55 annual parking pass."
+      },
+      {
+        "id": "roy-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Roy Creek Park (object ID 1295) managed by Tillamook County with public parking and sanitation."
+      },
+      {
+        "id": "roy-parking-esri-20261228",
+        "title": "Esri World Imagery centered on Roy Creek Boat Launch parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.839132,45.702090,-123.837692,45.703530&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows a wide gravel parking lot off Foss Road with vehicles parked and alder trees between the lot and the Nehalem River."
+      },
+      {
+        "id": "nehalem-roy-creek-boat-launch-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "nehalem-roy-creek-boat-launch-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "nehalem-roy-creek-boat-launch-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "nehalem-roy-creek-boat-launch-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "nehalem-roy-creek-boat-launch-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": {
+      "lat": 45.70281,
+      "lng": -123.838412,
+      "label": "County gravel lot off Foss Road",
+      "confidence": "Centered on the large gravel parking lot visible in Esri World Imagery.",
+      "notes": "Display a $10 single-day or $55 annual Tillamook County parking pass.",
+      "sourceIds": [
+        "roy-county-launches-20261228",
+        "roy-parking-esri-20261228"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Dense alder canopy hides the entire south edge of the parking lot and any descent path to the southwest river gravel bar."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered 600-pixel Esri World Imagery export (0.00072-degree half-width, World Geodetic System 1984) on the gravel lot plus 800-pixel river overview.",
+      "notes": "Inspected December 28, 2026: gravel parking lot off Foss Road is clear with vehicles visible; alders hide the shoreline access slope down to the river bar. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "roy-parking-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "County gravel lot verified; tree-covered slope hides any walkable path to the southwest gravel bar."
+    },
+    "accessNotes": "Tillamook County Parks boat launch requiring a $10 single-day or $55 annual parking pass.",
+    "retentionNotes": "Lower Nehalem River up to Foss Road Bridge (river mile 15.1) is open all year for hatchery steelhead. Temporary 2026 rules prohibit Chinook salmon targeting and retention December 1 through December 31, 2026.",
+    "seasonNotes": "Early winter hatchery steelhead arrive in December; lower river flows and tidewater influence shift daily conditions.",
+    "crowdNotes": "Popular drift-boat and sled-boat launch on the lower Nehalem.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "County parking lot is verified, while a walkable bank route down to the gravel bar under tree cover still needs confirmation.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Where does foot access leave the gravel lot to reach the river bar clear of the boat launch lane?"
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an inactive general-area listing with verified county parking pin; canopy hides the bank approach path."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "County parking is verified, while the bank trail and usable footing below the alder belt remain unconfirmed.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "roy-county-launches-20261228",
+        "roy-parking-esri-20261228"
+      ],
+      "findings": [
+        "Tillamook County Parks lists Roy Creek Boat Launch as a public launch requiring a day-use or annual pass.",
+        "Tree cover between the parking lot and the southwest gravel bar hides the path to the shoreline."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Public parking at Roy Creek Boat Launch is verified, while a safe walking path through trees to the gravel bar clear of the boat launch lane still needs confirmation.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-28",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "roy-parking-esri-20261228"
+      ],
+      "limitations": [
+        "The exact bank position is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the bank fishing position is confirmed."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "nehalem-roy-creek-boat-launch-oha-habs-20261228",
+        "nehalem-roy-creek-boat-launch-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet for a monthly pattern at this unconfirmed bank position.",
+      "sourceIds": [
+        "nehalem-roy-creek-boat-launch-ereg-nw-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "tillamook-burton-fraser-launch-bank",
+    "name": "Tillamook River · Burton Fraser Boat Launch bank",
+    "generalAreaName": "Burton Fraser Boat Launch",
+    "state": "OR",
+    "region": "Tillamook · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.430055,
+    "lng": -123.844981,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Tillamook County Parks plank-road boat launch (also listed as Burtons Bridge Boat Launch by the Oregon State Marine Board) at Burton-Fraser Road and Tillamook River Road.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "evidence": 5,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet because the exact bank fishing position is not confirmed.",
+      "bankQuantity": "No basis yet.",
+      "bankQuality": "No basis yet.",
+      "accessEase": "No basis yet.",
+      "waterManageability": "No basis yet.",
+      "scenery": "No basis yet.",
+      "seasonalProspects": "No basis yet.",
+      "evidence": "Official public access and fishing regulations are verified, while the exact bank position and path still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "burton-county-launches-20261228",
+        "title": "Tillamook County Parks: Boat Launches",
+        "url": "https://tillamookcounty.gov/1500/Boat-Launches",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Lists Burton Fraser Boat Launch off Burton-Fraser Road at Tillamook River Road as a plank-road launch requiring a $10 single-day or $55 annual parking pass."
+      },
+      {
+        "id": "burton-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Burtons Bridge Boat Launch (object ID 1319) managed by Tillamook County with public parking and sanitation."
+      },
+      {
+        "id": "burton-parking-esri-20261228",
+        "title": "Esri World Imagery centered on Burton Fraser Boat Launch parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.846173,45.429290,-123.844733,45.430730&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows a large gravel lot with restroom southwest of the bridge and low shrubs bordering the south bank of the Tillamook River."
+      },
+      {
+        "id": "tillamook-burton-fraser-launch-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "tillamook-burton-fraser-launch-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "tillamook-burton-fraser-launch-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "tillamook-burton-fraser-launch-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "tillamook-burton-fraser-launch-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": {
+      "lat": 45.43001,
+      "lng": -123.845453,
+      "label": "County gravel lot southwest of bridge",
+      "confidence": "Centered on the gravel parking lot visible in Esri World Imagery.",
+      "notes": "Display a $10 single-day or $55 annual Tillamook County parking pass.",
+      "sourceIds": [
+        "burton-county-launches-20261228",
+        "burton-parking-esri-20261228"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Low riparian shrubs line the north edge of the gravel lot above the river, so safe casting footing outside the plank launch slot is unconfirmed."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered 600-pixel Esri World Imagery export (0.00072-degree half-width, World Geodetic System 1984) on the gravel lot.",
+      "notes": "Inspected December 28, 2026: gravel parking pad, restroom structure, and plank launch slot beside the bridge abutment are clear; shrubby tidal bank slope cannot be judged from overhead imagery alone. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "burton-parking-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "County gravel lot verified; bank footing behind low shrubs north of the lot needs confirmation."
+    },
+    "accessNotes": "Tillamook County Parks boat launch requiring a $10 single-day or $55 annual parking pass.",
+    "retentionNotes": "Tillamook Bay tidewater up to Burton Bridge is open all year for hatchery steelhead; above Burton Bridge, hatchery steelhead run January 1 through March 31 and May 22 through December 31. Temporary 2026 rules prohibit Chinook salmon targeting and retention December 1 through December 31, 2026.",
+    "seasonNotes": "Tidal lower Tillamook River holds hatchery steelhead and seasonal salmon depending on tides and open dates.",
+    "crowdNotes": "Shared with motorized boats launching beside Burton Bridge.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "County parking lot is verified, while safe bank footing clear of the plank launch and shrubby edge still needs confirmation.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Is the grassy bank margin north of the lot firm and sloped safely for casting clear of the plank launch?"
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an inactive general-area listing reconciling the Oregon State Marine Board Burtons Bridge row with Tillamook County Parks Burton Fraser Boat Launch."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "County parking is verified, while firm bank-casting footing outside the plank launch lane and riparian shrubs remains unconfirmed.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "burton-county-launches-20261228",
+        "burton-parking-esri-20261228"
+      ],
+      "findings": [
+        "Tillamook County Parks lists Burton Fraser Boat Launch as a public launch requiring a day-use or annual pass.",
+        "Aerial imagery shows a gravel lot and a shrub-lined bank margin with uncertain footing beside the tidal channel."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Public parking at Burton Fraser Boat Launch is verified, while safe casting footing outside the plank launch slot and low riparian shrubs still needs confirmation.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-28",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "burton-parking-esri-20261228"
+      ],
+      "limitations": [
+        "The exact bank position is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the bank fishing position is confirmed."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "tillamook-burton-fraser-launch-oha-habs-20261228",
+        "tillamook-burton-fraser-launch-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet for a monthly pattern at this unconfirmed bank position.",
+      "sourceIds": [
+        "tillamook-burton-fraser-launch-ereg-nw-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "kilchis-parks-landing-bank",
+    "name": "Kilchis River · Parks Landing Boat Launch bank",
+    "generalAreaName": "Parks Landing Boat Launch",
+    "state": "OR",
+    "region": "Tillamook · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.496172,
+    "lng": -123.847212,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Tillamook County Parks concrete boat ramp off Idaville Loop Road, half a mile east of Highway 101 on the lower Kilchis River.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "evidence": 5,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet because the exact bank fishing position is not confirmed.",
+      "bankQuantity": "No basis yet.",
+      "bankQuality": "No basis yet.",
+      "accessEase": "No basis yet.",
+      "waterManageability": "No basis yet.",
+      "scenery": "No basis yet.",
+      "seasonalProspects": "No basis yet.",
+      "evidence": "Official public access and fishing regulations are verified, while the exact bank position and path still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "parks-county-launches-20261228",
+        "title": "Tillamook County Parks: Boat Launches",
+        "url": "https://tillamookcounty.gov/1500/Boat-Launches",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Lists Parks Landing Boat Launch off Idaville Loop Road as a concrete motorized ramp requiring a $10 single-day or $55 annual parking pass."
+      },
+      {
+        "id": "parks-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Parks Landing (object ID 299) managed by Tillamook County with public parking and sanitation."
+      },
+      {
+        "id": "parks-parking-esri-20261228",
+        "title": "Esri World Imagery centered on Parks Landing parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.847819,45.495283,-123.846379,45.496723&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows a large gravel parking lot south of the Kilchis River with a narrow concrete ramp slot and thick riparian tree cover along both adjacent banks."
+      },
+      {
+        "id": "kilchis-parks-landing-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "kilchis-parks-landing-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "kilchis-parks-landing-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "kilchis-parks-landing-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "kilchis-parks-landing-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": {
+      "lat": 45.496003,
+      "lng": -123.847099,
+      "label": "County gravel lot off Idaville Loop Road",
+      "confidence": "Centered on the gravel parking pad visible in Esri World Imagery.",
+      "notes": "Display a $10 single-day or $55 annual Tillamook County parking pass.",
+      "sourceIds": [
+        "parks-county-launches-20261228",
+        "parks-parking-esri-20261228"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Dense trees and shrubs cover both sides of the concrete ramp slot, hiding any walkable public bank clear of launch traffic."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered 600-pixel Esri World Imagery export (0.00072-degree half-width, World Geodetic System 1984) on the gravel lot.",
+      "notes": "Inspected December 28, 2026: gravel parking lot and ramp lane are clear; adjacent south-bank ground is entirely obscured by trees and shrubs next to private agricultural fields. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "parks-parking-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "County gravel lot verified; dense riparian trees hide both sides of the concrete ramp."
+    },
+    "accessNotes": "Tillamook County Parks boat launch requiring a $10 single-day or $55 annual parking pass.",
+    "retentionNotes": "Kilchis River from Highway 101 to Tilden Bluff Road Bridge is open all year for hatchery steelhead. Temporary 2026 rules prohibit Chinook salmon targeting and retention December 1 through December 31, 2026.",
+    "seasonNotes": "Early winter hatchery steelhead move through in December; conditions fluctuate with winter rainfall.",
+    "crowdNotes": "Active motorized boat launch serving the lower Kilchis River.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "County parking lot is verified, while usable bank shoreline clear of the concrete ramp under tree cover still needs confirmation.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Is there public bank-casting room east or west of the concrete ramp slot without entering neighboring farmland?"
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an inactive general-area listing with verified county parking pin; canopy covers both sides of the ramp slot."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "County parking is verified, while usable bank shoreline outside the ramp slot and inside public parcel boundaries remains unconfirmed.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "parks-county-launches-20261228",
+        "parks-parking-esri-20261228"
+      ],
+      "findings": [
+        "Tillamook County Parks lists Parks Landing as a public concrete ramp requiring a day-use or annual pass.",
+        "Tree cover hides both banks adjacent to the ramp slot and private farmland borders the lot."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Public parking at Parks Landing is verified, while a safe casting position clear of the concrete ramp under dense riparian tree cover still needs confirmation.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-28",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "parks-parking-esri-20261228"
+      ],
+      "limitations": [
+        "The exact bank position is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the bank fishing position is confirmed."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "kilchis-parks-landing-oha-habs-20261228",
+        "kilchis-parks-landing-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet for a monthly pattern at this unconfirmed bank position.",
+      "sourceIds": [
+        "kilchis-parks-landing-ereg-nw-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "nestucca-bixby-boat-launch-bank",
+    "name": "Nestucca River · Bixby Boat Launch bank",
+    "generalAreaName": "Bixby Boat Launch",
+    "state": "OR",
+    "region": "Beaver · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.273076,
+    "lng": -123.834003,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Tillamook County Parks unimproved drift-boat launch at the end of Bixby Road in Beaver on the Nestucca River.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "evidence": 5,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet because the exact bank fishing position is not confirmed.",
+      "bankQuantity": "No basis yet.",
+      "bankQuality": "No basis yet.",
+      "accessEase": "No basis yet.",
+      "waterManageability": "No basis yet.",
+      "scenery": "No basis yet.",
+      "seasonalProspects": "No basis yet.",
+      "evidence": "Official public access and fishing regulations are verified, while the exact bank position and path still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "bixby-county-launches-20261228",
+        "title": "Tillamook County Parks: Boat Launches",
+        "url": "https://tillamookcounty.gov/1500/Boat-Launches",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Lists Bixby Boat Launch at the end of Bixby Road in Beaver as an unimproved drift-boat launch requiring a $10 single-day or $55 annual parking pass."
+      },
+      {
+        "id": "bixby-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Bixby Road Access (object ID 330) managed by Tillamook County with public parking and sanitation."
+      },
+      {
+        "id": "bixby-parking-esri-20261228",
+        "title": "Esri World Imagery centered on Bixby Boat Launch turnaround",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.834577,45.272300,-123.833137,45.273740&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows a gravel turnaround pad at the end of Bixby Road beside private farm structures and green pasture, with brush covering the river edge."
+      },
+      {
+        "id": "nestucca-bixby-boat-launch-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "nestucca-bixby-boat-launch-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "nestucca-bixby-boat-launch-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "nestucca-bixby-boat-launch-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "nestucca-bixby-boat-launch-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": {
+      "lat": 45.27302,
+      "lng": -123.833857,
+      "label": "County gravel turnaround at Bixby Road end",
+      "confidence": "Centered on the gravel turnaround pad visible in Esri World Imagery.",
+      "notes": "Display a $10 single-day or $55 annual Tillamook County parking pass and stay clear of adjacent farm driveways.",
+      "sourceIds": [
+        "bixby-county-launches-20261228",
+        "bixby-parking-esri-20261228"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Dense shrubs line the east river bank beside neighboring farm buildings and pasture, leaving public parcel limits and walkable casting footing unconfirmed."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered 600-pixel Esri World Imagery export (0.00072-degree half-width, World Geodetic System 1984) on the Bixby Road turnaround.",
+      "notes": "Inspected December 28, 2026: gravel turnaround pad is clear; farm outbuildings sit just northeast, pasture borders the south, and brush hides the river shoreline west of the pad. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "bixby-parking-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "County gravel turnaround pad verified; private farm buildings and riparian brush obscure the exact public shoreline boundary."
+    },
+    "accessNotes": "Tillamook County Parks boat launch requiring a $10 single-day or $55 annual parking pass.",
+    "retentionNotes": "Nestucca River up to First Bridge near Beaver is open all year for hatchery steelhead (release wild steelhead; bait allowed). Temporary 2026 rules prohibit Chinook salmon targeting and retention December 1 through December 31, 2026. Hatchery spring Chinook is open January 1 through July 31; coastal trout harvest runs May 22 through October 31.",
+    "seasonNotes": "Winter hatchery steelhead typically build from January onward, with occasional early December fish.",
+    "crowdNotes": "Shared with drift-boat anglers at a compact turnaround pad.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "County turnaround parking is verified, while public shoreline limits and a safe casting bank beside neighboring farmland still need confirmation.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Where do public easement lines run between the turnaround pad, the neighboring farm, and the Nestucca River bank?"
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an inactive general-area listing with verified county turnaround pin; farm boundary and brushy bank access remain unconfirmed."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "County parking is verified, while public parcel boundaries and usable non-launch bank footing under shoreline brush remain unconfirmed.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "bixby-county-launches-20261228",
+        "bixby-parking-esri-20261228"
+      ],
+      "findings": [
+        "Tillamook County Parks lists Bixby Boat Launch as a public drift-boat launch requiring a day-use or annual pass.",
+        "Aerial imagery shows a compact gravel turnaround bordered by private agricultural structures and brush-covered riverbank."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Public parking at Bixby Boat Launch is verified, while public bank boundaries beside neighboring farm buildings and safe footing under shoreline brush still need confirmation.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-28",
+      "sourceUrls": [
+        "https://tillamookcounty.gov/1500/Boat-Launches",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "bixby-parking-esri-20261228"
+      ],
+      "limitations": [
+        "The exact bank position is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the bank fishing position is confirmed."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "nestucca-bixby-boat-launch-oha-habs-20261228",
+        "nestucca-bixby-boat-launch-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet for a monthly pattern at this unconfirmed bank position.",
+      "sourceIds": [
+        "nestucca-bixby-boat-launch-ereg-nw-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "hoquarten-sue-h-elmore-park-bank",
+    "name": "Hoquarten Slough · Sue H. Elmore Park",
+    "generalAreaName": "Sue H. Elmore Park",
+    "state": "OR",
+    "region": "Tillamook · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.458755,
+    "lng": -123.845005,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "City of Tillamook 1.03-acre public park at Front Street and Main Avenue (Highway 101 North) with a parking lot, walking path, mowed lawn, and kayak launch dock on tidal Hoquarten Slough.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "evidence": 5,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet because the exact bank fishing position is not confirmed.",
+      "bankQuantity": "No basis yet.",
+      "bankQuality": "No basis yet.",
+      "accessEase": "No basis yet.",
+      "waterManageability": "No basis yet.",
+      "scenery": "No basis yet.",
+      "seasonalProspects": "No basis yet.",
+      "evidence": "Official public access and fishing regulations are verified, while the exact bank position and path still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "elmore-city-park-20261228",
+        "title": "City of Tillamook: Sue H. Elmore Park (formerly Marine Park)",
+        "url": "https://www.tillamookor.gov/parks/page/sue-h-elmore-park-formerly-marine-park",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Describes the 1.03-acre public city park at Front Street and Main Avenue with a boat launch, parking lot, and walking path along Hoquarton Slough (Hoquarten Slough)."
+      },
+      {
+        "id": "elmore-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Sue H Elmore Park (object ID 293) managed by the City of Tillamook with public parking."
+      },
+      {
+        "id": "elmore-parking-esri-20261228",
+        "title": "Esri World Imagery centered on Sue H. Elmore Park parking lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.845941,45.458065,-123.844501,45.459505&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows paved park parking west of the launch dock, a kayak launch dock extending north into Hoquarten Slough, and a mowed lawn with a low vegetated bank east of the ramp."
+      },
+      {
+        "id": "hoquarten-sue-h-elmore-park-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "hoquarten-sue-h-elmore-park-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "hoquarten-sue-h-elmore-park-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "hoquarten-sue-h-elmore-park-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "hoquarten-sue-h-elmore-park-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": {
+      "lat": 45.458785,
+      "lng": -123.845221,
+      "label": "City park lot north of Front Street",
+      "confidence": "Centered on the paved park parking lot visible in Esri World Imagery.",
+      "notes": "Downtown municipal park parking adjacent to the boat launch and walking path.",
+      "sourceIds": [
+        "elmore-city-park-20261228",
+        "elmore-parking-esri-20261228"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Oregon Sport Fishing rules list Tillamook Bay tidewater and close unlisted tributaries without naming Hoquarten Slough, and the bank edge beside the mowed lawn is vegetated."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered 600-pixel Esri World Imagery export (0.00072-degree half-width, World Geodetic System 1984) on the park lot and slough frontage.",
+      "notes": "Inspected December 28, 2026: paved lot, launch dock, walking path, and mowed east lawn are clear; brush and slope edge along the slough bank cannot be verified from overhead imagery alone. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "elmore-parking-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Paved park parking verified; legal tributary status and safe casting footing outside the kayak dock need confirmation."
+    },
+    "accessNotes": "Open City of Tillamook park at Front Street and Main Avenue with a paved parking lot, walking path, and kayak launch dock. No city park rule prohibiting fishing was located.",
+    "retentionNotes": "Oregon Department of Fish and Wildlife Northwest Zone rules open Tillamook Bay tidewater up to Highway 101 bridges and close unlisted tributaries without naming Hoquarten Slough; confirm open status with the North Coast Watershed District office before fishing.",
+    "seasonNotes": "Tidal slough linked to Tillamook Bay; angling legality requires district confirmation.",
+    "crowdNotes": "Downtown Highway 101 frontage with walking-path and paddler traffic.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "City park and parking are verified, while Hoquarten Slough open-water rule status and non-dock casting footing still need confirmation.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Does Oregon Department of Fish and Wildlife treat Hoquarten Slough at Highway 101 as open Tillamook Bay tidewater or a closed unlisted tributary?",
+      "Is there safe footing along the east lawn bank clear of the kayak launch dock?"
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an inactive general-area listing after confirming the official City of Tillamook page in a live browser; flagged Hoquarten Slough rule status and vegetated bank edge."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "Public park and parking are verified, while Hoquarten Slough angling-rule status and safe non-dock bank footing remain unconfirmed.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "elmore-city-park-20261228",
+        "elmore-parking-esri-20261228",
+        "hoquarten-sue-h-elmore-park-ereg-nw-20261228"
+      ],
+      "findings": [
+        "City of Tillamook page confirms public park amenities including parking lot, walking path, and boat launch on Hoquarten Slough.",
+        "Northwest Zone regulations do not name Hoquarten Slough explicitly under Tillamook Bay tidewater."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Public parking at Sue H. Elmore Park is verified, while Oregon Department of Fish and Wildlife confirmation that Hoquarten Slough is open to angling and safe footing off the kayak dock remain unconfirmed.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-28",
+      "sourceUrls": [
+        "https://www.tillamookor.gov/parks/page/sue-h-elmore-park-formerly-marine-park",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "elmore-parking-esri-20261228"
+      ],
+      "limitations": [
+        "The exact bank position is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the bank fishing position is confirmed."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "hoquarten-sue-h-elmore-park-oha-habs-20261228",
+        "hoquarten-sue-h-elmore-park-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet for a monthly pattern until angling-rule status is confirmed.",
+      "sourceIds": [
+        "hoquarten-sue-h-elmore-park-ereg-nw-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "wilson-siskeyville-slide-bank",
+    "name": "Wilson River · Siskeyville Slide bank",
+    "generalAreaName": "Siskeyville Slide",
+    "state": "OR",
+    "region": "Tillamook · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.481089,
+    "lng": -123.699648,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Oregon Department of Fish and Wildlife boat slide and Highway 6 river pullout on the Wilson River, named directly for bank access in the agency Easy Angling Northwest Zone guide.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "evidence": 5,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet because the exact bank fishing position is not confirmed.",
+      "bankQuantity": "No basis yet.",
+      "bankQuality": "No basis yet.",
+      "accessEase": "No basis yet.",
+      "waterManageability": "No basis yet.",
+      "scenery": "No basis yet.",
+      "seasonalProspects": "No basis yet.",
+      "evidence": "Official public access and fishing regulations are verified, while the exact bank position and path still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "siskeyville-odfw-easy-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Easy Angling Northwest Zone",
+        "url": "https://myodfw.com/articles/easy-angling-northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Explicitly lists Siskeyville among Highway 6 pullouts providing bank access on the Wilson River."
+      },
+      {
+        "id": "siskeyville-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Siskeyville Slide (object ID 1299) managed by the Oregon Department of Fish and Wildlife with public parking."
+      },
+      {
+        "id": "siskeyville-esri-20261228",
+        "title": "Esri World Imagery centered on Siskeyville Slide",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.700548,45.480189,-123.698748,45.481989&bboxSR=4326&imageSR=4326&size=800,800&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows Highway 6 north of the Wilson River, an open gravel bar on the north shore, and heavy tree cover hiding the pullout and descent path."
+      },
+      {
+        "id": "wilson-siskeyville-slide-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "wilson-siskeyville-slide-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "wilson-siskeyville-slide-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "wilson-siskeyville-slide-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "wilson-siskeyville-slide-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Tree canopy hides the exact Highway 6 pullout entrance and safe legal parking footprint at Siskeyville Slide.",
+      "fishing": "Steep bank slope and dense tree cover hide where the slide and foot path reach the north-bank gravel bar."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered 800-pixel Esri World Imagery export (0.00090-degree half-width, World Geodetic System 1984) on Siskeyville Slide.",
+      "notes": "Inspected December 28, 2026: Highway 6, a gravel bar along the north shoreline, and a partial side road are visible; conifer canopy hides the parking pad edges and bank descent. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "siskeyville-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Heavy conifer canopy hides the pullout stall lines and steep slide descent to the north-bank gravel bar."
+    },
+    "accessNotes": "Oregon Department of Fish and Wildlife boat slide and roadside pullout off Highway 6 along the Wilson River.",
+    "retentionNotes": "Wilson River mainstem from Highway 101 to the South Fork is open all year for hatchery steelhead (release wild steelhead; bait allowed). Temporary 2026 rules prohibit Chinook salmon targeting and retention December 1 through December 31, 2026.",
+    "seasonNotes": "Early winter hatchery steelhead arrive December through March; trout harvest runs May 22 through October 31.",
+    "crowdNotes": "One of the busiest Highway 6 drift-boat slide accesses on the Wilson River.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "Named by Oregon Department of Fish and Wildlife for bank access; exact pullout parking and safe footing down to the gravel bar still need ground verification.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Where is the safest legal off-highway parking space clear of boat-slide maneuvering, and how steep is the walk-in path?"
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an inactive general-area listing after re-screening from the old 90-minute outside-range entry (102.3 minutes non-live Open Source Routing Machine estimate)."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "Oregon Department of Fish and Wildlife lists Siskeyville for bank access, while canopy hides exact parking boundaries and the descent to the gravel bar.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "siskeyville-odfw-easy-20261228",
+        "siskeyville-osmb-20261228",
+        "siskeyville-esri-20261228"
+      ],
+      "findings": [
+        "Easy Angling Northwest Zone names Siskeyville for Highway 6 bank access on the Wilson River.",
+        "Aerial imagery shows heavy canopy obscuring the slide slope and off-highway parking pad edges."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Siskeyville Slide is named by Oregon Department of Fish and Wildlife for Wilson River bank access, while tree cover hides exact parking limits and safe footing down the steep bank slope.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-28",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-northwest-zone",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "siskeyville-esri-20261228"
+      ],
+      "limitations": [
+        "The exact bank position is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the bank fishing position is confirmed."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "wilson-siskeyville-slide-oha-habs-20261228",
+        "wilson-siskeyville-slide-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet for a monthly pattern at this unconfirmed bank position.",
+      "sourceIds": [
+        "wilson-siskeyville-slide-ereg-nw-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "nehalem-morrison-eddy-campground-bank",
+    "name": "Nehalem River · Morrison Eddy Campground bank",
+    "generalAreaName": "Morrison Eddy Campground",
+    "state": "OR",
+    "region": "Tillamook State Forest · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.764808,
+    "lng": -123.643008,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "Oregon Department of Forestry primitive campground on Foss Road along the Nehalem River between Foss Road Bridge and Highway 26 at Elsie.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "evidence": 5,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet because the exact bank fishing position is not confirmed.",
+      "bankQuantity": "No basis yet.",
+      "bankQuality": "No basis yet.",
+      "accessEase": "No basis yet.",
+      "waterManageability": "No basis yet.",
+      "scenery": "No basis yet.",
+      "seasonalProspects": "No basis yet.",
+      "evidence": "Official public access and fishing regulations are verified, while the exact bank position and path still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "morrison-odf-api-20261228",
+        "title": "Oregon Department of Forestry: Recreation guides live status (item 40, Morrison Eddy Campground)",
+        "url": "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items?$select=Id,Title,COVID_x002d_19_x0020_Updates,Modified&$top=500&$format=json",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Reports Morrison Eddy Campground status as Closed for season (last modified October 5, 2026)."
+      },
+      {
+        "id": "morrison-odf-camp-20261228",
+        "title": "Oregon Department of Forestry: Camping on Oregon state forests",
+        "url": "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Confirms Oregon Department of Forestry manages seasonal Tillamook State Forest campgrounds along the Nehalem River."
+      },
+      {
+        "id": "morrison-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Morrison Eddy Campground (object ID 177) managed by the Oregon Department of Forestry as a hand-carry boat launch with parking."
+      },
+      {
+        "id": "morrison-esri-20261228",
+        "title": "Esri World Imagery centered on Morrison Eddy Campground",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.643908,45.763908,-123.642108,45.765708&bboxSR=4326&imageSR=4326&size=800,800&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows an inside-bend gravel bar on the Nehalem River surrounded by dense forest canopy that obscures parking and approach trails."
+      },
+      {
+        "id": "nehalem-morrison-eddy-campground-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "nehalem-morrison-eddy-campground-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "nehalem-morrison-eddy-campground-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "nehalem-morrison-eddy-campground-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "nehalem-morrison-eddy-campground-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Dense forest canopy hides the seasonal campground parking area and gate location off Foss Road.",
+      "fishing": "Dense trees cover the bank approach down to the inside-bend gravel bar while the campground is closed for the season."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered 800-pixel Esri World Imagery export (0.00090-degree half-width, World Geodetic System 1984) on Morrison Eddy Campground.",
+      "notes": "Inspected December 28, 2026: inside-bend gravel bar is clearly visible; forest canopy entirely conceals the campground loop, day-use parking, and trail down to the water. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "morrison-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Campground is closed for the season, and forest canopy hides the parking pad and trail to the riverbend gravel bar."
+    },
+    "accessNotes": "Seasonal Oregon Department of Forestry campground on Foss Road. Live agency status lists the site closed for the season.",
+    "retentionNotes": "Nehalem River reach from Foss Road Bridge (river mile 15.1) to Highway 26 at Elsie is open all year for hatchery steelhead and closed all year to all salmon angling. Coastal trout harvest runs May 22 through October 31.",
+    "seasonNotes": "Closed for winter season; recheck Oregon Department of Forestry spring reopening before planning a trip.",
+    "crowdNotes": "Remote state forest river campground when open.",
+    "currentStatus": {
+      "label": "Closed for season",
+      "summary": "Oregon Department of Forestry lists Morrison Eddy Campground closed for the season; parking and bank trail pins also remain obscured by forest canopy.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "When will Oregon Department of Forestry reopen the gate in spring, and where is the legal day-use parking pad?"
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an inactive seasonal-closure listing verified against Oregon Department of Forestry live SharePoint status item 40 (Closed for season, modified October 5, 2026)."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "Oregon Department of Forestry lists Morrison Eddy Campground closed for the season, and forest canopy hides day-use parking and the trail to the river bar.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "morrison-odf-api-20261228",
+        "morrison-osmb-20261228",
+        "morrison-esri-20261228"
+      ],
+      "findings": [
+        "Oregon Department of Forestry SharePoint item 40 reports Closed for season (modified October 5, 2026).",
+        "Forest canopy obscures the Foss Road parking area and trail descent to the inside-bend gravel bar."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Oregon Department of Forestry lists Morrison Eddy Campground closed for the season (status updated October 5, 2026), and canopy hides day-use parking and the riverbar trail.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-04-15",
+      "sourceUrls": [
+        "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items?$select=Id,Title,COVID_x002d_19_x0020_Updates,Modified&$top=500&$format=json",
+        "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "morrison-esri-20261228"
+      ],
+      "limitations": [
+        "The exact bank position is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the bank fishing position is confirmed."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "nehalem-morrison-eddy-campground-oha-habs-20261228",
+        "nehalem-morrison-eddy-campground-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet for a monthly pattern until the site reopens and bank access is verified.",
+      "sourceIds": [
+        "nehalem-morrison-eddy-campground-ereg-nw-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
+  },
+  {
+    "id": "trask-upper-peninsula-bank",
+    "name": "Trask River · Peninsula Day-use Area and Boat Launch",
+    "generalAreaName": "Peninsula Day-use Area",
+    "state": "OR",
+    "region": "Tillamook State Forest · Tillamook County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 45.45383,
+    "lng": -123.666524,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Oregon Department of Forestry day-use area, trailhead, and boat launch on the upper mainstem Trask River (listed as Upper Peninsula in the Oregon State Marine Board layer).",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": null,
+      "evidence": 5,
+      "seasonalProspects": null
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet because the exact bank fishing position is not confirmed.",
+      "bankQuantity": "No basis yet.",
+      "bankQuality": "No basis yet.",
+      "accessEase": "No basis yet.",
+      "waterManageability": "No basis yet.",
+      "scenery": "No basis yet.",
+      "seasonalProspects": "No basis yet.",
+      "evidence": "Official public access and fishing regulations are verified, while the exact bank position and path still need confirmation."
+    },
+    "sources": [
+      {
+        "id": "peninsula-odf-api-20261228",
+        "title": "Oregon Department of Forestry: Recreation guides live status (item 47, Peninsula Day-use Area, Trailhead & Boat Launch)",
+        "url": "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items?$select=Id,Title,COVID_x002d_19_x0020_Updates,Modified&$top=500&$format=json",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Reports Peninsula Day-use Area, Trailhead & Boat Launch status as Open (last modified December 11, 2025)."
+      },
+      {
+        "id": "peninsula-odf-fish-20261228",
+        "title": "Oregon Department of Forestry: Fishing and hunting on state forests",
+        "url": "https://www.oregon.gov/odf/recreation/Pages/fishhunt.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "manager",
+        "supports": "Confirms Oregon Department of Forestry permits public fishing on open state forest lands subject to state angling rules."
+      },
+      {
+        "id": "peninsula-osmb-20261228",
+        "title": "Oregon State Marine Board: Boating Access Sites",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Lists Upper Peninsula (object ID 383) managed by the Oregon Department of Forestry with public parking and sanitation."
+      },
+      {
+        "id": "peninsula-esri-20261228",
+        "title": "Esri World Imagery overview centered on Upper Peninsula",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.667924,45.452430,-123.665124,45.455230&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "checkedAt": "2026-12-28",
+        "kind": "aerial imagery",
+        "supports": "Shows the upper Trask River canyon road and dense forest canopy hiding parking spaces and bank trails."
+      },
+      {
+        "id": "trask-upper-peninsula-ereg-nw-20261228",
+        "title": "Oregon Sport Fishing eRegulations: Northwest Zone",
+        "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Establishes seasonal salmon, hatchery steelhead, trout, and bait rules for North Coast rivers and tidewaters in Tillamook County."
+      },
+      {
+        "id": "trask-upper-peninsula-odfw-report-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone fishing report",
+        "url": "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "checkedAt": "2026-12-28",
+        "kind": "agency",
+        "supports": "Confirms North Coast rivers and bays closed to Chinook salmon retention and targeting on December 1, 2026, while early winter hatchery steelhead begin moving in."
+      },
+      {
+        "id": "trask-upper-peninsula-odfw-updates-20261228",
+        "title": "Oregon Department of Fish and Wildlife: Northwest Zone regulation updates",
+        "url": "https://myodfw.com/fishing/regulation-updates?zone=northwest",
+        "checkedAt": "2026-12-28",
+        "kind": "regulations",
+        "supports": "Checked for temporary rules affecting Tillamook County coastal streams and found no additional closure barring hatchery steelhead angling."
+      },
+      {
+        "id": "trask-upper-peninsula-oha-habs-20261228",
+        "title": "Oregon Health Authority: Harmful Algal Blooms advisory layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Returned 64 statewide features with zero active recreational cyanobacteria advisories in Tillamook or Clatsop counties (Cullaby Lake listed as lifted)."
+      },
+      {
+        "id": "trask-upper-peninsula-oha-fish-20261228",
+        "title": "Oregon Health Authority: Fish consumption advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-28",
+        "kind": "advisory",
+        "supports": "Listed no site-specific finfish consumption advisory for this North Coast river reach."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Conifer canopy along the Trask River forest road conceals the exact day-use parking lot entrance and pad boundaries.",
+      "fishing": "Forest cover hides any safe walking route and flat shoreline footing clear of the boat launch lane."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered 600-pixel Esri World Imagery overview export (0.00140-degree half-width, World Geodetic System 1984) on Upper Peninsula.",
+      "notes": "Inspected December 28, 2026: Trask River channel and forest road are visible; dense conifer canopy covers both the parking area and adjacent shoreline. Image capture date is unstated by the provider.",
+      "sourceIds": [
+        "peninsula-esri-20261228"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Heavy conifer canopy hides the parking pad, bank trail, and shoreline clear of the boat ramp."
+    },
+    "accessNotes": "Oregon Department of Forestry lists the day-use area, trailhead, and boat launch open. Check state forest road conditions before driving.",
+    "retentionNotes": "Trask River mainstem from Highway 101 to the forks is open all year for hatchery steelhead (release wild steelhead; bait allowed). Temporary 2026 rules prohibit Chinook salmon targeting and retention December 1 through December 31, 2026.",
+    "seasonNotes": "Upper Trask sees winter hatchery steelhead and spring and fall salmon when open; verify special fly and bobber rules downstream near Cedar Creek.",
+    "crowdNotes": "Shared with whitewater boaters and drift-boat anglers using the upper Trask.",
+    "currentStatus": {
+      "label": "Access needs confirmation",
+      "summary": "Oregon Department of Forestry lists the day-use area open, while canopy hides exact parking and non-launch bank footing.",
+      "checkedAt": "2026-12-28"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Where are the legal day-use parking spaces and safe bank-casting positions clear of the ramp lane?"
+    ],
+    "researchLog": [
+      "2026-12-28: Added as an inactive general-area listing verified open via Oregon Department of Forestry live SharePoint status item 47."
+    ],
+    "checkedAt": "2026-12-28",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-28",
+      "summary": "Oregon Department of Forestry reports the day-use area open, while conifer canopy hides parking pad boundaries and safe bank footing clear of the launch.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "peninsula-odf-api-20261228",
+        "peninsula-odf-fish-20261228",
+        "peninsula-osmb-20261228",
+        "peninsula-esri-20261228"
+      ],
+      "findings": [
+        "Oregon Department of Forestry SharePoint item 47 reports Peninsula Day-use Area, Trailhead & Boat Launch Open (modified December 11, 2025).",
+        "Overhead imagery shows dense conifer canopy concealing the parking area and shoreline route."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Oregon Department of Forestry lists Peninsula Day-use Area open, while heavy conifer canopy hides exact parking boundaries and safe bank footing clear of the boat launch.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-28",
+      "sourceUrls": [
+        "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items?$select=Id,Title,COVID_x002d_19_x0020_Updates,Modified&$top=500&$format=json",
+        "https://www.oregon.gov/odf/recreation/Pages/fishhunt.aspx",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-28",
+      "sourceIds": [
+        "peninsula-esri-20261228"
+      ],
+      "limitations": [
+        "The exact bank position is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until the bank fishing position is confirmed."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "category": "combined",
+      "summary": "Checked Oregon Health Authority fish consumption advisories and live harmful algal bloom records list no active advisory for this reach.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-11",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom notices.",
+      "sourceIds": [
+        "trask-upper-peninsula-oha-habs-20261228",
+        "trask-upper-peninsula-oha-fish-20261228"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet for a monthly pattern at this unconfirmed bank position.",
+      "sourceIds": [
+        "trask-upper-peninsula-ereg-nw-20261228"
+      ],
+      "reviewedAt": "2026-12-28"
+    }
   }
 ]
