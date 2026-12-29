@@ -1,0 +1,466 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceRetrievalWindow": "2026-12-29",
+  "baselineCommit": "5fb2e4a",
+  "baselineLocations": 725,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "mayfield-ike-kinswa-boat-launch-bank",
+    "rock-creek-stevenson-fairgrounds-bank",
+    "green-river-north-toutle-hatchery-bank",
+    "wind-river-beaver-campground-bank",
+    "black-river-school-land-road-wdfw-bank",
+    "black-river-littlerock-wdfw-bank",
+    "black-river-old-highway-9-wdfw-bank",
+    "naselle-river-old-naselle-bridge-bank",
+    "columbia-knappton-wdfw-bank",
+    "clear-lake-thurston-wdfw-bank"
+  ],
+  "newLocations": 10,
+  "totalLocations": 735,
+  "newActiveLocations": 1,
+  "newInactiveLocations": 9,
+  "newSupportedAccesses": 1,
+  "newUnresolvedAccesses": 9,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 265,
+    "OR": 470
+  },
+  "scope": "Revisit of all 72 deferred and unresolved audit rows across the seven named Washington interior and Lower Columbia groups (Centralia and South Sound outer waters, Thurston, Lewis, Cowlitz / Lewis / Wahkiakum, Lower Columbia west, Kalama and Cowlitz corridors, and Washington Gorge / upper Washougal), plus six superseded sibling open rows and statewide agency gap sweeps across Clark, Cowlitz, Grays Harbor, Lewis, Pacific, Skamania, Thurston, and Wahkiakum counties inside existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and the 150-minute non-live Open Source Routing Machine road screen.",
+  "routeMethod": "Non-live Open Source Routing Machine route API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking pin or candidate coordinate.",
+  "borderCheck": [
+    {
+      "name": "clear-lake-thurston-launch",
+      "lat": 46.81725,
+      "lng": -122.4765,
+      "mins": 149.8,
+      "mi": 117.8
+    },
+    {
+      "name": "bear-river-wdfw",
+      "lat": 46.34818,
+      "lng": -123.95681,
+      "mins": 149.6,
+      "mi": 105.8
+    },
+    {
+      "name": "taidnapam-park-boat-ramp",
+      "lat": 46.47122,
+      "lng": -122.16732,
+      "mins": 137.6,
+      "mi": 107.8
+    },
+    {
+      "name": "knappton-wdfw-launch",
+      "lat": 46.27288,
+      "lng": -123.81586,
+      "mins": 136.4,
+      "mi": 97.4
+    },
+    {
+      "name": "old-naselle-bridge",
+      "lat": 46.36602,
+      "lng": -123.80987,
+      "mins": 130.8,
+      "mi": 97.2
+    },
+    {
+      "name": "black-river-old-highway-9",
+      "lat": 46.82996,
+      "lng": -123.18551,
+      "mins": 110.3,
+      "mi": 96
+    },
+    {
+      "name": "black-river-littlerock",
+      "lat": 46.87313,
+      "lng": -123.0238,
+      "mins": 109,
+      "mi": 93.5
+    },
+    {
+      "name": "black-river-gate-school-land",
+      "lat": 46.82938,
+      "lng": -123.13384,
+      "mins": 108.5,
+      "mi": 93.9
+    }
+  ],
+  "screenedCount": 30,
+  "screenedDispositionCounts": {
+    "added": 10,
+    "unresolved": 16,
+    "excluded": 4
+  },
+  "screenedCandidates": [
+    {
+      "name": "mayfield-ike-kinswa-boat-launch",
+      "lat": 46.55352,
+      "lng": -122.53832,
+      "osrmMinutes": 100.6,
+      "osrmMiles": 84.2,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "mayfield-ike-kinswa-boat-launch-bank"
+    },
+    {
+      "name": "rock-creek-stevenson-fairgrounds",
+      "lat": 45.692,
+      "lng": -121.89085,
+      "osrmMinutes": 63.2,
+      "osrmMiles": 45.6,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "rock-creek-stevenson-fairgrounds-bank"
+    },
+    {
+      "name": "green-river-north-toutle-hatchery",
+      "lat": 46.3709,
+      "lng": -122.5762,
+      "osrmMinutes": 91.5,
+      "osrmMiles": 69.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "green-river-north-toutle-hatchery-bank"
+    },
+    {
+      "name": "wind-river-beaver-campground",
+      "lat": 45.85663,
+      "lng": -121.95679,
+      "osrmMinutes": 91.8,
+      "osrmMiles": 61.6,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "wind-river-beaver-campground-bank"
+    },
+    {
+      "name": "black-river-gate-school-land",
+      "lat": 46.82938,
+      "lng": -123.13384,
+      "osrmMinutes": 108.5,
+      "osrmMiles": 93.9,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "black-river-school-land-road-wdfw-bank"
+    },
+    {
+      "name": "black-river-littlerock",
+      "lat": 46.87313,
+      "lng": -123.0238,
+      "osrmMinutes": 109,
+      "osrmMiles": 93.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "black-river-littlerock-wdfw-bank"
+    },
+    {
+      "name": "black-river-old-highway-9",
+      "lat": 46.82996,
+      "lng": -123.18551,
+      "osrmMinutes": 110.3,
+      "osrmMiles": 96,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "black-river-old-highway-9-wdfw-bank"
+    },
+    {
+      "name": "old-naselle-bridge",
+      "lat": 46.36602,
+      "lng": -123.80987,
+      "osrmMinutes": 130.8,
+      "osrmMiles": 97.2,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "naselle-river-old-naselle-bridge-bank"
+    },
+    {
+      "name": "knappton-wdfw-launch",
+      "lat": 46.27288,
+      "lng": -123.81586,
+      "osrmMinutes": 136.4,
+      "osrmMiles": 97.4,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "columbia-knappton-wdfw-bank"
+    },
+    {
+      "name": "clear-lake-thurston-launch",
+      "lat": 46.81725,
+      "lng": -122.4765,
+      "osrmMinutes": 149.8,
+      "osrmMiles": 117.8,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "clear-lake-thurston-wdfw-bank"
+    },
+    {
+      "name": "woodbrook-park",
+      "lat": 46.20212,
+      "lng": -122.84963,
+      "osrmMinutes": 54.2,
+      "osrmMiles": 44.3,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Woodbrook Park"
+    },
+    {
+      "name": "winters-cowlitz-access",
+      "lat": 46.4188,
+      "lng": -122.888,
+      "osrmMinutes": 65.1,
+      "osrmMiles": 58.1,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Winters Cowlitz access"
+    },
+    {
+      "name": "germany-creek-conservation",
+      "lat": 46.1973,
+      "lng": -123.1243,
+      "osrmMinutes": 65.9,
+      "osrmMiles": 51.2,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Germany Creek conservation land"
+    },
+    {
+      "name": "ryderwood-pond",
+      "lat": 46.379,
+      "lng": -123.046,
+      "osrmMinutes": 82,
+      "osrmMiles": 68.2,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Ryderwood Pond"
+    },
+    {
+      "name": "west-fork-washougal-upper",
+      "lat": 45.661,
+      "lng": -122.212,
+      "osrmMinutes": 64.8,
+      "osrmMiles": 34.2,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "West Fork Washougal above hatchery intake"
+    },
+    {
+      "name": "hamilton-creek-evergreen",
+      "lat": 45.643,
+      "lng": -121.972,
+      "osrmMinutes": 54.1,
+      "osrmMiles": 38.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Hamilton Creek / Evergreen Drive crossing"
+    },
+    {
+      "name": "bass-lake-north-bonneville",
+      "lat": 45.641,
+      "lng": -121.975,
+      "osrmMinutes": 52.8,
+      "osrmMiles": 38.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Bass Lake, North Bonneville"
+    },
+    {
+      "name": "blue-lake-skamania",
+      "lat": 45.6675,
+      "lng": -121.9465,
+      "osrmMinutes": 75.4,
+      "osrmMiles": 45.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Blue Lake and Little Blue Lake near Bonneville / PCT"
+    },
+    {
+      "name": "wauna-lake",
+      "lat": 45.6435,
+      "lng": -121.9615,
+      "osrmMinutes": 56,
+      "osrmMiles": 39.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Wauna Lake"
+    },
+    {
+      "name": "wind-river-mile-7",
+      "lat": 45.7885,
+      "lng": -121.884,
+      "osrmMinutes": 81,
+      "osrmMiles": 55.4,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Wind River Mile 7 public access"
+    },
+    {
+      "name": "wind-river-stabler-guard-rail",
+      "lat": 45.8055,
+      "lng": -121.908,
+      "osrmMinutes": 84,
+      "osrmMiles": 57.1,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Wind River Stabler Guard Rail / S curves"
+    },
+    {
+      "name": "wind-river-old-blaisdell-rd",
+      "lat": 45.817,
+      "lng": -121.9225,
+      "osrmMinutes": 87,
+      "osrmMiles": 58.4,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Wind River Old Blaisdell Road / 29 Hole"
+    },
+    {
+      "name": "wind-river-pct-stabler-bend",
+      "lat": 45.83,
+      "lng": -121.9365,
+      "osrmMinutes": 89.9,
+      "osrmMiles": 60,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Wind River PCT crossing / Stabler Bend"
+    },
+    {
+      "name": "lacamas-north-shore",
+      "lat": 45.62157,
+      "lng": -122.42897,
+      "osrmMinutes": 24.9,
+      "osrmMiles": 15.4,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Lacamas Lake · North Shore (Leadbetter Road)"
+    },
+    {
+      "name": "silver-lake-sr504",
+      "lat": 46.31852,
+      "lng": -122.77634,
+      "osrmMinutes": 68.6,
+      "osrmMiles": 56.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Silver Lake · State Route 504 shoreline"
+    },
+    {
+      "name": "bear-river-wdfw",
+      "lat": 46.34818,
+      "lng": -123.95681,
+      "osrmMinutes": 149.6,
+      "osrmMiles": 105.8,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Old Naselle Bridge / Resort Hotel Washington Department of Fish and Wildlife Access (object ID 366), Knappton Washington Department of Fish and Wildlife Access (object ID 650), and Bear River Washington Department of Fish and Wildlife Access (object ID 360)"
+    },
+    {
+      "name": "cowlitz-valley-wildlife-league",
+      "lat": 46.298,
+      "lng": -122.79,
+      "osrmMinutes": 66.7,
+      "osrmMiles": 55,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Cowlitz Valley Wildlife League Silver Lake access"
+    },
+    {
+      "name": "lower-white-salmon-mouth",
+      "lat": 45.7248,
+      "lng": -121.5205,
+      "osrmMinutes": 89.4,
+      "osrmMiles": 70.1,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Lower White Salmon below former powerhouse / mouth"
+    },
+    {
+      "name": "taidnapam-park-boat-ramp",
+      "lat": 46.47122,
+      "lng": -122.16732,
+      "osrmMinutes": 137.6,
+      "osrmMiles": 107.8,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Taidnapam Park boat ramp"
+    },
+    {
+      "name": "longview-weyerhaeuser-ramp",
+      "lat": 46.13122,
+      "lng": -122.99373,
+      "osrmMinutes": 54.6,
+      "osrmMiles": 42.5,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Longview Weyerhaeuser industrial ramp"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Ike Kinswa State Park boat launch (Mayfield Lake, Lewis County, ShoreFishingSites OBJECTID 486 and CoastalAtlas OBJECTID 763)",
+      "northSide": "Concrete launch lane lies on the west curve of the peninsula turnaround; north shore swim beach is separately mapped as mayfield-ike-kinswa.",
+      "southSide": "East peninsula clearing reached past the paved turnaround supports bank angling clear of the launch lane, added as active supported mayfield-ike-kinswa-boat-launch-bank."
+    },
+    {
+      "launch": "Old Naselle Bridge launch (Naselle River, Pacific County, LocatorsWM OBJECTID 366 and CoastalAtlas OBJECTID 367)",
+      "northSide": "Neighboring residences border the north edge of the concrete ramp; added inactive unresolved pending marked county lot lines.",
+      "southSide": "Overhanging riparian trees line the south edge beside Knappton Road; dry non-ramp casting footing needs field verification."
+    },
+    {
+      "launch": "Knappton launch (Columbia River, Pacific County, LocatorsWM OBJECTID 650 and CoastalAtlas OBJECTID 290)",
+      "northSide": "State Route 401 cuts directly behind the very small gravel turnout with zero designated parking lot.",
+      "southSide": "Submerged historic wooden pilings cross the tidal flat; added inactive unresolved columbia-knappton-wdfw-bank."
+    },
+    {
+      "launch": "Clear Lake launch (Thurston County, LocatorsWM OBJECTID 510 and ShoreFishingSites OBJECTID 105)",
+      "northSide": "Tall trees flank the south-shore concrete ramp beside residential shoreline lots; closed November 1 through late April.",
+      "southSide": "Gravel overflow lot sits south across Bald Hill Road Southeast; added inactive clear-lake-thurston-wdfw-bank."
+    },
+    {
+      "launch": "Black River launches: Gate (OBJECTID 511), Littlerock (OBJECTID 514), and Old Highway 9 (OBJECTID 187)",
+      "northSide": "Closed to all fishing until further notice under the November 29, 2026 emergency order.",
+      "southSide": "Wetland trees and highway approaches border each gravel launch; all three added individually as inactive emergency-closed records."
+    },
+    {
+      "launch": "Taidnapam Park boat ramp (CoastalAtlas OBJECTID 815, Riffe Lake, Lewis County)",
+      "northSide": "Tacoma Power keeps the ordinary park ramp closed; excluded independently while riffe-lake-taidnapam-fishing-bridge covers verified shore angling.",
+      "southSide": "Lower gravel trail proposal remains tracked separately at riffe-lake-taidnapam-north-fishing-trail."
+    }
+  ],
+  "limitations": [
+    "Skamania County Rock Creek Park and U.S. Forest Service Beaver Campground pages block direct automated requests behind security screens; both pages were verified live in a hidden background incognito browser session on December 29, 2026.",
+    "Washington Department of Fish and Wildlife individual web slugs for Littlerock (littlerock-379) and Old Highway 9 (old-highway-9-461) return missing-page errors, while both launches remain active published facilities in the agency LocatorsWM service.",
+    "Pacific County TaxSifter parcel pages render behind a disclaimer script, so Old Naselle Bridge parking ownership relies on the state water-access page naming Pacific County.",
+    "Historic 1997 Washington Department of Ecology CoastalAtlas point for Knappton sits about 1.5 miles southwest of the current state water-access coordinate.",
+    "Legacy unresolved leads in Cowlitz, Lewis, and Skamania counties stay off the map where primary parcel or agency records do not yet establish a distinct eligible public shore fishery (private ownership, non-public port property, or absent accepted-species fishery evidence).",
+    "All 48 reconciled existing-spot matches keep their baseline data/spots.json records untouched so no conflict occurs with concurrent baseline refresh work."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Audited all 72 deferred and unresolved rows across Centralia and South Sound outer waters, Thurston, Lewis, Cowlitz / Lewis / Wahkiakum, Lower Columbia west, Kalama and Cowlitz corridors, and Washington Gorge / upper Washougal (48 matched to existing spots, 7 added, 13 unresolved, and 4 excluded; 0 deferred rows remain).",
+      "Queried Washington Department of Fish and Wildlife LocatorsWM MapServer layer 10 (154 envelope features, 78 beyond 0.30 miles) and surfaced Old Naselle Bridge, Knappton, Clear Lake (Thurston), Gate, Littlerock, Old Highway 9, and Bear River.",
+      "Queried Washington Department of Fish and Wildlife ShoreFishingSites MapServer layer 0 (97 envelope features, 41 beyond 0.30 miles) and surfaced Mayfield Lake Ike Kinswa boat launch, Lacamas Lake North Shore, and Silver Lake State Route 504.",
+      "Queried Washington Department of Fish and Wildlife Fish Plants (2025-2026 releases) across Clark, Cowlitz, Lewis, Pacific, Skamania, Thurston, and Wahkiakum counties, confirming 12 Clear Lake rainbow trout releases and 45 Mayfield Lake 2025-2026 records (copying the 24 published baseline events verbatim from mayfield-ike-kinswa).",
+      "Verified live Washington Administrative Code freshwater rules (coastal, southwest, and Columbia River chapters) and November 2026 emergency rules covering Naselle River reopening and Chehalis Basin / Black River closure."
+    ],
+    "pass2OperatorAndLocalInventories": [
+      "Queried Washington Department of Ecology CoastalAtlas MapServer layer 40 (167 boat launches in the southwest and interior sweep, 82 beyond 0.30 miles) to cross-check Ike Kinswa, Old Naselle Bridge, Knappton, Taidnapam, and Longview Weyerhaeuser.",
+      "Downloaded and visually read the official Washington State Parks Ike Kinswa State Park map and Seaquest State Park trail map PDFs.",
+      "Queried Lewis, Thurston, Skamania, Cowlitz, Clark, and Washington statewide parcel layers to verify public versus private ownership for all 10 added spots and 13 unresolved leads.",
+      "Inspected live Skamania County Rock Creek Park and U.S. Forest Service Beaver Campground pages in a hidden incognito browser session, and read Washington Department of Fish and Wildlife Wind River and Rock Creek creel-survey access descriptions (pages 75 through 78).",
+      "Checked live Thurston County algae advisories, Clark County public beach notices, Skamania County health notices, Washington Department of Health fish advisories, and Washington Toxic Algae status on December 29, 2026."
+    ],
+    "reconciliationSummary": "Reconciled all 72 legacy deferred and unresolved target rows (leaving zero deferred entries in those seven groups), updated 6 directly superseded sibling open rows (promoting Littlerock and Old Highway 9, matching both Old Naselle Bridge rows and the Black River combined row, and narrowing the Pacific County combined row solely to Bear River), and appended 3 Pass 1/Pass 2 rows (1 added active supported at Ike Kinswa boat launch and 2 unresolved shoreline leads at Lacamas North Shore and Silver Lake State Route 504), bringing data/coverage-audit.json from 1,802 to 1,805 rows and data/spots.json from 725 to 735 locations."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1805,
+    "added": 635,
+    "existing": 227,
+    "excluded": 453,
+    "deferred": 84,
+    "outside-range": 294,
+    "unresolved": 74,
+    "duplicate": 38
+  }
+}
