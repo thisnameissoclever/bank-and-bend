@@ -1,0 +1,3284 @@
+{
+  "baselineCommit": "d801e73",
+  "baseCommit": "d801e73",
+  "checkedAt": "2026-12-29",
+  "sharedAvailabilityRevision": 822,
+  "baseGlobalRevision": 822,
+  "liveEndpoints": [
+    "https://bankandbend.com/api/corpus",
+    "https://bankandbend.com/api/availability"
+  ],
+  "scope": "Follow-up December 29, 2026 research refresh across all 136 pre-December 28 availability records, all 162 pre-December 28 water-quality records, 16 older stocking records, and 30 older seasonality records (268 unique listings total inside the 683-spot catalog).",
+  "evidenceReport": "docs/research/2026-12-29-followup-refresh.md",
+  "availabilityProposal": "data/availability-proposals-2026-12-31.json",
+  "proposalFile": "data/availability-proposals-2026-12-31.json",
+  "proposalCount": 11,
+  "unfinishedUntilPostMergeApplication": true,
+  "listedAccesses": 268,
+  "coveredAccesses": 268,
+  "countsByState": {
+    "WA": 82,
+    "OR": 186
+  },
+  "dispositionsByState": {
+    "WA": {
+      "water-quality-only": 63,
+      "confirmed inactive": 14,
+      "verified unchanged": 4,
+      "unresolved": 1
+    },
+    "OR": {
+      "verified unchanged": 33,
+      "water-quality-only": 69,
+      "confirmed inactive": 79,
+      "changed": 3,
+      "unresolved": 2
+    }
+  },
+  "totals": {
+    "WA": {
+      "water-quality-only": 63,
+      "confirmed inactive": 14,
+      "verified unchanged": 4,
+      "unresolved": 1,
+      "total": 82
+    },
+    "OR": {
+      "verified unchanged": 33,
+      "water-quality-only": 69,
+      "confirmed inactive": 79,
+      "changed": 3,
+      "unresolved": 2,
+      "total": 186
+    },
+    "combined": {
+      "total": 268,
+      "water-quality-only": 132,
+      "confirmed inactive": 93,
+      "verified unchanged": 37,
+      "unresolved": 3,
+      "changed": 3
+    }
+  },
+  "effectiveAvailabilityByState": {
+    "WA": {
+      "active": 61,
+      "inactive": 21
+    },
+    "OR": {
+      "active": 85,
+      "inactive": 101
+    }
+  },
+  "statusChanges": [
+    {
+      "id": "frog-lake-west-bank",
+      "from": "inactive (December 21 to 22 snow readings)",
+      "to": "inactive (December 28 snow station measurements and December 29 National Weather Service estimates)",
+      "reason": "Deep snow likely makes the walk from the Sno-Park to the west bank impractical. The Clear Lake station, about 3 miles away, measured 26 inches of snow depth (5.3 inches water equivalent) on December 28, 2026. On December 29, the National Weather Service estimated about 33 inches (0.84 meters) at the shore. Snow depth measured directly on the forest roads and at the shore is not available. The Sno-Park is open with a permit."
+    },
+    {
+      "id": "lower-twin-lake-shore",
+      "from": "inactive (December 21 to 22 snow readings)",
+      "to": "inactive (December 28 snow station measurements and December 29 National Weather Service estimates)",
+      "reason": "Deep snow likely makes the hike to the lake impractical. On December 29, 2026, the National Weather Service estimated about 40 inches (1.01 meters) at the shore. The Mud Ridge station, about 3 miles away, measured 36 inches of snow depth (9.3 inches water equivalent) on December 28. Snow depth along the trail has not been measured."
+    },
+    {
+      "id": "mirror-lake-loop-bank",
+      "from": "inactive (December 21 to 22 snow readings)",
+      "to": "inactive (December 28 snow station measurements and December 29 National Weather Service estimates)",
+      "reason": "Deep snow likely makes the hike to the north shore impractical. On December 29, 2026, the National Weather Service estimated about 42 inches (1.06 meters) at the shore. The Mud Ridge station, about 4 miles away, measured 36 inches of snow depth (9.3 inches water equivalent) on December 28. Snow depth along the trail has not been measured."
+    }
+  ],
+  "waterLevelCheck": "Not run. Architecture Decision Record 0012 removed the water-level gate. No spot was deactivated or held inactive solely from modeled water levels.",
+  "failedRequests": [
+    {
+      "url": "https://www.cityofcamas.us/parksrec/page/round-lake-dam-trail-closure-122126",
+      "result": "HTTP 403 Drupal login gate in headless Chromium",
+      "affects": [
+        "round-lake-west-bank"
+      ]
+    },
+    {
+      "url": "https://www.portland.gov/parks/elk-rock-island",
+      "result": "HTTP 403 access denied in headless Chromium",
+      "affects": [
+        "or-elk-rock-bank"
+      ]
+    },
+    {
+      "url": "https://www.milwaukieoregon.gov/sites/default/files/fileattachments/planning/page/42831/elk_rock_island_mp.pdf",
+      "result": "HTTP 404 not found in headless Chromium",
+      "affects": [
+        "or-elk-rock-bank"
+      ]
+    },
+    {
+      "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=289348",
+      "result": "Interactive Oregon Secretary of State CAPTCHA challenge (not bypassed)",
+      "affects": [
+        "salmon-river-knight-park-bank"
+      ]
+    },
+    {
+      "url": "https://www.indianspringstroutfarm.com/",
+      "result": "Domain lookup failure (ERR_NAME_NOT_RESOLVED) in headless Chromium",
+      "affects": [
+        "indian-springs-trout-farm (stocking and seasonality retained; availability refreshed from live Oregon Department of Fish and Wildlife operator list PDF and directory)"
+      ]
+    },
+    {
+      "url": "https://oregonfishingclub.com/ (member bulletins and stocking)",
+      "result": "Public property pages loaded HTTP 200; member stocking and fishing reports sit behind login wall",
+      "affects": [
+        "29 ofc-* records (availability refreshed; 15 stocking and 29 seasonality retained)"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "or-elk-rock-bank",
+      "state": "OR",
+      "blocker": "Portland Parks returned access denied on https://www.portland.gov/parks/elk-rock-island and the City of Milwaukie master-plan PDF returned not found in a headless browser, leaving no live governing notice for bank-fishing permission."
+    },
+    {
+      "id": "round-lake-west-bank",
+      "state": "WA",
+      "blocker": "The December 21 City of Camas Round Lake Dam trail closure notice (https://www.cityofcamas.us/parksrec/page/round-lake-dam-trail-closure-122126) returned an access-denied login page in both direct requests and a headless browser, so current status past the November 30 dam-gate notice is still unconfirmed."
+    },
+    {
+      "id": "salmon-river-knight-park-bank",
+      "state": "OR",
+      "blocker": "The Oregon Secretary of State administrative rule page (https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=289348) requires an interactive CAPTCHA challenge, which was not bypassed. Because the state rule governing the site could not be re-read, earlier dates were retained."
+    }
+  ],
+  "beforeCounts": {
+    "total": 683,
+    "activeTotal": 365,
+    "availDec28Plus": 547,
+    "wqDec28Plus": 521,
+    "stockDec28Plus": 234,
+    "stockTotal": 250,
+    "seasDec28Plus": 653,
+    "curStatusActiveDec28Plus": 329
+  },
+  "afterCounts": {
+    "total": 683,
+    "activeTotal": 365,
+    "availDec28Plus": 680,
+    "wqDec28Plus": 683,
+    "stockDec28Plus": 234,
+    "stockTotal": 250,
+    "seasDec28Plus": 653,
+    "curStatusActiveDec28Plus": 365
+  },
+  "summary": {
+    "targetedOlderAvailability": 136,
+    "availabilityUpdated": 133,
+    "availabilitySharedOverridesUpdated": 11,
+    "availabilityRetained": 3,
+    "availabilityDeadSourceUrlsReplaced": 13,
+    "targetedOlderWaterQuality": 162,
+    "waterQualityUpdated": 162,
+    "currentStatusUpdated": 41,
+    "targetedOlderStockingRetained": 16,
+    "targetedOlderSeasonalityRetained": 30
+  },
+  "httpSweep": {
+    "totalUrls": 351,
+    "okCount": 274,
+    "failedCount": 77
+  },
+  "browserVerification": {
+    "tool": "Playwright headless Chromium",
+    "succeededHosts": [
+      "wdfw.wa.gov (13 pages)",
+      "doh.wa.gov (3 pages)",
+      "www.linncountyor.gov (10 park and rules pages)",
+      "www.eugene-or.gov (4 park pages)",
+      "www.ci.independence.or.us (5 pages including City Parks to Reopen)",
+      "www.aumsville.us (3 park pages)",
+      "www.ci.mill-city.or.us (public-works and home)",
+      "www.ci.gladstone.or.us (Cross Park and parks directory)",
+      "www.co.lincoln.or.us (Knight Park)",
+      "www.codepublishing.com (Marion County Chapter 12.05)",
+      "park-marioncounty.hub.arcgis.com (Spong Landing, Aumsville Ponds, Eola Bend)",
+      "www.clatsopcounty.gov (Parks and January 1, 2027 fee alert)",
+      "www.cityofwashougal.us (Sandy Swimming Hole Park)",
+      "www.fws.gov (Nestucca Bay National Wildlife Refuge)",
+      "willamalane.org (Harvest Landing, Alerts, and Rules)",
+      "buildlebanontrails.com (Three Bridges ribbon cutting)",
+      "www.cityofcamas.us (home, parks directory, dam-gate trail closure, and 2026 cyanotoxin news)",
+      "www.cityofsalem.net (Restoring the Willamette River and home)"
+    ],
+    "retainedGatedOrOffline": [
+      {
+        "url": "https://www.cityofcamas.us/parksrec/page/round-lake-dam-trail-closure-122126",
+        "result": "HTTP 403 Drupal login gate in headless Chromium",
+        "affects": [
+          "round-lake-west-bank"
+        ]
+      },
+      {
+        "url": "https://www.portland.gov/parks/elk-rock-island",
+        "result": "HTTP 403 access denied in headless Chromium",
+        "affects": [
+          "or-elk-rock-bank"
+        ]
+      },
+      {
+        "url": "https://www.milwaukieoregon.gov/sites/default/files/fileattachments/planning/page/42831/elk_rock_island_mp.pdf",
+        "result": "HTTP 404 not found in headless Chromium",
+        "affects": [
+          "or-elk-rock-bank"
+        ]
+      },
+      {
+        "url": "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=289348",
+        "result": "Interactive Oregon Secretary of State CAPTCHA challenge (not bypassed)",
+        "affects": [
+          "salmon-river-knight-park-bank"
+        ]
+      },
+      {
+        "url": "https://www.indianspringstroutfarm.com/",
+        "result": "Domain lookup failure (ERR_NAME_NOT_RESOLVED) in headless Chromium",
+        "affects": [
+          "indian-springs-trout-farm (stocking and seasonality retained; availability refreshed from live Oregon Department of Fish and Wildlife operator list PDF and directory)"
+        ]
+      },
+      {
+        "url": "https://oregonfishingclub.com/ (member bulletins and stocking)",
+        "result": "Public property pages loaded HTTP 200; member stocking and fishing reports sit behind login wall",
+        "affects": [
+          "29 ofc-* records (availability refreshed; 15 stocking and 29 seasonality retained)"
+        ]
+      }
+    ],
+    "archivalOrSecondaryNotes": [
+      "Two static archival water-quality PDFs failed automated fetch (2022 Oregon Health Authority PDF TLS chain error and 2023 Washington Department of Health press release HTTP 403); live governing state advisory pages and ArcGIS layers succeeded.",
+      "Historical news or secondary pages (old Polk IO, 2018 Statesman Journal, Expedia, coots.org TLS certificate hostname mismatch, Oregon Fish Reports HTTP 403 in direct requests and HTTP 429 in headless Chromium, and legacy pre-migration county PDFs) were superseded by live governing land-manager pages verified on December 29."
+    ]
+  },
+  "snowReadings": {
+    "snowStationMeasurementsDate": "2026-12-28",
+    "snowAnalysisModelValidUtc": "2026-12-29T06:00:00Z",
+    "sites": [
+      {
+        "spotId": "frog-lake-west-bank",
+        "station": "401:OR:SNTL (Clear Lake)",
+        "measuredSnowDepthIn": 26,
+        "measuredSweIn": 5.3,
+        "estimatedSnowDepthMeters": 0.84,
+        "estimatedSnowDepthIn": 33,
+        "estimatedSweMm": 219
+      },
+      {
+        "spotId": "mirror-lake-loop-bank",
+        "station": "655:OR:SNTL (Mud Ridge)",
+        "measuredSnowDepthIn": 36,
+        "measuredSweIn": 9.3,
+        "estimatedSnowDepthMeters": 1.06,
+        "estimatedSnowDepthIn": 42,
+        "estimatedSweMm": 290
+      },
+      {
+        "spotId": "lower-twin-lake-shore",
+        "station": "655:OR:SNTL (Mud Ridge)",
+        "measuredSnowDepthIn": 36,
+        "measuredSweIn": 9.3,
+        "estimatedSnowDepthMeters": 1.01,
+        "estimatedSnowDepthIn": 40,
+        "estimatedSweMm": 276
+      },
+      {
+        "spotId": "trillium-lake-dam-bank",
+        "station": null,
+        "estimatedSnowDepthMeters": 0.95,
+        "estimatedSnowDepthIn": 37,
+        "estimatedSweMm": 263,
+        "note": "Context only; site is still closed for its May 1 through December 1 day-use season."
+      },
+      {
+        "spotId": "kingsley-reservoir-day-bank",
+        "station": "504:OR:SNTL (Greenpoint, Dec 27)",
+        "measuredSnowDepthIn": 15,
+        "measuredSweIn": 5,
+        "estimatedSnowDepthMeters": 0.23,
+        "estimatedSnowDepthIn": 9,
+        "estimatedSweMm": 64,
+        "note": "Already checked December 28; left untouched in data/spots.json."
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "aumsville-ponds-young-lake-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-26"
+    },
+    {
+      "id": "austin-point-columbia-beach",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 7,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "benson-lake-west-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "bikini-pond-mayer-state-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "bingen-sailboard-park-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "blackberry-beach-columbia-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "bonneville-north-shore-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 3,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "calapooia-mckercher-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-15"
+    },
+    {
+      "id": "cape-meares-lake-bayocean-fishing-dock",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "cape-meares-lake-bayocean-roadside-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "cascade-locks-canal-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "cathedral-park-downstream-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "cathedral-park-upstream-fishing-pier",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "chapman-landing-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "cheadle-lake-main-park-fishing-access",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "chehalis-river-porter-bridge-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "clackamette-willamette-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "clear-lake-hood-day-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 3,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-01"
+    },
+    {
+      "id": "coffenbury-lake-north-ramp-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "coffenbury-lake-south-picnic-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "coldwater-lake-designated-shore",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-15"
+    },
+    {
+      "id": "columbia-aldrich-point-ramp-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "columbia-county-line-park-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "columbia-giles-french-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "columbia-grey-cliffs-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "columbia-jones-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "columbia-knappa-docks-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "columbia-pixie-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "columbia-rainier-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "columbia-river-mid-mayer-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "columbia-river-west-mayer-salisbury-slough-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "columbia-sams-walker-day-use-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-01"
+    },
+    {
+      "id": "cottonwood-beach-washougal-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 6,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "coweeman-tam-oshanter-park-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "cowlitz-al-helenberg-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "cowlitz-barrier-dam-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "cowlitz-cook-ferry-trail-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "cowlitz-i5-mandy-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "cowlitz-mission-bar",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "cowlitz-toledo-front-street-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "deep-lake-millersylvania-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "detroit-lake-flats-day-use-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-01"
+    },
+    {
+      "id": "detroit-lake-hoover-campground-pier",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-01"
+    },
+    {
+      "id": "dibblee-beach-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "dougs-beach-shore",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "drano-lake-hatchery-road-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "east-fork-cemetery-bend",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "east-fork-john-pollock-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "east-fork-paradise-point-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 7,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "east-fork-timmens-landing-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "east-pond-klineline",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "eastbank-duckworth-fishing",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "elochoman-beaver-creek-easement",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "fort-borst-pond",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "foster-reservoir-lewis-creek-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-20"
+    },
+    {
+      "id": "foster-reservoir-sunnyside-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-18"
+    },
+    {
+      "id": "freeway-lakes-east-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "frenchmans-bar-columbia-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "frog-lake-west-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "availability": "changed"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-15"
+    },
+    {
+      "id": "george-rogers-main-beach",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "gilbert-river-big-eddy-fishing-pier",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-14"
+    },
+    {
+      "id": "gleason-broughton-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "gnat-creek-campground-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-24"
+    },
+    {
+      "id": "gnat-creek-hatchery-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "goose-lake-skamania-day-use-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-15"
+    },
+    {
+      "id": "grays-covered-bridge-north-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "grays-river-kandoll-farm-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-16"
+    },
+    {
+      "id": "haapa-boat-launch",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "hadleys-landing-dock",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "hamilton-island-launch-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 3,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "hamilton-island-west-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 3,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "hicks-lake-wdfw-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-24"
+    },
+    {
+      "id": "high-rocks-park-gladstone",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "home-valley-columbia-beach",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 3,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "hood-nichols-basin-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "hood-river-hook-inner-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "horseshoe-lake-woodland",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 3,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-18"
+    },
+    {
+      "id": "indian-springs-trout-farm",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-03-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "indianspringstroutfarm.com failed domain resolution in both direct requests and a headless browser.",
+      "seasonalityBlocker": "indianspringstroutfarm.com failed domain resolution in both direct requests and a headless browser."
+    },
+    {
+      "id": "john-day-clatsop-county-park-fishing-dock",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "kalama-marine-rasmussen-beach",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "kalama-modrow-bridge-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "kelley-point-willamette-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "kilchis-mapes-creek-ramp-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "kress-lake",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "lake-lytle-12th-avenue-north-shore",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "lake-river-division-street-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "lake-river-mill-street-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "lake-sacajawea-longview",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-18"
+    },
+    {
+      "id": "langsdorf-landing-slough-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "laurance-lake-kinnikinnick-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-22"
+    },
+    {
+      "id": "lewis-cedar-creek-launch-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "lewis-clark-river-north-netul-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-24"
+    },
+    {
+      "id": "lewis-goerig-hayes-bridge-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "lewis-johnson-creek-walk-in-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "lewis-martin-pekin-wdfw-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "lewis-merwin-hatchery-launch-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "lewis-pekin-ferry-private-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "little-ash-lake-shore",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "little-nestucca-refuge-highway-130-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "little-white-moss-creek-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 6,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-14"
+    },
+    {
+      "id": "little-white-salmon-oklahoma-campground-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-14"
+    },
+    {
+      "id": "lost-lake-clatsop-east-inlet-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-08"
+    },
+    {
+      "id": "lost-lake-hood-river-usfs-shore",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-15"
+    },
+    {
+      "id": "lower-twin-lake-shore",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "availability": "changed"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-15"
+    },
+    {
+      "id": "martin-bar-columbia-public-strip",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "meldrum-bar-south-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "mill-creek-aumsville-mill-creek-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-15"
+    },
+    {
+      "id": "mill-creek-porter-boone-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-15"
+    },
+    {
+      "id": "mirror-lake-loop-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "availability": "changed"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-15"
+    },
+    {
+      "id": "mosier-rock-creek-beach",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "naselle-river-hatchery-signed-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "naselle-river-highway-4-bennos-easement",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-16"
+    },
+    {
+      "id": "necanicum-klootchy-creek-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-24"
+    },
+    {
+      "id": "nedonna-pond-west-side-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "nehalem-anderson",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 6,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "nehalem-falls-campground-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "nehalem-spruce-run-campground-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "nestucca-bay-two-rivers-refuge-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "nestucca-cloverdale-odfw-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "nestucca-farmer-creek-vicinity-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "nestucca-first-bridge-odfw-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "nestucca-fishers-point-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "nestucca-mugg-county-park-fishing-deck",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "nestucca-raines-resort-fishing-dock",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "nestucca-woods-county-campground-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "north-fork-nehalem-aldervale-ramp-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "north-fork-nehalem-county-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "north-santiam-buell-miller-ramp-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "north-santiam-county-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "north-santiam-fishermens-bend-overlook",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "north-santiam-john-neal-memorial-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-22"
+    },
+    {
+      "id": "north-santiam-kimmel-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-24"
+    },
+    {
+      "id": "north-santiam-lyons-mehama-ramp-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "north-santiam-packsaddle-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-16"
+    },
+    {
+      "id": "north-santiam-stayton-bridge-ramp-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "ofc-big-creek",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-big-little-tree-lakes",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-blue-den-lake-pond",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-brookside-inn-pond",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-burdick-pond",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-clackamas-river",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-crabtree-creek-pond",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-eagle-creek-3",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-hartland-lake",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-highland-ponds",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-howell-ponds",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-molalla-river",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-nestucca-pipeline",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-nestucca-river-1",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-north-santiam-park",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-north-santiam-pond",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-north-santiam-river",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-pudding-river-at-pats-acres",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-rainier-lakes-pond",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-salmon-river-otis",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-schmadeke-pond",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-south-santiam-bates-bridge",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-summerlin-ponds",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-tom-molly-ponds",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-trask-river-2",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-turner-lake",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-twin-oaks-pond",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "stocking": "retained",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "stockingBlocker": "Oregon Fishing Club stocking schedules sit behind a member login wall.",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-washougal-river",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "ofc-wilson-river",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged",
+        "waterQuality": "verified unchanged",
+        "seasonality": "retained"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-02-15",
+      "waterQualityCheckedAtAfter": "2026-12-29",
+      "seasonalityBlocker": "Oregon Fishing Club fishing reports sit behind a member login wall."
+    },
+    {
+      "id": "or-alton-baker-canal-day-island-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-23"
+    },
+    {
+      "id": "or-alton-baker-willamette-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-23"
+    },
+    {
+      "id": "or-boones-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-canby-river-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-cross-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-24"
+    },
+    {
+      "id": "or-delta-ponds-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-23"
+    },
+    {
+      "id": "or-elk-rock-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "availability": "retained"
+      },
+      "availabilityBlocker": "Portland Parks returned access denied on https://www.portland.gov/parks/elk-rock-island and the City of Milwaukie master-plan PDF returned not found in a headless browser, leaving no live governing notice for bank-fishing permission.",
+      "availabilityCheckedAtAfter": "2026-12-27"
+    },
+    {
+      "id": "or-hebb-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-knights-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-meadowbrook-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-memorial-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-milwaukie-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-molalla-state-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-shipley-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-silverton-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "or-skinner-butte-willamette-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-23"
+    },
+    {
+      "id": "or-spongs-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "or-springfield-mill-race-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-23"
+    },
+    {
+      "id": "or-tryon-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-tualatin-space-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "or-west-bank-park-willamette-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-23"
+    },
+    {
+      "id": "or-willow-bend-willamette-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-23"
+    },
+    {
+      "id": "plummer-brick-wagner-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "prescott-beach-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "puget-island-wdfw-beach",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "roaring-river-county-park-pond-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-22"
+    },
+    {
+      "id": "rock-cove-fairgrounds-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "rock-creek-reservoir-wasco-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-15"
+    },
+    {
+      "id": "rooster-rock-slough-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "round-lake-west-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "availability": "retained"
+      },
+      "availabilityBlocker": "The December 21 City of Camas Round Lake Dam trail closure notice (https://www.cityofcamas.us/parksrec/page/round-lake-dam-trail-closure-122126) returned an access-denied login page in both direct requests and a headless browser, so current status past the November 30 dam-gate notice is still unconfirmed.",
+      "availabilityCheckedAtAfter": "2026-12-21"
+    },
+    {
+      "id": "rowland-lake-north-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "rowland-lake-south-highway-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "salmon-creek-klineline-stream-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "salmon-river-knight-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "retained"
+      },
+      "availabilityBlocker": "The Oregon Secretary of State administrative rule page (https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=289348) requires an interactive CAPTCHA challenge, which was not bypassed. Because the state rule governing the site could not be re-read, earlier dates were retained.",
+      "availabilityCheckedAtAfter": "2026-12-14"
+    },
+    {
+      "id": "sandy-barlow-carry-in-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "sandy-dabney-riverfront-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "sandy-glenn-otto-beach",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "skamokawa-vista-columbia-beach",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "slough-elrod",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "small-fry-lake-promontory-youth-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "south-santiam-waterloo-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "steamboat-landing-washougal-dock",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 6,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "stevenson-bobs-beach-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "stevenson-leavens-point-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "stevenson-pebble-beach-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "sunset-lake-clatsop-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "swan-island-ramp-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "swift-forest-camp-day-use-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-30"
+    },
+    {
+      "id": "three-rivers-cedar-creek-hatchery-public-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "tillamook-bay-memaloose-point-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "tillamook-brad-dawson-tidewater-fishing-platform",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "tilton-river-gust-backstrom-park-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "timber-linn-lake-north-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "timothy-lake-cove-day-use-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-15"
+    },
+    {
+      "id": "timothy-lake-pine-point-fishing-deck",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-01"
+    },
+    {
+      "id": "timothy-lake-west-shore-day-use-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-15"
+    },
+    {
+      "id": "toutle-harry-gardner-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "town-lake-tillamook-fishing-dock",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "trask-carnahan-city-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "trask-river-county-campground-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "trask-river-hospital-hole-paid-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "trillium-lake-dam-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 2,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-30"
+    },
+    {
+      "id": "trojan-pond",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "tualatin-browns-ferry",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "tualatin-jurgens",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "tualatin-rood-bridge",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "tunnel-lake-west-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "upper-clackamas-alder-flat-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-14"
+    },
+    {
+      "id": "upper-clackamas-big-eddy-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-14"
+    },
+    {
+      "id": "upper-clackamas-memaloose-bridge-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-14"
+    },
+    {
+      "id": "upper-clackamas-riverside-trail-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-14"
+    },
+    {
+      "id": "upper-north-santiam-mccoy-creek-bridge-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-15"
+    },
+    {
+      "id": "vancouver-lake-flushing-channel-shore",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "vernonia-lake",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "viento-columbia-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "wahtum-lake-usfs-campground-shore",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-06-15"
+    },
+    {
+      "id": "wallace-pond-ray-road-north-pier",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "wallace-pond-toledo",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "walton-beach-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 3,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "ward-lake-wdfw-bank",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-04-24"
+    },
+    {
+      "id": "washougal-hathaway-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "washougal-river-sandy-swimming-hole",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "washougal-waterfront-park-beach",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "white-river-keeps-mill-campground-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-06-01"
+    },
+    {
+      "id": "white-salmon-northwestern-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 2,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-05-14"
+    },
+    {
+      "id": "willamette-anderson-point-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "willamette-crystal-lake-boat-landing-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "willamette-eola-bend-county-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-03-15"
+    },
+    {
+      "id": "willamette-hyak-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "willamette-independence-riverview-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 4,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-01"
+    },
+    {
+      "id": "willamette-independence-sports-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-16"
+    },
+    {
+      "id": "willamette-irish-bend-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-23"
+    },
+    {
+      "id": "willamette-mccartney-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-23"
+    },
+    {
+      "id": "willamette-michaels-landing-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-24"
+    },
+    {
+      "id": "willamette-park-goodnight-avenue-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-24"
+    },
+    {
+      "id": "willamette-peoria-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "willamette-takena-landing-park-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "willow-bar-beach-bank",
+      "state": "OR",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 3,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "willow-grove-columbia-beach",
+      "state": "WA",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "wilson-mills-bridge-gravel-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-12"
+    },
+    {
+      "id": "wilson-river-footbridge-day-use-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-15"
+    },
+    {
+      "id": "wilson-river-keenig-creek-day-use-bank",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "wintler-beach-east-bank",
+      "state": "WA",
+      "hasSharedOverride": true,
+      "previousOverrideRevision": 5,
+      "actions": {
+        "waterQuality": "verified unchanged"
+      },
+      "waterQualityCheckedAtAfter": "2026-12-29"
+    },
+    {
+      "id": "yamhill-lafayette",
+      "state": "OR",
+      "hasSharedOverride": false,
+      "previousOverrideRevision": 0,
+      "actions": {
+        "availability": "verified unchanged"
+      },
+      "availabilityCheckedAtAfter": "2026-12-29",
+      "nextReviewAtAfter": "2027-01-26"
+    }
+  ]
+}
