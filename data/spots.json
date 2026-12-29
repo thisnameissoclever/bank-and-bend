@@ -281010,5 +281010,3542 @@
       ],
       "reviewedAt": "2026-12-29"
     }
+  },
+  {
+    "id": "little-north-santiam-canyon-creek-bank",
+    "name": "Little North Santiam River · Canyon Creek Recreation Site bank",
+    "generalAreaName": "Canyon Creek Recreation Site",
+    "state": "OR",
+    "region": "Lyons · Marion County",
+    "waterType": "river",
+    "waterSpeed": [
+      "slow"
+    ],
+    "lat": 44.80123,
+    "lng": -122.47974,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "Bureau of Land Management day-use recreation site downstream from Elkhorn Valley on North Fork Road where day use, swimming, fishing, and picnicking are open along a broad emerald pool and open gravel bar on the Little North Santiam River.",
+    "scores": {
+      "seclusion": 6,
+      "bankQuantity": 7,
+      "bankQuality": 8,
+      "accessEase": 8,
+      "waterManageability": 7,
+      "scenery": 9,
+      "seasonalProspects": null,
+      "evidence": 8
+    },
+    "scoreReasons": {
+      "seclusion": "Moderate tree screening around the gravel bar bend reduces direct sightlines from North Fork Road, though summer swimmers share the pool.",
+      "bankQuantity": "Broad open sand-and-gravel bar along the inside bend accommodates multiple bank anglers without crowding.",
+      "bankQuality": "Open dry gravel bar footing is clear of overhanging brush on July 2025 aerial imagery.",
+      "accessEase": "Short, direct walk of roughly 95 meters along the loop path from the paved and gravel day-use apron off North Fork Road.",
+      "waterManageability": "Slow inside-bend emerald pool sits beside a moderate riffle edge, keeping shore casting manageable at ordinary flows.",
+      "scenery": "Forested foothills canyon framing a clear emerald pool on the Little North Santiam River.",
+      "seasonalProspects": "Hatchery steelhead is open all year, wild steelhead opens July 1 through August 31, and coho salmon opens January 1 through August 31 and October 15 through December 31; angling is restricted to artificial flies and lures year-round for all species, and trout are catch-and-release only May 22 through October 31.",
+      "evidence": "Live Bureau of Land Management guidance explicitly lists fishing, Oregon Department of Fish and Wildlife Willamette Zone rules establish salmon and steelhead seasons and year-round flies-and-lures gear rules, and July 2025 aerial imagery clearly resolves the parking apron and dry gravel bar."
+    },
+    "sources": [
+      {
+        "id": "blm-elkhorn-20261229",
+        "title": "Bureau of Land Management: Elkhorn Valley Recreation Site",
+        "url": "https://www.blm.gov/visit/elkhorn-valley-recreation-site",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Canyon Creek Recreation Site is located downstream from Elkhorn Valley and is open for day use including swimming, fishing, and picnicking, and notes that standard recreation fees apply."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets Little North Fork Santiam River rules: open all year for hatchery steelhead, open July 1 through August 31 for wild steelhead, and open January 1 through August 31 and October 15 through December 31 for coho salmon. No bait exception is listed, so angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and catch-and-release trout May 22 through October 31)."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation Updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-12-18",
+        "kind": "regulations",
+        "supports": "Extends two-rod validation through December 31, 2026 in Willamette River tributaries open to coho salmon retention, covering all game and non-game fish except sturgeon."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no site-specific fish consumption advisory for the Little North Santiam River."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no active cyanobacteria advisory for the Little North Santiam River."
+      },
+      {
+        "id": "esri-canyon-creek-20261229",
+        "title": "Esri World Imagery aerial export: Canyon Creek Recreation Site lot and gravel bar",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.481800,44.799300,-122.476800,44.802900&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-07-24",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-07-24, inspected 2026-12-29) verifies the day-use parking apron off North Fork Road (44.80102, -122.47892) and a broad dry sand-and-gravel bar on the inside bend of an emerald river pool (44.80123, -122.47974)."
+      }
+    ],
+    "parking": {
+      "lat": 44.80102,
+      "lng": -122.47892,
+      "label": "Canyon Creek Recreation Site day-use lot",
+      "confidence": "Documented day-use parking area",
+      "notes": "Paved and gravel day-use parking apron directly off North Fork Road SE on Bureau of Land Management land.",
+      "sourceIds": [
+        "blm-elkhorn-20261229",
+        "esri-canyon-creek-20261229"
+      ]
+    },
+    "fishing": {
+      "lat": 44.80123,
+      "lng": -122.47974,
+      "label": "Inside-bend gravel bar at Canyon Creek pool",
+      "confidence": "Matched to aerial imagery",
+      "notes": "Broad dry sand-and-gravel bar along the inside bend of the emerald pool west of the day-use lot.",
+      "sourceIds": [
+        "blm-elkhorn-20261229",
+        "esri-canyon-creek-20261229"
+      ]
+    },
+    "visualVerification": {
+      "status": "checked",
+      "method": "Centered Esri World Imagery export inspected over the day-use apron, connector path, and gravel bar.",
+      "notes": "Parking apron, short approach, and dry inside-bend gravel bar at the emerald pool are clearly resolved on July 24, 2025 imagery.",
+      "sourceIds": [
+        "esri-canyon-creek-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": [
+        2,
+        4
+      ],
+      "description": "Walk roughly 95 meters along the loop path west from the North Fork Road day-use parking apron down to the broad sand-and-gravel bar on the inside bend."
+    },
+    "accessNotes": "Follow North Fork Road SE east from Highway 22 near Mehama to the signed Bureau of Land Management Canyon Creek Recreation Site. Day use only; standard recreation fees apply, and check posted pay-station and winter gate signage before visiting.",
+    "retentionNotes": "On the Little North Fork Santiam River, hatchery steelhead is open all year, wild steelhead is open July 1 through August 31, and coho salmon is open January 1 through August 31 and October 15 through December 31. Angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and trout); bait is prohibited. Trout are catch-and-release only from May 22 through October 31. A valid Two-Rod Validation applies through December 31, 2026 while open to coho salmon retention.",
+    "seasonNotes": "Best keeper prospects align with summer steelhead (July through August) and fall or winter steelhead and coho salmon returns; bait is prohibited year-round and trout are catch-and-release only.",
+    "crowdNotes": "Heavy swimming use during hot July and August afternoons; early mornings and autumn through spring days are quieter.",
+    "currentStatus": {
+      "label": "Open for day use",
+      "summary": "Bureau of Land Management lists Canyon Creek Recreation Site open for day use including fishing, swimming, and picnicking.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm posted day-use fee rates, pass acceptance, and winter gate hours at the North Fork Road entrance."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as active supported listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "supported",
+      "checkedAt": "2026-12-29",
+      "summary": "Public day-use parking, fishing permission, and dry inside-bend gravel bar footing are supported by live Bureau of Land Management guidance and July 2025 aerial imagery.",
+      "parkingVerified": true,
+      "fishingVerified": true,
+      "routeVerified": true,
+      "sourceIds": [
+        "blm-elkhorn-20261229",
+        "odfw-willamette-zone-20261229",
+        "esri-canyon-creek-20261229"
+      ],
+      "findings": [
+        "Bureau of Land Management explicitly confirms Canyon Creek Recreation Site is open for day use including fishing, swimming, and picnicking.",
+        "Centered July 24, 2025 imagery resolves the day-use apron off North Fork Road and the broad dry gravel bar roughly 95 meters along the loop path west (69 meters straight-line).",
+        "Oregon Department of Fish and Wildlife Willamette Zone rules establish year-round hatchery steelhead, summer wild steelhead, and split coho salmon seasons using artificial flies and lures only year-round."
+      ]
+    },
+    "availability": {
+      "active": true,
+      "reason": "Bureau of Land Management lists Canyon Creek Recreation Site open for day use including fishing, with verified parking and gravel-bar casting footing.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-03-15",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/elkhorn-valley-recreation-site",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-canyon-creek-20261229"
+      ],
+      "limitations": [
+        "Summer swimming crowds reduce solitude during warm afternoons."
+      ],
+      "physicalSpaceScore": 8,
+      "physicalSpaceReason": "Wide sand-and-gravel bar along the inside bend provides ample spacing for multiple shore anglers."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "Oregon Health Authority lists no active cyanobacteria advisory and no site-specific fish consumption advisory for the Little North Santiam River.",
+      "limitation": "Absence of a posted advisory does not replace day-of-visit water checks or recent sampling.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish advisories and the harmful algae layer.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        6,
+        6,
+        5,
+        5,
+        5,
+        6,
+        7,
+        7,
+        4,
+        5,
+        6,
+        6
+      ],
+      "rationale": "Reflects Little North Fork Santiam River hatchery steelhead (open all year), wild steelhead (July 1 through August 31), and coho salmon (January 1 through August 31 and October 15 through December 31) using artificial flies and lures year-round; trout are catch-and-release only May 22 through October 31.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-updates-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "little-north-santiam-elkhorn-valley-bank",
+    "name": "Little North Santiam River · Elkhorn Valley Recreation Site bank",
+    "generalAreaName": "Elkhorn Valley Recreation Site",
+    "state": "OR",
+    "region": "Lyons · Marion County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 44.79907,
+    "lng": -122.45444,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "Bureau of Land Management site on the Little North Santiam River upstream of Canyon Creek where camping is closed following wildfire damage while limited picnic areas in the first loop are open for day use.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until an open day-use casting bank clear of post-fire closures is confirmed.",
+      "bankQuantity": "No basis yet because upper loops are closed and tree cover hides usable shoreline segments.",
+      "bankQuality": "No basis yet until rocky river ledge footing below the open first loop is confirmed.",
+      "accessEase": "No basis yet; paved first-loop parking is verified, while safe bank access and closure boundaries down to the river still need on-site confirmation.",
+      "waterManageability": "No basis yet until the exact casting stance along the canyon ledge is verified.",
+      "scenery": "Recovering forested foothills canyon along the clear Little North Santiam River.",
+      "seasonalProspects": "No basis yet until an open legal casting stance between the first day-use loop and closed upper loops is confirmed.",
+      "evidence": "Live Bureau of Land Management guidance confirms limited day use with camping closed, Oregon State Marine Board maps a hand-carry launch upstream, and July 2025 aerial imagery verifies the paved first loop."
+    },
+    "sources": [
+      {
+        "id": "blm-elkhorn-20261229",
+        "title": "Bureau of Land Management: Elkhorn Valley Recreation Site",
+        "url": "https://www.blm.gov/visit/elkhorn-valley-recreation-site",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms limited picnic areas at Elkhorn Valley Recreation Site are open for day use while camping stays closed following wildfire damage, and notes that standard recreation fees apply."
+      },
+      {
+        "id": "osmb-elkhorn-20261229",
+        "title": "Oregon State Marine Board: Boating Access Sites Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Maps Elkhorn Valley Campground as a hand-carry boat launch with no listed manager or owner on the Little North Santiam River (44.80160, -122.44560)."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets Little North Fork Santiam River rules: open all year for hatchery steelhead, open July 1 through August 31 for wild steelhead, and open January 1 through August 31 and October 15 through December 31 for coho salmon. No bait exception is listed, so angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and catch-and-release trout May 22 through October 31)."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation Updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-12-18",
+        "kind": "regulations",
+        "supports": "Extends two-rod validation through December 31, 2026 in Willamette River tributaries open to coho salmon retention, covering all game and non-game fish except sturgeon."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no site-specific fish consumption advisory for the Little North Santiam River."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no active cyanobacteria advisory for the Little North Santiam River."
+      },
+      {
+        "id": "esri-elkhorn-valley-20261229",
+        "title": "Esri World Imagery aerial export: Elkhorn Valley first day-use loop",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.456940,44.797270,-122.451940,44.800870&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-07-24",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-07-24, inspected 2026-12-29) verifies the paved first day-use parking loop (44.79907, -122.45444). Rocky river edges and closure signs need on-site confirmation."
+      }
+    ],
+    "parking": {
+      "lat": 44.79907,
+      "lng": -122.45444,
+      "label": "Elkhorn Valley first day-use parking loop",
+      "confidence": "Documented paved parking loop",
+      "notes": "Open paved first day-use loop off North Fork Road SE. Do not enter upper campground loops closed after wildfire damage.",
+      "sourceIds": [
+        "blm-elkhorn-20261229",
+        "esri-elkhorn-valley-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Rocky river ledge footing and post-fire closure signs separating the open first day-use loop from closed upper loops are not visible on July 2025 aerial imagery, keeping the fishing pin withheld pending on-site confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the first day-use loop and adjacent river edge.",
+      "notes": "Paved first day-use loop is clear; bank footing, trail access, and wildfire closure signs need field verification.",
+      "sourceIds": [
+        "esri-elkhorn-valley-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk toward the Little North Santiam River from the open first day-use loop; safe footing and posted closure boundaries still need confirmation."
+    },
+    "accessNotes": "Reached via North Fork Road SE upstream of Canyon Creek Recreation Site. Limited picnic areas are open for day use while camping and upper loops stay closed; standard recreation fees apply.",
+    "retentionNotes": "On the Little North Fork Santiam River, hatchery steelhead is open all year, wild steelhead is open July 1 through August 31, and coho salmon is open January 1 through August 31 and October 15 through December 31. Angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and trout); bait is prohibited. Trout are catch-and-release only from May 22 through October 31. A valid Two-Rod Validation applies through December 31, 2026 while open to coho salmon retention.",
+    "seasonNotes": "Wildfire recovery closures limit available areas year-round; summer steelhead and fall or winter steelhead and coho drive keeper prospects once bank access is confirmed.",
+    "crowdNotes": "Lighter visitor use than Canyon Creek while overnight camping stays closed.",
+    "currentStatus": {
+      "label": "Day-use bank footing needs confirmation",
+      "summary": "Bureau of Land Management keeps limited picnic areas open for day use with camping closed; rocky ledge footing and closure boundaries need confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm posted closure signs between the open first day-use loop and closed upper campground loops.",
+      "Confirm safe dry river-bank footing below the open day-use area."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; Oregon State Marine Board OBJECTID 1418; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Paved first-loop parking and limited day use are confirmed, while rocky bank footing and wildfire closure boundaries still need confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "blm-elkhorn-20261229",
+        "osmb-elkhorn-20261229",
+        "esri-elkhorn-valley-20261229"
+      ],
+      "findings": [
+        "Bureau of Land Management confirms limited picnic areas are open for day use while camping stays closed.",
+        "Centered July 24, 2025 aerial imagery resolves the paved first day-use loop.",
+        "Rocky river ledge footing and closure signs between open and closed loops need on-site confirmation."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Limited day-use picnic areas are open while camping stays closed after wildfire damage; rocky bank footing and posted closure boundaries between the open first loop and closed upper loops need on-site confirmation before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-15",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/elkhorn-valley-recreation-site",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-elkhorn-valley-20261229"
+      ],
+      "limitations": [
+        "Exact shore-fishing stance and sightlines from the open picnic loop are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until an open casting stretch below the first day-use loop is confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "Oregon Health Authority lists no active cyanobacteria advisory and no site-specific fish consumption advisory for the Little North Santiam River.",
+      "limitation": "Absence of a posted advisory does not replace day-of-visit water checks or recent sampling.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish advisories and the harmful algae layer.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until an open bank position clear of post-fire closures is confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-updates-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "little-north-santiam-north-fork-park-bank",
+    "name": "Little North Santiam River · North Fork Park bank",
+    "generalAreaName": "North Fork Park",
+    "state": "OR",
+    "region": "Lyons · Marion County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 44.79745,
+    "lng": -122.56624,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "Marion County day-use park inside a bend of the Little North Santiam River on North Fork Road SE with trails, restrooms, and a seasonal April 1 through October 31 operating window.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until seasonal reopening and the active casting bank position are confirmed.",
+      "bankQuantity": "No basis yet until legal public frontage along the river bend is verified on site.",
+      "bankQuality": "No basis yet until bank footing is confirmed after seasonal winter closure.",
+      "accessEase": "No basis yet; the paved striped parking lot inside the river bend is verified, while the park is closed November 1 through March 31 and post-closure gate operation and bank footing need confirmation upon reopening.",
+      "waterManageability": "No basis yet until flows and casting room along the bend are confirmed.",
+      "scenery": "Sweeping gravel-bar bend along the recovering Little North Santiam River valley.",
+      "seasonalProspects": "No basis yet while the park is closed November 1 through March 31 and bank footing needs confirmation.",
+      "evidence": "Marion County Parks records seasonal April 1 through October 31 day use and a $5 vehicle fee, and May 2024 aerial imagery shows a striped paved parking lot and gravel trail inside the river bend."
+    },
+    "sources": [
+      {
+        "id": "marion-north-fork-hub-20261229",
+        "title": "Marion County Parks: North Fork Park",
+        "url": "https://park-marioncounty.hub.arcgis.com/pages/NorthFork",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms North Fork Park at 24450 North Fork Road SE is open sunrise to sunset April 1 through October 31, closed November 1 through March 31, with a $5 per vehicle per day parking pass ($30 annual pass); its feature graphic lists fishing, picnic tables, restrooms, water access, and dogs under owner's control."
+      },
+      {
+        "id": "marion-parks-layer-20261229",
+        "title": "Marion County Parks Public Access Layer",
+        "url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Maps the 15-acre North Fork Park boundary along the Little North Santiam River on North Fork Road SE."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets Little North Fork Santiam River rules: open all year for hatchery steelhead, open July 1 through August 31 for wild steelhead, and open January 1 through August 31 and October 15 through December 31 for coho salmon. No bait exception is listed, so angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and catch-and-release trout May 22 through October 31)."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation Updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-12-18",
+        "kind": "regulations",
+        "supports": "Extends two-rod validation through December 31, 2026 in Willamette River tributaries open to coho salmon retention, covering all game and non-game fish except sturgeon."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no site-specific fish consumption advisory for the Little North Santiam River."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no active cyanobacteria advisory for the Little North Santiam River."
+      },
+      {
+        "id": "esri-north-fork-20261229",
+        "title": "Esri World Imagery aerial export: North Fork Park paved lot and river bend",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.568740,44.795650,-122.563740,44.799250&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2024-05-13",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2024-05-13, inspected 2026-12-29) verifies the paved striped parking lot inside the horseshoe river bend off North Fork Road SE (44.79782, -122.56557) with a gravel trail reaching the west gravel bar; winter closure keeps gate operation and dry bank footing pending spring reopening."
+      }
+    ],
+    "parking": {
+      "lat": 44.79782,
+      "lng": -122.56557,
+      "label": "North Fork Park paved river-bend lot",
+      "confidence": "Documented paved parking lot",
+      "notes": "Striped paved day-use lot inside the horseshoe bend off North Fork Road SE. Park is closed November 1 through March 31; $5 per vehicle per day pass ($30 annual pass) applies April 1 through October 31.",
+      "sourceIds": [
+        "marion-north-fork-hub-20261229",
+        "marion-parks-layer-20261229",
+        "esri-north-fork-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Safe casting footing along the gravel bar visible on May 2024 imagery needs on-site confirmation after the November 1 through March 31 winter closure."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the park parking lot, river bend, and gravel bar.",
+      "notes": "Striped paved lot (44.79782, -122.56557) and wide gravel trail to the west river bar are verified on May 13, 2024 imagery; park is closed November 1 through March 31.",
+      "sourceIds": [
+        "esri-north-fork-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk-in distance from the paved river-bend lot down the gravel trail to the shoreline needs confirmation upon April 1 reopening."
+    },
+    "accessNotes": "Located at 24450 North Fork Road SE along the Little North Santiam River. Open sunrise to sunset April 1 through October 31 with a $5 per vehicle per day parking pass ($30 Marion County annual pass); closed November 1 through March 31.",
+    "retentionNotes": "On the Little North Fork Santiam River, hatchery steelhead is open all year, wild steelhead is open July 1 through August 31, and coho salmon is open January 1 through August 31 and October 15 through December 31. Angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and trout); bait is prohibited. Trout are catch-and-release only from May 22 through October 31. A valid Two-Rod Validation applies through December 31, 2026 while open to coho salmon retention.",
+    "seasonNotes": "Park is closed November 1 through March 31; summer steelhead and late-spring or autumn salmon and steelhead periods align with open park months.",
+    "crowdNotes": "Popular summer day-use bend along North Fork Road SE.",
+    "currentStatus": {
+      "label": "Closed for the season",
+      "summary": "Marion County closes North Fork Park November 1 through March 31 and opens April 1 through October 31; the paved river-bend lot is verified while winter closure keeps bank footing pending reopening.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm April 1, 2027 reopening, seasonal gate operation, and safe casting footing along the west gravel bar."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; Marion County Parks Public Access OBJECTID 7; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Marion County confirms seasonal April 1 through October 31 day use with fishing and May 2024 imagery verifies the paved lot inside the river bend, while winter closure keeps gate operation and dry bank footing pending reopening.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "marion-north-fork-hub-20261229",
+        "marion-parks-layer-20261229",
+        "esri-north-fork-20261229"
+      ],
+      "findings": [
+        "Marion County Parks lists North Fork Park open April 1 through October 31 and closed November 1 through March 31, with fishing shown on its feature graphic.",
+        "May 13, 2024 aerial imagery verifies the striped paved parking lot (44.79782, -122.56557) and gravel trail leading to the west river bend.",
+        "Seasonal gate operation and dry casting footing need confirmation upon April 1 reopening."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "North Fork Park is closed November 1 through March 31, and seasonal gate operation plus dry casting footing along the west gravel bar need confirmation upon April 1 reopening before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-05",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/NorthFork",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-03-31",
+        "checkedAt": "2026-12-29",
+        "reason": "Marion County Parks closes North Fork Park for the season from November 1 through March 31.",
+        "sourceIds": [
+          "marion-north-fork-hub-20261229"
+        ]
+      }
+    ],
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-north-fork-20261229"
+      ],
+      "limitations": [
+        "Sightlines from North Fork Road SE and summer park use at the casting bar need confirmation when open."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until seasonal reopening and the active casting shoreline are confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "Oregon Health Authority lists no active cyanobacteria advisory and no site-specific fish consumption advisory for the Little North Santiam River.",
+      "limitation": "Absence of a posted advisory does not replace day-of-visit water checks or recent sampling.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish advisories and the harmful algae layer.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until seasonal reopening and dry casting footing are confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-updates-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "little-north-santiam-bear-creek-park-bank",
+    "name": "Little North Santiam River · Bear Creek Park bank",
+    "generalAreaName": "Bear Creek Park",
+    "state": "OR",
+    "region": "Lyons · Marion County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 44.80064,
+    "lng": -122.46949,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "Marion County day-use park on the Little North Santiam River along North Fork Road SE with trails, restrooms, and a seasonal April 1 through October 31 operating window; overnight camping is closed.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until seasonal reopening and the active day-use bank position are confirmed.",
+      "bankQuantity": "No basis yet because brush and trees line parts of the south river margin.",
+      "bankQuality": "No basis yet until safe bank footing below the day-use loop is verified after seasonal closure.",
+      "accessEase": "No basis yet; the paved day-use parking bay inside the park loop is verified, while the park is closed November 1 through March 31 and river-access trails need confirmation upon reopening.",
+      "waterManageability": "No basis yet until flows and casting space along the gravel riffles are confirmed.",
+      "scenery": "Recovering forested canyon north of North Fork Road SE along the emerald Little North Santiam River.",
+      "seasonalProspects": "No basis yet while the park is closed November 1 through March 31 and safe footing needs confirmation.",
+      "evidence": "Marion County Parks confirms April 1 through October 31 day use with camping unavailable, and July 2025 aerial imagery shows the loop road and riverfront gravel bars."
+    },
+    "sources": [
+      {
+        "id": "marion-bear-creek-hub-20261229",
+        "title": "Marion County Parks: Bear Creek Park",
+        "url": "https://park-marioncounty.hub.arcgis.com/pages/BearCreek",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Bear Creek Park at 29555 North Fork Road SE is open for day use sunrise to sunset April 1 through October 31, closed November 1 through March 31, with no camping currently available and a $5 per vehicle per day parking pass ($30 annual pass)."
+      },
+      {
+        "id": "marion-parks-layer-20261229",
+        "title": "Marion County Parks Public Access Layer",
+        "url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Maps the 15.5-acre Bear Creek Park boundary along the Little North Santiam River on North Fork Road SE."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets Little North Fork Santiam River rules: open all year for hatchery steelhead, open July 1 through August 31 for wild steelhead, and open January 1 through August 31 and October 15 through December 31 for coho salmon. No bait exception is listed, so angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and catch-and-release trout May 22 through October 31)."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation Updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-12-18",
+        "kind": "regulations",
+        "supports": "Extends two-rod validation through December 31, 2026 in Willamette River tributaries open to coho salmon retention, covering all game and non-game fish except sturgeon."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no site-specific fish consumption advisory for the Little North Santiam River."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no active cyanobacteria advisory for the Little North Santiam River."
+      },
+      {
+        "id": "esri-bear-creek-20261229",
+        "title": "Esri World Imagery aerial export: Bear Creek Park loop and riverfront",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.471990,44.798840,-122.466990,44.802440&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-07-24",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-07-24, inspected 2026-12-29) verifies the paved day-use parking bay (44.80041, -122.46976) along the internal park loop road north of North Fork Road SE beside visible gravel bars along the Little North Santiam River, while brush obscures exact path-to-bank connections."
+      }
+    ],
+    "parking": {
+      "lat": 44.80041,
+      "lng": -122.46976,
+      "label": "Bear Creek Park paved day-use lot",
+      "confidence": "Documented paved parking lot",
+      "notes": "Paved day-use parking bay along the internal park loop road north of North Fork Road SE. Park is closed November 1 through March 31; $5 per vehicle per day pass ($30 annual pass) applies April 1 through October 31, and overnight camping is unavailable.",
+      "sourceIds": [
+        "marion-bear-creek-hub-20261229",
+        "marion-parks-layer-20261229",
+        "esri-bear-creek-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Streamside vegetation obscures trail connections from the loop road to the south-bank gravel bars on July 2025 imagery, keeping the fishing pin withheld pending reopening confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the park loop road and Little North Santiam River margin.",
+      "notes": "Paved day-use parking bay (44.80041, -122.46976) along the internal loop road and adjacent river gravel bars are verified on July 24, 2025 imagery; brush hides exact foot-access paths to dry casting spots.",
+      "sourceIds": [
+        "esri-bear-creek-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk distance from day-use parking to dry gravel-bar footing needs confirmation when the park reopens April 1."
+    },
+    "accessNotes": "Located at 29555 North Fork Road SE in Lyons. Open sunrise to sunset for day use April 1 through October 31 with a $5 per vehicle per day parking pass ($30 annual pass); closed November 1 through March 31, and overnight camping is unavailable.",
+    "retentionNotes": "On the Little North Fork Santiam River, hatchery steelhead is open all year, wild steelhead is open July 1 through August 31, and coho salmon is open January 1 through August 31 and October 15 through December 31. Angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and trout); bait is prohibited. Trout are catch-and-release only from May 22 through October 31. A valid Two-Rod Validation applies through December 31, 2026 while open to coho salmon retention.",
+    "seasonNotes": "Closed November 1 through March 31; open day-use months overlap summer steelhead and early fall coho salmon windows.",
+    "crowdNotes": "Quieter than Canyon Creek when camping stays closed.",
+    "currentStatus": {
+      "label": "Closed for the season",
+      "summary": "Marion County closes Bear Creek Park November 1 through March 31; day use reopens April 1 through October 31 without camping.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm clear river-access trails and dry gravel-bar footing upon April 1, 2027 reopening."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; Marion County Parks Public Access OBJECTID 2 and Oregon Parklands OBJECTID 4579; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Marion County confirms April 1 through October 31 day use with camping unavailable and July 2025 imagery verifies the paved day-use parking bay, while winter closure and brush-covered trails keep bank footing unconfirmed.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "marion-bear-creek-hub-20261229",
+        "marion-parks-layer-20261229",
+        "esri-bear-creek-20261229"
+      ],
+      "findings": [
+        "Marion County Parks confirms Bear Creek Park is open for day use April 1 through October 31 and closed November 1 through March 31, with no camping currently available.",
+        "July 24, 2025 aerial imagery verifies the paved day-use parking bay (44.80041, -122.46976) along the internal loop road and adjacent Little North Santiam River gravel bars.",
+        "Clear river-access trails and dry gravel-bar footing need confirmation upon reopening."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Bear Creek Park is closed November 1 through March 31, and river-bank trail footing to the gravel bars needs confirmation upon April 1 reopening before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-05",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/BearCreek",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-03-31",
+        "checkedAt": "2026-12-29",
+        "reason": "Marion County Parks closes Bear Creek Park for the season from November 1 through March 31.",
+        "sourceIds": [
+          "marion-bear-creek-hub-20261229"
+        ]
+      }
+    ],
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-bear-creek-20261229"
+      ],
+      "limitations": [
+        "Active casting position along the gravel bars and sightlines from the loop road need confirmation when open."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until reopening and the usable riverfront are confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "Oregon Health Authority lists no active cyanobacteria advisory and no site-specific fish consumption advisory for the Little North Santiam River.",
+      "limitation": "Absence of a posted advisory does not replace day-of-visit water checks or recent sampling.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish advisories and the harmful algae layer.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until seasonal reopening and safe bank footing are confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-updates-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "little-north-santiam-salmon-falls-park-bank",
+    "name": "Little North Santiam River · Salmon Falls Park bank",
+    "generalAreaName": "Salmon Falls Park",
+    "state": "OR",
+    "region": "Lyons · Marion County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 44.83264,
+    "lng": -122.3687,
+    "driveMinutes": null,
+    "species": [
+      "salmon"
+    ],
+    "description": "Marion County scenic day-use park on North Fork Road SE where the Little North Fork Santiam River drops roughly 30 feet into a rock-walled plunge pool, open seasonally April through October.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 9,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until post-reconstruction parking and the shoreline stance below the falls are confirmed.",
+      "bankQuantity": "No basis yet because canyon walls restrict access around the waterfall pool.",
+      "bankQuality": "No basis yet; September 2023 imagery predates recent park improvements and safe footing needs on-site confirmation.",
+      "accessEase": "No basis yet; park is closed seasonally November through March and updated parking geometry needs newer imagery or field verification.",
+      "waterManageability": "No basis yet until pool-edge footing and currents below the 30-foot drop are confirmed.",
+      "scenery": "Scenic waterfall plunging roughly 30 feet into a clear rock-walled pool in a forested canyon.",
+      "seasonalProspects": "No basis yet while the park is closed seasonally and dry casting footing needs confirmation.",
+      "evidence": "Marion County Parks lists April through October hours and a $5 day-use pass, and Oregon State Marine Board maps a hand-carry launch nearby; September 2023 imagery predates site reconstruction."
+    },
+    "sources": [
+      {
+        "id": "marion-salmon-falls-hub-20261229",
+        "title": "Marion County Parks: Salmon Falls Park",
+        "url": "https://park-marioncounty.hub.arcgis.com/pages/Salmon-Falls",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Salmon Falls Park at 34500 North Fork Road SE is open sunrise to sunset April through October with a $5 per vehicle per day parking pass April 1 through October 31 ($30 annual pass), trails, restrooms, and a waterfall plunging roughly 30 feet into a pool."
+      },
+      {
+        "id": "marion-parks-layer-20261229",
+        "title": "Marion County Parks Public Access Layer",
+        "url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Maps the 22.5-acre Salmon Falls Park boundary along the Little North Santiam River."
+      },
+      {
+        "id": "osmb-salmon-falls-20261229",
+        "title": "Oregon State Marine Board: Boating Access Sites Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Maps Salmon Falls as a hand-carry boat launch with no listed owner or manager on the Little North Santiam River."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets Little North Fork Santiam River rules: open all year for hatchery steelhead, open July 1 through August 31 for wild steelhead, and open January 1 through August 31 and October 15 through December 31 for coho salmon. No bait exception is listed, so angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and catch-and-release trout May 22 through October 31)."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation Updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-12-18",
+        "kind": "regulations",
+        "supports": "Extends two-rod validation through December 31, 2026 in Willamette River tributaries open to coho salmon retention, covering all game and non-game fish except sturgeon."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no site-specific fish consumption advisory for the Little North Santiam River."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no active cyanobacteria advisory for the Little North Santiam River."
+      },
+      {
+        "id": "esri-salmon-falls-20261229",
+        "title": "Esri World Imagery aerial export: Salmon Falls Park spur and plunge pool",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.371200,44.830840,-122.366200,44.834440&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2023-09-22",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2023-09-22, inspected 2026-12-29) shows the curved road spur south of North Fork Road SE above the burned canyon slope and river plunge pool; imagery predates 2025 through 2026 park updates and obscures safe footing."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Available September 2023 aerial imagery predates recent park reconstruction and shows no clear constructed visitor parking area along the road spur; normal public parking boundaries need newer imagery or on-site confirmation.",
+      "fishing": "Steep canyon slopes and pre-reconstruction September 2023 aerial imagery leave safe dry casting footing around the waterfall pool unconfirmed."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the North Fork Road SE entry spur and waterfall canyon.",
+      "notes": "Entry spur and river plunge pool are visible on September 22, 2023 imagery; newer imagery or field verification is needed for updated parking and footing.",
+      "sourceIds": [
+        "esri-salmon-falls-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk distance from day-use parking down the canyon trail to the plunge pool needs confirmation upon April reopening."
+    },
+    "accessNotes": "Located at 34500 North Fork Road SE along the Little North Santiam River. Open sunrise to sunset April through October with a $5 per vehicle per day parking pass ($30 annual pass); closed November through March.",
+    "retentionNotes": "On the Little North Fork Santiam River, hatchery steelhead is open all year, wild steelhead is open July 1 through August 31, and coho salmon is open January 1 through August 31 and October 15 through December 31. Angling is restricted to artificial flies and lures year-round for all species (salmon, steelhead, and trout); bait is prohibited. Trout are catch-and-release only from May 22 through October 31. A valid Two-Rod Validation applies through December 31, 2026 while open to coho salmon retention.",
+    "seasonNotes": "Closed seasonally November through March; summer steelhead and early fall coho overlap open months.",
+    "crowdNotes": "Popular scenic waterfall stop during warm weekends.",
+    "currentStatus": {
+      "label": "Closed for the season",
+      "summary": "Marion County lists Salmon Falls Park open April through October and closed November through March.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm updated parking coordinates, restroom access, and safe dry casting footing below the falls upon April 2027 reopening."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; Marion County Parks Public Access OBJECTID 12, Oregon Parklands OBJECTID 4592, and Oregon State Marine Board OBJECTID 1417; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Marion County lists April through October day use, while winter closure and September 2023 pre-update imagery leave parking and pool footing unconfirmed.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "marion-salmon-falls-hub-20261229",
+        "marion-parks-layer-20261229",
+        "osmb-salmon-falls-20261229",
+        "esri-salmon-falls-20261229"
+      ],
+      "findings": [
+        "Marion County Parks lists Salmon Falls Park open April through October with a $5 day-use pass April 1 through October 31.",
+        "September 22, 2023 imagery predates recent park improvements and shows steep slopes above the river pool.",
+        "Updated parking coordinates and safe dry casting footing need confirmation upon April reopening."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Salmon Falls Park is closed seasonally November through March, and updated parking coordinates plus safe dry footing around the waterfall pool need confirmation upon April reopening before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-05",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/Salmon-Falls",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-03-31",
+        "checkedAt": "2026-12-29",
+        "reason": "Marion County Parks lists Salmon Falls Park open April through October only (parking pass required April 1 through October 31).",
+        "sourceIds": [
+          "marion-salmon-falls-hub-20261229"
+        ]
+      }
+    ],
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-salmon-falls-20261229"
+      ],
+      "limitations": [
+        "Active casting position and sightlines at the plunge pool need confirmation when open."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until safe pool-edge footing is confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "Oregon Health Authority lists no active cyanobacteria advisory and no site-specific fish consumption advisory for the Little North Santiam River.",
+      "limitation": "Absence of a posted advisory does not replace day-of-visit water checks or recent sampling.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish advisories and the harmful algae layer.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until April reopening and pool-edge footing are confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-updates-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "north-santiam-hammond-park-bank",
+    "name": "North Santiam River · Hammond Park bank",
+    "generalAreaName": "Hammond Park (Mill City)",
+    "state": "OR",
+    "region": "Mill City · Marion County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 44.75567,
+    "lng": -122.47785,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "City of Mill City riverfront park and hand-carry launch area on the north (Marion County) bank of the North Santiam River downstream of the pedestrian footbridge, opposite Kimmel Park.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until a legal dry casting position clear of the riverfront footbridge and deadline markers is confirmed.",
+      "bankQuantity": "No basis yet because Mill City Falls deadline markers define how much shoreline is open west of the footbridge.",
+      "bankQuality": "No basis yet because overhanging trees obscure the north bank edge on aerial imagery.",
+      "accessEase": "No basis yet; Oregon Parklands records zero dedicated off-street parking spaces and street versus park parking needs confirmation.",
+      "waterManageability": "No basis yet until safe bank height and water-level footing are verified.",
+      "scenery": "Town riverfront corridor overlooking the North Santiam River west of the Mill City pedestrian bridge.",
+      "seasonalProspects": "No basis yet until parking, footing, and the Oregon Department of Fish and Wildlife deadline boundary are confirmed.",
+      "evidence": "Oregon State Marine Board maps a City of Mill City hand-carry launch, Oregon Parklands lists Hammond Park River Overlook, and July 2025 aerial imagery places the park downstream of the footbridge."
+    },
+    "sources": [
+      {
+        "id": "osmb-hammond-20261229",
+        "title": "Oregon State Marine Board: Boating Access Sites Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Maps Hammond Park on the North Santiam River (below Detroit) managed by City of Mill City as a hand-carry boat launch with fees listed as Yes."
+      },
+      {
+        "id": "or-parklands-hammond-20261229",
+        "title": "Oregon Parklands Layer: Hammond Park River Overlook",
+        "url": "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Records Hammond Park River Overlook (City of Mill City) with zero dedicated off-street parking spaces and general water access."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets North Fork Santiam River rules from Stayton-Scio Bridge to Oregon Department of Fish and Wildlife markers at Packsaddle Park: hatchery trout open May 22 through October 31 (5 per day, no minimum length), hatchery steelhead open all year, wild steelhead open July 1 through August 31, hatchery Chinook and coho salmon open January 1 through August 31 and October 15 through December 31, bait allowed April 22 through October 31, and closed from markers between the foot bridge and 1st Avenue Bridge in Mill City up to Mill City Falls."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation Updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-12-18",
+        "kind": "regulations",
+        "supports": "Extends two-rod validation through December 31, 2026 in Willamette River tributaries open to coho salmon retention, covering all game and non-game fish except sturgeon."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Lists an active cyanobacteria precaution on the North Fork Santiam River from Bennett Dam below Camp Taloali up to Big Cliff Reservoir (issued July 2, 2026; microcystin 0.3 micrograms per liter).",
+        "publishedAt": "2026-07-02"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Statewide bass meal limits and Columbia basin Pacific lamprey guidance apply to legally obtained fish in the North Santiam drainage."
+      },
+      {
+        "id": "esri-hammond-park-20261229",
+        "title": "Esri World Imagery aerial export: Hammond Park riverfront in Mill City",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.480350,44.753870,-122.475350,44.757470&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-07-24",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-07-24, inspected 2026-12-29) confirms Hammond Park sits downstream (west) of the Mill City pedestrian footbridge. Lawful off-street visitor parking clear of Highway 22 and town streets needs on-site confirmation."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Oregon Parklands lists zero dedicated off-street parking spaces and July 2025 aerial imagery shows only Highway 22 and adjacent city streets nearby; legal visitor parking needs on-site confirmation.",
+      "fishing": "Exact posted locations of the Oregon Department of Fish and Wildlife closure markers between the pedestrian footbridge and 1st Avenue Bridge, plus dry north-bank footing under tree cover, need on-site confirmation before placing a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over Hammond Park, the pedestrian footbridge, and Mill City north bank.",
+      "notes": "Park position downstream of the footbridge is clear; legal off-street parking and unobstructed bank footing are unconfirmed.",
+      "sourceIds": [
+        "esri-hammond-park-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk-in distance depends on confirming lawful street or park parking near Highway 22 and staying downstream of posted closure markers."
+    },
+    "accessNotes": "North bank of the North Santiam River in Mill City (Marion County). Stay strictly downstream of posted Oregon Department of Fish and Wildlife markers between the pedestrian footbridge and 1st Avenue Bridge; Mill City Falls Park upstream is closed to fishing.",
+    "retentionNotes": "Below the Mill City Falls closure markers, North Fork Santiam rules allow 5 hatchery trout per day (no minimum length) May 22 through October 31, hatchery steelhead all year, wild steelhead July 1 through August 31, and hatchery Chinook and coho salmon January 1 through August 31 and October 15 through December 31. Bait is allowed April 22 through October 31. Two-Rod Validation applies through December 31, 2026 while open to coho salmon retention.",
+    "seasonNotes": "Steelhead and salmon seasons span most of the year; hatchery trout open May 22 through October 31.",
+    "crowdNotes": "Visible town-center riverfront near the historic Mill City pedestrian bridge.",
+    "currentStatus": {
+      "label": "Parking and deadline markers need confirmation",
+      "summary": "Hammond Park sits downstream of the Mill City pedestrian bridge, while dedicated parking, north-bank footing, and closure markers need on-site confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm lawful visitor parking and whether City of Mill City charges a hand-carry or day-use fee.",
+      "Confirm exact placement of the Oregon Department of Fish and Wildlife closure marker relative to Hammond Park frontage."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; Oregon State Marine Board OBJECTID 174 and Oregon Parklands OBJECTID 14254; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Hammond Park lies downstream of the Mill City footbridge, while legal parking, north-bank footing, and posted closure markers need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "osmb-hammond-20261229",
+        "or-parklands-hammond-20261229",
+        "odfw-willamette-zone-20261229",
+        "esri-hammond-park-20261229"
+      ],
+      "findings": [
+        "Oregon State Marine Board maps Hammond Park as a City of Mill City hand-carry boat launch.",
+        "Oregon Parklands records zero dedicated off-street parking spaces.",
+        "July 24, 2025 imagery confirms the park sits west (downstream) of the pedestrian footbridge; exact closure markers and bank footing need field verification."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Dedicated legal parking, north-bank dry footing, and exact posted Oregon Department of Fish and Wildlife closure markers between the pedestrian footbridge and 1st Avenue Bridge need on-site confirmation before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-15",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-hammond-park-20261229"
+      ],
+      "limitations": [
+        "Public casting stance and sightlines from Highway 22 and the pedestrian bridge are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until open north-bank frontage downstream of posted markers is confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "summary": "The July 2, 2026 Oregon Health Authority cyanobacteria precaution (microcystin 0.3 micrograms per liter) covers the North Fork Santiam River from Bennett Dam below Camp Taloali up to Big Cliff Reservoir. Avoid fish caught in an active bloom; Oregon statewide bass limits and Columbia tributary Pacific lamprey limits also apply.",
+      "limitation": "State advisory tables cover sampled waters; anglers should check bank conditions on the day of visit.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption advisories and the harmful algae layer.",
+      "sourceUpdatedAt": "2026-07-02",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until parking, footing, and closure marker positions are confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-updates-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "north-santiam-minto-county-park-bank",
+    "name": "North Santiam River · Minto County Park bank",
+    "generalAreaName": "Minto Park",
+    "state": "OR",
+    "region": "Gates · Marion County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 44.75465,
+    "lng": -122.39639,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Marion County year-round day-use park on the North Santiam River downstream of Packsaddle Park with parking, restrooms, trails, and documented fishing access.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until the exact casting stance along the lower river trails is verified on site.",
+      "bankQuantity": "No basis yet because multiple dirt trails descend from the clearing toward shifting river edges.",
+      "bankQuality": "No basis yet until dry footing and safe bank slopes are confirmed on site.",
+      "accessEase": "No basis yet; the gravel turnaround lot off Highway 22 is verified inside the park boundary, while trail footing down to a safe dry casting position still needs confirmation.",
+      "waterManageability": "No basis yet until shoreline flows and casting room are confirmed.",
+      "scenery": "Open North Santiam valley south of Highway 22 with recovering canyon hills.",
+      "seasonalProspects": "No basis yet until dry casting bank footing along the lower river trails is confirmed.",
+      "evidence": "Marion County Parks confirms year-round day use with parking and fishing, Oregon Department of Fish and Wildlife places this reach downstream of Packsaddle Park, and July 2025 aerial imagery verifies the gravel turnaround and shows trails descending to the river."
+    },
+    "sources": [
+      {
+        "id": "marion-minto-hub-20261229",
+        "title": "Marion County Parks: Minto Park",
+        "url": "https://park-marioncounty.hub.arcgis.com/pages/Minto",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Minto Park at 33200 North Santiam Highway SE in Gates is open sunrise to sunset year-round, lists trails in park history, and requires a $5 per vehicle per day parking pass April 1 through October 31 ($30 annual pass)."
+      },
+      {
+        "id": "marion-parks-layer-20261229",
+        "title": "Marion County Parks Public Access Layer",
+        "url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Lists Minto Park (45.7 acres) as open daily year-round with parking, restrooms, trails, bridge, fishing, and dogs allowed confirmed."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets North Fork Santiam River rules from Stayton-Scio Bridge to Oregon Department of Fish and Wildlife markers at Packsaddle Park (downstream of Minto Dam): hatchery trout open May 22 through October 31 (5 per day, no minimum length), hatchery steelhead open all year, wild steelhead open July 1 through August 31, hatchery Chinook and coho salmon open January 1 through August 31 and October 15 through December 31, and bait allowed April 22 through October 31."
+      },
+      {
+        "id": "odfw-updates-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Regulation Updates",
+        "url": "https://myodfw.com/articles/regulation-updates",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-12-18",
+        "kind": "regulations",
+        "supports": "Extends two-rod validation through December 31, 2026 in Willamette River tributaries open to coho salmon retention, covering all game and non-game fish except sturgeon."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Lists an active cyanobacteria precaution on the North Fork Santiam River from Bennett Dam below Camp Taloali up to Big Cliff Reservoir (issued July 2, 2026; microcystin 0.3 micrograms per liter).",
+        "publishedAt": "2026-07-02"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Statewide bass meal limits and Columbia basin Pacific lamprey guidance apply to legally obtained fish in the North Santiam drainage."
+      },
+      {
+        "id": "esri-minto-20261229",
+        "title": "Esri World Imagery aerial export: Minto Park turnaround and river trails",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.398890,44.752850,-122.393890,44.756450&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-07-24",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-07-24, inspected 2026-12-29) verifies the gravel turnaround parking area south of Highway 22 inside the park boundary (44.75398, -122.39632) with branching footpaths descending to the open North Santiam River shore."
+      }
+    ],
+    "parking": {
+      "lat": 44.75398,
+      "lng": -122.39632,
+      "label": "Minto Park gravel turnaround lot",
+      "confidence": "Documented day-use parking area",
+      "notes": "Gravel day-use turnaround south of Highway 22 inside the Marion County Minto Park boundary. $5 per vehicle per day pass ($30 annual pass) applies April 1 through October 31.",
+      "sourceIds": [
+        "marion-minto-hub-20261229",
+        "marion-parks-layer-20261229",
+        "esri-minto-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Multiple branching trails lead down to the North Santiam River on July 2025 imagery; one safe dry casting position needs on-site confirmation before placing a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the Highway 22 turnaround and North Santiam River trails.",
+      "notes": "Gravel turnaround parking area (44.75398, -122.39632) and branching dirt trails down to the river are verified on July 24, 2025 imagery.",
+      "sourceIds": [
+        "esri-minto-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Follow dirt and gravel park trails south from the Highway 22 turnaround to the river; exact distance and footing need confirmation."
+    },
+    "accessNotes": "Located at 33200 North Santiam Highway SE in Gates, downstream (west) of Packsaddle Park. Open sunrise to sunset year-round; $5 per vehicle per day parking pass required April 1 through October 31 ($30 annual pass). Dogs are allowed per Marion County Parks records.",
+    "retentionNotes": "Minto Park sits downstream of the Packsaddle Park markers in the open Stayton-Scio Bridge to Packsaddle Park reach: 5 hatchery trout per day (no minimum length) May 22 through October 31, hatchery steelhead all year, wild steelhead July 1 through August 31, hatchery Chinook and coho salmon January 1 through August 31 and October 15 through December 31, and bait allowed April 22 through October 31. Two-Rod Validation applies through December 31, 2026 while open to coho salmon retention.",
+    "seasonNotes": "Open year-round for day use with steelhead and salmon seasons spanning most of the calendar.",
+    "crowdNotes": "Popular roadside canyon park south of Highway 22.",
+    "currentStatus": {
+      "label": "Bank stance needs confirmation",
+      "summary": "Marion County lists Minto Park open year-round with fishing and the gravel turnaround lot is verified, while branching river trails and dry casting footing need on-site confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm pay-station location and a firm dry casting position below the branching dirt trails."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion (downstream west of Packsaddle Park, outside the closed Packsaddle-to-Minto-Dam section); Marion County Parks Public Access OBJECTID 8 and Oregon Parklands OBJECTID 4586. Road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Marion County confirms year-round day use with parking and fishing on an open reach downstream of Packsaddle Park and July 2025 imagery verifies the gravel turnaround lot, while trail-to-bank footing needs confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "marion-minto-hub-20261229",
+        "marion-parks-layer-20261229",
+        "odfw-willamette-zone-20261229",
+        "esri-minto-20261229"
+      ],
+      "findings": [
+        "Marion County Parks confirms Minto Park is open daily year-round with parking, restrooms, trails, fishing, and dogs allowed.",
+        "Geographic location (44.75465, -122.39639) lies downstream (west) of Packsaddle Park, inside the open Stayton-Scio Bridge to Packsaddle Park reach.",
+        "July 24, 2025 imagery verifies the gravel turnaround lot (44.75398, -122.39632) inside the park boundary and shows branching dirt trails needing on-site footing confirmation."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Gravel turnaround parking is verified inside Minto Park, while safe dry casting footing along the branching river trails needs on-site confirmation before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-15",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/Minto",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://myodfw.com/articles/regulation-updates"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-minto-20261229"
+      ],
+      "limitations": [
+        "Public casting position and sightlines from Highway 22 are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until an open casting stretch along the lower trails is confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "summary": "The July 2, 2026 Oregon Health Authority cyanobacteria precaution (microcystin 0.3 micrograms per liter) covers the North Fork Santiam River from Bennett Dam below Camp Taloali up to Big Cliff Reservoir. Avoid fish caught in an active bloom; Oregon statewide bass limits and Columbia tributary Pacific lamprey limits also apply.",
+      "limitation": "State advisory tables cover sampled waters; anglers should check bank conditions on the day of visit.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption advisories and the harmful algae layer.",
+      "sourceUpdatedAt": "2026-07-02",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until dry casting footing along the lower river trails is confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-updates-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "north-santiam-niagara-county-park-bank",
+    "name": "North Santiam River · Niagara County Park bank",
+    "generalAreaName": "Niagara County Park",
+    "state": "OR",
+    "region": "Gates · Marion County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 44.75697,
+    "lng": -122.3309,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "Historic 28.7-acre Marion County regional park on the North Santiam River between Minto Dam and Big Cliff Dam, currently closed due to wildfire damage.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet while the park is closed due to wildfire damage.",
+      "bankQuantity": "No basis yet while park trails and river frontage remain closed.",
+      "bankQuality": "No basis yet; steep canyon edges and burned timber prevent safe public access.",
+      "accessEase": "No basis yet; Marion County lists both hours and parking closed due to wildfire damage.",
+      "waterManageability": "No basis yet while the park is closed to public entry.",
+      "scenery": "Steep recovering canyon walls above the whitewater corridor of the North Santiam River.",
+      "seasonalProspects": "No basis yet while wildfire closure blocks entry.",
+      "evidence": "Marion County Parks and its public access layer explicitly confirm Niagara County Park is closed due to wildfire damage, and September 2023 aerial imagery shows burned canyon slopes and a bare gravel staging area."
+    },
+    "sources": [
+      {
+        "id": "marion-niagara-hub-20261229",
+        "title": "Marion County Parks: Niagara County Park",
+        "url": "https://park-marioncounty.hub.arcgis.com/pages/Niagara",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "States Niagara County Park at 35970 North Santiam Highway SE in Gates is currently closed due to wildfire damage, including both park hours and parking."
+      },
+      {
+        "id": "marion-parks-layer-20261229",
+        "title": "Marion County Parks Public Access Layer",
+        "url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Lists Niagara Park (28.7 acres) as closed due to wildfire damage across open days, hours, and season fields."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets North Fork Santiam River rules for the Minto Dam to Big Cliff Dam reach: hatchery trout open May 22 through October 31 (5 per day, no minimum length), hatchery steelhead open all year, wild steelhead open July 1 through August 31, and hatchery Chinook salmon open January 1 through August 31 and October 15 through December 31. No coho salmon or bait exception is listed, so artificial flies and lures apply year-round, and angling is closed from Big Cliff Dam downstream 400 feet."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Lists an active cyanobacteria precaution on the North Fork Santiam River from Bennett Dam below Camp Taloali up to Big Cliff Reservoir (issued July 2, 2026; microcystin 0.3 micrograms per liter).",
+        "publishedAt": "2026-07-02"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Statewide bass meal limits and Columbia basin Pacific lamprey guidance apply to legally obtained fish in the North Santiam drainage."
+      },
+      {
+        "id": "esri-niagara-20261229",
+        "title": "Esri World Imagery aerial export: Niagara County Park burned canyon",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.333400,44.755170,-122.328400,44.758770&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2023-09-15",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2023-09-15, inspected 2026-12-29) shows a wildfire-scarred gravel staging area north of Highway 22 and burned forest slopes dropping steeply to the North Santiam River."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Marion County Parks closes Niagara County Park and its parking area due to wildfire damage; no legal public parking is open.",
+      "fishing": "Park entry is closed due to wildfire damage, and no safe open bank casting position exists while closed."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the closed staging area and steep North Santiam River canyon.",
+      "notes": "Bare gravel staging area and burned slopes dropping sharply to the river are visible on September 15, 2023 imagery.",
+      "sourceIds": [
+        "esri-niagara-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Park entry is closed due to wildfire damage."
+    },
+    "accessNotes": "Located at 35970 North Santiam Highway SE in Gates. Do not enter; Marion County closes the park and parking area due to wildfire damage.",
+    "retentionNotes": "When reopened, the Minto Dam to Big Cliff Dam reach allows 5 hatchery trout per day (no minimum length) May 22 through October 31, hatchery steelhead all year, wild steelhead July 1 through August 31, and hatchery Chinook salmon January 1 through August 31 and October 15 through December 31. No coho salmon or bait exception is listed for this reach, so angling is restricted to artificial flies and lures year-round. Closed from Big Cliff Dam downstream 400 feet.",
+    "seasonNotes": "Closed year-round due to wildfire damage pending Marion County reopening notices.",
+    "crowdNotes": "Closed to public entry.",
+    "currentStatus": {
+      "label": "Closed due to wildfire damage",
+      "summary": "Marion County Parks lists Niagara County Park hours and parking closed due to wildfire damage.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Monitor Marion County Parks recovery announcements for a reopening date and restored parking and trail details."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive blocked listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; Marion County Parks Public Access OBJECTID 9 and Oregon Parklands OBJECTID 4587. Road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "blocked",
+      "checkedAt": "2026-12-29",
+      "summary": "Marion County closes Niagara County Park and its parking area due to wildfire damage.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "marion-niagara-hub-20261229",
+        "marion-parks-layer-20261229",
+        "esri-niagara-20261229"
+      ],
+      "findings": [
+        "Marion County Parks lists Niagara County Park hours and parking closed due to wildfire damage.",
+        "September 15, 2023 aerial imagery shows wildfire-scarred slopes dropping steeply to the river.",
+        "Retained as inactive blocked until Marion County reopens the park and verifies safe trails and parking."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Marion County Parks closes Niagara County Park hours and parking due to wildfire damage.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-05-15",
+      "sourceUrls": [
+        "https://park-marioncounty.hub.arcgis.com/pages/Niagara",
+        "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Marion_County_Parks_Public_Access/FeatureServer/1",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-niagara-20261229"
+      ],
+      "limitations": [
+        "Park is closed to public entry pending wildfire recovery."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet while the park is closed due to wildfire damage."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "summary": "The July 2, 2026 Oregon Health Authority cyanobacteria precaution (microcystin 0.3 micrograms per liter) covers the North Fork Santiam River from Bennett Dam below Camp Taloali up to Big Cliff Reservoir. Avoid fish caught in an active bloom; Oregon statewide bass limits and Columbia tributary Pacific lamprey limits also apply.",
+      "limitation": "State advisory tables cover sampled waters; anglers should check bank conditions on the day of visit.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish consumption advisories and the harmful algae layer.",
+      "sourceUpdatedAt": "2026-07-02",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet while the park is closed due to wildfire damage.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "big-cliff-reservoir-hand-launch-bank",
+    "name": "Big Cliff Reservoir · hand-carry portage bank",
+    "generalAreaName": "Big Cliff Reservoir",
+    "state": "OR",
+    "region": "Detroit · Marion County",
+    "waterType": "reservoir",
+    "waterSpeed": [],
+    "lat": 44.7311,
+    "lng": -122.26288,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "U.S. Army Corps of Engineers regulating pool below Detroit Dam mapped by Oregon State Marine Board as a hand-carry boat launch with zero trailered ramp lanes.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until a legal pullout and shoreline stance below Highway 22 are confirmed.",
+      "bankQuantity": "No basis yet because canyon walls drop steeply into the narrow regulating pool.",
+      "bankQuality": "No basis yet because steep rock banks limit dry casting positions along the shore.",
+      "accessEase": "No basis yet; public vehicle permission and legal parking rules on the lower shoreline access road and gravel pad below Highway 22, plus safe walk-in footing, still need confirmation.",
+      "waterManageability": "No basis yet; reservoir operations below Detroit Dam shift shoreline water depths.",
+      "scenery": "Steep forested North Santiam canyon enclosing the deep regulating pool below Detroit Dam.",
+      "seasonalProspects": "No basis yet until legal public parking rules and shoreline footing are confirmed.",
+      "evidence": "Oregon State Marine Board maps a U.S. Army Corps of Engineers hand-carry launch with zero trailered ramp lanes, U.S. Army Corps of Engineers confirms Big Cliff Dam below Detroit Dam, and September 2023 imagery shows a lower shoreline access road and gravel pad below Highway 22."
+    },
+    "sources": [
+      {
+        "id": "osmb-big-cliff-20261229",
+        "title": "Oregon State Marine Board: Boating Access Sites Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Maps Big Cliff Reservoir as a U.S. Army Corps of Engineers hand-carry boat launch with zero trailered ramp lanes, parking listed as Yes, and fees listed as Yes in Marion County (44.73110, -122.26288)."
+      },
+      {
+        "id": "usace-detroit-big-cliff-20261229",
+        "title": "U.S. Army Corps of Engineers: Detroit and Big Cliff Dams",
+        "url": "https://www.nwp.usace.army.mil/Locations/Willamette-Valley/Detroit/",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Big Cliff Dam is a 182-foot concrete gravity dam owned and operated by the Portland District of the U.S. Army Corps of Engineers on the North Santiam River roughly 11 miles northeast of Mill City, downstream of Detroit Dam."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Sets North Fork and Tributaries above Big Cliff Dam rules: open all year, 5 trout per day, 8-inch minimum length, and use of bait allowed."
+      },
+      {
+        "id": "odfw-stocking-big-cliff-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Trout Stocking Schedule (Big Cliff)",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule?field_waterbody_name_value_1=BIG+CLIFF&field_zone_value=All&field_planned_stocking_date_value=2025-01-01&field_planned_stocking_date_end_value=2027-12-31",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Live search for Big Cliff across 2025 through 2027 returned no scheduled or completed trout stocking rows."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Retains the upstream Detroit Lake precaution (microcystin 0.44 micrograms per liter, updated December 19, 2026) and lists a North Fork Santiam River precaution (microcystin 0.3 micrograms per liter, issued July 2, 2026) extending up to Big Cliff Reservoir.",
+        "publishedAt": "2026-12-19"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Lists statewide bass mercury guidance."
+      },
+      {
+        "id": "esri-big-cliff-20261229",
+        "title": "Esri World Imagery aerial export: Big Cliff Reservoir shoreline below Highway 22",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.265380,44.729300,-122.260380,44.732900&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2023-09-15",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2023-09-15, inspected 2026-12-29) shows a lower shoreline access road branching off Highway 22 and widening into a flat gravel pad beside Big Cliff Reservoir (44.73110, -122.26288). Public vehicle permission, gate status, and legal parking rules need manager or on-site confirmation."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Public vehicle permission, gate status, and legal parking rules for the lower shoreline access road and gravel pad below Highway 22 (visible on September 2023 aerial imagery) need manager or on-site confirmation.",
+      "fishing": "Steep canyon walls and fluctuating regulating-pool levels obscure safe dry casting footing on September 2023 aerial imagery."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected along Highway 22 and the steep north shore of Big Cliff Reservoir.",
+      "notes": "Highway 22, the lower shoreline access road, and the gravel pad beside the narrow reservoir are clear on September 15, 2023 imagery; public vehicle permission, gate status, and stable casting footing are unconfirmed.",
+      "sourceIds": [
+        "esri-big-cliff-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Access from Highway 22 or the lower shoreline access road down to the hand-carry pad needs on-site confirmation for legal public vehicle rules and safe footing."
+    },
+    "accessNotes": "Use caution near Highway 22 traffic and steep banks. Big Cliff Reservoir is a regulating pool for Detroit Dam and water levels can change.",
+    "retentionNotes": "North Fork Santiam River and tributaries above Big Cliff Dam are open all year for trout: 5 trout per day, 8-inch minimum length, and use of bait allowed.",
+    "seasonNotes": "Open all year; dam operations create changing shoreline depths across seasons.",
+    "crowdNotes": "Low shore-angler use because there are zero trailer ramp lanes and Highway 22 shoulders are narrow.",
+    "currentStatus": {
+      "label": "Parking and steep footing need confirmation",
+      "summary": "Oregon State Marine Board maps a hand-carry launch with zero trailer lanes; legal public vehicle access to the lower gravel pad below Highway 22 and dry bank footing need confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm whether public vehicles may legally drive down and park on the lower gravel pad off Highway 22 or whether that road is restricted to operations.",
+      "Confirm whether U.S. Army Corps of Engineers posts bank-fishing closures or dam-fluctuation warnings along the portage path."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; Oregon State Marine Board OBJECTID 1322; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Hand-carry launch is mapped by Oregon State Marine Board, while public vehicle permission on the lower shoreline access road and gravel pad below Highway 22 and safe shore footing need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "osmb-big-cliff-20261229",
+        "usace-detroit-big-cliff-20261229",
+        "odfw-willamette-zone-20261229",
+        "esri-big-cliff-20261229"
+      ],
+      "findings": [
+        "Oregon State Marine Board maps a U.S. Army Corps of Engineers hand-carry launch with zero trailered ramp lanes at Big Cliff Reservoir.",
+        "U.S. Army Corps of Engineers confirms Big Cliff Dam lies 11 miles northeast of Mill City below Detroit Dam.",
+        "September 15, 2023 imagery shows a lower shoreline access road branching off Highway 22 to a flat gravel pad beside the narrow pool, leaving public vehicle permission and gate status unconfirmed."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Aerial imagery shows a lower shoreline access road and gravel pad below Highway 22 whose public vehicle permission and gate status are unconfirmed, and safe dry casting footing along the fluctuating regulating-pool shore needs on-site confirmation before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-15",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.nwp.usace.army.mil/Locations/Willamette-Valley/Detroit/",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-big-cliff-20261229"
+      ],
+      "limitations": [
+        "Shoreline casting stance and visibility from Highway 22 are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until a legal dry bank area is confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "summary": "Upstream Detroit Reservoir carries an Oregon Health Authority cyanobacteria precaution (0.44 micrograms per liter microcystin, updated December 19, 2026) and the North Fork Santiam River precaution (0.3 micrograms per liter microcystin, issued July 2, 2026) extends up to Big Cliff Reservoir. Avoid visible bloom scums and fish from active blooms.",
+      "limitation": "Neither monitoring record samples directly at the Big Cliff hand-carry portage shore.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority harmful algae records for Detroit Lake and North Fork Santiam River.",
+      "sourceUpdatedAt": "2026-12-19",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Big Cliff Reservoir",
+      "status": "no-record",
+      "summary": "No Big Cliff Reservoir trout stocking rows appear in the live Oregon Department of Fish and Wildlife stocking schedule for 2025 through 2027; upstream Detroit Reservoir receives 66,400 scheduled rainbow trout per year.",
+      "limitation": "The online stocking schedule returned no rows matching Big Cliff; fish moving downstream from Detroit Reservoir or naturally present trout may still occur.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-05",
+      "sourceIds": [
+        "odfw-stocking-big-cliff-20261229"
+      ],
+      "events": []
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until legal parking and safe shoreline footing are confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "detroit-lake-upper-arm-day-use-bank",
+    "name": "Detroit Lake · Upper Arm Day Use shore",
+    "generalAreaName": "Upper Arm Day Use Area",
+    "state": "OR",
+    "region": "Detroit · Marion County",
+    "waterType": "reservoir",
+    "waterSpeed": [],
+    "lat": 44.74785,
+    "lng": -122.14242,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "U.S. Forest Service day-use area on a quiet cove of the Breitenbush Arm of Detroit Lake describing shoreline trails, a wooden fishing pier, and a $5 per vehicle fee, currently closed for the 2026 season.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until spring 2027 reopening and the usable cove bank or pier position are confirmed.",
+      "bankQuantity": "No basis yet because reservoir drawdown shifts shoreline length across the shallow Breitenbush Arm cove.",
+      "bankQuality": "No basis yet; September 2023 imagery shows a drawn-down cove bed with no visible intact fishing pier.",
+      "accessEase": "No basis yet; paved double parking loop off Breitenbush Road (Forest Road 46) is verified, while the site is closed until spring 2027.",
+      "waterManageability": "No basis yet until current water level and safe footing below the parking loop are confirmed.",
+      "scenery": "Mountain-framed quiet cove off the Breitenbush Arm away from faster motorboat channels.",
+      "seasonalProspects": "No basis yet until spring 2027 reopening, current drawdown, and pier integrity are confirmed.",
+      "evidence": "U.S. Forest Service confirms seasonal closure until spring 2027 (April through October season) and a wooden fishing pier; September 2023 aerial imagery verifies the paved parking loop and drawn-down cove."
+    },
+    "sources": [
+      {
+        "id": "usfs-upper-arm-page-20261229",
+        "title": "U.S. Forest Service: Upper Arm Day Use Area",
+        "url": "https://www.fs.usda.gov/r06/willamette/recreation/upper-arm-day-use-area",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Upper Arm Day Use Area is closed for the 2026 season and opening again in spring 2027, with Seasons of Use April through October, day-use-only hours, a $5 per vehicle per day fee (Northwest Forest Pass and interagency passes accepted), shoreline trails, and a wooden fishing pier."
+      },
+      {
+        "id": "usfs-upper-arm-20261229",
+        "title": "U.S. Forest Service Recreation Opportunities Layer: Upper Arm Day Use Area",
+        "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Maps Upper Arm Day Use Area on the quiet Breitenbush Arm cove with shoreline trails, a wooden fishing pier, and dispersed camping prohibited."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Detroit Reservoir applies Willamette Zone lake regulations: open all year, 5 trout per day (8-inch minimum, only 1 over 20 inches per day), and 10 kokanee per day."
+      },
+      {
+        "id": "odfw-stocking-20261221",
+        "title": "Oregon Department of Fish and Wildlife Weekly Trout Stocking Schedule (2026-2027)",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "checkedAt": "2026-12-21",
+        "kind": "agency",
+        "supports": "Lists eight planned 2026 and eight 2027 rainbow trout plants totaling 66,400 legal and trophy trout per year for Detroit Reservoir."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Retains the Detroit Lake cyanobacteria precaution (microcystin 0.44 micrograms per liter, updated December 19, 2026; below human recreational guideline and above pet guideline).",
+        "publishedAt": "2026-12-19"
+      },
+      {
+        "id": "oha-detroit-bulletin-20261229",
+        "title": "Oregon Health Authority News Release: Detroit Reservoir advisory downgraded to precaution",
+        "url": "https://content.govdelivery.com/accounts/ORHA/bulletins/4348cb0",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-11-30",
+        "kind": "advisory",
+        "supports": "Confirms the November 30, 2026 downgrade of the November 16 Detroit Reservoir cyanobacteria advisory to a precaution."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Lists statewide bass mercury guidance."
+      },
+      {
+        "id": "odfw-detroit-mercury-20261223",
+        "title": "2027 Oregon Sport Fishing Regulations: Detroit Reservoir mercury advisory",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=24",
+        "checkedAt": "2026-12-23",
+        "kind": "agency",
+        "supports": "Identifies brown bullhead catfish and crayfish as affected by the Detroit Reservoir mercury advisory."
+      },
+      {
+        "id": "esri-upper-arm-20261229",
+        "title": "Esri World Imagery aerial export: Upper Arm Day Use parking loop and cove",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.144920,44.746050,-122.139920,44.749650&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2023-09-08",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2023-09-08, inspected 2026-12-29) verifies the paved double parking loop off Forest Road 46 (44.74785, -122.14242) above a drawn-down cove bed with no visible intact fishing pier."
+      }
+    ],
+    "parking": {
+      "lat": 44.74785,
+      "lng": -122.14242,
+      "label": "Upper Arm Day Use paved double loop",
+      "confidence": "Documented paved parking lot",
+      "notes": "Paved U.S. Forest Service double parking loop off Breitenbush Road (Forest Road 46). Closed until spring 2027; fee is $5 per vehicle per day or valid pass when open.",
+      "sourceIds": [
+        "usfs-upper-arm-page-20261229",
+        "usfs-upper-arm-20261229",
+        "esri-upper-arm-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "U.S. Forest Service lists Upper Arm Day Use Area closed until spring 2027, and September 2023 aerial imagery shows a drawn-down cove without a clearly visible intact fishing pier. On-site confirmation after reopening is needed before placing a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the paved parking loop and Breitenbush Arm cove.",
+      "notes": "Paved double parking loop is clear; cove drawdown conceals the described wooden fishing pier and shoreline trails.",
+      "sourceIds": [
+        "esri-upper-arm-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short slope from the double parking loop down to the Breitenbush Arm cove; trail condition and pier integrity need confirmation after spring 2027 reopening."
+    },
+    "accessNotes": "Turn north onto Breitenbush Road (Forest Road 46) east of Detroit. U.S. Forest Service lists April through October day use ($5 per vehicle per day, Northwest Forest Pass, or interagency pass); closed until spring 2027. Forest Service roads are not maintained for snow and ice, and dispersed camping is prohibited.",
+    "retentionNotes": "Willamette Zone lake rules apply on Detroit Reservoir: open all year, 5 trout per day (8-inch minimum length, only 1 trout over 20 inches per day), and 10 kokanee per day. Check Detroit Reservoir mercury limits for brown bullhead catfish and crayfish.",
+    "seasonNotes": "Seasons of Use are April through October; closed for the 2026 season and opening again in spring 2027.",
+    "crowdNotes": "Quieter cove setting off the main motorboat body of Detroit Lake.",
+    "currentStatus": {
+      "label": "Closed for the season",
+      "summary": "U.S. Forest Service lists Upper Arm Day Use Area closed for the 2026 season and opening again in spring 2027.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm spring 2027 reopening date and whether the wooden fishing pier is intact and accessible at ordinary pool levels."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; U.S. Forest Service recareaid 4233 (EDW_RecreationOpportunities_01 openstatus differed from the live Willamette National Forest HTML page, which confirms Closed for the 2026 season, opening spring 2027); road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "Paved double parking loop is verified, while U.S. Forest Service closes the site until spring 2027 and pier integrity and dry shoreline access need on-site confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-upper-arm-page-20261229",
+        "usfs-upper-arm-20261229",
+        "esri-upper-arm-20261229"
+      ],
+      "findings": [
+        "U.S. Forest Service confirms Upper Arm Day Use Area is closed for the 2026 season and opening again in spring 2027 (April through October season, $5 fee or pass).",
+        "September 8, 2023 imagery resolves the paved double parking loop off Forest Road 46 and a drawn-down cove without a clearly visible intact pier.",
+        "Pier integrity and shoreline trail condition need on-site confirmation upon reopening."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "U.S. Forest Service lists Upper Arm Day Use Area closed for the 2026 season (opening spring 2027), and September 2023 imagery shows a drawn-down cove with no visible intact fishing pier.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-15",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/willamette/recreation/upper-arm-day-use-area",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-upper-arm-20261229"
+      ],
+      "limitations": [
+        "Active casting position along the cove bed or pier is unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until spring 2027 reopening and pier status are confirmed."
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "caution",
+      "summary": "Oregon Health Authority downgraded the November 16 Detroit Reservoir cyanobacteria advisory to a precaution on November 30, 2026 (record updated December 19, 2026; microcystin 0.44 micrograms per liter). Levels are below human recreational guidelines and above pet guidelines; avoid visible bloom scums.",
+      "limitation": "Oregon Health Authority retains the precaution while cyanotoxins stay detectable; conditions can shift quickly during reservoir drawdown. The separate Detroit Reservoir mercury advisory applies to brown bullhead catfish and crayfish.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck the Detroit Reservoir cyanobacteria precaution, fish-consumption guidance, and dam-operator notices.",
+      "sourceUpdatedAt": "2026-12-19",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-detroit-bulletin-20261229",
+        "oha-fish-20261229",
+        "odfw-detroit-mercury-20261223"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Detroit Reservoir",
+      "status": "schedule-only",
+      "summary": "Oregon Department of Fish and Wildlife schedules 66,400 legal and trophy rainbow trout across eight consecutive weeks from mid-May through early July in both 2026 and 2027.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "sourceIds": [
+        "odfw-stocking-20261221"
+      ],
+      "events": [
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 12000,
+          "size": "12,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 9000,
+          "size": "2,000 legal-size, 7,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 8000,
+          "size": "8,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4000,
+          "size": "4,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-08",
+          "through": "2026-06-12",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4000,
+          "size": "4,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-15",
+          "through": "2026-06-19",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 8000,
+          "size": "8,000 legal-size",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-22",
+          "through": "2026-06-26",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 14500,
+          "size": "13,000 legal-size, 1,500 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-29",
+          "through": "2026-07-03",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 6900,
+          "size": "6,900 legal-size",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-10",
+          "through": "2027-05-14",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 12000,
+          "size": "12,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 9000,
+          "size": "2,000 legal-size, 7,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-24",
+          "through": "2027-05-28",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 8000,
+          "size": "8,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4000,
+          "size": "4,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-06-07",
+          "through": "2027-06-11",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4000,
+          "size": "4,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-06-14",
+          "through": "2027-06-18",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 8000,
+          "size": "8,000 legal-size",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-06-21",
+          "through": "2027-06-25",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 14500,
+          "size": "13,000 legal-size, 1,500 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-06-28",
+          "through": "2027-07-02",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 6900,
+          "size": "6,900 legal-size",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until spring 2027 reopening, pier integrity, and usable water-level bank access are confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-stocking-20261221"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "detroit-lake-santiam-flats-campground-bank",
+    "name": "Detroit Lake · Santiam Flats Campground bank",
+    "generalAreaName": "Santiam Flats Campground",
+    "state": "OR",
+    "region": "Detroit · Marion County",
+    "waterType": "reservoir",
+    "waterSpeed": [],
+    "lat": 44.70998,
+    "lng": -122.1106,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "U.S. Forest Service 32-site campground and day-use area at the confluence of the North Santiam River and Detroit Lake off Highway 22, closed for the 2026 season and opening again in spring 2027.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until spring 2027 reopening and the lawful day-use shoreline position are confirmed.",
+      "bankQuantity": "No basis yet because confluence flats expand and contract with reservoir elevation.",
+      "bankQuality": "No basis yet until walkable footing from the gravel loop to the confluence channel is verified.",
+      "accessEase": "No basis yet; U.S. Forest Service lists the campground closed until spring 2027, and normal day-use parking boundaries inside the 32-site campground loop cannot be distinguished from overnight campsite areas on September 2023 imagery.",
+      "waterManageability": "No basis yet; incoming North Santiam River current meets fluctuating lake levels along the southern margin.",
+      "scenery": "Conifer-lined valley where the North Santiam River meets upper Detroit Lake.",
+      "seasonalProspects": "No basis yet until spring 2027 reopening and dry bank access are confirmed.",
+      "evidence": "U.S. Forest Service confirms 32 sites, an April through September season, a $9 day-use fee, and closure until spring 2027; September 2023 aerial imagery resolves the loop road off Highway 22 and the river confluence."
+    },
+    "sources": [
+      {
+        "id": "usfs-santiam-flats-page-20261229",
+        "title": "U.S. Forest Service: Santiam Flats Campground",
+        "url": "https://www.fs.usda.gov/r06/willamette/recreation/santiam-flats-campground",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Santiam Flats Campground is closed for the 2026 season and opening again in spring 2027, with Seasons of Use April through September, 32 sites, vault toilets, drinking water, fishing, and boating."
+      },
+      {
+        "id": "usfs-santiam-flats-20261229",
+        "title": "U.S. Forest Service Recreation Opportunities Layer: Santiam Flats Campground",
+        "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Lists Santiam Flats Campground (32 sites, vault toilets, $9 per vehicle per day day-use fee, fishing, and boating) at the confluence of the North Santiam River and Detroit Lake."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Detroit Reservoir applies Willamette Zone lake regulations: open all year, 5 trout per day (8-inch minimum, only 1 over 20 inches per day), and 10 kokanee per day."
+      },
+      {
+        "id": "odfw-stocking-20261221",
+        "title": "Oregon Department of Fish and Wildlife Weekly Trout Stocking Schedule (2026-2027)",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "checkedAt": "2026-12-21",
+        "kind": "agency",
+        "supports": "Lists eight planned 2026 and eight 2027 rainbow trout plants totaling 66,400 legal and trophy trout per year for Detroit Reservoir."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Retains the Detroit Lake cyanobacteria precaution (microcystin 0.44 micrograms per liter, updated December 19, 2026; below human recreational guideline and above pet guideline).",
+        "publishedAt": "2026-12-19"
+      },
+      {
+        "id": "oha-detroit-bulletin-20261229",
+        "title": "Oregon Health Authority News Release: Detroit Reservoir advisory downgraded to precaution",
+        "url": "https://content.govdelivery.com/accounts/ORHA/bulletins/4348cb0",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2026-11-30",
+        "kind": "advisory",
+        "supports": "Confirms the November 30, 2026 downgrade of the November 16 Detroit Reservoir cyanobacteria advisory to a precaution."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Lists statewide bass mercury guidance."
+      },
+      {
+        "id": "odfw-detroit-mercury-20261223",
+        "title": "2027 Oregon Sport Fishing Regulations: Detroit Reservoir mercury advisory",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf#page=24",
+        "checkedAt": "2026-12-23",
+        "kind": "agency",
+        "supports": "Identifies brown bullhead catfish and crayfish as affected by the Detroit Reservoir mercury advisory."
+      },
+      {
+        "id": "esri-santiam-flats-20261229",
+        "title": "Esri World Imagery aerial export: Santiam Flats loop and North Santiam confluence",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.113100,44.708180,-122.108100,44.711780&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2023-09-08",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2023-09-08, inspected 2026-12-29) shows the paved and gravel loop road south of Highway 22 with a small pavilion clearing above the North Santiam River confluence and bridge. Normal day-use parking boundaries inside the 32-site campground loop and dry casting footing need on-site confirmation."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Normal day-use parking boundaries inside the 32-site campground loop (distinct from overnight campsite spurs along the graded clearing and loop road visible on September 2023 aerial imagery) need on-site confirmation.",
+      "fishing": "Confluence shorelines shift sharply with Detroit Lake elevation and riparian trees separate the loop clearing from the river bank on September 2023 imagery."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the Highway 22 loop road, clearing, and North Santiam River confluence.",
+      "notes": "Loop road, pavilion clearing, Highway 22 junction, and river confluence bridge are clear; normal day-use parking boundaries and walkable shoreline footing need confirmation.",
+      "sourceIds": [
+        "esri-santiam-flats-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk distance from the loop road clearing to the North Santiam River confluence varies with day-use parking boundaries and reservoir level."
+    },
+    "accessNotes": "Located directly south of Highway 22 at the east end of Detroit Lake. U.S. Forest Service lists Seasons of Use April through September with a $9 per vehicle per day day-use fee when open; closed until spring 2027.",
+    "retentionNotes": "Willamette Zone lake rules apply on Detroit Reservoir: open all year, 5 trout per day (8-inch minimum length, only 1 trout over 20 inches per day), and 10 kokanee per day. Check Detroit Reservoir mercury limits for brown bullhead catfish and crayfish.",
+    "seasonNotes": "Seasons of Use are April through September; closed for the 2026 season and opening again in spring 2027.",
+    "crowdNotes": "Busy summer campground along Highway 22; quieter outside peak holiday weekends.",
+    "currentStatus": {
+      "label": "Closed for the season",
+      "summary": "U.S. Forest Service lists Santiam Flats Campground closed for the 2026 season and opening again in spring 2027.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm spring 2027 opening date and designated day-use parking boundaries inside the 32-site campground loop.",
+      "Confirm a walkable dry casting route from the loop clearing down to the river confluence."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; U.S. Forest Service recareaid 4225; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "U.S. Forest Service confirms 32 sites, an April through September season, and fishing access, currently closed until spring 2027; normal day-use parking boundaries inside the campground loop and confluence bank footing need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-santiam-flats-page-20261229",
+        "usfs-santiam-flats-20261229",
+        "esri-santiam-flats-20261229"
+      ],
+      "findings": [
+        "U.S. Forest Service confirms Santiam Flats Campground (April through September season) is closed for the 2026 season and opening again in spring 2027.",
+        "September 8, 2023 imagery resolves the loop road and pavilion clearing south of Highway 22 above the river confluence.",
+        "Spring reopening date, designated day-use parking boundaries inside the campground loop, and walkable dry bank footing still need confirmation."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "U.S. Forest Service lists Santiam Flats Campground closed for the 2026 season (opening spring 2027), and normal day-use parking boundaries inside the 32-site campground loop plus walkable footing to the confluence shoreline need on-site confirmation before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-15",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/willamette/recreation/santiam-flats-campground",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-santiam-flats-20261229"
+      ],
+      "limitations": [
+        "Active casting position along the river confluence and sightlines from Highway 22 are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until spring 2027 reopening and the usable confluence shoreline are confirmed."
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "caution",
+      "summary": "Oregon Health Authority downgraded the November 16 Detroit Reservoir cyanobacteria advisory to a precaution on November 30, 2026 (record updated December 19, 2026; microcystin 0.44 micrograms per liter). Levels are below human recreational guidelines and above pet guidelines; avoid visible bloom scums.",
+      "limitation": "Oregon Health Authority retains the precaution while cyanotoxins stay detectable; conditions can shift quickly during reservoir drawdown. The separate Detroit Reservoir mercury advisory applies to brown bullhead catfish and crayfish.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck the Detroit Reservoir cyanobacteria precaution, fish-consumption guidance, and dam-operator notices.",
+      "sourceUpdatedAt": "2026-12-19",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-detroit-bulletin-20261229",
+        "oha-fish-20261229",
+        "odfw-detroit-mercury-20261223"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Detroit Reservoir",
+      "status": "schedule-only",
+      "summary": "Oregon Department of Fish and Wildlife schedules 66,400 legal and trophy rainbow trout across eight consecutive weeks from mid-May through early July in both 2026 and 2027.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "sourceIds": [
+        "odfw-stocking-20261221"
+      ],
+      "events": [
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 12000,
+          "size": "12,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 9000,
+          "size": "2,000 legal-size, 7,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-05-25",
+          "through": "2026-05-29",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 8000,
+          "size": "8,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-01",
+          "through": "2026-06-05",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4000,
+          "size": "4,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-08",
+          "through": "2026-06-12",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4000,
+          "size": "4,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-15",
+          "through": "2026-06-19",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 8000,
+          "size": "8,000 legal-size",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-22",
+          "through": "2026-06-26",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 14500,
+          "size": "13,000 legal-size, 1,500 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-06-29",
+          "through": "2026-07-03",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 6900,
+          "size": "6,900 legal-size",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-10",
+          "through": "2027-05-14",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 12000,
+          "size": "12,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 9000,
+          "size": "2,000 legal-size, 7,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-24",
+          "through": "2027-05-28",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 8000,
+          "size": "8,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-31",
+          "through": "2027-06-04",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4000,
+          "size": "4,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-06-07",
+          "through": "2027-06-11",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4000,
+          "size": "4,000 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-06-14",
+          "through": "2027-06-18",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 8000,
+          "size": "8,000 legal-size",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-06-21",
+          "through": "2027-06-25",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 14500,
+          "size": "13,000 legal-size, 1,500 trophy",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-06-28",
+          "through": "2027-07-02",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 6900,
+          "size": "6,900 legal-size",
+          "sourceIds": [
+            "odfw-stocking-20261221"
+          ]
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until spring 2027 reopening and confluence bank access are confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-stocking-20261221"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "breitenbush-river-humbug-campground-bank",
+    "name": "Breitenbush River · Humbug Campground bank",
+    "generalAreaName": "Humbug Campground",
+    "state": "OR",
+    "region": "Detroit · Marion County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "lat": 44.77228,
+    "lng": -122.07855,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "U.S. Forest Service 22-site old-growth forest campground along the Breitenbush River off Forest Road 46 where wading and rainbow trout fishing are documented, closed for the 2026 season and opening again in spring 2027.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 9,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until spring 2027 reopening and a dry riverfront position under the canopy are confirmed.",
+      "bankQuantity": "No basis yet because dense old-growth conifer canopy conceals the entire campground and river margin.",
+      "bankQuality": "No basis yet until river-bank footing and trail slopes below the campground are confirmed.",
+      "accessEase": "No basis yet; U.S. Forest Service lists the campground closed until spring 2027 and forest canopy hides internal day-use parking areas.",
+      "waterManageability": "No basis yet until water velocity and wading or casting margins are confirmed.",
+      "scenery": "Towering old-growth forest and rhododendron understory along the cold mountain Breitenbush River.",
+      "seasonalProspects": "No basis yet until spring 2027 reopening and a dry casting stance are confirmed.",
+      "evidence": "U.S. Forest Service confirms 22 sites, an April through September season, wading and rainbow trout fishing, and closure until spring 2027; Oregon Department of Fish and Wildlife Willamette Zone opens the Breitenbush River all year."
+    },
+    "sources": [
+      {
+        "id": "usfs-humbug-page-20261229",
+        "title": "U.S. Forest Service: Humbug Campground",
+        "url": "https://www.fs.usda.gov/r06/willamette/recreation/humbug-campground",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Confirms Humbug Campground is closed for the 2026 season and opening again in spring 2027, with Seasons of Use April through September, 22 sites, wading, and rainbow trout fishing along the Breitenbush River."
+      },
+      {
+        "id": "usfs-humbug-20261229",
+        "title": "U.S. Forest Service Recreation Opportunities Layer: Humbug Campground",
+        "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Lists Humbug Campground (22 sites, vault toilets, $9 per vehicle per day day-use fee, wading, and rainbow trout fishing along the Breitenbush River)."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Breitenbush River is open all year: 5 trout per day, 8-inch minimum length, and use of bait allowed."
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no site-specific fish consumption advisory for the Breitenbush River."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Checked December 29, 2026; lists no active cyanobacteria advisory for the Breitenbush River."
+      },
+      {
+        "id": "esri-humbug-20261229",
+        "title": "Esri World Imagery aerial export: Humbug Campground old-growth canopy",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.081050,44.770480,-122.076050,44.774080&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-06-10",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-06-10, inspected 2026-12-29) shows dense mature conifer canopy completely concealing internal parking areas and the Breitenbush River shoreline."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "Dense mature conifer canopy completely hides internal campground roads and day-use parking areas on June 2025 aerial imagery, requiring on-site confirmation before placing a parking pin.",
+      "fishing": "Tree canopy completely obscures the Breitenbush River bank line and wading paths on June 2025 aerial imagery, requiring on-site confirmation after reopening."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over Humbug Campground along Forest Road 46.",
+      "notes": "Dense conifer canopy conceals both parking areas and river shoreline.",
+      "sourceIds": [
+        "esri-humbug-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short forest trails link campsites and day-use parking to the Breitenbush River; exact route and footing need confirmation upon reopening."
+    },
+    "accessNotes": "Reached off Breitenbush Road (Forest Road 46) northeast of Detroit Lake. U.S. Forest Service lists Seasons of Use April through September with a $9 per vehicle per day day-use fee when open; closed until spring 2027, and Forest Service roads are not maintained for snow and ice.",
+    "retentionNotes": "The Breitenbush River is open all year for trout: 5 trout per day, 8-inch minimum length, and use of bait allowed.",
+    "seasonNotes": "Open all year by regulation, though the campground operates April through September and is closed until spring 2027.",
+    "crowdNotes": "Popular forested destination from May through July during rhododendron bloom and summer weekends.",
+    "currentStatus": {
+      "label": "Closed for the season",
+      "summary": "U.S. Forest Service lists Humbug Campground closed for the 2026 season and opening again in spring 2027; canopy hides internal parking areas and shoreline.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm spring 2027 opening date, winter gate policy, and lawful day-use parking coordinates.",
+      "Confirm dry casting spots along the Breitenbush River frontage once the campground opens."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; U.S. Forest Service recareaid 4221; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Marion County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "U.S. Forest Service confirms 22 sites, an April through September season, and rainbow trout fishing, currently closed until spring 2027 with canopy concealing parking and shore.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-humbug-page-20261229",
+        "usfs-humbug-20261229",
+        "odfw-willamette-zone-20261229",
+        "esri-humbug-20261229"
+      ],
+      "findings": [
+        "U.S. Forest Service confirms Humbug Campground (April through September season) is closed for the 2026 season and opening again in spring 2027.",
+        "June 10, 2025 aerial imagery shows dense old-growth conifer canopy concealing parking areas and shoreline.",
+        "Reopening date, parking coordinates, and dry casting footing need on-site confirmation."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "U.S. Forest Service lists Humbug Campground closed for the 2026 season (opening spring 2027), and dense conifer canopy conceals internal parking areas and Breitenbush River footing on June 2025 aerial imagery.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-15",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/willamette/recreation/humbug-campground",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-humbug-20261229"
+      ],
+      "limitations": [
+        "Shoreline casting stances and sightlines under the old-growth canopy are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until an open casting stretch along the Breitenbush River is confirmed."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "none-found",
+      "summary": "Oregon Health Authority lists no active cyanobacteria advisory and no site-specific fish consumption advisory for the Breitenbush River.",
+      "limitation": "Absence of a posted advisory does not replace day-of-visit water checks or recent sampling.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority fish advisories and the harmful algae layer.",
+      "sourceIds": [
+        "oha-fish-20261229",
+        "oha-habs-20261229"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until spring 2027 reopening and dry river footing are confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "foster-reservoir-shea-point-bank",
+    "name": "Foster Reservoir · Shea Point bank",
+    "generalAreaName": "Shea Point Viewpoint",
+    "state": "OR",
+    "region": "Sweet Home · Linn County",
+    "waterType": "reservoir",
+    "waterSpeed": [],
+    "lat": 44.41057,
+    "lng": -122.65345,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "smallmouth bass",
+      "perch"
+    ],
+    "description": "Linn County-operated day-use viewpoint and peninsula parking lot off Highway 20 on the south shore of Foster Reservoir with July 2025 full-pool imagery showing striped parking and an open eastern cove slope, while winter drawdown gate status and dry casting footing still need confirmation.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "No basis yet until winter gate status and the active casting shoreline position are confirmed.",
+      "bankQuantity": "No basis yet because winter drawdown exposes wide mudflat slopes around the peninsula.",
+      "bankQuality": "No basis yet until dry footing above winter drawdown slopes is confirmed on site.",
+      "accessEase": "No basis yet; U.S. Army Corps of Engineers and July 2025 imagery confirm the paved peninsula lot off Highway 20, while winter gate status and the route to the water edge need confirmation.",
+      "waterManageability": "No basis yet; full-pool calm cove water turns into exposed drawdown flats during winter.",
+      "scenery": "Open peninsula view across Foster Reservoir toward the wooded foothills of the South Santiam valley.",
+      "seasonalProspects": "No basis yet until gate status and usable winter-or-spring shoreline footing are confirmed.",
+      "evidence": "U.S. Army Corps of Engineers names Shea Point Viewpoint as a Linn County Parks day-use site and maps the boundary enclosing the striped lot visible on July 2025 imagery; Oregon Department of Fish and Wildlife schedules 20 annual-cycle trout plants."
+    },
+    "sources": [
+      {
+        "id": "usace-willamette-rec-20261229",
+        "title": "U.S. Army Corps of Engineers: Willamette Valley Recreation (Foster Lake)",
+        "url": "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "checkedAt": "2026-12-29",
+        "kind": "manager",
+        "supports": "Lists Shea Point Viewpoint (also called Shea Point) among four day-use parks at Foster Reservoir operated by Linn County Parks."
+      },
+      {
+        "id": "usace-rec-areas-shea-20261229",
+        "title": "U.S. Army Corps of Engineers Recreation Areas Layer: Shea Point",
+        "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Maps the official Shea Point public recreation area boundary on Foster Lake under local government management enclosing coordinates 44.41057, -122.65345."
+      },
+      {
+        "id": "osmb-foster-drawdown-20261229",
+        "title": "Oregon State Marine Board: Boating Access Sites Layer (Foster Lake closures)",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "checkedAt": "2026-12-29",
+        "kind": "agency",
+        "supports": "Reports adjacent Foster Lake launches (Gedney Creek, Lewis Creek Park, and Calkins Park) closed due to low winter water levels, while Sunnyside Park stays open."
+      },
+      {
+        "id": "odfw-willamette-zone-20261229",
+        "title": "Oregon Department of Fish and Wildlife: Willamette Zone Regulations",
+        "url": "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "checkedAt": "2026-12-29",
+        "kind": "regulations",
+        "supports": "Foster Reservoir allows 5 hatchery trout per day (8-inch minimum length), zone regulations for kokanee, and no limit on size or number of bass."
+      },
+      {
+        "id": "odfw-foster-stocking-20261221",
+        "title": "Oregon Department of Fish and Wildlife Weekly Trout Stocking Schedule: Foster Reservoir",
+        "url": "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "checkedAt": "2026-12-21",
+        "kind": "agency",
+        "supports": "Matches Foster Reservoir's 20-event 2026 and 2027 rainbow trout schedule (late March through May plus September)."
+      },
+      {
+        "id": "odfw-foster-spring-report-20260601",
+        "title": "Oregon Fish Reports: Oregon Department of Fish and Wildlife Foster Reservoir report, June 1, 2026",
+        "url": "https://www.oregonfishreports.com/fish_reports/238967/anglers-report-good-success%21.php",
+        "checkedAt": "2026-12-12",
+        "publishedAt": "2026-06-01",
+        "kind": "agency",
+        "supports": "Agency-authored report reproduced by Oregon Fish Reports giving a spring 2026 total of 24,000 trout, including 1,000 trophy trout, without individual delivery dates or batch quantities."
+      },
+      {
+        "id": "oha-habs-20261229",
+        "title": "Oregon Health Authority: Harmful Algae Bloom Advisories Layer",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-29",
+        "kind": "advisory",
+        "supports": "Lists Foster Lake below human recreational guidelines with microcystin reported as non-detect (updated August 6, 2026).",
+        "publishedAt": "2026-08-06"
+      },
+      {
+        "id": "oha-fish-20261229",
+        "title": "Oregon Health Authority: Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-12-31",
+        "kind": "advisory",
+        "supports": "Statewide mercury guidance applies to bass across Oregon reservoirs."
+      },
+      {
+        "id": "esri-shea-point-20261229",
+        "title": "Esri World Imagery aerial export: Shea Point paved peninsula lot",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.655950,44.408770,-122.650950,44.412370&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image",
+        "checkedAt": "2026-12-29",
+        "publishedAt": "2025-07-08",
+        "kind": "aerial imagery",
+        "supports": "Centered aerial inspection (Esri World Imagery / Vantor Vivid, captured 2025-07-08, inspected 2026-12-29) verifies the paved peninsula day-use parking lot with marked stalls off Highway 20 (44.41057, -122.65345) and an open eastern cove shoreline slope at full pool."
+      }
+    ],
+    "parking": {
+      "lat": 44.41057,
+      "lng": -122.65345,
+      "label": "Shea Point paved day-use lot",
+      "confidence": "Documented paved parking lot",
+      "notes": "Striped paved peninsula parking lot directly north of Highway 20 inside the public Shea Point day-use boundary operated by Linn County Parks. Check gate status during winter drawdown.",
+      "sourceIds": [
+        "usace-willamette-rec-20261229",
+        "usace-rec-areas-shea-20261229",
+        "esri-shea-point-20261229"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Adjacent Foster Reservoir launches report low winter water closures; Shea Point winter gate status and safe dry casting footing above exposed drawdown slopes need on-site confirmation before placing a fishing pin."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export inspected over the paved peninsula parking lot and full-pool eastern cove slope.",
+      "notes": "Paved striped parking lot and full-pool shoreline slope are clear on July 8, 2025 imagery; winter drawdown footing and gate policy are unconfirmed.",
+      "sourceIds": [
+        "esri-shea-point-20261229"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Walk distance from the peninsula parking lot to the water edge varies sharply between summer full pool and winter drawdown."
+    },
+    "accessNotes": "Turn north off Highway 20 west of Calkins Park in Sweet Home. Operated as a day-use park by Linn County Parks; do not cross closed winter gates or venture onto soft exposed lakebed mudflats during drawdown.",
+    "retentionNotes": "On Foster Reservoir, anglers may keep 5 hatchery trout per day (8-inch minimum length), Willamette Zone limits apply for kokanee, and there is no limit on size or number of bass.",
+    "seasonNotes": "Stocked trout peaks spring through early summer and September; reservoir elevation drops sharply in autumn and winter.",
+    "crowdNotes": "Convenient roadside peninsula next to Highway 20 with moderate summer day-use activity.",
+    "currentStatus": {
+      "label": "Drawdown footing and gate need confirmation",
+      "summary": "Paved peninsula lot is verified inside the public Shea Point boundary, while winter drawdown closures affect nearby ramps and Shea Point gate status needs confirmation.",
+      "checkedAt": "2026-12-29"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Confirm whether the Shea Point entrance gate stays open during winter reservoir drawdown.",
+      "Confirm safe dry casting footing along the eastern cove slope at both full pool and low water."
+    ],
+    "researchLog": [
+      "2026-12-29: Added as inactive general-area listing during Santiam Canyon, Detroit Lake, and Foster Reservoir coverage expansion; U.S. Army Corps of Engineers usace_recreation_areas OBJECTID 836 (RECPROJECTSITEAREAID 454587) encloses 44.41057, -122.65345; road screening results are recorded in data/coverage-expansion-2026-12-29-santiam-detroit-foster.json. Linn County verified via Federal Communications Commission Census Area API."
+    ],
+    "checkedAt": "2026-12-29",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-29",
+      "summary": "U.S. Army Corps of Engineers confirms public day-use management at Shea Point enclosing the verified July 2025 paved lot, while winter gate status and dry drawdown footing need confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usace-willamette-rec-20261229",
+        "usace-rec-areas-shea-20261229",
+        "osmb-foster-drawdown-20261229",
+        "odfw-willamette-zone-20261229",
+        "esri-shea-point-20261229"
+      ],
+      "findings": [
+        "U.S. Army Corps of Engineers identifies Shea Point Viewpoint as a Foster Reservoir day-use park operated by Linn County Parks and maps the boundary enclosing 44.41057, -122.65345.",
+        "Centered July 8, 2025 aerial imagery resolves the striped paved peninsula lot off Highway 20 and open eastern cove slope at full pool.",
+        "Oregon State Marine Board reports adjacent Foster Reservoir ramps closed for low winter water; winter gate status and dry casting footing need on-site confirmation."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Winter drawdown closures affect adjacent Foster Reservoir launches, and Shea Point winter gate status plus safe dry casting footing above exposed drawdown slopes need on-site confirmation before activating directions.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-04-01",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Willamette-Valley/",
+        "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_recreation_areas/FeatureServer/0",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-29",
+      "sourceIds": [
+        "esri-shea-point-20261229"
+      ],
+      "limitations": [
+        "Active water-level casting stance and sightlines from Highway 20 are unconfirmed."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "No basis yet until gate status and safe water-edge footing are confirmed."
+    },
+    "waterQuality": {
+      "category": "cyanobacteria",
+      "status": "none-reported",
+      "summary": "Oregon Health Authority lists Foster Lake below human recreational guidelines with microcystin reported as non-detect. Statewide mercury guidance still applies to bass.",
+      "limitation": "The Oregon Health Authority record reflects recreational toxin sampling updated August 6, 2026; check bank conditions on the day of visit.",
+      "checkedAt": "2026-12-29",
+      "nextReviewAt": "2027-01-12",
+      "nextReviewAction": "Recheck Oregon Health Authority cyanobacteria records and local postings for Foster Reservoir.",
+      "sourceUpdatedAt": "2026-08-06",
+      "sourceIds": [
+        "oha-habs-20261229",
+        "oha-fish-20261229"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Foster Reservoir",
+      "status": "confirmed-record",
+      "summary": "Oregon Department of Fish and Wildlife reported 24,000 trout stocked in spring 2026, including 1,000 trophy trout, without individual delivery dates; September 2026 scheduled deliveries have no published confirmation. The next scheduled week is March 22 through 26, 2027, for 3,300 legal-size trout across ten planned 2027 weeks.",
+      "limitation": "Oregon Department of Fish and Wildlife confirmed a spring total. Individual spring and September delivery dates and quantities are unknown.",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-01-04",
+      "sourceIds": [
+        "odfw-foster-stocking-20261221",
+        "odfw-foster-spring-report-20260601"
+      ],
+      "events": [
+        {
+          "date": "2026-03-23",
+          "through": "2026-03-27",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 3300,
+          "size": "3,300 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-03-30",
+          "through": "2026-04-03",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 2500,
+          "size": "2,500 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-04-06",
+          "through": "2026-04-10",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 2500,
+          "size": "2,500 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-04-13",
+          "through": "2026-04-17",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4125,
+          "size": "4,125 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-04-20",
+          "through": "2026-04-24",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4125,
+          "size": "4,125 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-05-04",
+          "through": "2026-05-08",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4875,
+          "size": "4,875 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "through": "2026-05-15",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 3900,
+          "size": "3,900 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "through": "2026-05-22",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 2800,
+          "size": "1,800 legal-size, 1,000 trophy",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-09-14",
+          "through": "2026-09-18",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 3000,
+          "size": "3,000 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2026-09-21",
+          "through": "2026-09-25",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 3000,
+          "size": "3,000 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-03-22",
+          "through": "2027-03-26",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 3300,
+          "size": "3,300 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-03-29",
+          "through": "2027-04-02",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 2500,
+          "size": "2,500 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-04-05",
+          "through": "2027-04-09",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 2500,
+          "size": "2,500 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-04-12",
+          "through": "2027-04-16",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4125,
+          "size": "4,125 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-04-19",
+          "through": "2027-04-23",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4125,
+          "size": "4,125 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-03",
+          "through": "2027-05-07",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 4875,
+          "size": "4,875 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-10",
+          "through": "2027-05-14",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 3900,
+          "size": "3,900 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-05-17",
+          "through": "2027-05-21",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 2800,
+          "size": "1,800 legal-size, 1,000 trophy",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-09-13",
+          "through": "2027-09-17",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 3000,
+          "size": "3,000 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        },
+        {
+          "date": "2027-09-20",
+          "through": "2027-09-24",
+          "status": "scheduled",
+          "species": "rainbow trout",
+          "quantity": 3000,
+          "size": "3,000 legal-size",
+          "sourceIds": [
+            "odfw-foster-stocking-20261221"
+          ]
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "No basis yet until winter gate status and usable dry shoreline access are confirmed.",
+      "sourceIds": [
+        "odfw-willamette-zone-20261229",
+        "odfw-foster-stocking-20261221"
+      ],
+      "reviewedAt": "2026-12-29"
+    }
   }
 ]
