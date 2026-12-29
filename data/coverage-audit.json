@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-12-28",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, and December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, and December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,13 +43,13 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 586,
+    "added": 592,
     "existing": 168,
-    "excluded": 407,
-    "deferred": 154,
-    "outside-range": 165,
-    "unresolved": 103,
-    "duplicate": 23
+    "excluded": 413,
+    "deferred": 152,
+    "outside-range": 180,
+    "unresolved": 104,
+    "duplicate": 26
   },
   "candidates": [
     {
@@ -2497,14 +2497,19 @@
     },
     {
       "name": "Klickitat Trail Lyle trailhead / Fisher Hill",
-      "region": "Washington Gorge / upper Washougal",
-      "status": "deferred",
-      "reason": "A public trail lot is documented and drive time is about 114 minutes. WDFW warns that shore ownership is patchy and boundary markings scarce. The inspected lower canyon has steep banks; a specific public standing area connected to the trail was not resolved. The point is retained for a parcel-level follow-up rather than using nearby tribal shore.",
+      "region": "Lyle · Klickitat County",
+      "status": "unresolved",
+      "reason": "Established facts: Washington State Parks operates public trailheads at Lyle and Fisher Hill Bridge inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json) along Washington Administrative Code 220-312-030(41)(a), where the river below Fisher Hill Bridge allows seasonal salmon, steelhead, and trout fishing while Fisher Hill Bridge to 400 feet above Lyle Falls fishway is closed under subsection (41)(b). Unanswered question: which specific dry river-bar stances connect lawfully from the rail-trail without crossing private or tribal parcels. Additional sources checked: Washington Department of Fish and Wildlife Water Access Sites, Shore Fishing Sites, Fisher Hill Wildlife Area Unit, and Washington State Parks trail guide name no verified shoreline parcel map.",
       "sourceUrls": [
         "https://wdfw.wa.gov/places-to-go/wildlife-areas/fisher-hill-wildlife-area-unit",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://parks.wa.gov/find-parks/state-parks/klickitat-state-park-trail",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
       ],
-      "auditRegion": "wa-east"
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "state": "WA",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "Lower White Salmon below former powerhouse / mouth",
@@ -8394,14 +8399,16 @@
     },
     {
       "name": "Badger Lake Campground",
-      "region": "Oregon east metro, Sandy watershed and Gorge",
+      "region": "Mount Hood · Hood River County",
       "status": "outside-range",
-      "reason": "Outside the 120-minute map range; kept in the inventory for future expansion.",
+      "reason": "Reconfirmed outside-range: beyond the 150-minute road screen in Hood River County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=52784"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "Kinnikinnick Day Use",
@@ -9539,13 +9546,19 @@
     {
       "name": "The Wall, Maryhill bank",
       "county": "Klickitat",
-      "status": "unresolved",
-      "reason": "Army Corps identifies shore fishing and a shared wind-sport area. Check the site against the fixed 10-mile envelope, 150-minute road screen, legal parking, and the actual casting position.",
+      "status": "added",
+      "reason": "Added as inactive general-area listing columbia-the-wall-park-bank (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json for road screening); lower gravel pullout road is verified while riparian shrub pockets leave a clear casting opening unconfirmed.",
       "sourceUrls": [
-        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://corpslakes.erdc.dren.mil/visitors/projects.cfm?Id=G204400",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-120.7951,45.6883,-120.7911,45.6911&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
       ],
-      "checkedAt": "2026-12-12",
-      "region": "Klickitat"
+      "checkedAt": "2026-12-28",
+      "region": "Maryhill · Klickitat County",
+      "matchedSpotId": "columbia-the-wall-park-bank",
+      "state": "WA",
+      "auditRegion": "gorge-east-expansion-2026-12-28"
     },
     {
       "name": "Buena Vista County Park boat ramp and bank",
@@ -10858,17 +10871,18 @@
     },
     {
       "name": "Maryhill State Park and The Wall",
-      "region": "Columbia Gorge",
-      "status": "excluded",
-      "matchedSpotId": null,
-      "reason": "State and Corps sources describe public shore opportunities. Both locations are farther east than the fixed research envelope, with the The Wall water-quality point at 45.68943, -120.79292. No extension of the geographic scope applied.",
+      "region": "Maryhill · Klickitat County",
+      "status": "duplicate",
+      "matchedSpotId": "columbia-the-wall-park-bank",
+      "reason": "Duplicate combined row covering two already mapped sites inside the 150-minute road screen: Maryhill State Park (columbia-maryhill-state-park-bank) and The Wall (columbia-the-wall-park-bank); see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json.",
       "sourceUrls": [
         "https://parks.wa.gov/find-parks/state-parks/maryhill-state-park",
         "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
-        "https://waterqualitydata.us/provider/STORET/CRK_WQX/CRK_WQX-35910-ORDEQ/"
+        "https://waterqualitydata.us/provider/STORET/CRK_WQX/CRK_WQX-35910-ORDEQ/",
+        "https://corpslakes.erdc.dren.mil/visitors/projects.cfm?Id=G204400"
       ],
-      "auditRegion": "Columbia Gorge",
-      "checkedAt": "2026-12-12",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "WA"
     },
     {
@@ -12081,16 +12095,17 @@
     },
     {
       "name": "Rowena paddle approach, Chamberlain Lake margin",
-      "region": "or-gorge-east",
-      "status": "deferred",
+      "region": "Mosier · Wasco County",
+      "status": "duplicate",
       "matchedSpotId": null,
-      "reason": "An independent boating inventory identifies a public Oregon Parks and Recreation Department hand launch. Regional response mapping distinguishes Chamberlain Lake shoreline from the Mayer State Park launch approach. The recovered image shows a park road loop and broad rocky frontage. The currently permitted bank-fishing route outside the developed launch frontage and whether it duplicates an existing Mayer record could not be fixed to a separate dry position.",
+      "reason": "Duplicate of the unresolved entry Rowena / Chamberlain Lake paddle approach in Wasco County (inside the 150-minute road screen, see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json; distinct from mapped Mayer State Park sites).",
       "sourceUrls": [
         "https://openboatlaunch.org/launch/rowena-or/",
-        "https://response-jtti.s3.us-west-2.amazonaws.com/wp-content/uploads/sites/5/2025/09/04084656/ResponseStrategiesPriorities_Q3_2025.pdf#page=130"
+        "https://response-jtti.s3.us-west-2.amazonaws.com/wp-content/uploads/sites/5/2025/09/04084656/ResponseStrategiesPriorities_Q3_2025.pdf#page=130",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-gorge-east",
-      "checkedAt": "2026-12-12",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "OR"
     },
     {
@@ -12723,14 +12738,17 @@
     },
     {
       "name": "Bales Hole",
-      "region": "Klickitat County",
+      "region": "Klickitat · Klickitat County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "WDFW LocatorsWM ObjectID 635 (formerly Mitchell) marks the site WebReady=0 and Launch=0 with 'No fishing or boating facility.'",
+      "reason": "Reconfirmed excluded inside the 150-minute road screen in Klickitat County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json): Washington Department of Fish and Wildlife LocatorsWM OBJECTID 635 marks WebReady=0 and Launch=0 with no fishing or boating facility.",
       "sourceUrls": [
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/635?f=pjson"
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10/635?f=pjson",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
       ],
-      "auditRegion": "wa-east"
+      "auditRegion": "wa-east",
+      "state": "WA",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "Bachman",
@@ -13134,22 +13152,27 @@
       "region": "Goldendale · Klickitat County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Upper Klickitat accesses fall beyond the maintained travel range (and Leidl N has no public fishing facility).",
+      "reason": "Reconfirmed outside-range in Klickitat County: Leidl, Stinson Flat, and Spring Creek fall beyond the 150-minute road screen (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json).",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "wa-expansion-2026-12-22",
+      "state": "WA",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "The Wall (USACE Lake Celilo)",
       "region": "Maryhill · Klickitat County",
-      "status": "outside-range",
-      "matchedSpotId": null,
-      "reason": "Actual USACE windsurfing and fishing site east of Maryhill lies beyond the ten-mile outward expansion buffer.",
+      "status": "duplicate",
+      "matchedSpotId": "columbia-the-wall-park-bank",
+      "reason": "Supersedes earlier outside-range claim: The Wall falls inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json) and is now added as columbia-the-wall-park-bank.",
       "sourceUrls": [
-        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://corpslakes.erdc.dren.mil/visitors/projects.cfm?Id=G204400"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "state": "WA",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "Wahkiacus (WDFW LocatorsWM OID 267)",
@@ -13682,14 +13705,16 @@
     },
     {
       "name": "White River Crossing Rd",
-      "region": "Wasco · 10-mile expansion band",
+      "region": "Tygh Valley · Wasco County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range at Oregon State Marine Board feature coordinates (45.1596, -121.312) in Wasco County: beyond the 150-minute road screen (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "or-expansion-2026-12-22",
+      "state": "OR",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "South Santiam River Confluence Access",
@@ -13752,14 +13777,16 @@
     },
     {
       "name": "Biggs Junction",
-      "region": "Sherman · 10-mile expansion band",
+      "region": "Biggs Junction · Sherman County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Railroad tracks and a grain facility block lawful public access. The nearby Rufus Landing and Giles French Park listings are also inactive pending water-level checks.",
+      "reason": "Reconfirmed excluded inside the 150-minute road screen in Sherman County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json): railroad tracks and a grain facility block lawful public shoreline access.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "or-expansion-2026-12-22",
+      "state": "OR",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "Upper Whitcomb Creek Park",
@@ -13959,25 +13986,29 @@
     },
     {
       "name": "Pine Hollow North Shore",
-      "region": "Wasco · 10-mile expansion band",
+      "region": "Wamic · Wasco County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range: beyond the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "or-expansion-2026-12-22",
+      "state": "OR",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "Pine Hollow South Shore",
-      "region": "Wasco · 10-mile expansion band",
+      "region": "Wamic · Wasco County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed outside-range: beyond the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "or-expansion-2026-12-22",
+      "state": "OR",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "Southshore Day Use Area",
@@ -16036,23 +16067,27 @@
       "region": "Mosier · Wasco County",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Kept off the map as unresolved pending confirmation of a distinct permitted bank-fishing stance outside mapped Mayer State Park accesses.",
+      "reason": "Established facts: Oregon State Marine Board lists Rowena hand launch at 45.67567, -121.26498 in Wasco County (inside the 150-minute road screen, see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json), separate from Mayer State Park accesses. Unanswered question: whether a legal pedestrian rail crossing and designated bank-fishing stance serve Chamberlain Lake outside the paddle launch loop. Additional sources checked: Oregon State Marine Board Boating Access Sites, Oregon Parks and Recreation Department profiles, and centered aerial imagery.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=119"
       ],
-      "auditRegion": "or-omissions-2026-12-22"
+      "auditRegion": "or-omissions-2026-12-22",
+      "state": "OR",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "Baker Pond (Wasco County) and Green Peter Reservoir (Linn County) Oregon Department of Fish and Wildlife stocked waters",
       "region": "Wasco and Linn Counties",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Excluded as outside-range because this interior coverage-gaps pass strictly reuses the 533-spot convex hull without adding an outward buffer.",
+      "reason": "Reconfirmed outside-range: Baker Pond in Wasco County and Green Peter Reservoir fall beyond the 150-minute road screen (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json).",
       "sourceUrls": [
         "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
       ],
-      "auditRegion": "or-omissions-2026-12-22"
+      "auditRegion": "or-omissions-2026-12-22",
+      "state": "OR",
+      "checkedAt": "2026-12-28"
     },
     {
       "name": "North Coast prior deferred rows already mapped in baseline (15 prior open rows + 3 Oregon State Marine Board/Shore rows)",
@@ -21056,6 +21091,421 @@
         "https://www.fs.usda.gov/giffordpinchot"
       ],
       "reason": "Outside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json)."
+    },
+    {
+      "name": "Columbia River · LePage Park bank",
+      "region": "Rufus · Sherman County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "columbia-lepage-park-bank",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://corpslakes.erdc.dren.mil/visitors/projects.cfm?Id=G208480",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/mid-columbia.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-120.654,45.7275,-120.6484,45.7315&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added active inside the 150-minute road screen in Sherman County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json). U.S. Army Corps of Engineers keeps year-round day use ($5 vehicle fee, cashless since April 15, 2026) and the boat ramp open; fishing pin sits south of the southern courtesy dock and north of the buoyed swim cove."
+    },
+    {
+      "name": "Columbia River · Railroad Island Park bank",
+      "region": "Goldendale · Klickitat County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "columbia-railroad-island-park-bank",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://corpslakes.erdc.dren.mil/visitors/projects.cfm?Id=G208480",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/lower-columbia-river-steelhead-fishery-update-2026-11",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/sturgeon-retention-delayed-john-day-pool-until-feb-1-2026-12",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-120.70015,45.72345,-120.69615,45.72625&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added active inside the 150-minute road screen in Klickitat County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json). Free U.S. Army Corps of Engineers day-use boat launch and open rocky-gravel shoreline inside Railroad Island Slough."
+    },
+    {
+      "name": "Columbia River · Cliffs Park bank",
+      "region": "Goldendale · Klickitat County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "columbia-cliffs-park-bank",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://corpslakes.erdc.dren.mil/visitors/projects.cfm?Id=G208480",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/lower-columbia-river-steelhead-fishery-update-2026-11",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/sturgeon-retention-closes-dalles-pool-2026-12",
+        "https://doh.wa.gov/community-and-environment/food/fish/advisories/publications",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-120.71385,45.71175,-120.70985,45.71455&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added inactive inside the 150-minute road screen in Klickitat County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json). Upper gravel parking pad verified; fishing pin withheld until signage confirms public casting ground clear of wooden shoreline platforms and John Day Dam tailrace markers."
+    },
+    {
+      "name": "Deschutes River · Heritage Landing west bank",
+      "region": "The Dalles · Wasco County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "deschutes-heritage-landing-west-bank",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=29",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/central-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-120.916,45.6299,-120.911,45.6335&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added inactive inside the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json). Paved west-bank lot verified separate from east-bank Deschutes River State Recreation Area; south-bank canopy and north-pad boat staging keep the fishing pin withheld."
+    },
+    {
+      "name": "Little Klickitat River · Ekone Park bank",
+      "region": "Goldendale · Klickitat County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "little-klickitat-ekone-park-bank",
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.ci.goldendale.wa.us/your-government/public-works/city-parks",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://data.wa.gov/resource/6fex-3r7d.json?$limit=200&$where=release_location%20like%20%27LTL%20KLICKITAT%25%27%20AND%20release_start_date%20%3E%3D%20%272025-01-01%27",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-120.8207,45.82425,-120.8163,45.82745&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Added inactive inside the 150-minute road screen in Klickitat County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json). Paved park lot verified with four confirmed 2025-2026 rainbow trout releases; closed seasonally November 1 through late April and canopy hides creek-bank footing."
+    },
+    {
+      "name": "Klickitat Trail Pitt Trailhead (State Route 142)",
+      "region": "Pitt · Klickitat County",
+      "state": "WA",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://parks.wa.gov/find-parks/state-parks/klickitat-state-park-trail",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "reason": "Established facts: Washington State Parks operates the Pitt Trailhead pullout at 45.795424, -121.200646 in Klickitat County (inside the 150-minute road screen, see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json), inside Washington Administrative Code 220-312-030(41)(c) (open Saturday before Memorial Day through November 30; whitefish only December 1 through end of February). Unanswered question: where public bank-fishing land ends relative to neighboring private parcels and treaty fishing areas below Pitt Bridge. Additional sources checked: Washington Department of Fish and Wildlife Water Access Sites and Shore Fishing Sites list no public fishing facility at Pitt."
+    },
+    {
+      "name": "Port of The Dalles boat ramp and marina",
+      "region": "The Dalles · Wasco County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.17267,45.5994,-121.16707,45.6034&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Boat-launch checklist review in Wasco County (inside the 150-minute road screen, see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json): marina floats and breakwater block bank casting on the west side, and the east side adjoins existing columbia-the-dalles-riverfront-park-bank."
+    },
+    {
+      "name": "Seufert Park and The Dalles Dam Visitor Center",
+      "region": "The Dalles · Wasco County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-060"
+      ],
+      "reason": "Inside the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json): sits roughly 2,047 feet upstream of the United States Highway 197 bridge inside closed dam-tailrace waters below The Dalles Dam (beyond Oregon Department of Fish and Wildlife's 1,100-foot cyclone-fence exception and inside Washington Administrative Code 220-312-060(w)), with dry basalt bluffs above the river and no public fishing shoreline."
+    },
+    {
+      "name": "Hess Park and Celilo Pond (Dallesport)",
+      "region": "Dallesport · Klickitat County",
+      "state": "WA",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "reason": "Inside the 150-minute road screen in Klickitat County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json): upland park sits north of the railroad tracks and navigation lock with no Columbia River shoreline; its shallow pond has no Washington Department of Fish and Wildlife stocking records or documented accepted fish species, and the U.S. Army Corps of Engineers marks fishing at neighboring North Shore and Spearfish parks while omitting fishing at Hess Park."
+    },
+    {
+      "name": "Lone Pine Treaty Fishing Access Site",
+      "region": "The Dalles · Wasco County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.bia.gov/regional-offices/northwest"
+      ],
+      "reason": "Inside the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json): federal in-lieu treaty fishing access site reserved for Columbia River treaty tribes, closed to general public recreational bank angling."
+    },
+    {
+      "name": "Preachers Eddy Treaty Fishing Access Site",
+      "region": "Rufus · Sherman County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.bia.gov/regional-offices/northwest"
+      ],
+      "reason": "Inside the 150-minute road screen at 45.70389, -120.72333 in Sherman County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json): federal treaty fishing access site reserved for Columbia River treaty tribes, closed to general public recreational bank angling."
+    },
+    {
+      "name": "Fifteenmile Creek (River Mile 4)",
+      "region": "The Dalles · Wasco County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.0815,45.6076,-121.0745,45.6126&bboxSR=4326&imageSR=4326&size=700,700&format=png&f=image"
+      ],
+      "reason": "Inside the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json): Oregon State Marine Board lists no owner or manager, and aerial imagery shows a rural road bridge bordered by private agricultural parcels with no public park or ramp."
+    },
+    {
+      "name": "Philippi Park (boat-in only)",
+      "region": "Rufus · Gilliam County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://corpslakes.erdc.dren.mil/visitors/projects.cfm?Id=G208480",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "reason": "U.S. Army Corps of Engineers states Philippi Park is accessible by boat only (roughly 3 miles up the John Day River from LePage Park) with no public road parking; nearest public road in Gilliam County falls beyond the 150-minute road screen (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Biglow Canyon River Access (U.S. Army Corps of Engineers)",
+      "region": "Rufus · Gilliam County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "reason": "Outside the 150-minute road screen along the Oregon shoreline east of the John Day River in Gilliam County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "White River Falls State Park",
+      "region": "Tygh Valley · Wasco County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/central-zone"
+      ],
+      "reason": "Outside the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Smock Prairie Reservoir",
+      "region": "Wamic · Wasco County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "reason": "Outside the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Sherars Falls (Deschutes River)",
+      "region": "Maupin · Wasco County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/central-zone"
+      ],
+      "reason": "Outside the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Maupin (Deschutes River)",
+      "region": "Maupin · Wasco County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/central-zone"
+      ],
+      "reason": "Outside the 150-minute road screen in Wasco County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Brooks Memorial State Park",
+      "region": "Goldendale · Klickitat County",
+      "state": "WA",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+      ],
+      "reason": "Outside the 150-minute road screen in Klickitat County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Sundale Park (State Route 14)",
+      "region": "Roosevelt · Klickitat County",
+      "state": "WA",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "reason": "Outside the 150-minute road screen in Klickitat County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Rock Creek Park (State Route 14, Roosevelt)",
+      "region": "Roosevelt · Klickitat County",
+      "state": "WA",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "reason": "Outside the 150-minute road screen in Klickitat County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Roosevelt Park (State Route 14)",
+      "region": "Roosevelt · Klickitat County",
+      "state": "WA",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "reason": "Outside the 150-minute road screen in Klickitat County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Blalock Canyon (U.S. Army Corps of Engineers)",
+      "region": "Arlington · Gilliam County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Gilliam County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Earl Snell Memorial Park Paddle Launch",
+      "region": "Arlington · Gilliam County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Gilliam County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Port of Arlington Boat Ramp",
+      "region": "Arlington · Gilliam County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Gilliam County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "JS Burres Park (John Day River)",
+      "region": "Wasco · Gilliam County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "reason": "Outside the 150-minute road screen in Gilliam County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Cottonwood Canyon State Park",
+      "region": "Wasco · Sherman County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.shermancountyor.gov/279/Parks"
+      ],
+      "reason": "Outside the 150-minute road screen in Sherman County (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Threemile Canyon Park (Boardman)",
+      "region": "Boardman · Morrow County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "reason": "Outside both the fixed 120.0 degrees west coverage boundary and the 150-minute road screen in Morrow County, Oregon (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
+    },
+    {
+      "name": "Crow Butte Park (State Route 14)",
+      "region": "Paterson · Benton County",
+      "state": "WA",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-28",
+      "auditRegion": "gorge-east-expansion-2026-12-28",
+      "sourceUrls": [
+        "https://www.nwp.usace.army.mil/Missions/Recreation/Columbia-River/"
+      ],
+      "reason": "Outside both the fixed 120.0 degrees west coverage boundary and the 150-minute road screen in Benton County, Washington (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json)."
     }
   ],
   "researchReports": [
@@ -21088,7 +21538,8 @@
     "docs/research/2026-12-28-south-puget-mason-coverage-expansion.md",
     "docs/research/2026-12-28-sw-wa-coast-lower-chehalis-coverage-expansion.md",
     "docs/research/2026-12-28-oregon-north-central-coast-coverage-expansion.md",
-    "docs/research/2026-12-28-upper-cowlitz-coverage-expansion.md"
+    "docs/research/2026-12-28-upper-cowlitz-coverage-expansion.md",
+    "docs/research/2026-12-28-eastern-columbia-gorge-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-28",
   "latestAccessFollowup": {
@@ -21136,19 +21587,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-28",
-    "baselineCommit": "d801e73",
-    "report": "docs/research/2026-12-28-upper-cowlitz-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-28-upper-cowlitz.json",
-    "baselineLocations": 683,
-    "addedLocations": 3,
-    "totalLocations": 686,
-    "activeLocationsAdded": 0,
-    "inactiveLocationsAdded": 3,
+    "baselineCommit": "3e7f831",
+    "report": "docs/research/2026-12-28-eastern-columbia-gorge-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json",
+    "baselineLocations": 686,
+    "addedLocations": 6,
+    "totalLocations": 692,
+    "activeLocationsAdded": 2,
+    "inactiveLocationsAdded": 4,
     "countsByState": {
-      "WA": 249,
-      "OR": 437
+      "WA": 253,
+      "OR": 439
     },
-    "screenedCount": 33
+    "screenedCount": 43
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
@@ -22297,5 +22748,6 @@
     "currentCandidateDecisionRows": 1024
   },
   "previousExpansionSouthPugetMason20261228": "data/coverage-expansion-2026-12-28-south-puget-mason.json",
-  "previousExpansionOregonNorthCoast20261228": "data/coverage-expansion-2026-12-28-oregon-north-central-coast.json"
+  "previousExpansionOregonNorthCoast20261228": "data/coverage-expansion-2026-12-28-oregon-north-central-coast.json",
+  "previousExpansionUpperCowlitz20261228": "data/coverage-expansion-2026-12-28-upper-cowlitz.json"
 }
