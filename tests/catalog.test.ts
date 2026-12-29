@@ -12,7 +12,9 @@ const input:CatalogInput={spots,availabilityRecords:{[spots[0].id]:{active:false
 const parse=(body:string)=>JSON.parse(body) as CatalogList;
 test('round trip preserves public data, scores, filters and live overrides',async()=>{
  const files=createCatalogFiles(input), list=parse(files.list.body);
- assert.ok(Buffer.byteLength(files.list.body)<3_000_000);
+ // Keep CATALOG_VERSION = 1 compatible with installed mobile apps per ADR 0003 until a v2 schema shards stocking.
+ // Four million bytes stays below Vercel's 4.5 MB uncompressed response limit and matches the detail-shard ceiling below.
+ assert.ok(Buffer.byteLength(files.list.body)<4_000_000);
  for(const spot of list.spots){
   for(const key of ['accessAudit','privacyReview','waterQuality']) assert.equal(Object.hasOwn(spot,key),false,`${key} must be stored in a detail part`);
   assert.equal(Object.hasOwn(spot,'visualVerification'),true);

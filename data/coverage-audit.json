@@ -43,13 +43,13 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 609,
+    "added": 619,
     "existing": 171,
-    "excluded": 440,
-    "deferred": 152,
-    "outside-range": 263,
-    "unresolved": 107,
-    "duplicate": 31
+    "excluded": 444,
+    "deferred": 148,
+    "outside-range": 259,
+    "unresolved": 110,
+    "duplicate": 38
   },
   "candidates": [
     {
@@ -4552,42 +4552,63 @@
     {
       "name": "Stuart Grenfell Park",
       "region": "Yamhill",
-      "status": "outside-range",
-      "reason": "Official access routes to 105.0 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "status": "added",
+      "reason": "Re-screened inside the 150-minute non-live road screen and added as inactive unresolved listing mill-creek-stuart-grenfell-park-bank with a verified roadside county parking pin and unset fishing pin under deciduous canopy.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.yamhillcounty.gov/Facilities/Facility/Details/Stuart-Grenfell-Wayside-Park-23",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "matchedSpotId": "mill-creek-stuart-grenfell-park-bank",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Willamina West Valley Community Campus",
       "region": "Yamhill",
-      "status": "outside-range",
-      "reason": "Official access routes to 110.6 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "status": "duplicate",
+      "reason": "Sits immediately across Willamina Creek from Garden Spot Park (willamina-creek-garden-spot-park-bank) with no separate public shore-fishing permission documented.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.willaminaoregon.gov/garden-spot-park/"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "matchedSpotId": "willamina-creek-garden-spot-park-bank",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Willamina Access",
       "region": "Yamhill",
-      "status": "outside-range",
-      "reason": "Official access routes to 109.9 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "status": "added",
+      "reason": "Re-screened inside the 150-minute non-live road screen and added as inactive unresolved listing willamina-creek-garden-spot-park-bank.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.willaminaoregon.gov/garden-spot-park/",
+        "https://www.willaminaoregon.gov/parks/",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "matchedSpotId": "willamina-creek-garden-spot-park-bank",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Morgan Street Park",
       "region": "Yamhill",
-      "status": "outside-range",
-      "reason": "Official access routes to 103.3 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "status": "added",
+      "reason": "Re-screened inside the 150-minute non-live road screen and added as inactive unresolved listing south-yamhill-morgan-street-park-bank with both pins unset pending parking-lot improvements and bank-access verification.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.cityofsheridanor.com/city-parks",
+        "https://www.cityofsheridanor.com/vertical/sites/%7BEB0DD61B-914B-47DE-BD5C-E59130F53846%7D/uploads/Ordinance_2026-01_Parks_Master_Plan_Adopted_08_17_2026(1).pdf",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "matchedSpotId": "south-yamhill-morgan-street-park-bank",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Westport Ramp",
@@ -5048,11 +5069,14 @@
       "name": "Monroe Landing",
       "region": "Yamhill",
       "status": "excluded",
-      "reason": "Yamhill County lists this as undeveloped land, not an open public river-access park.",
+      "reason": "Reconfirmed via Yamhill County undeveloped-park directory: not open to the public and no public parking is listed.",
       "sourceUrls": [
-        "https://www.co.yamhill.or.us/302/Parks"
+        "https://www.co.yamhill.or.us/302/Parks",
+        "https://www.yamhillcounty.gov/323/Undeveloped-Park-Properties"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Beaver Landing",
@@ -5412,21 +5436,26 @@
       "name": "Charles Metsker Park and Rainbow Lake",
       "region": "Oregon west/central",
       "status": "excluded",
-      "reason": "Permit-controlled property with no ordinary public day-fishing access established.",
+      "reason": "Reconfirmed permit-controlled youth and school-group property with no ordinary public day-fishing access.",
       "sourceUrls": [
         "https://www.co.yamhill.or.us/302/Parks"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Yamhill small parks: Huber, Ed Grenfell, Crabtree, Menefee, Blackwell, Deer Creek Prairie",
       "region": "Oregon west/central",
-      "status": "deferred",
-      "reason": "County park inventory checked. These small creek, natural or picnic parks lack a supported practical accepted-fish bank position; do not add a dot solely because a creek passes through.",
+      "status": "excluded",
+      "reason": "Rechecked Yamhill County small-park directory (including Ed Grenfell Park and Deer Creek Prairie Park): small creek and picnic parcels lack an established accepted-species keeper fishery or developed casting position.",
       "sourceUrls": [
-        "https://www.co.yamhill.or.us/302/Parks"
+        "https://www.co.yamhill.or.us/302/Parks",
+        "https://www.yamhillcounty.gov/322/Small-Picnic-Day-Use-Parks"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Barton Park upstream gravel bank",
@@ -6398,14 +6427,15 @@
       "name": "Estacada Lakeshore Access",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "The city reports completion of design and engineering for its waterfront access project. The Marine Board point is flagged nonpublic. The city lists the existing Lake Shore Trail as a trail, and no open fishing facility at the planned launch was found.",
+      "reason": "Reconfirmed on June 2025 aerial imagery and City of Estacada records: planned waterfront access remains unbuilt and the Oregon State Marine Board point is flagged nonpublic.",
       "sourceUrls": [
         "https://www.cityofestacada.org/community-visitors/parks/2026-parks-master-plan-update/",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.cityofestacada.org/facilities/lake-shore-trail/"
       ],
       "auditRegion": "or-south",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Glen Avon Bridge",
@@ -6421,25 +6451,31 @@
     {
       "name": "Eagle Creek National Fish Hatchery bank below deadline",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "Established angling accounts describe fishing below the hatchery, but current FWS visitor material lists fish viewing and weekdays only. Nearby land is partly private and the fishing deadline is separate from the visitor platform. Public parking-to-legal-bank route remains unresolved.",
+      "status": "added",
+      "reason": "Promoted to inactive unresolved listing eagle-creek-hatchery-below-deadline-bank using Oregon State Marine Board OBJECTID 167 and U.S. Fish and Wildlife Service visitor documentation while public angler parking and bank footing below the 200-foot ladder deadline await on-site confirmation.",
       "sourceUrls": [
         "https://www.fws.gov/locations/eagle-creek-national-fish-hatchery",
         "https://www.totalflyfishing.com/oregon/eagle-creek-winter-steelhead/",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.eregulations.com/oregon/fishing/general-statewide-regulations"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "matchedSpotId": "eagle-creek-hatchery-below-deadline-bank",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Snuffin Road / Eagle Creek take-out",
       "region": "Oregon south coverage",
-      "status": "deferred",
-      "reason": "The boating inventory names a primitive take-out, but a legal parking place and bank route outside neighboring property were not established. Eagle Fern provides a confirmed nearby public creek alternative.",
+      "status": "unresolved",
+      "reason": "Reconfirmed on July 2025 aerial imagery as a steep narrow bridge pullout lacking verified public parking outside neighboring property; Eagle Fern Park covers the nearby supported access.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.clackamas.us/parks"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Pettit Reservoir",
@@ -6530,12 +6566,14 @@
       "name": "Metzler Park / Clear Creek",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "Public park fishing access exists, but accepted resident trout are release-only under the stream rules. No useful legal keeper fishery was established for this reach.",
+      "reason": "Reconfirmed under Willamette Zone rules: Clear Creek resident trout are catch-and-release only with no salmon or steelhead harvest.",
       "sourceUrls": [
         "https://www.clackamas.us/parks",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Scotts Mills Park / Butte Creek below falls",
@@ -6551,12 +6589,16 @@
     {
       "name": "Butte Creek Falls upper access",
       "region": "Oregon south coverage",
-      "status": "outside-range",
-      "reason": "The upper-creek trout exception is real, but the forest-road route is beyond the core 90-minute area and likely beyond the current two-hour coverage after the final road. Keep as a future outer-area check.",
+      "status": "unresolved",
+      "reason": "Re-screened inside the 150-minute road screen. Oregon Department of Fish and Wildlife allows year-round trout harvest above Butte Creek Falls (two per day, 8-inch minimum length), while Santiam State Forest post-fire eastern road access and a designated public casting bank above the falls require confirmation.",
       "sourceUrls": [
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/odf/recreation/pages/camp.aspx"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Lake Harriet",
@@ -6575,22 +6617,32 @@
     {
       "name": "Hideaway Lake and Summit Lake",
       "region": "Oregon south coverage",
-      "status": "outside-range",
-      "reason": "They were considered in the boating inventory.",
+      "status": "duplicate",
+      "reason": "Bundled row unpacked into individual outside-range entries for Summit Lake Campground and Hideaway Lake Campground.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53498",
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=52938"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Timothy Lake accesses and Clackamas Lake",
       "region": "Oregon south coverage",
-      "status": "outside-range",
-      "reason": "",
+      "status": "duplicate",
+      "reason": "Bundled row unpacked into individual Timothy Lake additions (North Arm, Oak Fork, and Stone Creek), campers-only exclusions (Gone Creek and Hoodview), and the individual Clackamas Lake Campground unresolved row.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53354"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "matchedSpotId": "timothy-lake-oak-fork-bank",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Heritage Park and Canal Headgate",
@@ -6626,27 +6678,31 @@
       "name": "Fish Creek Boat Slide",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "The Marine Board lists the slide closed after fire damage. The signed Forest Service order prohibits vehicle use from the Highway 224 gate along Forest Road 54 through June 26, 2028. A public walk to a separate usable bank on either side is not established.",
+      "reason": "Reconfirmed closed for wildfire damage by Oregon State Marine Board and U.S. Forest Service Mount Hood alerts.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.fs.usda.gov/sites/nfs/files/r06/mthood/publication/alerts/06-06-05-26-02-forest-order.pdf",
-        "https://www.fs.usda.gov/r06/mthood/recreation/trails/clackamas-river-trail-715"
+        "https://www.fs.usda.gov/r06/mthood/recreation/trails/clackamas-river-trail-715",
+        "https://www.fs.usda.gov/r06/mthood/alerts"
       ],
       "auditRegion": "or-south",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Carter Bridge Paddle Launch",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "The Marine Board lists Carter Bridge Day Use closed. No alternative public parking-to-bank approach was established on either side.",
+      "reason": "Reconfirmed closed by Oregon State Marine Board and U.S. Forest Service Mount Hood alerts with no verified alternate public bank approach.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.fs.usda.gov/r06/mthood/alerts"
       ],
       "auditRegion": "or-south",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Moore Creek Paddle Launch",
@@ -6717,34 +6773,41 @@
       "name": "Two Rivers Picnic Area",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "Technical paddling access considered. The relevant upper-stream resident trout are release-only and no accepted keepable bank fishery was established; several entries also lack public parking. Reservoir exceptions are handled separately.",
+      "reason": "Reconfirmed technical paddling access without a supported keepable bank fishery under upper-stream Willamette Zone rules.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "June Creek Bridge",
       "region": "Oregon south coverage",
-      "status": "excluded",
-      "reason": "Technical paddling access considered. The relevant upper-stream resident trout are release-only and no accepted keepable bank fishery was established; several entries also lack public parking. Reservoir exceptions are handled separately.",
+      "status": "outside-range",
+      "reason": "Re-screened beyond the maintained 150-minute non-live road screen on Oregon State Marine Board OBJECTID 166; remote forest-road coordinates and release-only upper-stream trout rules apply.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Roaring River Campground take-out",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "Technical paddling access considered. The relevant upper-stream resident trout are release-only and no accepted keepable bank fishery was established; several entries also lack public parking. Reservoir exceptions are handled separately.",
+      "reason": "Reconfirmed fire-affected technical paddling take-out with release-only resident trout and no supported keeper bank fishery.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.fs.usda.gov/r06/mthood/alerts"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "North Fork Clackamas Put-In",
@@ -6772,12 +6835,14 @@
       "name": "Frog Lake Dam Access",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "Technical paddling access considered. The relevant upper-stream resident trout are release-only and no accepted keepable bank fishery was established; several entries also lack public parking. Reservoir exceptions are handled separately.",
+      "reason": "Reconfirmed concrete forebay technical paddling site without a supported bank-fishing position.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Carver Rd Take-out",
@@ -6958,13 +7023,15 @@
     {
       "name": "Table Rock Confluence",
       "region": "Oregon south coverage",
-      "status": "excluded",
-      "reason": "Reviewed as a stream or whitewater entry. It does not establish an eligible accepted-species keeper fishery and a supported public casting route within this audit. Public bridge right-of-way does not establish permission to cross neighboring banks.",
+      "status": "outside-range",
+      "reason": "Re-screened beyond the maintained 150-minute non-live road screen on Oregon State Marine Board OBJECTID 145; also sits upstream of Turner Creek Bridge where Molalla River trout are catch-and-release only.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Turner Bridge",
@@ -6981,12 +7048,14 @@
       "name": "Gravel Pit",
       "region": "Oregon south coverage",
       "status": "excluded",
-      "reason": "Reviewed as a stream or whitewater entry. It does not establish an eligible accepted-species keeper fishery and a supported public casting route within this audit. Public bridge right-of-way does not establish permission to cross neighboring banks.",
+      "reason": "Reconfirmed upstream of Turner Creek Bridge where the Molalla River is catch-and-release only for resident trout and closed to salmon and steelhead harvest.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-south"
+      "auditRegion": "or-south",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Mollala River at Copper Creek",
@@ -8457,24 +8526,32 @@
     {
       "name": "Timothy Lake",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Forest road or trailhead approach lies beyond the included 120-minute route envelope. Kept as a future expansion lead; no short drive inferred from straight-line distance.",
+      "status": "duplicate",
+      "reason": "Generic Timothy Lake outside-range lead superseded by individual day-use and campground listings (The Cove, Pine Point, West Shore, North Arm, Oak Fork, and Stone Creek) inside the maintained 150-minute road screen.",
       "sourceUrls": [
         "https://myodfw.com/articles/high-lakes-stocking-schedule-mid-columbia-district",
-        "https://myodfw.com/articles/high-lakes-stocking-schedule-north-willamette-district"
+        "https://myodfw.com/articles/high-lakes-stocking-schedule-north-willamette-district",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "matchedSpotId": "timothy-lake-oak-fork-bank",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Little Crater Lake",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Forest road or trailhead approach lies beyond the included 120-minute route envelope. Kept as a future expansion lead; no short drive inferred from straight-line distance.",
+      "status": "excluded",
+      "reason": "Re-screened inside the 150-minute road screen. U.S. Forest Service describes a cold artesian spring-fed viewing pond where swimming is prohibited and no fish or fishery exists, directing anglers to nearby Timothy Lake.",
       "sourceUrls": [
         "https://myodfw.com/articles/high-lakes-stocking-schedule-mid-columbia-district",
-        "https://myodfw.com/articles/high-lakes-stocking-schedule-north-willamette-district"
+        "https://myodfw.com/articles/high-lakes-stocking-schedule-north-willamette-district",
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53410"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Veda Lake",
@@ -10053,16 +10130,23 @@
       "region": "Clackamas County and Mt. Hood",
       "pass": "both",
       "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "evidence": "The utility describes a northwest dam parking area and separate campground facilities. The Marine Board lists seasonal closure of several specific campground launches. The agency lists a named trout and kokanee fishery.",
       "sourceUrls": [
         "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.fs.usda.gov/r06/mthood/recreation/north-arm-campground-timothy-lake",
+        "https://www.fs.usda.gov/r06/mthood/recreation/oak-fork-campground-timothy-lake",
+        "https://www.fs.usda.gov/r06/mthood/recreation/stone-creek-campground-timothy-lake",
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53108",
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53392"
       ],
       "remainingEvidence": "Establish current legal winter parking, which separate shore approaches remain usable, and individual drive times.",
-      "status": "deferred",
-      "reason": "The utility describes a northwest dam parking area and separate campground facilities. The Marine Board lists seasonal closure of several specific campground launches. The agency lists a named trout and kokanee fishery."
+      "status": "duplicate",
+      "reason": "Bundled deferred lead unpacked into North Arm, Oak Fork, and Stone Creek additions plus Gone Creek and Hoodview registered-campers-only exclusions.",
+      "matchedSpotId": "timothy-lake-oak-fork-bank",
+      "state": "OR"
     },
     {
       "name": "Wilson River Footbridge trail access",
@@ -14547,11 +14631,14 @@
       "region": "Oregon · 10-mile expansion band",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "Reconfirmed beyond the maintained 150-minute non-live road screen on December 29, 2026.",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53574"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "or-expansion-2026-12-22",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "Willamette Park",
@@ -16001,12 +16088,15 @@
       "region": "Clackamas and East Multnomah Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Kept off the map as unresolved pending manager confirmation of a lawful continuous walking route and dry casting bank clear of railroads, private yards, or powerhouse closures.",
+      "reason": "Seven remaining prior deferred leads stay unresolved; Eagle Creek National Fish Hatchery bank is now individually mapped as inactive unresolved listing eagle-creek-hatchery-below-deadline-bank.",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://www.fws.gov/locations/eagle-creek-national-fish-hatchery"
       ],
-      "auditRegion": "or-omissions-2026-12-22"
+      "auditRegion": "or-omissions-2026-12-22",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "West Metro and Yamhill Oregon State Marine Board launches matching baseline parks (5 Oregon State Marine Board rows + 1 prior deferred)",
@@ -16222,15 +16312,20 @@
     {
       "name": "West Metro and Yamhill seasonal-trout public parks and launches: Morgan Street Park (Sheridan), Stuart Grenfell Park (Mill Creek), Buell Park, Mill Creek Park, Willamina Access, Willamina West Valley Community Campus, and Wallace Bridge (7 Oregon State Marine Board rows)",
       "region": "Yamhill and Polk Counties",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "Kept off the map as unresolved because seasonal winter trout closures alone do not exclude a fishery, while bank-fishing permission, safe dry casting shoreline, and whether an established May 22 through October 31 keeper fishery exists at each site still need direct confirmation. 2026-12-26 note: The Salem expansion added Buell Park as mill-creek-buell-park-bank and Mill Creek Park as mill-creek-polk-park-bank, both inactive. 2026-12-27 note: Both listings are active, with dated closures through May 21 for the park season and the trout release.",
+      "status": "duplicate",
+      "matchedSpotId": "mill-creek-stuart-grenfell-park-bank",
+      "reason": "Bundled seven-row Yamhill and Polk seasonal-trout entry fully unpacked across the December 26 Salem pass (Buell Park and Mill Creek Park) and this pass (Stuart Grenfell Park, Morgan Street Park, Willamina Access, West Valley Community Campus, and Wallace Bridge).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.yamhillcounty.gov/Facilities/Facility/Details/Stuart-Grenfell-Park-18",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.yamhillcounty.gov/Facilities/Facility/Details/Stuart-Grenfell-Wayside-Park-23",
+        "https://www.cityofsheridanor.com/city-parks",
+        "https://www.willaminaoregon.gov/garden-spot-park/"
       ],
-      "auditRegion": "or-omissions-2026-12-22"
+      "auditRegion": "or-omissions-2026-12-22",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     },
     {
       "name": "North Coast public launches, campgrounds, and legacy leads needing bank-margin confirmation: Pope-Meeker Drift Boat Access, Morrison Eddy Campground, Roy Creek Park, Burtons Bridge Boat Launch, Steiner Boat Launch, Parks Landing, Fourth Bridge, Bixby Road Access, Condor Bridge / Jackson's Drift, and Tillamook Smith Lake (8 Oregon State Marine Board rows + 2 prior open rows)",
@@ -19510,15 +19605,16 @@
     {
       "name": "Stuart Grenfell Park",
       "region": "Salem 20-mile area · Yamhill County",
-      "status": "outside-range",
-      "matchedSpotId": null,
-      "reason": "This county park with water access to Mill Creek is 21.79 miles from the Salem center point, beyond the 20-mile circle.",
+      "status": "duplicate",
+      "matchedSpotId": "mill-creek-stuart-grenfell-park-bank",
+      "reason": "Salem 20-mile circle duplicate of the Yamhill Stuart Grenfell Park entry, now added as mill-creek-stuart-grenfell-park-bank inside the maintained 150-minute road screen.",
       "sourceUrls": [
         "https://theperfectfishingspot.com/oregon/yamhill-county/stuart-grenfell-park/",
-        "https://www.yamhillcounty.gov/DocumentCenter/View/18535/Yamhill-County-Park-System-Plan-PDF"
+        "https://www.yamhillcounty.gov/DocumentCenter/View/18535/Yamhill-County-Park-System-Plan-PDF",
+        "https://www.yamhillcounty.gov/Facilities/Facility/Details/Stuart-Grenfell-Wayside-Park-23"
       ],
       "auditRegion": "or-expansion-salem-2026-12-26",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -19631,7 +19727,7 @@
       "region": "Salem 20-mile area · Marion County",
       "status": "existing",
       "matchedSpotId": "silver-creek-silver-falls-bank",
-      "reason": "Covered by silver-creek-silver-falls-bank, 0.80 miles away in the same state park. The Marine Board lists a hand-carry launch there on Silver Creek Reservoir and withholds the entry from public display. State parks allows fishing in Silver Creek and names no separate launch or reservoir.",
+      "reason": "Reconfirmed on May 2025 aerial imagery as forested Silver Creek canyon already represented by silver-creek-silver-falls-bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=151",
@@ -19639,7 +19735,7 @@
         "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
       ],
       "auditRegion": "or-expansion-salem-2026-12-26",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -23503,6 +23599,230 @@
       "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
       "checkedAt": "2026-12-29",
       "state": "WA"
+    },
+    {
+      "name": "South Yamhill River · Wallace Bridge Oregon Department of Transportation access",
+      "region": "Willamina · Polk County",
+      "status": "added",
+      "matchedSpotId": "south-yamhill-wallace-bridge-bank",
+      "reason": "Added as inactive unresolved listing south-yamhill-wallace-bridge-bank with a verified paved Oregon Department of Transportation parking pin and unset fishing pin under riparian canopy.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Molalla River · Three Bears Campground cobble bank",
+      "region": "Molalla · Clackamas County",
+      "status": "added",
+      "matchedSpotId": "molalla-three-bears-blm-bank",
+      "reason": "Added as inactive unresolved listing molalla-three-bears-blm-bank; Recreation.gov shows reservations closed December through April and conifer canopy obscures central parking and the walk-in trail.",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/three-bears-campground",
+        "https://www.recreation.gov/camping/campgrounds/262754",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Molalla River · Cedar Grove Campground bank",
+      "region": "Molalla · Clackamas County",
+      "status": "added",
+      "matchedSpotId": "molalla-cedar-grove-blm-bank",
+      "reason": "Added as inactive unresolved listing molalla-cedar-grove-blm-bank; Recreation.gov shows reservations closed December through April and conifer canopy obscures parking and shoreline.",
+      "sourceUrls": [
+        "https://www.blm.gov/visit/cedar-grove-campground",
+        "https://www.recreation.gov/camping/campgrounds/262756",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Timothy Lake · North Arm Campground shore",
+      "region": "Government Camp · Clackamas County",
+      "status": "added",
+      "matchedSpotId": "timothy-lake-north-arm-bank",
+      "reason": "Added as inactive unresolved listing timothy-lake-north-arm-bank (closed for winter); shares all 22 Timothy Lake stocking events while day-use parking and south-shore casting clearance await post-reopening confirmation.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/north-arm-campground-timothy-lake",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Timothy Lake · Oak Fork Campground shore",
+      "region": "Government Camp · Clackamas County",
+      "status": "added",
+      "matchedSpotId": "timothy-lake-oak-fork-bank",
+      "reason": "Added as inactive supported listing timothy-lake-oak-fork-bank (closed for winter); verified paved day-use parking lot and broad open sand-and-gravel beach pins with 22-event Timothy Lake stocking parity.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/oak-fork-campground-timothy-lake",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Timothy Lake · Stone Creek Campground shore",
+      "region": "Government Camp · Clackamas County",
+      "status": "added",
+      "matchedSpotId": "timothy-lake-stone-creek-bank",
+      "reason": "Added as inactive supported listing timothy-lake-stone-creek-bank (closed for winter); verified paved day-use parking lot and sandy shoreline pins with 22-event Timothy Lake stocking parity.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/recreation/stone-creek-campground-timothy-lake",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Clackamas Lake Campground",
+      "region": "Government Camp · Clackamas County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "U.S. Forest Service description references fishing at Clackamas Lake, while July 2021 aerial imagery shows a shallow wet meadow basin and Oregon Department of Fish and Wildlife lists zero trout stocking rows; kept unresolved pending fish-presence confirmation.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53354",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_waterbody_name_value_1=CLACKAMAS%20LK&field_zone_value=All"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Pudding River Highway 99E and Highway 211 public bridge corridors",
+      "region": "Aurora · Clackamas County",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "No dedicated public shoreline fishing park or verified safe off-highway parking lot was found in Oregon recreation inventories along the Highway 99E or Highway 211 Pudding River crossings outside members-only ofc-pudding-river-at-pats-acres.",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Timothy Lake · Gone Creek Campground",
+      "region": "Government Camp · Clackamas County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "U.S. Forest Service record 53108 confirms the boat launch and shoreline facility are for registered campers only, with no separate public day-use area.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53108",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Timothy Lake · Hoodview Campground",
+      "region": "Government Camp · Clackamas County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "U.S. Forest Service record 53392 confirms the boat launch and shoreline facility are for registered campers only, with no separate public day-use area.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53392",
+        "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Aquila Vista Recreation Site (Molalla River)",
+      "region": "Molalla · Clackamas County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Recreation.gov facility 262759 is a reservable group campground beside a wetland and waterfall, separate from public mainstem Molalla River day-use bank fishing.",
+      "sourceUrls": [
+        "https://www.recreation.gov/camping/campgrounds/262759",
+        "https://www.blm.gov/visit/molalla-river-recreation-area"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Upper Clackamas fire-closed corridors (Ripplebrook, Sunstrip, and Forest Orders 06-06-05-27-03 and 06-06-05-26-02)",
+      "region": "Estacada · Clackamas County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded because Mount Hood National Forest keeps the roads and campgrounds indefinitely closed under Austin Fire Forest Order 06-06-05-27-03 and Roadside Danger Trees Order 06-06-05-26-02 (covering Forest Roads 45 and 54, Ripplebrook, and Sunstrip), and no verified dry legal public shore-fishing position or keepable upper-stream trout fishery is established (matching baseline wildfire exclusions Fish Creek Boat Slide and Carter Bridge Paddle Launch).",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/r06/mthood/alerts"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Summit Lake Campground",
+      "region": "Government Camp · Clackamas County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Unpacked from bundled December 22 entry; exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53498"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Shellrock Creek Campground (Oak Grove Fork)",
+      "region": "Government Camp · Clackamas County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53034"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Hideaway Lake Campground",
+      "region": "Estacada · Clackamas County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Unpacked from bundled December 22 entry; exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=52938"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
+    },
+    {
+      "name": "Breitenbush Lake Campground",
+      "region": "Detroit · Marion County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=52888"
+      ],
+      "auditRegion": "or-expansion-yamhill-molalla-upper-clackamas-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "OR"
     }
   ],
   "researchReports": [
@@ -23539,7 +23859,8 @@
     "docs/research/2026-12-28-eastern-columbia-gorge-coverage-expansion.md",
     "docs/research/2026-12-29-lincoln-central-coast-coverage-expansion.md",
     "docs/research/2026-12-29-santiam-detroit-foster-coverage-expansion.md",
-    "docs/research/2026-12-29-north-pierce-south-king-kitsap-coverage-expansion.md"
+    "docs/research/2026-12-29-north-pierce-south-king-kitsap-coverage-expansion.md",
+    "docs/research/2026-12-29-yamhill-molalla-upper-clackamas-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-29",
   "latestAccessFollowup": {
@@ -23587,19 +23908,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-29",
-    "baselineCommit": "c03539c",
-    "report": "docs/research/2026-12-29-north-pierce-south-king-kitsap-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-29-north-pierce-south-king-kitsap.json",
-    "baselineLocations": 707,
-    "addedLocations": 2,
-    "totalLocations": 709,
-    "activeLocationsAdded": 1,
-    "inactiveLocationsAdded": 1,
+    "baselineCommit": "6553e39",
+    "report": "docs/research/2026-12-29-yamhill-molalla-upper-clackamas-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-yamhill-molalla-upper-clackamas.json",
+    "baselineLocations": 709,
+    "addedLocations": 10,
+    "totalLocations": 719,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 10,
     "countsByState": {
       "WA": 255,
-      "OR": 454
+      "OR": 464
     },
-    "screenedCount": 66
+    "screenedCount": 39
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
@@ -24767,5 +25088,21 @@
       "OR": 454
     },
     "screenedCount": 55
+  },
+  "previousExpansionNorthPierceSouthKingKitsap20261229": {
+    "checkedAt": "2026-12-29",
+    "baselineCommit": "c03539c",
+    "report": "docs/research/2026-12-29-north-pierce-south-king-kitsap-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-north-pierce-south-king-kitsap.json",
+    "baselineLocations": 707,
+    "addedLocations": 2,
+    "totalLocations": 709,
+    "activeLocationsAdded": 1,
+    "inactiveLocationsAdded": 1,
+    "countsByState": {
+      "WA": 255,
+      "OR": 454
+    },
+    "screenedCount": 66
   }
 }
