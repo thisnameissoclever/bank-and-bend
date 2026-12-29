@@ -43,13 +43,13 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 607,
-    "existing": 169,
-    "excluded": 429,
+    "added": 609,
+    "existing": 171,
+    "excluded": 440,
     "deferred": 152,
-    "outside-range": 217,
+    "outside-range": 263,
     "unresolved": 107,
-    "duplicate": 28
+    "duplicate": 31
   },
   "candidates": [
     {
@@ -13077,38 +13077,42 @@
     {
       "name": "Clear Lake, Ohop Lake, Rapjohn Lake, Tanwax Lake, and Silver Lake (Pierce)",
       "region": "Eatonville · Pierce County",
-      "status": "outside-range",
+      "status": "duplicate",
       "matchedSpotId": null,
-      "reason": "Pierce County foothill lakes fall beyond the maintained travel range.",
+      "reason": "Superseded by five individual December 29, 2026 outside-range entries: Rapjohn Lake Washington Department of Fish and Wildlife Access, Silver Lake Resort (Pierce County), Clear Lake Pierce Washington Department of Fish and Wildlife Access, Tanwax Lake Washington Department of Fish and Wildlife Access, and Ohop Lake Washington Department of Fish and Wildlife Access.",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
     },
     {
       "name": "Florence Lake (Anderson Island) and Longbranch Ramp (Key Peninsula)",
       "region": "Pierce County",
-      "status": "outside-range",
+      "status": "duplicate",
       "matchedSpotId": null,
-      "reason": "Island ferry and Key Peninsula routes fall well beyond the maintained travel range.",
+      "reason": "Superseded by two individual December 29, 2026 outside-range entries: Florence Lake / Lowell Johnson County Park (Anderson Island) and Longbranch Ramp (Key Peninsula).",
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
       ],
-      "auditRegion": "wa-expansion-2026-12-22"
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
     },
     {
       "name": "Waughop Lake, Lake Steilacoom, and Spanaway Lake",
       "region": "Lakewood and Spanaway · Pierce County",
       "status": "duplicate",
       "matchedSpotId": null,
-      "reason": "Superseded by separate December 28, 2026 records: Steilacoom Lake · Edgewater Park bank (added as edgewater-park-steilacoom-lake-bank), Waughop Lake (Fort Steilacoom Park) (outside-range), and Spanaway Park (Spanaway Lake) (outside-range).",
+      "reason": "Superseded by separate records: Steilacoom Lake · Edgewater Park bank (added as edgewater-park-steilacoom-lake-bank), Waughop Lake (Fort Steilacoom Park) (added December 29, 2026 as waughop-lake-fort-steilacoom-bank), and Spanaway Park (Spanaway Lake) (outside maintained travel range).",
       "sourceUrls": [
         "https://cityoflakewood.us/fort-steilacoom-park/",
         "https://cityoflakewood.us/lakefrontstreetends/",
         "https://tpchd.org/environment/surface-water/advisories/"
       ],
-      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28",
-      "checkedAt": "2026-12-28",
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
       "state": "WA"
     },
     {
@@ -15254,11 +15258,14 @@
       "region": "Yelm · Thurston County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Exceeds the 150-minute Open Source Routing Machine screening threshold.",
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold (rechecked December 29, 2026).",
       "sourceUrls": [
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040",
+        "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails/deschutes-falls-park"
       ],
-      "auditRegion": "wa-omissions-2026-12-22"
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
     },
     {
       "name": "Inside-hull outer Geographic Information System waters exceeding 150 minutes and outside-hull 2025-2026 stocked WA lakes (39 Geographic Information System rows + 140+ outside-hull stocked waters)",
@@ -20171,16 +20178,22 @@
     {
       "name": "Waughop Lake (Fort Steilacoom Park)",
       "region": "Lakewood · Pierce County",
-      "status": "outside-range",
-      "matchedSpotId": null,
-      "reason": "150.2 min (north lot) and 151.0 min (east lot) by non-live Open Source Routing Machine road estimate from Vancouver city center, outside the 150-minute screen.",
+      "status": "added",
+      "matchedSpotId": "waughop-lake-fort-steilacoom-bank",
+      "reason": "Added active supported listing after confirming the Fort Steilacoom Park 87th Avenue Southwest entrance bays sit inside the maintained travel screen and verifying striped paved bays and dry open east shoreline beside the paved loop trail on April 17, 2025 Esri World Imagery.",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/waughop-lake",
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://cityoflakewood.us/fort-steilacoom-park/",
+        "https://cityoflakewood.us/wp-content/uploads/2019/07/2019-07-22-Council-Agenda.pdf",
+        "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%3D%27WAUGHOP%20LK%20(PIER)%27&$order=release_start_date%20DESC&$limit=20",
+        "https://wdfw.wa.gov/sites/default/files/publications/02693/wdfw02693.pdf",
+        "https://tpchd.org/advisories",
+        "https://www.nwtoxicalgae.org/Data.aspx?SiteID=59"
       ],
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "state": "WA",
-      "auditRegion": "wa-expansion-south-puget-mason-2026-12-28"
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29"
     },
     {
       "name": "Spanaway Park (Spanaway Lake)",
@@ -22630,6 +22643,866 @@
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
       "reason": "Outside the 150-minute road screen in Marion County (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json)."
+    },
+    {
+      "name": "Black Lake · Guerin Park west shore",
+      "region": "Olympia · Thurston County",
+      "status": "added",
+      "matchedSpotId": "black-lake-guerin-park-bank",
+      "reason": "Added inactive unresolved as a general-area public park listing; Thurston County owns parcel 09860024001 (53.4 acres, 9:00 a.m. to dusk daily) with no rule barring fishing, while conifer canopy conceals the gravel lot and wetland shoreline openings on April 14, 2025 Esri World Imagery.",
+      "sourceUrls": [
+        "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails/guerin-park",
+        "https://tconline.co.thurston.wa.us/server/rest/services/Common_Layers/Parcels/MapServer/4/query?where=PARCEL_NO%3D%2709860024001%27&outFields=PARCEL_NO,OWNER_NAME,TOTAL_ACRES&returnGeometry=false&f=json"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Black Lake · Columbus Park paid waterfront",
+      "region": "Olympia · Thurston County",
+      "status": "existing",
+      "matchedSpotId": "columbus-park",
+      "reason": "Already covered by existing inactive unresolved listing columbus-park (Columbus Park · Black Lake day access) at 5700 Black Lake Boulevard Southwest; baseline record stays unchanged pending operator confirmation of day-use shoreline fishing permission.",
+      "sourceUrls": [
+        "https://www.columbuspark.net/day-use/",
+        "https://www.columbuspark.net/day-use-rules/",
+        "https://www.columbuspark.net/plan-your-visit/",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-thurston"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Wapato Lake south and west shoreline (ShoreFishingSites Object ID 702)",
+      "region": "Tacoma · Pierce County",
+      "status": "existing",
+      "matchedSpotId": "wapato-lake-park-dock",
+      "reason": "Same 26.5-acre urban park and continuous paved perimeter trail already covered by wapato-lake-park-dock under the same angler restrictions in Washington Administrative Code 220-312-040(303).",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0/query?objectIds=702&outFields=LakeName,County,Description,Latitude,Longitude&returnGeometry=false&f=json",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Columbus Park Pond (Bob's Kids Fishing Day youth pond)",
+      "region": "Olympia · Thurston County",
+      "status": "duplicate",
+      "matchedSpotId": "columbus-park",
+      "reason": "Creekside pond inside private Columbus Park stocked each May for the annual one-day youth fishing event for ages 14 and younger; associated with existing inactive unresolved listing columbus-park without modifying that baseline record.",
+      "sourceUrls": [
+        "https://www.columbuspark.net/community-fun-fair/",
+        "https://data.wa.gov/resource/6fex-3r7d.json?$where=release_location%3D%27COLUMBUS%20PRK%20PD%20(THUR)%27%20AND%20release_year%20%3E%3D%20%272025%27&$order=release_start_date%20DESC&$limit=20"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Seeley Lake Park (Lakewood)",
+      "region": "Lakewood · Pierce County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Forty-seven-acre Pierce County park in Lakewood featuring a loop trail through woods and seasonal wetland marshes, with no managed open-water sport fishery or state stocking.",
+      "sourceUrls": [
+        "https://cityoflakewood.us/seeley-lake-park/"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Lakewood undeveloped lakefront street ends (Gravelly, Steilacoom, American, and Louise)",
+      "region": "Lakewood · Pierce County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "City of Lakewood designates 13 lakefront street ends as public rights-of-way and explicitly separates them from parkland. Two usable accesses are already mapped as edgewater-park-steilacoom-lake-bank and lake-louise-104th-street-bank; the remaining 11 lack developed public off-street parking and clear shore-fishing infrastructure.",
+      "sourceUrls": [
+        "https://cityoflakewood.us/lakefrontstreetends/",
+        "https://cityoflakewood.us/wp-content/uploads/2023/04/COL_-Street_Ends_Water_Access_Concept-Design-Tech-Memo_Final-_JAB.pdf"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Sequalitchew Creek Trail and Old Fort Lake (DuPont)",
+      "region": "DuPont · Pierce County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Lower creek dries seasonally above river mile one, upper drainage and Old Fort Lake border restricted Joint Base Lewis-McChord property, no freshwater keeper fishery is established in Washington Administrative Code 220-312-040, and the trail terminates at saltwater Marine Area 13.",
+      "sourceUrls": [
+        "https://www.dupontwa.gov/361/Sequalitchew-Creek-Trail",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Nisqually River Military Tank Crossing Bridge (Joint Base Lewis-McChord)",
+      "region": "Yelm · Pierce County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Military installation property requiring Joint Base Lewis-McChord base access credentials and recreational permits, restricting general public bank entry.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Hewitt Lake (Olympia)",
+      "region": "Olympia · Thurston County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Private residential shoreline with no public park, state launch, or designated shore-fishing access listed in agency inventories.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Scott Lake (Thurston County)",
+      "region": "Tumwater · Thurston County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Private homeowners association community park and golf course restricted to residents and members, with no public fishing access.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Grass Lake Nature Park (Olympia)",
+      "region": "Olympia · Thurston County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "City of Olympia shallow urban wetland nature preserve managed for wildlife habitat and trails, with no state lowland-lake fishery or stocking.",
+      "sourceUrls": [
+        "https://www.olympiawa.gov/services/parks___recreation/parks___trails/grass_lake_nature_park.php"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Tule Lake Road and Parkland Prairie wetlands (Parkland)",
+      "region": "Parkland · Pierce County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Prairie preserve and Clover Creek wetland trail corridor lacking an open-water public fishing lake or state stocking record.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Clover Creek (mouth to Steilacoom Lake, Pierce County)",
+      "region": "Lakewood · Pierce County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Closed waters from the mouth upstream to Steilacoom Lake under Washington Administrative Code 220-312-040(63).",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "McAllister Creek at Steilacoom Road bridge (Thurston County)",
+      "region": "Lacey · Thurston County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Private agricultural parcels, tidal marsh, and refuge boundaries surround the crossing with no dedicated public parking or legal bank access; anglers reach the lower creek by watercraft from nearby saltwater ramps.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Burfoot Park and Frye Cove Park (Thurston County)",
+      "region": "Olympia · Thurston County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Thurston County saltwater shoreline parks on Budd Inlet and Eld Inlet in Marine Area 13, outside Bank & Bend freshwater scope.",
+      "sourceUrls": [
+        "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails/burfoot-park",
+        "https://www.thurstoncountywa.gov/departments/public-works/parksandtrails/frye-cove-park"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Chambers Creek and Kobayashi Park (University Place)",
+      "region": "University Place · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Chambers Bay Regional Park (University Place)",
+      "region": "University Place · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold and fronts saltwater Puget Sound.",
+      "sourceUrls": [
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Snake Lake / Tacoma Nature Center (Tacoma)",
+      "region": "Tacoma · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Swan Creek Park (Tacoma)",
+      "region": "Tacoma · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Puyallup River at Puyallup Avenue / Exit 135 (Tacoma)",
+      "region": "Tacoma · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold along the Interstate 5 frontier.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Puyallup River at East 11th Street / Gog-le-hi-te (Tacoma)",
+      "region": "Tacoma · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Puyallup Riverwalk Trail (Puyallup)",
+      "region": "Puyallup · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Puyallup River Weiss Washington Department of Fish and Wildlife Access",
+      "region": "Puyallup · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Puyallup River Sumner Sportsmen's Washington Department of Fish and Wildlife Access",
+      "region": "Sumner · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Bonney Lake Washington Department of Fish and Wildlife Access",
+      "region": "Bonney Lake · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Lake Tapps Allan Yorke Park (Bonney Lake)",
+      "region": "Bonney Lake · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "North Lake Tapps County Park",
+      "region": "Lake Tapps · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Rapjohn Lake Washington Department of Fish and Wildlife Access",
+      "region": "Eatonville · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold; unpacked individually from the December 22 Pierce County foothill lakes group entry.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Silver Lake Resort (Pierce County)",
+      "region": "Eatonville · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold; unpacked individually from the December 22 Pierce County foothill lakes group entry.",
+      "sourceUrls": [
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/silver-lake-pierce"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Clear Lake Pierce Washington Department of Fish and Wildlife Access",
+      "region": "Eatonville · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold; unpacked individually from the December 22 Pierce County foothill lakes group entry.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Tanwax Lake Washington Department of Fish and Wildlife Access",
+      "region": "Eatonville · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold; unpacked individually from the December 22 Pierce County foothill lakes group entry.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Ohop Lake Washington Department of Fish and Wildlife Access",
+      "region": "Eatonville · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold; unpacked individually from the December 22 Pierce County foothill lakes group entry.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Lake Kapowsin Washington Department of Fish and Wildlife Access",
+      "region": "Graham · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Lake Whitman Washington Department of Fish and Wildlife Access",
+      "region": "Graham · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Florence Lake / Lowell Johnson County Park (Anderson Island)",
+      "region": "Anderson Island · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Ferry-dependent island access exceeding the maintained 150-minute non-live road screening threshold; unpacked individually from the December 22 island and Key Peninsula group entry.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/florence-lake"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Longbranch Ramp (Key Peninsula)",
+      "region": "Key Peninsula · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold; unpacked individually from the December 22 island and Key Peninsula group entry.",
+      "sourceUrls": [
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Bay Lake Washington Department of Fish and Wildlife Access (Key Peninsula)",
+      "region": "Key Peninsula · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Jackson Lake (Key Peninsula, Pierce County)",
+      "region": "Key Peninsula · Pierce County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Lake Killarney Washington Department of Fish and Wildlife Access (Federal Way)",
+      "region": "Federal Way · King County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Trout Lake Washington Department of Fish and Wildlife Access (South King County)",
+      "region": "Auburn · King County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Fivemile Lake Park (South King County)",
+      "region": "Auburn · King County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Lake Geneva Washington Department of Fish and Wildlife Access (South King County)",
+      "region": "Auburn · King County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Steel Lake Park (Federal Way)",
+      "region": "Federal Way · King County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Green River Fenster Nature Park (Auburn)",
+      "region": "Auburn · King County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Green River Isaac Evans Park (Auburn)",
+      "region": "Auburn · King County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Green River Flaming Geyser State Park (King County)",
+      "region": "Auburn · King County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-040"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Nahwatzel Lake Washington Department of Fish and Wildlife Access (Mason County)",
+      "region": "Matlock · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Phillips Lake Washington Department of Fish and Wildlife Access (Mason County)",
+      "region": "Shelton · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Mason Lake (Mason County)",
+      "region": "Grapeview · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Benson Lake Washington Department of Fish and Wildlife Access (Mason County)",
+      "region": "Grapeview · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Cady Lake Washington Department of Fish and Wildlife Access (Mason County)",
+      "region": "Belfair · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Horseshoe Lake Washington Department of Fish and Wildlife Access (Kitsap County)",
+      "region": "Port Orchard · Kitsap County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Long Lake Washington Department of Fish and Wildlife Access (Port Orchard, Kitsap County)",
+      "region": "Port Orchard · Kitsap County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Carney Lake Washington Department of Fish and Wildlife Access (Pierce and Kitsap counties)",
+      "region": "Port Orchard · Kitsap County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Wye Lake Washington Department of Fish and Wildlife Access (Kitsap County)",
+      "region": "Port Orchard · Kitsap County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Tiger Lake Washington Department of Fish and Wildlife Access (Kitsap and Mason counties)",
+      "region": "Belfair · Kitsap County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Kitsap Lake Park (Bremerton)",
+      "region": "Bremerton · Kitsap County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Wildcat Lake County Park (Kitsap County)",
+      "region": "Bremerton · Kitsap County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Hatchery Lake Washington Department of Fish and Wildlife Access (Tahuya, Mason County)",
+      "region": "Tahuya · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Island Lake Park (Silverdale, Kitsap County)",
+      "region": "Silverdale · Kitsap County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Wood Lake Washington Department of Fish and Wildlife Access (Tahuya, Mason County)",
+      "region": "Tahuya · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Aldrich Lake (Tahuya Peninsula, Mason County)",
+      "region": "Tahuya · Mason County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold at the agency lake center on the Tahuya Peninsula.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/lowland-lakes/aldrich-lake"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Bass Lake (Thurston County)",
+      "region": "Yelm · Thurston County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
+    },
+    {
+      "name": "Elbow Lake (Thurston County)",
+      "region": "Yelm · Thurston County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Exceeds the maintained 150-minute non-live road screening threshold.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
+      ],
+      "auditRegion": "wa-expansion-north-pierce-south-king-kitsap-2026-12-29",
+      "checkedAt": "2026-12-29",
+      "state": "WA"
     }
   ],
   "researchReports": [
@@ -22665,7 +23538,8 @@
     "docs/research/2026-12-28-upper-cowlitz-coverage-expansion.md",
     "docs/research/2026-12-28-eastern-columbia-gorge-coverage-expansion.md",
     "docs/research/2026-12-29-lincoln-central-coast-coverage-expansion.md",
-    "docs/research/2026-12-29-santiam-detroit-foster-coverage-expansion.md"
+    "docs/research/2026-12-29-santiam-detroit-foster-coverage-expansion.md",
+    "docs/research/2026-12-29-north-pierce-south-king-kitsap-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-29",
   "latestAccessFollowup": {
@@ -22713,19 +23587,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-29",
-    "baselineCommit": "bbfa495",
-    "report": "docs/research/2026-12-29-santiam-detroit-foster-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-29-santiam-detroit-foster.json",
-    "baselineLocations": 694,
-    "addedLocations": 13,
-    "totalLocations": 707,
+    "baselineCommit": "c03539c",
+    "report": "docs/research/2026-12-29-north-pierce-south-king-kitsap-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-north-pierce-south-king-kitsap.json",
+    "baselineLocations": 707,
+    "addedLocations": 2,
+    "totalLocations": 709,
     "activeLocationsAdded": 1,
-    "inactiveLocationsAdded": 12,
+    "inactiveLocationsAdded": 1,
     "countsByState": {
-      "WA": 253,
+      "WA": 255,
       "OR": 454
     },
-    "screenedCount": 55
+    "screenedCount": 66
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
@@ -23877,5 +24751,21 @@
   "previousExpansionOregonNorthCoast20261228": "data/coverage-expansion-2026-12-28-oregon-north-central-coast.json",
   "previousExpansionUpperCowlitz20261228": "data/coverage-expansion-2026-12-28-upper-cowlitz.json",
   "previousExpansionEasternColumbiaGorge20261228": "data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json",
-  "previousExpansionLincolnCentralCoast20261229": "data/coverage-expansion-2026-12-29-lincoln-central-coast.json"
+  "previousExpansionLincolnCentralCoast20261229": "data/coverage-expansion-2026-12-29-lincoln-central-coast.json",
+  "previousExpansionSantiamDetroitFoster20261229": {
+    "checkedAt": "2026-12-29",
+    "baselineCommit": "bbfa495",
+    "report": "docs/research/2026-12-29-santiam-detroit-foster-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-santiam-detroit-foster.json",
+    "baselineLocations": 694,
+    "addedLocations": 13,
+    "totalLocations": 707,
+    "activeLocationsAdded": 1,
+    "inactiveLocationsAdded": 12,
+    "countsByState": {
+      "WA": 253,
+      "OR": 454
+    },
+    "screenedCount": 55
+  }
 }
