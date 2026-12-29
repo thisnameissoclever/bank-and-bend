@@ -427,3 +427,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-28: due spot review
 
 - The [due spot review](research/2026-12-28-due-spot-review.md) covers 208 spots due by December 30. The Kelley Point canoe access is available again. Day use at Millersylvania remains unconfirmed. Bank & Bend will mark Rooster Rock lagoon unavailable from January 1 through April 30 unless Oregon confirms fishing is allowed there.
+
+## 2026-12-28: Corvallis, Albany, and Linn County coverage expansion
+
+- [[COVERAGE]](COVERAGE.md) counts 10 Oregon additions (3 active records and 7 inactive) inside the existing geographic bounds and 150-minute road screen, bringing the catalog from 656 to 666 locations (239 Washington and 427 Oregon). Active records are Sunnyside Park Pond (with 32 scheduled 2026 and 2027 Oregon Department of Fish and Wildlife rainbow trout events), Adair Pond (Oregon Parklands E.E. Wilson parcel with special warmwater limits), and Thompson's Mills State Heritage Site (currently closed by dated schedule November 1 through May 21 for the Calapooia River stream closure and on New Year's Day). All 43 screened candidates are reconciled in the [Corvallis, Albany, and Linn County coverage expansion](research/2026-12-28-corvallis-albany-linn-coverage-expansion.md) and [data/coverage-expansion-2026-12-28-corvallis-albany-linn.json](../data/coverage-expansion-2026-12-28-corvallis-albany-linn.json).

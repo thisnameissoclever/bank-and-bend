@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-10-28",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), and December 26, 2026 Salem 20-mile expansion from 628 to 656 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, and December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,12 +43,12 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 556,
-    "existing": 162,
-    "excluded": 398,
+    "added": 566,
+    "existing": 164,
+    "excluded": 406,
     "deferred": 155,
-    "outside-range": 121,
-    "unresolved": 95,
+    "outside-range": 126,
+    "unresolved": 94,
     "duplicate": 19
   },
   "candidates": [
@@ -13656,15 +13656,17 @@
     },
     {
       "name": "Edgewater County Marina",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Foster · Linn County",
       "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Excluded: RV resort and camper-only boat marina without documented public day-use bank fishing.",
+      "reason": "Private-slip marina on Foster Lake with no confirmed public bank-fishing area separate from existing Foster Reservoir park listings.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
     },
     {
       "name": "Warrenton Marina Pumpout",
@@ -14050,14 +14052,16 @@
     },
     {
       "name": "Below Green Peter Dam",
-      "region": "Linn · 10-mile expansion band",
+      "region": "Sweet Home · Linn County",
       "status": "outside-range",
       "matchedSpotId": null,
-      "reason": "Outside the maintained travel screening range.",
+      "reason": "158.1 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-expansion-2026-12-22"
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28",
+      "checkedAt": "2026-12-28",
+      "state": "OR"
     },
     {
       "name": "McCoy Creek Rd Bridge",
@@ -17794,16 +17798,18 @@
       "state": "OR"
     },
     {
-      "name": "Thompson's Mill State Heritage Site (Calapooia River)",
-      "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "Lies slightly north of the 44.46 N Harrisburg corridor boundary on the Calapooia River (not the Willamette mainstem) and requires a separate Calapooia River rules and OPRD fishing-permission review before inclusion.",
+      "name": "Calapooia River · Thompson’s Mills bank",
+      "region": "Shedd / Brownsville · Linn County",
+      "status": "added",
+      "matchedSpotId": "thompsons-mill-calapooia-bank",
+      "reason": "Added active with verified parking and fishing pins (Oregon State Parks keeps Thompson’s Mills open outside Thanksgiving, Christmas Day, and New Year’s Day and allows fishing in the millrace, tailrace, and Calapooia River, though Willamette Zone stream rules close the Calapooia River from November 1 through May 21.)",
       "sourceUrls": [
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/OR_State_Park_Viewonly/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/OR_State_Park_Viewonly/FeatureServer/0",
+        "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=186",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-expansion-harrisburg-2026-12-23",
-      "checkedAt": "2026-12-23",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "OR"
     },
     {
@@ -19312,17 +19318,19 @@
       "state": "OR"
     },
     {
-      "name": "Adair County Park",
-      "region": "Salem 20-mile area · Benton County",
-      "status": "outside-range",
-      "matchedSpotId": null,
-      "reason": "The park is about 20.5 miles from the center. The state sets a limit of 10 crappie a day at Adair Pond, so it merits a check in a later Corvallis review.",
+      "name": "Adair Pond · East cove dock",
+      "region": "Corvallis / Adair Village · Benton County",
+      "status": "added",
+      "matchedSpotId": "adair-pond-bank",
+      "reason": "Added active with verified parking and fishing pins (Open year-round for warmwater fishing under Adair Pond special rules. Follow posted signs for visitor parking outside state fleet bays.)",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
-        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer"
+        "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/library_pln_or_PADUS_2024/FeatureServer",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0/query?objectIds=22733&outFields=PARK_NAME,PARK_PROVIDER,OFF_STREET_PRKING,WATER_ACCESS_DEV,WATER_ACCESS_GEN,SOFT_SURFACE_TRAILS&returnGeometry=false&f=json",
+        "https://myodfw.com/e-e-wilson-wildlife-area-visitors-guide"
       ],
-      "auditRegion": "or-expansion-salem-2026-12-26",
-      "checkedAt": "2026-12-26",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "OR"
     },
     {
@@ -19474,21 +19482,23 @@
       "state": "OR"
     },
     {
-      "name": "Simpson Park, Albany",
-      "region": "Salem 20-mile area · Linn County",
-      "status": "outside-range",
-      "matchedSpotId": null,
-      "reason": "The gravel lot on Waverly Drive NE is 20.69 miles from the center. The 2024 aerial shows the whole lot between 20.67 and 20.71 miles and no other lot in the park. The nearest park edge is 19.60 miles away, so part of the park is inside the circle. The city lists fishing and a lake here, so the park merits a check in a later Albany review.",
+      "name": "Simpson Park · First and Second Lakes",
+      "region": "Albany · Linn County",
+      "status": "added",
+      "matchedSpotId": "simpson-park-pond-albany",
+      "reason": "Added inactive pending open access verification (Albany lists fishing at Simpson Park, but dense bank vegetation and adjacent railroad tracks leave the legal parking lot and safe route to a dry casting spot unconfirmed.)",
       "sourceUrls": [
         "https://albanyoregon.gov/parks/facilities/map",
         "https://albanyoregon.gov/parks/facilities/trails",
         "https://traveloregon.com/things-to-do/simpson-park/",
         "https://www.oregonhikers.org/field_guide/Simpson_Park_Trailhead",
         "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer",
+        "https://albanyoregon.gov/parks",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-expansion-salem-2026-12-26",
-      "checkedAt": "2026-12-26",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28",
+      "checkedAt": "2026-12-28",
       "state": "OR"
     },
     {
@@ -19605,6 +19615,331 @@
       "auditRegion": "or-expansion-salem-2026-12-26",
       "checkedAt": "2026-12-27",
       "state": "OR"
+    },
+    {
+      "name": "Sunnyside Park Pond · Fishing dock",
+      "region": "Sweet Home / Foster · Linn County",
+      "status": "added",
+      "matchedSpotId": "sunnyside-park-pond-sweet-home",
+      "reason": "Added active with verified parking and fishing pins (Oregon State Marine Board reports Sunnyside County Park open, and agency fishing records support the pond dock. Check posted county fee signs on arrival.)",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://myodfw.com/articles/easy-angling-willamette-zone",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=&field_zone_value=All"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Willamette River · Shawala Point",
+      "region": "Corvallis · Benton County",
+      "status": "added",
+      "matchedSpotId": "corvallis-shawala-point-bank",
+      "reason": "Added inactive pending open access verification (Corvallis confirms the park and paved overlook at Shawala Point, but safe footing down the tree-covered bank to the confluence waterline needs confirmation.)",
+      "sourceUrls": [
+        "https://www.corvallisoregon.gov/parksrec/page/riverfront-commemorative-park"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Calapooia River · Pioneer Park bank",
+      "region": "Brownsville · Linn County",
+      "status": "added",
+      "matchedSpotId": "brownsville-pioneer-park-calapooia-bank",
+      "reason": "Added inactive pending open access verification (Public parking inside Pioneer Park is confirmed, but the public shoreline boundary and a dry casting position clear of private yards on the Calapooia River bend still need confirmation.)",
+      "sourceUrls": [
+        "https://www.ci.brownsville.or.us/parks",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Marys River · Marys River Park bank",
+      "region": "Philomath · Benton County",
+      "status": "added",
+      "matchedSpotId": "philomath-marys-river-park-bank",
+      "reason": "Added inactive pending open access verification (Aerial imagery shows the park lot and river clearing, but current City of Philomath park rules and closure notices could not be checked on December 28.)",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0/query?objectIds=454&outFields=PARK_NAME,PARK_PROVIDER,OFF_STREET_PRKING,WATER_ACCESS_GEN,SOFT_SURFACE_TRAILS&returnGeometry=false&f=json"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Willamette River · Bowers Rock State Park",
+      "region": "Albany · Benton County",
+      "status": "added",
+      "matchedSpotId": "bowers-rock-state-park-bank",
+      "reason": "Added inactive pending open access verification (No legal public parking lot or marked walk-in route to the ponds or river bank at Bowers Rock State Park is confirmed.)",
+      "sourceUrls": [
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/OR_State_Park_Viewonly/FeatureServer/0/query?objectIds=299&outFields=FULL_NAME,GIS_ACRES,DESIGNATION,USE_TYPE&returnGeometry=false&f=json",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0/query?objectIds=21773&outFields=PARK_NAME,PARK_PROVIDER,PARK_CLASS,OFF_STREET_PRKING,WATER_ACCESS_GEN,WATER_ACCESS_DEV&returnGeometry=false&f=json",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0/query?objectIds=1063&outFields=NAME,COMMENTS,LATITUDE,LONGITUDE&returnGeometry=false&f=json"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Marys River · Avery Park bank",
+      "region": "Corvallis · Benton County",
+      "status": "added",
+      "matchedSpotId": "avery-park-marys-river-bank",
+      "reason": "Added inactive pending open access verification (Corvallis confirms Avery Park and its Marys River trail, but dense tree canopy obscures any usable bank opening and specific spur route in current aerial imagery.)",
+      "sourceUrls": [
+        "https://www.corvallisoregon.gov/parksrec/page/avery-park-and-natural-area",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "South Santiam River · Claude Cox ramp",
+      "region": "Waterloo / Lebanon · Linn County",
+      "status": "added",
+      "matchedSpotId": "south-santiam-claude-cox-ramp-bank",
+      "reason": "Added inactive pending open access verification (Oregon State Marine Board lists the boat ramp, but Linn County rules and a safe casting bank clear of launch traffic and Waterloo Falls need confirmation.)",
+      "sourceUrls": [
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Freeway Lakes Middle and West Lakes",
+      "region": "Albany · Linn County",
+      "status": "existing",
+      "matchedSpotId": "freeway-lakes-east-park-bank",
+      "reason": "2024 aerial imagery confirms one public gravel lot off Three Lakes Road east of Interstate 5 serving the east and middle lakes; the west lake lies across Interstate 5 with no separate public parking lot.",
+      "sourceUrls": [
+        "https://myodfw.com/articles/easy-angling-willamette-zone"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Cox Creek Pond (Albany)",
+      "region": "Albany · Linn County",
+      "status": "existing",
+      "matchedSpotId": "timber-linn-lake-north-bank",
+      "reason": "Oregon 2024 aerial imagery at 44.633, -123.08 shows commercial buildings and apartments with no separate pond; Cox Creek is open to year-round trout fishing only inside Timber-Linn Park, already mapped as timber-linn-lake-north-bank.",
+      "sourceUrls": [
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13701452.92,5563678.71,-13700952.92,5564178.71&bboxSR=3857&imageSR=3857&size=600,600&format=png&f=image",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Talking Water Gardens",
+      "region": "Albany · Linn County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Engineered wastewater treatment wetland managed by Albany and Millersburg; visitors must stay on walking paths and fishing is not permitted.",
+      "sourceUrls": [
+        "https://albanyoregon.gov/parks"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Oregon 226 Bridge (Crabtree Creek)",
+      "region": "Scio / Crabtree · Linn County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Oregon 2024 aerial imagery shows a two-lane highway bridge over Crabtree Creek with no boat ramp, no developed public parking lot, steep vegetated riprap shoulders, and private pasture or driveway southeast of the crossing; both north and south sides lack verified public access.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-13675924.16,5567128.24,-13675564.16,5567488.24&bboxSR=3857&imageSR=3857&size=600,600&format=png&f=image",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Kiger Island Landing",
+      "region": "Corvallis · Benton County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway inventory point (centroid only) with no developed public parking lot or verified land approach.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Truax Island Access",
+      "region": "Corvallis · Benton County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway road-entrance inventory point with no confirmed public parking lot, open-access sign, or bank-fishing route.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Half Moon Bend Landing",
+      "region": "Corvallis · Benton County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway inventory point with no notes, developed public parking lot, or verified land approach.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Riverside Landing (Corvallis)",
+      "region": "Corvallis · Benton County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway inventory point (centroid only) with no developed public parking lot or verified land approach.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Tripp Greenway (Corvallis)",
+      "region": "Corvallis · Benton County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Oregon Parks and Recreation Department Willamette River Greenway inventory point (centroid only) with no developed public parking lot or verified land approach.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Marys River Natural Area (Corvallis)",
+      "region": "Corvallis · Benton County",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "City of Corvallis describes this 74-acre riparian wetland off Southwest Brooklane Drive as a nature-walk site with an accessible boardwalk for birding and wetland plants; no fishing designation or bank-fishing opening is documented.",
+      "sourceUrls": [
+        "https://www.corvallisoregon.gov/parksrec/page/marys-river-natural-area"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Buckskin Mary Landing",
+      "region": "Willamette River · Linn County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "152.5 minutes by non-live Open Source Routing Machine road estimate from Vancouver city center (outside the 150-minute screen) and boat-in only.",
+      "sourceUrls": [
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Cascadia State Park",
+      "region": "Cascadia · Linn County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "155.3 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Billings Park (Green Peter Lake)",
+      "region": "Sweet Home · Linn County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "156.7 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Marys River at Harris Road Bridge",
+      "region": "Philomath · Benton County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "157.6 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Thistle Creek Ramp (Green Peter Lake)",
+      "region": "Sweet Home · Linn County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "167.2 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "Whitcomb Creek County Park (Green Peter Lake)",
+      "region": "Sweet Home · Linn County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "178.3 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
+    },
+    {
+      "name": "McDowell Creek County Park",
+      "region": "Sweet Home · Linn County",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "179.5 minutes by non-live road estimate from Vancouver city center, outside the 150-minute screen.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-28",
+      "state": "OR",
+      "auditRegion": "or-expansion-corvallis-albany-2026-12-28"
     }
   ],
   "researchReports": [
@@ -19632,9 +19967,10 @@
     "docs/research/2026-12-22-coverage-omissions.md",
     "docs/research/2026-12-23-eugene-harrisburg-coverage-expansion.md",
     "docs/research/2026-12-26-salem-coverage-expansion.md",
-    "docs/research/2026-12-27-lincoln-bluegill-recheck.md"
+    "docs/research/2026-12-27-lincoln-bluegill-recheck.md",
+    "docs/research/2026-12-28-corvallis-albany-linn-coverage-expansion.md"
   ],
-  "latestUpdateAt": "2026-12-27",
+  "latestUpdateAt": "2026-12-28",
   "latestAccessFollowup": {
     "checkedAt": "2026-12-14",
     "report": "docs/research/2026-12-14-shore-fishing-coverage.md",
@@ -19678,7 +20014,7 @@
     },
     "supplementalOregonAreas": 3
   },
-  "latestExpansion": "data/coverage-expansion-2026-12-26.json",
+  "latestExpansion": "data/coverage-expansion-2026-12-28-corvallis-albany-linn.json",
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
     "report": "docs/research/2026-12-12-research-refresh.md",
