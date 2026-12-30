@@ -516,3 +516,11 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-30: Cascade foothill, hydro-utility reservoir, and national-forest shore-access gaps
 
 - [[COVERAGE]](COVERAGE.md) counts 6 inactive unresolved additions (`4` Oregon: Lost Lake Resort North Day-Use shore, Timothy Lake Meditation Point peninsula shore, Black Lake campground and day-use shore, and Rainy Lake campground shore; `2` Washington: Thomas Lake Trail 111 shore with 6 confirmed Goldendale Hatchery fry deliveries and Placid Lake Trail 29 shore with 6 consecutive annual cutthroat fry deliveries) inside existing bounds and the 150-minute non-live road screen, bringing the catalog from 768 to 774 locations (276 Washington and 498 Oregon). Across `21` updated baseline rows (`16` legacy outside-range and `5` parcel-rechecked unresolved) and `10` newly screened gap rows (`3` added, `5` excluded, and `2` outside-range; `1,877` total audit rows, `81` unresolved all dated `2026-12-30`, `278` outside-range, `50` duplicate, and `0` deferred), details are recorded in the [Cascade foothill, hydro-utility reservoir, and national-forest shore-access gaps](research/2026-12-30-cascade-foothill-reservoirs-gaps-coverage-expansion.md) and [data/coverage-expansion-2026-12-30-cascade-foothill-reservoirs-gaps.json](../data/coverage-expansion-2026-12-30-cascade-foothill-reservoirs-gaps.json).
+
+## 2026-12-30: attach pull request screenshots with gh --attach
+
+- Updated `AGENTS.md` and [[lessons-learned]](lessons-learned.md) to require native `gh --attach` uploads to GitHub `user-attachments`, forbid committing screenshots into the repository or pushing orphan screenshot branches, and require checking CLI `--help` output before claiming a tool lacks a feature.
+
+## 2026-12-30: website previews on request
+
+- Recorded the [preview decision](adr/0029-manual-website-previews.md) and the [manual preview procedure](ARCHITECTURE.md#website-deployments). Production deployments from `main` stay automatic.
