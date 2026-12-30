@@ -158,7 +158,7 @@ async function main(): Promise<void> {
  const prepared = await prepare();
  if (!args.length) {console.log(`Dry run: source=${prepared.source} digest=${prepared.digest} count=${prepared.snapshot.spots.length}`); return;}
  if (args[0] === '--verify') {const result = await verify(prepared); console.log(`Verified: revision=${result.revision} source=${prepared.source} digest=${result.digest} count=${result.count}`); return;}
- const result = await publish(prepared,process.env);
+ const result = await publish(prepared,{NEXT_PUBLIC_SUPABASE_URL:process.env.NEXT_PUBLIC_SUPABASE_URL,SUPABASE_PROJECT_REF:process.env.SUPABASE_PROJECT_REF,SUPABASE_SECRET_KEY:process.env.SUPABASE_SECRET_KEY});
  console.log(`${result.action}: revision=${result.revision} source=${result.source} digest=${result.digest} count=${result.count}`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
