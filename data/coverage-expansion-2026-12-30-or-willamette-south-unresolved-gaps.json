@@ -1,0 +1,457 @@
+{
+  "reportDate": "2026-12-30",
+  "baseCommit": "01d56f816b7c6743c413bbd1c1c435e2889f97c8",
+  "scope": "Revisit and reconcile all 20 Oregon Willamette Valley, South, and West-Central unresolved rows in data/coverage-audit.json, reconcile 8 legacy Yamhill 90-minute and Salem 20-mile outside-range rows inside the 150-minute envelope, and sweep municipal, county, state, and federal shore accesses across Linn, Benton, Polk, Yamhill, Marion, and inner Lane counties inside existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and the 150-minute non-live Open Source Routing Machine road screening limit from Vancouver, Washington city center (45.6387, -122.6615).",
+  "catalogTotals": {
+    "before": {
+      "total": 756,
+      "WA": 274,
+      "OR": 482
+    },
+    "after": {
+      "total": 763,
+      "WA": 274,
+      "OR": 489
+    },
+    "addedSpotIds": [
+      "beaver-creek-hudson-parcher-park-bank",
+      "north-santiam-big-cliff-lower-bank",
+      "little-luckiamute-michael-harding-park-bank",
+      "little-luckiamute-fay-wilson-park-bank",
+      "willamette-parrett-mountain-access-bank",
+      "willamette-french-prairie-access-bank",
+      "willamette-orleans-natural-area-bank"
+    ],
+    "baselinePreservedCount": 756
+  },
+  "auditTotals": {
+    "before": {
+      "total": 1835,
+      "added": 656,
+      "existing": 292,
+      "excluded": 465,
+      "deferred": 0,
+      "outside-range": 297,
+      "unresolved": 83,
+      "duplicate": 42
+    },
+    "after": {
+      "total": 1849,
+      "added": 663,
+      "existing": 293,
+      "excluded": 477,
+      "deferred": 0,
+      "outside-range": 289,
+      "unresolved": 85,
+      "duplicate": 42
+    }
+  },
+  "revisitedUnresolvedRows": [
+    {
+      "auditIndex": 451,
+      "name": "Balm Grove former park",
+      "region": "Oregon west/central",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 452,
+      "name": "Datis Park",
+      "region": "Oregon west/central",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 454,
+      "name": "Dalton Lake",
+      "region": "Oregon west/central",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 455,
+      "name": "Hudson-Parcher Park",
+      "region": "Oregon west/central",
+      "osrmMinutes": 54.4,
+      "osrmMiles": 43.6,
+      "disposition": "added",
+      "matchedSpotId": "beaver-creek-hudson-parcher-park-bank"
+    },
+    {
+      "auditIndex": 456,
+      "name": "Scappoose RV Park",
+      "region": "Oregon west/central",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 544,
+      "name": "Roehr Park",
+      "region": "Oregon south coverage",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 545,
+      "name": "Foothills Park",
+      "region": "Oregon south coverage",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 550,
+      "name": "Snuffin Road / Eagle Creek take-out",
+      "region": "Oregon south coverage",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 561,
+      "name": "Butte Creek Falls upper access",
+      "region": "Oregon south coverage",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 604,
+      "name": "Butte Creek Access RM 34",
+      "region": "Oregon south coverage",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 605,
+      "name": "Butte Creek Access RM 27",
+      "region": "Oregon south coverage",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 838,
+      "name": "Oregon Fishing Club member properties",
+      "region": "Multiple Oregon counties and waters",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 960,
+      "name": "Club properties absent from the public sitemap",
+      "region": "or-mid-willamette",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1129,
+      "name": "Boulder Creek Access",
+      "region": "Detroit · Marion County",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1341,
+      "name": "Sorrel Pond",
+      "region": "Eugene / Springfield · Lane County",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1342,
+      "name": "Empire Pond",
+      "region": "Eugene / Springfield · Lane County",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1390,
+      "name": "Eagle Park lower ponds (former gravel-mine ponds)",
+      "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1391,
+      "name": "Snag Boat Bend Unit (William L. Finley National Wildlife Refuge)",
+      "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1396,
+      "name": "West bank of Willamette River at Hwy 99E bridge (Harrisburg)",
+      "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1686,
+      "name": "Big Cliff - Lower put-in (North Santiam River)",
+      "region": "Detroit · Marion County",
+      "osrmMinutes": 120.1,
+      "osrmMiles": 94.6,
+      "disposition": "added",
+      "matchedSpotId": "north-santiam-big-cliff-lower-bank"
+    }
+  ],
+  "reconciledLegacyOutsideRangeRows": [
+    {
+      "auditIndex": 384,
+      "name": "Tindle Creek",
+      "osrmMinutes": 116.2,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 385,
+      "name": "S Main St",
+      "osrmMinutes": 109.7,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 386,
+      "name": "Sheridan take-out",
+      "osrmMinutes": 103.0,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 424,
+      "name": "Buck Hollow",
+      "osrmMinutes": 118.7,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1487,
+      "name": "Fay Wilson Memorial Park, Falls City",
+      "osrmMinutes": 113.7,
+      "osrmMiles": 80.0,
+      "disposition": "added",
+      "matchedSpotId": "little-luckiamute-fay-wilson-park-bank"
+    },
+    {
+      "auditIndex": 1489,
+      "name": "Simpson Lakes Access",
+      "osrmMinutes": 98.9,
+      "osrmMiles": 77.3,
+      "disposition": "existing",
+      "matchedSpotId": "simpson-park-pond-albany"
+    },
+    {
+      "auditIndex": 1493,
+      "name": "Aaron Mercer Reservoir",
+      "osrmMinutes": 129.4,
+      "osrmMiles": 79.2,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1500,
+      "name": "Riverview Heights Park, Albany",
+      "osrmMinutes": 106.7,
+      "osrmMiles": 80.6,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    }
+  ],
+  "newGapRows": [
+    {
+      "auditIndex": 1835,
+      "name": "Michael Harding Memorial Park (Falls City Falls, Little Luckiamute River)",
+      "parklandsOid": 4800,
+      "oprdOid": null,
+      "osrmMinutes": 114.0,
+      "osrmMiles": 80.1,
+      "disposition": "added",
+      "matchedSpotId": "little-luckiamute-michael-harding-park-bank"
+    },
+    {
+      "auditIndex": 1836,
+      "name": "Parrett Mountain Access (Willamette River Greenway)",
+      "parklandsOid": 21783,
+      "oprdOid": 736,
+      "osrmMinutes": 51.1,
+      "osrmMiles": 34.1,
+      "disposition": "added",
+      "matchedSpotId": "willamette-parrett-mountain-access-bank"
+    },
+    {
+      "auditIndex": 1837,
+      "name": "French Prairie Access (Willamette River Greenway)",
+      "parklandsOid": 21786,
+      "oprdOid": 734,
+      "osrmMinutes": 43.1,
+      "osrmMiles": 30.4,
+      "disposition": "added",
+      "matchedSpotId": "willamette-french-prairie-access-bank"
+    },
+    {
+      "auditIndex": 1838,
+      "name": "Orleans Natural Area (Willamette River east bank)",
+      "parklandsOid": 24380,
+      "oprdOid": null,
+      "osrmMinutes": 116.3,
+      "osrmMiles": 92.0,
+      "disposition": "added",
+      "matchedSpotId": "willamette-orleans-natural-area-bank"
+    },
+    {
+      "auditIndex": 1839,
+      "name": "Maples Rest Area (North Santiam Highway 22)",
+      "parklandsOid": 21755,
+      "oprdOid": null,
+      "osrmMinutes": 113.2,
+      "osrmMiles": 89.7,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1840,
+      "name": "Hess Creek Landing (Willamette River Greenway)",
+      "parklandsOid": 21784,
+      "oprdOid": 737,
+      "osrmMinutes": 64.5,
+      "osrmMiles": 38.1,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1841,
+      "name": "River Jetty Landing (Willamette River Greenway)",
+      "parklandsOid": 21581,
+      "oprdOid": 690,
+      "osrmMinutes": 125.9,
+      "osrmMiles": 95.7,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1842,
+      "name": "Coalca Landing (Willamette River Greenway)",
+      "parklandsOid": 21620,
+      "oprdOid": null,
+      "osrmMinutes": 44.9,
+      "osrmMiles": 30.7,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1843,
+      "name": "Awbrey Park",
+      "parklandsOid": 11559,
+      "oprdOid": null,
+      "osrmMinutes": 148.4,
+      "osrmMiles": 120.0,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1844,
+      "name": "Bruce Starker Arts Park",
+      "parklandsOid": 525,
+      "oprdOid": null,
+      "osrmMinutes": 123.6,
+      "osrmMiles": 95.1,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1845,
+      "name": "Shellburg Falls Recreation Area (Stout Creek)",
+      "parklandsOid": 22503,
+      "oprdOid": null,
+      "osrmMinutes": 109.7,
+      "osrmMiles": 80.8,
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1846,
+      "name": "Marys River Natural Area",
+      "parklandsOid": 558,
+      "oprdOid": null,
+      "osrmMinutes": 122.8,
+      "osrmMiles": 94.7,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1847,
+      "name": "Thornton Lake Natural Area",
+      "parklandsOid": 14353,
+      "oprdOid": null,
+      "osrmMinutes": 105.1,
+      "osrmMiles": 79.8,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1848,
+      "name": "Ritner Creek Park",
+      "parklandsOid": 4781,
+      "oprdOid": null,
+      "osrmMinutes": 132.2,
+      "osrmMiles": 88.2,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    }
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Queried Oregon State Marine Board Boating Access Sites (443 rows across Linn, Benton, Polk, Yamhill, Marion, and Lane counties; 20 unmatched rows inside 150 minutes screened via non-live Open Source Routing Machine routing from Vancouver, Washington city center at 45.6387, -122.6615).",
+      "Queried Oregon Parklands (404 water-access polygons plus 301 water-named polygons in the 6-county envelope; 195 unmatched polygons at least 0.35 miles from existing spots screened).",
+      "Queried Oregon Parks and Recreation Department Access Points (139 points), Oregon Shoreline Access Inventory (33 rows), and U.S. Forest Service Recreation Opportunities (396 sites)."
+    ],
+    "pass2StockingRegulationsOwnershipAndPages": [
+      "Queried live 2026 Oregon Department of Fish and Wildlife Willamette Zone stocking schedule in headless Playwright (427 rows across 57 unique waters), confirming zero unmapped stocked waters inside the 6-county 150-minute envelope and zero 2026 releases for Sorrel Pond, Empire Pond, Eagle Park lower ponds, Snag Boat Bend, Bruce Starker Arts Park, Aaron Mercer Reservoir, and Thornton Lake.",
+      "Checked live Oregon Department of Fish and Wildlife regulation updates dated December 18, 2026, Willamette and Northwest Zone eRegulations, Bureau of Land Management and U.S. Forest Service ownership layers, U.S. Census TIGER county boundaries, Oregon Health Authority harmful algal bloom and fish consumption advisories, City of Salem FlashAlert, and municipal and county park pages."
+    ],
+    "pass3VisualImagery": [
+      "Downloaded and visually inspected 28 centered 960x720 Esri World Imagery exports (16 initial wide views and 12 close-up pin-verification views with coordinate grids) covering every added spot and key off-map exclusions and unresolved leads."
+    ],
+    "reconciliationSummary": "Revisited 20 targeted Oregon unresolved rows (2 added, 18 refreshed unresolved), reconciled 8 legacy Yamhill 90-minute and Salem 20-mile outside-range rows (1 added, 1 existing match, 5 excluded, 1 unresolved), and appended 14 newly screened municipal, county, state, and federal gap rows (4 added, 7 excluded, 3 unresolved), growing data/spots.json from 756 to 763 locations (274 Washington and 489 Oregon) and data/coverage-audit.json from 1,835 to 1,849 rows while moving unresolved entries from 83 to 85, lowering outside-range entries from 297 to 289, and keeping deferred at 0."
+  },
+  "boatLaunchChecklist": [
+    {
+      "launch": "Big Cliff - Lower put-in (OSMB ObjectId 1425, North Santiam River)",
+      "status": "added-unresolved",
+      "notes": "Federal U.S. Army Corps of Engineers ownership roughly 1,857 feet below Big Cliff Dam verified; OSMB marks PARKING=No, so Highway 22 shoulder parking legality and steep bank footing need confirmation."
+    },
+    {
+      "launch": "Parrett Mountain Access (OPRD OBJECTID 21783 / 736, Willamette River Mile 45.5)",
+      "status": "added-unresolved",
+      "notes": "Paved 11-space state lot at 45.25965, -122.89120 verified; open vehicle gate status and wooded bank-casting footing need field confirmation."
+    },
+    {
+      "launch": "French Prairie Access (OPRD OBJECTID 21786 / 734, Willamette River Mile 41.0)",
+      "status": "added-unresolved",
+      "notes": "Gravel drive and clearing at 45.28045, -122.81480 verified; open vehicle gate status and wooded bank-casting footing need field confirmation."
+    },
+    {
+      "launch": "Hess Creek Landing (OPRD OBJECTID 21784 / 737, Willamette River Greenway)",
+      "status": "excluded",
+      "notes": "Boat-in water-trail parcel surrounded by private vineyards and farm lanes with zero public road or parking lot."
+    },
+    {
+      "launch": "River Jetty Landing (OPRD OBJECTID 21581 / 690, Willamette River Greenway)",
+      "status": "excluded",
+      "notes": "Boat-in greenway parcel bordered by agricultural fields and private farm roads with zero public vehicle access or parking lot."
+    },
+    {
+      "launch": "Coalca Landing (OPRD OBJECTID 21620, Willamette River Greenway)",
+      "status": "excluded",
+      "notes": "Wedged between Highway 99E, railroad tracks, and the Willamette River with no open public vehicle parking lot; boat-in water-trail use only."
+    },
+    {
+      "launch": "Roehr Park and Foothills Park boat docks (Lake Oswego)",
+      "status": "unresolved",
+      "notes": "City rules prohibit fishing from the boat docks, pathways, and boardwalks; unsigned ground-level bank descents off those structures need field confirmation."
+    }
+  ],
+  "limitations": [
+    "Direct requests to linncountyor.gov and eugene-or.gov returned Cloudflare challenges on December 30, 2026; challenges were not bypassed.",
+    "Direct Polk County park URLs returned HTTP 404 on December 30, 2026, leaving Ritner Creek Park rules and parking pin pending confirmation.",
+    "Oregon Fishing Club /map/ remains behind a member login gate; property-sitemap.xml still lists 31 URLs (29 mapped, 2 excluded).",
+    "All 756 baseline spot records from PR 3 (01d56f8) stay byte-for-byte unchanged, and all prior sourceUrls prefixes across updated data/coverage-audit.json rows stay preserved verbatim."
+  ]
+}

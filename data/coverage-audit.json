@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-12-30",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, December 29, 2026 Washington interior coverage revisit from 725 to 735 locations, December 29, 2026 Portland Metro, Columbia Gorge, Clark County, and west-side deferred backlog revisit from 735 to 740 locations, December 29, 2026 remaining deferred Oregon audit backlog reconciliation from 740 to 742 locations, and December 29, 2026 unresolved audit revisit and coastal municipal and port shore-access gap pass from 742 to 747 locations; December 30, 2026 Southwest Washington and Washington Columbia Gorge unresolved audit revisit and agency, municipal, and port shore-access gap pass from 747 to 756 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, December 29, 2026 Washington interior coverage revisit from 725 to 735 locations, December 29, 2026 Portland Metro, Columbia Gorge, Clark County, and west-side deferred backlog revisit from 735 to 740 locations, December 29, 2026 remaining deferred Oregon audit backlog reconciliation from 740 to 742 locations, and December 29, 2026 unresolved audit revisit and coastal municipal and port shore-access gap pass from 742 to 747 locations; December 30, 2026 Southwest Washington and Washington Columbia Gorge unresolved audit revisit and agency, municipal, and port shore-access gap pass from 747 to 756 locations; December 30, 2026 Oregon Willamette Valley, South, and West-Central unresolved audit revisit and municipal, county, state, and federal shore-access gap pass from 756 to 763 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,12 +43,12 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 656,
-    "existing": 292,
-    "excluded": 465,
+    "added": 663,
+    "existing": 293,
+    "excluded": 477,
     "deferred": 0,
-    "outside-range": 297,
-    "unresolved": 83,
+    "outside-range": 289,
+    "unresolved": 85,
     "duplicate": 42
   },
   "candidates": [
@@ -4622,32 +4622,35 @@
     {
       "name": "Tindle Creek",
       "region": "Yamhill",
-      "status": "outside-range",
-      "reason": "Official access routes to 116.2 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "status": "excluded",
+      "reason": "Reconciled December 30, 2026, from legacy 90-minute outside-range screening (116.2 minutes, inside the 150-minute envelope): Oregon State Marine Board ObjectId 770 on Willamina Creek lists private owner and private manager with public_display=No and fees=Yes, establishing no public right of entry.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "S Main St",
       "region": "Yamhill",
-      "status": "outside-range",
-      "reason": "Official access routes to 109.7 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "status": "excluded",
+      "reason": "Reconciled December 30, 2026, from legacy 90-minute outside-range screening (109.7 minutes, inside the 150-minute envelope): Oregon State Marine Board ObjectId 771 on Willamina Creek lists private owner and private manager with public_display=No and fees=Yes, 0.12 miles from public mapped listing willamina-creek-garden-spot-park-bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Sheridan take-out",
       "region": "Yamhill",
-      "status": "outside-range",
-      "reason": "Official access routes to 103.0 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "status": "excluded",
+      "reason": "Reconciled December 30, 2026, from legacy 90-minute outside-range screening (103.0 minutes, inside the 150-minute envelope): Oregon State Marine Board ObjectId 772 on the South Yamhill River lists private owner and private manager with public_display=No and fees=Yes, 0.33 miles from public mapped listing south-yamhill-morgan-street-park-bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Stuart Grenfell Park",
@@ -5073,12 +5076,13 @@
     {
       "name": "Buck Hollow",
       "region": "Yamhill",
-      "status": "outside-range",
-      "reason": "Official access routes to 118.7 minutes before traffic. Outside the primary 90-minute audit; retained as an optional outer-range lead, not silently treated as local.",
+      "status": "excluded",
+      "reason": "Reconciled December 30, 2026, from legacy 90-minute outside-range screening (118.7 minutes, inside the 150-minute envelope): Oregon State Marine Board ObjectId 1452 on Willamina Creek lists private owner and private manager with public_display=No, fees=Yes, and PARKING=No, establishing no public parking or right of entry.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
       ],
-      "auditRegion": "or-west"
+      "auditRegion": "or-west",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Tillamook Forestry Center",
@@ -5352,20 +5356,20 @@
       "name": "Balm Grove former park",
       "region": "Oregon west/central",
       "status": "unresolved",
-      "reason": "Left off the map as unresolved because map inclusion lacks public-land ownership or established owner permission after dam removal. PortlandMaps parcels around the dam-removal reach are taxable private timberlands (Weyerhaeuser Timber Holdings Inc. and Jamieson Land and Timber LLC), and the Tualatin River Watershed Council project page documents habitat restoration.",
+      "reason": "Rechecked December 30, 2026, and left off the map as unresolved because map inclusion lacks public-land ownership or established owner permission after dam removal. PortlandMaps parcels around the dam-removal reach are taxable private timberlands (Weyerhaeuser Timber Holdings Inc. and Jamieson Land and Timber LLC), and the Tualatin River Watershed Council project page documents habitat restoration.",
       "sourceUrls": [
         "https://trwc.org/our-work/projects/balm-grove-dam-removal",
         "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
       "auditRegion": "or-west",
       "state": "OR",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Datis Park",
       "region": "Oregon west/central",
       "status": "unresolved",
-      "reason": "Left off the map as unresolved because map inclusion lacks an established shore-fishing facility separate from nearby columbia-pixie-bank (0.13 miles north). The City of Columbia City parks page describes Datis Park (Oregon Parklands OBJECTID 2784, 0.14 acres) strictly as a viewpoint with a planned future fishing dock, and April 14, 2025 imagery shows residential waterfront edges.",
+      "reason": "Rechecked December 30, 2026, and left off the map as unresolved because map inclusion lacks an established shore-fishing facility separate from nearby columbia-pixie-bank (0.13 miles north). The City of Columbia City parks page describes Datis Park (Oregon Parklands OBJECTID 2784, 0.14 acres) strictly as a viewpoint with a planned future fishing dock, and April 14, 2025 imagery shows residential waterfront edges.",
       "sourceUrls": [
         "https://columbia-city.org/our-community/city-parks-and-recreation/",
         "https://www.columbia-city.org/city-parks-and-recreation/",
@@ -5373,7 +5377,7 @@
       ],
       "auditRegion": "or-west",
       "state": "OR",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Laurel Beach",
@@ -5397,7 +5401,7 @@
       "name": "Dalton Lake",
       "region": "Oregon west/central",
       "status": "unresolved",
-      "reason": "Left off the map as unresolved because map inclusion lacks agency or corroborated catch evidence for an accepted adult harvestable fishery. Oregon Parklands OBJECTID 2750 lists Dalton Lake as a nature park with zero developed water access, and public restoration material documents off-channel juvenile-salmon rearing habitat.",
+      "reason": "Rechecked December 30, 2026, and left off the map as unresolved because map inclusion lacks agency or corroborated catch evidence for an accepted adult harvestable fishery. Oregon Parklands OBJECTID 2750 lists Dalton Lake as a nature park with zero developed water access, ODFW 2026 stocking lists zero releases, and public restoration material documents off-channel juvenile-salmon rearing habitat.",
       "sourceUrls": [
         "https://wildcolumbia.org/2023/04/06/its-all-for-the-salmon-dalton-lakes-new-bridge/",
         "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
@@ -5405,28 +5409,30 @@
       ],
       "auditRegion": "or-west",
       "state": "OR",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Hudson-Parcher Park",
       "region": "Oregon west/central",
-      "status": "unresolved",
-      "reason": "Left off the map as unresolved because map inclusion lacks confirmation of whether Beaver Creek at this park lies downstream of the lower falls migration barrier or supports accepted harvestable species beyond crawdads and unverified small trout. Columbia County owns the 27.67-acre park (7N3W1300 1000, 46.09156, -122.99697) and mentions casual fishing and crawdads; Oregon Northwest Zone rules open Beaver Creek only from the mouth to 200 feet below the lower falls for hatchery salmon and steelhead.",
+      "status": "added",
+      "reason": "Added December 30, 2026, as inactive unresolved listing beaver-creek-hudson-parcher-park-bank at 54.4 minutes (43.6 miles) non-live OSRM road time from Vancouver city center. Geocoding confirmed Beaver Falls (46.1046, -123.1243) lies roughly 6.1 miles downstream of this 27.67-acre Columbia County park (Oregon Parklands OBJECTID 2627, 75 off-street spaces), placing Beaver Creek at the park under Oregon Northwest Zone general stream trout rules (open May 22 through October 31, closed November 1 through May 21). June 10, 2025 Esri World Imagery verified the day-use parking loop at 46.09270, -122.99695 while conifer canopy obscures creek-bank footing.",
       "sourceUrls": [
         "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/parks",
         "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/hudson-parcher-park",
         "https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0",
-        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
       "auditRegion": "or-west",
       "state": "OR",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "beaver-creek-hudson-parcher-park-bank"
     },
     {
       "name": "Scappoose RV Park",
       "region": "Oregon west/central",
       "status": "unresolved",
-      "reason": "Left off the map as unresolved because map inclusion lacks an accepted harvestable fishery under current Oregon Willamette Zone rules. Columbia County Tax Map shows private ownership directly under the Scappoose recreational vehicle park coordinate (3N1W 6B0 1701, private individual ownership, 3.22 acres), adjacent to Port of St. Helens parcels (3N1W 6B0 1600, 3.22 acres; 3N1W 600 300, 171.83 acres); Willamette Zone rules list no harvest exception for Scappoose Creek, leaving unnamed Willamette streams catch and release only for trout.",
+      "reason": "Rechecked December 30, 2026, and left off the map as unresolved because map inclusion lacks an accepted harvestable fishery under current Oregon Willamette Zone rules. Columbia County Tax Map shows private ownership directly under the Scappoose recreational vehicle park coordinate (3N1W 6B0 1701, private individual ownership, 3.22 acres), adjacent to Port of St. Helens parcels (3N1W 6B0 1600, 3.22 acres; 3N1W 600 300, 171.83 acres); live December 30, 2026 Willamette Zone rules still list no harvest exception for Scappoose Creek, leaving unnamed Willamette streams catch and release only for trout.",
       "sourceUrls": [
         "https://www.columbiacountyor.gov/departments/ParksForestsRecreation/parks",
         "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
@@ -5435,7 +5441,7 @@
       ],
       "auditRegion": "or-west",
       "state": "OR",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Camp Wilkerson",
@@ -6527,7 +6533,7 @@
       "name": "Roehr Park",
       "region": "Oregon south coverage",
       "status": "unresolved",
-      "reason": "Cleared from deferred to unresolved inside the 150-minute non-live road screen. Lake Oswego Park Rules Section V.1.a prohibit fishing from the Roehr Park boat dock and City Code bars fishing from pathways and boardwalks, while Section III.8 bars park bank fishing only where signs are posted. Oregon Department of Fish and Wildlife lists Roehr Waterfront Park for boat dock and launch access without naming a separate bank-fishing edge, and March 2026 aerial imagery leaves off-dock, off-pathway public shore footing clear of private property unconfirmed.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen. Lake Oswego Park Rules Section V.1.a prohibit fishing from the Roehr Park boat dock and City Code bars fishing from pathways and boardwalks, while Section III.8 bars park bank fishing only where signs are posted. Oregon Department of Fish and Wildlife lists Roehr Waterfront Park for boat dock and launch access without naming a separate bank-fishing edge, and March 2026 aerial imagery leaves off-dock, off-pathway public shore footing clear of private property unconfirmed.",
       "sourceUrls": [
         "https://www.ci.oswego.or.us/parksrec/parks-rules",
         "https://www.ci.oswego.or.us/parksrec/roehr-park",
@@ -6537,14 +6543,14 @@
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
       "name": "Foothills Park",
       "region": "Oregon south coverage",
       "status": "unresolved",
-      "reason": "Cleared from deferred to unresolved inside the 150-minute non-live road screen. Lake Oswego Park Rules Section V.1.a prohibit fishing from the Foothills Park transient boat dock and City Code bars fishing from pathways and boardwalks, while Section III.8 bars park bank fishing only where signs are posted. No source confirms an eligible shore fishery or a safe, unsigned ground-level bank descent off the dock and pathways on March 2026 aerial imagery.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen. Lake Oswego Park Rules Section V.1.a prohibit fishing from the Foothills Park transient boat dock and City Code bars fishing from pathways and boardwalks, while Section III.8 bars park bank fishing only where signs are posted. No source confirms an eligible shore fishery or a safe, unsigned ground-level bank descent off the dock and pathways on March 2026 aerial imagery.",
       "sourceUrls": [
         "https://www.ci.oswego.or.us/parksrec/parks-rules",
         "https://www.ci.oswego.or.us/parksrec/foothills-park",
@@ -6553,7 +6559,7 @@
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -6618,13 +6624,13 @@
       "name": "Snuffin Road / Eagle Creek take-out",
       "region": "Oregon south coverage",
       "status": "unresolved",
-      "reason": "Reconfirmed inside the 150-minute non-live road screen as a steep narrow bridge pullout lacking verified public parking outside neighboring property; Eagle Fern Park covers nearby supported access.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen: steep narrow bridge pullout lacking verified public parking outside neighboring property; Eagle Fern Park covers nearby supported access.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.clackamas.us/parks"
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR",
       "matchedSpotId": null
     },
@@ -6741,7 +6747,7 @@
       "name": "Butte Creek Falls upper access",
       "region": "Oregon south coverage",
       "status": "unresolved",
-      "reason": "Reconfirmed inside the 150-minute non-live road screen; Oregon Department of Forestry lists parts of Santiam State Forest still closed following the 2020 Labor Day wildfires, and May 2024 aerial imagery shows dense canopy hiding any designated public casting bank above Butte Creek Falls.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen; live Oregon Department of Forestry Santiam State Forest pages still list portions closed following the 2020 Labor Day wildfires, Willamette Zone rules open Butte Creek above Butte Creek Falls all year for 2 trout per day (8-inch minimum), and May 2024 aerial imagery shows dense canopy hiding any designated public casting bank.",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
         "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
@@ -6749,7 +6755,7 @@
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -7282,7 +7288,7 @@
       "name": "Butte Creek Access RM 34",
       "region": "Oregon south coverage",
       "status": "unresolved",
-      "reason": "Inside the 150-minute non-live road screen on Santiam State Forest land; July 2025 aerial imagery shows continuous dense conifer canopy over Butte Creek at River Mile 34 with no verified public pullout or safe casting bank after the 2020 wildfire recovery.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen on Santiam State Forest land; live Oregon Department of Forestry pages still list ongoing 2020 wildfire closures in parts of the forest, and July 2025 aerial imagery shows continuous dense conifer canopy over Butte Creek at River Mile 34 with no verified public pullout or safe casting bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
@@ -7290,14 +7296,14 @@
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
       "name": "Butte Creek Access RM 27",
       "region": "Oregon south coverage",
       "status": "unresolved",
-      "reason": "Inside the 150-minute non-live road screen on Santiam State Forest land; July 2025 aerial imagery shows continuous dense conifer canopy over Butte Creek at River Mile 27 with no verified public pullout or safe casting bank after the 2020 wildfire recovery.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen on Santiam State Forest land; live Oregon Department of Forestry pages still list ongoing 2020 wildfire closures in parts of the forest, and July 2025 aerial imagery shows continuous dense conifer canopy over Butte Creek at River Mile 27 with no verified public pullout or safe casting bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.eregulations.com/oregon/fishing/willamette-zone",
@@ -7305,7 +7311,7 @@
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -10449,7 +10455,7 @@
       "region": "Multiple Oregon counties and waters",
       "pass": "manager inventories",
       "disposition": "unresolved",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "evidence": "The operator advertises private stocked ponds and river properties and lists member-only locations. Existing access records retain their separate park or operator route constraints.",
       "sourceUrls": [
         "https://oregonfishingclub.com/map/",
@@ -10460,7 +10466,7 @@
       ],
       "remainingEvidence": "The public map provides no new permission or gate instructions. Obtain property-specific entrance, legal parking, and authorized fishing positions before adding a new member access.",
       "status": "unresolved",
-      "reason": "Live December 29, 2026 check of property-sitemap.xml returned 31 URLs (29 already mapped as ofc-* listings and 2 excluded on rows 958 and 959). Headless browser verification of /map/, /fishing/, and /faqs/ confirmed member login gates hide any unlisted property locations, parking areas, and gate rules, leaving unlisted club waters as a coverage question without individual named sites.",
+      "reason": "Live December 30, 2026 recheck of property-sitemap.xml still returned 31 URLs (29 already mapped as ofc-* listings and 2 excluded on rows 958 and 959). Member login gates on /map/ continue to hide any unlisted property locations, parking areas, and gate rules, leaving unlisted club waters as a coverage question without individual named sites.",
       "matchedSpotId": null
     },
     {
@@ -12283,7 +12289,7 @@
       "region": "or-mid-willamette",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Live December 29, 2026 headless browser verification confirmed /fishing/ advertises 26 lakes and ponds plus 18 river locations while /map/ requires member sign-in, and property-sitemap.xml still contains 31 URLs (29 mapped, 2 excluded at rows 958 and 959). Unlisted club properties stay an unnamed inventory-total coverage question supplying no individual location to count or map.",
+      "reason": "Live December 30, 2026 recheck confirmed property-sitemap.xml still contains 31 URLs (29 mapped, 2 excluded at rows 958 and 959) while /map/ requires member sign-in. Unlisted club properties stay an unnamed inventory-total coverage question supplying no individual location to count or map.",
       "sourceUrls": [
         "https://oregonfishingclub.com/property-sitemap.xml",
         "https://oregonfishingclub.com/fishing/",
@@ -12291,7 +12297,7 @@
         "https://oregonfishingclub.com/map/"
       ],
       "auditRegion": "or-mid-willamette",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -14611,14 +14617,15 @@
       "region": "Detroit · Marion County",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Reconfirmed unresolved inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json): Oregon State Marine Board OBJECTID 1430 lists no owner or manager on Boulder Creek (Santiam River tributary), and lawful public parking, right of entry, and walkable bank footing still need confirmation.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute road screen: U.S. Forest Service basic ownership GIS confirms Willamette National Forest land and Willamette Zone rules open trout year-round (5 per day) above Big Cliff Dam, while Oregon State Marine Board ObjectId 1430 lists no owner or manager, marks parking unavailable, and its coarse coordinate (44.71, -122.07) lands in burned forest timber on September 14, 2023 Esri World Imagery with no visible road crossing, pullout, or stream footing.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0"
       ],
       "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
       "state": "OR",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Quartzville Creek at NF 11 bridge",
@@ -17539,14 +17546,15 @@
       "region": "Eugene / Springfield · Lane County",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Reconfirmed inside the 150-minute non-live road screen; bank fishing is treated as allowed under open City of Eugene Park Rules, which contain no fishing prohibition, while the City of Eugene page read live in a background browser lists only a loop trail around the 4.7-acre pond with no accepted fish species or usable bank footing documented.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen: live ODFW 2026 Willamette Zone stocking schedule lists zero releases for Sorrel Pond, eugene-or.gov returned a Cloudflare challenge that was not bypassed, and the previously read City of Eugene page lists only a loop trail around the 4.7-acre pond with no accepted fish species or usable bank footing documented.",
       "sourceUrls": [
         "https://www.eugene-or.gov/Facilities/Facility/Details/67",
         "https://www.eugene-or.gov/645/Waterways",
-        "https://www.eugene-or.gov/1096/Park-Rules"
+        "https://www.eugene-or.gov/1096/Park-Rules",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -17554,13 +17562,14 @@
       "region": "Eugene / Springfield · Lane County",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Reconfirmed inside the 150-minute non-live road screen; bank fishing is treated as allowed under open City of Eugene Park Rules, which contain no fishing prohibition, while the City of Eugene page read live in a background browser describes Empire Pond as a 5.8-acre undeveloped natural area with no accepted fish species or usable bank footing documented.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen: live ODFW 2026 Willamette Zone stocking schedule lists zero releases for Empire Pond, eugene-or.gov returned a Cloudflare challenge that was not bypassed, and the previously read City of Eugene page describes an undeveloped 5.8-acre natural area with no accepted fish species or usable bank footing documented.",
       "sourceUrls": [
         "https://www.eugene-or.gov/facilities/facility/details/Empire-Pond-167",
-        "https://www.eugene-or.gov/1096/Park-Rules"
+        "https://www.eugene-or.gov/1096/Park-Rules",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -18278,14 +18287,15 @@
       "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Reconfirmed inside the 150-minute non-live road screen; City of Harrisburg documents separate lower ponds inside Eagle Park without naming fish species or stocking in those ponds.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen: live ODFW 2026 Willamette Zone stocking schedule lists zero releases for the Eagle Park lower ponds, and the live City of Harrisburg parks page documents the lower ponds without naming fish species or stocking.",
       "sourceUrls": [
         "https://www.ci.harrisburg.or.us/parksrec/page/eagle-park-no-camping-or-fires",
         "https://www.ci.harrisburg.or.us/parksrec/page/eagle-park-grants-development-planned",
-        "https://www.ci.harrisburg.or.us/parksrec"
+        "https://www.ci.harrisburg.or.us/parksrec",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -18293,13 +18303,14 @@
       "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Reconfirmed inside the 150-minute non-live road screen; U.S. Fish and Wildlife Service permits fishing at the Snag Boat Bend Unit under state rules while naming no bank-fishing spot or accepted shore species and seasonally restricting trails beyond the boardwalk.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen: live U.S. Fish and Wildlife Service Finley fishing page permits fishing at the Snag Boat Bend Unit on Lake Creek under state rules while naming no bank-fishing spot or accepted shore species and closing trails beyond the Beaver Pond boardwalk October 1 through January 31; ODFW 2026 Willamette Zone stocking lists zero releases.",
       "sourceUrls": [
         "https://www.fws.gov/refuge/william-l-finley/visit-us/activities/fishing",
-        "https://www.fws.gov/refuge/william-l-finley"
+        "https://www.fws.gov/refuge/william-l-finley",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -18362,12 +18373,13 @@
       "region": "Harrisburg / Willamette corridor · Linn and Benton Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Reconfirmed inside the 150-minute non-live road screen; April 30, 2025 aerial imagery shows agricultural ground and a small approach road west of the Highway 99E bridge with no manager page or signage confirming lawful public parking or shore-fishing entry.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen: Bureau of Land Management Oregon Land Ownership GIS (OBJECTID 18993) confirms private ownership (PV) under the west-bank approach beside the Highway 99E bridge, and April 30, 2025 aerial imagery shows agricultural ground with no public park signage or confirmed highway right-of-way fishing route.",
       "sourceUrls": [
-        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Default/MapServer/4"
+        "https://gis.eugene-or.gov/arcgis/rest/services/PWE/Default/MapServer/4",
+        "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0"
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -19907,14 +19919,16 @@
     {
       "name": "Fay Wilson Memorial Park, Falls City",
       "region": "Salem 20-mile area",
-      "status": "outside-range",
-      "matchedSpotId": null,
-      "reason": "The nearest edge is about 20.3 miles from the center.",
+      "status": "added",
+      "matchedSpotId": "little-luckiamute-fay-wilson-park-bank",
+      "reason": "Promoted December 30, 2026, from legacy Salem 20-mile outside-range screening as inactive unresolved listing little-luckiamute-fay-wilson-park-bank at 113.7 minutes (80.0 miles) non-live OSRM road time from Vancouver city center. Oregon Parklands OBJECTID 4770 and City of Falls City confirm public Little Luckiamute River frontage at 342 South Main Street (closed to trout harvest November 1 through May 21); kept inactive pending legal street parking and wooded south-bank footing checks.",
       "sourceUrls": [
-        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.fallscityoregon.gov/parks",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
       "auditRegion": "or-expansion-salem-2026-12-26",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -19936,14 +19950,15 @@
     {
       "name": "Simpson Lakes Access",
       "region": "Salem 20-mile area · Linn County",
-      "status": "outside-range",
-      "matchedSpotId": null,
-      "reason": "The state parcel is beyond 20 miles.",
+      "status": "existing",
+      "matchedSpotId": "simpson-park-pond-albany",
+      "reason": "Reconciled December 30, 2026, from legacy Salem 20-mile outside-range screening at 98.9 minutes (77.3 miles) non-live OSRM road time from Vancouver city center: OPRD Access Points OBJECTID 1114 (44.64473, -123.07407) intersects City of Albany Simpson Park polygon OBJECTID 14466, already mapped as simpson-park-pond-albany, while adjacent Talking Water Gardens engineered treatment wetlands prohibit fishing.",
       "sourceUrls": [
-        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
       "auditRegion": "or-expansion-salem-2026-12-26",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -19990,17 +20005,19 @@
     {
       "name": "Aaron Mercer Reservoir",
       "region": "Salem 20-mile area · Polk County",
-      "status": "outside-range",
+      "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "The reservoir is about 8 miles west of Dallas, roughly 22 miles from the center. Bank fishing is allowed. Vehicles may enter only in November; other visits need a walk or bicycle ride of 6 to 7 miles.",
+      "reason": "Reclassified December 30, 2026, from legacy Salem 20-mile outside-range screening to unresolved at 129.4 minutes (79.2 miles) non-live OSRM road time from Vancouver city center. City of Dallas bans boats under City Code 5.430 and restricts vehicle entry to November only (a 6-to-7-mile walk or bike ride otherwise), BLM_OR_Ownership shows surrounding corporate timberland, and ODFW 2026 Willamette Zone stocking lists zero releases; current non-November timberland foot right-of-entry and confirmed accepted harvestable species need verification.",
       "sourceUrls": [
         "https://www.dallasor.gov/441/Rickreall-Watershed-and-Invasive-Species",
         "https://oregonsheriffs.org/articles/fishing-with-a-deputy/",
         "https://www.oregonfishingforum.com/threads/aaron-mercer-reservoir.604891/",
-        "https://statefishingspots.com/oregon/towns/dallas/"
+        "https://statefishingspots.com/oregon/towns/dallas/",
+        "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
       ],
       "auditRegion": "or-expansion-salem-2026-12-26",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -20105,16 +20122,16 @@
     {
       "name": "Riverview Heights Park, Albany",
       "region": "Salem 20-mile area · Benton County",
-      "status": "outside-range",
+      "status": "excluded",
       "matchedSpotId": null,
-      "reason": "The street beside the park measures 20.01 to 20.06 miles from the center, beyond the 20-mile limit, and the 2024 aerial shows no parking lot. The whole park lies 19.99 to 20.08 miles from the center. The city lists a 1-acre neighborhood park with a basketball court, grills, picnic tables, a playground, and a seasonal portable toilet. Its list names no fishing, and the 2024 aerial shows no open water.",
+      "reason": "Reconciled December 30, 2026, from legacy Salem 20-mile outside-range screening to excluded at 106.7 minutes (80.6 miles) non-live OSRM road time from Vancouver city center: City of Albany lists a 1-acre neighborhood playground park (Oregon Parklands OBJECTID 14351) with zero open water, zero fishing designation, and no parking lot.",
       "sourceUrls": [
         "https://albanyoregon.gov/parks/facilities/map",
         "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer"
       ],
       "auditRegion": "or-expansion-salem-2026-12-26",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-30",
       "state": "OR"
     },
     {
@@ -22787,15 +22804,16 @@
       "name": "Big Cliff - Lower put-in (North Santiam River)",
       "region": "Detroit · Marion County",
       "state": "OR",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "checkedAt": "2026-12-29",
+      "status": "added",
+      "matchedSpotId": "north-santiam-big-cliff-lower-bank",
+      "checkedAt": "2026-12-30",
       "auditRegion": "santiam-detroit-foster-expansion-2026-12-29",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Ownership/MapServer/0"
       ],
-      "reason": "Established facts: Oregon State Marine Board OBJECTID 1425 maps a hand-carry put-in with no listed owner or manager on the North Santiam River below Big Cliff Dam inside the 150-minute road screen (see data/coverage-expansion-2026-12-29-santiam-detroit-foster.json), noting the closed section extending 400 feet downstream from Big Cliff Dam. Unanswered question: whether lawful roadside parking, public ownership, and safe dry footing exist down the steep gorge bank."
+      "reason": "Added December 30, 2026, as inactive unresolved listing north-santiam-big-cliff-lower-bank at 120.1 minutes (94.6 miles) non-live OSRM road time from Vancouver city center. Bureau of Land Management Oregon Land Ownership GIS (OBJECTID 121533) confirmed federal U.S. Army Corps of Engineers ownership at Oregon State Marine Board ObjectId 1425 (44.7535, -122.29), roughly 1,857 feet downstream of Big Cliff Dam and well outside the 400-foot below-dam closure. Kept inactive with null parking and fishing pins because Oregon State Marine Board marks designated parking unavailable and September 15, 2023 imagery shows an unmarked Highway 22 shoulder above a steep canyon slope."
     },
     {
       "name": "North Santiam State Recreation Area (Oregon State Marine Board OBJECTID 1336)",
@@ -24850,6 +24868,191 @@
         "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
       ],
       "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Michael Harding Memorial Park (Falls City Falls, Little Luckiamute River)",
+      "region": "Falls City · Polk County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "little-luckiamute-michael-harding-park-bank",
+      "reason": "Added December 30, 2026, as inactive unresolved listing little-luckiamute-michael-harding-park-bank at 114.0 minutes (80.1 miles) non-live OSRM road time from Vancouver city center. Oregon Parklands OBJECTID 4800 and City of Falls City confirm municipal parkland at Falls City Falls off Parry Road with 10 off-street parking spaces (verified at 44.86655, -123.43845 on July 9, 2024 imagery) and Little Luckiamute River trout harvest May 22 through October 31 (closed November 1 through May 21).",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.fallscityoregon.gov/parks",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Parrett Mountain Access (Willamette River Greenway)",
+      "region": "Newberg · Yamhill County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "willamette-parrett-mountain-access-bank",
+      "reason": "Added December 30, 2026, as inactive unresolved listing willamette-parrett-mountain-access-bank at 51.1 minutes (34.1 miles) non-live OSRM road time from Vancouver city center. Oregon Parklands OBJECTID 21783 and OPRD Access Points OBJECTID 736 confirm Oregon Parks and Recreation Department Willamette River Greenway parkland in Yamhill County off Northeast Wilsonville Road with 11 off-street parking spaces (paved lot verified at 45.25965, -122.89120 on September 15, 2025 imagery), 0.51 miles across the Willamette River from or-champoeg-bank; kept inactive pending vehicle gate status and wooded bank footing verification.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "French Prairie Access (Willamette River Greenway)",
+      "region": "Aurora · Clackamas County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "willamette-french-prairie-access-bank",
+      "reason": "Added December 30, 2026, as inactive unresolved listing willamette-french-prairie-access-bank at 43.1 minutes (30.4 miles) non-live OSRM road time from Vancouver city center. Oregon Parklands OBJECTID 21786 and OPRD Access Points OBJECTID 734 confirm 27-acre Oregon Parks and Recreation Department Willamette River Greenway parkland off Northeast Butteville Road at River Mile 41.0 with 12 off-street parking spaces (gravel clearing verified at 45.28045, -122.81480 on March 22, 2026 imagery), 1.82 miles east of or-butteville-bank; kept inactive pending open vehicle gate status and wooded bank footing verification.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Orleans Natural Area (Willamette River east bank)",
+      "region": "Corvallis · Linn County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "willamette-orleans-natural-area-bank",
+      "reason": "Added December 30, 2026, as inactive unresolved listing willamette-orleans-natural-area-bank at 116.3 minutes (92.0 miles) non-live OSRM road time from Vancouver city center. Oregon Parklands OBJECTID 24380 and live City of Corvallis page confirm 36.03 acres of municipal parkland on the Linn County east bank of the Willamette River reached on foot via the Susan B. Wilkins Path, 0.45 miles across the river from corvallis-shawala-point-bank; kept inactive with null parking and fishing pins because the city states there is no formal parking area and September 4, 2025 imagery shows dense riparian woodland obscuring bank openings.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.corvallisoregon.gov/parksrec/page/orleans-natural-area",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Maples Rest Area (North Santiam Highway 22)",
+      "region": "Gates · Marion County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026, at 113.2 minutes (89.7 miles) non-live OSRM road time from Vancouver city center: although Oregon Parklands OBJECTID 21755 lists general water access for the Oregon Department of Transportation highway rest area, July 24, 2025 Esri World Imagery confirms a local road and riverside private lots separate the rest area from the North Santiam River with no direct public bank access. Nearby North Santiam access is mapped at north-santiam-minto-county-park-bank (0.49 miles west) and north-santiam-packsaddle-park-bank (1.05 miles east).",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Hess Creek Landing (Willamette River Greenway)",
+      "region": "Newberg · Yamhill County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026, at 64.5 minutes (38.1 miles) non-live OSRM road time from Vancouver city center: July 16, 2024 Esri World Imagery confirms Oregon Parklands OBJECTID 21784 (OPRD Access Points OBJECTID 737, OFF_STREET_PRKING=0) is a boat-in Willamette River Water Trail parcel surrounded by private vineyards and farm lanes with zero public road or parking lot. Nearby public land access is mapped at or-rogers-bank (2.57 miles west).",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "River Jetty Landing (Willamette River Greenway)",
+      "region": "Corvallis · Benton County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026, at 125.9 minutes (95.7 miles) non-live OSRM road time from Vancouver city center: September 4, 2025 Esri World Imagery confirms Oregon Parklands OBJECTID 21581 (OPRD Access Points OBJECTID 690, OFF_STREET_PRKING=0) is a boat-in greenway parcel bordered by agricultural fields and private farm roads with zero public vehicle access or parking lot. Nearby public land access is mapped at willamette-park-goodnight-avenue-bank (0.88 miles away).",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://gis.prd.state.or.us/arcgis/rest/services/Land_Ownership/LO_OPRD_Access_Points/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Coalca Landing (Willamette River Greenway)",
+      "region": "Canby · Clackamas County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026, at 44.9 minutes (30.7 miles) non-live OSRM road time from Vancouver city center: March 22, 2026 Esri World Imagery shows Oregon Parklands OBJECTID 21620 wedged between Highway 99E, active railroad tracks, and the Willamette River with no open public vehicle parking lot, matching reports of locked land access and boat-in water-trail use only. Nearby public land access is mapped at or-hebb-bank (1.33 miles south).",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Awbrey Park",
+      "region": "Eugene · Lane County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026, at 148.4 minutes (120.0 miles) non-live OSRM road time from Vancouver city center: September 19, 2025 Esri World Imagery confirms Oregon Parklands OBJECTID 11559 is an upland residential neighborhood park with no river or fishable pond.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Bruce Starker Arts Park",
+      "region": "Corvallis · Benton County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026, at 123.6 minutes (95.1 miles) non-live OSRM road time from Vancouver city center: Oregon Parklands OBJECTID 525 contains only a small municipal stormwater and duck pond on Dunawi Creek with zero 2026 ODFW stocking releases and no documented accepted harvestable fishery.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Shellburg Falls Recreation Area (Stout Creek)",
+      "region": "Lyons · Marion County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026, at 109.7 minutes (80.8 miles) non-live OSRM road time from Vancouver city center: Oregon Parklands OBJECTID 22503 fronts Stout Creek, which has no harvest exception under Oregon Willamette Zone rules, leaving unnamed Willamette streams catch-and-release only for trout with no legally keepable accepted species; live Oregon Department of Forestry pages also note ongoing 2020 wildfire closures in portions of Santiam State Forest.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone",
+        "https://www.oregon.gov/odf/recreation/pages/santiam-state-forest.aspx"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Marys River Natural Area",
+      "region": "Corvallis · Benton County",
+      "state": "OR",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Recorded December 30, 2026, as unresolved at 122.8 minutes (94.7 miles) non-live OSRM road time from Vancouver city center: live City of Corvallis page describes the 74-acre wetland floodplain off Brookline Drive for nature walks along an accessible boardwalk with no fishing designation, Oregon Parklands OBJECTID 558 sets WATER_ACCESS_DEV=0 and WATER_ACCESS_GEN=0, and September 4, 2025 imagery shows dense riparian woodland separating the meadow boardwalk from the Marys River. Off-boardwalk bank entry and safe footing need confirmation; nearby Marys River access is mapped at avery-park-marys-river-bank (1.24 miles downstream).",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.corvallisoregon.gov/parksrec/page/marys-river-natural-area",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Thornton Lake Natural Area",
+      "region": "North Albany · Benton County",
+      "state": "OR",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Recorded December 30, 2026, as unresolved at 105.1 minutes (79.8 miles) non-live OSRM road time from Vancouver city center: Oregon Parklands OBJECTID 14353 sets all water-access flags and off-street parking to zero, ODFW 2026 Willamette Zone stocking lists zero releases, and March 24, 2025 imagery shows private homes lining the north shore and a dense brushy wetland fringe separating the south-side meadow trail from the oxbow slough. Public shore-fishing footing and accepted harvestable species need confirmation.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Ritner Creek Park",
+      "region": "Pedee · Polk County",
+      "state": "OR",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Recorded December 30, 2026, as unresolved at 132.2 minutes (88.2 miles) non-live OSRM road time from Vancouver city center: Ritner Creek is a Luckiamute River tributary open for trout harvest May 22 through October 31 under Willamette Zone rules, and Oregon Parklands OBJECTID 4781 maps a Polk County park with 12 off-street spaces and zero water-access flags. Direct Polk County park pages returned HTTP 404 and February 11, 2025 Esri World Imagery shows dense continuous conifer canopy hiding the parking area and stream bank; current county park rules, legal parking pin, and usable casting footing need confirmation.",
+      "sourceUrls": [
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/willamette-zone"
+      ],
+      "checkedAt": "2026-12-30"
     }
   ],
   "researchReports": [
@@ -24893,7 +25096,8 @@
     "docs/research/2026-12-29-metro-gorge-west-revisit-coverage-expansion.md",
     "docs/research/2026-12-29-remaining-deferred-reconciliation-coverage-expansion.md",
     "docs/research/2026-12-29-unresolved-revisit-coastal-port-gaps-coverage-expansion.md",
-    "docs/research/2026-12-30-sw-wa-gorge-unresolved-gaps-coverage-expansion.md"
+    "docs/research/2026-12-30-sw-wa-gorge-unresolved-gaps-coverage-expansion.md",
+    "docs/research/2026-12-30-or-willamette-south-unresolved-gaps-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-30",
   "latestAccessFollowup": {
@@ -24941,19 +25145,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-30",
-    "baselineCommit": "a770dbf",
-    "report": "docs/research/2026-12-30-sw-wa-gorge-unresolved-gaps-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-30-sw-wa-gorge-unresolved-gaps.json",
-    "baselineLocations": 747,
-    "addedLocations": 9,
-    "totalLocations": 756,
+    "baselineCommit": "01d56f8",
+    "report": "docs/research/2026-12-30-or-willamette-south-unresolved-gaps-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-30-or-willamette-south-unresolved-gaps.json",
+    "baselineLocations": 756,
+    "addedLocations": 7,
+    "totalLocations": 763,
     "activeLocationsAdded": 0,
-    "inactiveLocationsAdded": 9,
+    "inactiveLocationsAdded": 7,
     "countsByState": {
       "WA": 274,
-      "OR": 482
+      "OR": 489
     },
-    "screenedCount": 33
+    "screenedCount": 42
   },
   "previousExpansionRemainingDeferredReconciliation20261229": {
     "checkedAt": "2026-12-29",
@@ -26217,5 +26421,21 @@
       "OR": 482
     },
     "screenedCount": 29
+  },
+  "previousExpansionSwWaGorgeUnresolvedGaps20261230": {
+    "checkedAt": "2026-12-30",
+    "baselineCommit": "a770dbf",
+    "report": "docs/research/2026-12-30-sw-wa-gorge-unresolved-gaps-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-30-sw-wa-gorge-unresolved-gaps.json",
+    "baselineLocations": 747,
+    "addedLocations": 9,
+    "totalLocations": 756,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 9,
+    "countsByState": {
+      "WA": 274,
+      "OR": 482
+    },
+    "screenedCount": 33
   }
 }
