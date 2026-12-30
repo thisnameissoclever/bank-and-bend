@@ -297673,7 +297673,7 @@
       "Stable standing footing and brush clearance along the gravel cove at ordinary river stages."
     ],
     "researchLog": [
-      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 42.8 minutes (31.0 miles) non-live OSRM road time from Vancouver city center, 1.07 miles west of columbia-sams-walker-day-use-bank.",
+      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 42.8 minutes (31.0 miles) non-live OSRM road time from Vancouver city center, 1.15 miles west of columbia-sams-walker-day-use-bank.",
       "Direct HTTP and headless Playwright checks of https://www.fs.usda.gov/r06/giffordpinchot/recreation/st-cloud-day-use-area and the CRGNSA URL returned an Azure Front Door block message; verified U.S. Forest Service ownership, $5/day or Northwest Forest Pass fee, restrooms, and undeveloped beach access via Lower Columbia Estuary Partnership and Skamania County skaParcels (01060600020000).",
       "Inspected July 18, 2025 wide and close Esri World Imagery confirming the paved lot at 45.60043, -122.11172 and undeveloped gravel cove below the orchard at 45.59904, -122.11082."
     ],
@@ -297702,7 +297702,7 @@
       "reason": "Paved federal day-use parking at St. Cloud is verified, while current Forest Service site notices and a stable shore-casting position along the undeveloped shoreline after the orchard walk need confirmation.",
       "checkedAt": "2026-12-30",
       "nextReviewAt": "2027-02-15",
-      "internalNote": "Inactive due to unresolved accessAudit: federal ownership (parcel 01060600020000) and paved parking at 45.60043, -122.11172 are verified, while direct fs.usda.gov pages returned an Azure Front Door block ('The request is blocked.') on December 30, 2026 and Estuary Partnership warns of a long walk to an undeveloped shoreline. Start future recheck with https://www.fs.usda.gov/r06/columbiarivergorge/recreation/st-cloud-day-use-area (or legacy recid=29980), https://www.estuarypartnership.org/locations/launch-point/st-cloud-day-use-site, and on-site shoreline checks.",
+      "internalNote": "Inactive due to unresolved accessAudit: federal ownership (parcel 01060600020000) and paved parking at 45.60043, -122.11172 are verified, while direct fs.usda.gov pages returned an Azure Front Door block ('The request is blocked.') on December 30, 2026, and Estuary Partnership warns of a long walk to an undeveloped shoreline. Start future recheck with https://www.fs.usda.gov/r06/columbiarivergorge/recreation/st-cloud-day-use-area (or legacy recid=29980), https://www.estuarypartnership.org/locations/launch-point/st-cloud-day-use-site, and on-site shoreline checks.",
       "sourceUrls": [
         "https://www.estuarypartnership.org/locations/launch-point/st-cloud-day-use-site",
         "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2"
@@ -297792,12 +297792,12 @@
       "waterManageability": "Fast whitewater immediately above Husum Falls requires caution; local shore eddy depth was not measured on site.",
       "scenery": "Steep wooded White Salmon canyon walls and basalt rapids above Husum Falls.",
       "seasonalProspects": "Closed to fishing through May 28, 2027 under White Salmon River reach rules; seasonal hatchery salmon, steelhead, and trout open Saturday before Memorial Day through October 31.",
-      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 30006), Washington Statewide Parcels (04113033000300), Washington Administrative Code 220-312-030(87)(b) and 220-310-080(2), and May 5, 2025 Esri World Imagery."
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recreation area 30006), Washington Statewide Parcels (04113033000300), Washington Administrative Code 220-312-030(87)(b) and 220-310-080(2), and May 5, 2025 Esri World Imagery."
     },
     "sources": [
       {
         "id": "usfs-edw-husum-20261230",
-        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 30006, Husum Boating Site)",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recreation area 30006, Husum Boating Site)",
         "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "checkedAt": "2026-12-30",
         "kind": "agency inventory",
@@ -297900,7 +297900,7 @@
       "Current U.S. Forest Service site rules and parking-space markings."
     ],
     "researchLog": [
-      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 99.0 minutes (76.4 miles) non-live OSRM road time from Vancouver city center, 2.02 miles upstream of white-salmon-northwestern-bank.",
+      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 99.0 minutes (76.4 miles) non-live OSRM road time from Vancouver city center, 2.03 miles upstream of white-salmon-northwestern-bank.",
       "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed site status (open, No Fee) via U.S. Forest Service EDW_RecreationOpportunities_01 GIS (recareaid 30006) and WA Statewide Parcels (04113033000300, land-use code 67).",
       "Inspected May 5, 2025 Esri World Imagery placing the gravel pullout parking pin at 45.79994, -121.48609."
     ],
@@ -297971,6 +297971,24 @@
         ]
       }
     ],
+    "recurringClosures": [
+      {
+        "startMonthDay": "11-01",
+        "throughAnchor": {
+          "month": 5,
+          "weekday": 1,
+          "occurrence": "last",
+          "offsetDays": -3
+        },
+        "reason": "The White Salmon River above the former powerhouse county road bridge closes annually from November 1 through the Friday before Memorial Day under Washington Administrative Code 220-310-080(2) and 220-312-030(87)(b).",
+        "checkedAt": "2026-12-30",
+        "internalNote": "Annual closed harvest season under WAC 220-310-080(2) and WAC 220-312-030(87)(b) (no accepted species can legally be kept from November 1 through the Friday before Memorial Day). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030 and WDFW emergency rules before Memorial Day weekend each year.",
+        "sourceIds": [
+          "wac-220-312-030-husum-20261230",
+          "wac-220-310-080-husum-20261230"
+        ]
+      }
+    ],
     "seasonality": {
       "monthlyScores": [
         null,
@@ -298030,12 +298048,12 @@
       "waterManageability": "Fast whitewater below BZ Falls leaves narrow eddy pockets; shore water depth and current were not measured on site.",
       "scenery": "Deep forested basalt canyon along the White Salmon Wild and Scenic River.",
       "seasonalProspects": "Closed to fishing through May 28, 2027 under White Salmon River reach rules; seasonal hatchery salmon, steelhead, and trout open Saturday before Memorial Day through October 31.",
-      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 44582), Washington Statewide Parcels (04101111000900), Washington Administrative Code 220-312-030(87)(b) and 220-310-080(2), and July 25, 2025 Esri World Imagery."
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recreation area 44582), Washington Statewide Parcels (04101111000900), Washington Administrative Code 220-312-030(87)(b) and 220-310-080(2), and July 25, 2025 Esri World Imagery."
     },
     "sources": [
       {
         "id": "usfs-edw-bz-20261230",
-        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 44582, White Salmon Wild & Scenic River)",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recreation area 44582, White Salmon Wild & Scenic River)",
         "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "checkedAt": "2026-12-30",
         "kind": "agency inventory",
@@ -298051,11 +298069,19 @@
       },
       {
         "id": "wta-bz-20261230",
-        "title": "Washington Trails Association, BZ Launch / Falls area notes",
-        "url": "https://www.wta.org/",
+        "title": "Washington Trails Association, BZ Trail",
+        "url": "https://www.wta.org/go-hiking/hikes/bz-trail",
         "checkedAt": "2026-12-30",
         "kind": "trail description",
-        "supports": "Corroborates public no-fee parking off State Route 141 near milepost 12.5 and the canyon descent trail to the White Salmon River."
+        "supports": "Confirms no parking pass or entry fee, parking off State Route 141 near milepost 12.5, year-round vault toilet access, and seasonal May through September flush restrooms."
+      },
+      {
+        "id": "aw-bz-20261230",
+        "title": "American Whitewater, White Salmon 4 (BZ Corner to Northwestern Park)",
+        "url": "https://www.americanwhitewater.org/content/River/view/river-detail/3064/main",
+        "checkedAt": "2026-12-30",
+        "kind": "river access guide",
+        "supports": "Confirms the Forest Service BZ Launch site on the 11-acre public parcel, a 0.1-mile canyon trail with parallel boat-slide rails, and metal river stairs extended in summer and raised during high water."
       },
       {
         "id": "wac-220-312-030-bz-20261230",
@@ -298146,8 +298172,8 @@
       "Seasonal status of the retractable river stairs during off-season visits."
     ],
     "researchLog": [
-      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 105.2 minutes (80.3 miles) non-live OSRM road time from Vancouver city center, 5.13 miles upstream of white-salmon-northwestern-bank.",
-      "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed site status (open, No Forest Service fees) via U.S. Forest Service EDW_RecreationOpportunities_01 GIS (recareaid 44582) and WA Statewide Parcels (04101111000900, land-use code 67).",
+      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 105.2 minutes (80.3 miles) non-live OSRM road time from Vancouver city center, 5.02 miles upstream of white-salmon-northwestern-bank.",
+      "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed site status (open, No Forest Service fees) via U.S. Forest Service EDW_RecreationOpportunities_01 GIS (recareaid 44582) and WA Statewide Parcels (04101111000900, land-use code 67). Verified exact trail and river-access details on https://www.wta.org/go-hiking/hikes/bz-trail and https://www.americanwhitewater.org/content/River/view/river-detail/3064/main.",
       "Inspected July 25, 2025 wide and close Esri World Imagery placing the paved parking loop pin at 45.85191, -121.51011."
     ],
     "checkedAt": "2026-12-30",
@@ -298162,7 +298188,8 @@
         "usfs-edw-bz-20261230",
         "wa-parcel-bz-20261230",
         "wta-bz-20261230",
-        "esri-bz-lot-20261230"
+        "esri-bz-lot-20261230",
+        "aw-bz-20261230"
       ],
       "findings": [
         "U.S. Forest Service GIS lists BZ Launch Site as open with no Forest Service fee.",
@@ -298212,6 +298239,24 @@
         "checkedAt": "2026-12-30",
         "reason": "The White Salmon River above the former powerhouse county road bridge is closed to fishing from November 1 through the Friday before Memorial Day under Washington Administrative Code 220-310-080(2) and 220-312-030(87)(b).",
         "internalNote": "Closed harvest season under WAC 220-310-080(2) and WAC 220-312-030(87)(b) (no accepted species can legally be kept Nov 1 through May 28, 2027). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030 and WDFW emergency rules before May 29, 2027.",
+        "sourceIds": [
+          "wac-220-312-030-bz-20261230",
+          "wac-220-310-080-bz-20261230"
+        ]
+      }
+    ],
+    "recurringClosures": [
+      {
+        "startMonthDay": "11-01",
+        "throughAnchor": {
+          "month": 5,
+          "weekday": 1,
+          "occurrence": "last",
+          "offsetDays": -3
+        },
+        "reason": "The White Salmon River above the former powerhouse county road bridge closes annually from November 1 through the Friday before Memorial Day under Washington Administrative Code 220-310-080(2) and 220-312-030(87)(b).",
+        "checkedAt": "2026-12-30",
+        "internalNote": "Annual closed harvest season under WAC 220-310-080(2) and WAC 220-312-030(87)(b) (no accepted species can legally be kept from November 1 through the Friday before Memorial Day). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030 and WDFW emergency rules before Memorial Day weekend each year.",
         "sourceIds": [
           "wac-220-312-030-bz-20261230",
           "wac-220-310-080-bz-20261230"
@@ -298275,13 +298320,13 @@
       "accessEase": "Forest Service Road 6040 campground clearing is verified in July 25, 2025 imagery, while the campground is closed for winter and rough unpaved forest roads likely hold deep snow estimated from nearby SNOTEL stations.",
       "waterManageability": "Shallow high-elevation lakes suit light spin gear, fly gear, and float tubes during ice-free months; summer depth and weed growth were not measured on site.",
       "scenery": "Quiet Cascade meadow and conifer shoreline surrounding clear shallow alpine lakes.",
-      "seasonalProspects": "Goldendale Hatchery stocked 8,002 trout fry across Forlorn Lakes 1, 2, 3, and 5 on June 24, 2026; winter road closures and estimated deep snowpack currently block practical access.",
-      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 31762), Skamania County skaParcels (10100000000000), WDFW Fish Plants data (68 records since 2020), NRCS SNOTEL measurements at Surprise Lakes and Lone Pine, and July 25, 2025 Esri World Imagery."
+      "seasonalProspects": "Goldendale Hatchery stocked 8,002 trout fry across Forlorn Lakes 1, 2, 3, and 5 on June 24, 2026; winter campground closure and estimated deep snowpack likely block practical access.",
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recreation area 31762), Skamania County skaParcels (10100000000000), WDFW Fish Plants data (68 records since 2020), NRCS SNOTEL measurements at Surprise Lakes and Lone Pine, and July 25, 2025 Esri World Imagery."
     },
     "sources": [
       {
         "id": "usfs-edw-forlorn-20261230",
-        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 31762, Campground: Forlorn Lakes)",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recreation area 31762, Campground: Forlorn Lakes)",
         "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "checkedAt": "2026-12-30",
         "kind": "agency inventory",
@@ -298310,7 +298355,7 @@
         "publishedAt": "2026-12-29",
         "checkedAt": "2026-12-30",
         "kind": "snowpack measurement",
-        "supports": "Measured 73 inches snow depth on December 28 (18.0 inches SWE December 29) at Surprise Lakes (4,280 ft) and 62 inches snow depth on December 29 (15.2 inches SWE) at Lone Pine (3,940 ft)."
+        "supports": "Measured 73 inches snow depth on December 28 (18.0 inches snow water equivalent December 29) at Surprise Lakes (4,280 ft) and 62 inches snow depth on December 29 (15.2 inches snow water equivalent) at Lone Pine (3,940 ft)."
       },
       {
         "id": "wac-220-310-080-forlorn-20261230",
@@ -298380,7 +298425,7 @@
     "crowdNotes": "Light to moderate rustic camping use during short ice-free summer weeks.",
     "currentStatus": {
       "label": "Inactive (winter closure and deep snow)",
-      "summary": "Forest Service lists the campground closed for winter; nearby SNOTEL stations measure 62 to 73 inches of snow depth, indicating deep estimated snowpack blocking Forest Service Road 6040.",
+      "summary": "Forest Service lists the campground closed for winter; nearby SNOTEL stations measure 62 to 73 inches of snow depth, indicating deep estimated snowpack likely blocking Forest Service Road 6040.",
       "checkedAt": "2026-12-30"
     },
     "history": {
@@ -298392,9 +298437,9 @@
       "Firm bank-casting footing around the campground bay versus muddy meadow margins."
     ],
     "researchLog": [
-      "December 30, 2026: Re-screened legacy outside-range audit row 230 at 138.5 minutes (77.0 miles) non-live OSRM road time from Vancouver city center, 1.33 miles north of goose-lake-skamania-day-use-bank, bringing it inside the 150-minute screening limit.",
+      "December 30, 2026: Re-screened legacy outside-range audit row 230 at 138.5 minutes (77.0 miles) non-live OSRM road time from Vancouver city center, 1.42 miles north of goose-lake-skamania-day-use-bank, bringing it inside the 150-minute screening limit.",
       "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed closed winter status, fees, and 18-foot vehicle limit via USFS EDW_RecreationOpportunities_01 GIS (recareaid 31762).",
-      "Distinguished NRCS SNOTEL station measurements (Surprise Lakes 804:WA:SNTL at 4,280 ft: 73 in Dec 28 / 18.0 in SWE Dec 29; Lone Pine 591:WA:SNTL at 3,940 ft: 62 in Dec 29) from estimated site snowpack at ~3,720 ft under ADR 0027.",
+      "Distinguished NRCS SNOTEL station measurements (Surprise Lakes 804:WA:SNTL at 4,280 ft: 73 in Dec 28 / 18.0 in snow water equivalent Dec 29; Lone Pine 591:WA:SNTL at 3,940 ft: 62 in Dec 29) from estimated site snowpack at ~3,720 ft under ADR 0027.",
       "Pulled 68 WDFW Fish Plants rows (2020-2026), recording all 10 confirmed June 24, 2026 Goldendale Hatchery fry deliveries totaling 8,002 fry."
     ],
     "checkedAt": "2026-12-30",
@@ -298422,7 +298467,7 @@
       "reason": "The Forest Service lists Forlorn Lakes Campground as closed for winter. No on-site snow depth is measured at the lake (~3,720 ft); nearby SNOTEL stations measure 73 inches at Surprise Lakes (4,280 ft, December 28) and 62 inches at Lone Pine (3,940 ft, December 29), so deep snowpack likely makes Forest Service Road 6040 impassable to ordinary vehicles. Bank footing needs confirmation after snowmelt.",
       "checkedAt": "2026-12-30",
       "nextReviewAt": "2027-06-15",
-      "internalNote": "Inactive under ADR 0027 (estimated deep snow from nearby SNOTEL measurements: Surprise Lakes 804:WA:SNTL 4,280 ft measured 73 in Dec 28 / 18.0 in SWE Dec 29; Lone Pine 591:WA:SNTL 3,940 ft measured 62 in Dec 29) plus USFS GIS openstatus='closed' (recareaid 31762) and unresolved bank footing. No direct snow gauge exists at Forlorn Lakes (~3,720 ft). Note fs.usda.gov returned an Azure Front Door block on Dec 30, 2026. Start future recheck in June with https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31762, https://www.recreation.gov/, and NRCS SNOTEL 804:WA:SNTL / 591:WA:SNTL.",
+      "internalNote": "Inactive under ADR 0027 (estimated deep snow from nearby SNOTEL measurements: Surprise Lakes 804:WA:SNTL 4,280 ft measured 73 in Dec 28 / 18.0 in snow water equivalent Dec 29; Lone Pine 591:WA:SNTL 3,940 ft measured 62 in Dec 29) plus USFS GIS openstatus='closed' (recareaid 31762) and unresolved bank footing. No direct snow gauge exists at Forlorn Lakes (~3,720 ft). Note fs.usda.gov returned an Azure Front Door block on Dec 30, 2026. Start future recheck in June with https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31762, https://www.recreation.gov/, and NRCS SNOTEL 804:WA:SNTL / 591:WA:SNTL.",
       "sourceUrls": [
         "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL,1043:WA:SNTL&elements=SNWD,WTEQ&beginDate=2026-12-25&endDate=2026-12-30"
@@ -298455,7 +298500,7 @@
     "stocking": {
       "waterbody": "Forlorn Lakes (Skamania)",
       "status": "confirmed-record",
-      "summary": "WDFW recorded 10 confirmed fry deliveries from Goldendale Hatchery on June 24, 2026 totaling 8,002 fry across Forlorn Lakes 1, 2, 3, and 5 (rainbow, tiger, brown, and eastern brook trout).",
+      "summary": "WDFW recorded 10 confirmed fry deliveries from Goldendale Hatchery on June 24, 2026, totaling 8,002 fry across Forlorn Lakes 1, 2, 3, and 5 (rainbow, tiger, brown, and eastern brook trout).",
       "limitation": "These counts are lake-wide fry releases (76 to 106 fish per pound) that require grow-out time before reaching catchable size; current survival and catch rates from the campground shore are unknown.",
       "checkedAt": "2026-12-30",
       "nextReviewAt": "2027-06-15",
@@ -298464,6 +298509,7 @@
       ],
       "events": [
         {
+          "deliveryId": "2026-06-24-l1287-tiger-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298478,6 +298524,7 @@
           "notes": "Released at FORLORN LKS (5) (SKAM) (L1287) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-06-24-l1287-eastern-brook-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298492,6 +298539,7 @@
           "notes": "Released at FORLORN LKS (5) (SKAM) (L1287) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-06-24-l1287-brown-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298506,6 +298554,7 @@
           "notes": "Released at FORLORN LKS (5) (SKAM) (L1287) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-06-24-l1285-tiger-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298520,6 +298569,7 @@
           "notes": "Released at FORLORN LKS (3) (SKAM) (L1285) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-06-24-l1285-eastern-brook-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298534,6 +298584,7 @@
           "notes": "Released at FORLORN LKS (3) (SKAM) (L1285) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-06-24-l1285-brown-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298548,6 +298599,7 @@
           "notes": "Released at FORLORN LKS (3) (SKAM) (L1285) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-06-24-l1284-tiger-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298562,6 +298614,7 @@
           "notes": "Released at FORLORN LKS (2) (SKAM) (L1284) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-06-24-l1284-rainbow-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298576,6 +298629,7 @@
           "notes": "Released at FORLORN LKS (2) (SKAM) (L1284) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-06-24-l1283-tiger-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298590,6 +298644,7 @@
           "notes": "Released at FORLORN LKS (1) (SKAM) (L1283) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-06-24-l1283-rainbow-trout",
           "date": "2026-06-24",
           "through": "2026-06-24",
           "status": "confirmed",
@@ -298620,7 +298675,7 @@
         null,
         null
       ],
-      "rationale": "High-elevation lakes stocked with fry each summer; winter snowpack blocks vehicle access until mid-summer.",
+      "rationale": "High-elevation lakes stocked with fry each summer; winter snowpack typically blocks vehicle access until mid-summer.",
       "sourceIds": [
         "wdfw-plants-forlorn-20261230",
         "wac-220-310-080-forlorn-20261230"
@@ -298659,16 +298714,16 @@
       "seclusion": "Remote forest basin near the Pacific Crest Trail with low visitor traffic and full tree screening along Forest Service Road 8851.",
       "bankQuantity": "Dense conifers and brush line nearly the entire lake outside the small east boating spur.",
       "bankQuality": "Shoreline brush, soft lakebed margins, and casting clearance at the car-top launch spur need field confirmation.",
-      "accessEase": "The small dirt spur off Forest Service Road 8851 is verified in October 2, 2024 imagery, while the site is closed for winter and nearby SNOTEL snow depth indicates deep estimated snowpack blocking access.",
+      "accessEase": "The small dirt spur off Forest Service Road 8851 is verified in October 2, 2024 imagery, while the site is closed for winter and nearby SNOTEL snow depth indicates deep estimated snowpack likely blocking access.",
       "waterManageability": "Electric-motors-only mountain lake suitable for quiet shoreline casting and small craft during ice-free months; depth and brush edges were not measured on site.",
       "scenery": "Forested Cascade subalpine lake tucked beneath high ridges near Indian Heaven.",
-      "seasonalProspects": "Goldendale Hatchery stocked 4,870 trout fry on July 22, 2026 (1,294 tiger trout and 3,576 eastern brook trout); winter closure and estimated deep snowpack currently block practical access.",
-      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 31844), Skamania County skaParcels (10100000000000), WDFW Fish Plants data (16 records since 2020), NRCS SNOTEL Surprise Lakes (804:WA:SNTL), and October 2, 2024 Esri World Imagery."
+      "seasonalProspects": "Goldendale Hatchery stocked 4,870 trout fry on July 22, 2026 (1,294 tiger trout and 3,576 eastern brook trout); winter site closure and estimated deep snowpack likely block practical access.",
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recreation area 31844), Skamania County skaParcels (10100000000000), WDFW Fish Plants data (16 records since 2020), NRCS SNOTEL Surprise Lakes (804:WA:SNTL), and October 2, 2024 Esri World Imagery."
     },
     "sources": [
       {
         "id": "usfs-edw-mosquito-20261230",
-        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 31844, Boating Site: Mosquito Lakes)",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recreation area 31844, Boating Site: Mosquito Lakes)",
         "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "checkedAt": "2026-12-30",
         "kind": "agency inventory",
@@ -298697,7 +298752,7 @@
         "publishedAt": "2026-12-29",
         "checkedAt": "2026-12-30",
         "kind": "snowpack measurement",
-        "supports": "Measured 73 inches snow depth on December 28 and 18.0 inches SWE on December 29 at Surprise Lakes (4,280 ft), about 2.2 miles south of Big Mosquito Lake."
+        "supports": "Measured 73 inches snow depth on December 28 and 18.0 inches snow water equivalent on December 29 at Surprise Lakes (4,280 ft), about 2.2 miles south of Big Mosquito Lake."
       },
       {
         "id": "wac-220-310-080-mosquito-20261230",
@@ -298767,7 +298822,7 @@
     "crowdNotes": "Very light subalpine use; bring insect repellent during peak summer weeks.",
     "currentStatus": {
       "label": "Inactive (winter closure and deep snow)",
-      "summary": "Forest Service lists the boating site closed for winter; nearby Surprise Lakes SNOTEL measures 73 inches of snow depth, indicating deep estimated snowpack blocking Forest Service Road 8851.",
+      "summary": "Forest Service lists the boating site closed for winter; nearby Surprise Lakes SNOTEL measures 73 inches of snow depth, indicating deep estimated snowpack likely blocking Forest Service Road 8851.",
       "checkedAt": "2026-12-30"
     },
     "history": {
@@ -298781,7 +298836,7 @@
     "researchLog": [
       "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 148.7 minutes (84.8 miles) non-live OSRM road time from Vancouver city center, just inside the 150-minute screening limit.",
       "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed closed status, no fee, and electric-motors-only restriction via USFS EDW_RecreationOpportunities_01 GIS (recareaid 31844).",
-      "Distinguished Surprise Lakes SNOTEL (804:WA:SNTL, 4,280 ft, ~2.2 miles south: 73 in Dec 28 / 18.0 in SWE Dec 29) measurement from estimated site snowpack at ~3,896 ft under ADR 0027.",
+      "Distinguished Surprise Lakes SNOTEL (804:WA:SNTL, 4,280 ft, ~2.2 miles south: 73 in Dec 28 / 18.0 in snow water equivalent Dec 29) measurement from estimated site snowpack at ~3,896 ft under ADR 0027.",
       "Pulled 16 WDFW Fish Plants rows (2020-2026), recording both confirmed July 22, 2026 Goldendale Hatchery fry deliveries totaling 4,870 fry."
     ],
     "checkedAt": "2026-12-30",
@@ -298806,10 +298861,10 @@
     },
     "availability": {
       "active": false,
-      "reason": "The Forest Service lists Mosquito Lakes Boating Site as closed for winter. No on-site snow gauge exists at the lake (~3,896 ft); Surprise Lakes SNOTEL (4,280 ft, about 2.2 miles south) measures 73 inches of snow depth on December 28 (18.0 inches SWE December 29), so deep snowpack likely blocks Forest Service Road 8851. Shoreline footing needs confirmation after snowmelt.",
+      "reason": "The Forest Service lists Mosquito Lakes Boating Site as closed for winter. No on-site snow gauge exists at the lake (~3,896 ft); Surprise Lakes SNOTEL (4,280 ft, about 2.2 miles south) measures 73 inches of snow depth on December 28 (18.0 inches snow water equivalent December 29), so deep snowpack likely blocks Forest Service Road 8851. Shoreline footing needs confirmation after snowmelt.",
       "checkedAt": "2026-12-30",
       "nextReviewAt": "2027-07-01",
-      "internalNote": "Inactive under ADR 0027 (estimated deep snow from Surprise Lakes 804:WA:SNTL 4,280 ft ~2.2 miles south: 73 in Dec 28 / 18.0 in SWE Dec 29) plus USFS GIS openstatus='closed' (recareaid 31844) and unresolved bank footing. No direct snow gauge sits at Big Mosquito Lake (~3,896 ft). Note fs.usda.gov returned an Azure Front Door block on Dec 30, 2026. Start future recheck in late June with https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31844 and NRCS SNOTEL 804:WA:SNTL.",
+      "internalNote": "Inactive under ADR 0027 (estimated deep snow from Surprise Lakes 804:WA:SNTL 4,280 ft ~2.2 miles south: 73 in Dec 28 / 18.0 in snow water equivalent Dec 29) plus USFS GIS openstatus='closed' (recareaid 31844) and unresolved bank footing. No direct snow gauge sits at Big Mosquito Lake (~3,896 ft). Note fs.usda.gov returned an Azure Front Door block on Dec 30, 2026. Start future recheck in late June with https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31844 and NRCS SNOTEL 804:WA:SNTL.",
       "sourceUrls": [
         "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL,1043:WA:SNTL&elements=SNWD,WTEQ&beginDate=2026-12-25&endDate=2026-12-30"
@@ -298842,7 +298897,7 @@
     "stocking": {
       "waterbody": "Big Mosquito Lake (Skamania)",
       "status": "confirmed-record",
-      "summary": "WDFW recorded 2 confirmed Goldendale Hatchery fry deliveries on July 22, 2026 totaling 4,870 fry (1,294 tiger trout and 3,576 eastern brook trout).",
+      "summary": "WDFW recorded 2 confirmed Goldendale Hatchery fry deliveries on July 22, 2026, totaling 4,870 fry (1,294 tiger trout and 3,576 eastern brook trout).",
       "limitation": "These counts are lake-wide fry releases (57.96 to 69.19 fish per pound) that require grow-out time before reaching catchable size; current survival and shore catch rates are unknown.",
       "checkedAt": "2026-12-30",
       "nextReviewAt": "2027-06-15",
@@ -298851,6 +298906,7 @@
       ],
       "events": [
         {
+          "deliveryId": "2026-07-22-l3333-tiger-trout",
           "date": "2026-07-22",
           "through": "2026-07-22",
           "status": "confirmed",
@@ -298865,6 +298921,7 @@
           "notes": "Released at BIG MOSQUITO LK (SKAM) (L3333) from Goldendale Hatchery."
         },
         {
+          "deliveryId": "2026-07-22-l3333-eastern-brook-trout",
           "date": "2026-07-22",
           "through": "2026-07-22",
           "status": "confirmed",
@@ -298909,7 +298966,7 @@
     "generalAreaName": "Trout Lake Creek Campground",
     "state": "WA",
     "region": "Trout Lake · Skamania County",
-    "waterType": "creek",
+    "waterType": "river",
     "waterSpeed": [],
     "waterSpeedBasis": "unknown",
     "waterSpeedCheckedAt": "2026-12-30",
@@ -298938,12 +298995,12 @@
       "waterManageability": "Small mountain creek depths and flows were not measured on site.",
       "scenery": "Old-growth and second-growth conifer forest framing a clear Cascade tributary.",
       "seasonalProspects": "Closed to fishing through May 28, 2027 under default stream rules; opens Saturday before Memorial Day through October 31 for resident trout.",
-      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 31960), Recreation.gov facility 10352186, Skamania County skaParcels (10100000000000), WAC 220-310-080(2), and August 31, 2020 Esri World Imagery."
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recreation area 31960), Recreation.gov facility 10352186, Skamania County skaParcels (10100000000000), WAC 220-310-080(2), and August 31, 2020 Esri World Imagery."
     },
     "sources": [
       {
         "id": "usfs-edw-tlc-20261230",
-        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 31960, Campground: Trout Lake Creek)",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recreation area 31960, Campground: Trout Lake Creek)",
         "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "checkedAt": "2026-12-30",
         "kind": "agency inventory",
@@ -299032,7 +299089,7 @@
     "crowdNotes": "Rustic, lightly visited creekside forest campground with rough access roads.",
     "currentStatus": {
       "label": "Inactive (closed season; canopy hides pins)",
-      "summary": "Closed to fishing through May 28, 2027 and listed closed by the Forest Service; closed conifer canopy in August 31, 2020 imagery hides parking pads and bank edges.",
+      "summary": "Closed to fishing through May 28, 2027, and listed closed by the Forest Service; closed conifer canopy in August 31, 2020 imagery hides parking pads and bank edges.",
       "checkedAt": "2026-12-30"
     },
     "history": {
@@ -299116,6 +299173,24 @@
         ]
       }
     ],
+    "recurringClosures": [
+      {
+        "startMonthDay": "11-01",
+        "throughAnchor": {
+          "month": 5,
+          "weekday": 1,
+          "occurrence": "last",
+          "offsetDays": -3
+        },
+        "reason": "Trout Lake Creek carries no year-round exception and closes annually from November 1 through the Friday before Memorial Day under Washington Administrative Code 220-310-080(2).",
+        "checkedAt": "2026-12-30",
+        "internalNote": "Annual closed harvest season under WAC 220-310-080(2) (no accepted species can legally be kept from November 1 through the Friday before Memorial Day). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080 and WAC 220-312-030 before Memorial Day weekend each year.",
+        "sourceIds": [
+          "wac-220-310-080-tlc-20261230",
+          "wac-220-312-010-tlc-20261230"
+        ]
+      }
+    ],
     "seasonality": {
       "monthlyScores": [
         null,
@@ -299174,16 +299249,16 @@
       "waterManageability": "Lower Cowlitz River flows fluctuate with upstream dam releases; shoreline depth and current were not measured on site.",
       "scenery": "Wooded riverbend immediately downstream of the Interstate 5 crossing.",
       "seasonalProspects": "Year-round Cowlitz River salmon, steelhead, and trout rules apply, while public parking and bank entry at this undeveloped parcel need confirmation.",
-      "evidence": "Supported by WDFW LocatorsWM layer 10 (ObjectID 636, FacilityID 30936), Lewis County BaseLayers parcel 012479002000 (State of Washington, 2.28 acres), Discover Lewis County Cowlitz River guide, WAC 220-312-030(18), and April 18, 2025 Esri World Imagery."
+      "evidence": "Supported by WDFW LocatorsWM layer 10 (access record 636, facility 30936), Lewis County BaseLayers parcel 012479002000 (State of Washington, 2.28 acres), Discover Lewis County Cowlitz River guide, WAC 220-312-030(18), and April 18, 2025 Esri World Imagery."
     },
     "sources": [
       {
         "id": "wdfw-loc-winters-20261230",
-        "title": "WDFW LocatorsWM Layer 10, ObjectID 636 (Winters, FacilityID 30936)",
+        "title": "WDFW LocatorsWM Layer 10, Winters access record 636 (facility 30936)",
         "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
         "checkedAt": "2026-12-30",
         "kind": "agency inventory",
-        "supports": "Maps Winters at 46.413898, -122.889178 as year-round, WebReady=0, with no launch, restrooms, or published directions (separate from I-5 Bridge ObjectID 269 on the west side)."
+        "supports": "Maps Winters at 46.413898, -122.889178 as year-round, unpublished on WDFW's public water-access directory, with no launch, restrooms, or published directions (separate from the west-side Interstate 5 boat launch)."
       },
       {
         "id": "lewis-parcel-winters-20261230",
@@ -299255,12 +299330,12 @@
     "fishing": null,
     "pinGaps": {
       "parking": "April 18, 2025 imagery shows trees and Mandy Road frontage east of Interstate 5 with no striped public lot; legal parking boundaries separate from adjoining private properties need confirmation.",
-      "fishing": "Tree canopy covers the bank edge at WDFW ObjectID 636; a clear public trail and standing position inside State of Washington parcel 012479002000 need on-site confirmation."
+      "fishing": "Tree canopy covers the bank edge at WDFW Winters access record 636; a clear public trail and standing position inside State of Washington parcel 012479002000 need on-site confirmation."
     },
     "visualVerification": {
       "status": "partial",
-      "method": "Centered Esri World Imagery export captured April 18, 2025 plotting ObjectID 636 and cowlitz-i5-mandy-bank.",
-      "notes": "April 18, 2025 imagery places WDFW ObjectID 636 (Winters) inside wooded state land east of the Interstate 5 bridge, roughly 145 meters across the bridge corridor from the cleared gravel west-side Mandy Road launch.",
+      "method": "Centered Esri World Imagery export captured April 18, 2025, plotting the Winters state parcel and the west-side Interstate 5 boat launch.",
+      "notes": "April 18, 2025 imagery places WDFW Winters access record 636 inside wooded state land east of the Interstate 5 bridge, roughly 145 meters across the bridge corridor from the cleared gravel west-side Mandy Road launch.",
       "sourceIds": [
         "esri-winters-636-20261230"
       ]
@@ -299295,7 +299370,7 @@
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-30",
-      "summary": "State of Washington owns the 2.28-acre parcel east of Interstate 5 listed internally as WDFW Winters (ObjectID 636), while legal parking, parcel boundary signage, and bank footing need confirmation.",
+      "summary": "State of Washington owns the 2.28-acre parcel east of Interstate 5 listed internally as WDFW Winters (access record 636), while legal parking, parcel boundary signage, and bank footing need confirmation.",
       "parkingVerified": false,
       "fishingVerified": false,
       "routeVerified": false,
@@ -299306,7 +299381,7 @@
         "esri-winters-636-20261230"
       ],
       "findings": [
-        "WDFW LocatorsWM/10 ObjectID 636 maps Winters as year-round and unpublished on the public web directory, with no launch or restrooms.",
+        "WDFW LocatorsWM/10 record 636 maps Winters as year-round and unpublished on the public web directory, with no launch or restrooms.",
         "Lewis County BaseLayers confirms State of Washington owns parcel 012479002000 (0 Mandy Road, 2.28 acres).",
         "No developed parking lot or cleared bank path appears in April 18, 2025 imagery."
       ]
@@ -299335,6 +299410,7 @@
       "physicalSpaceReason": "Dense riparian canopy prevents verifying usable bank length and spacing inside parcel 012479002000."
     },
     "waterQuality": {
+      "category": "combined",
       "status": "none-found",
       "summary": "No fish-consumption advisory names this water, and no algae advisory is posted for it.",
       "limitation": "Statewide limits on bass and northern pikeminnow still apply. No recent water or fish test from this bank was found.",
@@ -299448,7 +299524,7 @@
         "publishedAt": "2026-12-18",
         "checkedAt": "2026-12-30",
         "kind": "emergency rule",
-        "supports": "Closes white sturgeon retention from Bonneville Dam to The Dalles Dam and adjacent Washington tributaries starting January 1, 2027 until further notice."
+        "supports": "Closes white sturgeon retention from Bonneville Dam to The Dalles Dam and adjacent Washington tributaries starting January 1, 2027, until further notice."
       },
       {
         "id": "wa-doh-lyle-20261230",
@@ -299505,7 +299581,7 @@
       "description": "Short distance from the paved lot edge to the sloped east bank; dry-foot casting ledges and public-boundary markers need field confirmation."
     },
     "accessNotes": "Located on the north side of Washington State Route 14 immediately east of the Klickitat River bridge in Lyle. Discover Pass required. Do not enter Lyle Point tribal land south of the railroad or cross onto private parcels.",
-    "retentionNotes": "From the mouth (Burlington Northern Railroad Bridge) to Fisher Hill Bridge under WAC 220-312-030(41)(a): April 1 through Friday before Memorial Day, open Mondays, Wednesdays, and Saturdays only for salmon and steelhead (daily limit 2, release wild Chinook; anti-snagging and night closure). Saturday before Memorial Day through January 31: game fish open (trout daily limit 2, min 14 in); salmon open (daily limit 6, up to 2 adults; release wild Chinook through July 31); hatchery steelhead open through June 30 and November 1 through January 31 (daily limit 3, min 20 in; closed July 1 through October 31). February 1 through March 31 is closed to game fish, salmon, and steelhead. Note WAC 220-312-030(41)(b) closes Fisher Hill Bridge to 400 feet above #5 fishway (Lyle Falls fishway). Sturgeon retention closes January 1, 2027 in Bonneville Pool and adjacent Washington tributaries until further notice.",
+    "retentionNotes": "From the mouth (Burlington Northern Railroad Bridge) to Fisher Hill Bridge under WAC 220-312-030(41)(a): April 1 through the Friday before Memorial Day, open Mondays, Wednesdays, and Saturdays only for salmon and hatchery steelhead (daily limit 2: no more than 2 hatchery steelhead, or 2 salmon, or one of each; release wild Chinook and wild steelhead; anti-snagging rule and night closure; closed Sundays, Tuesdays, Thursdays, and Fridays). Saturday before Memorial Day through January 31: game fish open (trout daily limit 2, minimum length 14 inches); salmon open (daily limit 6, up to 2 adults; release wild Chinook through July 31); hatchery steelhead open Saturday before Memorial Day through June 30 and November 1 through January 31 (daily limit 3, minimum length 20 inches; closed July 1 through October 31). Night closure applies July 1 through July 31; anti-snagging rule and night closure apply August 1 through January 31. February 1 through March 31 is closed to game fish, salmon, and steelhead. Note WAC 220-312-030(41)(b) closes Fisher Hill Bridge to 400 feet above #5 fishway (Lyle Falls fishway). Sturgeon retention closes January 1, 2027, in Bonneville Pool and adjacent Washington tributaries until further notice.",
     "seasonNotes": "Mouth to Fisher Hill Bridge closes February 1 through March 31 under permanent rules; April 1 opening is Monday, Wednesday, and Saturday only through late May.",
     "crowdNotes": "Popular trailhead lot shared by hikers, cyclists, and seasonal anglers.",
     "currentStatus": {
@@ -299589,6 +299665,39 @@
         "checkedAt": "2026-12-30",
         "reason": "The lower Klickitat River from the mouth to Fisher Hill Bridge is closed to game fish, salmon, and steelhead from February 1 through March 31 under Washington Administrative Code 220-312-030(41)(a).",
         "internalNote": "Closed harvest season under WAC 220-312-030(41)(a) (no accepted species can legally be kept February 1 through March 31). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030 and WDFW emergency rules before April 1, 2027 (Monday, Wednesday, Saturday spring opening).",
+        "sourceIds": [
+          "wac-220-312-030-lyle-20261230"
+        ]
+      }
+    ],
+    "recurringClosures": [
+      {
+        "startMonthDay": "02-01",
+        "throughMonthDay": "03-31",
+        "reason": "The lower Klickitat River from the mouth to Fisher Hill Bridge closes annually to game fish, salmon, and steelhead from February 1 through March 31 under Washington Administrative Code 220-312-030(41)(a).",
+        "checkedAt": "2026-12-30",
+        "internalNote": "Annual closed harvest season under WAC 220-312-030(41)(a) (no accepted species can legally be kept February 1 through March 31). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030 and WDFW emergency rules before April 1 each year.",
+        "sourceIds": [
+          "wac-220-312-030-lyle-20261230"
+        ]
+      },
+      {
+        "startMonthDay": "04-01",
+        "throughAnchor": {
+          "month": 5,
+          "weekday": 1,
+          "occurrence": "last",
+          "offsetDays": -3
+        },
+        "daysOfWeek": [
+          0,
+          2,
+          4,
+          5
+        ],
+        "reason": "From April 1 through the Friday before Memorial Day, the lower Klickitat River from the mouth to Fisher Hill Bridge is open Mondays, Wednesdays, and Saturdays only for salmon and hatchery steelhead and closed Sundays, Tuesdays, Thursdays, and Fridays under Washington Administrative Code 220-312-030(41)(a)(iv) and (vii).",
+        "checkedAt": "2026-12-30",
+        "internalNote": "Annual spring weekday harvest closure under WAC 220-312-030(41)(a)(iv) and (vii) (closed Sundays, Tuesdays, Thursdays, and Fridays from April 1 through the Friday before Memorial Day; no accepted species may be kept on closed days). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030 and WDFW emergency rules before April 1 each year.",
         "sourceIds": [
           "wac-220-312-030-lyle-20261230"
         ]
@@ -299804,6 +299913,7 @@
       "physicalSpaceReason": "Compact mowed urban park apron bordered by bridge abutment and parking lot."
     },
     "waterQuality": {
+      "category": "combined",
       "status": "none-found",
       "summary": "No fish-consumption advisory names this water, and no algae advisory is posted for it.",
       "limitation": "Statewide limits on bass and northern pikeminnow still apply. No recent water or fish test from this bank was found.",
