@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-12-30",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, December 29, 2026 Washington interior coverage revisit from 725 to 735 locations, December 29, 2026 Portland Metro, Columbia Gorge, Clark County, and west-side deferred backlog revisit from 735 to 740 locations, December 29, 2026 remaining deferred Oregon audit backlog reconciliation from 740 to 742 locations, and December 29, 2026 unresolved audit revisit and coastal municipal and port shore-access gap pass from 742 to 747 locations; December 30, 2026 Southwest Washington and Washington Columbia Gorge unresolved audit revisit and agency, municipal, and port shore-access gap pass from 747 to 756 locations; December 30, 2026 Oregon Willamette Valley, South, and West-Central unresolved audit revisit and municipal, county, state, and federal shore-access gap pass from 756 to 763 locations; December 30, 2026 Northwest Oregon, Portland Metro, and Columbia River unresolved audit revisit and municipal, county, port, Metro, and state shore-access gap pass from 763 to 768 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, December 29, 2026 Washington interior coverage revisit from 725 to 735 locations, December 29, 2026 Portland Metro, Columbia Gorge, Clark County, and west-side deferred backlog revisit from 735 to 740 locations, December 29, 2026 remaining deferred Oregon audit backlog reconciliation from 740 to 742 locations, and December 29, 2026 unresolved audit revisit and coastal municipal and port shore-access gap pass from 742 to 747 locations; December 30, 2026 Southwest Washington and Washington Columbia Gorge unresolved audit revisit and agency, municipal, and port shore-access gap pass from 747 to 756 locations; December 30, 2026 Oregon Willamette Valley, South, and West-Central unresolved audit revisit and municipal, county, state, and federal shore-access gap pass from 756 to 763 locations; December 30, 2026 Northwest Oregon, Portland Metro, and Columbia River unresolved audit revisit and municipal, county, port, Metro, and state shore-access gap pass from 763 to 768 locations. December 30, 2026 Cascade foothill, hydro-utility reservoir, and national-forest shore-access gap pass from 768 to 774 locations (PR #118 stacked on PR #117, 74f6fa6).",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -1963,14 +1963,16 @@
     {
       "name": "Coldwater Lake",
       "region": "Cowlitz / Lewis / Wahkiakum",
-      "status": "outside-range",
-      "matchedSpotId": null,
-      "reason": "The SR-504 destination is beyond the core corridor and plausibly beyond 120 minutes; no padding with an outer-range lake. It has selective-gear and 18-inch trout minimum, rather than ordinary bait fishing.",
+      "status": "existing",
+      "matchedSpotId": "coldwater-lake-designated-shore",
+      "reason": "Reconciled December 30, 2026, from legacy 120-minute outside-range: non-live Open Source Routing Machine routing measures 135.1 minutes from Vancouver, Washington city center, and the site matches existing inactive supported listing coldwater-lake-designated-shore (paired on row 900).",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/coldwater-lake",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
       ],
-      "auditRegion": "wa-north"
+      "auditRegion": "wa-north",
+      "state": "WA",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Blue Lake, Cowlitz / Merrill Lake",
@@ -1986,14 +1988,16 @@
     {
       "name": "Kosmos / Taidnapam / Scanewa / upper Cowlitz",
       "region": "Cowlitz / Lewis / Wahkiakum",
-      "status": "outside-range",
+      "status": "duplicate",
       "matchedSpotId": null,
-      "reason": "",
+      "reason": "Reconciled December 30, 2026, from legacy blank-reason outside-range summary: individual upper Cowlitz and Riffe Lake facilities are separately tracked via active supported riffe-lake-taidnapam-fishing-bridge, inactive unresolved riffe-lake-taidnapam-north-fishing-trail, excluded rows 843 and 845, and outside-range row 846.",
       "sourceUrls": [
         "https://discoverlewiscounty.com/outdoors/cowlitz-river/",
         "https://wdfw.wa.gov/places-to-go/wildlife-areas/cowlitz-wildlife-area"
       ],
-      "auditRegion": "wa-north"
+      "auditRegion": "wa-north",
+      "state": "WA",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Washougal River · Three Mile / Cottrell Dam bank",
@@ -2752,32 +2756,39 @@
     {
       "name": "Goose Lake",
       "region": "Washington Gorge / upper Washougal",
-      "status": "outside-range",
-      "reason": "Prior checked route exceeded two hours. Useful public trout lake retained in the geographic inventory rather than mislabeled local.",
+      "status": "existing",
+      "reason": "Reconciled December 30, 2026, from legacy 120-minute outside-range: non-live Open Source Routing Machine routing measures 124.3 minutes and 72.4 miles from Vancouver, Washington city center, and the site matches existing winter-closed inactive supported listing goose-lake-skamania-day-use-bank (added on row 899).",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/goose-lake"
       ],
-      "auditRegion": "wa-east"
+      "auditRegion": "wa-east",
+      "state": "WA",
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "goose-lake-skamania-day-use-bank"
     },
     {
       "name": "Council Lake",
       "region": "Washington Gorge / upper Washougal",
       "status": "outside-range",
-      "reason": "Northwest Mount Adams approach is beyond the 120-minute map scope in normal travel; stocked trout and campground access are established.",
+      "reason": "Reconfirmed outside-range December 30, 2026: non-live Open Source Routing Machine routing from Vancouver, Washington city center measures 181.1 minutes, exceeding the 150-minute screening limit.",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/high-lakes/council-lake"
       ],
-      "auditRegion": "wa-east"
+      "auditRegion": "wa-east",
+      "state": "WA",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Takhlakh Lake",
       "region": "Washington Gorge / upper Washougal",
       "status": "outside-range",
-      "reason": "Mount Adams forest-road drive lies beyond the current two-hour scope; public launch and bank fishing are established.",
+      "reason": "Reconfirmed outside-range December 30, 2026: non-live Open Source Routing Machine routing from Vancouver, Washington city center measures 183.7 minutes, exceeding the 150-minute screening limit.",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/high-lakes/takhlakh-lake"
       ],
-      "auditRegion": "wa-east"
+      "auditRegion": "wa-east",
+      "state": "WA",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Trout Lake Creek campground",
@@ -2824,11 +2835,13 @@
       "name": "Blue Lake high-elevation Skamania",
       "region": "Washington Gorge / upper Washougal",
       "status": "outside-range",
-      "reason": "This 4,557-foot lake is a different site from low-elevation Blue near Bonneville; access drive is beyond two hours.",
+      "reason": "Reconfirmed outside-range December 30, 2026: non-live Open Source Routing Machine routing from Vancouver, Washington city center to high-elevation Blue Lake (46.2406, -121.8618) measures 159.8 minutes and 83.9 miles, exceeding the 150-minute screening limit.",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/high-lakes/blue-skamania3"
       ],
-      "auditRegion": "wa-east"
+      "auditRegion": "wa-east",
+      "state": "WA",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Oklahoma Campground upper Little White Salmon",
@@ -6625,10 +6638,12 @@
       "name": "Snuffin Road / Eagle Creek take-out",
       "region": "Oregon south coverage",
       "status": "unresolved",
-      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live road screen: steep narrow bridge pullout lacking verified public parking outside neighboring property; Eagle Fern Park covers nearby supported access.",
+      "reason": "Rechecked December 30, 2026, as unresolved inside the 150-minute non-live Open Source Routing Machine road screen (64.4 minutes and 40.7 miles): PortlandMaps taxlots confirm Portland General Electric parcels 34E14 00100, 00160, 00170, and 00180 beside Clackamas County Eagle Fern Road parcels, and July 13, 2025 Esri World Imagery shows only a narrow asphalt bridge apron above steep timbered banks with no developed parking lot or safe bank descent; active supported or-eagle-fern-bank covers nearby public Eagle Creek access.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.clackamas.us/parks"
+        "https://www.clackamas.us/parks",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.285310,45.313660,-122.277710,45.317660&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
       "auditRegion": "or-expansion-lane-mckenzie-eugene-revisit-2026-12-29",
       "checkedAt": "2026-12-30",
@@ -6762,8 +6777,8 @@
     {
       "name": "Lake Harriet",
       "region": "Oregon south coverage",
-      "status": "outside-range",
-      "reason": "The public reference route returned 151.5 minutes before stops or winter road restrictions. PGE lists year-round day use and the Marine Board lists the ramp open. Current roads still need checking, and the reservoir is on the Oak Grove Fork, outside the reviewed mainstem.",
+      "status": "existing",
+      "reason": "Reconciled December 30, 2026, from legacy outside-range: non-live Open Source Routing Machine routing measures 140.8 minutes and 72.3 miles from Vancouver, Washington city center, and the reservoir matches existing active supported listing lake-harriet-day-use-bank.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx",
         "https://portlandgeneral.com/about/parks-campgrounds/lake-harriet",
@@ -6771,7 +6786,9 @@
         "https://routing.openstreetmap.de/about.html"
       ],
       "auditRegion": "or-south",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-30",
+      "state": "OR",
+      "matchedSpotId": "lake-harriet-day-use-bank"
     },
     {
       "name": "Hideaway Lake and Summit Lake",
@@ -8621,13 +8638,16 @@
     {
       "name": "Rock Creek Reservoir CG",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Outside the 120-minute map range; kept in the inventory for future expansion.",
+      "status": "existing",
+      "reason": "Reconciled December 30, 2026, from legacy 120-minute outside-range: matches existing inactive unresolved listing rock-creek-reservoir-wasco-bank (added on row 1084).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.fs.usda.gov/r6"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "rock-creek-reservoir-wasco-bank"
     },
     {
       "name": "Boulder Lake Campground",
@@ -8643,35 +8663,48 @@
     {
       "name": "Lower Kingsley Access",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Outside the 120-minute map range; kept in the inventory for future expansion.",
+      "status": "unresolved",
+      "reason": "Reconciled December 30, 2026, from legacy 120-minute outside-range to unresolved inside the 150-minute non-live Open Source Routing Machine screen (110.2 minutes and 77.1 miles): Hood River County owns the hand-carry access at Green Point Lower Reservoir, while Oregon Department of Fish and Wildlife schedules zero trout plants for Lower Kingsley and August 5, 2025 Esri World Imagery shows extensive summer irrigation drawdown across the southern half of the basin with no confirmed fish presence or dedicated bank-fishing facility; winter-closed inactive supported kingsley-reservoir-day-bank covers Upper Kingsley Reservoir.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print",
+        "https://www.hoodrivercounty.gov/kingsleycampground",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.677800,45.643600,-121.668800,45.648400&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Kinnikinnick Campground",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Outside the 120-minute map range; kept in the inventory for future expansion.",
+      "status": "existing",
+      "reason": "Reconciled December 30, 2026, from legacy 120-minute outside-range: non-live Open Source Routing Machine routing measures 124.4 minutes and 90.2 miles, and U.S. Forest Service recreation record 53214 plus August 12, 2025 Esri World Imagery confirm walk-in campsites share the same Kinnikinnick Day Use peninsula and parking as existing winter-closed inactive unresolved listing laurance-lake-kinnikinnick-bank.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53542"
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53542",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.668000,45.455300,-121.658400,45.460300&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "laurance-lake-kinnikinnick-bank"
     },
     {
       "name": "Lost Lake Boat Ramp",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Outside the 120-minute map range; kept in the inventory for future expansion.",
+      "status": "existing",
+      "reason": "Reconciled December 30, 2026, from legacy 120-minute outside-range: South Day Use public boat launch matches existing winter-closed inactive unresolved listing lost-lake-hood-river-usfs-shore (added on row 1247).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.fs.usda.gov/r06/mthood/recreation/lost-lake-campground-day-use"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "lost-lake-hood-river-usfs-shore"
     },
     {
       "name": "Badger Lake Campground",
@@ -8689,46 +8722,65 @@
     {
       "name": "Kinnikinnick Day Use",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Outside the 120-minute map range; kept in the inventory for future expansion.",
+      "status": "existing",
+      "reason": "Reconciled December 30, 2026, from legacy 120-minute outside-range: matches existing winter-closed inactive unresolved listing laurance-lake-kinnikinnick-bank (added on row 1171).",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53542"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "laurance-lake-kinnikinnick-bank"
     },
     {
       "name": "Lost Lake Resort",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Outside the 120-minute map range; kept in the inventory for future expansion.",
+      "status": "added",
+      "reason": "Added December 30, 2026, as inactive unresolved listing lost-lake-hood-river-north-day-use-bank (135.1 minutes and 90.7 miles non-live Open Source Routing Machine drive): Lost Lake Resort confirms separate North Day Use parking beside the General Store and Boathouse, distinct from winter-closed inactive unresolved lost-lake-hood-river-usfs-shore at South Day Use, with 25 scheduled 2026 and 2027 rainbow trout plants and August 29, 2025 aerial parking verification.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://lostlakeresort.org/"
+        "https://lostlakeresort.org/",
+        "https://lostlakeresort.org/day-use/",
+        "https://lostlakeresort.org/wp-content/uploads/2024/05/LOST-LAKE-MAPS-4-29-24-Updated.pdf",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=LOST+LK&field_zone_value=All",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.822800,45.495600,-121.817200,45.498400&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "lost-lake-hood-river-north-day-use-bank"
     },
     {
       "name": "Rainy Lake Campground",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Outside the 120-minute map range; kept in the inventory for future expansion.",
+      "status": "added",
+      "reason": "Added December 30, 2026, as inactive unresolved listing rainy-lake-mt-hood-campground-bank (132.7 minutes and 85.5 miles non-live Open Source Routing Machine drive): U.S. Forest Service recreation record 53280 confirms public day use (10 dollars per vehicle) on a 10-acre lake listed on Oregon Department of Fish and Wildlife's biennial Mid-Columbia high-lake brook trout stocking schedule, closed for winter with canopy obscuring spur parking and shore footing.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
-        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53280"
+        "https://www.fs.usda.gov/recarea/mthood/recarea/?recid=53280",
+        "https://myodfw.com/articles/high-lakes-stocking-schedule-mid-columbia-district",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.762400,45.625900,-121.757600,45.628500&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "rainy-lake-mt-hood-campground-bank"
     },
     {
       "name": "Wahtum Lake Campground",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Outside the 120-minute map range; kept in the inventory for future expansion.",
+      "status": "existing",
+      "reason": "Reconciled December 30, 2026, from legacy 120-minute outside-range: matches existing winter-closed inactive unresolved listing wahtum-lake-usfs-campground-shore.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://www.fs.usda.gov/recarea/mthood/recreation/hiking/recarea/?recid=53322&actid=50"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "wahtum-lake-usfs-campground-shore"
     },
     {
       "name": "Timothy Lake",
@@ -8818,13 +8870,18 @@
     {
       "name": "Black Lake",
       "region": "Oregon east metro, Sandy watershed and Gorge",
-      "status": "outside-range",
-      "reason": "Forest road or trailhead approach lies beyond the included 120-minute route envelope. Kept as a future expansion lead; no short drive inferred from straight-line distance.",
+      "status": "added",
+      "reason": "Added December 30, 2026, as inactive unresolved listing black-lake-mt-hood-campground-bank (132.7 minutes and 85.5 miles non-live Open Source Routing Machine drive): U.S. Forest Service recreation record 53150 confirms Black Lake Campground and Day Use Area (10 dollars per vehicle) on a 4-acre lake listed on Oregon Department of Fish and Wildlife's biennial Mid-Columbia high-lake brook trout stocking schedule, with gravel turnaround parking verified on September 21, 2019 imagery and winter closure active.",
       "sourceUrls": [
         "https://myodfw.com/articles/high-lakes-stocking-schedule-mid-columbia-district",
-        "https://myodfw.com/articles/high-lakes-stocking-schedule-north-willamette-district"
+        "https://myodfw.com/articles/high-lakes-stocking-schedule-north-willamette-district",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.762400,45.614100,-121.758400,45.616300&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
-      "auditRegion": "or-east"
+      "auditRegion": "or-east",
+      "state": "OR",
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "black-lake-mt-hood-campground-bank"
     },
     {
       "name": "Scout Lake",
@@ -9379,12 +9436,13 @@
       "region": "Upper Clackamas and Estacada",
       "auditRegion": "or-south",
       "status": "unresolved",
-      "reason": "Left off the map as unresolved because map inclusion lacks evidence of a current public bank-fishing corridor distinct from or-mciver-upper-bank, or-estacada-mciver-bank, and faraday-lake-north-shore. June 9, 2025 imagery shows River Mill Dam spillway booms, utility infrastructure, and private frontage along the north bank. Refreshed December 30, 2026: no new evidence establishes a separate public bank-fishing corridor distinct from active supported or-mciver-upper-bank, or-estacada-mciver-bank, and faraday-lake-north-shore along the River Mill Dam and Faraday reach.",
+      "reason": "Rechecked December 30, 2026, as unresolved: PortlandMaps taxlots confirm Portland General Electric utility parcels 34E19 00100, 34E20 01900, 01990, and 02000 between private River Mill Road residential frontage and Oregon Parks and Recreation Department land, with no new public bank-fishing corridor distinct from active supported or-mciver-upper-bank, or-estacada-mciver-bank, and faraday-lake-north-shore.",
       "sourceUrls": [
         "https://docs.streamnetlibrary.org/StreamNet_References/ORsn60514.pdf",
         "https://www.ferc.gov/sites/default/files/2020-06/P-2195-161-EA.pdf",
         "https://portlandgeneral.com/about/parks-campgrounds/faraday-lake",
-        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf"
+        "https://myodfw.com/sites/default/files/2025-11/26_Fish_regs.pdf",
+        "https://www.portlandmaps.com/arcgis/rest/services/Public/Taxlots/MapServer/0"
       ],
       "checkedAt": "2026-12-30",
       "state": "OR"
@@ -21344,9 +21402,10 @@
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
         "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.291890,46.557363,-122.285890,46.562077&bboxSR=4326&imageSR=4326&size=700,550&format=png&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.291890,46.557363,-122.285890,46.562077&bboxSR=4326&imageSR=4326&size=700,550&format=png&f=image",
+        "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0"
       ],
-      "reason": "Established facts: State Route 508 crosses the Tilton River inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json) in a reach governed by Washington Administrative Code 220-312-030(76), including closed waters within posted signs around adult fish release sites. Unanswered question: whether a legal public parking lot, shoreline easement, and dry casting bank exist outside the highway right-of-way and any closed-waters markers. Additional sources checked: Washington Department of Fish and Wildlife Water Access Sites and Shore Fishing Sites, Washington Department of Ecology Coastal Atlas, Lewis County Public Utility District recreation pages, and Tacoma Power park pages list no public access site here. Refreshed December 30, 2026: no new public parking lot, shoreline easement, or non-highway casting bank found at Bremer Bridge (State Route 508, Tilton River); Washington Administrative Code 220-312-030(76) posted release-site closures remain applicable."
+      "reason": "Rechecked December 30, 2026, as unresolved: Washington Statewide Current Parcels show private Morton lots bordering the State Route 508 bridge with no county, state, or utility parking parcel or shoreline easement outside highway right-of-way; Washington Administrative Code 220-312-030(76) posted fish-release closures also apply."
     },
     {
       "name": "Rainey Creek (mouth to United States Highway 12, Glenoma)",
@@ -21362,9 +21421,10 @@
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
         "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.209211,46.483499,-122.193211,46.499499&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0"
       ],
-      "reason": "Established facts: Rainey Creek sits inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json) with confirmed 2025-2026 Mossyrock Hatchery catchable rainbow trout releases (2,500 on June 23, 2026, and 2,750 on July 14, 2026) under Washington Administrative Code 220-312-030(60). Unanswered question: whether any public parking lot, county parcel, or legal bank easement reaches the stocked creek without crossing private farmland. Additional sources checked: Washington Department of Fish and Wildlife Water Access Sites and Shore Fishing Sites, Washington Department of Ecology Coastal Atlas, Lewis County Public Utility District recreation inventories, and Tacoma Power park pages list no public access facility here. Refreshed December 30, 2026: Rainey Creek below United States Highway 12 still lacks any confirmed public parking lot, county parcel, or legal bank easement clear of private farmland."
+      "reason": "Rechecked December 30, 2026, as unresolved: Washington Statewide Current Parcels confirm private Kosmos Road parcels 030824000000, 030822000000, and 030775001000 bordering the stocked reach below United States Highway 12, with no public parking lot, county parcel, or legal bank easement clear of private farmland."
     },
     {
       "name": "State Route 131 Cowlitz River bridge right-of-way (Randle)",
@@ -21379,9 +21439,10 @@
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
         "https://gis.ecology.wa.gov/serverext/rest/services/GIS/CoastalAtlas/MapServer/40",
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.958500,46.527500,-121.950500,46.535500&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image"
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.958500,46.527500,-121.950500,46.535500&bboxSR=4326&imageSR=4326&size=600,600&format=png&f=image",
+        "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0"
       ],
-      "reason": "Established facts: State Route 131 crosses the Upper Cowlitz River inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-upper-cowlitz.json) in a year-round fishery under Washington Administrative Code 220-312-030(18)(e). Unanswered question: whether narrow roadside pullouts beside private riverfront property and Maple Grove Recreational Vehicle Resort include dedicated public parking or a lawful public path down to the river bar. Additional sources checked: Washington Department of Fish and Wildlife Water Access Sites and Shore Fishing Sites, Washington Department of Ecology Coastal Atlas, and Lewis County Public Utility District recreation inventories list no designated public river access at the bridge. Refreshed December 30, 2026: State Route 131 Cowlitz River bridge right-of-way still lacks dedicated public parking or a lawful public descent to the river bar outside private property."
+      "reason": "Rechecked December 30, 2026, as unresolved: Washington Statewide Current Parcels confirm private State Route 131 parcels 031810000000, 031799001000, and 031794000000 bordering the bridge, with no dedicated public parking lot or lawful public descent to the river bar outside private property."
     },
     {
       "name": "Icehouse Lake (Washington Department of Fish and Wildlife Shore Fishing Sites OBJECTID 265 coordinate error)",
@@ -25339,6 +25400,155 @@
       ],
       "auditRegion": "nw-oregon-metro-columbia-gaps-2026-12-30",
       "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Timothy Lake · Meditation Point Campground",
+      "region": "Government Camp · Clackamas County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "timothy-lake-meditation-point-bank",
+      "reason": "Added December 30, 2026, as inactive unresolved listing timothy-lake-meditation-point-bank (136.1 minutes and 83.7 miles non-live Open Source Routing Machine drive to West Shore Day Use lot): Portland General Electric Timothy Lake map, 2026 Park Rates PDF, and U.S. Forest Service recreation record 53426 confirm seven primitive boat-in, bike-in, and hike-in campsites sharing all 22 Timothy Lake trout stocking events, closed for winter.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://assets.ctfassets.net/416ywc1laqmd/4CnWJIBq7L1r1AwmgMrpLz/95b66c23ceb3eedf489d20a9347130f5/11284_2024_Parks_Maps_Updates_PRB_Web_Timothy_Lake_R3.pdf",
+        "https://assets.ctfassets.net/416ywc1laqmd/32D1DIg0CbyV9JbOH1bZ8a/13a57961644b2574a2ac1502d8fa330e/Park_Rates_2026_-_v1.pdf#page=2",
+        "https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2026-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=TIMOTHY+LK&field_zone_value=All",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.794900,45.125900,-121.791500,45.127700&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Thomas Lake (Indian Heaven)",
+      "region": "Carson · Skamania County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "thomas-lake-indian-heaven-bank",
+      "reason": "Added December 30, 2026, as inactive unresolved listing thomas-lake-indian-heaven-bank (135.4 minutes and 76.5 miles non-live Open Source Routing Machine drive to Trailhead 111): U.S. Forest Service recreation record 32154 confirms 10-vehicle gravel trailhead parking on Forest Service Road 65, Washington Department of Fish and Wildlife confirms 6 Goldendale Hatchery fry releases (2021 through 2026), and nearby snowpack telemetry indicates likely deep winter snow.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://wdfw.wa.gov/fishing/locations/high-lakes/thomas",
+        "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27THOMAS+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=15",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.843000,46.003800,-121.835400,46.007800&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.832100,46.002000,-121.827700,46.004400&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Placid Lake (Indian Heaven)",
+      "region": "Carson · Skamania County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "placid-lake-indian-heaven-bank",
+      "reason": "Added December 30, 2026, as inactive unresolved listing placid-lake-indian-heaven-bank (130.1 minutes and 76.5 miles non-live Open Source Routing Machine drive to Trailhead 29): U.S. Forest Service basic ownership confirms Gifford Pinchot National Forest land, Washington Department of Fish and Wildlife confirms 6 consecutive annual cutthroat fry plants (2021 through 2026), and nearby snowpack telemetry indicates likely deep winter snow.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0",
+        "https://wdfw.wa.gov/fishing/locations/high-lakes/placid",
+        "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_location%3D%27PLACID+LK+%28SKAM%29%27&%24order=release_start_date+DESC&%24limit=15",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.814180,46.046440,-121.804580,46.051440&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.818200,46.041200,-121.813800,46.043600&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Mayfield Dam Overlook (Tacoma Power)",
+      "region": "Mossyrock · Lewis County",
+      "state": "WA",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026: July 7, 2025 Esri World Imagery shows a steep cliffside overlook and safety barrier boom above waters closed by Washington Administrative Code 220-312-030 from 400 feet below Mayfield powerhouse upstream to Mayfield Dam; active supported mayfield-lake-park-bank and mayfield-ike-kinswa cover Mayfield Lake shore access.",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.592800,46.500500,-122.583200,46.505500&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Nottingham Campground (East Fork Hood River)",
+      "region": "Parkdale · Hood River County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026: U.S. Forest Service recreation record 53256 (114.5 minutes and 75.6 miles non-live Open Source Routing Machine drive) fronts the East Fork Hood River, where Oregon Department of Fish and Wildlife Central Zone rules restrict trout to catch-and-release only with zero keepable target species.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://www.eregulations.com/oregon/fishing/central-zone"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Paradise Creek Campground (Upper Wind River)",
+      "region": "Carson · Skamania County",
+      "state": "WA",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026: U.S. Forest Service recreation record 31870 (105.2 minutes non-live Open Source Routing Machine drive) sits in the upper Wind River basin, where Washington Administrative Code 220-312-030(88)(h) and (89) close the Wind River upstream of Moore Bridge and all Wind River tributaries to fishing.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Hemlock Picnic Area (Trout Creek, Wind River)",
+      "region": "Carson · Skamania County",
+      "state": "WA",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026: U.S. Forest Service recreation record 31784 (87.5 minutes non-live Open Source Routing Machine drive) sits on Trout Creek, a Wind River tributary closed to fishing under Washington Administrative Code 220-312-030(89).",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Lazy Bend and Lockaby Campgrounds (Upper Clackamas River)",
+      "region": "Estacada · Clackamas County",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026: U.S. Forest Service recreation records 52958 (74.4 minutes and 51.2 miles) and 52962 (82.5 minutes and 56.1 miles non-live Open Source Routing Machine drive) remain indefinitely closed following 2020 Riverside Fire infrastructure and hazard-tree damage.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://www.fs.usda.gov/r06/mthood/alerts"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Eugene Water and Electric Board Carmen-Smith Reservoirs (Trail Bridge and Smith Reservoirs)",
+      "region": "McKenzie Bridge · Lane County",
+      "state": "OR",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside-range December 30, 2026: non-live Open Source Routing Machine drives from Vancouver, Washington city center measure 204.8 minutes (Trail Bridge Reservoir) and 211.9 minutes (Smith Reservoir), exceeding the 150-minute screening limit; Walterville Pond (165.4 minutes) and Leaburg Lake / Lloyd Knox Park (225.6 minutes) also exceed 150 minutes.",
+      "sourceUrls": [
+        "https://router.project-osrm.org/route/v1/driving/-122.6615,45.6387;-122.0490,44.2730?overview=false"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Steamboat Lake and Chain of Lakes (Gifford Pinchot National Forest)",
+      "region": "Trout Lake · Skamania County",
+      "state": "WA",
+      "status": "outside-range",
+      "matchedSpotId": null,
+      "reason": "Outside-range December 30, 2026: non-live Open Source Routing Machine drives from Vancouver, Washington city center measure 158.7 minutes and 87.2 miles (Steamboat Lake) and 185.6 minutes and 98.0 miles (Chain of Lakes), exceeding the 150-minute screening limit; Indian Heaven Clear Lake and Cultus Lake also measure 150.1 minutes and 85.2 miles.",
+      "sourceUrls": [
+        "https://wdfw.wa.gov/fishing/locations/high-lakes/steamboat",
+        "https://wdfw.wa.gov/fishing/locations/high-lakes/chain-of-lakes",
+        "https://wdfw.wa.gov/fishing/locations/high-lakes/cultus-skamania"
+      ],
+      "auditRegion": "cascade-foothill-reservoirs-gaps-2026-12-30",
+      "checkedAt": "2026-12-30"
     }
   ],
   "researchReports": [
@@ -25384,7 +25594,8 @@
     "docs/research/2026-12-29-unresolved-revisit-coastal-port-gaps-coverage-expansion.md",
     "docs/research/2026-12-30-sw-wa-gorge-unresolved-gaps-coverage-expansion.md",
     "docs/research/2026-12-30-or-willamette-south-unresolved-gaps-coverage-expansion.md",
-    "docs/research/2026-12-30-nw-oregon-metro-columbia-gaps-coverage-expansion.md"
+    "docs/research/2026-12-30-nw-oregon-metro-columbia-gaps-coverage-expansion.md",
+    "docs/research/2026-12-30-cascade-foothill-reservoirs-gaps-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-30",
   "latestAccessFollowup": {
@@ -25432,19 +25643,38 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-30",
-    "baselineCommit": "7a46485",
-    "report": "docs/research/2026-12-30-nw-oregon-metro-columbia-gaps-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-30-nw-oregon-metro-columbia-gaps.json",
-    "baselineLocations": 763,
-    "addedLocations": 5,
-    "totalLocations": 768,
-    "activeLocationsAdded": 1,
-    "inactiveLocationsAdded": 4,
-    "countsByState": {
-      "WA": 274,
-      "OR": 494
+    "baselineCommit": "74f6fa6",
+    "report": "docs/research/2026-12-30-cascade-foothill-reservoirs-gaps-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-30-cascade-foothill-reservoirs-gaps.json",
+    "baselineLocations": 768,
+    "addedLocations": 6,
+    "totalLocations": 774,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 6,
+    "locationsByState": {
+      "WA": 276,
+      "OR": 498
     },
-    "screenedCount": 62
+    "screenedCount": 31,
+    "auditRowsBefore": 1867,
+    "auditRowsAfter": 1877,
+    "addedIds": [
+      "lost-lake-hood-river-north-day-use-bank",
+      "timothy-lake-meditation-point-bank",
+      "black-lake-mt-hood-campground-bank",
+      "rainy-lake-mt-hood-campground-bank",
+      "thomas-lake-indian-heaven-bank",
+      "placid-lake-indian-heaven-bank"
+    ],
+    "decisionsByStatus": {
+      "added": 674,
+      "existing": 302,
+      "excluded": 492,
+      "deferred": 0,
+      "outside-range": 278,
+      "unresolved": 81,
+      "duplicate": 50
+    }
   },
   "previousExpansionRemainingDeferredReconciliation20261229": {
     "checkedAt": "2026-12-29",
@@ -26740,5 +26970,21 @@
       "OR": 489
     },
     "screenedCount": 42
+  },
+  "previousExpansionNwOregonMetroColumbiaGaps20261230": {
+    "checkedAt": "2026-12-30",
+    "baselineCommit": "7a46485",
+    "report": "docs/research/2026-12-30-nw-oregon-metro-columbia-gaps-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-30-nw-oregon-metro-columbia-gaps.json",
+    "baselineLocations": 763,
+    "addedLocations": 5,
+    "totalLocations": 768,
+    "activeLocationsAdded": 1,
+    "inactiveLocationsAdded": 4,
+    "countsByState": {
+      "WA": 274,
+      "OR": 494
+    },
+    "screenedCount": 62
   }
 }
