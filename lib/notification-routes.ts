@@ -86,7 +86,7 @@ export function verifyCronSecret(authHeader: string | null, expected: string | u
 export type NotificationRoutesDeps = {
   getDatabase: () => AccountDatabase;
   getAccountIdentity: (req: Request) => Promise<AccountIdentity | null>;
-  spots: readonly Spot[];
+  spots: readonly Spot[] | (() => Promise<readonly Spot[]>);
   availabilityEditorId?: () => string | undefined;
   vapidConfig?: () => VapidConfig | null;
   cronSecret?: () => string | undefined;
@@ -102,13 +102,14 @@ export function createNotificationRoutes(deps: NotificationRoutesDeps) {
   async function executeJob(): Promise<NotificationJobResult> {
     const db = deps.getDatabase();
     const editorId = deps.availabilityEditorId?.();
-    const [availability, scoring] = await Promise.all([
+    const [availability, scoring, spots] = await Promise.all([
       createAvailabilityStore(db, editorId).get(),
       createScoringStore(db, editorId).get(),
+      typeof deps.spots === 'function' ? deps.spots() : Promise.resolve(deps.spots),
     ]);
     return runNotificationJob({
       db,
-      effectiveSpots: applyAvailabilityRecords(deps.spots, availability.records),
+      effectiveSpots: applyAvailabilityRecords(spots, availability.records),
       defaultWeights: scoring.weights,
       day: deps.day?.(),
       vapid: vapidFor(),

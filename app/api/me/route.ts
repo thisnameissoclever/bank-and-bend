@@ -1,5 +1,5 @@
 import {getPersonal,patchPreferences,saveRecord,recordSchema,preferencePatch} from '../../../lib/store';
-import {spots} from '../../../lib/corpus';
+import {getResearch} from '../../../lib/corpus';
 import {getDatabase} from '../../../lib/database';
 import {getAccountIdentity} from '../../../lib/auth/server';
 import {saveFavorite} from '../../../lib/favorite-store';
@@ -19,6 +19,7 @@ export async function POST(req:Request){
   const b=JSON.parse(raw);const user=identity.storageId;
   if(b.kind==='favorite'&&typeof b.favorite==='boolean'){
    if(b.expectedRevision!==undefined&&(!Number.isSafeInteger(b.expectedRevision)||b.expectedRevision<0))return response({error:'Invalid request'},400);
+   const {spots}=await getResearch();
    const spot=spots.find(s=>s.id===b.spotId);if(!spot)return response({error:'Unknown fishing location.'},400);
    const visited=(await getPersonal(user)).records[spot.id]?.visited??false;
    return response(await getDatabase().withAccountWrite(identity,db=>saveFavorite(db,user,spot.id,b.favorite,visited,b.expectedRevision)));
@@ -33,7 +34,9 @@ export async function POST(req:Request){
    const result=await getDatabase().withAccountWrite(identity,db=>patchPreferences(user,patch,db,b.expectedPreferenceVersion));
    return result.conflict?response({error:'Preference conflict'},409):response(result);
   }
-  if(b.kind==='record'&&spots.some(s=>s.id===b.spotId)&&Number.isInteger(b.expectedRevision)&&b.expectedRevision>=0){
+  if(b.kind==='record'&&Number.isInteger(b.expectedRevision)&&b.expectedRevision>=0){
+   const {spots}=await getResearch();
+   if(!spots.some(s=>s.id===b.spotId))return response({error:'Invalid request'},400);
    const record=recordSchema.parse(b.record);
    const result=await getDatabase().withAccountWrite(identity,db=>saveRecord(user,b.spotId,record,b.expectedRevision,db));
    return result.conflict?response({error:'This entry changed on another device. Reload the saved entry before trying again.'},409):response(result);

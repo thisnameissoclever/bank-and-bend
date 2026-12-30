@@ -70,6 +70,8 @@ sources:
   - code: scripts/ignore-website-build.mjs
   - code: vercel.json
   - code: tsconfig.web.json
+  - code: lib/research-snapshot.ts
+  - code: db/005-research-catalog.sql
   - code: next.config.ts
 verified_at: 8c7b4f2
 ---
@@ -86,9 +88,15 @@ Vercel automatically deploys Git pushes only from `main`. The [branch rules](htt
 
 For an approved, one-time preview, run `vercel deploy --scope tw-labs --project bank-and-bend --target=preview` from a clean checkout of the desired revision. Use an isolated database or leave the preview disconnected. Each preview uses build minutes.
 
-For eligible Git pushes, Vercel runs `node scripts/ignore-website-build.mjs` before installing dependencies. It skips the build when only mobile files, documentation, tests, design assets, or known maintenance files changed. Changes to the site, shared code, public files, deployment settings, or the three JSON files imported by `lib/corpus.ts` trigger a build. If the site starts reading another file, check its classification in `tests/ignore-website-build.test.mjs`.
+For eligible Git pushes, Vercel runs `node scripts/ignore-website-build.mjs` before installing dependencies. It skips changes confined to research JSON, the research date, mobile files, documentation, tests, design assets, and known maintenance files. Changes to the site, other shared code, public files, or deployment settings trigger a build. If the site starts reading another file, check its classification in `tests/ignore-website-build.test.mjs`.
 
 The comparison starts at the [last successful deployment on the branch](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_git_previous_sha). Vercel builds if the comparison fails, a path is unknown, or someone redeploys the same revision. The [ignored build step](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step) can leave a canceled entry in Vercel.
+
+## Published research
+
+Git holds the reviewed sources. The [publication procedure](UPDATE-PROTOCOL.md#publish-the-catalog) saves the spots, coverage audit, access audit, and research date together in one protected PostgreSQL row. Each revision carries its source commit and a digest of the uncompressed JSON. The server checks the current revision and reuses a decoded snapshot when the digest matches. A missing or damaged publication fails the read. Local development without a database reads the working files.
+
+The website and APIs use the published snapshot, then apply the existing privacy filters and live overrides. The mobile list and research export identify the snapshot in `X-Research-Revision` and `X-Research-Digest`. Availability and scoring revisions are independent. If an update lands between mobile requests, the existing detail hash checks protect the last complete offline copy.
 
 ## Data boundaries
 

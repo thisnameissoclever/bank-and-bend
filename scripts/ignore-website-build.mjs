@@ -14,15 +14,15 @@ const maintenanceScripts = new Set([
   'scripts/migrate-legacy-notes.ts',
   'scripts/migrate.mjs',
   'scripts/research-sources.py',
+  'scripts/publish-research.ts',
   'scripts/run-notifications.ts',
 ]);
-const report = /^data\/(?:availability-proposals|coverage-expansion|coverage-omissions|coverage-or-launches|coverage-or-shoreline|coverage-wa-launches|paid-fishing-review|prospects-sources|research-refresh|stocking-refresh)-\d{4}-\d{2}-\d{2}\.json$/;
-const followup = /^data\/coverage-followup-\d{4}-\d{2}-\d{2}-(?:or|wa)\.json$/;
+const researchData = /^data\/[^/]+\.json$/;
 
 export function affectsWebsite(path) {
   if (/^(?:docs|tests|mobile|brand|\.agents|\.claude|\.github)\//.test(path)) return false;
   if (/^[^/]+\.md$/.test(path) || path === '.env.example') return false;
-  if (maintenanceScripts.has(path) || report.test(path) || followup.test(path)) return false;
+  if (maintenanceScripts.has(path) || path === 'lib/corpus-date.ts' || researchData.test(path)) return false;
   return true;
 }
 

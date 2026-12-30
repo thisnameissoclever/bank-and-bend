@@ -2,7 +2,7 @@
 title: Research methodology
 type: guide
 created: 2026-12-19
-updated: 2026-12-29
+updated: 2026-12-30
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
@@ -209,7 +209,7 @@ pnpm typecheck
 pnpm build
 ```
 
-After they pass, end the commit subject with `[skip ci]`. That skips the hosted run of the same three checks, so the local run is the one that counts. Vercel still deploys `main`.
+After they pass, end the commit subject with `[skip ci]`. That skips the hosted run of the same three checks, so the local run is the one that counts. After merge, [publish the catalog](UPDATE-PROTOCOL.md#publish-the-catalog). Vercel handles website changes separately.
 
 While iterating on data, the tests that read `data/spots.json` run faster alone:
 

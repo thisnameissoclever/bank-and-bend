@@ -1,11 +1,13 @@
 import {execFileSync, spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {fileURLToPath} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
 import postgres from 'postgres';
 import {SUPABASE_DATABASE_CA} from '../lib/database-ca.ts';
 import {databaseConnectionUrl} from '../lib/database-configuration.ts';
 import {createAvailabilityStore} from '../lib/availability-store.ts';
 import {createDatabase} from '../lib/database.ts';
+import {decodeSnapshot, readPublishedSnapshot} from '../lib/research-snapshot.ts';
 import {applyAvailabilityRecords, runNotificationJob} from '../lib/notification-service.ts';
 import {createScoringStore} from '../lib/scoring-settings.ts';
 import {getConfiguredVapidConfig} from '../lib/web-push.ts';
@@ -68,20 +70,34 @@ async function main(args) {
     ssl: {ca: SUPABASE_DATABASE_CA, rejectUnauthorized: true},
   });
   try {
-    const results = await sql.begin(apply ? 'read write' : 'isolation level repeatable read read only', tx =>
-      processAvailabilityProposal((text, params) => tx.unsafe(text, params), records, apply));
+    const results = await sql.begin(apply ? 'read write' : 'isolation level repeatable read read only', async tx => {
+      const [published] = await tx.unsafe(`SELECT id, revision, source_commit, digest, payload
+        FROM public.research_catalog WHERE id = 1 ${apply ? 'FOR SHARE' : ''}`);
+      if (!published) throw new AvailabilityMaintenanceError('Published research catalog is missing. Publish the checked catalog before applying availability.');
+      let publishedSpots;
+      try {
+        publishedSpots = decodeSnapshot(published).spots;
+      } catch {
+        throw new AvailabilityMaintenanceError('Published research catalog failed its integrity check. Repair it before applying availability.');
+      }
+      if (!isDeepStrictEqual(publishedSpots, spots)) {
+        throw new AvailabilityMaintenanceError('Published research differs from the committed spots. Publish the checked catalog before applying availability.');
+      }
+      return processAvailabilityProposal((text, params) => tx.unsafe(text, params), records, apply);
+    });
     console.log(JSON.stringify({proposal: path, commit, mode: apply ? 'apply' : 'dry-run', records: results}, null, 2));
     if (apply && results.some(row => row.status === 'written')) {
       const db = createDatabase(url);
       try {
         const editorId = process.env.AVAILABILITY_EDITOR_ID;
-        const [availability, scoring] = await Promise.all([
+        const [availability, scoring, published] = await Promise.all([
           createAvailabilityStore(db, editorId).get(),
           createScoringStore(db, editorId).get(),
+          readPublishedSnapshot(db),
         ]);
         const job = await runNotificationJob({
           db,
-          effectiveSpots: applyAvailabilityRecords(spots, availability.records),
+          effectiveSpots: applyAvailabilityRecords(published.spots, availability.records),
           defaultWeights: scoring.weights,
           vapid: getConfiguredVapidConfig(),
         });

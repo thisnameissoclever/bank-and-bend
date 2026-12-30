@@ -2,7 +2,7 @@ import {createScoringStore} from '../../lib/scoring-settings';
 import {env} from '../../lib/runtime';
 import {getAccountIdentity} from '../../lib/auth/server';
 import {getDatabase} from '../../lib/database';
-import {corpus,spots} from '../../lib/corpus';
+import {corpus,getResearch} from '../../lib/corpus';
 import {getPersonal,saveRecord,recordSchema} from '../../lib/store';
 import {availabilityFor,navigationFor,mapsArea,accessIsSupported} from '../../lib/model';
 import {publicVisitorAvailability} from '../../lib/public-research';
@@ -47,7 +47,9 @@ export async function POST(req:Request){
    let result:unknown;
    if(b.params.name==='get_fishing_research'){
     const scoring=await createScoringStore(env.DB,env.AVAILABILITY_EDITOR_ID).get();
-    const c=corpus(scoring.weights);
+    const snapshot=await getResearch();
+    const {spots}=snapshot;
+    const c=corpus(snapshot,scoring.weights);
     const data=await availability.get();
     const visibleRecords=canEdit?data.records:Object.fromEntries(Object.entries(data.records).map(([id,rec])=>[id,publicVisitorAvailability(rec)]));
     result={...c,scoringRevision:scoring.revision,availabilityRevision:data.revision,availabilityUpdateInstructions:{readTool:'get_fishing_availability',writeTool:'update_fishing_availability',writeArguments:{spot_id:'stable spot ID',expected_revision:'current override revision, or 0 when no override exists',availability:{active:'boolean',reason:'evidence and practical effect',activeReason:'optional visitor-facing open reason restored after reactivateAt passes',checkedAt:'YYYY-MM-DD',nextReviewAt:'optional YYYY-MM-DD',inactiveFrom:'optional Pacific closure date YYYY-MM-DD',reactivateAt:'optional YYYY-MM-DD or ISO timestamp with offset when the spot automatically reactivates',closureSchedules:'optional array of annual full-day recurring closure schedules (never daily park hours)',internalNote:'internal reviewer note (why deactivated, source citation, and where to recheck)',sourceUrls:'array of public source URLs'}},policy:'Recheck closed and inaccessible locations weekly. Verify access, rules and relevant advisories; consider an additional source. '+closureWriteGuidance+' Reopen only when current evidence supports access. An unresolved source access audit must be corrected and published before an active override or reactivateAt is accepted. Record source URLs, a checked date, and an internalNote for any deactivation or schedule. Preserve personal journals and ratings. A missing owner configuration rejects writes. Read again after a revision conflict.',viewer},spots:c.spots.filter(spot=>!a.spot_id||spot.id===a.spot_id).map(spot=>{const rawSpot=canEdit?spots.find(item=>item.id===spot.id):undefined;const baseSpot=rawSpot?{...spot,...(rawSpot.availability?{availability:rawSpot.availability}:{}),...(rawSpot.scheduledClosures?{scheduledClosures:rawSpot.scheduledClosures}:{}),...(rawSpot.recurringClosures?{recurringClosures:rawSpot.recurringClosures}:{})}:spot;const merged=visibleRecords[spot.id]?{...baseSpot,availability:visibleRecords[spot.id]}:baseSpot;const effective=availabilityFor(merged);return {...merged,availability:canEdit?effective:publicVisitorAvailability(effective),navigation:{parking:navigationFor(merged,'parking'),fishing:navigationFor(merged,'fishing'),generalArea:mapsArea(merged)}};})};
@@ -58,6 +60,7 @@ export async function POST(req:Request){
     result={...data,records,viewer,canEdit};
    }
    else if(b.params.name==='update_fishing_availability'){
+    const {spots}=await getResearch();
     const command=interactiveAvailabilityWriteSchema.parse({spotId:a.spot_id,expectedRevision:a.expected_revision,availability:a.availability});
     const spot=spots.find(spot=>spot.id===command.spotId);
     if(!spot)throw new Error('Unknown fishing location.');
@@ -65,6 +68,7 @@ export async function POST(req:Request){
     result=await availability.save(user,command.spotId,command.availability,command.expectedRevision);
     if((result as {conflict?:boolean}).conflict)throw new Error('Availability changed. Read availability again before updating.');
    }else if(b.params.name==='update_fishing_visit'){
+    const {spots}=await getResearch();
     if(!spots.some(s=>s.id===a.spot_id)||!Number.isInteger(a.expected_revision)||a.expected_revision<0)throw new Error('Invalid spot or revision');
     const record=recordSchema.parse({visited:a.visited,rating:a.rating,notes:a.notes,lastVisited:a.last_visited,favorite:a.favorite});
     result=await getDatabase().withAccountWrite(identity,db=>saveRecord(user,a.spot_id,record,a.expected_revision,db));

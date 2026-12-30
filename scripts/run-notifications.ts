@@ -1,14 +1,9 @@
-import {readFileSync} from 'node:fs';
-import {fileURLToPath} from 'node:url';
 import {createAvailabilityStore} from '../lib/availability-store.ts';
 import {createDatabase} from '../lib/database.ts';
-import type {Spot} from '../lib/model.ts';
+import {readPublishedSnapshot} from '../lib/research-snapshot.ts';
 import {applyAvailabilityRecords, runNotificationJob} from '../lib/notification-service.ts';
 import {createScoringStore} from '../lib/scoring-settings.ts';
 import {getConfiguredVapidConfig} from '../lib/web-push.ts';
-
-const root = fileURLToPath(new URL('../', import.meta.url));
-const spotsPath = `${root}data/spots.json`;
 
 async function main() {
   const dbUrl = process.env.SUPABASE_DATABASE_URL?.trim();
@@ -34,7 +29,7 @@ async function main() {
 
   const db = createDatabase(dbUrl);
   try {
-    const baseSpots = JSON.parse(readFileSync(spotsPath, 'utf8')) as Spot[];
+    const baseSpots = (await readPublishedSnapshot(db)).spots;
     const editorId = process.env.AVAILABILITY_EDITOR_ID;
     const [availability, scoring] = await Promise.all([
       createAvailabilityStore(db, editorId).get(),

@@ -29,8 +29,17 @@ function fixture({ previous = BASE, environment = 'production', paths = ['docs/a
 }
 
 test('classifies maintenance paths and leaves unknown or website inputs eligible', () => {
-  for (const path of ['docs/a.md', 'tests/a.ts', 'mobile/a', 'brand/a', '.agents/a', '.claude/a', '.github/a', 'README.md', '.env.example', 'scripts/android-emulator.mjs', 'scripts/run-notifications.ts', 'data/research-refresh-2026-12-21.json', 'data/coverage-followup-2026-12-13-or.json']) assert.equal(affectsWebsite(path), false, path);
-  for (const path of ['Docs/a.md', 'README.MD', 'new.md/other', 'app/a', 'components/a', 'hooks/a', 'lib/a', 'public/a', 'db/a', 'proxy.ts', 'package.json', 'scripts/ignore-website-build.mjs', 'scripts/new.mjs', 'data/spots.json', 'data/access-audit.json', 'data/coverage-audit.json', 'data/new-2026-12-21.json', 'unknown']) assert.equal(affectsWebsite(path), true, path);
+  for (const path of ['docs/a.md', 'tests/a.ts', 'mobile/a', 'brand/a', '.agents/a', '.claude/a', '.github/a', 'README.md', '.env.example', 'scripts/android-emulator.mjs', 'scripts/run-notifications.ts', 'data/research-refresh-2026-12-21.json', 'data/coverage-followup-2026-12-13-or.json', 'data/spots.json', 'data/access-audit.json', 'data/coverage-audit.json', 'data/new-2026-12-21.json', 'lib/corpus-date.ts', 'scripts/publish-research.ts']) assert.equal(affectsWebsite(path), false, path);
+  for (const path of ['Docs/a.md', 'README.MD', 'new.md/other', 'app/a', 'components/a', 'hooks/a', 'lib/a', 'public/a', 'db/a', 'proxy.ts', 'package.json', 'scripts/ignore-website-build.mjs', 'scripts/new.mjs', 'data/nested/file.json', 'data/file.JSON', 'data/file.txt', 'unknown']) assert.equal(affectsWebsite(path), true, path);
+});
+
+test('skips snapshot research changes while preserving website and unknown builds', () => {
+  const research = ['data/spots.json', 'data/access-audit.json', 'data/coverage-audit.json'];
+  assert.equal(fixture({ paths: research }).skip, true);
+  assert.equal(fixture({ paths: ['data/research-refresh-2026-12-21.json', 'lib/corpus-date.ts'] }).skip, true);
+  assert.equal(fixture({ paths: [...research, 'scripts/publish-research.ts'] }).skip, true);
+  assert.equal(fixture({ paths: [...research, 'app/page.tsx'] }).skip, false);
+  assert.equal(fixture({ paths: [...research, 'unknown'] }).skip, false);
 });
 
 test('uses a complete endpoint diff and handles names, deletions, renames and net reverts', () => {
