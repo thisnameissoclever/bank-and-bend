@@ -1,0 +1,664 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceRetrievalWindow": "2026-12-29",
+  "baselineCommit": "247c2f9",
+  "baselineLocations": 740,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "north-fork-nehalem-hatchery-bank",
+    "lewis-clark-river-county-ramp-bank"
+  ],
+  "newLocations": 2,
+  "totalLocations": 742,
+  "newActiveLocations": 0,
+  "newInactiveLocations": 2,
+  "newSupportedAccesses": 0,
+  "newUnresolvedAccesses": 2,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 265,
+    "OR": 477
+  },
+  "scope": "Revisit and reconciliation of all 33 remaining deferred audit rows across 12 Oregon regions (or-north-coast: 16, or-mid-willamette: 3, or-linn-benton: 3, Clatsop County and lower Columbia: 2, or-lincoln-coast: 2, Polk County and mid-Willamette: 1, Linn and Marion counties and North Santiam: 1, Marion County and North Santiam: 1, Linn County and Lebanon: 1, Lincoln County and Devils Lake: 1, Tillamook County and Wilson River: 1, and Multiple Oregon counties and waters: 1), unpacking 3 bundled rows into 5 individual audit rows, and refreshing 2 sibling summary rows (1274 and 1285), inside existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and the 150-minute non-live Open Source Routing Machine road screen.",
+  "routeMethod": "Non-live Open Source Routing Machine route API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each matched spot coordinate or candidate anchor coordinate.",
+  "borderCheck": [
+    {
+      "name": "nestucca-woods-county-campground-bank",
+      "lat": 45.21128,
+      "lng": -123.95447,
+      "mins": 151.0,
+      "mi": 97.4
+    },
+    {
+      "name": "nestucca-mugg-county-park-fishing-deck",
+      "lat": 45.2063,
+      "lng": -123.96037,
+      "mins": 149.7,
+      "mi": 97.0
+    },
+    {
+      "name": "nestucca-fishers-point-bank",
+      "lat": 45.19323,
+      "lng": -123.95505,
+      "mins": 147.1,
+      "mi": 95.9
+    },
+    {
+      "name": "jacksons-drift-three-rivers",
+      "lat": 45.23436,
+      "lng": -123.87469,
+      "mins": 144.1,
+      "mi": 101.2
+    },
+    {
+      "name": "salmon-river-knight-park-bank",
+      "lat": 45.04069,
+      "lng": -123.99366,
+      "mins": 144.0,
+      "mi": 94.5
+    },
+    {
+      "name": "devils-lake-sandpoint-park-bank",
+      "lat": 44.98706,
+      "lng": -123.98632,
+      "mins": 142.9,
+      "mi": 94.8
+    },
+    {
+      "name": "condor-bridge-us101",
+      "lat": 45.2414,
+      "lng": -123.8626,
+      "mins": 139.5,
+      "mi": 99.4
+    },
+    {
+      "name": "three-rivers-cedar-creek-hatchery-public-bank",
+      "lat": 45.21428,
+      "lng": -123.8471,
+      "mins": 139.4,
+      "mi": 92.8
+    },
+    {
+      "name": "lake-lytle-12th-avenue-north-shore",
+      "lat": 45.6272,
+      "lng": -123.93882,
+      "mins": 139.0,
+      "mi": 100.3
+    },
+    {
+      "name": "nestucca-farmer-creek-vicinity-bank",
+      "lat": 45.25143,
+      "lng": -123.84751,
+      "mins": 137.9,
+      "mi": 98.2
+    },
+    {
+      "name": "lewis-clark-river-county-ramp-bank",
+      "lat": 46.10258,
+      "lng": -123.85342,
+      "mins": 136.0,
+      "mi": 94.7
+    }
+  ],
+  "screenedCount": 33,
+  "screenedDispositionCounts": {
+    "added": 1,
+    "existing": 27,
+    "excluded": 0,
+    "unresolved": 2,
+    "outside-range": 0,
+    "duplicate": 3
+  },
+  "unpackedRowsCount": 5,
+  "unpackedDispositionCounts": {
+    "added": 1,
+    "existing": 2,
+    "unresolved": 2
+  },
+  "screenedCandidates": [
+    {
+      "auditIndex": 809,
+      "name": "Buena Vista County Park boat ramp and bank",
+      "lat": 44.76836,
+      "lng": -123.14795,
+      "osrmMinutes": 102.3,
+      "osrmMiles": 73.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "willamette-buena-vista-park-bank"
+    },
+    {
+      "auditIndex": 811,
+      "name": "Green's Bridge",
+      "lat": 44.7078,
+      "lng": -122.97205,
+      "osrmMinutes": 96.6,
+      "osrmMiles": 73.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "north-santiam-greens-bridge-angler-access"
+    },
+    {
+      "auditIndex": 812,
+      "name": "Fishermen's Bend fishing overlook",
+      "lat": 44.75738,
+      "lng": -122.51957,
+      "osrmMinutes": 108.2,
+      "osrmMiles": 83.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "north-santiam-fishermens-bend-overlook"
+    },
+    {
+      "auditIndex": 819,
+      "name": "Cheadle Lake Regional Park",
+      "lat": 44.5197,
+      "lng": -122.89177,
+      "osrmMinutes": 118.2,
+      "osrmMiles": 92.4,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "cheadle-lake-main-park-fishing-access"
+    },
+    {
+      "auditIndex": 820,
+      "name": "Sandpoint Park lake beach",
+      "lat": 44.98706,
+      "lng": -123.98632,
+      "osrmMinutes": 142.9,
+      "osrmMiles": 94.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "devils-lake-sandpoint-park-bank"
+    },
+    {
+      "auditIndex": 821,
+      "name": "Knappa Docks and alternative banks",
+      "lat": 46.18756,
+      "lng": -123.58889,
+      "osrmMinutes": 101.5,
+      "osrmMiles": 75.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "columbia-knappa-docks-bank"
+    },
+    {
+      "auditIndex": 824,
+      "name": "Trask River Hospital Hole paid bank",
+      "lat": 45.4603,
+      "lng": -123.86108,
+      "osrmMinutes": 116.1,
+      "osrmMiles": 82.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "trask-river-hospital-hole-paid-bank"
+    },
+    {
+      "auditIndex": 830,
+      "name": "Mugg County Park casting deck",
+      "lat": 45.2063,
+      "lng": -123.96037,
+      "osrmMinutes": 149.7,
+      "osrmMiles": 97.0,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "nestucca-mugg-county-park-fishing-deck"
+    },
+    {
+      "auditIndex": 832,
+      "name": "Cape Meares Loop boat ramp and roadside bank",
+      "lat": 45.50448,
+      "lng": -123.94852,
+      "osrmMinutes": 124.2,
+      "osrmMiles": 88.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "cape-meares-lake-bayocean-roadside-bank"
+    },
+    {
+      "auditIndex": 836,
+      "name": "Wilson River Footbridge trail access",
+      "lat": 45.56175,
+      "lng": -123.58658,
+      "osrmMinutes": 85.6,
+      "osrmMiles": 61.5,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "wilson-river-footbridge-day-use-bank"
+    },
+    {
+      "auditIndex": 837,
+      "name": "Gnat Creek campground and walk-in bank",
+      "lat": 46.17725,
+      "lng": -123.50131,
+      "osrmMinutes": 93.4,
+      "osrmMiles": 70.1,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "gnat-creek-campground-bank"
+    },
+    {
+      "auditIndex": 838,
+      "name": "Oregon Fishing Club member properties",
+      "lat": null,
+      "lng": null,
+      "osrmMinutes": null,
+      "osrmMiles": null,
+      "within150Minutes": null,
+      "disposition": "unresolved",
+      "record": "Oregon Fishing Club member properties"
+    },
+    {
+      "auditIndex": 922,
+      "name": "Green's Bridge",
+      "lat": 44.7078,
+      "lng": -122.97205,
+      "osrmMinutes": 96.6,
+      "osrmMiles": 73.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "north-santiam-greens-bridge-angler-access"
+    },
+    {
+      "auditIndex": 927,
+      "name": "Cheadle Lake main ramp and River Road route",
+      "lat": 44.5197,
+      "lng": -122.89177,
+      "osrmMinutes": 118.2,
+      "osrmMiles": 92.4,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "cheadle-lake-main-park-fishing-access"
+    },
+    {
+      "auditIndex": 928,
+      "name": "Sandpoint Park beach and hand entry",
+      "lat": 44.98706,
+      "lng": -123.98632,
+      "osrmMinutes": 142.9,
+      "osrmMiles": 94.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "devils-lake-sandpoint-park-bank"
+    },
+    {
+      "auditIndex": 933,
+      "name": "Hyak Park ramp margins",
+      "lat": 44.63824,
+      "lng": -123.1602,
+      "osrmMinutes": 107.4,
+      "osrmMiles": 81.5,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "willamette-hyak-park-bank"
+    },
+    {
+      "auditIndex": 940,
+      "name": "Fishermen's Bend accessible fishing overlook",
+      "lat": 44.75738,
+      "lng": -122.51957,
+      "osrmMinutes": 108.2,
+      "osrmMiles": 83.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "north-santiam-fishermens-bend-overlook"
+    },
+    {
+      "auditIndex": 941,
+      "name": "Knappa Docks and tidal beach",
+      "lat": 46.18756,
+      "lng": -123.58889,
+      "osrmMinutes": 101.5,
+      "osrmMiles": 75.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "columbia-knappa-docks-bank"
+    },
+    {
+      "auditIndex": 945,
+      "name": "Lewis and Clark River County ramp",
+      "lat": 46.10258,
+      "lng": -123.85342,
+      "osrmMinutes": 136.0,
+      "osrmMiles": 94.7,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "lewis-clark-river-county-ramp-bank"
+    },
+    {
+      "auditIndex": 951,
+      "name": "Wilson River Footbridge Day Use shoreline",
+      "lat": 45.56175,
+      "lng": -123.58658,
+      "osrmMinutes": 85.6,
+      "osrmMiles": 61.5,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "wilson-river-footbridge-day-use-bank"
+    },
+    {
+      "auditIndex": 952,
+      "name": "Gnat Creek Campground and hatchery river edges",
+      "lat": 46.17725,
+      "lng": -123.50131,
+      "osrmMinutes": 93.4,
+      "osrmMiles": 70.1,
+      "within150Minutes": true,
+      "disposition": "duplicate",
+      "record": "Unpacked across row 837 and appended row 1805"
+    },
+    {
+      "auditIndex": 960,
+      "name": "Club properties absent from the public sitemap",
+      "lat": null,
+      "lng": null,
+      "osrmMinutes": null,
+      "osrmMiles": null,
+      "within150Minutes": null,
+      "disposition": "unresolved",
+      "record": "Club properties absent from the public sitemap"
+    },
+    {
+      "auditIndex": 968,
+      "name": "Three Rivers public fishing hole below Cedar Creek Hatchery",
+      "lat": 45.21428,
+      "lng": -123.8471,
+      "osrmMinutes": 139.4,
+      "osrmMiles": 92.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "three-rivers-cedar-creek-hatchery-public-bank"
+    },
+    {
+      "auditIndex": 969,
+      "name": "Condor Bridge and Jackson’s Drift near Hebo",
+      "lat": 45.2414,
+      "lng": -123.8626,
+      "osrmMinutes": 139.5,
+      "osrmMiles": 99.4,
+      "within150Minutes": true,
+      "disposition": "duplicate",
+      "record": "Unpacked into appended rows 1808 and 1809"
+    },
+    {
+      "auditIndex": 973,
+      "name": "Knight Park Salmon River bank fishing boundary recheck",
+      "lat": 45.04069,
+      "lng": -123.99366,
+      "osrmMinutes": 144.0,
+      "osrmMiles": 94.5,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "salmon-river-knight-park-bank"
+    },
+    {
+      "auditIndex": 977,
+      "name": "Farmer Creek public ramp margins",
+      "lat": 45.25143,
+      "lng": -123.84751,
+      "osrmMinutes": 137.9,
+      "osrmMiles": 98.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "nestucca-farmer-creek-vicinity-bank"
+    },
+    {
+      "auditIndex": 978,
+      "name": "Fishers Point county drift-boat access and Fisher Tract alias",
+      "lat": 45.19323,
+      "lng": -123.95505,
+      "osrmMinutes": 147.1,
+      "osrmMiles": 95.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "nestucca-fishers-point-bank"
+    },
+    {
+      "auditIndex": 979,
+      "name": "Woods County Campground riverside access",
+      "lat": 45.21128,
+      "lng": -123.95447,
+      "osrmMinutes": 151.0,
+      "osrmMiles": 97.4,
+      "within150Minutes": false,
+      "disposition": "existing",
+      "record": "nestucca-woods-county-campground-bank"
+    },
+    {
+      "auditIndex": 980,
+      "name": "Nedonna Pond public walk-in and parking",
+      "lat": 45.64348,
+      "lng": -123.94027,
+      "osrmMinutes": 135.5,
+      "osrmMiles": 99.3,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "nedonna-pond-west-side-bank"
+    },
+    {
+      "auditIndex": 981,
+      "name": "Corvallis North Riverfront Park boat and shore margins",
+      "lat": 44.56975,
+      "lng": -123.25588,
+      "osrmMinutes": 117.5,
+      "osrmMiles": 88.6,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "willamette-michaels-landing-bank"
+    },
+    {
+      "auditIndex": 989,
+      "name": "Lake Lytle 12th Avenue launch and north banks",
+      "lat": 45.6272,
+      "lng": -123.93882,
+      "osrmMinutes": 139.0,
+      "osrmMiles": 100.3,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "lake-lytle-12th-avenue-north-shore"
+    },
+    {
+      "auditIndex": 990,
+      "name": "North Fork Nehalem county bank and state hatchery platform",
+      "lat": 45.8127,
+      "lng": -123.7745,
+      "osrmMinutes": 110.6,
+      "osrmMiles": 81.6,
+      "within150Minutes": true,
+      "disposition": "duplicate",
+      "record": "Unpacked into appended rows 1806 and 1807"
+    },
+    {
+      "auditIndex": 991,
+      "name": "Memaloose Point Tillamook Bay launch-side banks",
+      "lat": 45.47118,
+      "lng": -123.89109,
+      "osrmMinutes": 118.8,
+      "osrmMiles": 84.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "tillamook-bay-memaloose-point-bank"
+    },
+    {
+      "auditIndex": 1805,
+      "name": "Gnat Creek Hatchery river bank",
+      "lat": 46.16905,
+      "lng": -123.48782,
+      "osrmMinutes": 91.2,
+      "osrmMiles": 69.0,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "gnat-creek-hatchery-bank"
+    },
+    {
+      "auditIndex": 1806,
+      "name": "North Fork Nehalem County Park bank",
+      "lat": 45.81173,
+      "lng": -123.77256,
+      "osrmMinutes": 110.2,
+      "osrmMiles": 81.5,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "north-fork-nehalem-county-park-bank"
+    },
+    {
+      "auditIndex": 1807,
+      "name": "North Nehalem Fish Hatchery bank and accessible platform",
+      "lat": 45.81332,
+      "lng": -123.77624,
+      "osrmMinutes": 110.6,
+      "osrmMiles": 81.6,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "north-fork-nehalem-hatchery-bank"
+    },
+    {
+      "auditIndex": 1808,
+      "name": "Condor Bridge (Nestucca River at US 101 north of Hebo)",
+      "lat": 45.2414,
+      "lng": -123.8626,
+      "osrmMinutes": 139.5,
+      "osrmMiles": 99.4,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Condor Bridge (Nestucca River at US 101 north of Hebo)"
+    },
+    {
+      "auditIndex": 1809,
+      "name": "Jackson's Drift (Nestucca River above Three Rivers confluence)",
+      "lat": 45.23436,
+      "lng": -123.87469,
+      "osrmMinutes": 144.1,
+      "osrmMiles": 101.2,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Jackson's Drift (Nestucca River above Three Rivers confluence)"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Buena Vista County Park (Oregon State Marine Board object ID 70, Polk County)",
+      "northSide": "Wooded and dock-adjacent; no independent dry position verified.",
+      "southSide": "Matched to active supported willamette-buena-vista-park-bank."
+    },
+    {
+      "launch": "Green's Bridge (Oregon State Marine Board object ID 336, Linn County)",
+      "northSide": "Gate confirmed open without a key through June 2027.",
+      "southSide": "Matched to active supported north-santiam-greens-bridge-angler-access."
+    },
+    {
+      "launch": "Fishermen's Bend Recreation Site (Oregon State Marine Board object ID 1262, Marion County)",
+      "northSide": "Matched to existing inactive unresolved north-santiam-fishermens-bend-overlook.",
+      "southSide": "Oregon Health Authority harmful algae bloom precaution object ID 131 stays noted."
+    },
+    {
+      "launch": "Cheadle Lake Regional Park (Oregon State Marine Board object ID 1363, Linn County)",
+      "northSide": "Matched to existing inactive unresolved cheadle-lake-main-park-fishing-access.",
+      "southSide": "Improvement work closure notice still posted in Marine Board data."
+    },
+    {
+      "launch": "Sandpoint Park (Oregon State Marine Board object ID 1343, Lincoln County)",
+      "northSide": "Matched to existing inactive blocked devils-lake-sandpoint-park-bank.",
+      "southSide": "Oregon Health Authority Devils Lake precaution object ID 119 stays active."
+    },
+    {
+      "launch": "Knappa Docks (Oregon State Marine Board object ID 10, Clatsop County)",
+      "northSide": "Matched to existing inactive unresolved columbia-knappa-docks-bank.",
+      "southSide": "Nearby Blind Slough and Columbia River public alternatives stay separately mapped."
+    },
+    {
+      "launch": "Mugg Park and adjoining Nestucca Sporting Goods ramp (object ID 100, Tillamook County)",
+      "northSide": "Matched to existing inactive unresolved nestucca-mugg-county-park-fishing-deck.",
+      "southSide": "Private Nestucca Sporting Goods ramp has no separate public bank-fishing access."
+    },
+    {
+      "launch": "Cape Meares Lake Boat Launch (Oregon State Marine Board object ID 257, Tillamook County)",
+      "northSide": "Matched to existing inactive unresolved cape-meares-lake-bayocean-roadside-bank.",
+      "southSide": "Separate from cape-meares-lake-bayocean-fishing-dock."
+    },
+    {
+      "launch": "Hyak Park (Oregon State Marine Board object ID 1018, Benton County)",
+      "northSide": "Matched to existing inactive unresolved willamette-hyak-park-bank.",
+      "southSide": "Dense canopy and unverified footing keep the listing inactive."
+    },
+    {
+      "launch": "Lewis and Clark River Boat Ramp (Oregon State Marine Board object ID 1401, Clatsop County)",
+      "northSide": "Added as inactive unresolved lewis-clark-river-county-ramp-bank.",
+      "southSide": "Upland title between Logan Road and licensed submersible ramp land needs confirmation."
+    },
+    {
+      "launch": "Knight Park (Oregon State Marine Board object ID 347, Lincoln County)",
+      "northSide": "Matched to existing inactive unresolved salmon-river-knight-park-bank.",
+      "southSide": "Active ferry and launch approach require bank-side separation check."
+    },
+    {
+      "launch": "Farmer Creek (Oregon State Marine Board object ID 1260, Tillamook County)",
+      "northSide": "Matched to existing inactive unresolved nestucca-farmer-creek-vicinity-bank.",
+      "southSide": "Route from state ramp to dry bank footing needs confirmation."
+    },
+    {
+      "launch": "Fishers Point (Oregon State Marine Board object ID 1325, Tillamook County)",
+      "northSide": "Matched to existing inactive unresolved nestucca-fishers-point-bank.",
+      "southSide": "Intertidal casting footing outside the launch lane needs confirmation."
+    },
+    {
+      "launch": "Woods Bridge (Oregon State Marine Board object ID 546, Tillamook County)",
+      "northSide": "Matched to existing inactive unresolved nestucca-woods-county-campground-bank.",
+      "southSide": "Retained on the map at 151.0 minutes non-live road time without removal."
+    },
+    {
+      "launch": "Corvallis North Riverfront Park / Michael's Landing (Oregon State Marine Board object ID 1027, Benton County)",
+      "northSide": "Matched to active supported willamette-michaels-landing-bank.",
+      "southSide": "City of Corvallis confirms North Riverfront Park is formerly Michael's Landing."
+    },
+    {
+      "launch": "Lake Lytle 12th Avenue Boat Launch (Oregon State Marine Board object ID 300, Tillamook County)",
+      "northSide": "Matched to existing inactive unresolved lake-lytle-12th-avenue-north-shore.",
+      "southSide": "Heavy milfoil advisory and redevelopment status stay noted."
+    },
+    {
+      "launch": "Nehalem Fish Hatchery (Oregon State Marine Board object ID 327, Clatsop County)",
+      "northSide": "Added as inactive unresolved north-fork-nehalem-hatchery-bank.",
+      "southSide": "Separate from North Fork Nehalem County Park (0.209 miles east)."
+    },
+    {
+      "launch": "Memaloose Point (Oregon State Marine Board object ID 376, Tillamook County)",
+      "northSide": "Matched to existing inactive unresolved tillamook-bay-memaloose-point-bank.",
+      "southSide": "Tidal marsh west and moorage east leave dry casting footing needing confirmation."
+    }
+  ],
+  "limitations": [
+    "Direct automated requests to https://oregonfishingclub.com/map/, https://oregonfishingclub.com/fishing/, and https://oregonfishingclub.com/faqs/ returned HTTP 403; all three pages were verified live in a headless Playwright browser session on December 29, 2026.",
+    "Clatsop County's older master plan URL https://www.clatsopcounty.gov/media/11356 returned HTTP 404; the live County Parks and Recreational Lands PDF was retrieved from https://www.clatsopcounty.gov/DocumentCenter/View/982/County-Parks-and-Recreational-Lands.",
+    "Clatsop County GIS (gis.co.clatsop.or.us) failed DNS lookup, maps.co.clatsop.or.us returned non-JSON HTML, and Tillamook County GIS (gisweb.co.tillamook.or.us) timed out; ownership relied on Oregon Parklands, Oregon State Marine Board, Oregon Shoreline Access Inventory, and the Clatsop County Recreational Lands Master Plan.",
+    "All 740 baseline data/spots.json records stay byte-for-byte unchanged, preserving all existing IDs, coordinates, scores, availability revisions, and personal records.",
+    "All prior sourceUrls on every updated data/coverage-audit.json row are preserved verbatim without removal.",
+    "Oregon Health Authority harmful algae bloom ArcGIS endpoint returned 64 records on December 29, 2026; active Precautions remain on North Fork Santiam River (object ID 131) and Devils Lake (object ID 119), with zero active alerts naming the North Fork Nehalem River or Lewis and Clark River."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Screened all 33 remaining deferred audit rows against live non-live Open Source Routing Machine driving durations from Vancouver, Washington city center (45.6387, -122.6615).",
+      "Queried Oregon State Marine Board Boating_Access_Sites_OA FeatureServer layer 0, Oregon Shoreline Access Inventory FeatureServer layer 0, and Oregon Parklands FeatureServer layer 0 across Clatsop, Tillamook, Benton, Linn, Polk, Marion, and Lincoln counties.",
+      "Checked live Oregon Department of Fish and Wildlife Northwest Zone regulations, Regulation Updates, North Nehalem Hatchery Visitors' Guide, Easy Angling Northwest Zone, and trout stocking schedule.",
+      "Checked live Oregon Health Authority fish consumption advisories and the harmful algae bloom ArcGIS points service (64 records) on December 29, 2026."
+    ],
+    "pass2ManagerPdfsBrowserAndImagery": [
+      "Parsed the live Clatsop County Recreational Lands Master Plan PDF (Table 21, page 71 matrix, page 96 North Fork Nehalem County Park, and page 110 Lewis and Clark Boat Ramp).",
+      "Parsed the Tillamook Estuaries Partnership Nestucca and Sand Lake Water Guide Book PDF and live Tillamook County Boat Launches page.",
+      "Verified https://oregonfishingclub.com/property-sitemap.xml (31 URLs: 29 mapped as ofc-* listings and 2 excluded on rows 958 and 959) and opened /map/, /fishing/, and /faqs/ in headless Playwright to confirm member sign-in gates.",
+      "Inspected centered Esri World Imagery exports for North Nehalem Fish Hatchery (July 23, 2025, Vantor Vivid 0.34-meter), Lewis and Clark River Boat Ramp (July 7, 2025, Vantor Vivid 0.34-meter), Condor Bridge (April 17, 2024 plus OSIP 2024), and Jackson's Drift (October 29, 2019 plus OSIP 2024)."
+    ],
+    "reconciliationSummary": "Reconciled all 33 remaining deferred rows in place (27 existing, 1 added, 3 duplicate bundled rows unpacked into 5 appended individual rows, and 2 unresolved Oregon Fishing Club rows) and refreshed 2 sibling summary rows (1274 and 1285), bringing data/coverage-audit.json from 1,805 to 1,810 rows with 0 deferred remaining and data/spots.json from 740 to 742 locations (265 Washington and 477 Oregon)."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1810,
+    "added": 642,
+    "existing": 280,
+    "excluded": 460,
+    "deferred": 0,
+    "outside-range": 294,
+    "unresolved": 93,
+    "duplicate": 41
+  }
+}

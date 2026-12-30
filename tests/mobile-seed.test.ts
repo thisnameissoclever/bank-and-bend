@@ -4,14 +4,14 @@ import {readFile} from 'node:fs/promises';
 import {developmentSeed, liveSeed} from '../scripts/build-mobile-seed.ts';
 import {reconstructCatalog} from '../lib/catalog.ts';
 import {sha256} from '../lib/catalog-files.ts';
-import {publicSpot} from '../lib/public-research.ts';
+import {publicSpot,publicVisitorSpot} from '../lib/public-research.ts';
 import type {Spot} from '../lib/model.ts';
 
 test('development seed reconstructs every public spot', async () => {
  const files = await developmentSeed();
  const source = JSON.parse(await readFile(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[];
  const restored = await reconstructCatalog(JSON.parse(files.list.body), files.shards.map(part => part.body), sha256);
- assert.deepEqual(restored.spots, source.map(publicSpot));
+ assert.deepEqual(restored.spots, source.map(spot => publicVisitorSpot(publicSpot(spot))));
 });
 
 test('live seed verifies every body and rejects damaged shards', async () => {

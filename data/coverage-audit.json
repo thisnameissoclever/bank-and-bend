@@ -43,13 +43,13 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 640,
-    "existing": 251,
+    "added": 642,
+    "existing": 280,
     "excluded": 460,
-    "deferred": 33,
+    "deferred": 0,
     "outside-range": 294,
-    "unresolved": 89,
-    "duplicate": 38
+    "unresolved": 93,
+    "duplicate": 41
   },
   "candidates": [
     {
@@ -9850,13 +9850,14 @@
       "name": "Buena Vista County Park boat ramp and bank",
       "region": "Polk County and mid-Willamette",
       "pass": "both",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "disposition": "existing",
+      "checkedAt": "2026-12-29",
       "evidence": "The county lists fishing and parking and the state confirms that the ramp is open. Aerials show paved parking and an open bank immediately south of the ramp. The public road screen is about 101 minutes.",
       "sourceUrls": [
         "https://www.polkcountyor.gov/712/Buena-Vista",
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
-        "https://www.youtube.com/watch?v=dBSMhVsBXbI"
+        "https://www.youtube.com/watch?v=dBSMhVsBXbI",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/70"
       ],
       "marineBoardAssetIds": [
         70
@@ -9866,8 +9867,9 @@
         "south": "A grass-and-gravel margin is visible. Winter footing and current bank width need verification."
       },
       "remainingEvidence": "Need a precise dry casting position with slope and water-stage evidence after the launch rebuild. Fee signage is unconfirmed.",
-      "status": "deferred",
-      "reason": "The county lists fishing and parking and the state confirms that the ramp is open. Aerials show paved parking and an open bank immediately south of the ramp. The public road screen is about 101 minutes."
+      "status": "existing",
+      "reason": "Reconciled December 29, 2026 at 102.3 minutes (73.9 miles) non-live OSRM road time from Vancouver city center. Matches active supported willamette-buena-vista-park-bank on the south ramp bank; the north side stays wooded and dock-adjacent without an independent verified dry casting position.",
+      "matchedSpotId": "willamette-buena-vista-park-bank"
     },
     {
       "name": "Buena Vista Ferry Ramp",
@@ -9895,12 +9897,13 @@
       "name": "Green's Bridge",
       "region": "Linn and Marion counties and North Santiam",
       "pass": "both",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "disposition": "existing",
+      "checkedAt": "2026-12-29",
       "evidence": "The current Marine Board report opens the gate without a key through June 2027. Oregon Department of Fish and Wildlife owns the approach and documents public angler use and gate-side parking. The public drive estimate reaches the bridge vicinity in 95 minutes.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
-        "https://www.dfw.state.or.us/news/2023/05_May/052623b.asp"
+        "https://www.dfw.state.or.us/news/2023/05_May/052623b.asp",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/336"
       ],
       "marineBoardAssetIds": [
         336
@@ -9910,27 +9913,31 @@
         "west": "Farm and greenhouse roads provide no established public approach."
       },
       "remainingEvidence": "Resolve the turn and gate parking in a clearer frame. Canopy hides a dry bank position and the router snapped to the bridge road.",
-      "status": "deferred",
-      "reason": "The current Marine Board report opens the gate without a key through June 2027. Oregon Department of Fish and Wildlife owns the approach and documents public angler use and gate-side parking. The public drive estimate reaches the bridge vicinity in 95 minutes."
+      "status": "existing",
+      "reason": "Reconciled December 29, 2026 at 96.6 minutes (73.9 miles) non-live OSRM road time from Vancouver city center. Matches active supported north-santiam-greens-bridge-angler-access; Oregon State Marine Board object ID 336 confirms the gate stays open without a key through June 2027.",
+      "matchedSpotId": "north-santiam-greens-bridge-angler-access"
     },
     {
       "name": "Fishermen's Bend fishing overlook",
       "region": "Marion County and North Santiam",
       "pass": "both",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "disposition": "existing",
+      "checkedAt": "2026-12-29",
       "evidence": "The Bureau of Land Management lists limited day use at River Loop, a trail to the fishing overlook, legal parking, and a $5 car fee. Its brochure labels a fishing and river viewing area.",
       "sourceUrls": [
         "https://www.blm.gov/visit/fishermens-bend",
         "https://www.blm.gov/sites/default/files/documents/files/nwo_fishermensbend_brochure.pdf",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1262",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json"
       ],
       "marineBoardAssetIds": [
         1262
       ],
       "remainingEvidence": "Tie the accessible fishing overlook to present-day legal parking and the exact continuous trail. Check the North Fork Santiam bloom notice that may apply here.",
-      "status": "deferred",
-      "reason": "The Bureau of Land Management lists limited day use at River Loop, a trail to the fishing overlook, legal parking, and a $5 car fee. Its brochure labels a fishing and river viewing area."
+      "status": "existing",
+      "reason": "Reconciled December 29, 2026 at 108.2 minutes (83.8 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved north-santiam-fishermens-bend-overlook; Oregon Health Authority harmful algae bloom precaution object ID 131 stays noted on the North Fork Santiam River.",
+      "matchedSpotId": "north-santiam-fishermens-bend-overlook"
     },
     {
       "name": "Cathedral Park upstream fishing pier",
@@ -10032,50 +10039,58 @@
       "name": "Cheadle Lake Regional Park",
       "region": "Linn County and Lebanon",
       "pass": "both",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "disposition": "existing",
+      "checkedAt": "2026-12-29",
       "evidence": "The Marine Board's closure was expected through November. Lebanon's current improvements page lists paths and gates still under work. The city's original notice allows trail entry from River Road during the construction parking closure.",
       "sourceUrls": [
         "https://www.lebanonoregon.gov/635/Cheadle-Lake-Regional-Park-Improvements",
         "https://www.lebanonoregon.gov/m/newsflash/Home/Detail/146",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1363"
       ],
       "remainingEvidence": "Need a dated reopening of the main lot or confirmation of a usable legal fishing approach from River Road.",
-      "status": "deferred",
-      "reason": "The Marine Board's closure was expected through November. Lebanon's current improvements page lists paths and gates still under work. The city's original notice allows trail entry from River Road during the construction parking closure."
+      "status": "existing",
+      "reason": "Reconciled December 29, 2026 at 118.2 minutes (92.4 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved cheadle-lake-main-park-fishing-access; Oregon State Marine Board object ID 1363 still lists the park improvement work notice.",
+      "matchedSpotId": "cheadle-lake-main-park-fishing-access"
     },
     {
       "name": "Sandpoint Park lake beach",
       "region": "Lincoln County and Devils Lake",
       "pass": "manager inventories",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "disposition": "existing",
+      "checkedAt": "2026-12-29",
       "evidence": "Lincoln City's independent inventory describes a public ramp-to-beach path. The park is separate from the Regatta and state east-side fishing entries.",
       "sourceUrls": [
         "https://www.lincolncityparksandrec.org/parks",
-        "https://www.lincolncityparksandrec.org/parks-trails-beach-accesses"
+        "https://www.lincolncityparksandrec.org/parks-trails-beach-accesses",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1343",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json"
       ],
       "remainingEvidence": "Verify legal parking, allowed casting at the public beach, and a dry stance apart from normal beach visitors.",
-      "status": "deferred",
-      "reason": "Lincoln City's independent inventory describes a public ramp-to-beach path. The park is separate from the Regatta and state east-side fishing entries."
+      "status": "existing",
+      "reason": "Reconciled December 29, 2026 at 142.9 minutes (94.8 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive blocked swim-beach listing devils-lake-sandpoint-park-bank; Oregon Health Authority harmful algae bloom precaution object ID 119 stays active for Devils Lake.",
+      "matchedSpotId": "devils-lake-sandpoint-park-bank"
     },
     {
       "name": "Knappa Docks and alternative banks",
       "region": "Clatsop County and lower Columbia",
       "pass": "state inventories",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "disposition": "existing",
+      "checkedAt": "2026-12-29",
       "evidence": "Prior documented drive screen is 103.1 minutes. The geometry falls within the established envelope. Current 2026 regulations list a Blind Slough and Knappa Slough select area with keeper hatchery fish.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
-        "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/10",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1262"
       ],
       "marineBoardAssetIds": [
         10
       ],
       "remainingEvidence": "Need both sides reviewed for public parking and a dry position clear of the dock and private frontage.",
-      "status": "deferred",
-      "reason": "Prior documented drive screen is 103.1 minutes. The geometry falls within the established envelope. Current 2026 regulations list a Blind Slough and Knappa Slough select area with keeper hatchery fish."
+      "status": "existing",
+      "reason": "Reconciled December 29, 2026 at 101.5 minutes (75.2 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved columbia-knappa-docks-bank; nearby public Blind Slough and Columbia River alternatives columbia-aldrich-point-ramp-bank and westport-bank are separately mapped.",
+      "matchedSpotId": "columbia-knappa-docks-bank"
     },
     {
       "name": "Cullaby Lake County Park",
@@ -10109,9 +10124,9 @@
     {
       "name": "Trask River Hospital Hole paid bank",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "ODFW places the privately owned, fee-access bank on Trask River tidewater. An independent guide describes public use and separates Hospital Hole from the Highway 101 and Steiner sites. The current county inventory gives no private operator terms. ODFW closes Chinook targeting and retention in the applicable Tillamook system through December 31.",
+      "status": "existing",
+      "matchedSpotId": "trask-river-hospital-hole-paid-bank",
+      "reason": "Reconciled December 29, 2026 at 116.1 minutes (82.2 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved paid-bank listing trask-river-hospital-hole-paid-bank; current private operator terms and entrance remain open.",
       "sourceUrls": [
         "https://myodfw.com/articles/easy-angling-northwest-zone",
         "https://myodfw.com/articles/regulation-updates",
@@ -10120,7 +10135,7 @@
         "https://myodfw.com/recreation-report/fishing-report/northwest-zone"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR",
       "remainingEvidence": "Identify the current operator, permitted visitor dates and fee, the authorized parking space, and the continuous route from the entrance to a dry bank.",
       "aliases": [
@@ -10229,9 +10244,9 @@
     {
       "name": "Mugg County Park casting deck",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The county facilities directory calls this a public fishing dock. The current no-pass listing describes river access. The county parking study identifies about two unstriped gravel spaces between Brooten Road and the park. Its March 2018 photograph shows a 15-minute sign, a fence opening, the restroom path, and the railed overlook. Oregon’s summer 2024 aerial shows the same park space and the adjacent, larger commercial boat-launch area. The park road screen is 148.3 minutes.",
+      "status": "existing",
+      "matchedSpotId": "nestucca-mugg-county-park-fishing-deck",
+      "reason": "Reconciled December 29, 2026 at 149.7 minutes (97.0 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved nestucca-mugg-county-park-fishing-deck; the adjoining private Nestucca Sporting Goods ramp (Oregon State Marine Board object ID 100) has no separate documented public bank-fishing access.",
       "sourceUrls": [
         "https://www.tillamookcounty.gov/parks/page/boat-launches",
         "https://pacificcity.org/parks/main.html",
@@ -10241,10 +10256,11 @@
         "https://tillamookcoast.com/wp-content/uploads/2021/01/Final-TM1_Inventory_2018-03-15.pdf#page=17",
         "https://www.tillamookcounty.gov/sites/default/files/fileattachments/community_development/page/8601/parking_management_plan_2019-10-30.pdf#page=11",
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13799325.795%2C5653951.890%2C-13799055.795%2C5654154.390&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
-        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13799290.644%2C5654003.480%2C-13799166.644%2C5654096.480&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg"
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13799290.644%2C5654003.480%2C-13799166.644%2C5654096.480&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/100"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR",
       "remainingEvidence": "Check the current parking signs at the two county spaces or confirm an alternate legal parking route suitable for a fishing visit. Verify where the county permits anglers to cast from the park deck and whether that position clears vegetation at practical tides.",
       "aliases": [
@@ -10276,9 +10292,9 @@
     {
       "name": "Cape Meares Loop boat ramp and roadside bank",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The county lists a no-pass unimproved ramp and limited roadside parking at the Cape Meares Loop junction. The Marine Board describes the launch as open and warns that launching can encroach on Bayocean Road. The Oregon aerial shows a narrow pullout and launch apron about 0.4 km southwest of the public fishing dock. The road screen is 122.8 minutes.",
+      "status": "existing",
+      "matchedSpotId": "cape-meares-lake-bayocean-roadside-bank",
+      "reason": "Reconciled December 29, 2026 at 124.2 minutes (88.2 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved roadside listing cape-meares-lake-bayocean-roadside-bank, separate from cape-meares-lake-bayocean-fishing-dock.",
       "sourceUrls": [
         "https://www.tillamookcounty.gov/1500/Boat-Launches",
         "https://www2.co.tillamook.or.us/Various/FacilitiesAndLocations.htm",
@@ -10288,7 +10304,7 @@
         "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13797938.357%2C5701248.840%2C-13797838.357%2C5701323.840&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR",
       "remainingEvidence": "Confirm current signs for bank-only parking, a dry step-down past the riprap, and a public casting stance clear of the launch apron and traveled road.",
       "relatedSpotId": "cape-meares-lake-bayocean-fishing-dock"
@@ -10350,46 +10366,54 @@
       "name": "Wilson River Footbridge trail access",
       "region": "Tillamook County and Wilson River",
       "pass": "manager inventories",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "disposition": "existing",
+      "checkedAt": "2026-12-29",
       "evidence": "The forest agency's notice lists a landslide break in the Footbridge-to-Keenig trail and separate planned work beginning November 30 at Footbridge.",
       "sourceUrls": [
         "https://www.oregon.gov/ODF/Recreation/Pages/NonMotorizedTrails.aspx",
-        "https://myodfw.com/articles/easy-angling-northwest-zone"
+        "https://myodfw.com/articles/easy-angling-northwest-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1184"
       ],
       "remainingEvidence": "No dated reopening of the Footbridge entrance or independent safe dry footing was established from these records.",
-      "status": "deferred",
-      "reason": "The forest agency's notice lists a landslide break in the Footbridge-to-Keenig trail and separate planned work beginning November 30 at Footbridge."
+      "status": "existing",
+      "reason": "Reconciled December 29, 2026 at 85.6 minutes (61.5 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive blocked listing wilson-river-footbridge-day-use-bank.",
+      "matchedSpotId": "wilson-river-footbridge-day-use-bank"
     },
     {
       "name": "Gnat Creek campground and walk-in bank",
       "region": "Clatsop County and lower Columbia",
       "pass": "manager inventories",
-      "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "disposition": "existing",
+      "checkedAt": "2026-12-29",
       "evidence": "Oregon Department of Forestry identifies an open public campground with fishing and day use. The older gate and fishery reach notes do not establish an exact access for keeper fish.",
       "sourceUrls": [
         "https://www.oregon.gov/odf/recreation/pages/camp.aspx",
-        "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1264"
       ],
       "remainingEvidence": "Confirm the campground's public bank and regulation boundary independently of the nearby hatchery and downstream select fishery.",
-      "status": "deferred",
-      "reason": "Oregon Department of Forestry identifies an open public campground with fishing and day use. The older gate and fishery reach notes do not establish an exact access for keeper fish."
+      "status": "existing",
+      "reason": "Reconciled December 29, 2026 at 93.4 minutes (70.1 miles) non-live OSRM road time from Vancouver city center. Matches existing active supported campground bank listing gnat-creek-campground-bank, separate from gnat-creek-hatchery-bank.",
+      "matchedSpotId": "gnat-creek-campground-bank"
     },
     {
       "name": "Oregon Fishing Club member properties",
       "region": "Multiple Oregon counties and waters",
       "pass": "manager inventories",
       "disposition": "unresolved",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "evidence": "The operator advertises private stocked ponds and river properties and lists member-only locations. Existing access records retain their separate park or operator route constraints.",
       "sourceUrls": [
         "https://oregonfishingclub.com/map/",
-        "https://oregonfishingclub.com/"
+        "https://oregonfishingclub.com/",
+        "https://oregonfishingclub.com/property-sitemap.xml",
+        "https://oregonfishingclub.com/fishing/",
+        "https://oregonfishingclub.com/faqs/"
       ],
       "remainingEvidence": "The public map provides no new permission or gate instructions. Obtain property-specific entrance, legal parking, and authorized fishing positions before adding a new member access.",
-      "status": "deferred",
-      "reason": "The operator advertises private stocked ponds and river properties and lists member-only locations. Existing access records retain their separate park or operator route constraints."
+      "status": "unresolved",
+      "reason": "Live December 29, 2026 check of property-sitemap.xml returned 31 URLs (29 already mapped as ofc-* listings and 2 excluded on rows 958 and 959). Headless browser verification of /map/, /fishing/, and /faqs/ confirmed member login gates hide any unlisted property locations, parking areas, and gate rules, leaving unlisted club waters as a coverage question without individual named sites.",
+      "matchedSpotId": null
     },
     {
       "name": "Black Lake WDFW launch",
@@ -11622,16 +11646,17 @@
     {
       "name": "Green's Bridge",
       "region": "or-mid-willamette",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The Marine Board now reports the gate open to the public without a key through June 2027. The ODFW access notice confirms its road from Densmore and a public lot before the gate. New aerials show the east-side approach turning south from the bridge road. The road router returned 95 minutes and snapped to Jefferson-Scio Drive. Thick trees cover the final ramp and both shore margins. Farms and homes occupy the other bridge approaches. 2026-12-27 note: The site is on the map as north-santiam-greens-bridge-angler-access, now active with parking and bank pins.",
+      "status": "existing",
+      "matchedSpotId": "north-santiam-greens-bridge-angler-access",
+      "reason": "Reconciled December 29, 2026 at 96.6 minutes (73.9 miles) non-live OSRM road time from Vancouver city center. Duplicate legacy row matching active supported north-santiam-greens-bridge-angler-access; Oregon State Marine Board object ID 336 confirms the gate stays open without a key through June 2027.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://www.dfw.state.or.us/news/2023/05_May/052623b.asp",
-        "https://guidedfloats.com/water/or/north-santiam-river/map/"
+        "https://guidedfloats.com/water/or/north-santiam-river/map/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/336"
       ],
       "auditRegion": "or-mid-willamette",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -11699,31 +11724,33 @@
     {
       "name": "Cheadle Lake main ramp and River Road route",
       "region": "or-linn-benton",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "Lebanon lists parking pavement and markings complete, with pedestrian paths and entrance gates still underway. Its construction notice sends visitors to River Road and restricts use to designated trails. The Marine Board still posts the dated work closure. The ramp aerial shows two shores adjoining the launch parking affected by construction.",
+      "status": "existing",
+      "matchedSpotId": "cheadle-lake-main-park-fishing-access",
+      "reason": "Reconciled December 29, 2026 at 118.2 minutes (92.4 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved cheadle-lake-main-park-fishing-access; Oregon State Marine Board object ID 1363 still lists the park improvement work notice.",
       "sourceUrls": [
         "https://lebanonoregon.gov/m/NewsFlash/Home/Detail/146",
         "https://www.lebanonoregon.gov/635/Cheadle-Lake-Regional-Park-Improvements",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1363"
       ],
       "auditRegion": "or-linn-benton",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Sandpoint Park beach and hand entry",
       "region": "or-lincoln-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "Lincoln City and its parks plan show a public lake beach, a small parking area, and a ramp to the beach at the NE Loop Drive end. The city describes it for swimming and labels different Devils Lake parks as fishing areas. The corrected GIS-centered image shows the small access between residential shorelines. The earlier image captured a different bank.",
+      "status": "existing",
+      "matchedSpotId": "devils-lake-sandpoint-park-bank",
+      "reason": "Reconciled December 29, 2026 at 142.9 minutes (94.8 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive blocked swim-beach listing devils-lake-sandpoint-park-bank; Oregon Health Authority harmful algae bloom precaution object ID 119 stays active for Devils Lake.",
       "sourceUrls": [
         "https://www.lincolncityparksandrec.org/parks-1/sandpoint-park",
         "https://www.lincolncityor.gov/departments/parks-open-space-trails-and-beach-access/north-city-parks/sandpoint-park",
-        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1343"
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1343",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json"
       ],
       "auditRegion": "or-lincoln-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -11786,16 +11813,16 @@
     {
       "name": "Hyak Park ramp margins",
       "region": "or-linn-benton",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The county site has a road-end lot; the independent water trail documents current and riprap at the launch and little lateral staging room. The aerial shows dense trees on both sides and a narrow access lane. The route screen is 106 minutes, with the snap at the ramp end.",
+      "status": "existing",
+      "matchedSpotId": "willamette-hyak-park-bank",
+      "reason": "Reconciled December 29, 2026 at 107.4 minutes (81.5 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing willamette-hyak-park-bank.",
       "sourceUrls": [
         "https://willamettewatertrail.org/map/hyak-park/",
         "https://nape.bentoncountyor.gov/directory/",
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1018"
       ],
       "auditRegion": "or-linn-benton",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -11888,32 +11915,36 @@
     {
       "name": "Fishermen's Bend accessible fishing overlook",
       "region": "or-mid-willamette",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "BLM reports limited fee day use at River Loop and the overlook, with no camping. The official historical site map and brochure place the accessible fishing feature west of the old campground loop. A new wide aerial shows the post-fire roads and continuous riverbank vegetation. The recreation listing supports a walk and fish use. The July 2 North Fork Santiam cyanobacteria precaution continues in the OHA list, with site extent to check.",
+      "status": "existing",
+      "matchedSpotId": "north-santiam-fishermens-bend-overlook",
+      "reason": "Reconciled December 29, 2026 at 108.2 minutes (83.8 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved north-santiam-fishermens-bend-overlook; Oregon Health Authority harmful algae bloom precaution object ID 131 stays noted on the North Fork Santiam River.",
       "sourceUrls": [
         "https://www.blm.gov/visit/fishermens-bend",
         "https://www.recreation.gov/activitypass/AP21399",
         "https://www.blm.gov/sites/blm.gov/files/documents/files/nwo_fishermensbend_brochure.pdf#page=2",
-        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx"
+        "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1262",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json"
       ],
       "auditRegion": "or-mid-willamette",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Knappa Docks and tidal beach",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The Estuary Partnership identifies free day parking and a small upstream beach that largely submerges at high tide. The land trust distinguishes the former dock site and an on-water route to its holdings. The fixed road screen is 105.4 minutes. Aerial detail shows a road-end clearing, small shoreline opening, and adjoining residential areas.",
+      "status": "existing",
+      "matchedSpotId": "columbia-knappa-docks-bank",
+      "reason": "Reconciled December 29, 2026 at 101.5 minutes (75.2 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved columbia-knappa-docks-bank; nearby public Blind Slough and Columbia River alternatives remain separately mapped.",
       "sourceUrls": [
         "https://www.estuarypartnership.org/locations/launch-point/knappa-docks",
         "https://nclctrust.org/properties-accessible-by-canoe-and-kayak/",
-        "https://www.eregulations.com/oregon/fishing/columbia-river-zone"
+        "https://www.eregulations.com/oregon/fishing/columbia-river-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/10",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1262"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -11962,15 +11993,17 @@
     {
       "name": "Lewis and Clark River County ramp",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The county park plan describes a boat-ramp-only state license and no recorded upland interest at the ramp property. The 139.9-minute road screen reaches the bridge area. Imagery shows a grass verge and developed launch on a bend and private-looking adjacent upland.",
+      "status": "added",
+      "matchedSpotId": "lewis-clark-river-county-ramp-bank",
+      "reason": "Added December 29, 2026 as inactive unresolved listing lewis-clark-river-county-ramp-bank (136.0 minutes, 94.7 miles non-live OSRM road time from Vancouver city center). Clatsop County Recreational Lands Master Plan (Table 21, page 71, and page 110) lists primitive parking, a boat launch, and a fishing area under a 1996 Oregon Department of State Lands submersible-land license, while noting no recorded upland deed or easement between Logan Road and the river. July 7, 2025 imagery shows a compact roadside pullout; upland parking title and dry casting footing outside the launch lane need confirmation.",
       "sourceUrls": [
         "https://www.clatsopcounty.gov/media/11356#page=44",
-        "https://www.nps.gov/places/netul-river-trail.htm"
+        "https://www.nps.gov/places/netul-river-trail.htm",
+        "https://www.clatsopcounty.gov/DocumentCenter/View/982/County-Parks-and-Recreational-Lands",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1401"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -12058,33 +12091,36 @@
     {
       "name": "Wilson River Footbridge Day Use shoreline",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The Oregon Forestry trail status identifies a Wilson River Trail landslide closure and an additional temporary Footbridge route problem on the public road notice. The image shows a gravel parking spur and pale river margins at the forest opening, with heavy overhead vegetation. ODFW separately identifies several bank fishing trailheads in the river corridor. December has few early winter steelhead and Chinook angling is closed.",
+      "status": "existing",
+      "matchedSpotId": "wilson-river-footbridge-day-use-bank",
+      "reason": "Reconciled December 29, 2026 at 85.6 minutes (61.5 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive blocked listing wilson-river-footbridge-day-use-bank.",
       "sourceUrls": [
         "https://www.oregon.gov/ODF/Recreation/Pages/NonMotorizedTrails.aspx",
         "https://www.oregon.gov/odf/recreation/pages/roadclosure.aspx",
         "https://myodfw.com/articles/easy-angling-northwest-zone",
-        "https://myodfw.com/recreation-report/fishing-report/northwest-zone"
+        "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1184"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Gnat Creek Campground and hatchery river edges",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The county inventory and state campground map describe a primitive public campground and separate hatchery visitor complex. The Northwest Zone rules allow hatchery fishing in specified lower Gnat Creek reaches. Both imagery frames show the public road context. Tree cover hides the campground creek, and the hatchery lot is separated from the visible bank by facility land.",
+      "status": "duplicate",
+      "matchedSpotId": "gnat-creek-campground-bank",
+      "reason": "Superseded bundled row unpacked on December 29, 2026 across row 837 (gnat-creek-campground-bank, 93.4 minutes) and the newly appended individual row for Gnat Creek Hatchery river bank (gnat-creek-hatchery-bank, 91.2 minutes).",
       "sourceUrls": [
         "https://www.oregon.gov/odf/recreation/guides/gnat-creek-campground-map.pdf",
         "https://www.clatsopcounty.gov/media/30111#page=49",
         "https://www.oregonhikers.org/field_guide/Gnat_Creek_Hike",
-        "https://www.eregulations.com/oregon/fishing/northwest-zone"
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1264",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1265"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -12196,16 +12232,17 @@
     {
       "name": "Club properties absent from the public sitemap",
       "region": "or-mid-willamette",
-      "status": "deferred",
+      "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "The property sitemap contains 31 URLs. Twenty-nine exactly match existing catalog source URLs and two named properties are separately excluded for scope. Club pages report 26 lakes and ponds plus 17 or 18 river locations. A public property page can represent multiple individual waters, as Erickson and Highland show. Operator public material does not identify the represented route and retention terms for all locations.",
+      "reason": "Live December 29, 2026 headless browser verification confirmed /fishing/ advertises 26 lakes and ponds plus 18 river locations while /map/ requires member sign-in, and property-sitemap.xml still contains 31 URLs (29 mapped, 2 excluded at rows 958 and 959). Unlisted club properties stay an unnamed inventory-total coverage question supplying no individual location to count or map.",
       "sourceUrls": [
         "https://oregonfishingclub.com/property-sitemap.xml",
         "https://oregonfishingclub.com/fishing/",
-        "https://oregonfishingclub.com/faqs/"
+        "https://oregonfishingclub.com/faqs/",
+        "https://oregonfishingclub.com/map/"
       ],
       "auditRegion": "or-mid-willamette",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -12320,9 +12357,9 @@
     {
       "name": "Three Rivers public fishing hole below Cedar Creek Hatchery",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "ODFW identifies angler parking at the state hatchery and a seasonal youth fishery downriver of the deadline. An independent July 2026 OPB photo shows a public fishing hole near a closely adjoining posted private boundary. The corrected hatchery location screened at 138.2 minutes. State and Esri aerials show the raceways, heavily wooded approach, and channel, with the last walk and legal standing side obscured. A 2026 ODFW release article describes smolts in the basin and does not confirm a catchable trout release.",
+      "status": "existing",
+      "matchedSpotId": "three-rivers-cedar-creek-hatchery-public-bank",
+      "reason": "Reconciled December 29, 2026 at 139.4 minutes (92.8 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing three-rivers-cedar-creek-hatchery-public-bank.",
       "sourceUrls": [
         "https://myodfw.com/articles/fishing-opportunities-youth-and-disabled-anglers",
         "https://www.opb.org/article/2026/08/21/fishing-oregon-rivers-outdoors-trespassing/",
@@ -12331,15 +12368,15 @@
         "https://myodfw.com/articles/regulation-updates"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Condor Bridge and Jackson’s Drift near Hebo",
       "region": "or-north-coast",
-      "status": "deferred",
+      "status": "duplicate",
       "matchedSpotId": null,
-      "reason": "A local outfitter describes a keeper fishery from the Condor ledge and mentions Jackson’s Drift. USGS identifies the Condor crossing. The estuary partnership’s First Bridge launch is farther upstream near Beaver. The specialist Nestucca guide identifies Jackson’s Drift as permission-based. The available sources do not establish legal bridge parking or a continuous public walking path to the Condor ledge.",
+      "reason": "Superseded bundled row unpacked on December 29, 2026 into two newly appended individual off-map unresolved rows: Condor Bridge (Nestucca River at US 101 north of Hebo, 139.5 minutes) and Jackson's Drift (Nestucca River above Three Rivers confluence, 144.1 minutes).",
       "sourceUrls": [
         "https://www.nestuccavalleysportinggoods2.com/hebo-deli-and-sporting-goods-blog.html",
         "https://store.usgs.gov/assets/MOD/StoreFiles/DenverPDFs/24K/OR/OR_Hebo_1985_geo.pdf#page=1",
@@ -12347,7 +12384,7 @@
         "https://keystonedsteel.com/app/guides/nestucca-river-deep-dive/"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -12397,17 +12434,18 @@
     {
       "name": "Knight Park Salmon River bank fishing boundary recheck",
       "region": "or-lincoln-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "OAR 635-008-0117 confirms fish-oriented public use of the Knight Park access. Lincoln County lists separate vehicle parking and a busy boat launch. The aerial and Westwind’s ground image identify a narrow west-side area at the boarding walkway and exposed tidal mud to the east. The launch operates as a current salmon rule boundary. An independent account confirms general bank use but does not identify where people can stand outside ramp and dock traffic.",
+      "status": "existing",
+      "matchedSpotId": "salmon-river-knight-park-bank",
+      "reason": "Reconciled December 29, 2026 at 144.0 minutes (94.5 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing salmon-river-knight-park-bank.",
       "sourceUrls": [
         "https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=289348",
         "https://www.co.lincoln.or.us/1070/Knight-Park",
         "https://westwind.org/10684-2/",
-        "https://myodfw.com/articles/regulation-updates"
+        "https://myodfw.com/articles/regulation-updates",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/347"
       ],
       "auditRegion": "or-lincoln-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -12465,54 +12503,57 @@
     {
       "name": "Farmer Creek public ramp margins",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "OSMB confirms the state drift-boat ramp is open. The water trail and an independent launch photo locate the widening near the highway bridge. New imagery shows gravel parking and the main launch edge without a separate verified walking route to the narrower shore outside the lane. The road is 136.5 minutes to the approach.",
+      "status": "existing",
+      "matchedSpotId": "nestucca-farmer-creek-vicinity-bank",
+      "reason": "Reconciled December 29, 2026 at 137.9 minutes (98.2 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing nestucca-farmer-creek-vicinity-bank.",
       "sourceUrls": [
         "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
         "https://openboatlaunch.org/launch/farmer-creek-or/",
-        "https://tillamookcoast.com/wp-content/uploads/2024/07/water-guide-book-nestucca-and-sandlake.pdf#page=13"
+        "https://tillamookcoast.com/wp-content/uploads/2024/07/water-guide-book-nestucca-and-sandlake.pdf#page=13",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1260"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Fishers Point county drift-boat access and Fisher Tract alias",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "Tillamook County identifies a public paid-parking launch off Brooten Road south of Pacific City. Independent boating records use Fishers Point, and an informal guide uses Fisher Tract for a lower river bank and boat access. The state aerial shows a road-parallel pullout and narrow intertidal bank. The drive screens at 145.7 minutes.",
+      "status": "existing",
+      "matchedSpotId": "nestucca-fishers-point-bank",
+      "reason": "Reconciled December 29, 2026 at 147.1 minutes (95.9 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing nestucca-fishers-point-bank.",
       "sourceUrls": [
         "https://www.tillamookcounty.gov/parks/page/boat-launches",
         "https://usaboatramps.com/or/tillamook/fishers-point",
-        "https://guidedfloats.com/water/or/nestucca-river/map/"
+        "https://guidedfloats.com/water/or/nestucca-river/map/",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1325"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Woods County Campground riverside access",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "County day-use material lists limited parking and regional visitor material describes bank fishing by the Woods bridge. Aerials show several properties near the bridge on both riverbanks. The first roads pin screened at 150.1 minutes, within uncertainty of the range limit and absent a verified campground visitor parking point. Raines Resort offers separate lodging and parking.",
+      "status": "existing",
+      "matchedSpotId": "nestucca-woods-county-campground-bank",
+      "reason": "Reconciled December 29, 2026 at 151.0 minutes (97.4 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing nestucca-woods-county-campground-bank, retained on the map without removal.",
       "sourceUrls": [
         "https://www.tillamookcounty.gov/sites/default/files/fileattachments/parks_department/page/8546/day_use_access_fees_qa.pdf#page=2",
         "https://pacificcity.org/parks/main.html",
-        "https://www.rainesresort.net/home"
+        "https://www.rainesresort.net/home",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/546"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Nedonna Pond public walk-in and parking",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "ODFW’s event archive identifies this two-acre pond on the west side of US 101. The April 23 report confirms an April stocking, and the Tillamook schedule lists future plans. The shoreline inventory and USGS water reference fit the same pond. Imagery shows a short west roadside opening, residential frontage to the west and south, and vegetation east and north. Routing reaches the nearby road in about 134.1 minutes. The state taxlot service returned a blank taxlot for all four margins and did not establish a right to stand or park.",
+      "status": "existing",
+      "matchedSpotId": "nedonna-pond-west-side-bank",
+      "reason": "Reconciled December 29, 2026 at 135.5 minutes (99.3 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing nedonna-pond-west-side-bank.",
       "sourceUrls": [
         "https://www.dfw.state.or.us/news/2013/may/052313.asp",
         "https://www.oregonfishreports.com/fish_reports/237220/odfw-recreation-report.php",
@@ -12522,22 +12563,23 @@
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?f=image&bbox=-13797165.0319%2C5723231.7574%2C-13796685.0319%2C5723574.6145&bboxSR=3857&imageSR=3857&size=840%2C600&format=jpg&adjustAspectRatio=true"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Corvallis North Riverfront Park boat and shore margins",
       "region": "or-linn-benton",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The city distinguishes North Riverfront Park from the contiguous Riverfront Commemorative Park and identifies plans for controlled access across restored shore. It says the project is not active until funding is secured. The current state image shows dry west-bank sections. The nearby federal recreation article refers to the different North Riverfront Park in Independence. The Corvallis site route is 116.1 minutes.",
+      "status": "existing",
+      "matchedSpotId": "willamette-michaels-landing-bank",
+      "reason": "Reconciled December 29, 2026 at 117.5 minutes (88.6 miles) non-live OSRM road time from Vancouver city center. City of Corvallis confirms North Riverfront Park between 1st and 2nd Streets north of NW Tyler Avenue is formerly Michael's Landing (Oregon State Marine Board object ID 1027), matching active supported willamette-michaels-landing-bank.",
       "sourceUrls": [
         "https://www.corvallisoregon.gov/parksrec/page/north-riverfront-park-non-motorized-boat-launch-improvement-project",
         "https://usaboatramps.com/or/benton/north-riverfront-park",
-        "https://www.fws.gov/sites/default/files/documents/2026-04/fishwildlifenews-fall-winter-2026-new.pdf#page=31"
+        "https://www.fws.gov/sites/default/files/documents/2026-04/fishwildlifenews-fall-winter-2026-new.pdf#page=31",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1027"
       ],
       "auditRegion": "or-linn-benton",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -12641,49 +12683,57 @@
     {
       "name": "Lake Lytle 12th Avenue launch and north banks",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The city manages the north launch property and reports restroom and parking construction. The Marine Board says the north lot stays open and reports heavy milfoil. The north approach screens at 137.6 minutes. Arrangements for the proposed new north-end fishing deck and which shore is usable from the current lot need current confirmation.",
+      "status": "existing",
+      "matchedSpotId": "lake-lytle-12th-avenue-north-shore",
+      "reason": "Reconciled December 29, 2026 at 139.0 minutes (100.3 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing lake-lytle-12th-avenue-north-shore.",
       "sourceUrls": [
         "https://www.dfw.state.or.us/news/2012/April/041712b.asp",
         "https://visitrockawaybeach.org/outdoor/",
         "https://www.rockawaybeachoregon.gov/362/Lake-Lytle-Recreation-Area-Project",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/300",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/784"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "North Fork Nehalem county bank and state hatchery platform",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "The county plan identifies a primitive visitor lot and public bank fishing at North Fork Nehalem County Park. ODFW lists hatchery property fishing and restricts platform fishing to qualifying disability or disabled veteran permits. The December Northwest report identifies early hatchery winter steelhead and a small number of late hatchery coho. The designation applies to separate public and restricted points. New aerials show the county gravel approach and the hatchery’s developed grounds. Tree cover hides the final county bank route. A narrow river structure is visible in the hatchery frame. The visitor materials do not identify that structure as the permitted platform.",
+      "status": "duplicate",
+      "matchedSpotId": "north-fork-nehalem-county-park-bank",
+      "reason": "Superseded bundled row unpacked on December 29, 2026 into two newly appended individual rows: North Fork Nehalem County Park bank (existing, north-fork-nehalem-county-park-bank, 110.2 minutes) and North Nehalem Fish Hatchery bank and accessible platform (added, north-fork-nehalem-hatchery-bank, 110.6 minutes).",
       "sourceUrls": [
         "https://www.clatsopcounty.gov/media/11356#page=30",
         "https://myodfw.com/north-nehalem-hatchery-visitors-guide",
         "https://myodfw.com/articles/easy-angling-northwest-zone",
         "https://www.eregulations.com/oregon/fishing/northwest-zone",
-        "https://myodfw.com/recreation-report/fishing-report/northwest-zone"
+        "https://myodfw.com/recreation-report/fishing-report/northwest-zone",
+        "https://www.clatsopcounty.gov/DocumentCenter/View/982/County-Parks-and-Recreational-Lands",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/327",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1276",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1277",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
       "name": "Memaloose Point Tillamook Bay launch-side banks",
       "region": "or-north-coast",
-      "status": "deferred",
-      "matchedSpotId": null,
-      "reason": "ODFW identifies some bank fishing, the county identifies the public launch and fee parking, and the current Marine Board report identifies an open lot with potholes. Both landscape margins were opened. The west margin meets tidal marsh beyond grass, and the east margin meets buildings and moorage. The primary road estimate is 117.5 minutes.",
+      "status": "existing",
+      "matchedSpotId": "tillamook-bay-memaloose-point-bank",
+      "reason": "Reconciled December 29, 2026 at 118.8 minutes (84.2 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing tillamook-bay-memaloose-point-bank.",
       "sourceUrls": [
         "https://myodfw.com/articles/easy-angling-northwest-zone",
         "https://www.tillamookcounty.gov/parks/page/boat-launches",
-        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx"
+        "https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/376"
       ],
       "auditRegion": "or-north-coast",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -16414,11 +16464,12 @@
       "region": "Marion, Polk, and Benton Counties",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Kept off the map as unresolved pending funding/trail completion or public route verification. 2026-12-26 note: The Salem expansion added Goose Lake as goose-lake-willamette-mission-bank, inactive. 2026-12-27 note: The Goose Lake listing is active.",
+      "reason": "Superseded summary row. All three Mid-Willamette prior open leads are individually reconciled as of December 29, 2026: Goose Lake is mapped as goose-lake-willamette-mission-bank, Corvallis North Riverfront Park matches active willamette-michaels-landing-bank on row 981, and unmapped Oregon Fishing Club properties stay tracked on rows 838 and 960 as a member-login coverage question.",
       "sourceUrls": [
         "https://www.eregulations.com/oregon/fishing/willamette-zone"
       ],
-      "auditRegion": "or-omissions-2026-12-22"
+      "auditRegion": "or-omissions-2026-12-22",
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Columbia Gorge and Hood River Oregon State Marine Board launches matching baseline spots (9 Oregon State Marine Board rows + 1 prior deferred)",
@@ -16556,7 +16607,7 @@
       "region": "Clatsop and Tillamook Counties",
       "status": "duplicate",
       "matchedSpotId": null,
-      "reason": "Superseded on December 28, 2026 and split into individual entries: six added inactive listings (Morrison Eddy Campground, Roy Creek Boat Launch, Burton Fraser Boat Launch, Steiner Boat Launch, Parks Landing, and Bixby Boat Launch), two individual unresolved listings (Pope-Meeker Drift Boat Access and Fourth Bridge), standalone deferred Condor Bridge and Jackson's Drift, and standalone unresolved Smith Lake (Tillamook County).",
+      "reason": "Superseded on December 28, 2026 and split into individual entries: six added inactive listings (Morrison Eddy Campground, Roy Creek Boat Launch, Burton Fraser Boat Launch, Steiner Boat Launch, Parks Landing, and Bixby Boat Launch), two individual unresolved listings (Pope-Meeker Drift Boat Access and Fourth Bridge), standalone deferred Condor Bridge and Jackson's Drift, and standalone unresolved Smith Lake (Tillamook County). 2026-12-29 update: Condor Bridge and Jackson's Drift are now individually unpacked from row 969 as off-map unresolved entries.",
       "sourceUrls": [
         "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
         "https://tillamookcounty.gov/1500/Boat-Launches",
@@ -16565,7 +16616,7 @@
         "https://www.oregon.gov/odf/recreation/_api/web/GetList('/odf/recreation/Lists/guides')/items?$select=Id,Title,COVID_x002d_19_x0020_Updates,Modified&$top=500&$format=json"
       ],
       "auditRegion": "or-omissions-2026-12-22",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-29",
       "state": "OR"
     },
     {
@@ -24287,6 +24338,83 @@
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "Gnat Creek Hatchery river bank",
+      "region": "Clatsop County",
+      "state": "OR",
+      "status": "existing",
+      "matchedSpotId": "gnat-creek-hatchery-bank",
+      "checkedAt": "2026-12-29",
+      "reason": "Unpacked from bundled row 952 at 91.2 minutes (69.0 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing gnat-creek-hatchery-bank, separate from gnat-creek-campground-bank (row 837).",
+      "sourceUrls": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1265",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://www.oregon.gov/odf/recreation/guides/gnat-creek-campground-map.pdf"
+      ]
+    },
+    {
+      "name": "North Fork Nehalem County Park bank",
+      "region": "Nehalem · Clatsop County",
+      "state": "OR",
+      "status": "existing",
+      "matchedSpotId": "north-fork-nehalem-county-park-bank",
+      "checkedAt": "2026-12-29",
+      "reason": "Unpacked from bundled row 990 at 110.2 minutes (81.5 miles) non-live OSRM road time from Vancouver city center. Matches existing inactive unresolved listing north-fork-nehalem-county-park-bank (Clatsop County Recreational Lands Master Plan page 96, Shoreline Access Inventory object ID 1277, and Oregon Parklands object ID 2418).",
+      "sourceUrls": [
+        "https://www.clatsopcounty.gov/DocumentCenter/View/982/County-Parks-and-Recreational-Lands",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1277",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0"
+      ]
+    },
+    {
+      "name": "North Nehalem Fish Hatchery bank and accessible platform",
+      "region": "Nehalem · Clatsop County",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "north-fork-nehalem-hatchery-bank",
+      "checkedAt": "2026-12-29",
+      "reason": "Unpacked from bundled row 990 and added as inactive unresolved listing north-fork-nehalem-hatchery-bank (110.6 minutes, 81.6 miles non-live OSRM road time from Vancouver city center). Oregon Department of Fish and Wildlife owns the hatchery separately from Clatsop County parkland, allows general bank fishing in season, and restricts the dedicated platform to qualifying disability or disabled veteran permit holders; July 23, 2025 imagery hides shoreline paths, weir deadline signs, and visitor-only stalls under canopy.",
+      "sourceUrls": [
+        "https://myodfw.com/north-nehalem-hatchery-visitors-guide",
+        "https://myodfw.com/articles/easy-angling-northwest-zone",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/327",
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Shoreline_Access_Inventory/FeatureServer/0/1276",
+        "https://maps.prd.state.or.us/arcgis/rest/services/Land_ownership/Oregon_Parklands/FeatureServer/0",
+        "https://www.eregulations.com/oregon/fishing/northwest-zone",
+        "https://myodfw.com/articles/regulation-updates",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-123.778240%2C45.811920%2C-123.774240%2C45.814720&bboxSR=4326&imageSR=4326&size=960%2C720&format=jpg&f=image"
+      ]
+    },
+    {
+      "name": "Condor Bridge (Nestucca River at US 101 north of Hebo)",
+      "region": "Hebo · Tillamook County",
+      "state": "OR",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "reason": "Unpacked from bundled row 969 at 139.5 minutes (99.4 miles) non-live OSRM road time from Vancouver city center. Left off the map as unresolved because the site is absent from Oregon State Marine Board, Oregon Parklands, Oregon Shoreline Access Inventory, and Tillamook County Parks listings; summer 2024 state imagery shows active dairy pasture surrounding the US 101 bridge beside private club listing ofc-nestucca-river-1, with no verified public parking or shoreline easement outside private farmland and highway right-of-way.",
+      "sourceUrls": [
+        "https://www.nestuccavalleysportinggoods2.com/hebo-deli-and-sporting-goods-blog.html",
+        "https://store.usgs.gov/assets/MOD/StoreFiles/DenverPDFs/24K/OR/OR_Hebo_1985_geo.pdf#page=1",
+        "https://www.tillamookcounty.gov/1500/Boat-Launches",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13788572.62%2C5659762.16%2C-13788012.62%2C5660182.16&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg"
+      ]
+    },
+    {
+      "name": "Jackson's Drift (Nestucca River above Three Rivers confluence)",
+      "region": "Hebo · Tillamook County",
+      "state": "OR",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "checkedAt": "2026-12-29",
+      "reason": "Unpacked from bundled row 969 at 144.1 minutes (101.2 miles) non-live OSRM road time from Vancouver city center. Left off the map as unresolved because Jackson's Drift sits on private agricultural land where the local outfitter blog explicitly notes informal farmer permission has not been confirmed for 2026, lacking documented owner permission or paid-operator terms for map inclusion.",
+      "sourceUrls": [
+        "https://www.nestuccavalleysportinggoods2.com/hebo-deli-and-sporting-goods-blog.html",
+        "https://keystonedsteel.com/app/guides/nestucca-river-deep-dive/",
+        "https://www.tbnep.org/wp-content/uploads/2023/05/water-guide-book-nestucca-and-sandlake.pdf#page=17",
+        "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?f=image&bbox=-13789987.41%2C5658252.44%2C-13789347.41%2C5658732.44&bboxSR=3857&imageSR=3857&size=960%2C720&format=jpg"
+      ]
     }
   ],
   "researchReports": [
@@ -24327,7 +24455,8 @@
     "docs/research/2026-12-29-yamhill-molalla-upper-clackamas-coverage-expansion.md",
     "docs/research/2026-12-29-lane-mckenzie-eugene-revisit-coverage-expansion.md",
     "docs/research/2026-12-29-wa-interior-revisit-coverage-expansion.md",
-    "docs/research/2026-12-29-metro-gorge-west-revisit-coverage-expansion.md"
+    "docs/research/2026-12-29-metro-gorge-west-revisit-coverage-expansion.md",
+    "docs/research/2026-12-29-remaining-deferred-reconciliation-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-29",
   "latestAccessFollowup": {
@@ -24375,19 +24504,19 @@
   },
   "latestExpansion": {
     "checkedAt": "2026-12-29",
-    "baselineCommit": "965f669",
-    "report": "docs/research/2026-12-29-metro-gorge-west-revisit-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-29-metro-gorge-west-revisit.json",
-    "baselineLocations": 735,
-    "addedLocations": 5,
-    "totalLocations": 740,
+    "baselineCommit": "247c2f9",
+    "report": "docs/research/2026-12-29-remaining-deferred-reconciliation-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-remaining-deferred-reconciliation.json",
+    "baselineLocations": 740,
+    "addedLocations": 2,
+    "totalLocations": 742,
     "activeLocationsAdded": 0,
-    "inactiveLocationsAdded": 5,
+    "inactiveLocationsAdded": 2,
     "countsByState": {
       "WA": 265,
-      "OR": 475
+      "OR": 477
     },
-    "screenedCount": 51
+    "screenedCount": 33
   },
   "previousResearchRefresh": {
     "checkedAt": "2026-12-12",
@@ -25603,5 +25732,21 @@
       "OR": 470
     },
     "screenedCount": 30
+  },
+  "previousExpansionMetroGorgeWestRevisit20261229": {
+    "checkedAt": "2026-12-29",
+    "baselineCommit": "965f669",
+    "report": "docs/research/2026-12-29-metro-gorge-west-revisit-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-metro-gorge-west-revisit.json",
+    "baselineLocations": 735,
+    "addedLocations": 5,
+    "totalLocations": 740,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 5,
+    "countsByState": {
+      "WA": 265,
+      "OR": 475
+    },
+    "screenedCount": 51
   }
 }
