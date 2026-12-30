@@ -150,7 +150,7 @@ Two legacy summary rows were refreshed in place (`checkedAt: "2026-12-29"`) with
 
 - Automated requests to `oregonfishingclub.com/map/`, `/fishing/`, and `/faqs/` returned HTTP 403; all three pages were verified live in a headless Playwright browser session on December 29, 2026, confirming member sign-in gates hide unlisted property locations and access rules.
 - Clatsop County's older master plan URL (`/media/11356`) returned HTTP 404; the live document was read at `/DocumentCenter/View/982/County-Parks-and-Recreational-Lands`.
-- Clatsop County GIS (`gis.co.clatsop.or.us`) failed DNS lookup, `maps.co.clatsop.or.us` returned HTML instead of JSON, and Tillamook County GIS (`gisweb.co.tillamook.or.us`) timed out; ownership relied on Oregon Parklands, Oregon State Marine Board, Oregon Shoreline Access Inventory, and the Clatsop County Recreational Lands Master Plan.
+- Clatsop County GIS (`gis.co.clatsop.or.us`) failed DNS lookup, `maps.co.clatsop.or.us` returned non-JSON HTML, and Tillamook County GIS (`gisweb.co.tillamook.or.us`) timed out; ownership relied on Oregon Parklands, Oregon State Marine Board, Oregon Shoreline Access Inventory, and the Clatsop County Recreational Lands Master Plan.
 - Oregon Health Authority harmful algae bloom ArcGIS service returned 64 records on December 29, 2026, with active Precautions continuing on North Fork Santiam River (`OBJECTID 131`) and Devils Lake (`OBJECTID 119`).
 
 ## Sources

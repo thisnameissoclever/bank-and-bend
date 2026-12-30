@@ -66,7 +66,7 @@ test('accepts validated legacy detail fields stored in summaries',async()=>{
   if(Object.hasOwn(part.entries[0],key)){(list.spots[0] as any)[key]=part.entries[0][key];delete part.entries[0][key];}
  }
  bodies[index]=JSON.stringify(part);list.detailTags[index]=sha256(bodies[index]);
- assert.deepEqual((await reconstructCatalog(list,bodies,sha256)).spots,[spots[0]]);
+ assert.deepEqual((await reconstructCatalog(list,bodies,sha256)).spots,[publicVisitorSpot(spots[0])]);
  (list.spots[0] as any).accessAudit={status:'supported'};
  await assert.rejects(reconstructCatalog(list,bodies,sha256),/Invalid catalog detail fields/);
 });
