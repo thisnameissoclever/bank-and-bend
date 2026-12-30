@@ -1,0 +1,325 @@
+{
+  "checkedAt": "2026-12-30",
+  "baselineCommit": "7a46485",
+  "baselinePR": "PR #116",
+  "scope": "Revisit and reconcile all 44 pre-December-30 and undated unresolved rows in data/coverage-audit.json and sweep Columbia, Multnomah, Washington, and Clackamas counties (including Port of Columbia County, Port of Portland, Metro regional parks, municipalities, state parks, and state forests) inside existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and the 150-minute non-live Open Source Routing Machine road screening limit from Vancouver, Washington city center (45.6387, -122.6615).",
+  "counts": {
+    "baselineLocations": 763,
+    "addedLocations": 5,
+    "activeLocationsAdded": 1,
+    "inactiveLocationsAdded": 4,
+    "totalLocations": 768,
+    "countsByState": {
+      "WA": 274,
+      "OR": 494
+    },
+    "auditRowsBefore": 1849,
+    "auditRowsAfter": 1867,
+    "screenedCount": 62,
+    "revisitedUnresolved": 44,
+    "reconciledDuplicate": 7,
+    "refreshedUnresolved": 37,
+    "newlyScreenedGapRows": 18,
+    "added": 668,
+    "existing": 294,
+    "excluded": 487,
+    "deferred": 0,
+    "outsideRange": 289,
+    "unresolved": 80,
+    "duplicate": 49
+  },
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Queried Oregon State Marine Board Boating_Access_Sites_OA (269 four-county rows), Oregon Parks and Recreation Department LO_OPRD_Access_Points (82 rows), Oregon_Parklands (691 filtered rows), Shoreline_Access_Inventory (30 rows), PortlandMaps Public Taxlots, Columbia County Geographic Tax Map, and Washington Department of Fish and Wildlife LocatorsWM Layer 10 (10 unpublished internal records).",
+      "Screened candidate leads against non-live Open Source Routing Machine driving durations from Vancouver, Washington city center (45.6387, -122.6615) and confirmed county boundaries with U.S. Census Topologically Integrated Geographic Encoding and Referencing boundaries.",
+      "Checked live Port of Columbia County pages and Scappoose Bay Marina Rules PDF, City of St. Helens park and Courthouse Docks pages, City of Canby parks directory, City of Wilsonville Arrowhead Creek Park, Portland Parks designated-sites fishing policy and Portland City Code 20.12.160, Clackamas County Parks, Oregon Department of Forestry guides, Oregon Department of Fish and Wildlife eRegulations, 2027 trout stocking schedule, and December 18, 2026 regulation updates, Oregon Health Authority fish consumption advisories and live cyanobacteria layer, and Washington Administrative Code 220-312-030."
+    ],
+    "pass2AerialImageryAndPinVerification": [
+      "Downloaded and visually inspected centered 960x720 Esri World Imagery exports (wide views and parcel-overlaid coordinate-grid close-ups) for Trestle Beach, Columbia View Park, McCarthy Park, Eco Park, Arrowhead Creek Park, Ivor Davies Nature Park, Ed Latourette County Park, Clackamas Brodie, Scappoose Landing, Willamette Meridian Landing, Peach Cove Landing, Gnat Creek Fish Hatchery, Elk Creek Campground, Fossil Creek, Fisher, and Spencer.",
+      "Verified Trestle Beach parking pin (45.90328, -122.81432) and fishing pin (45.9072, -122.81505), Columbia View Park Strand Street parking pin (45.86285, -122.7968), McCarthy Park greenway shore pin (45.5552, -122.70405), and Elk Creek Campground parking pin (45.60855, -123.46605). Left unverified pins null."
+    ]
+  },
+  "additions": [
+    {
+      "spotId": "columbia-trestle-beach-bank",
+      "county": "Columbia",
+      "state": "OR",
+      "status": "active",
+      "accessAuditStatus": "supported",
+      "lat": 45.9072,
+      "lng": -122.81505,
+      "parking": {
+        "lat": 45.90328,
+        "lng": -122.81432
+      },
+      "fishing": {
+        "lat": 45.9072,
+        "lng": -122.81505
+      },
+      "osrmMinutes": 59.7,
+      "osrmMiles": 33.5,
+      "imageryDate": "2025-04-14",
+      "notes": "Port of Columbia County beach; daily gate hours kept in accessNotes per ADR 0028; lower Columbia April 1 through May 15 permanent 2027 closure in scheduledClosures."
+    },
+    {
+      "spotId": "columbia-view-park-st-helens-bank",
+      "county": "Columbia",
+      "state": "OR",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 45.86272,
+      "lng": -122.79595,
+      "parking": {
+        "lat": 45.86285,
+        "lng": -122.7968
+      },
+      "fishing": null,
+      "osrmMinutes": 56.4,
+      "osrmMiles": 31.2,
+      "imageryDate": "2025-04-14",
+      "notes": "Imagery predates June 2025 Riverwalk Phase 1 reopening; St. Helens Municipal Code Chapter 8.28 on ecode360.com presented an anti-bot challenge."
+    },
+    {
+      "spotId": "willamette-mccarthy-park-bank",
+      "county": "Multnomah",
+      "state": "OR",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 45.5552,
+      "lng": -122.70405,
+      "parking": null,
+      "fishing": {
+        "lat": 45.5552,
+        "lng": -122.70405
+      },
+      "osrmMinutes": 13.5,
+      "osrmMiles": 7.6,
+      "imageryDate": "2026-03-22",
+      "notes": "Port of Portland shoreline strip; adjacent off-street parking lots belong to private commercial parcels."
+    },
+    {
+      "spotId": "willamette-eco-park-canby-bank",
+      "county": "Clackamas",
+      "state": "OR",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 45.295,
+      "lng": -122.6852,
+      "parking": null,
+      "fishing": null,
+      "osrmMinutes": 54.6,
+      "osrmMiles": 35.7,
+      "imageryDate": "2026-03-22",
+      "notes": "City of Canby riverfront parcel; visitor parking clear of wastewater plant and wooded bluff descent need confirmation."
+    },
+    {
+      "spotId": "wilson-river-elk-creek-campground-bank",
+      "county": "Tillamook",
+      "state": "OR",
+      "status": "inactive",
+      "accessAuditStatus": "unresolved",
+      "lat": 45.60648,
+      "lng": -123.46785,
+      "parking": {
+        "lat": 45.60855,
+        "lng": -123.46605
+      },
+      "fishing": null,
+      "osrmMinutes": 75.2,
+      "osrmMiles": 53.9,
+      "imageryDate": "2025-07-03",
+      "notes": "Above Jordan Creek (river mile 21.9) salmon closure August 1 through December 31; off-season day-use parking and Highway 6 pedestrian crossing need confirmation."
+    }
+  ],
+  "revisitedUnresolvedSummary": {
+    "totalRevisited": 44,
+    "movedToDuplicate": [
+      1217,
+      1218,
+      1219,
+      1263,
+      1266,
+      1269,
+      1274
+    ],
+    "refreshedUnresolved": [
+      329,
+      336,
+      382,
+      419,
+      713,
+      714,
+      774,
+      776,
+      829,
+      1001,
+      1020,
+      1021,
+      1023,
+      1055,
+      1060,
+      1172,
+      1277,
+      1573,
+      1574,
+      1575,
+      1576,
+      1577,
+      1578,
+      1583,
+      1584,
+      1585,
+      1611,
+      1637,
+      1685,
+      1779,
+      1780,
+      1803,
+      1804,
+      1808,
+      1809,
+      1818,
+      1819
+    ],
+    "unpackedFromRow1218": [
+      1865,
+      1866
+    ],
+    "allRemainingUnresolvedDated": "2026-12-30",
+    "remainingUnresolvedCount": 80
+  },
+  "newlyScreenedGapRows": [
+    {
+      "auditIndex": 1849,
+      "name": "Columbia River · Trestle Beach",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "columbia-trestle-beach-bank"
+    },
+    {
+      "auditIndex": 1850,
+      "name": "Columbia River · Columbia View Park riverfront",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "columbia-view-park-st-helens-bank"
+    },
+    {
+      "auditIndex": 1851,
+      "name": "Willamette River · McCarthy Park greenway shore",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "willamette-mccarthy-park-bank"
+    },
+    {
+      "auditIndex": 1852,
+      "name": "Willamette River · Eco Park north shore",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "willamette-eco-park-canby-bank"
+    },
+    {
+      "auditIndex": 1853,
+      "name": "Wilson River · Elk Creek Campground gravel bar",
+      "state": "OR",
+      "status": "added",
+      "matchedSpotId": "wilson-river-elk-creek-campground-bank"
+    },
+    {
+      "auditIndex": 1854,
+      "name": "Gnat Creek Fish Hatchery and Gnat Creek Campground",
+      "state": "OR",
+      "status": "existing",
+      "matchedSpotId": "gnat-creek-hatchery-bank"
+    },
+    {
+      "auditIndex": 1855,
+      "name": "Troutdale Reynolds Industrial Park Waterfront",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1856,
+      "name": "Portland Parks non-designated Willamette River waterfront parks (Poets Beach, Cottonwood Bay Park, and Willamette Moorage Park)",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1857,
+      "name": "Arrowhead Creek Park (Willamette River Water Treatment Plant Park)",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1858,
+      "name": "Ivor Davies Nature Park and Shorty's Pond",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1859,
+      "name": "Ed Latourette County Park",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1860,
+      "name": "Clackamas, Brodie Greenway Parcel",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1861,
+      "name": "Scappoose Landing Greenway Parcel",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1862,
+      "name": "Willamette Meridian Landing and Peach Cove Landing",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1863,
+      "name": "Metro non-shoreline and closed regional nature parks (Belle Vue Point, Howell Territorial, Canemah Bluff, Graham Oaks, Killin Wetlands, and Newell Creek Canyon)",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1864,
+      "name": "Wapato Access Greenway State Park Virginia Lake interior",
+      "state": "OR",
+      "status": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1865,
+      "name": "Fisher Washington Department of Fish and Wildlife Access (object ID 626)",
+      "state": "WA",
+      "status": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1866,
+      "name": "Spencer Washington Department of Fish and Wildlife Access (object ID 638)",
+      "state": "WA",
+      "status": "unresolved",
+      "matchedSpotId": null
+    }
+  ],
+  "limitations": [
+    "St. Helens Municipal Code Chapter 8.28 (https://ecode360.com/ST4658) returned an anti-bot challenge on December 30, 2026; the challenge was not bypassed.",
+    "Direct HTTP requests to cityofmolalla.com/parksrec/page/ivor-davies-nature-park returned HTTP 403 on December 30, 2026; Shorty's Pond status rests on September 19, 2025 aerial imagery and the live Oregon Department of Fish and Wildlife 2027 trout stocking schedule.",
+    "Washington Department of Fish and Wildlife LocatorsWM records 360, 528, 623, 625, 626, 627, 630, 633, 637, and 638 stay unpublished on the public web directory without public facility pages.",
+    "All 763 baseline spot records from PR #116 (7a46485) stay byte-for-byte unchanged, and all prior sourceUrls prefixes across updated data/coverage-audit.json rows stay preserved verbatim."
+  ]
+}
