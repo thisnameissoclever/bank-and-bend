@@ -496,3 +496,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-30: attach pull request screenshots with gh --attach
 
 - Updated `AGENTS.md` and [[lessons-learned]](lessons-learned.md) to require native `gh --attach` uploads to GitHub `user-attachments`, forbid committing screenshots into the repository or pushing orphan screenshot branches, and require checking CLI `--help` output before claiming a tool lacks a feature.
+
+## 2026-12-30: website previews on request
+
+- Recorded the [preview decision](adr/0029-manual-website-previews.md) and the [manual preview procedure](ARCHITECTURE.md#website-deployments). Production deployments from `main` stay automatic.

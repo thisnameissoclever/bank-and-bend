@@ -2,7 +2,7 @@
 title: Application architecture
 type: reference
 created: 2026-11-02
-updated: 2026-12-27
+updated: 2026-12-30
 sources:
   - code: lib/auth
   - code: lib/database.ts
@@ -78,9 +78,13 @@ Next.js serves the public map and authenticated APIs on Vercel. Supabase Postgre
 
 ## Website deployments
 
-Vercel runs `node scripts/ignore-website-build.mjs` before installing dependencies. It skips the build when only mobile files, documentation, tests, design assets, or known maintenance files changed. Changes to the site, shared code, public files, deployment settings, or the three JSON files imported by `lib/corpus.ts` trigger a build. If the site starts reading another file, check its classification in `tests/ignore-website-build.test.mjs`.
+Vercel automatically deploys Git pushes only from `main`. The [branch rules](https://vercel.com/docs/project-configuration/git-configuration#gitdeploymentenabled) in `vercel.json` disable automatic deployments for `**`, including branches with slashes. The explicit `main` rule takes precedence. Older branches need to incorporate these rules before their next push. See [[0029-manual-website-previews]](adr/0029-manual-website-previews.md) for the decision.
 
-The comparison starts at the [last successful deployment on the branch](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_git_previous_sha). A first preview compares with main. Vercel builds if the comparison fails, a path is unknown, or someone redeploys the same revision. The [ignored build step](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step) can leave a canceled entry in Vercel.
+For an approved, one-time preview, run `vercel deploy --scope tw-labs --project bank-and-bend --target=preview` from a clean checkout of the desired revision. Use an isolated database or leave the preview disconnected. Each preview uses build minutes.
+
+For eligible Git pushes, Vercel runs `node scripts/ignore-website-build.mjs` before installing dependencies. It skips the build when only mobile files, documentation, tests, design assets, or known maintenance files changed. Changes to the site, shared code, public files, deployment settings, or the three JSON files imported by `lib/corpus.ts` trigger a build. If the site starts reading another file, check its classification in `tests/ignore-website-build.test.mjs`.
+
+The comparison starts at the [last successful deployment on the branch](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_git_previous_sha). Vercel builds if the comparison fails, a path is unknown, or someone redeploys the same revision. The [ignored build step](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step) can leave a canceled entry in Vercel.
 
 ## Data boundaries
 
