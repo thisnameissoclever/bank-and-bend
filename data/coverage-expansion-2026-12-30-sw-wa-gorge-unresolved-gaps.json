@@ -1,0 +1,467 @@
+{
+  "reportDate": "2026-12-30",
+  "baseCommit": "a770dbf381ce015153046c2ebee96402f61f254a",
+  "scope": "Revisit and reconcile all 20 remaining Washington unresolved audit rows across six named Southwest Washington and Washington Columbia Gorge region groups, re-screen two legacy two-hour outside-range Gifford Pinchot rows (228 and 230), and sweep Southwest Washington and Washington Columbia Gorge municipal, county, port (Ports of Camas-Washougal, Ridgefield, Woodland, Kalama, Longview, Skamania County, and Klickitat, plus Port of Vancouver and Wahkiakum Port Districts #1 and #2), state, and federal shore accesses inside existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and the 150-minute non-live Open Source Routing Machine road screening limit from Vancouver, Washington city center (45.6387, -122.6615).",
+  "catalogTotals": {
+    "before": {
+      "total": 747,
+      "WA": 265,
+      "OR": 482
+    },
+    "after": {
+      "total": 756,
+      "WA": 274,
+      "OR": 482
+    },
+    "addedSpotIds": [
+      "columbia-st-cloud-day-use-bank",
+      "white-salmon-husum-boating-bank",
+      "white-salmon-bz-launch-bank",
+      "forlorn-lakes-campground-bank",
+      "big-mosquito-lake-boating-bank",
+      "trout-lake-creek-campground-bank",
+      "cowlitz-winters-wdfw-bank",
+      "klickitat-lyle-trailhead-bank",
+      "cowlitz-catlin-rotary-park-bank"
+    ],
+    "baselinePreservedCount": 747
+  },
+  "revisitedRows": [
+    {
+      "auditIndex": 60,
+      "name": "Canyon Creek Healy Road / FR 54 put-in",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 61,
+      "name": "Canyon Creek former campground",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 62,
+      "name": "Cedar Creek Wildlife Area tributary banks",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 149,
+      "name": "Woodbrook Park",
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 150,
+      "name": "Winters Cowlitz access",
+      "osrmMinutes": 68.5,
+      "osrmMiles": 58.5,
+      "disposition": "added",
+      "matchedSpotId": "cowlitz-winters-wdfw-bank"
+    },
+    {
+      "auditIndex": 156,
+      "name": "Germany Creek conservation land",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 157,
+      "name": "Ryderwood Pond",
+      "osrmMinutes": 86.5,
+      "osrmMiles": 69.1,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 206,
+      "name": "West Fork Washougal above hatchery intake",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 209,
+      "name": "Klickitat Trail Lyle trailhead / Fisher Hill",
+      "osrmMinutes": 103.2,
+      "osrmMiles": 79.7,
+      "disposition": "added",
+      "matchedSpotId": "klickitat-lyle-trailhead-bank"
+    },
+    {
+      "auditIndex": 212,
+      "name": "Hamilton Creek / Evergreen Drive crossing",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 213,
+      "name": "Bass Lake, North Bonneville",
+      "osrmMinutes": 54.8,
+      "osrmMiles": 40.1,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 214,
+      "name": "Blue Lake and Little Blue Lake near Bonneville / PCT",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 215,
+      "name": "Wauna Lake",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 220,
+      "name": "Wind River Mile 7 public access",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 221,
+      "name": "Wind River Stabler Guard Rail / S curves",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 222,
+      "name": "Wind River Old Blaisdell Road / 29 Hole",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 223,
+      "name": "Wind River PCT crossing / Stabler Bend",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 228,
+      "name": "Trout Lake Creek campground",
+      "osrmMinutes": 142.8,
+      "osrmMiles": 99.2,
+      "disposition": "added",
+      "matchedSpotId": "trout-lake-creek-campground-bank"
+    },
+    {
+      "auditIndex": 230,
+      "name": "Forlorn Lakes / Guler Ice Cave / Peterson Prairie lakes",
+      "osrmMinutes": 138.5,
+      "osrmMiles": 77.0,
+      "disposition": "added",
+      "matchedSpotId": "forlorn-lakes-campground-bank"
+    },
+    {
+      "auditIndex": 788,
+      "name": "Tradewinds Road, Port of Kalama",
+      "osrmMinutes": 65.0,
+      "osrmMiles": 48.1,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1545,
+      "name": "Pit Site (Satsop River)",
+      "osrmMinutes": 145.5,
+      "osrmMiles": 119.7,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1546,
+      "name": "Willis Easement (Satsop River)",
+      "osrmMinutes": 145.5,
+      "osrmMiles": 119.7,
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    }
+  ],
+  "appendedRows": [
+    {
+      "auditIndex": 1824,
+      "name": "St. Cloud Day Use Area (Columbia River)",
+      "state": "WA",
+      "disposition": "added",
+      "matchedSpotId": "columbia-st-cloud-day-use-bank"
+    },
+    {
+      "auditIndex": 1825,
+      "name": "Husum Boating Site (White Salmon River)",
+      "state": "WA",
+      "disposition": "added",
+      "matchedSpotId": "white-salmon-husum-boating-bank"
+    },
+    {
+      "auditIndex": 1826,
+      "name": "BZ Launch Site (White Salmon River)",
+      "state": "WA",
+      "disposition": "added",
+      "matchedSpotId": "white-salmon-bz-launch-bank"
+    },
+    {
+      "auditIndex": 1827,
+      "name": "Big Mosquito Lake Boating Site",
+      "state": "WA",
+      "disposition": "added",
+      "matchedSpotId": "big-mosquito-lake-boating-bank"
+    },
+    {
+      "auditIndex": 1828,
+      "name": "Catlin Rotary Park (Cowlitz River, Kelso)",
+      "state": "WA",
+      "disposition": "added",
+      "matchedSpotId": "cowlitz-catlin-rotary-park-bank"
+    },
+    {
+      "auditIndex": 1829,
+      "name": "Lower Falls Campground and Day Use (North Fork Lewis River)",
+      "state": "WA",
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1830,
+      "name": "Steigerwald Lake National Wildlife Refuge",
+      "state": "WA",
+      "disposition": "excluded",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1831,
+      "name": "Teo Park and Stevenson Landing (Port of Skamania County)",
+      "state": "WA",
+      "disposition": "existing",
+      "matchedSpotId": "stevenson-bobs-beach-bank"
+    },
+    {
+      "auditIndex": 1832,
+      "name": "Port of Vancouver Terminal 1 and Vancouver Landing",
+      "state": "WA",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1833,
+      "name": "Buffington Park (Puget Island, Wahkiakum County)",
+      "state": "WA",
+      "disposition": "unresolved",
+      "matchedSpotId": null
+    },
+    {
+      "auditIndex": 1834,
+      "name": "Castle Rock Sports Complex North Platform (Cowlitz River)",
+      "state": "WA",
+      "disposition": "existing",
+      "matchedSpotId": "cowlitz-al-helenberg-bank"
+    }
+  ],
+  "portSweepSummary": [
+    {
+      "port": "Port of Camas-Washougal",
+      "status": "verified",
+      "notes": "Live parks-trails page confirms Washougal Waterfront Park, Parker's Landing Historical Park, Marina Park, Captain William Clark Park, and Lewis and Clark Heritage Trail; all fishing shorelines are already mapped."
+    },
+    {
+      "port": "Port of Ridgefield",
+      "status": "verified",
+      "notes": "Live boat-and-kayak-launch-1 and ridgefield-waterfront pages confirm existing Lake River launch (mapped on lake-river-mill-street-bank / row 874) and ongoing waterfront design presentations through December 16, 2026."
+    },
+    {
+      "port": "Port of Woodland",
+      "status": "verified",
+      "notes": "Live Austin Point and Martin Bar pages confirm existing mapped Columbia River accesses without new unmapped port parks."
+    },
+    {
+      "port": "Port of Kalama",
+      "status": "unresolved-row-788",
+      "notes": "July 2025 Parks and Recreation Rules (page 4) require a Right of Entry Permit for North Port recreational areas (row 788); Marine Park and Haydu Park stay mapped and distinct."
+    },
+    {
+      "port": "Port of Longview",
+      "status": "verified",
+      "notes": "Live Willow Grove Park page (/339/Willow-Grove-Park) confirms existing willow-grove-columbia-beach."
+    },
+    {
+      "port": "Port of Skamania County",
+      "status": "paired-row-1831",
+      "notes": "Ordinance 2019-1 and live park pages confirm Bob's Beach, Leaven's Point, Pebble Beach, East Point, and Stevenson Boat Launch are already mapped; Teo Park and Stevenson Landing cruise pier pair with stevenson-bobs-beach-bank (row 1831). Wauna Lake parcel 02072000020500 stays unresolved on row 215."
+    },
+    {
+      "port": "Port of Klickitat",
+      "status": "verified",
+      "notes": "Live boat-launch-parks, designated-pathways, marina-park, and sailboard-park pages confirm existing bingen-marina-park-bank and bingen-sailboard-park-bank."
+    },
+    {
+      "port": "Port of Vancouver USA",
+      "status": "unresolved-row-1832",
+      "notes": "Live Terminal 1 page describes urban commercial, residential, and civic redevelopment with a planned public market and new dock; dock-fishing rules and public shore access stay unresolved on row 1832."
+    },
+    {
+      "port": "Wahkiakum Port District No. 1 and No. 2",
+      "status": "verified",
+      "notes": "County Line Park (cathlametmarina.org) and Vista Park (wahport2.org) are already mapped on columbia-county-line-park-bank, skamokawa-vista-columbia-beach, and skamokawa-creek-vista-park-bank; nearby Buffington Park adjoins the ferry landing and stays unresolved on row 1833."
+    }
+  ],
+  "snotelEvidence": [
+    {
+      "stationTriplet": "804:WA:SNTL",
+      "name": "Surprise Lakes",
+      "elevationFeet": 4280,
+      "snwdInches": [
+        {
+          "date": "2026-12-25",
+          "value": 68
+        },
+        {
+          "date": "2026-12-26",
+          "value": 80
+        },
+        {
+          "date": "2026-12-27",
+          "value": 78
+        },
+        {
+          "date": "2026-12-28",
+          "value": 73
+        }
+      ],
+      "wteqInches": [
+        {
+          "date": "2026-12-28",
+          "value": 16.5
+        },
+        {
+          "date": "2026-12-29",
+          "value": 18.0
+        }
+      ]
+    },
+    {
+      "stationTriplet": "591:WA:SNTL",
+      "name": "Lone Pine",
+      "elevationFeet": 3940,
+      "snwdInches": [
+        {
+          "date": "2026-12-25",
+          "value": 53
+        },
+        {
+          "date": "2026-12-26",
+          "value": 65
+        },
+        {
+          "date": "2026-12-27",
+          "value": 62
+        },
+        {
+          "date": "2026-12-28",
+          "value": 60
+        },
+        {
+          "date": "2026-12-29",
+          "value": 62
+        }
+      ],
+      "wteqInches": [
+        {
+          "date": "2026-12-28",
+          "value": 14.4
+        },
+        {
+          "date": "2026-12-29",
+          "value": 15.2
+        }
+      ]
+    },
+    {
+      "stationTriplet": "1043:WA:SNTL",
+      "name": "Sentinel Butte",
+      "elevationFeet": 4680,
+      "note": "Control query outside region (48.86133, -118.39843); unused for Skamania snow estimates.",
+      "snwdInches": [
+        {
+          "date": "2026-12-29",
+          "value": 20
+        }
+      ],
+      "wteqInches": [
+        {
+          "date": "2026-12-29",
+          "value": 4.9
+        }
+      ]
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "St. Cloud Day Use Area (Columbia River mile 135, USFS)",
+      "status": "added-unresolved",
+      "notes": "Paved lot at 45.60043, -122.11172 verified; long footpath to undeveloped cove at 45.59904, -122.11082 needs field confirmation."
+    },
+    {
+      "launch": "Husum Boating Site (USFS recareaid 30006, White Salmon River)",
+      "status": "added-unresolved",
+      "notes": "Gravel pullout at 45.79994, -121.48609 verified; closed through May 28, 2027, and bank footing above Husum Falls needs confirmation."
+    },
+    {
+      "launch": "BZ Launch Site (USFS recareaid 44582, White Salmon River)",
+      "status": "added-unresolved",
+      "notes": "Paved teardrop loop at 45.85191, -121.51011 verified; closed through May 28, 2027, and canyon shore footing clear of launch rails needs confirmation."
+    },
+    {
+      "launch": "Big Mosquito Lake Boating Site (USFS recareaid 31844)",
+      "status": "added-unresolved",
+      "notes": "Dirt spur at 46.12670, -121.75332 verified; closed for winter with deep estimated snowpack (ADR 0027) and bank footing needing summer confirmation."
+    },
+    {
+      "launch": "Lyle Trailhead (Klickitat State Park Trail, parcel 03123400100000)",
+      "status": "added-unresolved",
+      "notes": "Paved lot at 45.69688, -121.29010 verified; sloped bank descent and public-versus-tribal shoreline boundary lines need confirmation."
+    },
+    {
+      "launch": "Lyle Sandbar / Lyle Boat Launch area (parcel 02120313001600)",
+      "status": "off-map-excluded-context",
+      "notes": "Charitable/non-profit Zone A floodplain parcel linked to Lyle Point conservation lands; stays off the map alongside excluded row 208."
+    },
+    {
+      "launch": "Winters WDFW Access (ObjectID 636, east of I-5 bridge)",
+      "status": "added-unresolved",
+      "notes": "Undeveloped state parcel 012479002000; no launch or lot; parking and wooded bank entry need confirmation."
+    },
+    {
+      "launch": "Stevenson Boat Launch and Landing (Port of Skamania County)",
+      "status": "paired-existing",
+      "notes": "Boat launch already represented on stevenson-pebble-beach-bank; Teo Park and cruise pier pair with stevenson-bobs-beach-bank (row 1831)."
+    }
+  ],
+  "limitations": [
+    "Direct HTTP and headless Playwright checks of https://www.fs.usda.gov/ URLs returned an Azure Front Door block message ('The request is blocked.') on December 30, 2026; challenges were not bypassed. Official USFS data came from ArcGIS EDW_RecreationOpportunities_01 and Recreation.gov.",
+    "Grays Harbor County TaxSifter halted at its TerraScan disclaimer gate for parcels 180736440020, 170701110030, and 170701110010, keeping Pit Site (row 1545) and Willis Easement (row 1546) unresolved.",
+    "All 747 baseline records in data/spots.json from PR 2 (a770dbf) stay byte-for-byte unchanged, and all prior sourceUrls on every updated data/coverage-audit.json row stay preserved verbatim.",
+    "Older non-targeted WDFW WebReady=0 summary rows (1020, 1021, 1023, 1055, 1060, 1217, 1218, and 1219) and unrelated regional rows (1001, 1583, 1584, 1585, 1611, 1803, and 1804) sit outside the 20 targeted Southwest Washington and Gorge unresolved rows reconciled here."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Screened all 20 remaining Washington unresolved audit rows across six region groups, two legacy two-hour outside-range Gifford Pinchot rows (228 and 230), and 11 newly identified agency, municipal, port, and state gap leads against non-live Open Source Routing Machine driving durations from Vancouver, Washington city center (45.6387, -122.6615).",
+      "Queried WDFW LocatorsWM/10, USFS EDW_RecreationOpportunities_01, WA Statewide Parcels, Skamania County skaParcels Layer 2, Lewis County BaseLayers Layer 0, Cowlitz County Property App, USGS NHD Waterbody Layer 12, WDFW Fish Plants (release_start_date >= 2020-01-01), and USDA NRCS SNOTEL AWDB REST API.",
+      "Reviewed live WAC 220-310-080, 220-312-010, 220-312-020, 220-312-030, and 220-312-060 alongside WDFW emergency rules and WDOH fish consumption advisories loaded via headless Playwright."
+    ],
+    "pass2PortPagesBrowserAndImagery": [
+      "Verified Port of Camas-Washougal, Ridgefield, Woodland, Kalama, Longview, Skamania County, Klickitat, Vancouver, and Wahkiakum Port Districts #1 and #2 recreation pages, plus Discover Lewis County, Lower Columbia Estuary Partnership, Columbia Land Trust, and Steigerwald Lake National Wildlife Refuge.",
+      "Visually inspected 39 centered 960x720 Esri World Imagery exports (wide, close, and pin-verification crops spanning August 31, 2020 through July 25, 2025) across all added and excluded candidates."
+    ],
+    "reconciliationSummary": "Revisited 20 targeted Washington unresolved rows (1 excluded on row 149, 2 added on rows 150 and 209, and 17 refreshed unresolved), promoted 2 legacy outside-range Gifford Pinchot rows (228 and 230) to added, and appended 11 newly screened rows (5 added, 2 excluded, 2 paired existing, and 2 unresolved), growing data/spots.json from 747 to 756 locations (274 Washington and 482 Oregon) and data/coverage-audit.json from 1,824 to 1,835 rows while lowering unresolved entries from 84 to 83 with deferred staying at 0."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1835,
+    "added": 656,
+    "existing": 292,
+    "excluded": 465,
+    "deferred": 0,
+    "outside-range": 297,
+    "unresolved": 83,
+    "duplicate": 42
+  }
+}

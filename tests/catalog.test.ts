@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {publicSpot} from '../lib/public-research.ts';
+import {publicSpot,publicVisitorSpot} from '../lib/public-research.ts';
 import {WEIGHTS,WEIGHTS_REVISION,scoresFor,overall,filterSpots,clearedFilters,availabilityFor} from '../lib/model.ts';
 import type {Spot} from '../lib/model.ts';
 import {createCatalogFiles,createCatalogShards,sha256} from '../lib/catalog-files.ts';
@@ -21,7 +21,8 @@ test('round trip preserves public data, scores, filters and live overrides',asyn
  }
  for(const shard of files.shards)assert.ok(Buffer.byteLength(shard.body)<4_000_000);
  const result=await reconstructCatalog(list,files.shards.map(s=>s.body),sha256);
- assert.deepEqual(result.spots,spots);
+ assert.deepEqual(result.spots,spots.map(publicVisitorSpot));
+ assert.ok(result.spots.every(spot=>!spot.availability||!('internalNote' in spot.availability)));
  assert.equal(list.availabilityRecords.orphan,undefined);
  assert.equal(result.effectiveSpots[0].availability?.reason,'Temporary closure');
  assert.deepEqual(availabilityFor(result.effectiveSpots[0]),availabilityFor({...spots[0],availability:input.availabilityRecords[spots[0].id]}));
@@ -56,7 +57,7 @@ test('accepts absent optional detail fields',async()=>{
  const clean={...spots[0]};
  for(const key of ['fishingBackground','overallReason','ratingBasis','updateProtocol','accessAudit','privacyReview','waterQuality'] as const)delete clean[key];
  const files=createCatalogFiles({...input,spots:[clean]});
- assert.deepEqual((await reconstructCatalog(parse(files.list.body),files.shards.map(s=>s.body),sha256)).spots,[clean]);
+ assert.deepEqual((await reconstructCatalog(parse(files.list.body),files.shards.map(s=>s.body),sha256)).spots,[publicVisitorSpot(clean)]);
 });
 test('accepts validated legacy detail fields stored in summaries',async()=>{
  const files=createCatalogFiles({...input,spots:[spots[0]]}), list=parse(files.list.body);
@@ -65,7 +66,7 @@ test('accepts validated legacy detail fields stored in summaries',async()=>{
   if(Object.hasOwn(part.entries[0],key)){(list.spots[0] as any)[key]=part.entries[0][key];delete part.entries[0][key];}
  }
  bodies[index]=JSON.stringify(part);list.detailTags[index]=sha256(bodies[index]);
- assert.deepEqual((await reconstructCatalog(list,bodies,sha256)).spots,[spots[0]]);
+ assert.deepEqual((await reconstructCatalog(list,bodies,sha256)).spots,[publicVisitorSpot(spots[0])]);
  (list.spots[0] as any).accessAudit={status:'supported'};
  await assert.rejects(reconstructCatalog(list,bodies,sha256),/Invalid catalog detail fields/);
 });
