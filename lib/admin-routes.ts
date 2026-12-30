@@ -1,5 +1,6 @@
 import {canEditAvailability} from './availability.ts';
 import type {AvailabilityInput} from './availability.ts';
+import type {RecurringClosure, ScheduledClosure} from './model.ts';
 import {createScoringStore} from './scoring-settings.ts';
 import type {AccountDatabase, AccountIdentity} from './database.ts';
 import {
@@ -20,7 +21,11 @@ export type AdminSpotSummary = {
   region: string;
   state: string;
   accessSupported: boolean;
+  accessSummary?: string;
   baseAvailability: AvailabilityInput;
+  scheduledClosures?: ScheduledClosure[];
+  recurringClosures?: RecurringClosure[];
+  sources?: Array<{id: string; url: string}>;
 };
 
 export type AdminRouteDeps = {

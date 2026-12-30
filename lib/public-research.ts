@@ -1,4 +1,33 @@
-import type {Spot} from './model.ts';
+import type {Availability,RecurringClosure,ScheduledClosure,Spot} from './model.ts';
+
+function stripInternalNoteFromRecurring(period:RecurringClosure):RecurringClosure{
+ const {internalNote:_internalNote,...rest}=period;
+ void _internalNote;
+ return rest;
+}
+function stripInternalNoteFromScheduled(period:ScheduledClosure):ScheduledClosure{
+ const {internalNote:_internalNote,...rest}=period;
+ void _internalNote;
+ return rest;
+}
+/** Removes internalNote from an availability record before sending it to unauthenticated visitors or offline catalogs. */
+export function publicVisitorAvailability<T extends Availability>(availability:T):T{
+ const {internalNote:_internalNote,...rest}=availability;
+ void _internalNote;
+ return {
+  ...rest,
+  ...(rest.closureSchedules?{closureSchedules:rest.closureSchedules.map(stripInternalNoteFromRecurring)}:{}),
+ } as T;
+}
+/** Removes internalNote from every availability and closure field on a spot for public visitor responses and catalogs. */
+export function publicVisitorSpot(spot:Spot):Spot{
+ return {
+  ...spot,
+  ...(spot.availability?{availability:publicVisitorAvailability(spot.availability)}:{}),
+  ...(spot.scheduledClosures?{scheduledClosures:spot.scheduledClosures.map(stripInternalNoteFromScheduled)}:{}),
+  ...(spot.recurringClosures?{recurringClosures:spot.recurringClosures.map(stripInternalNoteFromRecurring)}:{}),
+ };
+}
 
 // Historical research stays on the server. Public responses omit the original
 // owner's travel origin and visit history, while retaining anonymous evidence.

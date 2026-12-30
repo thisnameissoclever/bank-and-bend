@@ -2,7 +2,7 @@
 title: Research updates
 type: guide
 created: 2026-11-02
-updated: 2026-12-25
+updated: 2026-12-29
 sources:
   - code: scripts/apply-availability.mjs
   - code: scripts/availability-maintenance.ts
@@ -25,7 +25,7 @@ The public corpus lives in `data/spots.json`; related coverage and access audits
 5. Current-season prospects combine present fishing opportunity and useful keeper size. Monthly profiles follow Pacific dates automatically. A recent override requires score or explicit null, from, through, checkedAt, sourceIds and a concise reason. Do not extend an expired report without new evidence.
 6. Distinguish scheduled stocking from confirmed delivery. Update every access on the same lake, pond or reservoir and retain the historical records. Follow docs/STOCKING.md.
 7. Treat water quality separately from access. Missing testing is not an active advisory. An authority reporting no advisory differs from finding no advisory in searched notices. An expired notice alone does not establish clearance. Follow the dated advisory research for underlying monitoring queries when map interfaces fail.
-8. Reopen an inactive access when dated evidence supports usable legal bank access and addresses the original obstacle. For a hold based on water levels alone, use earlier verified access evidence and check current rules and manager notices for any confirmed barrier. See [the high-water decision](adr/0012-no-automated-high-water-gate.md). Clear obsolete inactiveFrom dates, preserve applicable future closures, and give the next review a sensible date. If an obstacle remains, state what it blocks and cite the evidence. Shared writes require the current expected revision and readback verification. Reconcile newer data after a conflict.
+8. Reopen an inactive access when dated evidence supports usable legal bank access and addresses the original obstacle. For every deactivation, `reactivateAt` date, and closure schedule, start from its `internalNote` to check whether the closure still applies and remains accurate ([ADR 0028](adr/0028-timed-and-recurring-spot-deactivations.md)). Keep daily park hours such as dusk closures out of deactivation schedules. For a hold based on water levels alone, use earlier verified access evidence and check current rules and manager notices for any confirmed barrier. See [the high-water decision](adr/0012-no-automated-high-water-gate.md). Clear obsolete `inactiveFrom` and `reactivateAt` values, preserve applicable future or recurring closures, update `internalNote` on every remaining or new deactivation and schedule, and give the next review a sensible date. If an obstacle remains, state what it blocks and cite the evidence. Shared writes require the current expected revision and readback verification. Reconcile newer data after a conflict.
 9. Save new dates on every record whose sources this run swept, as the [freshness rules](DATA-MODEL.md#sources-dates-and-freshness) describe: in `data/spots.json`, and also in this run's proposal when the spot has a saved shared record. Append concise source and reasoning notes; preserve historical facts and anonymous firsthand observations.
 10. Set `CORPUS_DATE` in `lib/corpus-date.ts` to the research date. Run `pnpm test`, `pnpm typecheck`, and `pnpm build`, and work through the [checks before opening a pull request](METHODOLOGY.md#checks-before-opening-a-pull-request). Review the changed data, commit to the existing repository with `[skip ci]` at the end of the subject once the local checks pass, and verify Vercel's saved deployment. Reread changed research from the deployed corpus before reporting it live.
 11. Apply this run's availability proposal, resolve each open earlier proposal as the [review backlog check](#review-backlog-check) describes, and run the check again. After research publication or availability application changes live spot data, run `npm run notifications:run` against the target database (or call `POST /api/notifications/run` with `CRON_SECRET`) so favorite notifications and silent phone catalog wakes fire for the published update. The update is finished only when the check exits 0. Otherwise report the update as unfinished and give each remaining item with its exact blocker.
@@ -61,7 +61,7 @@ It exits 0 when nothing is listed and 1 while any item remains. It exits 2 when 
 
 A stocking, prospects, or coverage run that writes an availability proposal adds `proposals` to its kinds. A coverage run that writes none skips the check.
 
-> ⚠️ During a scheduled closure, `/api/corpus` shows the closure in place of the availability record and drops that record's `nextReviewAt`. The check then reads the date from `data/spots.json`, so run it from a checkout of current `main`.
+> ⚠️ During a fixed or recurring closure, `/api/corpus` shows the closure in place of the availability record and drops that record's `nextReviewAt`. The check then reads the date from `data/spots.json`, so run it from a checkout of current `main`.
 
 Treat each listed item as open work for this run:
 

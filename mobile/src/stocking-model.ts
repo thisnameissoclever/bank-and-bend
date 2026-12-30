@@ -1,9 +1,9 @@
-import {filterSpots, sortSpots, type DriveLookup, type Filters, type Journal, type ScoreWeights, type Spot} from '@bank-and-bend/core/model';
+import {filterSpots, sortSpots, type AvailabilityTime, type DriveLookup, type Filters, type Journal, type ScoreWeights, type Spot} from '@bank-and-bend/core/model';
 import {recentStockingFirst, stockingSpecies, stockingSummary, type StockingOptions} from '@bank-and-bend/core/stocking-view';
 
-export function stockingResults(spots: Spot[], filters: Filters, options: StockingOptions, day: string, weights: ScoreWeights, drive: DriveLookup, journal: Journal = {}): Spot[] {
+export function stockingResults(spots: Spot[], filters: Filters, options: StockingOptions, day: string, weights: ScoreWeights, drive: DriveLookup, journal: Journal = {}, at?: AvailabilityTime): Spot[] {
   const query = filters.query.trim().toLowerCase();
-  const filtered = filterSpots(spots, {...filters, query: ''}, journal, weights, drive).filter((spot) => {
+  const filtered = filterSpots(spots, {...filters, query: ''}, journal, weights, drive, at).filter((spot) => {
     const matches = !query || [spot.name, spot.region, spot.state, spot.description, ...spot.species, ...(spot.stocking?.events ?? []).flatMap((event) => [event.species, stockingSpecies(event.species)])].join(' ').toLowerCase().includes(query);
     return matches && stockingSummary(spot.stocking, options, day).qualifies;
   });

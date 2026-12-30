@@ -259,7 +259,7 @@ test('stored current-season scores stay null while a monthly profile supplies th
  for(const s of data)if(s.seasonality)assert.equal(s.scores.seasonalProspects,null,s.id);
 });
 // Typecheck fails when a key below is missing from the Spot or StockingEvent type, or a typed key is missing here. A new data key needs a type, an entry here, and a docs/DATA-MODEL.md entry.
-const SPOT_KEY_RECORD:Record<keyof Spot,true>={accessAudit:true,accessHours:true,accessNotes:true,availability:true,checkedAt:true,crowdNotes:true,currentStatus:true,currentStatusLabel:true,description:true,driveMinutes:true,fishing:true,fishingBackground:true,generalAreaName:true,history:true,id:true,lat:true,lng:true,name:true,overallReason:true,paidFishing:true,parking:true,pinGaps:true,privacyReview:true,ratingBasis:true,region:true,researchLog:true,retentionNotes:true,scheduledClosures:true,scoreReasons:true,scores:true,seasonNotes:true,seasonalCheckedAt:true,seasonalOverride:true,seasonality:true,sources:true,species:true,state:true,stocking:true,unknowns:true,updateProtocol:true,visualVerification:true,walk:true,waterQuality:true,waterSpeed:true,waterSpeedBasis:true,waterSpeedCheckedAt:true,waterSpeedNote:true,waterType:true};
+const SPOT_KEY_RECORD:Record<keyof Spot,true>={accessAudit:true,accessHours:true,accessNotes:true,availability:true,checkedAt:true,crowdNotes:true,currentStatus:true,currentStatusLabel:true,description:true,driveMinutes:true,fishing:true,fishingBackground:true,generalAreaName:true,history:true,id:true,lat:true,lng:true,name:true,overallReason:true,paidFishing:true,parking:true,pinGaps:true,privacyReview:true,ratingBasis:true,recurringClosures:true,region:true,researchLog:true,retentionNotes:true,scheduledClosures:true,scoreReasons:true,scores:true,seasonNotes:true,seasonalCheckedAt:true,seasonalOverride:true,seasonality:true,sources:true,species:true,state:true,stocking:true,unknowns:true,updateProtocol:true,visualVerification:true,walk:true,waterQuality:true,waterSpeed:true,waterSpeedBasis:true,waterSpeedCheckedAt:true,waterSpeedNote:true,waterType:true};
 const STOCKING_EVENT_KEY_RECORD:Record<keyof StockingEvent,true>={deliveryId:true,date:true,through:true,datePrecision:true,status:true,species:true,quantity:true,size:true,fishPerPound:true,lifeStage:true,sourceIds:true,notes:true,hatchery:true};
 const SPOT_KEYS=new Set(Object.keys(SPOT_KEY_RECORD));
 const STOCKING_EVENT_KEYS=new Set(Object.keys(STOCKING_EVENT_KEY_RECORD));
@@ -330,7 +330,7 @@ test('visitor text carries no research labels',()=>{
  const found:string[]=[];
  const walk=(value:unknown,path:string)=>{
   if(typeof value==='string'){if(label.test(value))found.push(path+': '+value.slice(0,60))}
-  else if(value&&typeof value==='object')for(const [key,child] of Object.entries(value))if(key!=='researchLog')walk(child,path+'.'+key);
+  else if(value&&typeof value==='object')for(const [key,child] of Object.entries(value))if(key!=='researchLog'&&key!=='internalNote')walk(child,path+'.'+key);
  };
  for(const spot of data)walk(spot,spot.id);
  const rating=/\b(un)?scor(ed|ing)\b|\bscores?\b(?! of (?!\d))|\b(un)?rated\b|\bratings?\b|\bthe curve assumes\b|\bkeeper curve\b|\bbaseline\b|\bprofile\b|\boverrides?\b|\bevidence\b|\bjudge?ments?\b|\b(monthly|seasonal|month-by-month)( keeper)? (values|estimates?|assessments?)\b|\b(January|February|March|April|May|June|July|August|September|October|November|December) rates\b|\btemporary \d|\b\d+\/10\b(?![\s-]*(ounce|oz)\b)/i;

@@ -1,5 +1,5 @@
 import {SCORE_LABELS} from './model.ts';
-import {validSeasonDate} from './seasonality.ts';
+import {validCalendarAnchor,validMonthDay,validOffsetTimestamp,validSeasonDate} from './seasonality.ts';
 
 const object = (v:unknown):v is Record<string,unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 const strings = (v:unknown):boolean => Array.isArray(v) && v.every(x => typeof x === 'string');
@@ -10,9 +10,29 @@ const nullableNumber = (v:unknown):boolean => v === null || finite(v);
 const pair = (v:unknown):boolean => v === null || Array.isArray(v) && v.length === 2 && v.every(finite);
 const scoreKeys = Object.keys(SCORE_LABELS);
 
+function validRecurringClosure(v:unknown):boolean {
+ if (!object(v) || !fields(v,['checkedAt','reason'],'string') || !optionalStrings(v,['internalNote'])) return false;
+ const hasStartMd = v.startMonthDay !== undefined, hasStartAnchor = v.startAnchor !== undefined;
+ const hasThroughMd = v.throughMonthDay !== undefined, hasThroughAnchor = v.throughAnchor !== undefined;
+ if (hasStartMd === hasStartAnchor || hasThroughMd === hasThroughAnchor) return false;
+ if (hasStartMd && !validMonthDay(v.startMonthDay)) return false;
+ if (hasStartAnchor && !validCalendarAnchor(v.startAnchor)) return false;
+ if (hasThroughMd && !validMonthDay(v.throughMonthDay)) return false;
+ if (hasThroughAnchor && !validCalendarAnchor(v.throughAnchor)) return false;
+ if (v.wrapsYear !== undefined && typeof v.wrapsYear !== 'boolean') return false;
+ if (v.daysOfWeek !== undefined && (!Array.isArray(v.daysOfWeek) || !v.daysOfWeek.length ||
+  !v.daysOfWeek.every(d => typeof d === 'number' && Number.isInteger(d) && d >= 0 && d <= 6))) return false;
+ if (v.sourceIds !== undefined && !strings(v.sourceIds)) return false;
+ if (v.sourceUrls !== undefined && !strings(v.sourceUrls)) return false;
+ return true;
+}
+
 function validAvailability(v:unknown):boolean {
  return object(v) && fields(v,['active'],'boolean') && fields(v,['reason','checkedAt'],'string') &&
-  optionalStrings(v,['nextReviewAt','inactiveFrom']) && strings(v.sourceUrls) &&
+  optionalStrings(v,['nextReviewAt','inactiveFrom','activeReason','internalNote']) &&
+  (v.reactivateAt === undefined || v.reactivateAt === null || typeof v.reactivateAt === 'string' && (v.reactivateAt.trim() === '' || validSeasonDate(v.reactivateAt) || validOffsetTimestamp(v.reactivateAt))) &&
+  (v.closureSchedules === undefined || Array.isArray(v.closureSchedules) && v.closureSchedules.every(validRecurringClosure)) &&
+  strings(v.sourceUrls) &&
   (v.revision === undefined || Number.isSafeInteger(v.revision));
 }
 
@@ -46,7 +66,8 @@ export function validSummary(v:unknown):boolean {
  if (v.availability !== undefined && !validAvailability(v.availability)) return false;
  if (v.scheduledClosures !== undefined && (!Array.isArray(v.scheduledClosures) || !v.scheduledClosures.every(c =>
   object(c) && validSeasonDate(c.from) && validSeasonDate(c.through) && c.from <= c.through &&
-  fields(c,['checkedAt','reason'],'string') && strings(c.sourceIds)))) return false;
+  fields(c,['checkedAt','reason'],'string') && optionalStrings(c,['internalNote']) && strings(c.sourceIds)))) return false;
+ if (v.recurringClosures !== undefined && (!Array.isArray(v.recurringClosures) || !v.recurringClosures.every(validRecurringClosure))) return false;
  if (v.paidFishing !== undefined && (!object(v.paidFishing) ||
   !fields(v.paidFishing,['kind','summary','checkedAt'],'string') || !strings(v.paidFishing.sourceIds) ||
   !(v.paidFishing.licenseRequired === undefined || typeof v.paidFishing.licenseRequired === 'boolean'))) return false;

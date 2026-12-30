@@ -91,6 +91,79 @@ test('a current closure does not hide the review date of the underlying file rec
   const fileSpots = [spot('closed-bank', {availability: status('2026-12-12', '2026-12-19')})];
   const backlog = reviewBacklog({spots: [closed], records: {}, proposals: [], fileSpots, today});
   assert.deepEqual(backlog.due.map(item => [item.spotId, item.nextReviewAt, item.from]), [['closed-bank', '2026-12-19', 'file']]);
+  const recurringClosed = spot('recurring-bank', {
+    availability: {active: false, reason: 'Closed for winter season.', checkedAt: '2026-12-12'},
+    recurringClosures: [{startMonthDay: '11-01', throughMonthDay: '03-31', reason: 'Closed for winter season.', checkedAt: '2026-12-12'}],
+  });
+  const recurringFiles = [spot('recurring-bank', {availability: status('2026-12-12', '2026-12-19')})];
+  const recurringBacklog = reviewBacklog({spots: [recurringClosed], records: {}, proposals: [], fileSpots: recurringFiles, today});
+  assert.deepEqual(recurringBacklog.due.map(item => [item.spotId, item.nextReviewAt, item.from]), [['recurring-bank', '2026-12-19', 'file']]);
+  const fileOnlySchedule = [spot('file-schedule-bank', {
+    availability: {
+      ...status('2026-12-12', '2026-12-19'),
+      closureSchedules: [{startMonthDay: '11-01', throughMonthDay: '03-31', reason: 'Winter closure.', checkedAt: '2026-12-12'}],
+    },
+  })];
+  const liveFileSchedule = spot('file-schedule-bank', {
+    availability: {active: false, reason: 'Winter closure.', checkedAt: '2026-12-12'},
+  });
+  const fileScheduleBacklog = reviewBacklog({spots: [liveFileSchedule], records: {}, proposals: [], fileSpots: fileOnlySchedule, today});
+  assert.deepEqual(fileScheduleBacklog.due.map(item => [item.spotId, item.nextReviewAt, item.from]), [['file-schedule-bank', '2026-12-19', 'file']]);
+  const fileOnlyRecurring = [spot('file-recurring-bank', {
+    availability: status('2026-12-12', '2026-12-19'),
+    recurringClosures: [{startMonthDay: '11-01', throughMonthDay: '03-31', reason: 'Winter closure.', checkedAt: '2026-12-12'}],
+  })];
+  const liveFileRecurring = spot('file-recurring-bank', {
+    availability: {active: false, reason: 'Winter closure.', checkedAt: '2026-12-12'},
+  });
+  const fileRecurringBacklog = reviewBacklog({spots: [liveFileRecurring], records: {}, proposals: [], fileSpots: fileOnlyRecurring, today});
+  assert.deepEqual(fileRecurringBacklog.due.map(item => [item.spotId, item.nextReviewAt, item.from]), [['file-recurring-bank', '2026-12-19', 'file']]);
+});
+
+test('proposal matching normalizes internalNote, blank optionals, whitespace, and daysOfWeek ordering', () => {
+  const schedule = {
+    startMonthDay: '11-01',
+    throughMonthDay: '03-31',
+    daysOfWeek: [5, 1, 5],
+    reason: '  Winter closure.  ',
+    checkedAt: '2026-12-12',
+    internalNote: 'Proposal internal note hidden from visitors.',
+    sourceUrls: [' https://example.gov/winter '],
+  };
+  const proposalAvail = {
+    active: false,
+    reason: ' Closed for maintenance. ',
+    activeReason: '  ',
+    reactivateAt: null,
+    internalNote: 'Recheck park alerts page next week.',
+    checkedAt: '2026-12-12',
+    nextReviewAt: '2027-01-12',
+    closureSchedules: [schedule],
+    sourceUrls: [' https://example.gov/park '],
+  };
+  const liveAvail = {
+    active: false,
+    reason: 'Closed for maintenance.',
+    checkedAt: '2026-12-12',
+    nextReviewAt: '2027-01-12',
+    closureSchedules: [{
+      startMonthDay: '11-01',
+      throughMonthDay: '03-31',
+      daysOfWeek: [1, 5],
+      reason: 'Winter closure.',
+      checkedAt: '2026-12-12',
+      sourceUrls: ['https://example.gov/winter'],
+    }],
+    sourceUrls: ['https://example.gov/park'],
+  };
+  const backlog = reviewBacklog({
+    spots: [spot('norm-bank')],
+    records: {'norm-bank': {...liveAvail, revision: 2}},
+    proposals: [proposal('2026-12-12', [{spotId: 'norm-bank', expectedRevision: 1, availability: proposalAvail}])],
+    today,
+  });
+  assert.equal(backlogIsClear(backlog), true);
+  assert.equal(backlog.proposalRecords.applied, 1);
 });
 
 test('a spot with no water-quality record is listed as undated', () => {

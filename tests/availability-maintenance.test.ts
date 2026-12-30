@@ -46,8 +46,13 @@ test('operator proposals require exact and unique IDs, supported active access, 
   assert.throws(() => proposal([{...record, spotId: 'A-BANK'}]), /unknown fishing location ID/);
   assert.throws(() => proposal([record, record]), /Duplicate fishing location ID a-bank/);
   assert.throws(() => proposal([{...record, availability: reopened}]), /supported parking-to-bank route/);
+  assert.throws(() => proposal([{...record, availability: {...closed, reactivateAt: '2027-04-16T08:00:00-07:00'}}]), /supported parking-to-bank route/);
   assert.throws(() => proposal([{...record, availability: {...closed, revision: 7}}]), /records\.0\.availability/);
   assert.throws(() => proposal([{...record, expectedRevision: '0'}]), /records\.0\.expectedRevision/);
+  // Existing unapplied proposal file remains schema-valid under backwards compatibility.
+  const dec31 = JSON.parse(readFileSync(new URL('../data/availability-proposals-2026-12-31.json', import.meta.url), 'utf8'));
+  const allSpots = JSON.parse(readFileSync(new URL('../data/spots.json', import.meta.url), 'utf8')) as Spot[];
+  assert.ok(validateAvailabilityProposal(dec31, allSpots).length > 0);
 });
 
 test('the PostgreSQL driver verifies writes and replays without a second audit', {timeout: 15000}, async t => {

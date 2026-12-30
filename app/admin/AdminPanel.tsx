@@ -3,7 +3,18 @@ import Link from 'next/link';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import AvailabilityPanel from '../AvailabilityPanel';
 import type {AvailabilityInput} from '../../lib/availability';
-import {SCORE_LABELS, type Availability, type ScoreKey, type ScoreWeights} from '../../lib/model';
+import {
+  SCORE_LABELS,
+  activeRecurringClosureFor,
+  availabilityFor,
+  nextAvailabilityTransitionMs,
+  type Availability,
+  type AvailabilitySpot,
+  type RecurringClosure,
+  type ScheduledClosure,
+  type ScoreKey,
+  type ScoreWeights,
+} from '../../lib/model';
 import './admin.css';
 
 type QueuePhoto = {
@@ -45,7 +56,11 @@ type AdminSpotSummary = {
   region: string;
   state: string;
   accessSupported: boolean;
+  accessSummary?: string;
   baseAvailability: AvailabilityInput;
+  scheduledClosures?: ScheduledClosure[];
+  recurringClosures?: RecurringClosure[];
+  sources?: Array<{id: string; url: string}>;
 };
 
 type ScoringState = {
@@ -127,12 +142,14 @@ export default function AdminPanel() {
   const [weightConflict, setWeightConflict] = useState(false);
 
   const [availabilityOpen, setAvailabilityOpen] = useState(false);
+  const [availabilityEditing, setAvailabilityEditing] = useState(false);
   const [availabilityState, setAvailabilityState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [availabilityReloadNonce, setAvailabilityReloadNonce] = useState(0);
   const [spotFilter, setSpotFilter] = useState('');
   const [selectedSpotId, setSelectedSpotId] = useState('');
   const [overrides, setOverrides] = useState<Record<string, Availability>>({});
   const [availabilityError, setAvailabilityError] = useState('');
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   const [busyCommentId, setBusyCommentId] = useState<string | null>(null);
   const [busyAccountId, setBusyAccountId] = useState<string | null>(null);
@@ -482,6 +499,65 @@ export default function AdminPanel() {
     return {...selectedSpot.baseAvailability, revision: 0};
   }, [selectedSpot, overrides]);
 
+  const selectedSpotProxy: AvailabilitySpot | null = useMemo(() => {
+    if (!selectedSpot || !selectedAvailability) return null;
+    return {
+      availability: selectedAvailability,
+      accessAudit: {
+        status: selectedSpot.accessSupported ? 'supported' : 'unresolved',
+        routeVerified: selectedSpot.accessSupported,
+        parkingVerified: selectedSpot.accessSupported,
+        fishingVerified: selectedSpot.accessSupported,
+        summary: selectedSpot.accessSummary ?? (selectedSpot.baseAvailability.active ? selectedSpot.baseAvailability.reason : ''),
+        findings: [],
+        checkedAt: selectedAvailability.checkedAt,
+        sourceIds: [],
+      },
+      ...(selectedSpot.scheduledClosures?.length ? {scheduledClosures: selectedSpot.scheduledClosures} : {}),
+      ...(selectedSpot.recurringClosures?.length ? {recurringClosures: selectedSpot.recurringClosures} : {}),
+      sources: selectedSpot.sources ?? [],
+      currentStatus: {
+        checkedAt: selectedAvailability.checkedAt,
+      },
+    };
+  }, [selectedSpot, selectedAvailability]);
+
+  const effectiveAvailability: Availability | null = useMemo(
+    () => (selectedSpotProxy ? availabilityFor(selectedSpotProxy, nowMs) : selectedAvailability),
+    [selectedSpotProxy, selectedAvailability, nowMs],
+  );
+  const activeRecurring = useMemo(
+    () => (selectedSpotProxy ? activeRecurringClosureFor(selectedSpotProxy, nowMs) : null),
+    [selectedSpotProxy, nowMs],
+  );
+
+  useEffect(() => {
+    setAvailabilityEditing(false);
+  }, [selectedSpot?.id]);
+
+  useEffect(() => {
+    if (!availabilityOpen) return;
+    const update = () => setNowMs(Date.now());
+    const interval = setInterval(update, 60000);
+    const onVisible = () => {
+      if (!document.hidden) update();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [availabilityOpen]);
+
+  useEffect(() => {
+    if (!availabilityOpen || !selectedSpotProxy) return;
+    const nextMs = nextAvailabilityTransitionMs([selectedSpotProxy], nowMs);
+    if (nextMs === null) return;
+    const delay = Math.min(Math.max(nextMs - Date.now(), 0) + 50, 86400000);
+    const timer = setTimeout(() => setNowMs(Date.now()), delay);
+    return () => clearTimeout(timer);
+  }, [availabilityOpen, selectedSpotProxy, nowMs]);
+
   async function saveSpotAvailability(spotId: string, next: Availability): Promise<Availability> {
     if (accountMismatch) {
       throw new Error('Account changed. Reload the page to continue.');
@@ -718,7 +794,7 @@ export default function AdminPanel() {
                   <input
                     className="admin-search-input"
                     type="search"
-                    placeholder="Search spots by name, region, or state"
+                    placeholder="Search by name, region, or state"
                     aria-label="Search spots"
                     value={spotFilter}
                     onChange={event => setSpotFilter(event.target.value)}
@@ -768,24 +844,45 @@ export default function AdminPanel() {
                   </button>
                 </div>
               )}
-              {availabilityState === 'ready' && selectedSpot && selectedAvailability && (
+              {availabilityState === 'ready' && selectedSpot && selectedAvailability && effectiveAvailability && (
                 <>
                   <div className="admin-section-row">
                     <p className="admin-sub" style={{margin: 0}}>
                       Selected: <strong>{selectedSpot.name}</strong> ({selectedSpot.region} · {selectedSpot.state})
                     </p>
-                    <a className="admin-btn" href={`/#spot=${encodeURIComponent(selectedSpot.id)}`}>
-                      Open on map
-                    </a>
+                    <div className="admin-spot-actions">
+                      {!availabilityEditing && !accountMismatch && (
+                        <button
+                          type="button"
+                          className="availability-edit-btn"
+                          onClick={() => setAvailabilityEditing(true)}
+                        >
+                          Edit availability
+                        </button>
+                      )}
+                      <a className="admin-btn" href={`/#spot=${encodeURIComponent(selectedSpot.id)}`}>
+                        Open on map
+                      </a>
+                    </div>
                   </div>
                   <AvailabilityPanel
                     key={`${selectedSpot.id}:${selectedAvailability.revision}`}
-                    status={selectedAvailability}
+                    status={effectiveAvailability}
                     editableStatus={selectedAvailability}
                     canEdit={!accountMismatch}
                     accessLocked={!selectedSpot.accessSupported}
                     showInactiveReason
-                    onSave={next => saveSpotAvailability(selectedSpot.id, next)}
+                    spotRecurringClosures={selectedSpot.recurringClosures}
+                    activeRecurringClosure={activeRecurring}
+                    defaultActiveReason={selectedSpot.accessSummary ?? (selectedSpot.baseAvailability.active ? selectedSpot.baseAvailability.reason : '')}
+                    nowMs={nowMs}
+                    editing={availabilityEditing}
+                    onEditingChange={setAvailabilityEditing}
+                    onSave={async next => {
+                      const saved = await saveSpotAvailability(selectedSpot.id, next);
+                      setAvailabilityEditing(false);
+                      return saved;
+                    }}
                   />
                 </>
               )}

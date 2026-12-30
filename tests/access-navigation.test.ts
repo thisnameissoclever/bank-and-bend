@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {availabilitySourceLabels,availabilityFor,editableAvailabilityFor,visuallyInspected,missingPinReason,mapsArea,navigationFor,pinIsApproximate,supportedPin,filterSpots,DEFAULT_FILTERS} from '../lib/model.ts';
-import type {Spot} from '../lib/model.ts';
-import {validSeasonDate} from '../lib/seasonality.ts';
+import {availabilitySourceLabels,availabilityFor,editableAvailabilityFor,formatActiveSeasonalSummary,formatCalendarAnchor,formatRecurringClosureWindow,formatTimedReopenSummary,matchesRecurringClosure,nextAvailabilityTransitionMs,nextRecurringReopenDate,previewRecurringClosureYears,resolveRecurringClosureWindow,visuallyInspected,missingPinReason,mapsArea,navigationFor,pinIsApproximate,supportedPin,filterSpots,DEFAULT_FILTERS} from '../lib/model.ts';
+import type {RecurringClosure,Spot} from '../lib/model.ts';
+import {formatPacificReactivateAt,pacificInstant,pacificParts,validCalendarAnchor,validMonthDay,validOffsetTimestamp,validSeasonDate} from '../lib/seasonality.ts';
 
 const records=JSON.parse(readFileSync(new URL('../data/spots.json',import.meta.url),'utf8')) as Spot[];
 const pin={lat:45.7,lng:-122.6,label:'Public bank',confidence:'Approximate supported access point',notes:'Bank visible on park map.',sourceIds:['park']};
@@ -196,4 +196,226 @@ test('an unavailable spot lists only the pins that research has not mapped and v
  assert.equal(availabilityFor(elk).active,false);
  const unmapped=(['parking','fishing'] as const).filter(kind=>!(elk[kind]&&elk.accessAudit?.[kind==='parking'?'parkingVerified':'fishingVerified']));
  assert.deepEqual(unmapped,['parking']);
+});
+test('timed reactivateAt reactivates automatically at Pacific boundaries and restores open wording',()=>{
+ assert.equal(pacificInstant('2027-01-15','08:00'),'2027-01-15T08:00:00-08:00');
+ assert.equal(pacificInstant('2027-04-16','08:00'),'2027-04-16T08:00:00-07:00');
+ assert.equal(pacificInstant('2027-03-14','02:30'),'2027-03-14T03:30:00-07:00');
+ assert.deepEqual(pacificParts('2027-04-16'),{date:'2027-04-16',time:'00:00',second:'00'});
+ assert.deepEqual(pacificParts('2027-04-16T15:00:00Z'),{date:'2027-04-16',time:'08:00',second:'00'});
+ assert.equal(formatPacificReactivateAt('2027-04-16T08:00:00-07:00','2027-01-01'),'Apr 16 at 8:00 a.m. PT');
+ assert.equal(formatPacificReactivateAt('2027-04-16T00:00:30-07:00','2027-01-01'),'Apr 16 at 12:00:30 a.m. PT');
+ assert.equal(formatPacificReactivateAt('2028-04-16T00:00:00-07:00','2027-01-01'),'Apr 16, 2028');
+ const maintenance={...sample,availability:{active:false,reason:'Park closed for dock repair.',activeReason:'Park lot and north bank are open.',checkedAt:'2026-12-29',reactivateAt:'2027-04-16T08:00:00-07:00',internalNote:'Check county parks page for repair delay.',sourceUrls:['https://example.gov/park']}};
+ assert.equal(availabilityFor(maintenance,'2027-04-16T07:59:59-07:00').active,false);
+ assert.equal(availabilityFor(maintenance,'2027-04-16T07:59:59-07:00').reason,'Park closed for dock repair.');
+ assert.equal(navigationFor(maintenance,'fishing','2027-04-16T07:59:59-07:00').href,null);
+ const reopened=availabilityFor(maintenance,'2027-04-16T08:00:00-07:00');
+ assert.equal(reopened.active,true);
+ assert.equal(reopened.reason,'Park lot and north bank are open.');
+ assert.equal(reopened.reactivateAt,undefined);
+ assert.ok(navigationFor(maintenance,'fishing','2027-04-16T08:00:00-07:00').href);
+ const dateOnly={...sample,availability:{active:false,reason:'Closed through Jan 14.',checkedAt:'2026-12-29',reactivateAt:'2027-01-15',sourceUrls:[]}};
+ assert.equal(availabilityFor(dateOnly,'2027-01-15T07:59:59Z').active,false);
+ const pstReopened=availabilityFor(dateOnly,'2027-01-15T08:00:00Z');
+ assert.equal(pstReopened.active,true);
+ assert.equal(pstReopened.reason,sample.accessAudit!.summary);
+ const blank={...sample,availability:{active:false,reason:'Still closed indefinitely.',checkedAt:'2026-12-29',reactivateAt:null,sourceUrls:[]}};
+ assert.equal(availabilityFor(blank,'2029-01-01').active,false);
+ const unsupported={...maintenance,accessAudit:{...sample.accessAudit!,status:'unresolved' as const,routeVerified:false}};
+ assert.equal(availabilityFor(unsupported,'2027-04-17T12:00:00-07:00').active,false);
+});
+test('recurring seasonal closures handle wrap-around, leap years, weekdays, and OR combinations with reactivateAt',()=>{
+ const winter:RecurringClosure={startMonthDay:'10-01',throughMonthDay:'04-15',reason:'Winter seasonal closure.',checkedAt:'2026-12-29',internalNote:'Check annual regs each September.',sourceUrls:['https://example.gov/winter']};
+ const summer:RecurringClosure={startMonthDay:'07-16',throughMonthDay:'09-15',reason:'Summer seasonal closure.',checkedAt:'2026-12-29',sourceUrls:['https://example.gov/summer']};
+ const wednesdays:RecurringClosure={startMonthDay:'04-01',throughMonthDay:'06-30',daysOfWeek:[3],reason:'Closed Wednesdays.',checkedAt:'2026-12-29'};
+ const leapDay:RecurringClosure={startMonthDay:'02-29',throughMonthDay:'02-29',reason:'Leap day closure.',checkedAt:'2026-12-29'};
+ assert.equal(matchesRecurringClosure(winter,'2026-09-30'),false);
+ assert.equal(matchesRecurringClosure(winter,'2026-10-01'),true);
+ assert.equal(matchesRecurringClosure(winter,'2026-12-29'),true);
+ assert.equal(matchesRecurringClosure(winter,'2027-01-01'),true);
+ assert.equal(matchesRecurringClosure(winter,'2027-04-15'),true);
+ assert.equal(matchesRecurringClosure(winter,'2027-04-16'),false);
+ assert.equal(matchesRecurringClosure(summer,'2027-07-16'),true);
+ assert.equal(matchesRecurringClosure(summer,'2027-09-16'),false);
+ // 2027-04-14 is Wednesday; 2027-04-15 is Thursday.
+ assert.equal(matchesRecurringClosure(wednesdays,'2027-04-14'),true);
+ assert.equal(matchesRecurringClosure(wednesdays,'2027-04-15'),false);
+ assert.equal(matchesRecurringClosure(leapDay,'2028-02-29'),true);
+ assert.equal(matchesRecurringClosure(leapDay,'2027-02-28'),false);
+ const combined={...sample,recurringClosures:[winter],availability:{active:true,reason:'Open in season.',checkedAt:'2026-12-29',reactivateAt:'2027-06-01T00:00:00-07:00',closureSchedules:[summer],sourceUrls:['https://example.gov/park']}};
+ // 1. Both include now -> inactive.
+ assert.equal(availabilityFor(combined,'2027-02-01T12:00:00-08:00').active,false);
+ // 2. reactivateAt is in the future, no recurring closure includes now -> inactive.
+ assert.equal(availabilityFor(combined,'2027-05-01T12:00:00-07:00').active,false);
+ // 3. reactivateAt is in the past, recurring schedule DOES include now -> inactive.
+ const summerClosed=availabilityFor(combined,'2027-08-01T12:00:00-07:00');
+ assert.equal(summerClosed.active,false);
+ assert.equal(summerClosed.reason,'Summer seasonal closure.');
+ // 4. reactivateAt is in the past, NO schedule includes now -> active.
+ const open=availabilityFor(combined,'2027-06-15T12:00:00-07:00');
+ assert.equal(open.active,true);
+ assert.equal(open.reason,'Open in season.');
+ // Existing corpus validation also covers optional recurringClosures and reactivateAt.
+ for(const spot of records){
+  for(const c of spot.recurringClosures??[]){
+   assert.ok((c.startMonthDay?validMonthDay(c.startMonthDay):validCalendarAnchor(c.startAnchor))&&(c.throughMonthDay?validMonthDay(c.throughMonthDay):validCalendarAnchor(c.throughAnchor))&&c.reason.trim(),spot.id+' recurring closure');
+   assert.ok((c.sourceIds?.length??0)>0||(c.sourceUrls?.length??0)>0,spot.id+' recurring closure missing source citation');
+   for(const id of c.sourceIds??[])assert.ok(spot.sources.some(s=>s.id===id&&s.url),spot.id+' recurring source '+id);
+  }
+  for(const c of spot.availability?.closureSchedules??[]){
+   assert.ok((c.startMonthDay?validMonthDay(c.startMonthDay):validCalendarAnchor(c.startAnchor))&&(c.throughMonthDay?validMonthDay(c.throughMonthDay):validCalendarAnchor(c.throughAnchor))&&c.reason.trim(),spot.id+' closure schedule');
+   for(const id of c.sourceIds??[])assert.ok(spot.sources.some(s=>s.id===id&&s.url),spot.id+' closure schedule source '+id);
+  }
+  if(spot.availability?.reactivateAt){
+   assert.ok(validSeasonDate(spot.availability.reactivateAt)||validOffsetTimestamp(spot.availability.reactivateAt),spot.id+' reactivateAt');
+  }
+ }
+});
+
+test('floating weekday anchors cover WA/OR rules, year crossings, leap clamping, previews, transitions, and future inactiveFrom',()=>{
+ const memorialRule:RecurringClosure={
+  startAnchor:{month:4,weekday:6,occurrence:4,offsetDays:-1},
+  throughAnchor:{month:5,weekday:1,occurrence:'last',offsetDays:-3},
+  reason:'Closed from day before fourth Saturday in April until Memorial Day weekend.',
+  checkedAt:'2026-12-29',
+  sourceUrls:['https://example.gov/park'],
+ };
+ assert.deepEqual(resolveRecurringClosureWindow(memorialRule,2027),{from:'2027-04-23',through:'2027-05-28'});
+ assert.deepEqual(resolveRecurringClosureWindow(memorialRule,2028),{from:'2028-04-21',through:'2028-05-26'});
+ assert.equal(matchesRecurringClosure(memorialRule,'2027-04-22'),false);
+ assert.equal(matchesRecurringClosure(memorialRule,'2027-04-23'),true);
+ assert.equal(matchesRecurringClosure(memorialRule,'2027-05-28'),true);
+ assert.equal(matchesRecurringClosure(memorialRule,'2027-05-29'),false);
+ assert.equal(nextRecurringReopenDate(memorialRule,'2027-05-01'),'2027-05-29');
+ assert.equal(previewRecurringClosureYears(memorialRule,[2027,2028]),'2027: Apr 23 through May 28 · 2028: Apr 21 through May 26');
+ assert.equal(formatCalendarAnchor(memorialRule.startAnchor!),'day before 4th Sat in Apr');
+ assert.equal(formatCalendarAnchor(memorialRule.throughAnchor!),'3 days before last Mon in May');
+ assert.equal(formatRecurringClosureWindow(memorialRule),'day before 4th Sat in Apr through 3 days before last Mon in May annually');
+ assert.equal(formatActiveSeasonalSummary(memorialRule,'2027-05-01'),'Apr 23 through May 28, 2027 · Reopens May 29, 2027');
+
+ // REV-09: overlapping recurring closure defers timed reopen summary past the recurring window.
+ const winterSchedule:RecurringClosure={startMonthDay:'11-01',throughMonthDay:'03-31',reason:'Winter closure.',checkedAt:'2026-12-29'};
+ assert.equal(
+  formatTimedReopenSummary('2027-01-15T08:00:00-08:00',[winterSchedule],Date.parse('2026-12-29T18:00:00-08:00'),'2026-12-29'),
+  'Reopens Apr 1, 2027',
+ );
+ assert.equal(
+  formatTimedReopenSummary('2027-04-16T08:00:00-07:00',[winterSchedule],Date.parse('2026-12-29T18:00:00-08:00'),'2026-12-29'),
+  'Reopens Apr 16, 2027 at 8:00 a.m. PT',
+ );
+
+ // REV-01: future inactiveFrom with active:true stays open with activeReason until inactiveFrom arrives.
+ const futureClosureSpot={
+  ...sample,
+  availability:{
+   active:true,
+   reason:'Bridge replacement closes park and bank.',
+   activeReason:'Open until the bridge closure starts March 1.',
+   checkedAt:'2026-12-29',
+   inactiveFrom:'2027-03-01',
+   sourceUrls:['https://example.gov/park'],
+  },
+ };
+ assert.deepEqual(
+  {active:availabilityFor(futureClosureSpot,'2027-02-28').active,reason:availabilityFor(futureClosureSpot,'2027-02-28').reason},
+  {active:true,reason:'Open until the bridge closure starts March 1.'},
+ );
+ assert.deepEqual(
+  {active:availabilityFor(futureClosureSpot,'2027-03-01').active,reason:availabilityFor(futureClosureSpot,'2027-03-01').reason},
+  {active:false,reason:'Bridge replacement closes park and bank.'},
+ );
+
+ const dranoWednesdays:RecurringClosure={
+  startAnchor:{month:4,weekday:3,occurrence:2},
+  throughMonthDay:'06-30',
+  daysOfWeek:[3],
+  reason:'Closed Wednesdays.',
+  checkedAt:'2026-12-29',
+ };
+ // 2027-04-14 is the 2nd Wednesday in April 2027.
+ assert.equal(matchesRecurringClosure(dranoWednesdays,'2027-04-07'),false);
+ assert.equal(matchesRecurringClosure(dranoWednesdays,'2027-04-14'),true);
+ assert.equal(matchesRecurringClosure(dranoWednesdays,'2027-04-15'),false);
+ assert.equal(nextRecurringReopenDate(dranoWednesdays,'2027-04-14'),'2027-04-15');
+
+ const thanksgiving:RecurringClosure={
+  startAnchor:{month:11,weekday:4,occurrence:4},
+  throughAnchor:{month:11,weekday:4,occurrence:4},
+  reason:'Closed Thanksgiving Day.',
+  checkedAt:'2026-12-29',
+ };
+ assert.deepEqual(resolveRecurringClosureWindow(thanksgiving,2027),{from:'2027-11-25',through:'2027-11-25'});
+ assert.equal(matchesRecurringClosure(thanksgiving,'2027-11-25'),true);
+ assert.equal(matchesRecurringClosure(thanksgiving,'2027-11-26'),false);
+
+ const pacifiCorpWrap:RecurringClosure={
+  startAnchor:{month:9,weekday:1,occurrence:1},
+  throughAnchor:{month:5,weekday:1,occurrence:'last',offsetDays:-4},
+  reason:'Closed Labor Day through Thursday before Memorial Day.',
+  checkedAt:'2026-12-29',
+ };
+ assert.deepEqual(resolveRecurringClosureWindow(pacifiCorpWrap,2026),{from:'2026-09-07',through:'2027-05-27'});
+ assert.equal(matchesRecurringClosure(pacifiCorpWrap,'2027-05-27'),true);
+ assert.equal(matchesRecurringClosure(pacifiCorpWrap,'2027-05-28'),false);
+
+ // Negative offset from 1st Sunday in Jan pushes into Dec of the prior calendar year.
+ const janOffset:RecurringClosure={
+  startAnchor:{month:1,weekday:0,occurrence:1,offsetDays:-3},
+  throughMonthDay:'01-15',
+  wrapsYear:false,
+  reason:'New Year offset closure.',
+  checkedAt:'2026-12-29',
+ };
+ // 2027-01-03 is 1st Sun in Jan 2027; -3 days is 2026-12-31.
+ assert.equal(matchesRecurringClosure(janOffset,'2026-12-31'),true);
+ assert.equal(matchesRecurringClosure(janOffset,'2026-12-30'),false);
+
+ // Positive offset from 4th Thu in Dec pushes into Jan of the next calendar year.
+ const decOffset:RecurringClosure={
+  startMonthDay:'12-20',
+  throughAnchor:{month:12,weekday:4,occurrence:4,offsetDays:7},
+  wrapsYear:false,
+  reason:'Late December offset closure.',
+  checkedAt:'2026-12-29',
+ };
+ // 2026-12-24 is 4th Thu in Dec 2026; +7 days is 2026-12-31; 2027-12-23 + 7 is 2027-12-30.
+ // Use 2028: 4th Thu in Dec 2028 is 2028-12-28; +7 days is 2029-01-04.
+ assert.equal(matchesRecurringClosure(decOffset,'2029-01-04'),true);
+ assert.equal(matchesRecurringClosure(decOffset,'2029-01-05'),false);
+
+ // 02-29 clamps to 03-01 as start and 02-28 as through in non-leap years.
+ const leapSpan:RecurringClosure={startMonthDay:'02-29',throughMonthDay:'03-10',reason:'March start in non-leap years.',checkedAt:'2026-12-29'};
+ const leapEnd:RecurringClosure={startMonthDay:'02-01',throughMonthDay:'02-29',reason:'Ends Feb 28 in non-leap years.',checkedAt:'2026-12-29'};
+ assert.deepEqual(resolveRecurringClosureWindow(leapSpan,2027),{from:'2027-03-01',through:'2027-03-10'});
+ assert.deepEqual(resolveRecurringClosureWindow(leapEnd,2027),{from:'2027-02-01',through:'2027-02-28'});
+ assert.deepEqual(resolveRecurringClosureWindow(leapEnd,2028),{from:'2028-02-01',through:'2028-02-29'});
+
+ // DEF-07: expired reactivateAt keeps a future inactiveFrom date intact until that date passes.
+ const withFutureInactive={
+  ...sample,
+  availability:{
+   active:false,
+   reason:'Closed for dock work.',
+   activeReason:'Open until the fall road project starts.',
+   checkedAt:'2026-12-29',
+   reactivateAt:'2027-04-01T08:00-07:00',
+   inactiveFrom:'2027-09-01',
+   sourceUrls:['https://example.gov/park'],
+  },
+ };
+ const reopenedBeforeFall=availabilityFor(withFutureInactive,'2027-05-01T12:00-07:00');
+ assert.equal(reopenedBeforeFall.active,true);
+ assert.equal(reopenedBeforeFall.reason,'Open until the fall road project starts.');
+ assert.equal(reopenedBeforeFall.inactiveFrom,'2027-09-01');
+ const closedInFall=availabilityFor(withFutureInactive,'2027-09-01T12:00-07:00');
+ assert.equal(closedInFall.active,false);
+
+ // nextAvailabilityTransitionMs picks the earlier of reactivateAt and Pacific midnight.
+ const beforeNoon=Date.parse('2027-04-01T07:30-07:00');
+ assert.equal(nextAvailabilityTransitionMs([withFutureInactive],beforeNoon),Date.parse('2027-04-01T08:00-07:00'));
+ const noTransition=nextAvailabilityTransitionMs([sample],beforeNoon);
+ assert.equal(noTransition,null);
+ const midnightSpot={...sample,recurringClosures:[memorialRule]};
+ assert.equal(nextAvailabilityTransitionMs([midnightSpot],Date.parse('2027-04-22T15:00-07:00')),Date.parse('2027-04-23T00:00-07:00'));
 });

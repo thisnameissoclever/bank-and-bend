@@ -24,14 +24,156 @@ export type SeasonAssessment={
 };
 export const MONTH_LABELS=['January','February','March','April','May','June','July','August','September','October','November','December'] as const;
 export const MONTH_SHORT_LABELS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] as const;
+export const WEEKDAY_SHORT_LABELS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] as const;
+export type WeekdayOccurrence=1|2|3|4|'last';
+export type CalendarAnchor={month:1|2|3|4|5|6|7|8|9|10|11|12;weekday:0|1|2|3|4|5|6;occurrence:WeekdayOccurrence;offsetDays?:number};
 export const LEGACY_SEASONAL_MAX_AGE_DAYS=14;
 const DAY_MS=86400000;
 const pacificFormatter=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'});
+const pacificDateTimeFormatter=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const MONTH_MAX_DAYS=[31,29,31,30,31,30,31,31,30,31,30,31] as const;
+const OFFSET_TIMESTAMP_RE=/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(Z|([+-])(\d{2}):(\d{2}))$/i;
+const LOCAL_TIME_RE=/^(\d{2}):(\d{2})(?::(\d{2}))?$/;
 
 export function validSeasonDate(value:unknown):value is string{
  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
  const parsed=new Date(value+'T00:00:00Z');
  return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
+}
+/** Accepts MM-DD with February 29 allowed so annual rules stay intact across leap years. */
+export function validMonthDay(value:unknown):value is string{
+ if(typeof value!=='string'||!/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(value))return false;
+ const month=Number(value.slice(0,2));
+ const day=Number(value.slice(3,5));
+ return day>=1&&day<=MONTH_MAX_DAYS[month-1];
+}
+/** Validates a floating weekday anchor such as last Monday in May (-3 days) or 4th Saturday in April (-1 day). */
+export function validCalendarAnchor(value:unknown):value is CalendarAnchor{
+ if(!value||typeof value!=='object'||Array.isArray(value))return false;
+ const anchor=value as Record<string,unknown>;
+ const month=anchor.month,weekday=anchor.weekday,occurrence=anchor.occurrence,offsetDays=anchor.offsetDays;
+ if(typeof month!=='number'||!Number.isInteger(month)||month<1||month>12)return false;
+ if(typeof weekday!=='number'||!Number.isInteger(weekday)||weekday<0||weekday>6)return false;
+ if(!(occurrence==='last'||(typeof occurrence==='number'&&Number.isInteger(occurrence)&&occurrence>=1&&occurrence<=4)))return false;
+ if(offsetDays!==undefined&&(typeof offsetDays!=='number'||!Number.isInteger(offsetDays)||offsetDays<-7||offsetDays>7))return false;
+ return true;
+}
+/** Resolves a floating weekday anchor for a nominal calendar year into YYYY-MM-DD. */
+export function resolveCalendarAnchor(anchor:CalendarAnchor,year:number):string{
+ if(!validCalendarAnchor(anchor)||!Number.isInteger(year)||year<1900||year>2200)throw new Error('Invalid calendar anchor or year');
+ let targetMs:number;
+ if(anchor.occurrence==='last'){
+  const lastDay=new Date(Date.UTC(year,anchor.month,0));
+  const delta=(lastDay.getUTCDay()-anchor.weekday+7)%7;
+  targetMs=lastDay.getTime()-delta*DAY_MS;
+ }else{
+  const firstDay=new Date(Date.UTC(year,anchor.month-1,1));
+  const delta=(anchor.weekday-firstDay.getUTCDay()+7)%7;
+  const dayOfMonth=1+delta+(anchor.occurrence-1)*7;
+  targetMs=Date.UTC(year,anchor.month-1,dayOfMonth);
+ }
+ targetMs+=(anchor.offsetDays??0)*DAY_MS;
+ return new Date(targetMs).toISOString().slice(0,10);
+}
+/** Resolves MM-DD in a given year, clamping 02-29 in non-leap years (03-01 for start, 02-28 for through). */
+export function resolveMonthDayInYear(monthDay:string,year:number,boundary:'start'|'through'):string{
+ if(!validMonthDay(monthDay)||!Number.isInteger(year))throw new Error('Invalid month-day or year');
+ const candidate=`${year}-${monthDay}`;
+ if(validSeasonDate(candidate))return candidate;
+ return boundary==='start'?`${year}-03-01`:`${year}-02-28`;
+}
+/** Converts a YYYY-MM-DD date or ISO-8601 offset timestamp into its Pacific calendar day (YYYY-MM-DD). */
+export function toPacificDay(value:string):string{
+ const trimmed=value.trim();
+ if(validSeasonDate(trimmed))return trimmed;
+ if(!validOffsetTimestamp(trimmed))return '';
+ return pacificDate(new Date(Date.parse(trimmed)));
+}
+/** Validates an ISO-8601 timestamp carrying Z or an explicit +/-HH:MM offset. */
+export function validOffsetTimestamp(value:unknown):value is string{
+ if(typeof value!=='string')return false;
+ const match=OFFSET_TIMESTAMP_RE.exec(value);
+ if(!match||!validSeasonDate(match[1]))return false;
+ const hour=Number(match[2]),minute=Number(match[3]),second=match[4]?Number(match[4]):0;
+ if(hour>23||minute>59||second>59)return false;
+ if(match[5].toUpperCase()!=='Z'){
+  const offHour=Number(match[7]),offMinute=Number(match[8]);
+  if(offHour>23||offMinute>59)return false;
+ }
+ return Number.isFinite(Date.parse(value));
+}
+function pacificWallClock(utcMs:number){
+ const parts=pacificDateTimeFormatter.formatToParts(new Date(utcMs));
+ const get=(type:string)=>Number(parts.find(value=>value.type===type)?.value??'0');
+ const year=get('year'),month=get('month'),day=get('day'),rawHour=get('hour');
+ return {year,month,day,hour:rawHour===24?0:rawHour,minute:get('minute'),second:get('second')};
+}
+function pacificOffsetMinutes(utcMs:number):number{
+ const wall=pacificWallClock(utcMs);
+ const asUtc=Date.UTC(wall.year,wall.month-1,wall.day,wall.hour,wall.minute,wall.second);
+ const wholeSecondUtc=Math.floor(utcMs/1000)*1000;
+ return Math.round((asUtc-wholeSecondUtc)/60000);
+}
+function pacificLocalToUtcMs(date:string,time='00:00'):number{
+ if(!validSeasonDate(date))throw new Error('Invalid Pacific date');
+ const match=LOCAL_TIME_RE.exec(time);
+ if(!match)throw new Error('Invalid Pacific time');
+ const hour=Number(match[1]),minute=Number(match[2]),second=match[3]?Number(match[3]):0;
+ if(hour>23||minute>59||second>59)throw new Error('Invalid Pacific time');
+ const naiveUtc=Date.UTC(Number(date.slice(0,4)),Number(date.slice(5,7))-1,Number(date.slice(8,10)),hour,minute,second);
+ const firstOffset=pacificOffsetMinutes(naiveUtc);
+ const guess=naiveUtc-firstOffset*60000;
+ const guessOffset=pacificOffsetMinutes(guess);
+ const refined=naiveUtc-guessOffset*60000;
+ // During the skipped spring-forward hour, stay at guess (just after the jump) rather than stepping backwards before 2 a.m.
+ return pacificOffsetMinutes(refined)===guessOffset?refined:guess;
+}
+/** UTC epoch milliseconds for 00:00:00 America/Los_Angeles on the given YYYY-MM-DD calendar day. */
+export function pacificStartOfDayMs(day:string):number{
+ return pacificLocalToUtcMs(day,'00:00');
+}
+/** Converts a Pacific YYYY-MM-DD date and HH:mm (or HH:mm:ss) time into an ISO-8601 timestamp with its exact Pacific offset. */
+export function pacificInstant(date:string,time='00:00'):string{
+ const utcMs=pacificLocalToUtcMs(date,time);
+ const offsetMinutes=pacificOffsetMinutes(utcMs);
+ const wall=pacificWallClock(utcMs);
+ const pad=(n:number)=>String(n).padStart(2,'0');
+ const sign=offsetMinutes<0?'-':'+';
+ const abs=Math.abs(offsetMinutes);
+ return `${wall.year}-${pad(wall.month)}-${pad(wall.day)}T${pad(wall.hour)}:${pad(wall.minute)}:${pad(wall.second)}${sign}${pad(Math.floor(abs/60))}:${pad(abs%60)}`;
+}
+/** Extracts Pacific {date: YYYY-MM-DD, time: HH:mm, second: ss} from a valid calendar date or offset timestamp. */
+export function pacificParts(value:string|null|undefined):{date:string;time:string;second:string}|null{
+ if(typeof value!=='string')return null;
+ const trimmed=value.trim();
+ if(!trimmed)return null;
+ if(validSeasonDate(trimmed))return {date:trimmed,time:'00:00',second:'00'};
+ if(!validOffsetTimestamp(trimmed))return null;
+ const utcMs=Date.parse(trimmed);
+ const wall=pacificWallClock(utcMs);
+ const pad=(n:number)=>String(n).padStart(2,'0');
+ return {date:`${wall.year}-${pad(wall.month)}-${pad(wall.day)}`,time:`${pad(wall.hour)}:${pad(wall.minute)}`,second:pad(wall.second)};
+}
+/** Parses a reactivateAt value (calendar date at Pacific midnight or offset timestamp) to UTC epoch ms; blank/null/invalid returns null. */
+export function parseReactivateAtMs(value:string|null|undefined):number|null{
+ if(typeof value!=='string')return null;
+ const trimmed=value.trim();
+ if(!trimmed)return null;
+ if(validSeasonDate(trimmed))return pacificStartOfDayMs(trimmed);
+ if(validOffsetTimestamp(trimmed))return Date.parse(trimmed);
+ return null;
+}
+/** Formats a reactivateAt date or timestamp in Pacific time for concise display. */
+export function formatPacificReactivateAt(value:string,referenceDay?:string):string{
+ const parts=pacificParts(value);
+ if(!parts)return value;
+ const dateLabel=shortDate(parts.date,referenceDay??pacificDate());
+ if(parts.time==='00:00'&&parts.second==='00')return dateLabel;
+ const rawHour=Number(parts.time.slice(0,2)),minute=parts.time.slice(3,5);
+ const meridiem=rawHour<12?'a.m.':'p.m.';
+ const hour12=rawHour%12||12;
+ const timeText=parts.second!=='00'?`${hour12}:${minute}:${parts.second}`:`${hour12}:${minute}`;
+ return `${dateLabel} at ${timeText} ${meridiem} PT`;
 }
 /** A checked date as "Dec 12", with the year when it differs from the reference date's year: "Dec 12, 2025". Text that is not a date shows as written. */
 export function shortDate(value:SeasonDate|null|undefined,reference:SeasonDate):string{

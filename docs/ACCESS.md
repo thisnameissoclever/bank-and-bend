@@ -2,7 +2,7 @@
 title: Parking, walking routes and fishing positions
 type: guide
 created: 2026-11-02
-updated: 2026-12-27
+updated: 2026-12-29
 sources:
   - code: lib/model.ts
   - code: tests/access-navigation.test.ts
@@ -28,7 +28,7 @@ Inspect every parking and fishing coordinate against the latest imagery availabl
 
 ## Application behavior
 
-For a closure with a confirmed start and end, record the inclusive Pacific dates, checked date, reason, and supporting source IDs in the spot's `scheduledClosures`. Directions close for that period even when the shared record is active. After the last posted day, the access audit and shared availability still determine whether visitors can get directions. Use the existing open-ended closure when reopening needs a new notice or field check. For recurring holidays, record each supported occurrence as a dated closure and recheck the manager notice annually. For North Netul Landing, verify the current National Park Service compendium and roll the Thanksgiving and December 24 to 25 dates forward before November each year.
+For a closure with a confirmed end date and optional time (such as park maintenance), set `availability.reactivateAt` (a Pacific `YYYY-MM-DD` date meaning `00:00:00` Pacific, or an ISO-8601 timestamp with offset) and preserve the open-access text in `availability.activeReason`. For a confirmed single-year closure window, record the inclusive Pacific dates, checked date, reason, `internalNote`, and supporting source IDs in `scheduledClosures`. For confirmed annual seasonal closures (including cross-year winter ranges such as `10-01` through `04-15` and optional full-day `daysOfWeek`), record a `RecurringClosure` entry in `availability.closureSchedules` or `Spot.recurringClosures`. Directions close whenever either `reactivateAt` or any fixed or recurring closure includes the current time, even when the shared record is active. Once none apply, the access audit and availability determine whether visitors can get directions. Use an open-ended closure (`active: false` with no `reactivateAt`) when reopening needs a new notice or field check. Never encode daily time-of-day hours such as dusk closures as deactivations or schedules; keep daily hours in access notes ([ADR 0028](adr/0028-timed-and-recurring-spot-deactivations.md)). Every deactivation and closure schedule requires an `internalNote` explaining why it applies, citing its source, and pointing future reviewers to where to recheck. For recurring holidays or season openers whose calendar dates shift each year, record a `CalendarAnchor` entry in `RecurringClosure` (retaining current-year `scheduledClosures` alongside newly added recurring entries while older v1 mobile catalogs remain in use) and recheck the governing manager notice or compendium annually starting from `internalNote`. For North Netul Landing, verify the current National Park Service compendium for Thanksgiving (`4th Thu in Nov`) and December 24 to 25 annually before November.
 
 Check published dates and directions before applying a shared pause. If a closed route still offers directions before publication, record its previous status, apply the revision-checked pause through the [availability proposal procedure](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal), and read it back. After deployment, verify the closed dates and underlying route. Restore the prior status only when the current evidence supports it and the current revision matches the one returned when the pause was saved. Investigate intervening changes before writing.
 

@@ -58,6 +58,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0025-mobile-map-and-menu]](adr/0025-mobile-map-and-menu.md) covers individual mobile markers and the collapsed menu.
 - [[0026-best-effort-parking-and-latest-imagery]](adr/0026-best-effort-parking-and-latest-imagery.md) records best-effort parking pins and inspection on the latest available imagery.
 - [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md) explains when estimated snow depth can justify marking a spot unavailable.
+- [[0028-timed-and-recurring-spot-deactivations]](adr/0028-timed-and-recurring-spot-deactivations.md) defines timed reactivations, recurring seasonal closures, the rule against daily-hour deactivations, and internal reviewer notes.
 
 ## History
 
