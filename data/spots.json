@@ -300012,12 +300012,20 @@
         "supports": "Opens Northwest Zone streams above tidewater for trout May 22 through October 31 (2 trout per day, 8-inch minimum length, artificial flies and lures May 22 through August 31); the Beaver Creek hatchery salmon and steelhead exception applies only below Beaver Falls roughly 6.1 miles downstream."
       },
       {
-        "id": "oha-hp-20261230",
-        "title": "Oregon Health Authority Fish Consumption and Harmful Algae Advisories",
+        "id": "oha-fish-hp-20261230",
+        "title": "Oregon Health Authority, Fish Consumption Advisories",
         "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
         "checkedAt": "2026-12-30",
         "kind": "health advisory",
-        "supports": "Lists no active cyanobacteria or trout fish-consumption advisory naming Beaver Creek on December 30, 2026."
+        "supports": "Lists no trout fish-consumption advisory naming Beaver Creek on December 30, 2026."
+      },
+      {
+        "id": "oha-habs-hp-20261230",
+        "title": "Oregon Health Authority, Harmful Algal Bloom Advisories",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Lists no active cyanobacteria advisory naming Beaver Creek on December 30, 2026."
       },
       {
         "id": "esri-hp-20261230",
@@ -300130,7 +300138,8 @@
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom advisories before the May 22 opening.",
       "sourceIds": [
-        "oha-hp-20261230"
+        "oha-fish-hp-20261230",
+        "oha-habs-hp-20261230"
       ]
     },
     "scheduledClosures": [
@@ -300253,6 +300262,14 @@
         "supports": "Active July 2, 2026 cyanobacteria precaution (microcystin 0.3 micrograms per liter) spanning the North Fork Santiam River from Bennett Dam below Camp Taloali up to Big Cliff Reservoir."
       },
       {
+        "id": "oha-fish-bcl-20261230",
+        "title": "Oregon Health Authority, Fish Consumption Advisories",
+        "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Sets Oregon statewide bass mercury limits and Columbia River tributary Pacific lamprey meal limits; lists no separate North Fork Santiam River resident-fish advisory on December 30, 2026."
+      },
+      {
         "id": "esri-bcl-20261230",
         "title": "Esri World Imagery export, Big Cliff lower put-in (September 15, 2023)",
         "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.292629,44.751528,-122.287371,44.755472&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
@@ -300354,7 +300371,8 @@
       "nextReviewAction": "Recheck Oregon Health Authority fish consumption advisories and the harmful algae layer.",
       "sourceUpdatedAt": "2026-07-02",
       "sourceIds": [
-        "oha-habs-bcl-20261230"
+        "oha-habs-bcl-20261230",
+        "oha-fish-bcl-20261230"
       ]
     },
     "seasonality": {
@@ -300442,12 +300460,20 @@
         "supports": "Opens Little Luckiamute River all year for trout with harvest May 22 through October 31 (2 trout per day, 8-inch minimum length, artificial flies and lures only) and catch-and-release November 1 through May 21."
       },
       {
-        "id": "oha-mh-20261230",
-        "title": "Oregon Health Authority Fish Consumption and Harmful Algae Advisories",
+        "id": "oha-fish-mh-20261230",
+        "title": "Oregon Health Authority, Fish Consumption Advisories",
         "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
         "checkedAt": "2026-12-30",
         "kind": "health advisory",
-        "supports": "Lists no active cyanobacteria or trout fish-consumption advisory naming the Little Luckiamute River on December 30, 2026."
+        "supports": "Lists no trout fish-consumption advisory naming the Little Luckiamute River on December 30, 2026."
+      },
+      {
+        "id": "oha-habs-mh-20261230",
+        "title": "Oregon Health Authority, Harmful Algal Bloom Advisories",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Lists no active cyanobacteria advisory naming the Little Luckiamute River on December 30, 2026."
       },
       {
         "id": "esri-mh-20261230",
@@ -300560,7 +300586,8 @@
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom advisories before the May 22 opening.",
       "sourceIds": [
-        "oha-mh-20261230"
+        "oha-fish-mh-20261230",
+        "oha-habs-mh-20261230"
       ]
     },
     "scheduledClosures": [
@@ -300673,12 +300700,20 @@
         "supports": "Opens Little Luckiamute River all year for trout with harvest May 22 through October 31 (2 trout per day, 8-inch minimum length, artificial flies and lures only) and catch-and-release November 1 through May 21."
       },
       {
-        "id": "oha-fw-20261230",
-        "title": "Oregon Health Authority Fish Consumption and Harmful Algae Advisories",
+        "id": "oha-fish-fw-20261230",
+        "title": "Oregon Health Authority, Fish Consumption Advisories",
         "url": "https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx",
         "checkedAt": "2026-12-30",
         "kind": "health advisory",
-        "supports": "Lists no active cyanobacteria or trout fish-consumption advisory naming the Little Luckiamute River on December 30, 2026."
+        "supports": "Lists no trout fish-consumption advisory naming the Little Luckiamute River on December 30, 2026."
+      },
+      {
+        "id": "oha-habs-fw-20261230",
+        "title": "Oregon Health Authority, Harmful Algal Bloom Advisories",
+        "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Lists no active cyanobacteria advisory naming the Little Luckiamute River on December 30, 2026."
       },
       {
         "id": "esri-fw-20261230",
@@ -300708,7 +300743,7 @@
       "minutes": null,
       "description": "Short level walk across the park lawn from South Main Street to the wooded riverbank; legal street parking and bank descent footing need field confirmation."
     },
-    "accessNotes": "Located at 342 South Main Street in Falls City downstream of the South Main Street bridge, roughly 0.14 miles southeast of Michael Harding Memorial Park. City parks operate sunrise to sundown; confirm legal street parking along South Main Street.",
+    "accessNotes": "Located at 342 South Main Street in Falls City downstream of the South Main Street bridge, roughly 0.18 miles southeast of Michael Harding Memorial Park. City parks operate sunrise to sundown; confirm legal street parking along South Main Street.",
     "retentionNotes": "Under Oregon Department of Fish and Wildlife Willamette Zone rules, the Little Luckiamute River is open all year for trout with harvest allowed May 22 through October 31 (2 trout per day, 8-inch minimum length) and catch-and-release November 1 through May 21. Artificial flies and lures only apply under Willamette Zone stream rules.",
     "seasonNotes": "Trout harvest opens May 22 through October 31 using artificial flies and lures; catch-and-release only applies November 1 through May 21.",
     "crowdNotes": "Neighborhood park foot traffic around the playground, basketball court, and pedestrian bridge.",
@@ -300727,7 +300762,7 @@
     ],
     "researchLog": [
       "December 30, 2026: Promoted from legacy Salem 20-mile outside-range row 1487 at 113.7 minutes (80.0 miles) non-live OSRM road time from Vancouver city center.",
-      "Confirmed City of Falls City ownership (Oregon Parklands OBJECTID 4770, WATER_ACCESS_GEN=1, OFF_STREET_PRKING=0) and live fallscityoregon.gov/parks sunrise-to-sundown hours, distinct from Michael Harding Memorial Park 0.14 miles upstream across South Main Street bridge.",
+      "Confirmed City of Falls City ownership (Oregon Parklands OBJECTID 4770, WATER_ACCESS_GEN=1, OFF_STREET_PRKING=0) and live fallscityoregon.gov/parks sunrise-to-sundown hours, distinct from Michael Harding Memorial Park 0.18 miles upstream across South Main Street bridge.",
       "Inspected July 9, 2024 Esri World Imagery; left parking and fishing null pending on-street parking confirmation and wooded bank footing check."
     ],
     "checkedAt": "2026-12-30",
@@ -300781,7 +300816,8 @@
       "nextReviewAt": "2027-01-13",
       "nextReviewAction": "Recheck Oregon Health Authority fish consumption and harmful algal bloom advisories before the May 22 opening.",
       "sourceIds": [
-        "oha-fw-20261230"
+        "oha-fish-fw-20261230",
+        "oha-habs-fw-20261230"
       ]
     },
     "scheduledClosures": [

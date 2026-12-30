@@ -24,14 +24,14 @@ This report records the revisit and reconciliation of all 20 Oregon Willamette V
 
 ## Summary of additions
 
-All seven additions enter `data/spots.json` as inactive (`availability.active: false`) with `accessAudit.status: "unresolved"`, `driveMinutes: null`, `scores.seasonalProspects: null`, empty personal `history`, and complete ADR 0028 `availability.internalNote` guidance. Counties were confirmed through U.S. Census TIGER boundaries.
+All seven additions enter `data/spots.json` as inactive (`availability.active: false`) with `accessAudit.status: "unresolved"`, `driveMinutes: null`, `scores.seasonalProspects: null`, empty personal `history`, and complete Architecture Decision Record (ADR) 0028 `availability.internalNote` guidance. Counties were confirmed through U.S. Census Topologically Integrated Geographic Encoding and Referencing (TIGER) boundaries.
 
 | Spot ID | County | OSRM from Vancouver | Waterbody | Status and primary reason |
 | --- | --- | --- | --- | --- |
-| `beaver-creek-hudson-parcher-park-bank` | Columbia | 54.4 min (43.6 mi) | Beaver Creek | Paved loop verified; closed November 1 through May 21, conifer canopy obscures creek footing |
+| `beaver-creek-hudson-parcher-park-bank` | Columbia | 54.4 min (43.6 mi) | Beaver Creek | Paved loop verified; closed November 1 through May 21; conifer canopy obscures creek footing |
 | `north-santiam-big-cliff-lower-bank` | Marion | 120.1 min (94.6 mi) | North Fork Santiam River | Federal ownership outside 400-foot dam closure; shoulder parking and steep descent need check |
-| `little-luckiamute-michael-harding-park-bank` | Polk | 114.0 min (80.1 mi) | Little Luckiamute River | Parry Road gravel lot verified; closed harvest through May 21, falls rock footing needs check |
-| `little-luckiamute-fay-wilson-park-bank` | Polk | 113.7 min (80.0 mi) | Little Luckiamute River | Closed harvest through May 21; zero off-street spaces, street parking and bank footing need check |
+| `little-luckiamute-michael-harding-park-bank` | Polk | 114.0 min (80.1 mi) | Little Luckiamute River | Parry Road gravel lot verified; closed harvest through May 21; falls rock footing needs check |
+| `little-luckiamute-fay-wilson-park-bank` | Polk | 113.7 min (80.0 mi) | Little Luckiamute River | Closed harvest through May 21; zero off-street spaces; street parking and bank footing need check |
 | `willamette-parrett-mountain-access-bank` | Yamhill | 51.1 min (34.1 mi) | Willamette River | Paved 11-space state lot verified; gate status and wooded north-bank footing need check |
 | `willamette-french-prairie-access-bank` | Clackamas | 43.1 min (30.4 mi) | Willamette River | Gravel drive and clearing verified; gate status and wooded south-bank footing need check |
 | `willamette-orleans-natural-area-bank` | Linn | 116.3 min (92.0 mi) | Willamette River | No formal parking area; Susan B. Wilkins Path walk-in staging and east-bank footing need check |
