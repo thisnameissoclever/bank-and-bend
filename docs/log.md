@@ -524,3 +524,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-30: website previews on request
 
 - Recorded the [preview decision](adr/0029-manual-website-previews.md) and the [manual preview procedure](ARCHITECTURE.md#website-deployments). Production deployments from `main` stay automatic.
+
+## 2026-12-30: website build dependencies
+
+- Documented the [website installation](ARCHITECTURE.md#website-deployments) and the [local type checks](lessons-learned.md#check-mobile-tests-with-the-root-compiler) that cover mobile tests.

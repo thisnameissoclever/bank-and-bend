@@ -120,9 +120,9 @@ The Vercel preview served a Brotli-compressed detail file with a weak ETag. The 
 
 Two queries in one transaction could return the old access records and the next audit revision if a closure took effect between queries. PostgreSQL uses a new snapshot for each statement at its default isolation level. Read both in one statement. Test an empty set of overrides with an existing audit history as well as several accesses with different revisions.
 
-## Check mobile tests with the website compiler
+## Check mobile tests with the root compiler
 
-The mobile type check and refresh tests passed while the website preview failed on an untyped setter in a test fixture. The website compiler includes the root `tests` directory. The mobile compiler checks the app, and the Node test runner strips TypeScript annotations before execution. When a mobile change touches root tests, run both type checks and the production website build before publishing it.
+The mobile type check and refresh tests passed while the website preview failed on an untyped setter in a test fixture. The Node test runner strips TypeScript annotations before execution. The root type check still covers `tests` and the mobile compiler checks the app. Run both when a mobile change touches root tests. The production website build now uses [a narrower configuration](ARCHITECTURE.md#website-deployments).
 
 ## Check catalog refreshes with separate readers
 

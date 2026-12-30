@@ -72,4 +72,21 @@ test('preserves deployment settings and invokes the filter without dependencies'
   assert.deepEqual(config.git.deploymentEnabled, { '**': false, main: true });
   assert.deepEqual(config.crons, [{ path: '/api/notifications/run', schedule: '15 14 * * *' }]);
   assert.equal(config.ignoreCommand, 'node scripts/ignore-website-build.mjs');
+  assert.equal(config.installCommand, 'pnpm --filter bank-and-bend... install --frozen-lockfile');
+});
+
+
+test('web type checking inherits the root inputs and excludes non-web projects', () => {
+  const root = JSON.parse(readFileSync(new URL('../tsconfig.json', import.meta.url), 'utf8'));
+  const web = JSON.parse(readFileSync(new URL('../tsconfig.web.json', import.meta.url), 'utf8'));
+  const nextConfig = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8');
+  assert.match(nextConfig, /typescript:\s*\{\s*tsconfigPath:\s*["']tsconfig\.web\.json["']/);
+  assert.equal(web.extends, './tsconfig.json');
+  assert.equal(web.include, undefined);
+  assert.equal(web.compilerOptions, undefined);
+  for (const entry of ['next-env.d.ts', '**/*.ts', '**/*.tsx', '.next/types/**/*.ts', '.next/dev/types/**/*.ts', '**/*.mts']) {
+    assert.ok(root.include.includes(entry), entry);
+  }
+  assert.deepEqual(web.exclude, [...root.exclude, 'mobile', 'tests', 'scripts']);
+  for (const entry of ['mobile', 'tests', 'scripts']) assert.ok(!root.exclude.includes(entry), entry);
 });

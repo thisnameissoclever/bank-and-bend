@@ -69,6 +69,8 @@ sources:
   - code: scripts/build-mobile-seed.ts
   - code: scripts/ignore-website-build.mjs
   - code: vercel.json
+  - code: tsconfig.web.json
+  - code: next.config.ts
 verified_at: 8c7b4f2
 ---
 
@@ -77,6 +79,8 @@ verified_at: 8c7b4f2
 Next.js serves the public map and authenticated APIs on Vercel. Supabase PostgreSQL stores private journals and preferences, shared scoring settings, availability overrides, and the availability audit trail. Supabase Auth verifies sign-ins. The same-origin OAuth callback exchanges a single-use code using PKCE; protected APIs call getUser before resolving account ownership. The me, availability, and scoring APIs also accept a bearer access token verified by Supabase Auth. An explicit Authorization header takes precedence over cookies and must contain a valid bearer token. No request header may supply a trusted user identity.
 
 ## Website deployments
+
+Vercel installs the website and its shared library with `pnpm --filter bank-and-bend... install --frozen-lockfile`. Next.js uses `tsconfig.web.json` to check the site without installing the mobile app. Keep the full workspace install and root `pnpm typecheck` for local verification of the app, scripts, and tests.
 
 Vercel automatically deploys Git pushes only from `main`. The [branch rules](https://vercel.com/docs/project-configuration/git-configuration#gitdeploymentenabled) in `vercel.json` disable automatic deployments for `**`, including branches with slashes. The explicit `main` rule takes precedence. Older branches need to incorporate these rules before their next push. See [[0029-manual-website-previews]](adr/0029-manual-website-previews.md) for the decision.
 
