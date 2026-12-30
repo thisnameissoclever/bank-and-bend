@@ -1,0 +1,474 @@
+{
+  "checkedAt": "2026-12-28",
+  "sourceRetrievalWindow": "2026-12-28",
+  "baselineCommit": "d801e73",
+  "baselineLocations": 683,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "cowlitz-river-bud-allen-park-bank",
+    "mayfield-harmony-lakeside-guest-bank",
+    "cowlitz-river-maple-grove-guest-bank"
+  ],
+  "newLocations": 3,
+  "totalLocations": 686,
+  "newActiveLocations": 0,
+  "newInactiveLocations": 3,
+  "newSupportedAccesses": 0,
+  "newUnresolvedAccesses": 3,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 249,
+    "OR": 437
+  },
+  "scope": "Upper Cowlitz River, Tilton River, Rainey Creek, Mayfield Lake, and Lake Scanewa corridor across Lewis County (plus bordering Pierce, Skamania, and Yakima county checks) inside existing 43.8 to 48.0 north, 125.0 to 120.0 west bounds and the 150-minute non-live Open Source Routing Machine road screening limit.",
+  "routeMethod": "Non-live Open Source Routing Machine table API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each parking lot, resort entrance, bridge crossing, or candidate facility.",
+  "borderCheck": [
+    {
+      "name": "bud-allen-entrance-lot",
+      "lat": 46.50445,
+      "lng": -122.0144,
+      "mins": 146,
+      "mi": 115.6
+    },
+    {
+      "name": "bud-allen-boat-launch-lot",
+      "lat": 46.499673,
+      "lng": -122.014972,
+      "mins": 148.5,
+      "mi": 116
+    },
+    {
+      "name": "alder-lake-park-tcl",
+      "lat": 46.79816,
+      "lng": -122.29344,
+      "mins": 150.3,
+      "mi": 120.8
+    },
+    {
+      "name": "woods-creek-trailhead",
+      "lat": 46.4609,
+      "lng": -121.9591,
+      "mins": 151.8,
+      "mi": 121.2
+    },
+    {
+      "name": "copper-canyon-take-out",
+      "lat": 46.4748,
+      "lng": -122.0846,
+      "mins": 152.2,
+      "mi": 112.1
+    },
+    {
+      "name": "cowlitz-falls-day-use-lot",
+      "lat": 46.48169,
+      "lng": -122.09452,
+      "mins": 154.8,
+      "mi": 118.9
+    }
+  ],
+  "screenedCount": 33,
+  "screenedDispositionCounts": {
+    "added": 3,
+    "unresolved": 3,
+    "excluded": 3,
+    "prior-existing": 1,
+    "duplicate": 1,
+    "outside-range": 22
+  },
+  "screenedCandidates": [
+    {
+      "name": "bud-allen-park-cowlitz-falls-campground",
+      "lat": 46.499673,
+      "lng": -122.014972,
+      "osrmMinutes": 148.5,
+      "osrmMiles": 116,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "cowlitz-river-bud-allen-park-bank"
+    },
+    {
+      "name": "harmony-lakeside-rv-resort",
+      "lat": 46.55705,
+      "lng": -122.50289,
+      "osrmMinutes": 105.6,
+      "osrmMiles": 86.2,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "mayfield-harmony-lakeside-guest-bank"
+    },
+    {
+      "name": "maple-grove-rv-resort",
+      "lat": 46.531717,
+      "lng": -121.955247,
+      "osrmMinutes": 143.3,
+      "osrmMiles": 115.9,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "cowlitz-river-maple-grove-guest-bank"
+    },
+    {
+      "name": "bremer-bridge-tilton",
+      "lat": 46.55972,
+      "lng": -122.28889,
+      "osrmMinutes": 119.2,
+      "osrmMiles": 98.2,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Bremer Bridge (State Route 508, Tilton River)"
+    },
+    {
+      "name": "rainey-creek-glenoma",
+      "lat": 46.5085,
+      "lng": -122.1765,
+      "osrmMinutes": 125,
+      "osrmMiles": 103.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Rainey Creek (mouth to United States Highway 12, Glenoma)"
+    },
+    {
+      "name": "sr131-cowlitz-bridge-randle",
+      "lat": 46.529,
+      "lng": -121.9585,
+      "osrmMinutes": 141.5,
+      "osrmMiles": 115.7,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "State Route 131 Cowlitz River bridge right-of-way (Randle)"
+    },
+    {
+      "name": "davis-lake-lewis",
+      "lat": 46.54133,
+      "lng": -122.25086,
+      "osrmMinutes": 119.2,
+      "osrmMiles": 99.4,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Davis Lake"
+    },
+    {
+      "name": "chapman-wdfw-tilton",
+      "lat": 46.55831,
+      "lng": -122.30258,
+      "osrmMinutes": 122.1,
+      "osrmMiles": 101.1,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Chapman WDFW parcel (Lewis County)"
+    },
+    {
+      "name": "kosmos-boat-launch",
+      "lat": 46.50011,
+      "lng": -122.19759,
+      "osrmMinutes": 129.4,
+      "osrmMiles": 104.6,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Kosmos ramp and former mill banks"
+    },
+    {
+      "name": "taidnapam-park",
+      "lat": 46.47122,
+      "lng": -122.16732,
+      "osrmMinutes": 137.6,
+      "osrmMiles": 107.8,
+      "within150Minutes": true,
+      "disposition": "prior-existing",
+      "record": "Taidnapam dedicated fishing bridge"
+    },
+    {
+      "name": "icehouse-lake-oid-265-typo",
+      "lat": 46.661441,
+      "lng": -121.906395,
+      "osrmMinutes": null,
+      "osrmMiles": null,
+      "within150Minutes": null,
+      "disposition": "duplicate",
+      "record": "Icehouse Lake (Washington Department of Fish and Wildlife Shore Fishing Sites OBJECTID 265 coordinate error)"
+    },
+    {
+      "name": "alder-lake-park-tcl",
+      "lat": 46.79816,
+      "lng": -122.29344,
+      "osrmMinutes": 150.3,
+      "osrmMiles": 120.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Alder Lake Park main entrance (Tacoma Power)"
+    },
+    {
+      "name": "woods-creek-watchable-wildlife",
+      "lat": 46.4609,
+      "lng": -121.9591,
+      "osrmMinutes": 151.8,
+      "osrmMiles": 121.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Woods Creek Watchable Wildlife Area (Gifford Pinchot National Forest)"
+    },
+    {
+      "name": "copper-canyon-take-out",
+      "lat": 46.4748,
+      "lng": -122.0846,
+      "osrmMinutes": 152.2,
+      "osrmMiles": 112.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Copper Canyon Creek Take-Out Site (Cispus River)"
+    },
+    {
+      "name": "silverbrook-cowlitz",
+      "lat": 46.5138,
+      "lng": -121.906,
+      "osrmMinutes": 153.6,
+      "osrmMiles": 118.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Silverbrook / United States Highway 12 Cowlitz River corridor"
+    },
+    {
+      "name": "cowlitz-falls-day-use-park",
+      "lat": 46.48169,
+      "lng": -122.09452,
+      "osrmMinutes": 154.8,
+      "osrmMiles": 118.9,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Lake Scanewa Falls Road day-use launch"
+    },
+    {
+      "name": "iron-creek-campground",
+      "lat": 46.4256,
+      "lng": -121.9945,
+      "osrmMinutes": 156.4,
+      "osrmMiles": 94.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Iron Creek Campground (Cispus River)"
+    },
+    {
+      "name": "cora-bridge-cowlitz",
+      "lat": 46.5197,
+      "lng": -121.8427,
+      "osrmMinutes": 158.5,
+      "osrmMiles": 122.7,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Cora Bridge (United States Highway 12, Upper Cowlitz River)"
+    },
+    {
+      "name": "cowlitz-falls-dam-downstream",
+      "lat": 46.4682,
+      "lng": -122.1095,
+      "osrmMinutes": 160.4,
+      "osrmMiles": 120.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Cowlitz Falls Dam downstream fishing access"
+    },
+    {
+      "name": "pipeline-wdfw-packwood",
+      "lat": 46.57962,
+      "lng": -121.68876,
+      "osrmMinutes": 160.7,
+      "osrmMiles": 129.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Pipeline Washington Department of Fish and Wildlife parcel (OBJECTID 640)"
+    },
+    {
+      "name": "packwood-us12-cowlitz",
+      "lat": 46.6054,
+      "lng": -121.6712,
+      "osrmMinutes": 164,
+      "osrmMiles": 131.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Packwood (United States Highway 12, Upper Cowlitz River)"
+    },
+    {
+      "name": "skate-creek-high-bridge",
+      "lat": 46.6161,
+      "lng": -121.6908,
+      "osrmMinutes": 169.9,
+      "osrmMiles": 133.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Skate Creek / High Bridge (Packwood)"
+    },
+    {
+      "name": "la-wis-wis-campground",
+      "lat": 46.6744,
+      "lng": -121.5797,
+      "osrmMinutes": 176.1,
+      "osrmMiles": 138.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "La Wis Wis Campground (Clear Fork Cowlitz and Ohanapecosh rivers)"
+    },
+    {
+      "name": "north-fork-cispus-campground",
+      "lat": 46.4631,
+      "lng": -121.7915,
+      "osrmMinutes": 177.2,
+      "osrmMiles": 129.1,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "North Fork Cispus Campground"
+    },
+    {
+      "name": "tower-rock-cispus",
+      "lat": 46.4539,
+      "lng": -121.8442,
+      "osrmMinutes": 178.2,
+      "osrmMiles": 125.6,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Tower Rock / Cispus River (Forest Road 28)"
+    },
+    {
+      "name": "ohanapecosh-campground",
+      "lat": 46.7351,
+      "lng": -121.5688,
+      "osrmMinutes": 183.5,
+      "osrmMiles": 143,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Ohanapecosh Campground (Mount Rainier National Park)"
+    },
+    {
+      "name": "fr25-cispus-bridge",
+      "lat": 46.461,
+      "lng": -122.029,
+      "osrmMinutes": 186.3,
+      "osrmMiles": 128.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Forest Road 25 Cispus River bridge"
+    },
+    {
+      "name": "packwood-lake-trailhead",
+      "lat": 46.6122,
+      "lng": -121.5844,
+      "osrmMinutes": 188.4,
+      "osrmMiles": 139.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Packwood Lake Trailhead"
+    },
+    {
+      "name": "leech-lake-white-pass",
+      "lat": 46.64269,
+      "lng": -121.3873,
+      "osrmMinutes": 195.7,
+      "osrmMiles": 152.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Leech Lake (White Pass)"
+    },
+    {
+      "name": "dog-lake-white-pass",
+      "lat": 46.6524,
+      "lng": -121.3638,
+      "osrmMinutes": 196,
+      "osrmMiles": 153.2,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Dog Lake (White Pass)"
+    },
+    {
+      "name": "walupt-lake-campground",
+      "lat": 46.4184,
+      "lng": -121.4718,
+      "osrmMinutes": 210.8,
+      "osrmMiles": 149.4,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Walupt Lake Campground (Gifford Pinchot National Forest)"
+    },
+    {
+      "name": "long-lake-lewis",
+      "lat": 46.62847,
+      "lng": -121.80504,
+      "osrmMinutes": 223.3,
+      "osrmMiles": 145.3,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Long Lake (Lewis County, Gifford Pinchot National Forest)"
+    },
+    {
+      "name": "big-creek-campground",
+      "lat": 46.7192,
+      "lng": -121.9817,
+      "osrmMinutes": 239.4,
+      "osrmMiles": 134.8,
+      "within150Minutes": false,
+      "disposition": "outside-range",
+      "record": "Big Creek Campground (Gifford Pinchot National Forest)"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Leonard Bud Allen Park / Cowlitz Falls Campground boat ramp (Upper Cowlitz River)",
+      "westSide": "Conifer canopy obscures the riverbank west of the ramp apron and dock; no cleared dry casting opening clear of boat launching is confirmed (added inactive as cowlitz-river-bud-allen-park-bank).",
+      "eastSide": "Wide riverfront turnaround parking lot sits east of the ramp lane, separated from the water by riparian trees; dry casting space clear of the ramp dock needs confirmation (added inactive as cowlitz-river-bud-allen-park-bank)."
+    },
+    {
+      "launch": "Harmony Lakeside Resort boat launch and docks (Mayfield Lake)",
+      "westSide": "Wooded cove shoreline south of the launch driveway has no confirmed public or guest casting opening clear of moored boats (added inactive as mayfield-harmony-lakeside-guest-bank).",
+      "eastSide": "Three moored boat docks occupy the cove; operator rules dividing boat-slip use ($75/day) from shore or dock casting remain unconfirmed (added inactive as mayfield-harmony-lakeside-guest-bank)."
+    },
+    {
+      "launch": "Kosmos boat launch (Riffe Lake)",
+      "westSide": "Tacoma Power lists the Kosmos boat launch and parking lot closed as of October 1, 2026 (reconfirmed excluded).",
+      "eastSide": "Adjacent former Kosmos mill cleanup grounds remain closed to public access per Washington Department of Ecology records (reconfirmed excluded)."
+    },
+    {
+      "launch": "Cowlitz Falls Day Use Park boat ramp (Lake Scanewa)",
+      "westSide": "Outside the 150-minute Open Source Routing Machine road screen (154.8 minutes to centered Falls Road lot; kept outside-range).",
+      "eastSide": "Outside the 150-minute Open Source Routing Machine road screen (154.8 minutes to centered Falls Road lot; kept outside-range)."
+    },
+    {
+      "launch": "Taidnapam Park and Taidnapam North launches (Riffe Lake)",
+      "westSide": "Tacoma Power lists both Taidnapam North launches and the main Taidnapam Park boat ramp closed; separate dedicated fishing bridge already covered by riffe-lake-taidnapam-fishing-bridge.",
+      "eastSide": "Existing catalog records riffe-lake-taidnapam-fishing-bridge (supported and normally active; closed December 20, 2026 through January 1, 2027 under Tacoma Power scheduled holiday closure) and riffe-lake-taidnapam-north-fishing-trail (inactive) cover the shore approaches."
+    }
+  ],
+  "wdfwStockingEventsCopied": 24,
+  "wdfwConfirmedDeliveriesCopied": 23,
+  "wdfwScheduledAllocationsCopied": 1,
+  "limitations": [
+    "Washington Department of Fish and Wildlife Shore Fishing Sites OBJECTID 265 misplaces Icehouse Lake one degree north (46.661441 instead of 45.661441); reconciled as a duplicate of existing icehouse-lake-roadside-bank.",
+    "Lewis County Public Utility District lists Cowlitz Falls Campground closed outside May 15 through September 13, 2026, and its 2017 site map PDF does not confirm 2026 boundary-sign placement on Peters Road.",
+    "Tacoma Power page paths moved from /community-environment/parks-recreation/ to /community-environment-parks/parks-recreation/river-flows-lake-levels/, and KM Resorts redirects /resorts/maple-grove-rv-resort/ to 404 while serving /maple-grove/.",
+    "All 32 valid road-screened candidate coordinates were queried directly against the non-live Open Source Routing Machine table API on December 28, 2026; the Icehouse Lake typo coordinate was reconciled without road screening."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Washington Department of Fish and Wildlife Water Access Sites (LocatorsWM MapServer layer 10, 9 Lewis County corridor records)",
+      "Washington Department of Fish and Wildlife Shore Fishing Sites (ShoreFishingSites MapServer layer 0, 4 records including OBJECTID 265 Icehouse Lake coordinate typo)",
+      "Washington Department of Fish and Wildlife Major Fishing Areas and AllLakes Geographic Information System layers (17 corridor records)",
+      "Washington Department of Fish and Wildlife 2025-2026 Fish Plants Socrata feed (202 Lewis County rows, including Mayfield Reservoir, Rainey Creek, and Lake Scanewa)",
+      "Washington Department of Ecology Coastal Atlas public access layer (CoastalAtlas MapServer layer 40, 22 corridor records)"
+    ],
+    "pass2OperatorUtilityAndLocalInventories": [
+      "Lewis County Public Utility District recreation pages and official PDFs (2017_campground_sitemap.pdf and PUD_Recreational_Sites.pdf)",
+      "Tacoma Power river-flows, lake-levels, and park pages (Kosmos, Taidnapam Park, Mossyrock, Mayfield Lake Park, and Alder Lake Park)",
+      "Private resort and stay-based operator pages (RV Inn Style Resorts Harmony Lakeside and KM Resorts Maple Grove)",
+      "Regional trail and county health portals (Visit Rainier Woods Creek trail, Lewis County Public Health, Washington Department of Health fish advisories, and Washington State Toxic Algae)",
+      "Prior data/coverage-audit.json open, excluded, outside-range, and unresolved Upper Cowlitz entries reconciled across both passes"
+    ],
+    "reconciliationSummary": "Cross-checking Pass 1 state Geographic Information System inventories against Pass 2 utility, resort, and prior audit sources yielded 33 distinct named candidates (10 inside 150 minutes, 1 duplicate coordinate typo reconciliation, and 22 outside 150 minutes), reconciled the Ecology Coastal Atlas OBJECTID 805 lead into the existing Alder Lake Park entrance entry, and closed 2 stale December 12 unresolved duplicates (Taidnapam Park fishing bridge and Lake Scanewa day-use bank)."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1606,
+    "added": 586,
+    "existing": 168,
+    "excluded": 407,
+    "deferred": 154,
+    "outside-range": 165,
+    "unresolved": 103,
+    "duplicate": 23
+  }
+}

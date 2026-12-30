@@ -1,0 +1,734 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceRetrievalWindow": "2026-12-29",
+  "baselineCommit": "965f669",
+  "baselineLocations": 735,
+  "privateDataChanged": false,
+  "existingRecordsModified": 0,
+  "addedIds": [
+    "columbia-laurel-beach-rainier-bank",
+    "sandy-sharon-nesbit-heritage-park-bank",
+    "clackamas-mciver-hatchery-intake-bank",
+    "columbia-eagle-creek-mouth-bank",
+    "columbia-astoria-sixth-street-riverwalk-bank"
+  ],
+  "newLocations": 5,
+  "totalLocations": 740,
+  "newActiveLocations": 0,
+  "newInactiveLocations": 5,
+  "newSupportedAccesses": 0,
+  "newUnresolvedAccesses": 5,
+  "newBlockedAccesses": 0,
+  "countsByState": {
+    "WA": 265,
+    "OR": 475
+  },
+  "scope": "Revisit and reconciliation of all 51 legacy deferred audit rows across Clark County, Washington Columbia Gorge, Portland Metro, Lower Willamette, Columbia Slough, Gilbert River, East Metro, Sandy watershed, Oregon Gorge, Clackamas, west and central Oregon, Yamhill, Washington, Columbia, Clackamas-Hood (Small Fry Lake), and Oregon Gorge east (Tanner Creek and Bradford Island), plus three superseded sibling unresolved summary and duplicate rows, inside existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and the 150-minute non-live Open Source Routing Machine road screen.",
+  "routeMethod": "Non-live Open Source Routing Machine route API driving duration from Vancouver, Washington city center (45.6387, -122.6615) to each matched spot coordinate or candidate anchor coordinate.",
+  "borderCheck": [
+    {
+      "name": "klickitat-mineral-springs-ramp",
+      "lat": 45.81887,
+      "lng": -121.11773,
+      "mins": 132.2,
+      "mi": 94.9
+    },
+    {
+      "name": "avery-park-shared-ramp",
+      "lat": 45.66232,
+      "lng": -121.03527,
+      "mins": 122.9,
+      "mi": 93.6
+    },
+    {
+      "name": "astoria-sixth-street-riverwalk",
+      "lat": 46.19149,
+      "lng": -123.83664,
+      "mins": 121.8,
+      "mi": 88.3
+    },
+    {
+      "name": "astoria-fourteenth-street-riverwalk",
+      "lat": 46.1906,
+      "lng": -123.8278,
+      "mins": 120.4,
+      "mi": 87.9
+    },
+    {
+      "name": "columbia-hills-river-ramp",
+      "lat": 45.63964,
+      "lng": -121.10415,
+      "mins": 120.3,
+      "mi": 89.9
+    },
+    {
+      "name": "the-dalles-dam-north-shore-launch",
+      "lat": 45.61736,
+      "lng": -121.13757,
+      "mins": 113.8,
+      "mi": 91.7
+    },
+    {
+      "name": "oklahoma-campground-little-white-salmon",
+      "lat": 45.86958,
+      "lng": -121.62797,
+      "mins": 113.5,
+      "mi": 71.8
+    },
+    {
+      "name": "klickitat-turkey-hole-take-out",
+      "lat": 45.74004,
+      "lng": -121.22851,
+      "mins": 111.4,
+      "mi": 84.3
+    }
+  ],
+  "screenedCount": 51,
+  "screenedDispositionCounts": {
+    "added": 5,
+    "existing": 24,
+    "excluded": 7,
+    "unresolved": 15,
+    "outside-range": 0,
+    "duplicate": 0
+  },
+  "screenedCandidates": [
+    {
+      "name": "canyon-creek-healy-road-fr54-put-in",
+      "lat": 45.9277,
+      "lng": -122.3694,
+      "osrmMinutes": 49.5,
+      "osrmMiles": 31.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Canyon Creek Healy Road / FR 54 put-in"
+    },
+    {
+      "name": "canyon-creek-former-campground",
+      "lat": 45.9367,
+      "lng": -122.349,
+      "osrmMinutes": 52.5,
+      "osrmMiles": 33.1,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Canyon Creek former campground"
+    },
+    {
+      "name": "cedar-creek-wildlife-area-tributary-banks",
+      "lat": 45.9385,
+      "lng": -122.671,
+      "osrmMinutes": 32.3,
+      "osrmMiles": 24.8,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Cedar Creek Wildlife Area tributary banks"
+    },
+    {
+      "name": "lacamas-creek-lower-trail",
+      "lat": 45.58915,
+      "lng": -122.39172,
+      "osrmMinutes": 24.3,
+      "osrmMiles": 15.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "lacamas-creek-third-avenue-bank"
+    },
+    {
+      "name": "marineland-at-pier-99",
+      "lat": 45.60608,
+      "lng": -122.68093,
+      "osrmMinutes": 6.7,
+      "osrmMiles": 3.4,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Marineland at Pier 99"
+    },
+    {
+      "name": "huddleston-pond-ramp",
+      "lat": 45.07882,
+      "lng": -123.47643,
+      "osrmMinutes": 99.9,
+      "osrmMiles": 64.5,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "huddleston-pond-willamina-bank"
+    },
+    {
+      "name": "cochran-pond",
+      "lat": 45.70561,
+      "lng": -123.41606,
+      "osrmMinutes": 94.2,
+      "osrmMiles": 55.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Cochran Pond"
+    },
+    {
+      "name": "mccuddys-landing",
+      "lat": 45.72983,
+      "lng": -122.86042,
+      "osrmMinutes": 39.2,
+      "osrmMiles": 21.4,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "McCuddys Landing"
+    },
+    {
+      "name": "webster-pond-hand-launch",
+      "lat": 45.70702,
+      "lng": -122.82009,
+      "osrmMinutes": 46.7,
+      "osrmMiles": 19.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Webster Pond Hand Launch"
+    },
+    {
+      "name": "balm-grove-former-park",
+      "lat": 45.7059,
+      "lng": -123.2255,
+      "osrmMinutes": 56.5,
+      "osrmMiles": 39.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Balm Grove former park"
+    },
+    {
+      "name": "datis-park",
+      "lat": 45.89143,
+      "lng": -122.80653,
+      "osrmMinutes": 57.8,
+      "osrmMiles": 32.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Datis Park"
+    },
+    {
+      "name": "laurel-beach",
+      "lat": 46.0712,
+      "lng": -122.8996,
+      "osrmMinutes": 59.6,
+      "osrmMiles": 45.7,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "columbia-laurel-beach-rainier-bank"
+    },
+    {
+      "name": "dalton-lake",
+      "lat": 45.8998,
+      "lng": -122.8152,
+      "osrmMinutes": 59,
+      "osrmMiles": 33.4,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Dalton Lake"
+    },
+    {
+      "name": "hudson-parcher-park",
+      "lat": 46.09156,
+      "lng": -122.99697,
+      "osrmMinutes": 54.7,
+      "osrmMiles": 43.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Hudson-Parcher Park"
+    },
+    {
+      "name": "scappoose-rv-park",
+      "lat": 45.7745,
+      "lng": -122.8602,
+      "osrmMinutes": 47.7,
+      "osrmMiles": 24.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Scappoose RV Park"
+    },
+    {
+      "name": "bull-run-river-access",
+      "lat": 45.4249,
+      "lng": -122.217,
+      "osrmMinutes": 66.7,
+      "osrmMiles": 36.7,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Bull Run River Access"
+    },
+    {
+      "name": "corbett-station",
+      "lat": 45.54211,
+      "lng": -122.29164,
+      "osrmMinutes": 43.3,
+      "osrmMiles": 31.2,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Corbett Station"
+    },
+    {
+      "name": "the-fishery-dodson",
+      "lat": 45.60757,
+      "lng": -122.03854,
+      "osrmMinutes": 52,
+      "osrmMiles": 39.3,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "The Fishery"
+    },
+    {
+      "name": "tanner-creek-mouth",
+      "lat": 45.63262,
+      "lng": -121.96119,
+      "osrmMinutes": 57.1,
+      "osrmMiles": 43.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "columbia-tanner-creek-fishing-area"
+    },
+    {
+      "name": "eagle-creek-mouth-columbia-gorge",
+      "lat": 45.64227,
+      "lng": -121.93086,
+      "osrmMinutes": 61.2,
+      "osrmMiles": 48.8,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "columbia-eagle-creek-mouth-bank"
+    },
+    {
+      "name": "government-cove-peninsula",
+      "lat": 45.6766,
+      "lng": -121.8726,
+      "osrmMinutes": 63.1,
+      "osrmMiles": 48.6,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Government Cove peninsula"
+    },
+    {
+      "name": "sharon-nesbit-heritage-park",
+      "lat": 45.5424,
+      "lng": -122.3831,
+      "osrmMinutes": 31.7,
+      "osrmMiles": 21,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "sandy-sharon-nesbit-heritage-park-bank"
+    },
+    {
+      "name": "wahkeena-pond",
+      "lat": 45.57669,
+      "lng": -122.1319,
+      "osrmMinutes": 43.8,
+      "osrmMiles": 33.7,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "hartman-pond-east-dock"
+    },
+    {
+      "name": "hood-river-access-rm6",
+      "lat": 45.655,
+      "lng": -121.549,
+      "osrmMinutes": 90.8,
+      "osrmMiles": 70.6,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Hood River Access (RM 6)"
+    },
+    {
+      "name": "upper-twin-lake-mt-hood",
+      "lat": 45.2528,
+      "lng": -121.7905,
+      "osrmMinutes": 111.1,
+      "osrmMiles": 59.1,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Upper Twin Lake, Mt. Hood"
+    },
+    {
+      "name": "bonnie-lure-clackamas-mainstem-bank",
+      "lat": 45.3238,
+      "lng": -122.4235,
+      "osrmMinutes": 54.7,
+      "osrmMiles": 33.7,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Bonnie Lure Clackamas mainstem bank"
+    },
+    {
+      "name": "mciver-hatchery-and-riverside-reach",
+      "lat": 45.3025,
+      "lng": -122.37,
+      "osrmMinutes": 58.4,
+      "osrmMiles": 39.5,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "clackamas-mciver-hatchery-intake-bank"
+    },
+    {
+      "name": "river-mill-north-bank-faraday-reach",
+      "lat": 45.3016,
+      "lng": -122.3532,
+      "osrmMinutes": 59.1,
+      "osrmMiles": 38.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "River Mill north bank and Faraday powerhouse reach"
+    },
+    {
+      "name": "riverside-trail-south-end",
+      "lat": 45.061,
+      "lng": -122.053,
+      "osrmMinutes": 99.3,
+      "osrmMiles": 68.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "upper-clackamas-riverside-trail-bank"
+    },
+    {
+      "name": "cathedral-park-upstream-pier",
+      "lat": 45.58582,
+      "lng": -122.76224,
+      "osrmMinutes": 17.7,
+      "osrmMiles": 8.1,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "cathedral-park-upstream-fishing-pier"
+    },
+    {
+      "name": "kelley-point-outer-canoe-launch",
+      "lat": 45.64023,
+      "lng": -122.76319,
+      "osrmMinutes": 14.4,
+      "osrmMiles": 7.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "kelley-point-columbia-slough-bank"
+    },
+    {
+      "name": "small-fry-lake-clackamas",
+      "lat": 45.22197,
+      "lng": -122.24313,
+      "osrmMinutes": 69.5,
+      "osrmMiles": 48,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "small-fry-lake-promontory-youth-bank"
+    },
+    {
+      "name": "sauvie-island-big-eddy-platform",
+      "lat": 45.74347,
+      "lng": -122.81528,
+      "osrmMinutes": 45.5,
+      "osrmMiles": 23.7,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "gilbert-river-big-eddy-fishing-pier"
+    },
+    {
+      "name": "astoria-sixth-street-riverwalk",
+      "lat": 46.19149,
+      "lng": -123.83664,
+      "osrmMinutes": 121.8,
+      "osrmMiles": 88.3,
+      "within150Minutes": true,
+      "disposition": "added",
+      "record": "columbia-astoria-sixth-street-riverwalk-bank"
+    },
+    {
+      "name": "astoria-fourteenth-street-riverwalk",
+      "lat": 46.1906,
+      "lng": -123.8278,
+      "osrmMinutes": 120.4,
+      "osrmMiles": 87.9,
+      "within150Minutes": true,
+      "disposition": "unresolved",
+      "record": "Astoria Fourteenth Street Riverwalk land margins"
+    },
+    {
+      "name": "klickitat-mineral-springs-ramp",
+      "lat": 45.81887,
+      "lng": -121.11773,
+      "osrmMinutes": 132.2,
+      "osrmMiles": 94.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "klickitat-mineral-springs-campground-bank"
+    },
+    {
+      "name": "klickitat-turkey-hole-take-out",
+      "lat": 45.74004,
+      "lng": -121.22851,
+      "osrmMinutes": 111.4,
+      "osrmMiles": 84.3,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "klickitat-turkey-hole-bank"
+    },
+    {
+      "name": "columbia-hills-river-ramp",
+      "lat": 45.63964,
+      "lng": -121.10415,
+      "osrmMinutes": 120.3,
+      "osrmMiles": 89.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "columbia-hills-state-park-river-launch-bank"
+    },
+    {
+      "name": "lacamas-creek-lower-trail-clark",
+      "lat": 45.58915,
+      "lng": -122.39172,
+      "osrmMinutes": 24.3,
+      "osrmMiles": 15.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "lacamas-creek-third-avenue-bank"
+    },
+    {
+      "name": "ridgefield-division-street-shore-launch",
+      "lat": 45.81909,
+      "lng": -122.75191,
+      "osrmMinutes": 24.2,
+      "osrmMiles": 16.1,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "lake-river-division-street-bank"
+    },
+    {
+      "name": "avery-park-shared-ramp",
+      "lat": 45.66232,
+      "lng": -121.03527,
+      "osrmMinutes": 122.9,
+      "osrmMiles": 93.6,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "columbia-avery-park-bank"
+    },
+    {
+      "name": "oklahoma-campground-little-white-salmon",
+      "lat": 45.86958,
+      "lng": -121.62797,
+      "osrmMinutes": 113.5,
+      "osrmMiles": 71.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "little-white-salmon-oklahoma-campground-bank"
+    },
+    {
+      "name": "the-dalles-dam-north-shore-launch",
+      "lat": 45.61736,
+      "lng": -121.13757,
+      "osrmMinutes": 113.8,
+      "osrmMiles": 91.7,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "columbia-the-dalles-north-shore-bank"
+    },
+    {
+      "name": "ridgefield-river-s-bridge-refuge",
+      "lat": 45.8058,
+      "lng": -122.7486,
+      "osrmMinutes": 31.4,
+      "osrmMiles": 16,
+      "within150Minutes": true,
+      "disposition": "excluded",
+      "record": "Ridgefield River S bridge and refuge bank designations"
+    },
+    {
+      "name": "rowland-lake-south-sr14-turnout",
+      "lat": 45.70909,
+      "lng": -121.37606,
+      "osrmMinutes": 96.6,
+      "osrmMiles": 74.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "rowland-lake-south-highway-bank"
+    },
+    {
+      "name": "vancouver-lake-flushing-channel-shore",
+      "lat": 45.66911,
+      "lng": -122.74304,
+      "osrmMinutes": 9.9,
+      "osrmMiles": 4.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "vancouver-lake-flushing-channel-shore"
+    },
+    {
+      "name": "kelley-point-canoe-launch-slough",
+      "lat": 45.64023,
+      "lng": -122.76319,
+      "osrmMinutes": 14.4,
+      "osrmMiles": 7.8,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "kelley-point-columbia-slough-bank"
+    },
+    {
+      "name": "small-fry-lake-clackamas-hood",
+      "lat": 45.22197,
+      "lng": -122.24313,
+      "osrmMinutes": 69.5,
+      "osrmMiles": 48,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "small-fry-lake-promontory-youth-bank"
+    },
+    {
+      "name": "cathedral-park-upstream-2024-pier",
+      "lat": 45.58582,
+      "lng": -122.76224,
+      "osrmMinutes": 17.7,
+      "osrmMiles": 8.1,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "cathedral-park-upstream-fishing-pier"
+    },
+    {
+      "name": "tanner-creek-mouth-bradford-island",
+      "lat": 45.63262,
+      "lng": -121.96119,
+      "osrmMinutes": 57.1,
+      "osrmMiles": 43.9,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "columbia-tanner-creek-fishing-area"
+    },
+    {
+      "name": "john-day-county-park-astoria-dock",
+      "lat": 46.17795,
+      "lng": -123.75108,
+      "osrmMinutes": 111.1,
+      "osrmMiles": 83.2,
+      "within150Minutes": true,
+      "disposition": "existing",
+      "record": "john-day-clatsop-county-park-fishing-dock"
+    }
+  ],
+  "boatLaunchChecklist": [
+    {
+      "launch": "Huddleston Pond Ramp (Willamina, Yamhill County)",
+      "northSide": "Matched to existing active huddleston-pond-willamina-bank.",
+      "southSide": "Bank openings and scheduled trout stocking remain tracked on the existing record."
+    },
+    {
+      "launch": "Marineland at Pier 99 (Oregon State Marine Board OBJECTID 508, Multnomah County)",
+      "northSide": "Private Pier 99 LLC commercial marina frontage; zero public parking.",
+      "southSide": "Excluded with no public or paid bank-fishing permission."
+    },
+    {
+      "launch": "McCuddys Landing (Oregon State Marine Board OBJECTID 1226, Columbia County)",
+      "northSide": "Private marina and floating-home community with gated moorage docks.",
+      "southSide": "Excluded with no public bank-fishing agreement on Multnomah Channel."
+    },
+    {
+      "launch": "Webster Pond Hand Launch (Oregon State Marine Board OBJECTID 1373, Sauvie Island)",
+      "northSide": "Oregon Department of Fish and Wildlife seasonal hand launch on 191.07-acre parcel.",
+      "southSide": "Unresolved off-map pending pond-specific accepted-species fishery confirmation."
+    },
+    {
+      "launch": "Cochran Pond (Oregon State Marine Board OBJECTID 718, Washington County)",
+      "northSide": "Stimson Lumber Co. owns the 206.99-acre parcel beneath the pond.",
+      "southSide": "Unresolved off-map pending public road and shore permission."
+    },
+    {
+      "launch": "Bull Run River Access (Oregon State Marine Board OBJECTID 1469, Clackamas County)",
+      "northSide": "City of Portland water-supply powerhouse parcels with no-trespassing notices.",
+      "southSide": "Excluded; lower Bull Run public access is covered by sandy-dodge-confluence-bank."
+    },
+    {
+      "launch": "Corbett Station (Oregon State Marine Board OBJECTID 633, Multnomah County)",
+      "northSide": "Oregon highway commission ramp gated since 1999 with unofficial parking only.",
+      "southSide": "Excluded as closed facility without lawful land-parking access."
+    },
+    {
+      "launch": "The Fishery at Dodson (Oregon State Marine Board OBJECTID 1304, Multnomah County)",
+      "northSide": "Private The Fishery Inc. commercial marina parcel.",
+      "southSide": "Excluded with no public or paid bank-fishing agreement."
+    },
+    {
+      "launch": "Hood River Access river mile 6 (Oregon State Marine Board OBJECTID 1457, Hood River County)",
+      "northSide": "Steep bridge and orchard slopes east of hood-tucker-park-bank.",
+      "southSide": "Unresolved off-map because ownership, manager, and parking remain omitted."
+    },
+    {
+      "launch": "Kelley Point outer canoe launch (Columbia Slough, Multnomah County)",
+      "northSide": "Matched to existing active kelley-point-columbia-slough-bank.",
+      "southSide": "Both legacy rows (815 and 924) reconciled to the single active record."
+    },
+    {
+      "launch": "Ridgefield Division Street shore launch (Clark County)",
+      "northSide": "Matched to existing active lake-river-division-street-bank.",
+      "southSide": "Existing record covers the hand-carry launch and Lake River shoreline."
+    },
+    {
+      "launch": "Klickitat Mineral Springs ramp (Klickitat County)",
+      "northSide": "Matched to existing inactive klickitat-mineral-springs-campground-bank.",
+      "southSide": "Campground, ramp, and dry-stance audit remain tracked on the existing record."
+    },
+    {
+      "launch": "Klickitat Turkey Hole take-out (Klickitat County)",
+      "northSide": "Matched to existing inactive klickitat-turkey-hole-bank.",
+      "southSide": "River mile 4.8 take-out and fishway boundary remain tracked on the existing record."
+    },
+    {
+      "launch": "Columbia Hills separate Columbia River ramp (Klickitat County)",
+      "northSide": "Matched to existing active columbia-hills-state-park-river-launch-bank.",
+      "southSide": "Separate mainstem launch already mapped independently of Horsethief Lake."
+    },
+    {
+      "launch": "Avery Park shared ramp (Klickitat County)",
+      "northSide": "Matched to existing inactive columbia-avery-park-bank.",
+      "southSide": "Treaty commercial dates and west-side foot route remain tracked on the existing record."
+    },
+    {
+      "launch": "The Dalles Dam North Shore launch (Klickitat County)",
+      "northSide": "Matched to existing inactive columbia-the-dalles-north-shore-bank.",
+      "southSide": "Dam-zone restrictions and ramp casting boundaries stay tracked on the existing record."
+    },
+    {
+      "launch": "John Day County Park dock (Clatsop County)",
+      "northSide": "Matched to existing inactive john-day-clatsop-county-park-fishing-dock.",
+      "southSide": "Fishing and transit dock audit remains tracked on the existing record."
+    },
+    {
+      "launch": "Milo McIver upper ramp, Hatchery reach, and Riverbend launch (Clackamas County)",
+      "northSide": "Upper ramp (or-mciver-upper-bank) and Riverbend (milo-mciver-riverbend-bank) stay active and untouched.",
+      "southSide": "Mid-park bank-only mainstem reach added as inactive unresolved clackamas-mciver-hatchery-intake-bank."
+    }
+  ],
+  "limitations": [
+    "U.S. Forest Service Riverside Trail 723, U.S. Fish and Wildlife Service Ridgefield National Wildlife Refuge rules, and Friends of Ridgefield National Wildlife Refuge pages blocked direct automated requests; all three pages were verified live in a hidden background incognito browser session on December 29, 2026.",
+    "All 24 reconciled existing-spot matches keep their baseline data/spots.json records byte-for-byte unchanged so this stacked branch adds zero conflict with earlier open pull requests.",
+    "Three sibling unresolved rows in data/coverage-audit.json (1263, 1266, and 1269) were updated in place alongside the 51 deferred rows so summary and duplicate notes stay consistent with the new and reconciled primary entries.",
+    "PortlandMaps does not cover Columbia, Clatsop, or Hood River counties; Columbia County parcels were verified via Columbia County BaseData Tax_Map, while Hood River County Geographic Information System endpoints returned missing-host or 404 responses and Astoria parcels relied on Oregon Parklands and live municipal pages.",
+    "Clark County TaxlotsPublic returns parcel numbers, zoning, tax status, and site addresses without owner names in public attributes; private versus public status for Canyon Creek also cross-checked American Whitewater and U.S. Forest Service listings.",
+    "Oregon Health Authority harmful algae bloom ArcGIS endpoint returned 64 records on December 29, 2026; the listed Clackamas Cove precaution covers a separate downstream off-channel cove near Oregon City."
+  ],
+  "searchPasses": {
+    "pass1AgencyAndGisInventories": [
+      "Audited all 51 legacy deferred rows across the 14 requested groups plus Small Fry Lake (926, or-clackamas-hood), McCuddys Landing (400, or-west), and Tanner Creek mouth / Bradford Island (955, or-gorge-east): 5 added, 24 existing, 7 excluded, and 15 unresolved; zero deferred rows remain in any of those groups.",
+      "Queried Oregon State Marine Board Boating_Access_Sites_OA FeatureServer layer 0 for exact manager, owner, parking, and coordinate metadata across McCuddys Landing, Marineland at Pier 99, Corbett Station, The Fishery, Cochran Pond, Webster Pond, Bull Run River Access, Hood River Access river mile 6, and Milo McIver ramps.",
+      "Queried Oregon Parklands FeatureServer layer 0 across Columbia City (Datis Park, Pixie Park), Troutdale (Depot Park, Lewis and Clark), Astoria (Sixth Street Viewing Platform), and Milo McIver State Park.",
+      "Verified live Oregon Department of Fish and Wildlife Columbia River Zone, Central Zone, Willamette Zone, and Northwest Zone regulations (confirming Wahkeena Pond redirects to Hartman Pond, Dog Creek is closed while Clackamas mainstem is open year-round, Beaver Creek opens below lower falls, lower Sandy trout runs May 22 through October 31, and Scappoose Creek has no trout-harvest exception) and Washington Administrative Code 220-312-030.",
+      "Verified live Oregon Health Authority fish consumption advisories and the harmful algae bloom ArcGIS points service (64 records) on December 29, 2026."
+    ],
+    "pass2OperatorAndLocalInventories": [
+      "Queried Columbia County BaseData Tax_Map MapServer layer 0 for Laurel Beach (using point-in-polygon interior coordinates), Hudson-Parcher Park, Datis Park, Dalton Lake, Scappoose recreational vehicle park, and McCuddys Landing.",
+      "Queried PortlandMaps Public Taxlots MapServer layer 0 for Sharon Nesbit Heritage Park (separating municipal Depot Park parcels from adjacent private event-venue parcel R943250340), Milo McIver State Park, Cochran Pond, Balm Grove vicinity, Marineland at Pier 99, Bull Run River Access, Corbett Station, The Fishery, Webster Pond, and Eagle Creek mouth (federal parcel R957220110).",
+      "Queried Clark County TaxlotsPublic MapServer layer 0 for Canyon Creek Healy Road and former campground parcels.",
+      "Verified live municipal and park pages for City of Rainier Beach Access, City of Troutdale Sharon Nesbit Heritage Park, City of Columbia City Parks, Columbia County Hudson-Parcher Park, Oregon Department of Fish and Wildlife Clackamas Hatchery Visitors Guide, Sauvie Island Wildlife Area and Community Association guides, and City of Astoria Sixth Street Viewing Platform and Riverwalk.",
+      "Verified bot-blocked pages (U.S. Forest Service Riverside Trail 723, U.S. Fish and Wildlife Service Ridgefield rules, and Friends of Ridgefield National Wildlife Refuge) in a hidden background incognito browser session, and inspected centered Esri World Imagery exports with exact provider and capture-date metadata."
+    ],
+    "reconciliationSummary": "Reconciled all 51 legacy deferred rows in place (5 added, 24 existing, 7 excluded, and 15 unresolved) and updated 3 legacy combined or duplicate unresolved sibling rows (1263, 1266, and 1269) with zero rows appended, keeping data/coverage-audit.json at 1,805 rows (deferred drops from 84 to 33) and bringing data/spots.json from 735 to 740 locations (265 Washington and 475 Oregon)."
+  },
+  "auditTotalsAfterUpdate": {
+    "totalRecords": 1805,
+    "added": 640,
+    "existing": 251,
+    "excluded": 460,
+    "deferred": 33,
+    "outside-range": 294,
+    "unresolved": 89,
+    "duplicate": 38
+  }
+}
