@@ -2,7 +2,7 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-28
+updated: 2026-12-30
 verified_at: 705a357
 ---
 
@@ -217,3 +217,9 @@ A device check tapped and scrolled on the owner's phone while the owner was usin
 ## Allow every Google Play signing certificate on the Maps key
 
 The first copy installed from Google Play showed markers on a blank map. Play Console listed three signing certificates for the app: a classical key, a post-quantum key, and a previous key. The Android Maps key allowed only one of them. Adding the other two fixed the map on the same phone without a new build. Follow the [mobile build configuration](ARCHITECTURE.md#mobile-development) when adding fingerprints, and check the App signing page again after a signing key changes. To verify, install the app from Google Play and confirm that map imagery loads; a locally signed build cannot show this fault.
+
+## Attach pull request screenshots with gh --attach
+
+Pull request #111 pushed an unmerged orphan branch (`twt3/pr-111-screenshots`) holding seven PNGs, matching an older leftover branch (`twt3/pr-57-screenshots`) and earlier repository screenshot commits. The installed `gh` CLI (v2.108.0) already supported native `user-attachments` uploads through `--attach`, added in v2.99.0. The mistake came from assuming `gh` lacked image upload support without checking `gh pr edit --help`, combined with the shared `pr` skill suggesting `docs/pr-screenshots/`.
+
+Never commit screenshots into the repository or push orphan screenshot commits or branches. Write relative Markdown image paths (such as `![After](./after.png)`) in `--body-file` and pass `--attach ./after.png` on `gh pr create`, `gh pr edit`, `gh pr comment`, `gh pr review`, `gh issue create`, `gh issue edit`, or `gh issue comment` (up to 50 files per command). Check the installed CLI's `--help` output and current docs before claiming a tool lacks a capability. To verify, read back the pull request body with `gh pr view --json body`, confirm every embedded image URL points to `https://github.com/user-attachments/assets/...` with zero `raw.githubusercontent.com` links, and confirm `git ls-remote --heads origin` lists zero screenshot branches.
