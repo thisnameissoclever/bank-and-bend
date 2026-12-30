@@ -302912,7 +302912,7 @@
       },
       {
         "id": "nrcs-snow-lostn-20261230",
-        "title": "USDA Natural Resources Conservation Service Snow Telemetry (SNOTEL) Data: North Fork and Red Hill",
+        "title": "U.S. Department of Agriculture Natural Resources Conservation Service Snow Telemetry Data: North Fork and Red Hill",
         "url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=666:OR:SNTL,712:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-27&endDate=2026-12-30",
         "publishedAt": "2026-12-29",
         "checkedAt": "2026-12-30",
@@ -303009,7 +303009,7 @@
       "reason": "U.S. Forest Service and Lost Lake Resort list Lost Lake Resort and North Day Use closed for the winter season. No on-site snow depth is measured at the lake (about 3,140 feet); nearby snowpack monitoring stations measure 24 inches at North Fork (3,070 feet, December 29) and 47 inches at Red Hill (4,410 feet, December 29), so deep winter snowpack likely makes Lost Lake Road impassable to ordinary vehicles. Public fishing pier placement and bank footing need confirmation after reopening.",
       "checkedAt": "2026-12-30",
       "nextReviewAt": "2027-05-15",
-      "internalNote": "Deactivated for winter seasonal closure under U.S. Forest Service recreation record 53228 (openstatus='closed'; typical May through October resort season) plus Architecture Decision Record (ADR) 0027 snowpack estimate (no on-site gauge at 3,140 feet; Natural Resources Conservation Service Snow Telemetry stations North Fork 666:OR:SNTL at 3,070 feet measured 24 inches and 7.3 inches water equivalent on December 29, 2026, and Red Hill 712:OR:SNTL at 4,410 feet measured 47 inches and 14.7 inches water equivalent on December 29, 2026) and unresolved fishing pin. Next reviewer should check https://lostlakeresort.org/day-use/, U.S. Forest Service Mount Hood recreation record 53228, and North Fork 666:OR:SNTL in May 2027.",
+      "internalNote": "Deactivated for winter seasonal closure under U.S. Forest Service recreation record 53228 (listed closed in the U.S. Forest Service recreation dataset; typical May through October resort season) plus Architecture Decision Record (ADR) 0027 snowpack estimate (no on-site gauge at 3,140 feet; Natural Resources Conservation Service Snow Telemetry stations North Fork 666:OR:SNTL at 3,070 feet measured 24 inches and 7.3 inches water equivalent on December 29, 2026, and Red Hill 712:OR:SNTL at 4,410 feet measured 47 inches and 14.7 inches water equivalent on December 29, 2026) and unresolved fishing pin. Next reviewer should check https://lostlakeresort.org/day-use/, U.S. Forest Service Mount Hood recreation record 53228, and North Fork 666:OR:SNTL in May 2027.",
       "sourceUrls": [
         "https://lostlakeresort.org/day-use/",
         "https://lostlakeresort.org/camping/",
@@ -303415,7 +303415,6 @@
         "id": "pge-timothy-map-20261230",
         "title": "Portland General Electric and U.S. Forest Service Timothy Lake Map",
         "url": "https://assets.ctfassets.net/416ywc1laqmd/4CnWJIBq7L1r1AwmgMrpLz/95b66c23ceb3eedf489d20a9347130f5/11284_2024_Parks_Maps_Updates_PRB_Web_Timothy_Lake_R3.pdf",
-        "publishedAt": "2024-01-01",
         "checkedAt": "2026-12-30",
         "kind": "operator",
         "supports": "Maps Meditation Point Campground on the north peninsula connected by Timothy Lake Trail to West Shore Day Use."
@@ -303490,7 +303489,7 @@
       },
       {
         "id": "nrcs-snow-med-20261230",
-        "title": "USDA Natural Resources Conservation Service Snow Telemetry (SNOTEL) Data: Clackamas Lake",
+        "title": "U.S. Department of Agriculture Natural Resources Conservation Service Snow Telemetry Data: Clackamas Lake",
         "url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=398:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-27&endDate=2026-12-30",
         "publishedAt": "2026-12-29",
         "checkedAt": "2026-12-30",
@@ -303505,6 +303504,15 @@
         "checkedAt": "2026-12-30",
         "kind": "aerial imagery",
         "supports": "Shows small sandy shoreline pockets along the south face of Meditation Point peninsula near 45.12680, -121.79320."
+      },
+      {
+        "id": "esri-westshore-lot-20261230",
+        "title": "Esri World Imagery centered on Timothy Lake West Shore Day Use parking lot (August 29, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.807040,45.115720,-121.802640,45.118120&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-08-29",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "August 29, 2025 aerial imagery centered on 45.11692, -121.80484 confirms the paved Timothy Lake West Shore Day Use parking lot and trailhead loop with parked vehicles."
       }
     ],
     "parking": {
@@ -303517,7 +303525,7 @@
         "pge-timothy-map-20261230",
         "pge-rates-med-20261230",
         "usfs-meditation-20261230",
-        "esri-meditation-20261230"
+        "esri-westshore-lot-20261230"
       ]
     },
     "fishing": null,
@@ -303527,10 +303535,11 @@
     "visualVerification": {
       "status": "partial",
       "method": "Centered Esri World Imagery reviewed against the Portland General Electric Timothy Lake recreation map and U.S. Forest Service recreation records.",
-      "notes": "August 29, 2025 aerial imagery shows the forested Meditation Point peninsula and small open shoreline pockets along its south edge near 45.12680, -121.79320, while dense canopy covers the secondary Forest Service Road 5890 spur; West Shore Day Use parking at 45.11692, -121.80484 provides the verified public lot.",
+      "notes": "August 29, 2025 aerial imagery centered on 45.11692, -121.80484 confirms the paved Timothy Lake West Shore Day Use parking lot with parked vehicles, and a separate August 29, 2025 frame shows the forested Meditation Point peninsula and small open shoreline pockets near 45.12680, -121.79320 while dense canopy covers the secondary Forest Service Road 5890 spur.",
       "sourceIds": [
         "esri-meditation-20261230",
-        "pge-timothy-map-20261230"
+        "pge-timothy-map-20261230",
+        "esri-westshore-lot-20261230"
       ]
     },
     "walk": {
@@ -303556,7 +303565,8 @@
     ],
     "researchLog": [
       "2026-12-30: Added during Cascade foothill and hydro-utility reservoir sweep from Portland General Electric Timothy Lake map, 2026 Park Rates PDF, and U.S. Forest Service recreation record 53426 inside the 150-minute non-live Open Source Routing Machine road screen (136.1 minutes and 83.7 miles to West Shore Day Use parking from Vancouver, Washington city center).",
-      "2026-12-30: Copied all 22 Oregon Department of Fish and Wildlife 2026 and 2027 Timothy Lake trout stocking events for exact lake parity, reviewed August 29, 2025 Esri World Imagery, and kept inactive under Architecture Decision Record (ADR) 0028 and Architecture Decision Record (ADR) 0027 winter closure and Clackamas Lake snowpack telemetry."
+      "2026-12-30: Copied all 22 Oregon Department of Fish and Wildlife 2026 and 2027 Timothy Lake trout stocking events for exact lake parity, reviewed August 29, 2025 Esri World Imagery, and kept inactive under Architecture Decision Record (ADR) 0028 and Architecture Decision Record (ADR) 0027 winter closure and Clackamas Lake snowpack telemetry.",
+      "2026-12-30: Inspected a separate August 29, 2025 Esri World Imagery export centered on the Timothy Lake West Shore Day Use parking lot at 45.11692, -121.80484 and attached it directly to parking, visualVerification, and accessAudit."
     ],
     "checkedAt": "2026-12-30",
     "accessAudit": {
@@ -303575,7 +303585,8 @@
         "odfw-will-med-20261230",
         "odfw-upd-med-20261230",
         "nrcs-snow-med-20261230",
-        "esri-meditation-20261230"
+        "esri-meditation-20261230",
+        "esri-westshore-lot-20261230"
       ],
       "findings": [
         "U.S. Forest Service recreation record 53426 and Portland General Electric list Meditation Point Campground closed for winter, and Oregon State Marine Board December 22 reports close the Timothy Lake driving route.",
@@ -303588,7 +303599,7 @@
       "reason": "U.S. Forest Service and Portland General Electric list Meditation Point Campground closed for winter, and the Oregon State Marine Board December 22 report closes the driving route to Timothy Lake. No on-site snow depth is measured on the peninsula (about 3,200 feet); the nearby Clackamas Lake snowpack monitoring station (3,400 feet) measured 24 inches of snow depth (6.4 inches snow water equivalent) on December 29, 2026, so winter snowpack likely makes approach roads and trails impassable. Shoreline footing needs confirmation after spring reopening.",
       "checkedAt": "2026-12-30",
       "nextReviewAt": "2027-05-15",
-      "internalNote": "Deactivated for winter seasonal closure under U.S. Forest Service recreation record 53426 (openstatus='closed'; typical late May through mid-September season), Oregon State Marine Board December 22, 2026 winter route closure report, Architecture Decision Record (ADR) 0027 snowpack estimate (Natural Resources Conservation Service Snow Telemetry Clackamas Lake 398:OR:SNTL at 3,400 feet measured 24 inches depth and 6.4 inches water equivalent on December 29, 2026), and unresolved fishing pin. Next reviewer should check https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/, Oregon State Marine Board Opportunities and Access, U.S. Forest Service record 53426, and Clackamas Lake 398:OR:SNTL in May 2027.",
+      "internalNote": "Deactivated for winter seasonal closure under U.S. Forest Service recreation record 53426 (listed closed in the U.S. Forest Service recreation dataset; typical late May through mid-September season), Oregon State Marine Board December 22, 2026 winter route closure report, Architecture Decision Record (ADR) 0027 snowpack estimate (Natural Resources Conservation Service Snow Telemetry Clackamas Lake 398:OR:SNTL at 3,400 feet measured 24 inches depth and 6.4 inches water equivalent on December 29, 2026), and unresolved fishing pin. Next reviewer should check https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/, Oregon State Marine Board Opportunities and Access, U.S. Forest Service record 53426, and Clackamas Lake 398:OR:SNTL in May 2027.",
       "sourceUrls": [
         "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "https://portlandgeneral.com/about/parks-campgrounds/timothy-lake/",
@@ -303978,7 +303989,6 @@
         "id": "odfw-high-pdf-black-20261230",
         "title": "Oregon Department of Fish and Wildlife Mid-Columbia High Lake Stocking Coordinates PDF",
         "url": "https://myodfw.com/sites/default/files/2023-07/2023%20High%20Lake%20Stocking%20Mid-Colimbia.pdf",
-        "publishedAt": "2023-07-01",
         "checkedAt": "2026-12-30",
         "kind": "agency",
         "supports": "Confirms GPS coordinates (45.615580, -121.761208) and triploid brook trout stocking for Black Lake."
@@ -304026,7 +304036,7 @@
       },
       {
         "id": "nrcs-snow-black-20261230",
-        "title": "USDA Natural Resources Conservation Service Snow Telemetry (SNOTEL) Data: Greenpoint",
+        "title": "U.S. Department of Agriculture Natural Resources Conservation Service Snow Telemetry Data: Greenpoint",
         "url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=504:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-27&endDate=2026-12-30",
         "publishedAt": "2026-12-29",
         "checkedAt": "2026-12-30",
@@ -304120,7 +304130,7 @@
       "reason": "U.S. Forest Service lists Black Lake Campground and Day Use Area closed for winter. No on-site snow depth is measured at the lake (about 3,800 feet); the nearby Greenpoint snowpack monitoring station (3,320 feet, about 2.7 miles east-northeast) measured 13 inches of snow depth on December 28 and 5.2 inches of snow water equivalent on December 29, 2026, so winter snowpack likely makes high forest roads impassable to ordinary vehicles. East-shore footing needs confirmation after snowmelt.",
       "checkedAt": "2026-12-30",
       "nextReviewAt": "2027-06-15",
-      "internalNote": "Deactivated for winter seasonal closure under U.S. Forest Service recreation record 53150 (openstatus='closed'; typical late May or early June opening) plus Architecture Decision Record (ADR) 0027 snowpack estimate (no on-site gauge at 3,800 feet; Natural Resources Conservation Service Snow Telemetry Greenpoint 504:OR:SNTL at 3,320 feet measured 13 inches depth on December 28 and 5.2 inches water equivalent on December 29, 2026) and unresolved fishing pin. Next reviewer should check U.S. Forest Service Mount Hood record 53150 and Greenpoint 504:OR:SNTL in June 2027.",
+      "internalNote": "Deactivated for winter seasonal closure under U.S. Forest Service recreation record 53150 (listed closed in the U.S. Forest Service recreation dataset; typical late May or early June opening) plus Architecture Decision Record (ADR) 0027 snowpack estimate (no on-site gauge at 3,800 feet; Natural Resources Conservation Service Snow Telemetry Greenpoint 504:OR:SNTL at 3,320 feet measured 13 inches depth on December 28 and 5.2 inches water equivalent on December 29, 2026) and unresolved fishing pin. Next reviewer should check U.S. Forest Service Mount Hood record 53150 and Greenpoint 504:OR:SNTL in June 2027.",
       "sourceUrls": [
         "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=504:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-27&endDate=2026-12-30"
@@ -304250,7 +304260,6 @@
         "id": "odfw-high-pdf-rainy-20261230",
         "title": "Oregon Department of Fish and Wildlife Mid-Columbia High Lake Stocking Coordinates PDF",
         "url": "https://myodfw.com/sites/default/files/2023-07/2023%20High%20Lake%20Stocking%20Mid-Colimbia.pdf",
-        "publishedAt": "2023-07-01",
         "checkedAt": "2026-12-30",
         "kind": "agency",
         "supports": "Confirms GPS coordinates (45.627845, -121.761804) and triploid brook trout stocking for Rainy Lake."
@@ -304298,7 +304307,7 @@
       },
       {
         "id": "nrcs-snow-rainy-20261230",
-        "title": "USDA Natural Resources Conservation Service Snow Telemetry (SNOTEL) Data: Greenpoint",
+        "title": "U.S. Department of Agriculture Natural Resources Conservation Service Snow Telemetry Data: Greenpoint",
         "url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=504:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-27&endDate=2026-12-30",
         "publishedAt": "2026-12-29",
         "checkedAt": "2026-12-30",
@@ -304383,7 +304392,7 @@
       "reason": "U.S. Forest Service lists Rainy Lake Campground closed for winter. No on-site snow depth is measured at the lake (about 4,100 feet); the nearby Greenpoint snowpack monitoring station (3,320 feet, about 2.7 miles east) measured 13 inches of snow depth on December 28 and 5.2 inches of snow water equivalent on December 29, 2026, so deep winter snowpack likely makes Forest Service Road 2820 impassable to ordinary vehicles. Parking pad and east-shore footing need confirmation after snowmelt.",
       "checkedAt": "2026-12-30",
       "nextReviewAt": "2027-06-25",
-      "internalNote": "Deactivated for winter seasonal closure under U.S. Forest Service recreation record 53280 (openstatus='closed'; prior season late June through September) plus Architecture Decision Record (ADR) 0027 snowpack estimate (no on-site gauge at 4,100 feet; Natural Resources Conservation Service Snow Telemetry Greenpoint 504:OR:SNTL at 3,320 feet measured 13 inches depth on December 28 and 5.2 inches water equivalent on December 29, 2026) and unresolved parking and fishing pins. Next reviewer should check U.S. Forest Service Mount Hood record 53280 and Greenpoint 504:OR:SNTL in late June 2027.",
+      "internalNote": "Deactivated for winter seasonal closure under U.S. Forest Service recreation record 53280 (listed closed in the U.S. Forest Service recreation dataset; prior season late June through September) plus Architecture Decision Record (ADR) 0027 snowpack estimate (no on-site gauge at 4,100 feet; Natural Resources Conservation Service Snow Telemetry Greenpoint 504:OR:SNTL at 3,320 feet measured 13 inches depth on December 28 and 5.2 inches water equivalent on December 29, 2026) and unresolved parking and fishing pins. Next reviewer should check U.S. Forest Service Mount Hood record 53280 and Greenpoint 504:OR:SNTL in late June 2027.",
       "sourceUrls": [
         "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
         "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=504:OR:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-27&endDate=2026-12-30"
@@ -304527,11 +304536,19 @@
       },
       {
         "id": "wac-220-310-080-thomas-20261230",
-        "title": "Washington Administrative Code 220-310-080: Statewide Freshwater Game Fish Rules",
+        "title": "Washington Administrative Code 220-310-080: Game Fish Seasons - General Rules",
         "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080",
         "checkedAt": "2026-12-30",
         "kind": "regulations",
-        "supports": "Establishes statewide year-round lake trout daily limit (5 trout, no minimum length) where no special waterbody rule applies."
+        "supports": "Opens Washington freshwater lakes, ponds, and reservoirs to game fish angling year-round unless modified by regional or emergency rules."
+      },
+      {
+        "id": "wac-220-310-090-thomas-20261230",
+        "title": "Washington Administrative Code 220-310-090: Game Fish Possession Limits and Size Limits",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Sets statewide Washington freshwater lake daily limits of 5 trout with no minimum length and no daily limit or size restriction for eastern brook trout unless regional or emergency rules apply."
       },
       {
         "id": "wdfw-er-thomas-20261230",
@@ -304559,7 +304576,7 @@
       },
       {
         "id": "nrcs-snow-thomas-20261230",
-        "title": "USDA Natural Resources Conservation Service Snow Telemetry (SNOTEL) Data: Surprise Lakes and Lone Pine",
+        "title": "U.S. Department of Agriculture Natural Resources Conservation Service Snow Telemetry Data: Surprise Lakes and Lone Pine",
         "url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-27&endDate=2026-12-30",
         "publishedAt": "2026-12-29",
         "checkedAt": "2026-12-30",
@@ -304615,7 +304632,7 @@
       "description": "About 0.6-mile gentle hike east on Thomas Lake Trail 111 from Forest Service Road 65; confirm dry casting footing along the west-shore clearings after snowmelt."
     },
     "accessNotes": "Managed by Gifford Pinchot National Forest. Gravel parking for 10 vehicles at Thomas Lake Trailhead off Forest Service Road 65 requires a 5-dollar daily fee or Northwest Forest Pass or Interagency Annual Pass, plus a free self-issue wilderness permit at the kiosk. Typically snow-free late May or June through October.",
-    "retentionNotes": "Statewide Washington lake trout rules apply under Washington Administrative Code 220-310-080 (open year-round; 5 trout daily limit with no minimum length, except up to 2 eastern brook trout count toward the 5-trout limit unless zone exceptions apply; check current Washington Department of Fish and Wildlife emergency rules before fishing).",
+    "retentionNotes": "Washington statewide freshwater lake rules under Washington Administrative Code 220-310-080 and 220-310-090 open lakes year-round with a daily limit of 5 trout and no minimum length, and no daily limit or size restriction for eastern brook trout unless regional or emergency rules apply. A Washington freshwater fishing license is required; check current Washington Department of Fish and Wildlife emergency rules before fishing.",
     "seasonNotes": "Deep high-elevation snowpack typically keeps Forest Service Road 65 and Trail 111 snowbound until late May or June; late summer and early fall offer the clearest trail and lower mosquito activity.",
     "crowdNotes": "Popular entry point to Indian Heaven Wilderness sees steady summer weekend hikers and backpackers.",
     "currentStatus": {
@@ -304652,7 +304669,8 @@
         "wdfw-er-thomas-20261230",
         "nrcs-snow-thomas-20261230",
         "esri-thomas-th-20261230",
-        "esri-thomas-lake-20261230"
+        "esri-thomas-lake-20261230",
+        "wac-220-310-090-thomas-20261230"
       ],
       "findings": [
         "U.S. Forest Service recreation record 32154 confirms a 10-vehicle gravel trailhead parking area at Thomas Lake Trailhead off Forest Service Road 65.",
@@ -304819,7 +304837,8 @@
       "sourceIds": [
         "wdfw-plants-thomas-20261230",
         "wdfw-thomas-page-20261230",
-        "wac-220-310-080-thomas-20261230"
+        "wac-220-310-080-thomas-20261230",
+        "wac-220-310-090-thomas-20261230"
       ],
       "reviewedAt": "2026-12-30"
     }
@@ -304866,7 +304885,7 @@
     "sources": [
       {
         "id": "usfs-own-placid-20261230",
-        "title": "U.S. Forest Service Basic Ownership GIS: Placid Lake and Trailhead 29",
+        "title": "U.S. Forest Service Basic Ownership Map Layer: Placid Lake and Trailhead 29",
         "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0",
         "checkedAt": "2026-12-30",
         "kind": "agency",
@@ -304891,11 +304910,19 @@
       },
       {
         "id": "wac-220-310-080-placid-20261230",
-        "title": "Washington Administrative Code 220-310-080: Statewide Freshwater Game Fish Rules",
+        "title": "Washington Administrative Code 220-310-080: Game Fish Seasons - General Rules",
         "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080",
         "checkedAt": "2026-12-30",
         "kind": "regulations",
-        "supports": "Establishes statewide year-round lake trout daily limit (5 trout, no minimum length) where no special waterbody rule applies."
+        "supports": "Opens Washington freshwater lakes, ponds, and reservoirs to game fish angling year-round unless modified by regional or emergency rules."
+      },
+      {
+        "id": "wac-220-310-090-placid-20261230",
+        "title": "Washington Administrative Code 220-310-090: Game Fish Possession Limits and Size Limits",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-090",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Sets statewide Washington freshwater lake daily limits of 5 trout with no minimum length unless regional or emergency rules apply."
       },
       {
         "id": "wdfw-er-placid-20261230",
@@ -304923,7 +304950,7 @@
       },
       {
         "id": "nrcs-snow-placid-20261230",
-        "title": "USDA Natural Resources Conservation Service Snow Telemetry (SNOTEL) Data: Surprise Lakes and Lone Pine",
+        "title": "U.S. Department of Agriculture Natural Resources Conservation Service Snow Telemetry Data: Surprise Lakes and Lone Pine",
         "url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=2026-12-27&endDate=2026-12-30",
         "publishedAt": "2026-12-29",
         "checkedAt": "2026-12-30",
@@ -304979,7 +305006,7 @@
       "description": "Easy half-mile forested walk southwest on Placid Lake Trail 29 from the Forest Service Road 420 parking lot; confirm firm shoreline footing and casting reach across shallow edges after snowmelt."
     },
     "accessNotes": "Managed by Gifford Pinchot National Forest. Gravel parking area off Forest Service Road 420 serves Placid Lake Trail 29 into Indian Heaven Wilderness (free self-issue wilderness permit required). Typically snow-free late May or June through October.",
-    "retentionNotes": "Statewide Washington lake trout rules apply under Washington Administrative Code 220-310-080 (open year-round; 5 trout daily limit with no minimum length; check current Washington Department of Fish and Wildlife emergency rules before fishing).",
+    "retentionNotes": "Washington statewide freshwater lake rules under Washington Administrative Code 220-310-080 and 220-310-090 open lakes year-round with a daily limit of 5 trout and no minimum length unless regional or emergency rules apply. A Washington freshwater fishing license is required; check current Washington Department of Fish and Wildlife emergency rules before fishing.",
     "seasonNotes": "Deep high-elevation snowpack typically keeps Forest Service Road 420 and Trail 29 snowbound until late May or June; late summer and early fall offer lower mosquito pressure and clear shorelines.",
     "crowdNotes": "Short family-friendly wilderness trail sees moderate summer weekend day-hiker visits.",
     "currentStatus": {
@@ -305015,7 +305042,8 @@
         "wdfw-er-placid-20261230",
         "nrcs-snow-placid-20261230",
         "esri-placid-th-20261230",
-        "esri-placid-lake-20261230"
+        "esri-placid-lake-20261230",
+        "wac-220-310-090-placid-20261230"
       ],
       "findings": [
         "U.S. Forest Service basic ownership layer confirms Gifford Pinchot National Forest land covering both the Forest Service Road 420 trailhead and Placid Lake.",
@@ -305182,7 +305210,8 @@
       "sourceIds": [
         "wdfw-plants-placid-20261230",
         "wdfw-placid-page-20261230",
-        "wac-220-310-080-placid-20261230"
+        "wac-220-310-080-placid-20261230",
+        "wac-220-310-090-placid-20261230"
       ],
       "reviewedAt": "2026-12-30"
     }
