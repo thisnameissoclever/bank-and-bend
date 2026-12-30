@@ -301587,7 +301587,7 @@
     "waterSpeedCheckedAt": "2026-12-30",
     "region": "Columbia City · Columbia County",
     "lat": 45.9072,
-    "lng": -122.81505,
+    "lng": -122.81535,
     "driveMinutes": null,
     "species": [
       "salmon"
@@ -301650,7 +301650,6 @@
         "id": "odfw-2027-regs-trestle-20261230",
         "title": "Oregon 2027 Sport Fishing Regulations Booklet",
         "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-        "publishedAt": "2026-11-01",
         "checkedAt": "2026-12-30",
         "kind": "agency",
         "supports": "Confirms permanent 2027 lower Columbia River salmon and steelhead retention windows, including the April 1 through May 15 retention closure unless modified in season."
@@ -301688,6 +301687,15 @@
         "checkedAt": "2026-12-30",
         "kind": "aerial",
         "supports": "Shows parked vehicles at the Pacific Street industrial park gate, the beach route heading north, and wide dry white sand along the open Trestle Beach shoreline clear of adjacent industrial docks."
+      },
+      {
+        "id": "aerial-trestle-beach-pin-20261230",
+        "title": "Esri World Imagery centered on Trestle Beach dry sand shoreline (April 14, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.817050,45.906300,-122.813650,45.908100&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-04-14",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial",
+        "supports": "April 14, 2025 close-up aerial imagery centered on 45.90720, -122.81535 places the casting pin squarely on the dry white sand beach west of the Columbia River waterline and clear of adjacent docks."
       }
     ],
     "parking": {
@@ -301704,23 +301712,25 @@
     },
     "fishing": {
       "lat": 45.9072,
-      "lng": -122.81505,
+      "lng": -122.81535,
       "label": "Trestle Beach sandy Columbia River shore",
       "confidence": "Supported by the manager's description and aerial imagery",
       "notes": "Walk north along the sand roughly a quarter mile to the open Trestle Beach shoreline clear of the working docks, barges, and pilings to the south and north.",
       "sourceIds": [
         "pcc-trestle-20261230",
         "or-parklands-trestle-20261230",
-        "aerial-trestle-20261230"
+        "aerial-trestle-20261230",
+        "aerial-trestle-beach-pin-20261230"
       ]
     },
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery exported with actual image bounds alongside Port of Columbia County directions and county parcel boundaries.",
-      "notes": "April 14, 2025 aerial imagery shows vehicles parked inside the Pacific Street access gate and a clear, wide sand beach extending north into the mapped Trestle Beach recreation parcel away from the working barge docks.",
+      "notes": "April 14, 2025 wide-view aerial imagery shows vehicles parked inside the Pacific Street access gate and a clear sand beach extending north, and a centered April 14, 2025 close-up places the fishing pin at 45.90720, -122.81535 squarely on dry white sand west of the waterline and clear of working barge docks.",
       "sourceIds": [
         "aerial-trestle-20261230",
-        "or-parklands-trestle-20261230"
+        "or-parklands-trestle-20261230",
+        "aerial-trestle-beach-pin-20261230"
       ]
     },
     "walk": {
@@ -301749,7 +301759,8 @@
     "researchLog": [
       "2026-12-30: Added during Northwest Oregon, Portland Metro, and Columbia River gap sweep (59.7 minutes, 33.5 miles non-live Open Source Routing Machine from Vancouver city center; 1.23 miles north of columbia-pixie-bank and 1.01 miles across the Columbia River from martin-bar-columbia-public-strip).",
       "2026-12-30: Verified Port of Columbia County Trestle Beach page (daily winter and summer gate hours kept in accessNotes per Architecture Decision Record (ADR) 0028), Columbia County Tax Map (81.57-acre Port of St. Helens parcel), Oregon Parklands record 25281, and April 14, 2025 Esri World Imagery showing the Pacific Street gate lot and open white-sand beach.",
-      "2026-12-30: Matched lower Columbia River Zone permanent 2027 rules (scheduledClosures 2027-04-01 through 2027-05-15 with ADR 0028 internalNote) and live Oregon Health Authority fish-consumption and cyanobacteria advisories."
+      "2026-12-30: Matched lower Columbia River Zone permanent 2027 rules (scheduledClosures 2027-04-01 through 2027-05-15 with ADR 0028 internalNote) and live Oregon Health Authority fish-consumption and cyanobacteria advisories.",
+      "2026-12-30: Recentered the fishing pin from 45.90720, -122.81505 onto dry white sand at 45.90720, -122.81535 after inspecting a centered April 14, 2025 Esri World Imagery close-up."
     ],
     "overallReason": "Wide, public Port of Columbia County sand beach on the lower Columbia River with gated Pacific Street parking and open casting room.",
     "checkedAt": "2026-12-30",
@@ -301765,7 +301776,8 @@
         "pcc-trestle-20261230",
         "columbia-tax-trestle-20261230",
         "or-parklands-trestle-20261230",
-        "aerial-trestle-20261230"
+        "aerial-trestle-20261230",
+        "aerial-trestle-beach-pin-20261230"
       ],
       "findings": [
         "Columbia County tax records confirm an 81.57-acre port-owned waterfront parcel, and the Port of Columbia County publishes public Trestle Beach parking directions and seasonal daily gate hours.",
@@ -301870,7 +301882,7 @@
       "accessEase": null,
       "waterManageability": null,
       "scenery": null,
-      "evidence": null,
+      "evidence": 6,
       "seasonalProspects": null
     },
     "scoreReasons": {
@@ -301928,7 +301940,6 @@
         "id": "odfw-2027-regs-cvp-20261230",
         "title": "Oregon 2027 Sport Fishing Regulations Booklet",
         "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
-        "publishedAt": "2026-11-01",
         "checkedAt": "2026-12-30",
         "kind": "agency",
         "supports": "Confirms permanent 2027 lower Columbia River salmon and steelhead retention windows, including the April 1 through May 15 retention closure unless modified in season."
@@ -302141,7 +302152,7 @@
       "accessEase": null,
       "waterManageability": null,
       "scenery": null,
-      "evidence": null,
+      "evidence": 5,
       "seasonalProspects": null
     },
     "scoreReasons": {
@@ -302215,25 +302226,15 @@
       }
     ],
     "parking": null,
-    "fishing": {
-      "lat": 45.5552,
-      "lng": -122.70405,
-      "label": "McCarthy Park Willamette River greenway shore",
-      "confidence": "Matched to parcel boundaries and aerial imagery",
-      "notes": "Public shoreline greenway strip owned by the Port of Portland along the east bank of the lower Willamette River; confirm lawful vehicle parking and posted fishing rules before visiting.",
-      "sourceIds": [
-        "portlandmaps-mccarthy-20261230",
-        "or-parklands-mccarthy-20261230",
-        "aerial-mccarthy-20261230"
-      ]
-    },
+    "fishing": null,
     "pinGaps": {
-      "parking": "PortlandMaps tax records show that every off-street parking lot beside this Port of Portland riverfront strip belongs to private commercial parcels; signed public vehicle parking off North Channel Avenue and Port of Portland bank-fishing permission still need confirmation."
+      "parking": "PortlandMaps tax records show that every off-street parking lot beside this Port of Portland riverfront strip belongs to private commercial parcels; signed public vehicle parking off North Channel Avenue and Port of Portland bank-fishing permission still need confirmation.",
+      "fishing": "March 22, 2026 aerial imagery shows a paved greenway path set back roughly 20 to 25 meters inland behind steep riprap along the Port of Portland riverfront strip; usable shoreline casting footing clear of riprap and Port bank-fishing permission still need confirmation."
     },
     "visualVerification": {
       "status": "checked",
       "method": "Esri World Imagery exported with actual image bounds overlaid with PortlandMaps tax lots and Oregon Parklands boundaries.",
-      "notes": "March 22, 2026 imagery confirms the narrow public waterfront path along the river edge and private commercial lots separating it from North Channel Avenue.",
+      "notes": "March 22, 2026 imagery confirms the narrow Port of Portland greenway strip and paved path set back behind steep riprap along the river edge, with private commercial lots separating it from North Channel Avenue; both parking and fishing pins stay null pending field verification.",
       "sourceIds": [
         "aerial-mccarthy-20261230",
         "portlandmaps-mccarthy-20261230",
@@ -302264,7 +302265,8 @@
     "researchLog": [
       "2026-12-30: Added during Northwest Oregon, Portland Metro, and Columbia River gap sweep (13.5 minutes, 7.6 miles non-live Open Source Routing Machine from Vancouver city center; 0.47 miles south of swan-island-ramp-bank).",
       "2026-12-30: Verified Oregon Parklands record 5806, PortlandMaps public tax lots (Port of Portland parcels R814680200, R814680204, and R814680150; adjacent Daimler Truck North America LLC parking parcels R814680354 and R814680300), and March 22, 2026 Esri World Imagery.",
-      "2026-12-30: Matched Lower Willamette / Portland Harbor water-quality advisory parity with swan-island-ramp-bank and verified no active cyanobacteria advisory on December 30, 2026."
+      "2026-12-30: Matched Lower Willamette / Portland Harbor water-quality advisory parity with swan-island-ramp-bank and verified no active cyanobacteria advisory on December 30, 2026.",
+      "2026-12-30: Cleared the fishing pin to null and set accessAudit.fishingVerified to false with a pinGaps.fishing explanation because the greenway path sits back behind steep riprap and casting footing plus Port bank-fishing rules need confirmation."
     ],
     "overallReason": "Port of Portland waterfront greenway strip on Swan Island with confirmed public shoreline ownership; kept inactive pending legal public parking and Port fishing rules.",
     "checkedAt": "2026-12-30",
@@ -302272,9 +302274,9 @@
     "accessAudit": {
       "status": "unresolved",
       "checkedAt": "2026-12-30",
-      "summary": "Public Port of Portland shoreline ownership is verified, while legal vehicle parking clear of private corporate lots and Port bank-fishing permission still need confirmation.",
+      "summary": "Public Port of Portland shoreline ownership is verified, while legal vehicle parking clear of private corporate lots, usable shoreline casting footing clear of steep riprap, and Port bank-fishing permission still need confirmation.",
       "parkingVerified": false,
-      "fishingVerified": true,
+      "fishingVerified": false,
       "routeVerified": false,
       "sourceIds": [
         "or-parklands-mccarthy-20261230",
@@ -302283,7 +302285,7 @@
       ],
       "findings": [
         "PortlandMaps confirms Port of Portland owns the narrow Willamette River greenway parcels (separate from Portland Parks and Recreation) while adjacent off-street parking lots belong to private commercial tenants.",
-        "March 22, 2026 aerial imagery shows a continuous waterfront path along the river edge with no dedicated public parking lot."
+        "March 22, 2026 aerial imagery shows a paved waterfront greenway path set back behind steep riprap along the river edge, with no dedicated public parking lot and no confirmed shoreline casting position."
       ]
     },
     "availability": {
@@ -302371,7 +302373,7 @@
       "accessEase": null,
       "waterManageability": null,
       "scenery": null,
-      "evidence": null,
+      "evidence": 5,
       "seasonalProspects": null
     },
     "scoreReasons": {
@@ -302611,7 +302613,7 @@
       "accessEase": null,
       "waterManageability": null,
       "scenery": null,
-      "evidence": null,
+      "evidence": 6,
       "seasonalProspects": null
     },
     "scoreReasons": {
@@ -302663,7 +302665,15 @@
         "url": "https://www.eregulations.com/oregon/fishing/northwest-zone",
         "checkedAt": "2026-12-30",
         "kind": "agency",
-        "supports": "Sets mainstem Wilson River year-round hatchery steelhead rules, hatchery spring Chinook January 1 through July 31, the August 1 through December 31 salmon closure above Jordan Creek (river mile 21.9), and closed unlisted tributaries including Elk Creek."
+        "supports": "Sets Northwest Zone coastal stream trout harvest May 22 through October 31 (2 trout per day, 8-inch minimum length), mainstem Wilson River year-round hatchery steelhead rules with bait allowed, hatchery spring Chinook January 1 through July 31, the August 1 through December 31 salmon closure above Jordan Creek (river mile 21.9), and closed unlisted tributaries including Elk Creek."
+      },
+      {
+        "id": "odfw-2027-regs-elkcreek-20261230",
+        "title": "Oregon Department of Fish and Wildlife, 2027 Oregon Sport Fishing Regulations",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_Fish_regs.pdf",
+        "checkedAt": "2026-12-30",
+        "kind": "agency",
+        "supports": "Sets Northwest Zone stream trout harvest rules May 22 through October 31 (2 trout per day, 8-inch minimum length, only 1 trout over 20 inches per day, rainbow trout over 16 inches count as steelhead, page 26) and mainstem Wilson River Highway 101 bridge to South Fork rules (open all year for hatchery steelhead, hatchery spring Chinook January 1 through July 31, bait allowed, closed to salmon angling above Jordan Creek at river mile 21.9 August 1 through December 31, and unlisted tributaries closed, page 31)."
       },
       {
         "id": "odfw-updates-elkcreek-20261230",
@@ -302731,7 +302741,7 @@
       "description": "Walk south from the campground lot across Oregon Route 6 toward the mainstem Wilson River cobble bar; safe pedestrian crossing and legal day-use parking remain unconfirmed."
     },
     "accessNotes": "Located off Oregon Route 6 near milepost 28 in the Tillamook State Forest. Developed state forest campgrounds generally operate mid-May through September; verify non-camper day-use parking and safe highway crossing before fishing.",
-    "retentionNotes": "Mainstem Wilson River from the Highway 101 bridge to the South Fork is open all year for hatchery steelhead with bait allowed, and open for hatchery spring Chinook January 1 through July 31. Because Elk Creek meets the Wilson River upstream of Jordan Creek (river mile 21.9), all salmon angling is closed here August 1 through December 31 under permanent rules. Coastal trout harvest runs May 22 through October 31. Elk Creek itself is an unlisted tributary closed to angling. Release wild steelhead and wild trout.",
+    "retentionNotes": "Mainstem Wilson River from the Highway 101 bridge to the South Fork is open all year for hatchery steelhead with bait allowed, and open for hatchery spring Chinook January 1 through July 31. Release wild steelhead. Because Elk Creek meets the Wilson River upstream of Jordan Creek (river mile 21.9), all salmon angling is closed here August 1 through December 31 under permanent rules. Coastal stream trout harvest is open May 22 through October 31 (2 trout per day, 8-inch minimum length, only 1 trout over 20 inches per day, rainbow trout over 16 inches count as steelhead, and bait is allowed on the mainstem Wilson River). Elk Creek itself is an unlisted tributary closed to angling. An Oregon angling license is required, plus a Combined Angling Tag for salmon or steelhead.",
     "seasonNotes": "Winter hatchery steelhead typically build in January on the Wilson River. Salmon angling closes August 1 through December 31 above Jordan Creek (river mile 21.9).",
     "crowdNotes": "Heavy summer hiking and camping traffic near the Elk Mountain and Wilson River trailheads.",
     "currentStatus": {
@@ -302750,7 +302760,8 @@
     "researchLog": [
       "2026-12-30: Added during Northwest Oregon, Portland Metro, and Columbia River gap sweep (75.2 minutes, 53.9 miles non-live Open Source Routing Machine from Vancouver city center; 4.11 miles upstream of inactive wilson-river-smith-homestead-day-use-bank).",
       "2026-12-30: Verified Oregon Parklands records 25500 and 25530, Oregon Shoreline Access Inventory record 1177, Oregon Department of Forestry Recreation Overview and Tillamook State Forest Recreation Guide, and July 3, 2025 Esri World Imagery.",
-      "2026-12-30: Verified Wilson River upstream of Jordan Creek (river mile 21.9) salmon closure boundary (August 1 through December 31) and checked live Oregon Health Authority fish consumption and cyanobacteria tables with no Wilson River advisory found."
+      "2026-12-30: Verified Wilson River upstream of Jordan Creek (river mile 21.9) salmon closure boundary (August 1 through December 31) and checked live Oregon Health Authority fish consumption and cyanobacteria tables with no Wilson River advisory found.",
+      "2026-12-30: Verified 2027 Oregon Sport Fishing Regulations booklet pages 26 and 31, removed the inaccurate blanket wild-trout release clause, added the May 22 through October 31 coastal stream trout bag and size limits, and stated Oregon angling license and Combined Angling Tag requirements."
     ],
     "overallReason": "State forest campground at Oregon Route 6 milepost 28 beside the upper Wilson River; kept inactive pending off-season day-use parking and safe highway crossing confirmation.",
     "checkedAt": "2026-12-30",
@@ -302829,7 +302840,8 @@
       "rationale": "December is early for Wilson River hatchery winter steelhead; the run usually builds in January. Salmon angling closes August 1 through December 31 above Jordan Creek (river mile 21.9), and coastal trout harvest runs May 22 through October 31.",
       "sourceIds": [
         "odfw-nw-elkcreek-20261230",
-        "odfw-updates-elkcreek-20261230"
+        "odfw-updates-elkcreek-20261230",
+        "odfw-2027-regs-elkcreek-20261230"
       ],
       "reviewedAt": "2026-12-30"
     }

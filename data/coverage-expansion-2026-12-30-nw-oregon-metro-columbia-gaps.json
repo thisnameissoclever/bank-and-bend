@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-12-30",
-  "baselineCommit": "7a46485",
-  "baselinePR": "PR #116",
+  "baselineCommit": "bef0ea7",
+  "baselinePR": "pull request #116",
   "scope": "Revisit and reconcile all 44 pre-December-30 and undated unresolved rows in data/coverage-audit.json and sweep Columbia, Multnomah, Washington, and Clackamas counties (including Port of Columbia County, Port of Portland, Metro regional parks, municipalities, state parks, and state forests) inside existing 43.8 to 48.0 degrees north, 125.0 to 120.0 degrees west bounds and the 150-minute non-live Open Source Routing Machine road screening limit from Vancouver, Washington city center (45.6387, -122.6615).",
   "counts": {
     "baselineLocations": 763,
@@ -36,7 +36,7 @@
     ],
     "pass2AerialImageryAndPinVerification": [
       "Downloaded and visually inspected centered 960x720 Esri World Imagery exports (wide views and parcel-overlaid coordinate-grid close-ups) for Trestle Beach, Columbia View Park, McCarthy Park, Eco Park, Arrowhead Creek Park, Ivor Davies Nature Park, Ed Latourette County Park, Clackamas Brodie, Scappoose Landing, Willamette Meridian Landing, Peach Cove Landing, Gnat Creek Fish Hatchery, Elk Creek Campground, Fossil Creek, Fisher, and Spencer.",
-      "Verified Trestle Beach parking pin (45.90328, -122.81432) and fishing pin (45.9072, -122.81505), Columbia View Park Strand Street parking pin (45.86285, -122.7968), McCarthy Park greenway shore pin (45.5552, -122.70405), and Elk Creek Campground parking pin (45.60855, -123.46605). Left unverified pins null."
+      "Verified Trestle Beach parking pin (45.90328, -122.81432) and dry sand fishing pin (45.90720, -122.81535), Columbia View Park Strand Street parking pin (45.86285, -122.7968), and Elk Creek Campground parking pin (45.60855, -123.46605). Left McCarthy Park parking and fishing pins and all other unverified pins null."
     ]
   },
   "additions": [
@@ -47,14 +47,14 @@
       "status": "active",
       "accessAuditStatus": "supported",
       "lat": 45.9072,
-      "lng": -122.81505,
+      "lng": -122.81535,
       "parking": {
         "lat": 45.90328,
         "lng": -122.81432
       },
       "fishing": {
         "lat": 45.9072,
-        "lng": -122.81505
+        "lng": -122.81535
       },
       "osrmMinutes": 59.7,
       "osrmMiles": 33.5,
@@ -88,14 +88,11 @@
       "lat": 45.5552,
       "lng": -122.70405,
       "parking": null,
-      "fishing": {
-        "lat": 45.5552,
-        "lng": -122.70405
-      },
+      "fishing": null,
       "osrmMinutes": 13.5,
       "osrmMiles": 7.6,
       "imageryDate": "2026-03-22",
-      "notes": "Port of Portland shoreline strip; adjacent off-street parking lots belong to private commercial parcels."
+      "notes": "Port of Portland shoreline strip; adjacent off-street parking lots belong to private commercial parcels, and the greenway path sits back behind steep riprap without confirmed casting footing."
     },
     {
       "spotId": "willamette-eco-park-canby-bank",
@@ -319,6 +316,6 @@
   "limitations": [
     "St. Helens Municipal Code Chapter 8.28 (https://ecode360.com/ST4658) returned an anti-bot challenge on December 30, 2026; the challenge was not bypassed.",
     "Washington Department of Fish and Wildlife LocatorsWM records 360, 528, 623, 625, 626, 627, 630, 633, 637, and 638 stay unpublished on the public web directory without public facility pages.",
-    "All 763 baseline spot records from PR #116 (7a46485) stay byte-for-byte unchanged, and all prior sourceUrls prefixes across updated data/coverage-audit.json rows stay preserved verbatim."
+    "All 763 baseline spot records from pull request #116 (bef0ea7) stay byte-for-byte unchanged, and all prior sourceUrls prefixes across updated data/coverage-audit.json rows stay preserved verbatim."
   ]
 }
