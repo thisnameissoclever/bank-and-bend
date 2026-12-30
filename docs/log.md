@@ -492,3 +492,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 - Added [[0028-timed-and-recurring-spot-deactivations]](adr/0028-timed-and-recurring-spot-deactivations.md) documenting `availability.reactivateAt` and `activeReason`, `RecurringClosure` schedules (`availability.closureSchedules` and `Spot.recurringClosures`), the rule prohibiting daily-hour deactivations such as dusk closures, mandatory `internalNote` reviewer notes, and mandatory rechecking during refreshes and audits.
 - Updated `AGENTS.md`, `index.md`, [[METHODOLOGY]](METHODOLOGY.md), [[DATA-MODEL]](DATA-MODEL.md), [[ACCESS]](ACCESS.md), [[UPDATE-PROTOCOL]](UPDATE-PROTOCOL.md), and the source skills in `.agents/skills/` to match the new schema, evaluation order, and reviewer workflow.
+
+## 2026-12-30: attach pull request screenshots with gh --attach
+
+- Updated `AGENTS.md` and [[lessons-learned]](lessons-learned.md) to require native `gh --attach` uploads to GitHub `user-attachments`, forbid committing screenshots into the repository or pushing orphan screenshot branches, and require checking CLI `--help` output before claiming a tool lacks a feature.
