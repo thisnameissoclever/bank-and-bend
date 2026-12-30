@@ -14,5 +14,6 @@
       "schedule": "15 14 * * *"
     }
   ],
+  "installCommand": "pnpm --filter bank-and-bend... install --frozen-lockfile",
   "ignoreCommand": "node scripts/ignore-website-build.mjs"
 }

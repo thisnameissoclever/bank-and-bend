@@ -60,6 +60,7 @@ Read these before designing or changing the apps, comments, accounts, notificati
 - [[0027-deep-snow-and-access]](adr/0027-deep-snow-and-access.md) explains when estimated snow depth can justify marking a spot unavailable.
 - [[0028-timed-and-recurring-spot-deactivations]](adr/0028-timed-and-recurring-spot-deactivations.md) defines timed reactivations, recurring seasonal closures, the rule against daily-hour deactivations, and internal reviewer notes.
 - [[0029-manual-website-previews]](adr/0029-manual-website-previews.md) explains why website previews run on request.
+- [[0030-independent-catalog-publication]](adr/0030-independent-catalog-publication.md) explains how research reaches the site and mobile apps.
 
 ## History
 

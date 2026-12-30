@@ -1,13 +1,13 @@
 import {env} from '../../../lib/runtime';
 import {getAccountIdentity,getUserId} from '../../../lib/auth/server';
 import {accessIsSupported} from '../../../lib/model';
-import {spots} from '../../../lib/corpus';
+import {getResearch} from '../../../lib/corpus';
 import {interactiveAvailabilityWriteSchema,canEditAvailability,AvailabilityPermissionError} from '../../../lib/availability';
 import {createAvailabilityStore} from '../../../lib/availability-store';
 import {publicVisitorAvailability} from '../../../lib/public-research';
 import {notificationRoutes} from '../notifications/deps';
 const response=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
-const baseInternalNotes=Object.fromEntries(spots.flatMap(spot=>{
+const internalNotes=(spots:Awaited<ReturnType<typeof getResearch>>['spots'])=>Object.fromEntries(spots.flatMap(spot=>{
  const internalNote=spot.availability?.internalNote;
  const scheduleNotes=spot.availability?.closureSchedules?.some(period=>period.internalNote)
   ?spot.availability.closureSchedules.map(period=>period.internalNote)
@@ -19,6 +19,7 @@ export async function GET(req:Request){
   const data=await createAvailabilityStore(env.DB,env.AVAILABILITY_EDITOR_ID).get();
   const canEdit=canEditAvailability(await getUserId(req),env.AVAILABILITY_EDITOR_ID);
   const records=canEdit?data.records:Object.fromEntries(Object.entries(data.records).map(([id,record])=>[id,publicVisitorAvailability(record)]));
+  const baseInternalNotes=canEdit?internalNotes((await getResearch()).spots):undefined;
   return response({...data,records,canEdit,...(canEdit?{baseInternalNotes}:{})});
  }catch{return response({error:'Location availability could not be loaded.'},503);}
 }
@@ -35,6 +36,7 @@ export async function POST(req:Request){
   const raw=await req.text();
   if(raw.length>48000)return response({error:'Request too large.'},413);
   const command=interactiveAvailabilityWriteSchema.parse(JSON.parse(raw));
+  const {spots}=await getResearch();
   const spot=spots.find(spot=>spot.id===command.spotId);
   if(!spot)return response({error:'Unknown fishing location.'},400);
   if((command.availability.active||Boolean(command.availability.reactivateAt))&&!accessIsSupported(spot))return response({error:'The parking-to-bank access review must be corrected before this location can become active or scheduled to reopen.'},400);

@@ -30,7 +30,7 @@ export type CommentRouteDeps = {
   getAccountIdentity: (req: Request) => Promise<AccountIdentity | null>;
   getPhotoStorage: () => CommentPhotoStorage | null;
   getScreener: () => CommentScreener;
-  spotIds: ReadonlySet<string>;
+  spotIds: ReadonlySet<string> | (() => Promise<ReadonlySet<string>>);
   guestSecret?: string;
   adminUserId?: string;
 };
@@ -194,11 +194,12 @@ function guestHeaders(auth: {setCookie?: string; guestToken?: string}): Record<s
 }
 
 export function createCommentRoutes(deps: CommentRouteDeps) {
+  const getSpotIds = () => typeof deps.spotIds === 'function' ? deps.spotIds() : Promise.resolve(deps.spotIds);
   return {
     async listComments(req: Request): Promise<Response> {
       try {
         const spotId = new URL(req.url).searchParams.get('spotId')?.trim() ?? '';
-        if (!deps.spotIds.has(spotId)) {
+        if (!(await getSpotIds()).has(spotId)) {
           return jsonResponse({error: 'Unknown fishing location.'}, 400);
         }
         const auth = await authenticateForRead(deps, req);
@@ -237,7 +238,7 @@ export function createCommentRoutes(deps: CommentRouteDeps) {
           unavailableStorage,
           deps.getScreener(),
           auth.viewer,
-          deps.spotIds,
+          await getSpotIds(),
           parsed.value,
         );
         const headers = guestHeaders(auth);

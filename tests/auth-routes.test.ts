@@ -22,7 +22,7 @@ const mocks:Record<string,unknown>={
  'next/headers':{cookies:async()=>({getAll:()=>[],set:()=>{}})},
  'lib/database':{getDatabase:()=>({prepare:()=>({bind:(id:string)=>({first:async()=>id==='native-owner'?{legacy_user_id:'owner'}:null})}),withAccountWrite:async(identity:unknown,work:(db:unknown)=>Promise<unknown>)=>{accountWrites.push(identity);return work(transactionDb);}})},
  'lib/runtime':{env:{DB:{},AVAILABILITY_EDITOR_ID:'owner'}},
- 'lib/corpus':{spots:[{id:'spot'}]},
+ 'lib/corpus':{getResearch:async()=>({spots:[{id:'spot'}]})},
  'lib/model':{accessIsSupported:()=>true},
  'lib/store':{getPersonal:async(user:string)=>({user,records:{}}),patchPreferences:async(user:string,_patch:unknown,_db:unknown,version:unknown)=>{writes.push(user);preferenceVersions.push(version);return version==='stale'?{conflict:true}:{user};},saveRecord:async()=>({}),preferencePatch:{parse:(value:unknown)=>value},recordSchema:{parse:(value:unknown)=>value}},
  'lib/favorite-store':{saveFavorite:async(...args:unknown[])=>{favoriteWrites.push(args);if(args[5]===999){const error=new Error('conflict');error.name='FavoriteRevisionConflict';throw error;}return {record:{favorite:false,revision:5}};}},

@@ -28,13 +28,12 @@ export type AdminSpotSummary = {
   sources?: Array<{id: string; url: string}>;
 };
 
+type AdminCatalog = {spotNames: ReadonlyMap<string, string>; spots: readonly AdminSpotSummary[]};
 export type AdminRouteDeps = {
   getDatabase: () => AccountDatabase;
   getAccountIdentity: (req: Request) => Promise<AccountIdentity | null>;
   adminUserId: string | undefined;
-  spotNames: ReadonlyMap<string, string>;
-  spots: readonly AdminSpotSummary[];
-};
+} & (AdminCatalog | {getAdminCatalog: () => Promise<AdminCatalog>});
 
 function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
   return Response.json(body, {
@@ -119,14 +118,16 @@ async function requireAdmin(
 }
 
 export function createAdminRoutes(deps: AdminRouteDeps) {
+  const getCatalog = async (): Promise<AdminCatalog> => 'getAdminCatalog' in deps ? deps.getAdminCatalog() : deps;
   return {
     async getOverview(req: Request): Promise<Response> {
       try {
         const auth = await requireAdmin(deps, req, false);
         if (!auth.ok) return auth.response;
+        const catalog = await getCatalog();
         const db = deps.getDatabase();
         const [queue, accounts, scoring] = await Promise.all([
-          listModerationQueue(db, deps.spotNames),
+          listModerationQueue(db, catalog.spotNames),
           listAdminAccounts(db),
           createScoringStore(db, deps.adminUserId).get(),
         ]);
@@ -137,7 +138,7 @@ export function createAdminRoutes(deps: AdminRouteDeps) {
             queue,
             accounts,
             scoring,
-            spots: deps.spots,
+            spots: catalog.spots,
           },
           200,
           {'X-Confirmed-Account': auth.identity.authId},
@@ -159,6 +160,7 @@ export function createAdminRoutes(deps: AdminRouteDeps) {
         if (!/^[A-Za-z0-9_-]+$/.test(commentId) || !VALID_ACTIONS.has(action)) {
           return jsonResponse({error: 'Invalid moderation action.'}, 400);
         }
+        const catalog = await getCatalog();
         const db = deps.getDatabase();
         const result = await applyModerationAction(db, auth.identity, {
           commentId,
@@ -167,7 +169,7 @@ export function createAdminRoutes(deps: AdminRouteDeps) {
         });
         if (!result.ok) return failureResponse(result);
         const [queue, accounts] = await Promise.all([
-          listModerationQueue(db, deps.spotNames),
+          listModerationQueue(db, catalog.spotNames),
           listAdminAccounts(db),
         ]);
         return jsonResponse({ok: true, queue, accounts, ...(result.updatedAccount ? {updatedAccount: result.updatedAccount} : {})});
