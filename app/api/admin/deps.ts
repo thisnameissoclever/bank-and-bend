@@ -15,14 +15,22 @@ const spotSummaries: AdminSpotSummary[] = spots
       region: spot.region,
       state: spot.state,
       accessSupported: accessIsSupported(spot),
+      ...(spot.accessAudit?.summary ? {accessSummary: spot.accessAudit.summary} : {}),
       baseAvailability: {
         active: base.active,
         reason: base.reason,
+        ...(base.activeReason ? {activeReason: base.activeReason} : {}),
         checkedAt: base.checkedAt,
         ...(base.nextReviewAt ? {nextReviewAt: base.nextReviewAt} : {}),
         ...(base.inactiveFrom ? {inactiveFrom: base.inactiveFrom} : {}),
+        ...(base.reactivateAt ? {reactivateAt: base.reactivateAt} : {}),
+        ...(base.closureSchedules?.length ? {closureSchedules: base.closureSchedules} : {}),
+        ...(base.internalNote ? {internalNote: base.internalNote} : {}),
         sourceUrls: base.sourceUrls,
       },
+      ...(spot.scheduledClosures?.length ? {scheduledClosures: spot.scheduledClosures} : {}),
+      ...(spot.recurringClosures?.length ? {recurringClosures: spot.recurringClosures} : {}),
+      sources: spot.sources.map(source => ({id: source.id, url: source.url})),
     };
   })
   .sort((a, b) => a.name.localeCompare(b.name));

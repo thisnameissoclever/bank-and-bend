@@ -73,6 +73,7 @@ type ProjectedNearbySpot = Pick<
   | 'scores'
   | 'availability'
   | 'scheduledClosures'
+  | 'recurringClosures'
   | 'seasonality'
   | 'seasonalOverride'
   | 'seasonalCheckedAt'
@@ -224,8 +225,31 @@ export function projectSpotsForNearbyBaseline(spots: readonly Spot[]): Projected
       driveMinutes: spot.driveMinutes,
       species: spot.species,
       scores: spot.scores,
-      availability: spot.availability,
-      scheduledClosures: spot.scheduledClosures,
+      availability: spot.availability
+        ? (({internalNote: _in, activeReason: _ar, ...rest}) => {
+            void _in;
+            void _ar;
+            return {
+              ...rest,
+              ...(rest.closureSchedules
+                ? {
+                    closureSchedules: rest.closureSchedules.map(({internalNote: _cin, ...period}) => {
+                      void _cin;
+                      return period;
+                    }),
+                  }
+                : {}),
+            };
+          })(spot.availability)
+        : undefined,
+      scheduledClosures: spot.scheduledClosures?.map(({internalNote: _in, ...period}) => {
+        void _in;
+        return period;
+      }),
+      recurringClosures: spot.recurringClosures?.map(({internalNote: _in, ...period}) => {
+        void _in;
+        return period;
+      }),
       seasonality: spot.seasonality,
       seasonalOverride: spot.seasonalOverride,
       seasonalCheckedAt: spot.seasonalCheckedAt,

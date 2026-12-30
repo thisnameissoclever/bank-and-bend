@@ -27,7 +27,7 @@ const mocks:Record<string,unknown>={
  'lib/store':{getPersonal:async(user:string)=>({user,records:{}}),patchPreferences:async(user:string,_patch:unknown,_db:unknown,version:unknown)=>{writes.push(user);preferenceVersions.push(version);return version==='stale'?{conflict:true}:{user};},saveRecord:async()=>({}),preferencePatch:{parse:(value:unknown)=>value},recordSchema:{parse:(value:unknown)=>value}},
  'lib/favorite-store':{saveFavorite:async(...args:unknown[])=>{favoriteWrites.push(args);if(args[5]===999){const error=new Error('conflict');error.name='FavoriteRevisionConflict';throw error;}return {record:{favorite:false,revision:5}};}},
  'lib/personal-scoring':{savePersonalScoring:async(...args:unknown[])=>{scoringWrites.push(args);return (args[2] as {expectedPreferenceVersion:unknown}).expectedPreferenceVersion==='stale'?{conflict:true}:{ok:true};}},
- 'lib/availability':{canEditAvailability:owner,availabilityWriteSchema:{parse:(value:unknown)=>value},AvailabilityPermissionError:class extends Error{}},
+ 'lib/availability':{canEditAvailability:owner,availabilityWriteSchema:{parse:(value:unknown)=>value},interactiveAvailabilityWriteSchema:{parse:(value:unknown)=>value},AvailabilityPermissionError:class extends Error{}},
  'lib/availability-store':{createAvailabilityStore:()=>({get:async()=>({records:{}}),save:async(user:string)=>{writes.push(user);return {saved:true};}})},
  'lib/scoring-settings':{canEditScoring:owner,ScoringPermissionError:class extends Error{},createScoringStore:()=>({get:async()=>({weights:{}}),save:async(user:string)=>{writes.push(user);return {settings:{saved:true}};}})},
 };

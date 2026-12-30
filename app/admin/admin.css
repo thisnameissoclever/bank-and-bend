@@ -2,6 +2,7 @@
   min-height: 100dvh;
   background: #0c1b16;
   color: #eef5f0;
+  color-scheme: dark;
   font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -458,6 +459,286 @@
   color: #142c20;
   font-weight: 700;
   border: 0;
+  cursor: pointer;
+}
+
+.admin-card .availability-panel .primary-button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.admin-card .availability-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-spot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-card .availability-edit-btn,
+.admin-card .availability-secondary-btn,
+.admin-card .availability-danger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-card .availability-edit-btn,
+.admin-card .availability-secondary-btn {
+  border: 1px solid #3c5d4e;
+  background: #0d1713;
+  color: #e7efb7;
+}
+
+.admin-card .availability-danger-btn {
+  border: 1px solid #8c4842;
+  background: #3b201e;
+  color: #f6b6ae;
+  font-size: 12px;
+}
+
+.admin-card .availability-reason {
+  margin: 0;
+  font-size: 13px;
+  color: #eef5f0;
+}
+
+.admin-card .availability-reopens {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #eef5f0;
+}
+
+.admin-card .availability-panel > .availability-internal-card {
+  margin-top: 12px;
+}
+
+.admin-card .availability-internal-card {
+  background: #12201a;
+  border: 1px solid #3c5d4e;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-card .availability-internal-card h3 {
+  margin: 0;
+  font-size: 13px;
+  color: #e7efb7;
+}
+
+.admin-card .availability-internal-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #d6e4dc;
+}
+
+.admin-card .availability-recurring-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #2b473a;
+}
+
+.admin-card .availability-recurring-item:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.admin-card .availability-mode-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-card .availability-mode-group legend {
+  padding: 0;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d6e4dc;
+}
+
+.admin-card .availability-radio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.admin-card .availability-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #436656;
+  border-radius: 8px;
+  background: #0d1713;
+  color: #eef5f0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-card .availability-radio-option.selected {
+  border-color: #e7efb7;
+  background: #1a3126;
+}
+
+.admin-card .availability-radio-option.is-disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.admin-card .availability-radio-option input {
+  margin: 0;
+  accent-color: #e7efb7;
+  flex-shrink: 0;
+}
+
+.admin-card .availability-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #2b473a;
+}
+
+.admin-card .availability-subsection h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #eef5f0;
+}
+
+.admin-card .availability-schedules-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-card .availability-schedule-card {
+  background: #12201a;
+  border: 1px solid #3c5d4e;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-card .availability-schedule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-card .availability-boundary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #2b473a;
+  border-radius: 8px;
+  background: #0f1c17;
+}
+
+.admin-card .boundary-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e7efb7;
+}
+
+.admin-card .anchor-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-card .anchor-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #d6e4dc;
+}
+
+.admin-card .anchor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.admin-card .availability-weekday-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-card .availability-weekday-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 9px;
+  border: 1px solid #436656;
+  border-radius: 6px;
+  background: #0d1713;
+  color: #d6e4dc;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-card .availability-weekday-chip input {
+  margin: 0;
+  accent-color: #e7efb7;
+}
+
+.admin-card .availability-preview {
+  margin: 0;
+  color: #d6e4dc;
+}
+
+.admin-card .availability-form-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.admin-card .availability-validation-error {
+  margin: 0;
+  font-size: 13px;
+  color: #f6b6ae;
+}
+
+.admin-card .availability-save-msg {
+  margin: 0;
+  font-size: 13px;
+  color: #a9d49a;
 }
 
 .admin-card .availability-panel .text-link {
@@ -474,10 +755,10 @@
 .admin-card .availability-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid #48665544;
+  border-top: 1px solid #2b473a;
 }
 
 .admin-card .field-label {
@@ -485,28 +766,69 @@
   flex-direction: column;
   gap: 5px;
   font-size: 13px;
+  font-weight: 600;
   color: #d6e4dc;
 }
 
 .admin-card .field-label input,
-.admin-card .field-label textarea {
-  border: 1px solid #2e4a3d;
+.admin-card .field-label select,
+.admin-card .field-label textarea,
+.admin-card .anchor-editor > select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #436656;
   border-radius: 8px;
   background: #0d1713;
   color: #eef5f0;
   padding: 8px 10px;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.admin-card .field-label input[type="date"],
+.admin-card .field-label input[type="time"],
+.admin-card .field-label input[type="number"],
+.admin-card .field-label input[type="text"],
+.admin-card .field-label select,
+.admin-card .anchor-editor > select {
+  min-height: 44px;
 }
 
 .admin-card .availability-form textarea {
-  min-height: 112px;
+  min-height: 4.5em;
+  resize: vertical;
+  overflow: hidden;
+}
+
+.admin-card .availability-form textarea.tall-note {
+  min-height: 6.5em;
+}
+
+.admin-card .availability-form .field-help {
+  margin: 0;
+  font-size: 12px;
+  color: #c5d4cb;
 }
 
 .admin-card .availability-dates {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
+}
+
+.admin-card .availability-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+@media (max-width: 960px) {
+  .admin-card .availability-radio-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .admin-acct-list {
@@ -592,12 +914,44 @@
 
   .admin-main {
     grid-template-columns: 1fr;
-    padding: 14px 14px 32px;
+    padding: 14px 10px 32px;
+  }
+
+  .admin-card {
+    padding: 14px;
+  }
+
+  .admin-card .availability-panel {
+    padding: 12px;
+  }
+
+  .admin-card .availability-schedule-card {
+    padding: 10px;
+  }
+
+  .admin-card .availability-boundary {
+    padding: 8px;
   }
 
   .admin-weights-grid,
-  .admin-card .availability-dates {
+  .admin-card .availability-dates,
+  .admin-card .anchor-grid {
     grid-template-columns: 1fr;
+  }
+
+  .admin-card .availability-schedules-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-card .availability-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-card .availability-form-actions .primary-button,
+  .admin-card .availability-form-actions .availability-secondary-btn {
+    width: 100%;
   }
 
   .admin-btn,
@@ -605,18 +959,23 @@
   .admin-search-input,
   .admin-card .availability-panel .primary-button,
   .admin-card .availability-panel .text-link,
-  .admin-card .availability-sources a {
+  .admin-card .availability-edit-btn,
+  .admin-card .availability-secondary-btn,
+  .admin-card .availability-danger-btn,
+  .admin-card .availability-weekday-chip {
     min-height: 44px;
   }
 
   .admin-card .availability-sources {
-    gap: 0 16px;
-    margin-top: 4px;
+    gap: 2px 12px;
+    margin-top: 6px;
   }
 
   .admin-card .availability-sources a {
     display: inline-flex;
     align-items: center;
+    min-height: 0;
+    padding: 2px 0;
   }
 
   .admin-search-input {

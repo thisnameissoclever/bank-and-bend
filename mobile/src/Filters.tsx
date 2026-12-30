@@ -43,6 +43,7 @@ type Props = {
   countFor?: (filters: FilterValues) => number;
   onApply: (filters: FilterValues) => void;
   onClose: () => void;
+  nowMs?: number;
 };
 
 export function Filters({
@@ -57,6 +58,7 @@ export function Filters({
   onApply,
   onClose,
   countFor,
+  nowMs,
 }: Props) {
   const {filterColumns: wide} = useResponsiveLayout();
   const [draft, setDraft] = useState<FilterValues>(() => ({
@@ -71,6 +73,7 @@ export function Filters({
     journal ?? favoritesJournal ?? {},
     weights,
     hasLocation && drive ? drive : () => null,
+    nowMs,
   ).length;
   const state = (
     <Choices

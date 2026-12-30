@@ -5,7 +5,7 @@ import * as Notifications from 'expo-notifications';
 import Storage from 'expo-sqlite/kv-store';
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import {pacificDate} from '@bank-and-bend/core/seasonality';
-import type {Filters as FilterValues, Spot} from '@bank-and-bend/core/model';
+import {nextAvailabilityTransitionMs, type Filters as FilterValues, type Spot} from '@bank-and-bend/core/model';
 import {DEFAULT_STOCKING, normalizeStocking, type StockingOptions} from '@bank-and-bend/core/stocking-view';
 import {ExploreList} from './src/ExploreList';
 import {ExploreHeader} from './src/ExploreHeader';
@@ -106,7 +106,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const [error, setError] = useState(false);
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [preferencesWritable, setPreferencesWritable] = useState(false);
-  const [day, setDay] = useState(pacificDate);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const day = useMemo(() => pacificDate(new Date(nowMs)), [nowMs]);
   const cacheRef = useRef<Cache | null>(null);
   const alive = useRef(true);
   const preferenceWrites = useRef<Promise<void>>(Promise.resolve());
@@ -214,7 +215,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     });
     const app = AppState.addEventListener('change', (next) => {
       if (next === 'active') {
-        setDay(pacificDate());
+        setNowMs(Date.now());
         const cache = cacheRef.current;
         if (cache) {
           setSnapshot(cache.snapshot);
@@ -226,7 +227,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         }
       }
     });
-    const timer = setInterval(() => setDay(pacificDate()), 60000);
+    const timer = setInterval(() => setNowMs(Date.now()), 60000);
     return () => {
       alive.current = false;
       tracker.dispose();
@@ -246,6 +247,13 @@ function Explore({account}: {account: MobileAccountRuntime}) {
       });
   }, [state.filters, state.sort, stocking, preferencesLoaded, preferencesWritable]);
   const allSpots = useMemo(() => snapshot?.effectiveSpots ?? [], [snapshot]);
+  useEffect(() => {
+    const nextMs = nextAvailabilityTransitionMs(allSpots, nowMs);
+    if (nextMs === null) return;
+    const delay = Math.min(Math.max(nextMs - Date.now(), 0) + 50, 86400000);
+    const transitionTimer = setTimeout(() => setNowMs(Date.now()), delay);
+    return () => clearTimeout(transitionTimer);
+  }, [allSpots, nowMs]);
   const effectiveWeights = useMemo(
     () => (snapshot ? account.getEffectiveWeights(snapshot.list.weights, snapshot.list.weightsRevision) : null),
     [account, snapshot, favorites.userId, weightsVersion],
@@ -261,16 +269,17 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             effectiveWeights,
             favorites.journal,
             travel.comparison,
+            nowMs,
           )
         : [],
-    [snapshot, effectiveWeights, tab, allSpots, state.filters, state.sort, day, travel.comparison, favorites.journal],
+    [snapshot, effectiveWeights, tab, allSpots, state.filters, state.sort, day, nowMs, travel.comparison, favorites.journal],
   );
   const stocked = useMemo(
     () =>
       snapshot && effectiveWeights && tab === 'stocking'
-        ? stockingResults(allSpots, state.filters, stocking, day, effectiveWeights, travel.comparison, favorites.journal)
+        ? stockingResults(allSpots, state.filters, stocking, day, effectiveWeights, travel.comparison, favorites.journal, nowMs)
         : [],
-    [snapshot, effectiveWeights, tab, allSpots, state.filters, stocking, day, travel.comparison, favorites.journal],
+    [snapshot, effectiveWeights, tab, allSpots, state.filters, stocking, day, nowMs, travel.comparison, favorites.journal],
   );
   const results = tab === 'stocking' ? stocked : explore;
   const species = useMemo(() => sheet === 'stocking' ? stockedSpecies(allSpots) : [], [sheet, allSpots]);
@@ -313,7 +322,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const sortValue = tab === 'stocking' ? stocking.sort : state.sort;
   const sortIndex = choices.findIndex((item) => item.value === sortValue);
   const view = tab === 'stocking' ? stockingView : state.view;
-  const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, effectiveWeights ?? snapshot!.list.weights, travel.comparison, favorites.journal).length;
+  const countFor = (filters: FilterValues, options: StockingOptions) => stockingResults(allSpots, filters, options, day, effectiveWeights ?? snapshot!.list.weights, travel.comparison, favorites.journal, nowMs).length;
   if (!snapshot || !effectiveWeights || !preferencesLoaded)
     return (
       <View style={{flex: 1, backgroundColor: '#0c1b16', justifyContent: 'center', alignItems: 'center'}}>
@@ -376,7 +385,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
         </View>
         <View accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'} style={{flex: 1, display: view === 'list' ? 'flex' : 'none'}}>
           {tab === 'stocking' ? <StockingList
-            spots={results} weights={effectiveWeights} day={day} options={stocking}
+            spots={results} weights={effectiveWeights} day={day} nowMs={nowMs} options={stocking}
             onSpot={onSpot} onHistory={(spot) => onSpot(spot, true)}
             travelLabel={travel.origin ? travel.description : undefined}
           /> : <ExploreList
@@ -395,6 +404,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           backLabel={tab === 'stocking' ? 'Stocking' : 'Explore'}
           allSpots={allSpots}
           day={day}
+          nowMs={nowMs}
           weights={effectiveWeights}
           offline={offline}
           onClose={() => setSelectedId(null)}
@@ -443,6 +453,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             else { setState((current) => ({...current, filters})); setSheet(null); }
           }}
           onClose={() => setSheet(tab === 'stocking' ? 'stocking' : null)}
+          nowMs={nowMs}
         />
       )}
     </View>

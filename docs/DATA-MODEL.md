@@ -2,7 +2,7 @@
 title: Spot records and research files
 type: reference
 created: 2026-12-19
-updated: 2026-12-27
+updated: 2026-12-29
 sources:
   - code: lib/model.ts
   - code: lib/availability.ts
@@ -80,7 +80,7 @@ Every published record has these fields.
 | `checkedAt` | A date. Set it when you add the record. |
 | `accessAudit`, `availability`, `privacyReview`, `waterQuality`, `seasonality` | Required objects, described below. |
 
-Optional fields: `scheduledClosures`, `seasonalOverride`, `stocking` (required for stillwaters), `paidFishing`, `fishingBackground`, `overallReason`, `waterSpeedNote`, `waterSpeedBasis` (`observed`, `inferred`, or `unknown`), and `waterSpeedCheckedAt`.
+Optional fields: `scheduledClosures`, `recurringClosures`, `seasonalOverride`, `stocking` (required for stillwaters), `paidFishing`, `fishingBackground`, `overallReason`, `waterSpeedNote`, `waterSpeedBasis` (`observed`, `inferred`, or `unknown`), and `waterSpeedCheckedAt`.
 
 `paidFishing` has `kind` (`catch`, `day-access`, `membership`, or `stay`), a `summary` of more than 20 characters, `checkedAt`, `sourceIds`, and an optional `licenseRequired` (tested).
 
@@ -190,20 +190,33 @@ Confidence is recorded in four places: `scores.evidence` for the record as a who
 {
   "active": false,
   "reason": "Tacoma Power lists the day-use area closed for the season. Wait for the spring reopening notice.",
+  "activeReason": "Tacoma Power opens the day-use lot and bank approach.",
   "checkedAt": "2026-12-16",
   "nextReviewAt": "2027-04-15",
   "inactiveFrom": "2026-11-01",
+  "reactivateAt": "2027-04-16T08:00:00-07:00",
+  "closureSchedules": [
+    {
+      "startMonthDay": "11-01",
+      "throughMonthDay": "03-31",
+      "reason": "The day-use park is closed for the season November 1 through March 31.",
+      "checkedAt": "2026-12-16",
+      "internalNote": "Closed annually per utility recreation schedule. Recheck the park status page before November and before April reopening.",
+      "sourceUrls": ["https://example.com/park-status"]
+    }
+  ],
+  "internalNote": "Closed for scheduled dock maintenance through April 16 at 8:00 a.m. PT. Recheck the park status page for delays or early reopening.",
   "sourceUrls": ["https://example.com/park-status"]
 }
 ```
 
-`active`, `reason`, `checkedAt`, and `sourceUrls` are required. `sourceUrls` holds URLs, where other fields hold source IDs. `nextReviewAt` and `inactiveFrom` are optional. `inactiveFrom` makes the spot inactive from that Pacific date onward, whatever `active` says.
+`active`, `reason`, `checkedAt`, and `sourceUrls` are required. `sourceUrls` holds URLs, where other fields hold source IDs. `activeReason`, `nextReviewAt`, `inactiveFrom`, `reactivateAt`, `closureSchedules`, and `internalNote` are optional at the schema level so older records and unapplied proposals stay valid. `inactiveFrom` starts a closure from that Pacific calendar day onward. `reactivateAt` accepts a `YYYY-MM-DD` date (midnight `00:00:00` Pacific) or an ISO-8601 timestamp with an explicit offset, or `null` / blank (treated as unset). Once `now >= reactivateAt`, the spot automatically becomes active again unless `accessAudit` is unsupported or blocked, a fixed or recurring closure includes today, or a later `inactiveFrom` applies; `activeReason` supplies the visitor-facing open reason so expired closure text never appears under an Available heading. `internalNote` explains why the spot is deactivated, the governing source or rule citation, and where a future reviewer should check. Public visitor endpoints (`app/page.tsx`, `GET /api/corpus`, unauthenticated `GET /api/availability`, mobile catalogs, and notification baselines) strip `internalNote`, while authenticated admin/editor surfaces retain it (`publicResearch` also scrubs configured private names and origins from server copies).
 
-A shared availability write, through the owner's editor or a proposal file, also requires a reason of 3 to 1,600 characters, any `nextReviewAt` to be on or after `checkedAt`, at most 20 public `http` or `https` URLs, and no keys beyond these six. It is rejected when `active` is `true` and the published access audit is unsupported.
+A shared availability write through the schema validates a reason of 3 to 1,600 characters, any `activeReason` of 3 to 1,600 characters, any `internalNote` of 3 to 2,000 characters, any `nextReviewAt` on or after `checkedAt` (compared in Pacific calendar days, or by instant when both are timestamps on the same Pacific day), rejects `active: true` combined with `reactivateAt`, rejects `reactivateAt` at or before `inactiveFrom`, allows at most 20 public `http` or `https` URLs and at most 24 `closureSchedules` entries, and rejects unknown keys. Interactive writes (`POST /api/availability`, `/mcp` `update_fishing_availability`, and the `/admin` editor) additionally require an `internalNote` (at least 10 characters) on every deactivation (`!active`, `reactivateAt`, or `inactiveFrom`) and every recurring closure, and require `reactivateAt` to be after `checkedAt`. Any write is rejected when `active` is `true` OR `reactivateAt` is set while the published access audit is unsupported.
 
 A proposal file is named `data/availability-proposals-YYYY-MM-DD.json`. When that date already has an applied file, use the next free date: the apply script accepts only this name, and the review backlog check treats the file whose name sorts later as the newer proposal. The apply script reads `records[]`, and from each record only `spotId`, `expectedRevision`, and `availability`. Spot IDs must exist in `data/spots.json` and appear once. `expectedRevision` is the spot's current revision from `/api/availability`, or `0` when it has no saved record. Other keys, such as `checkedAt` and `baseGlobalRevision` at the top, are notes for readers. So is `applied`: the [review backlog check](UPDATE-PROTOCOL.md#review-backlog-check) compares each record with the live site. [Apply a shared availability proposal](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal) covers the write.
 
-`scheduledClosures` is an optional array of closures with confirmed dates:
+`scheduledClosures` is an optional array of fixed single-year closures with confirmed dates:
 
 ```json
 {
@@ -211,11 +224,23 @@ A proposal file is named `data/availability-proposals-YYYY-MM-DD.json`. When tha
   "through": "2027-01-01",
   "checkedAt": "2026-12-16",
   "reason": "Tacoma Power closes the day-use lot and bank approach from December 20 through January 1.",
+  "internalNote": "Fixed holiday closure posted on the park calendar. Check the utility notice page each autumn for next year's dates.",
   "sourceIds": ["tpu-mayfield-lake-park-bank-20261216"]
 }
 ```
 
-`from` and `through` are the first and last closed Pacific days, with `from` on or before `through`. Each entry needs a reason and at least one source ID that resolves to a source with a URL (tested).
+`from` and `through` are the first and last closed Pacific days, with `from` on or before `through` (kept strictly `YYYY-MM-DD` for v1 mobile catalog compatibility). Each entry needs a reason, an optional `internalNote`, and at least one source ID that resolves to a source with a URL (tested).
+
+`recurringClosures` on a spot (and `closureSchedules` on `availability`) hold optional `RecurringClosure` entries for confirmed annual seasonal closures or predictable full-day closures within a season:
+
+- `startMonthDay` or `startAnchor`, and `throughMonthDay` or `throughAnchor` (exactly one of each): inclusive Pacific `MM-DD` dates (`02-29` is allowed and clamped to `03-01` for start and `02-28` for end in non-leap years) or floating weekday `CalendarAnchor` objects (`{ month: 1..12, weekday: 0..6, occurrence: 1 | 2 | 3 | 4 | 'last', offsetDays?: -7..7 }`). Cross-year winter wrap-around ranges work automatically across adjacent nominal cycle years; optional `wrapsYear` boolean is required when a same-month closure uses a floating weekday anchor with distinct start and end boundaries.
+- `daysOfWeek`: optional non-empty array of integers `0` (Sunday) through `6` (Saturday) for full-day weekday closures inside the seasonal window (such as Wednesday-only closures from April through June).
+- `reason`: visitor-facing explanation (3 to 1,600 characters).
+- `checkedAt`: review date or offset timestamp.
+- `internalNote`: reviewer note explaining why it applies, the source or rule citation, and where to recheck annually (never shown to visitors).
+- `sourceIds` and `sourceUrls`: supporting citations (`sourceIds` resolve in `spot.sources`; `sourceUrls` are public HTTP or HTTPS URLs).
+
+Never encode daily time-of-day park hours (such as dusk or overnight closures) in `scheduledClosures`, `closureSchedules`, `recurringClosures`, or `reactivateAt` ([ADR 0028](adr/0028-timed-and-recurring-spot-deactivations.md)). The schema strictly rejects time-of-day keys on recurring closure objects.
 
 ## Stocking
 

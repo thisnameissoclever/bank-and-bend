@@ -9,6 +9,7 @@ import {readdirSync, readFileSync, realpathSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
+import {matchesRecurringClosure, type RecurringClosure} from '../lib/model.ts';
 
 export const reviewKinds = ['availability', 'status', 'stocking', 'waterQuality', 'proposals'] as const;
 export type ReviewKind = typeof reviewKinds[number];
@@ -21,11 +22,16 @@ type DatedRecord = {checkedAt?: string; nextReviewAt?: string; [key: string]: un
 export type LiveSpot = {
   id: string;
   name?: string;
-  availability?: DatedRecord;
+  availability?: DatedRecord & {
+    inactiveFrom?: string;
+    reactivateAt?: string | null;
+    closureSchedules?: RecurringClosure[];
+  };
   currentStatus?: {checkedAt?: string};
   stocking?: DatedRecord;
   waterQuality?: DatedRecord;
   scheduledClosures?: {from: string; through: string}[];
+  recurringClosures?: RecurringClosure[];
 };
 export type SharedRecord = DatedRecord & {revision: number};
 export type ProposalFile = {file: string; data: unknown};
@@ -77,15 +83,46 @@ function day(value: unknown) {
 
 const daysBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
 
-function comparable(record: DatedRecord | undefined) {
-  if (!record) return undefined;
-  return Object.fromEntries(Object.entries(record)
-    .filter(([key, value]) => key !== 'revision' && value !== undefined)
-    .map(([key, value]) => [key, key === 'reason' && typeof value === 'string' ? value.trim() : value]));
+function normalizeSchedule(schedule: RecurringClosure) {
+  const days = schedule.daysOfWeek?.length
+    ? [...new Set(schedule.daysOfWeek)].sort((a, b) => a - b)
+    : undefined;
+  return Object.fromEntries(
+    Object.entries(schedule)
+      .filter(([key, value]) => key !== 'internalNote' && value !== undefined && !(key === 'daysOfWeek' && !days))
+      .map(([key, value]) => {
+        if (key === 'daysOfWeek') return [key, days];
+        if (key === 'reason' && typeof value === 'string') return [key, value.trim()];
+        if ((key === 'sourceIds' || key === 'sourceUrls') && Array.isArray(value)) return [key, value.map(item => typeof item === 'string' ? item.trim() : item)];
+        return [key, value];
+      }),
+  );
 }
 
-function inClosure(spot: LiveSpot, today: string) {
-  return (spot.scheduledClosures ?? []).some(period => period.from <= today && today <= period.through);
+function comparable(record: DatedRecord | undefined) {
+  if (!record) return undefined;
+  const blankable = new Set(['reactivateAt', 'activeReason', 'nextReviewAt', 'inactiveFrom']);
+  return Object.fromEntries(Object.entries(record)
+    .filter(([key, value]) => {
+      if (key === 'revision' || key === 'internalNote' || value === undefined) return false;
+      if (blankable.has(key) && (value === null || (typeof value === 'string' && value.trim() === ''))) return false;
+      return true;
+    })
+    .map(([key, value]) => {
+      if ((key === 'reason' || key === 'activeReason') && typeof value === 'string') return [key, value.trim()];
+      if (key === 'sourceUrls' && Array.isArray(value)) return [key, value.map(item => typeof item === 'string' ? item.trim() : item)];
+      if (key === 'closureSchedules' && Array.isArray(value)) return [key, value.map(item => normalizeSchedule(item as RecurringClosure))];
+      return [key, value];
+    }));
+}
+
+function inClosure(spot: LiveSpot, fileSpot: LiveSpot | undefined, today: string) {
+  return (spot.scheduledClosures ?? []).some(period => period.from <= today && today <= period.through)
+    || (spot.recurringClosures ?? []).some(period => matchesRecurringClosure(period, today))
+    || (spot.availability?.closureSchedules ?? []).some(period => matchesRecurringClosure(period, today))
+    || (fileSpot?.scheduledClosures ?? []).some(period => period.from <= today && today <= period.through)
+    || (fileSpot?.recurringClosures ?? []).some(period => matchesRecurringClosure(period, today))
+    || (fileSpot?.availability?.closureSchedules ?? []).some(period => matchesRecurringClosure(period, today));
 }
 
 // The record that governs a spot's availability. The published corpus shows a
@@ -94,7 +131,7 @@ function inClosure(spot: LiveSpot, today: string) {
 function governingAvailability(spot: LiveSpot | undefined, shared: SharedRecord | undefined, fileSpot: LiveSpot | undefined, today: string) {
   if (shared) return {record: shared as DatedRecord, from: 'shared' as const};
   const file = fileSpot?.availability;
-  if (spot && !spot.availability?.nextReviewAt && inClosure(spot, today) && file) return {record: file, from: 'file' as const};
+  if (spot && !spot.availability?.nextReviewAt && inClosure(spot, fileSpot, today) && file) return {record: file, from: 'file' as const};
   return {record: spot?.availability, from: 'corpus' as const};
 }
 

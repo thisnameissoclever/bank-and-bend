@@ -5,7 +5,7 @@ import type LeafletMap from './LeafletFishingMap';
 import {MAP_STATE_KEY,readMapState,type MapState} from '../lib/map-state';
 import {GOOGLE_AUTH_FAILURE} from '../lib/google-maps-loader';
 import type {KeySymbols} from '../lib/map-overlay';
-import {availabilityFor,overall,supportedPin,type Spot,type ScoreWeights} from '../lib/model';
+import {availabilityFor,overall,supportedPin,type AvailabilityTime,type Spot,type ScoreWeights} from '../lib/model';
 const LeafletFishingMap=lazy(()=>import('./LeafletFishingMap'));
 const GoogleFishingMap=lazy(()=>import('./GoogleFishingMap'));
 export type FishingMapProps=ComponentProps<typeof LeafletMap>;
@@ -25,8 +25,8 @@ export function createFlagMeasure(){
  };
 }
 /** The symbols a view of these spots can show. Parking and fishing pins are the selected spot's. */
-export function keySymbols(spots:Spot[],selected:Spot|null,weights:ScoreWeights):KeySymbols{
- return {pins:!!selected&&!!(supportedPin(selected,'parking')||supportedPin(selected,'fishing')),unavailable:spots.some(s=>!availabilityFor(s).active),noScore:spots.some(s=>overall(s,weights)===null)};
+export function keySymbols(spots:Spot[],selected:Spot|null,weights:ScoreWeights,at?:AvailabilityTime):KeySymbols{
+ return {pins:!!selected&&!!(supportedPin(selected,'parking')||supportedPin(selected,'fishing')),unavailable:spots.some(s=>!availabilityFor(s,at).active),noScore:spots.some(s=>overall(s,weights)===null)};
 }
 export default function FishingMap(props:FishingMapProps){
  const initialView=useRef<MapState>({});
