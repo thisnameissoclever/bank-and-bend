@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-12-29",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, December 29, 2026 Washington interior coverage revisit from 725 to 735 locations, and December 29, 2026 Portland Metro, Columbia Gorge, Clark County, and west-side deferred backlog revisit from 735 to 740 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, December 29, 2026 Washington interior coverage revisit from 725 to 735 locations, December 29, 2026 Portland Metro, Columbia Gorge, Clark County, and west-side deferred backlog revisit from 735 to 740 locations, December 29, 2026 remaining deferred Oregon audit backlog reconciliation from 740 to 742 locations, and December 29, 2026 unresolved audit revisit and coastal municipal and port shore-access gap pass from 742 to 747 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -24429,7 +24429,7 @@
       "status": "unresolved",
       "matchedSpotId": null,
       "checkedAt": "2026-12-29",
-      "reason": "Refreshed December 29, 2026: public Tillamook County Three Rivers Boat Launch at the end of Hanson Road (OSMB OBJECTID 1306, Oregon Parklands OBJECTID 9825) is now separately mapped as inactive unresolved nestucca-three-rivers-boat-launch-bank on row 1810. Upstream private dairy-pasture drift-boat access historically known as Jackson's Drift above the Three Rivers confluence remains off the map as unresolved pending confirmed landowner permission and a designated public parking area.",
+      "reason": "Refreshed December 29, 2026 at 144.1 minutes (101.2 miles) non-live OSRM road time from Vancouver city center: public Tillamook County Three Rivers Boat Launch at the end of Hanson Road (OSMB OBJECTID 1306, Oregon Parklands OBJECTID 9825) is now separately mapped as inactive unresolved nestucca-three-rivers-boat-launch-bank on row 1810. Upstream private dairy-pasture drift-boat access historically known as Jackson's Drift above the Three Rivers confluence remains off the map as unresolved pending confirmed landowner permission and a designated public parking area.",
       "sourceUrls": [
         "https://www.nestuccavalleysportinggoods2.com/hebo-deli-and-sporting-goods-blog.html",
         "https://keystonedsteel.com/app/guides/nestucca-river-deep-dive/",
@@ -24704,7 +24704,8 @@
     "docs/research/2026-12-29-lane-mckenzie-eugene-revisit-coverage-expansion.md",
     "docs/research/2026-12-29-wa-interior-revisit-coverage-expansion.md",
     "docs/research/2026-12-29-metro-gorge-west-revisit-coverage-expansion.md",
-    "docs/research/2026-12-29-remaining-deferred-reconciliation-coverage-expansion.md"
+    "docs/research/2026-12-29-remaining-deferred-reconciliation-coverage-expansion.md",
+    "docs/research/2026-12-29-unresolved-revisit-coastal-port-gaps-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-29",
   "latestAccessFollowup": {
@@ -24751,6 +24752,22 @@
     "supplementalOregonAreas": 3
   },
   "latestExpansion": {
+    "checkedAt": "2026-12-29",
+    "baselineCommit": "2759f63",
+    "report": "docs/research/2026-12-29-unresolved-revisit-coastal-port-gaps-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-unresolved-revisit-coastal-port-gaps.json",
+    "baselineLocations": 742,
+    "addedLocations": 5,
+    "totalLocations": 747,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 5,
+    "countsByState": {
+      "WA": 265,
+      "OR": 482
+    },
+    "screenedCount": 29
+  },
+  "previousExpansionRemainingDeferredReconciliation20261229": {
     "checkedAt": "2026-12-29",
     "baselineCommit": "247c2f9",
     "report": "docs/research/2026-12-29-remaining-deferred-reconciliation-coverage-expansion.md",
