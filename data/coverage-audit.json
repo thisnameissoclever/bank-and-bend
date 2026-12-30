@@ -1,7 +1,7 @@
 {
   "reviewStartedAt": "2026-10-27",
   "completedAt": "2026-12-29",
-  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, December 29, 2026 Washington interior coverage revisit from 725 to 735 locations, December 29, 2026 Portland Metro, Columbia Gorge, Clark County, and west-side deferred backlog revisit from 735 to 740 locations, December 29, 2026 remaining deferred Oregon audit backlog reconciliation from 740 to 742 locations, and December 29, 2026 unresolved audit revisit and coastal municipal and port shore-access gap pass from 742 to 747 locations.",
+  "scope": "Washington and Oregon bank access: ten-mile outward expansion from 487 to 533 locations (PR #24), December 22, 2026 zero-buffer interior coverage-gaps review from 533 to 584 locations (PR #26), December 26, 2026 Salem 20-mile expansion from 628 to 656 locations, December 28, 2026 Corvallis, Albany, and Linn County expansion from 656 to 666 locations, December 28, 2026 South Pierce, Thurston, and Mason expansion from 666 to 669 locations, December 28, 2026 Southwest Washington Coast, Lower Chehalis, and Satsop expansion from 669 to 673 locations, December 28, 2026 Oregon North Coast (Clatsop and Tillamook counties) expansion from 673 to 683 locations, December 28, 2026 Upper Cowlitz corridor expansion from 683 to 686 locations, December 28, 2026 Eastern Columbia Gorge corridor expansion from 686 to 692 locations, December 29, 2026 Lincoln County and Oregon Central Coast expansion from 692 to 694 locations, December 29, 2026 Santiam Canyon, Detroit Lake, and Foster Reservoir expansion from 694 to 707 locations, December 29, 2026 Washington interior coverage revisit from 725 to 735 locations, December 29, 2026 Portland Metro, Columbia Gorge, Clark County, and west-side deferred backlog revisit from 735 to 740 locations, December 29, 2026 remaining deferred Oregon audit backlog reconciliation from 740 to 742 locations, and December 29, 2026 unresolved audit revisit and coastal municipal and port shore-access gap pass from 742 to 747 locations; December 30, 2026 Southwest Washington and Washington Columbia Gorge unresolved audit revisit and agency, municipal, and port shore-access gap pass from 747 to 756 locations.",
   "method": "Compared fishing and park lists with boat launches, water trails, manager properties and geographic access inventories. Merged aliases, kept distinct access points, checked usable bank routes and recorded specific exclusions. Route screening does not prove public access.",
   "limitations": "The inventory is a systematic coverage review. It cannot establish every informal shoreline or future opening. Deferred candidates retain a concrete unresolved question for later review; old reasoning must be reconsidered.",
   "sourceInventories": [
@@ -43,12 +43,12 @@
       "outside-range": 55
     },
     "note": "Candidate decisions include aliases and repeated regional leads. Total locations counts distinct mapped accesses. Drive times depend on the current visitor location.",
-    "added": 647,
-    "existing": 290,
-    "excluded": 462,
+    "added": 656,
+    "existing": 292,
+    "excluded": 465,
     "deferred": 0,
-    "outside-range": 299,
-    "unresolved": 84,
+    "outside-range": 297,
+    "unresolved": 83,
     "duplicate": 42
   },
   "candidates": [
@@ -778,7 +778,7 @@
       "region": "Clark County / Lewis watershed",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Left off the map as unresolved because map inclusion lacks verified public land ownership or an established public fishing easement at the Healy Road put-in. Clark County TaxlotsPublic returns taxable industrial and rural-residential forest-coded parcels (274346000, 274352000, and 274403000) matching American Whitewater reports of private timber ownership and restricted access.",
+      "reason": "Rechecked December 30, 2026: left off the map as unresolved because map inclusion lacks verified public land ownership or an established public fishing easement at the Healy Road put-in. Clark County TaxlotsPublic returns taxable industrial and rural-residential forest-coded parcels (274346000, 274352000, and 274403000) matching reports of private timber ownership and restricted access.",
       "sourceUrls": [
         "https://www.americanwhitewater.org/project/canyon-creek-wa/",
         "https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0",
@@ -786,35 +786,36 @@
       ],
       "auditRegion": "wa-clark",
       "state": "WA",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Canyon Creek former campground",
       "region": "Clark County / Lewis watershed",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Left off the map as unresolved because map inclusion lacks evidence confirming whether a historic Canyon Creek campground remains open as a usable public river-access facility. Clark County TaxlotsPublic shows taxable rural-residential parcels along Northeast Healy Road (281136000, 281155000, and 281160000) and current Gifford Pinchot National Forest listings omit an active campground there.",
+      "reason": "Rechecked December 30, 2026: left off the map as unresolved because map inclusion lacks evidence confirming whether a historic Canyon Creek campground stays open as a usable public river-access facility. Clark County TaxlotsPublic shows taxable rural-residential parcels along Northeast Healy Road (281136000, 281155000, and 281160000) and current Gifford Pinchot National Forest GIS omits an active campground there.",
       "sourceUrls": [
         "https://www.fs.usda.gov/r06/giffordpinchot",
-        "https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0"
+        "https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0"
       ],
       "auditRegion": "wa-clark",
       "state": "WA",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Cedar Creek Wildlife Area tributary banks",
       "region": "Clark County / Lewis watershed",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Left off the map as unresolved because map inclusion lacks evidence establishing a distinct accepted-species tributary bank fishery separate from lewis-cedar-creek-launch-bank. The Washington Department of Fish and Wildlife wildlife-area publication (pages 56 and 57) lists the 139-acre Cedar Creek Unit strictly for hunting, hiking, and wildlife viewing, and Washington Administrative Code 220-312-030 closes Grist Mill Bridge to 100 feet above the falls.",
+      "reason": "Rechecked December 30, 2026: left off the map as unresolved because map inclusion lacks evidence establishing a distinct accepted-species tributary bank fishery separate from lewis-cedar-creek-launch-bank. WDFW lists the 139-acre Cedar Creek Unit strictly for hunting, hiking, and wildlife viewing, and WAC 220-312-030(9) closes Grist Mill Bridge to 100 feet above the falls.",
       "sourceUrls": [
         "https://wdfw.wa.gov/sites/default/files/publications/02059/wdfw02059.pdf",
         "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
       ],
       "auditRegion": "wa-clark",
       "state": "WA",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Lacamas Creek lower trail",
@@ -1775,27 +1776,31 @@
     {
       "name": "Woodbrook Park",
       "region": "Cowlitz / Lewis / Wahkiakum",
-      "status": "unresolved",
+      "status": "excluded",
       "matchedSpotId": null,
-      "reason": "Cowlitz County Comprehensive Parks Plan (page 30) and assessor parcel WE0600001 (4.78 acres) describe Woodbrook Park as a neighborhood playground and open space off Ostrander Road with no listed waterbody, agency fishery record, or corroborated bank-angling evidence establishing an eligible shore fishery.",
+      "reason": "Excluded December 30, 2026: Cowlitz County Comprehensive Parks Plan (page 30), assessor parcel WE0600001 (4.78 acres), and June 10, 2025 Esri World Imagery show Woodbrook Park is a landlocked neighborhood playground and wooded hillside off Ostrander Road with no waterbody, agency fishery record, or bank-angling access.",
       "sourceUrls": [
-        "https://www.co.cowlitz.wa.us/DocumentCenter/View/35527/Parks-Comp-Plan-Final"
+        "https://www.co.cowlitz.wa.us/DocumentCenter/View/35527/Parks-Comp-Plan-Final",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.856146,46.199670,-122.846514,46.204670&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Winters Cowlitz access",
       "region": "Cowlitz / Lewis / Wahkiakum",
-      "status": "unresolved",
-      "matchedSpotId": null,
-      "reason": "Rechecked Lewis County Cowlitz corridor east of Interstate 5; no independent public launch record or named public shoreline parcel distinct from cowlitz-i5-mandy-bank was established.",
+      "status": "added",
+      "matchedSpotId": "cowlitz-winters-wdfw-bank",
+      "reason": "Added December 30, 2026 as inactive unresolved cowlitz-winters-wdfw-bank (68.5 minutes, 58.5 miles non-live OSRM road time from Vancouver city center). WDFW LocatorsWM/10 ObjectID 636 (FacilityID 30936, Winters, WebReady=0, year-round) aligns with State of Washington parcel 012479002000 (2.28 acres, 0 Mandy Road) east of the Interstate 5 bridge, distinct from west-side cowlitz-i5-mandy-bank (ObjectID 269). Discover Lewis County text under Winters has no linked subpage. Note adjacent unpublished Jackson Highway / Pit 139 (ObjectID 637, parcel 012442016000) stays tracked separately on row 1023.",
       "sourceUrls": [
         "https://discoverlewiscounty.com/outdoors/cowlitz-river/",
-        "https://lewiscountywa.gov/media/attachment/10410/1205276000ShorelineInventoryandCharacterization20131017.pdf"
+        "https://lewiscountywa.gov/media/attachment/10410/1205276000ShorelineInventoryandCharacterization20131017.pdf",
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://arcgis.lewiscountywa.gov/arcgispublic/rest/services/Public/BaseLayers/MapServer/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.892659,46.412098,-122.885697,46.415698&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Mahaffey's Campground",
@@ -1868,27 +1873,29 @@
       "region": "Cowlitz / Lewis / Wahkiakum",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Rechecked Columbia Land Trust public visit map on December 29, 2026; Germany Creek remains unlisted for public fishing access and requires site-specific owner permission.",
+      "reason": "Rechecked December 30, 2026: Columbia Land Trust /visit/ and /land-access/ pages both omit Germany Creek, leaving public fishing-access permission unconfirmed without owner authorization.",
       "sourceUrls": [
         "https://srp.rco.wa.gov/project/140/11566",
         "https://www.columbialandtrust.org/land-access/",
         "https://www.columbialandtrust.org/visit/"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Ryderwood Pond",
       "region": "Cowlitz / Lewis / Wahkiakum",
       "status": "unresolved",
       "matchedSpotId": null,
-      "reason": "Rechecked Cowlitz County assessor parcels around Ryderwood; town parcels nearby show residential use and no public fishing-access agreement or keeper-species agency listing was found.",
+      "reason": "Rechecked December 30, 2026: Cowlitz County Property App confirms all six large surrounding parcels (WN0901001, WN0801001, WN0502001, WN0504001, WN0403001, and WN0410001) belong to private timber companies (Weyerhaeuser Timber Holdings Inc or RH Emmerson/Son LLC), WDFW Fish Plants returns 0 releases since 2020, and August 4, 2024 imagery shows timberland around the unnamed 0.00032 sq km NHD pond (46.38222, -123.07027) without a verified public fishing-access agreement.",
       "sourceUrls": [
         "https://crawford.tardigrade.net/journal/album6330.html",
-        "https://apps.ecology.wa.gov/publications/documents/94016.pdf"
+        "https://apps.ecology.wa.gov/publications/documents/94016.pdf",
+        "https://cowlitzinfo.net/CowlitzPropertyApp/CowlitzPropertyApp/Zoner/property_detail?prop_id=3019269",
+        "https://cowlitzinfo.net/CowlitzPropertyApp/CowlitzPropertyApp/Zoner/property_detail?prop_id=3019267"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Silver Cove RV Resort",
@@ -2494,14 +2501,14 @@
       "name": "West Fork Washougal above hatchery intake",
       "region": "Washington Gorge / upper Washougal",
       "status": "unresolved",
-      "reason": "Rechecked Washington coastal and southwest stream rules and public park inventories; no named public parcel, facility, or shoreline access identifying a distinct eligible shore fishery above the hatchery intake has been established.",
+      "reason": "Rechecked December 30, 2026: WAC 220-312-030(86)(b) opens the West Fork Washougal above the hatchery intake Saturday before Memorial Day through March 15, while no named public shoreline parcel or park facility establishes a distinct eligible public shore fishery above the intake.",
       "sourceUrls": [
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
         "https://cityofwashougal.us/DocumentCenter/View/1838/City-of-Washougal-Comprehensive-Park-and-Recreation-Plan-September-2021"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Spring Creek Hatchery State Park shore",
@@ -2527,18 +2534,22 @@
     {
       "name": "Klickitat Trail Lyle trailhead / Fisher Hill",
       "region": "Lyle · Klickitat County",
-      "status": "unresolved",
-      "reason": "Established facts: Washington State Parks operates public trailheads at Lyle and Fisher Hill Bridge inside the 150-minute road screen (see data/coverage-expansion-2026-12-28-eastern-columbia-gorge.json) along Washington Administrative Code 220-312-030(41)(a), where the river below Fisher Hill Bridge allows seasonal salmon, steelhead, and trout fishing while Fisher Hill Bridge to 400 feet above Lyle Falls fishway is closed under subsection (41)(b). Unanswered question: which specific dry river-bar stances connect lawfully from the rail-trail without crossing private or tribal parcels. Additional sources checked: Washington Department of Fish and Wildlife Water Access Sites, Shore Fishing Sites, Fisher Hill Wildlife Area Unit, and Washington State Parks trail guide name no verified shoreline parcel map.",
+      "status": "added",
+      "reason": "Added December 30, 2026 as inactive unresolved klickitat-lyle-trailhead-bank (103.2 minutes, 79.7 miles non-live OSRM road time from Vancouver city center) covering the paved public Washington State Parks Lyle Trailhead (parcel 03123400100000, verified parking at 45.69688, -121.29010). Fisher Hill Wildlife Area Unit states no available parking and notes Yakama Nation treaty fishing upstream of Fisher Hill Bridge. Adjacent Lyle Sandbar parcel 02120313001600 carries charitable/non-profit land-use status in Zone A floodplain linked to Lyle Point conservation lands and stays off the map. WAC 220-312-030(41)(a) closes the mouth-to-Fisher Hill reach February 1 through March 31.",
       "sourceUrls": [
         "https://wdfw.wa.gov/places-to-go/wildlife-areas/fisher-hill-wildlife-area-unit",
         "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
         "https://parks.wa.gov/find-parks/state-parks/klickitat-state-park-trail",
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
-        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0"
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/FP_FishMaps/ShoreFishingSites/MapServer/0",
+        "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/sturgeon-retention-closes-bonneville-pool-2026-12",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.293243,45.694947,-121.287517,45.697947&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
       "auditRegion": "gorge-east-expansion-2026-12-28",
       "state": "WA",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2026-12-30",
+      "matchedSpotId": "klickitat-lyle-trailhead-bank"
     },
     {
       "name": "Lower White Salmon below former powerhouse / mouth",
@@ -2573,53 +2584,59 @@
       "name": "Hamilton Creek / Evergreen Drive crossing",
       "region": "Washington Gorge / upper Washougal",
       "status": "unresolved",
-      "reason": "Skamania County assessor parcel 02072000070000 at 63 Evergreen Drive is privately taxed land; no public shoreline parcel, public easement, or private-owner permission is established to identify a distinct public shore fishery.",
+      "reason": "Rechecked December 30, 2026: Skamania County skaParcels Layer 2 confirms parcel 02072000070000 at 63 Evergreen Drive is privately owned residential land. While the City of North Bonneville 2012 SMP (page 24) notes city-owned deed-restricted open space along lower Hamilton Creek, no public shoreline fishing access is established at Evergreen Drive.",
       "sourceUrls": [
         "https://northbonneville.net/wp-content/uploads/2012-11-Inventory-Characterization-Report-FINAL.pdf",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Bass Lake, North Bonneville",
       "region": "Washington Gorge / upper Washougal",
       "status": "unresolved",
-      "reason": "Skamania County assessor confirms City of North Bonneville owns parcel 02072000110100 (24.6 deed acres), yet no agency record establishes accepted-species angling beyond largemouth bass.",
+      "reason": "Rechecked December 30, 2026: Skamania County skaParcels confirms City of North Bonneville owns parcel 02072000110100 (State Highway 14) and NHD places Bass Lake at 45.65122, -121.94930 (0.044 sq km, about 10.9 acres). WDFW Fish Plants (2020-2026) returns 0 releases, WAC 220-312-030 omits Bass Lake, and April 23, 2025 imagery shows dense woody margins with no confirmed developed public fishing bank or accepted-species listing beyond largemouth bass.",
       "sourceUrls": [
         "https://northbonneville.net/visitors/",
-        "https://northbonneville.net/wp-content/uploads/2012-11-Inventory-Characterization-Report-FINAL.pdf"
+        "https://northbonneville.net/wp-content/uploads/2012-11-Inventory-Characterization-Report-FINAL.pdf",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2",
+        "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Blue Lake and Little Blue Lake near Bonneville / PCT",
       "region": "Washington Gorge / upper Washougal",
       "status": "unresolved",
-      "reason": "Skamania County assessor places both Blue Lake (45.674694, -121.932942) and Little Blue Lake (45.675727, -121.935829) inside private Wauna Lake Club parcel 02071000060000 (18.81 deed acres, non-public land) with no documented public-fishing permission or public shoreline; neither state lake page lists a public access site.",
+      "reason": "Rechecked December 30, 2026: Skamania County skaParcels confirms Wauna Lake Club owns parcels 02071000060000 and 02071000020000 (Skamania County owns neighboring gravel-pit parcel 02071000040000 on Blue Lake Road, and federal land borders the tract). WDFW lowland-lake pages for blue-skamania2 and blue-little-skamania load cleanly and list brook and cutthroat trout with no public access site. Note WDFW Fish Plants geo code L442 (blue-skamania3) is a separate high lake far north at 46.240613, -121.861766.",
       "sourceUrls": [
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/blue-skamania2",
         "https://wdfw.wa.gov/fishing/locations/lowland-lakes/blue-little-skamania",
-        "https://explore.pcta.org/trips/bonneville-trailhead-to-gillette-lake"
+        "https://explore.pcta.org/trips/bonneville-trailhead-to-gillette-lake",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2",
+        "https://wdfw.wa.gov/fishing/locations/high-lakes/blue-skamania3"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Wauna Lake",
       "region": "Washington Gorge / upper Washougal",
       "status": "unresolved",
-      "reason": "Skamania County assessor marks Port of Skamania County parcel 02072000020500 (42 deed acres) and the lakebed parcel as non-public land, no port notice opens the property to public visitors, and no agency fishery record establishes accepted keeper species in Wauna Lake.",
+      "reason": "Rechecked December 30, 2026: Skamania County skaParcels confirms Port of Skamania County owns parcel 02072000020500 (42 acres, State Highway 14) and Wauna Lake Club owns adjoining parcel 02071500010100. No Port notice opens Wauna Lake to public fishing, and WDFW Fish Plants (2020-2026) returns 0 releases.",
       "sourceUrls": [
-        "https://northbonneville.net/visitors/"
+        "https://northbonneville.net/visitors/",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Wind River Shipherd Falls approaches",
@@ -2666,53 +2683,57 @@
       "name": "Wind River Mile 7 public access",
       "region": "Washington Gorge / upper Washougal",
       "status": "unresolved",
-      "reason": "Skamania County assessor shows private timber parcel 04070000050000 along the checked Wind River Mile 7 bend, and no county or state inventory establishes a named public parcel or easement defining a distinct public shore fishery.",
+      "reason": "Rechecked December 30, 2026: Skamania County skaParcels confirms parcel 04070000050000 along the Wind River Mile 7 bend belongs to private timber company S D S Co LLC; no public shoreline parcel or fishing easement is established.",
       "sourceUrls": [
         "https://wdfw.wa.gov/sites/default/files/publications/01897/wdfw01897.pdf",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Wind River Stabler Guard Rail / S curves",
       "region": "Washington Gorge / upper Washougal",
       "status": "unresolved",
-      "reason": "Skamania County assessor shows private designated forest land (parcel 04072610040000, Birkenfeld, non-public land) at the checked S-curves riverbank, and the state angler survey notes only informal highway turnouts without a public parcel, public easement, or private-owner permission defining a distinct public shore fishery.",
+      "reason": "Rechecked December 30, 2026: Skamania County skaParcels confirms parcel 04072610040000 at the Wind River S curves is private designated forest land (adjacent federal parcel 04753600060000 lies upslope/north without a mapped public turnout or bank easement); informal turnouts do not define a distinct public shore fishery.",
       "sourceUrls": [
         "https://wdfw.wa.gov/sites/default/files/publications/01897/wdfw01897.pdf",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Wind River Old Blaisdell Road / 29 Hole",
       "region": "Washington Gorge / upper Washougal",
       "status": "unresolved",
-      "reason": "Although federal parcel 04070000010000 touches the river channel near 29 Hole, Skamania County assessor shows private residential parcels surrounding the Old Blaisdell Road approach, and neither the U.S. Forest Service nor Washington Department of Fish and Wildlife lists a public trailhead, easement, or public access site establishing a distinct public shore fishery.",
+      "reason": "Rechecked December 30, 2026: Skamania County skaParcels confirms parcel 04070000010000 (1262 Hemlock Road) is owned by the United States of America, while surrounding Old Blaisdell Road approaches are private residential parcels with no listed USFS or WDFW trailhead, easement, or public access site establishing a distinct shore fishery.",
       "sourceUrls": [
         "https://wdfw.wa.gov/sites/default/files/publications/01897/wdfw01897.pdf",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Wind River PCT crossing / Stabler Bend",
       "region": "Washington Gorge / upper Washougal",
       "status": "unresolved",
-      "reason": "Skamania County assessor shows private parcel 04071530050300 at 542 Cannavina Road near the checked Stabler Bend point without a verified public trailhead, easement, or public shoreline parcel defining a distinct public shore fishery.",
+      "reason": "Rechecked December 30, 2026: Skamania County skaParcels confirms parcels 04071530050300 (542 Cannavina Road), 04072300020000 (492 Szydlo Road), and 04072300040000 near Stabler Bend are privately owned; federal parcel 04070000010000 touches the river corridor without a verified public trailhead, easement, or shore-access site.",
       "sourceUrls": [
         "https://wdfw.wa.gov/sites/default/files/publications/01897/wdfw01897.pdf",
-        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030"
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=220-312-030",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2"
       ],
       "auditRegion": "wa-interior-revisit-2026-12-29",
       "matchedSpotId": null,
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Beaver Campground Wind River",
@@ -2761,12 +2782,17 @@
     {
       "name": "Trout Lake Creek campground",
       "region": "Washington Gorge / upper Washougal",
-      "status": "outside-range",
-      "reason": "The drive continues north and west beyond Trout Lake, already beyond the ordinary 90-minute region and generally beyond the two-hour limit.",
+      "status": "added",
+      "reason": "Promoted December 30, 2026 from legacy two-hour outside-range status to added as inactive unresolved trout-lake-creek-campground-bank after non-live OSRM measured 142.8 minutes (99.2 miles) from Vancouver city center. USFS GIS (recareaid 31960) and Recreation.gov 10352186 confirm the seasonal first-come, first-served campground; dense conifer canopy in August 31, 2020 imagery hides parking pads and creek banks, and WAC 220-310-080(2) closes fishing through May 28, 2027.",
       "sourceUrls": [
-        "https://www.recreation.gov/camping/campgrounds/10352186"
+        "https://www.recreation.gov/camping/campgrounds/10352186",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.615026,46.054940,-121.610414,46.057340&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
-      "auditRegion": "wa-east"
+      "auditRegion": "wa-east",
+      "matchedSpotId": "trout-lake-creek-campground-bank",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Indian Heaven Clear / Deer / Bear / Elk / Cultus / Deep / Lemei lakes",
@@ -2781,12 +2807,18 @@
     {
       "name": "Forlorn Lakes / Guler Ice Cave / Peterson Prairie lakes",
       "region": "Washington Gorge / upper Washougal",
-      "status": "outside-range",
-      "reason": "Remote forest-road approaches lie beyond the current two-hour scope; retain for a future expanded-radius inventory.",
+      "status": "added",
+      "reason": "Promoted December 30, 2026 from legacy two-hour outside-range status to added as inactive unresolved forlorn-lakes-campground-bank after non-live OSRM measured 138.5 minutes (77.0 miles) from Vancouver city center. USFS GIS (recareaid 31762) lists the campground closed for winter; nearby SNOTEL stations measure 62 to 73 inches of snow depth (ADR 0027), and WDFW records 10 confirmed June 24, 2026 fry deliveries totaling 8,002 fry.",
       "sourceUrls": [
-        "https://www.fs.usda.gov/r06/giffordpinchot"
+        "https://www.fs.usda.gov/r06/giffordpinchot",
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272020-01-01T00%3A00%3A00%27+AND+upper(release_location)+like+%27%25FORLORN%25%27&%24order=release_start_date+DESC&%24limit=200",
+        "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL,1043:WA:SNTL&elements=SNWD,WTEQ&beginDate=2026-12-25&endDate=2026-12-30",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.757180,45.959297,-121.752576,45.961697&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
       ],
-      "auditRegion": "wa-east"
+      "auditRegion": "wa-east",
+      "matchedSpotId": "forlorn-lakes-campground-bank",
+      "checkedAt": "2026-12-30"
     },
     {
       "name": "Blue Lake high-elevation Skamania",
@@ -9539,7 +9571,7 @@
       "name": "Tradewinds Road, Port of Kalama",
       "county": "Cowlitz",
       "status": "unresolved",
-      "reason": "Refreshed December 29, 2026 at 65.0 minutes (48.1 miles) non-live OSRM road time to North Port (37.7 minutes to Marine Park). Live Port of Kalama Parks and Recreation Rules (July 2025 revision, page 4) confirm daylight-only admittance to North Port recreational areas requires obtaining a Right of Entry Permit from the Port Office or a Port Security Agent; already-mapped free public parks kalama-marine-rasmussen-beach and haydu-park stay distinct. Exact permit-designated parking and open North Port Columbia shoreline boundaries still need confirmation.",
+      "reason": "Rechecked December 30, 2026 at 65.0 minutes (48.1 miles) non-live OSRM road time to North Port. Port of Kalama July 2025 Parks and Recreation Rules (page 4) still require a Right of Entry Permit from the Port Office or Port Security Agent for daylight-only admittance to North Port recreational areas; free public parks kalama-marine-rasmussen-beach and haydu-park stay distinct. Exact permit-designated parking and open North Port Columbia shoreline boundaries still need confirmation.",
       "sourceUrls": [
         "https://portofkalama.com/wp-content/uploads/2023/09/0-2022-Comprehensive-Scheme-of-Harbor-Improvements-Report-FINAL.pdf#page=26",
         "https://portofkalama.com/wp-content/uploads/2025/07/PRRNEW.pdf#page=4",
@@ -9547,7 +9579,7 @@
         "https://portofkalama.com/recreation/",
         "https://portofkalama.com/wp-content/uploads/2025/08/Parks-and-Recreation-Rules-July-2025.pdf"
       ],
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-30",
       "region": "Cowlitz",
       "matchedSpotId": null,
       "state": "WA"
@@ -20738,28 +20770,30 @@
       "name": "Pit Site (Satsop River)",
       "status": "unresolved",
       "state": "WA",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-30",
       "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
       "matchedSpotId": null,
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "https://graysharborwa-taxsifter.publicaccessnow.com/Search/Results.aspx?q=180736440020"
       ],
-      "reason": "Inside 150 minutes (146.3 minutes, 119.7 miles); state inventory object ID 189 marks road closed, walk-in only on wildlife area land with no boating or fishing facilities and no confirmed parking or route.",
+      "reason": "Rechecked December 30, 2026 (145.5 minutes, 119.7 miles non-live OSRM, 0.28 miles from inactive satsop-river-double-bridges-bank). WDFW emergency rule of November 25, 2026 reopened the Satsop River November 29, 2026 until further notice. Grays Harbor County TaxSifter halted at its disclaimer gate without displaying owner names for parcels 180736440020 and 170701110030 (land-use code 91), and April 16, 2025 imagery shows dense riparian brush between Dwinell Road and the gravel bar without confirmed public parking or cleared bank route.",
       "region": "Satsop · Grays Harbor County"
     },
     {
       "name": "Willis Easement (Satsop River)",
       "status": "unresolved",
       "state": "WA",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-30",
       "auditRegion": "wa-expansion-sw-wa-coast-lower-chehalis-2026-12-28",
       "matchedSpotId": null,
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
-        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11"
+        "https://wdfw.wa.gov/fishing/regulations/emergency-rules/portions-chehalis-humptulips-satsop-skookumchuck-and-wynoochee-rivers-open-angling-nov-29-2026-11",
+        "https://graysharborwa-taxsifter.publicaccessnow.com/Search/Results.aspx?q=170701110010"
       ],
-      "reason": "Inside 150 minutes (146.3 minutes, 119.7 miles); state inventory object ID 200 sits about 25 meters from Pit Site and lists walk-in access only with no published parking or cleared bank route.",
+      "reason": "Rechecked December 30, 2026 (145.5 minutes, 119.7 miles non-live OSRM, roughly 25 meters from Pit Site OID 189). WDFW emergency rule of November 25, 2026 reopened the Satsop River November 29, 2026 until further notice. Grays Harbor County TaxSifter halted at its disclaimer gate for parcel 170701110010 (44 Dwinell Road, land-use code 83), leaving easement boundary, legal public parking, and cleared bank route unconfirmed.",
       "region": "Satsop · Grays Harbor County"
     },
     {
@@ -24663,6 +24697,157 @@
       "sourceUrls": [
         "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10"
       ]
+    },
+    {
+      "name": "St. Cloud Day Use Area (Columbia River)",
+      "region": "Skamania · Skamania County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "columbia-st-cloud-day-use-bank",
+      "reason": "Added December 30, 2026 as inactive unresolved columbia-st-cloud-day-use-bank at 42.8 minutes (31.0 miles) non-live OSRM road time from Vancouver city center. Federal ownership (parcel 01060600020000) and paved parking off State Route 14 are verified; direct fs.usda.gov pages returned an Azure Front Door block, and Estuary Partnership notes a long walk to an undeveloped shoreline.",
+      "sourceUrls": [
+        "https://www.estuarypartnership.org/locations/launch-point/st-cloud-day-use-site",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-060",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.113629,45.599428,-122.109817,45.601428&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Husum Boating Site (White Salmon River)",
+      "region": "Husum · Klickitat County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "white-salmon-husum-boating-bank",
+      "reason": "Added December 30, 2026 as inactive unresolved white-salmon-husum-boating-bank at 99.0 minutes (76.4 miles) non-live OSRM road time from Vancouver city center. USFS GIS (recareaid 30006) confirms open no-fee access and May 5, 2025 imagery verifies roadside pullout parking; closed through May 28, 2027 under WAC 220-310-080(2) and 220-312-030(87)(b), with bank footing above Husum Falls needing confirmation.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.488007,45.798936,-121.484181,45.800936&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "BZ Launch Site (White Salmon River)",
+      "region": "BZ Corner · Klickitat County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "white-salmon-bz-launch-bank",
+      "reason": "Added December 30, 2026 as inactive unresolved white-salmon-bz-launch-bank at 105.2 minutes (80.3 miles) non-live OSRM road time from Vancouver city center. USFS GIS (recareaid 44582) confirms open no-fee access and July 25, 2025 imagery verifies the paved parking loop; closed through May 28, 2027 under WAC 220-310-080(2) and 220-312-030(87)(b), with canyon-floor bank footing needing confirmation.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.512406,45.850705,-121.507812,45.853105&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Big Mosquito Lake Boating Site",
+      "region": "Gifford Pinchot · Skamania County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "big-mosquito-lake-boating-bank",
+      "reason": "Added December 30, 2026 as inactive unresolved big-mosquito-lake-boating-bank at 148.7 minutes (84.8 miles) non-live OSRM road time from Vancouver city center. USFS GIS (recareaid 31844) lists the no-fee electric-motors-only site closed for winter; Surprise Lakes SNOTEL measures 73 inches snow depth (ADR 0027), and WDFW records 4,870 fry stocked July 22, 2026.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272020-01-01T00%3A00%3A00%27+AND+upper(release_location)+like+%27%25MOSQUITO%25%27&%24order=release_start_date+DESC&%24limit=200",
+        "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL,1043:WA:SNTL&elements=SNWD,WTEQ&beginDate=2026-12-25&endDate=2026-12-30",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.755248,46.125700,-121.751400,46.127700&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Catlin Rotary Park (Cowlitz River, Kelso)",
+      "region": "Kelso · Cowlitz County",
+      "state": "WA",
+      "status": "added",
+      "matchedSpotId": "cowlitz-catlin-rotary-park-bank",
+      "reason": "Added December 30, 2026 as inactive unresolved cowlitz-catlin-rotary-park-bank at 47.1 minutes (39.5 miles) non-live OSRM road time from Vancouver city center. Cowlitz County owns parcels 21005 (75 Catlin Street) and 21008 (200 SW 1st Avenue); public angler parking signage beside county offices and riprap bank footing need confirmation.",
+      "sourceUrls": [
+        "https://cowlitzinfo.net/CowlitzPropertyApp/CowlitzPropertyApp/Zoner/property_detail?prop_id=3035194",
+        "https://cowlitzinfo.net/CowlitzPropertyApp/CowlitzPropertyApp/Zoner/property_detail?prop_id=3035197",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.918019,46.143290,-122.913401,46.145690&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Lower Falls Campground and Day Use (North Fork Lewis River)",
+      "region": "Gifford Pinchot · Skamania County",
+      "state": "WA",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026 at 130.1 minutes (75.5 miles) non-live OSRM road time: WAC 220-312-030(45)(j) designates the North Fork Lewis River from Muddy River to the lower falls as selective gear, release all fish, leaving no legal keeper fishery for an accepted species.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Steigerwald Lake National Wildlife Refuge",
+      "region": "Washougal · Clark County",
+      "state": "WA",
+      "status": "excluded",
+      "matchedSpotId": null,
+      "reason": "Excluded December 30, 2026 at 26.1 minutes (19.6 miles) non-live OSRM road time: live U.S. Fish and Wildlife Service refuge page lists wildlife watching, education, photography, and walking trails only (no fishing activity page exists, returning HTTP 404); adjoining Columbia River levee shore is mapped via cottonwood-beach-washougal-bank.",
+      "sourceUrls": [
+        "https://www.fws.gov/locations/steigerwald-lake-national-wildlife-refuge"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Teo Park and Stevenson Landing (Port of Skamania County)",
+      "region": "Stevenson · Skamania County",
+      "state": "WA",
+      "status": "existing",
+      "matchedSpotId": "stevenson-bobs-beach-bank",
+      "reason": "Paired December 30, 2026 with active supported stevenson-bobs-beach-bank (0.03 miles west along the contiguous Port of Skamania waterfront). Teo Park is a 1-acre grass strip defined in Port Ordinance 2019-1, and Stevenson Landing is a 200-foot cruise ship pier in the Russell Street right-of-way; neither warrants a separate duplicate pin.",
+      "sourceUrls": [
+        "https://www.portofskamania.org/teo-park",
+        "https://www.portofskamania.org/stevenson-landing-park",
+        "https://www.portofskamania.org/rules-and-regulations",
+        "https://www.portofskamania.org/stevenson-landing-use-policy"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Port of Vancouver Terminal 1 and Vancouver Landing",
+      "region": "Vancouver · Clark County",
+      "state": "WA",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Left off the map as unresolved December 30, 2026 (6.0 minutes, 2.0 miles non-live OSRM). The live Terminal 1 page describes urban commercial, residential, and civic waterfront redevelopment with a planned public market and new dock; current dock-fishing permission and construction-free public shoreline access still need confirmation.",
+      "sourceUrls": [
+        "https://www.portvanusa.com/terminal-1/"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Buffington Park (Puget Island, Wahkiakum County)",
+      "region": "Puget Island · Wahkiakum County",
+      "state": "WA",
+      "status": "unresolved",
+      "matchedSpotId": null,
+      "reason": "Left off the map as unresolved December 30, 2026 (92.9 minutes, 69.4 miles non-live OSRM, 0.53 miles from active supported puget-island-wdfw-beach). The small park adjoins the Wahkiakum County Ferry landing; March 14, 2024 imagery shows narrow riprap and residential shoreline beside the ferry slip without a confirmed public fishing-bank designation.",
+      "sourceUrls": [
+        "https://wahkiakum.us/visitor-info/puget-island/"
+      ],
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "name": "Castle Rock Sports Complex North Platform (Cowlitz River)",
+      "region": "Castle Rock · Cowlitz County",
+      "state": "WA",
+      "status": "existing",
+      "matchedSpotId": "cowlitz-al-helenberg-bank",
+      "reason": "Paired December 30, 2026 with active supported cowlitz-al-helenberg-bank (0.09 miles away along the same contiguous Castle Rock Cowlitz River park corridor, 61.4 minutes, 49.5 miles non-live OSRM).",
+      "sourceUrls": [
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
+      ],
+      "checkedAt": "2026-12-30"
     }
   ],
   "researchReports": [
@@ -24705,7 +24890,8 @@
     "docs/research/2026-12-29-wa-interior-revisit-coverage-expansion.md",
     "docs/research/2026-12-29-metro-gorge-west-revisit-coverage-expansion.md",
     "docs/research/2026-12-29-remaining-deferred-reconciliation-coverage-expansion.md",
-    "docs/research/2026-12-29-unresolved-revisit-coastal-port-gaps-coverage-expansion.md"
+    "docs/research/2026-12-29-unresolved-revisit-coastal-port-gaps-coverage-expansion.md",
+    "docs/research/2026-12-30-sw-wa-gorge-unresolved-gaps-coverage-expansion.md"
   ],
   "latestUpdateAt": "2026-12-29",
   "latestAccessFollowup": {
@@ -24752,20 +24938,20 @@
     "supplementalOregonAreas": 3
   },
   "latestExpansion": {
-    "checkedAt": "2026-12-29",
-    "baselineCommit": "2759f63",
-    "report": "docs/research/2026-12-29-unresolved-revisit-coastal-port-gaps-coverage-expansion.md",
-    "ledger": "data/coverage-expansion-2026-12-29-unresolved-revisit-coastal-port-gaps.json",
-    "baselineLocations": 742,
-    "addedLocations": 5,
-    "totalLocations": 747,
+    "checkedAt": "2026-12-30",
+    "baselineCommit": "a770dbf",
+    "report": "docs/research/2026-12-30-sw-wa-gorge-unresolved-gaps-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-30-sw-wa-gorge-unresolved-gaps.json",
+    "baselineLocations": 747,
+    "addedLocations": 9,
+    "totalLocations": 756,
     "activeLocationsAdded": 0,
-    "inactiveLocationsAdded": 5,
+    "inactiveLocationsAdded": 9,
     "countsByState": {
-      "WA": 265,
+      "WA": 274,
       "OR": 482
     },
-    "screenedCount": 29
+    "screenedCount": 33
   },
   "previousExpansionRemainingDeferredReconciliation20261229": {
     "checkedAt": "2026-12-29",
@@ -26013,5 +26199,21 @@
       "OR": 475
     },
     "screenedCount": 51
+  },
+  "previousExpansionUnresolvedRevisitCoastalPortGaps20261229": {
+    "checkedAt": "2026-12-29",
+    "baselineCommit": "2759f63",
+    "report": "docs/research/2026-12-29-unresolved-revisit-coastal-port-gaps-coverage-expansion.md",
+    "ledger": "data/coverage-expansion-2026-12-29-unresolved-revisit-coastal-port-gaps.json",
+    "baselineLocations": 742,
+    "addedLocations": 5,
+    "totalLocations": 747,
+    "activeLocationsAdded": 0,
+    "inactiveLocationsAdded": 5,
+    "countsByState": {
+      "WA": 265,
+      "OR": 482
+    },
+    "screenedCount": 29
   }
 }

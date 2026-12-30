@@ -297517,5 +297517,2326 @@
       ],
       "reviewedAt": "2026-12-29"
     }
+  },
+  {
+    "id": "columbia-st-cloud-day-use-bank",
+    "name": "Columbia River · St. Cloud Day-Use shore",
+    "generalAreaName": "St. Cloud Day Use Area",
+    "state": "WA",
+    "region": "Skamania · Skamania County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-30",
+    "lat": 45.59904,
+    "lng": -122.11082,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "smallmouth bass",
+      "trout"
+    ],
+    "description": "A federal day-use site along State Route 14 at Columbia River mile 135 with paved parking, vault restrooms, trails, and a gravel-and-cobble beach below the orchard.",
+    "scores": {
+      "seclusion": 5,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Trees and orchard brush screen much of the beach from State Route 14 and the rail line; visitors on the day-use loop trails share open sightlines along the clearing.",
+      "bankQuantity": "Imagery shows a broad shoreline cove below the orchard, while usable casting stretches at ordinary river stages still need field confirmation.",
+      "bankQuality": "Bank footing, submerged riprap, and shoreline brush along the undeveloped beach need on-site confirmation.",
+      "accessEase": "Paved day-use parking off State Route 14 is verified in July 18, 2025 imagery, while the walking route across the railroad grade and orchard paths to a legal casting stand needs field confirmation.",
+      "waterManageability": "Lower Columbia River flows, wind chop, and tidal influence below Bonneville Dam were not measured on site.",
+      "scenery": "Open Columbia River Gorge views across wooded islands and steep basalt bluffs.",
+      "seasonalProspects": "Lower Columbia mainstem seasons support salmon, steelhead, smallmouth bass, and trout, while shore-casting footing at this undeveloped beach needs confirmation.",
+      "evidence": "Supported by Lower Columbia Estuary Partnership St. Cloud Day Use Site details, Skamania County parcel records, Washington Administrative Code 220-312-060, Washington State Department of Health advisories, and July 18, 2025 Esri World Imagery."
+    },
+    "sources": [
+      {
+        "id": "ep-st-cloud-20261230",
+        "title": "Lower Columbia Estuary Partnership, St Cloud Day Use Site",
+        "url": "https://www.estuarypartnership.org/locations/launch-point/st-cloud-day-use-site",
+        "checkedAt": "2026-12-30",
+        "kind": "water trail listing",
+        "supports": "Identifies U.S. Forest Service ownership at Columbia River mile 135 (0.1 miles west of milepost 30 on State Route 14), $5/day or Northwest Forest Pass parking, restrooms, beach access, and a long walk to an undeveloped shoreline."
+      },
+      {
+        "id": "ska-parcel-st-cloud-20261230",
+        "title": "Skamania County Parcel GIS (skaParcels Layer 2), parcel 01060600020000",
+        "url": "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Confirms parcel 01060600020000 on State Route 14 is owned by the United States of America (adjacent right-of-way parcel 01060600040000 is Washington State Department of Highways)."
+      },
+      {
+        "id": "wac-220-312-060-st-cloud-20261230",
+        "title": "Washington Administrative Code 220-312-060 (Columbia River)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-060",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Governs lower Columbia River mainstem salmon, steelhead, sturgeon, and game-fish rules below Bonneville Dam."
+      },
+      {
+        "id": "wa-doh-adv-st-cloud-20261230",
+        "title": "Washington State Department of Health, Fish Consumption Advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Statewide mercury limits for largemouth and smallmouth bass and northern pikeminnow."
+      },
+      {
+        "id": "wa-doh-sturg-st-cloud-20261230",
+        "title": "Washington State Department of Health, Columbia River Sturgeon and Lamprey Advisory",
+        "url": "https://doh.wa.gov/sites/default/files/2023-03/23-038-Sturgeon-LampreyNewsRelease.pdf#page=1",
+        "publishedAt": "2023-03-23",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Regional lower Columbia meal limits for sturgeon and Pacific lamprey."
+      },
+      {
+        "id": "wa-nwta-st-cloud-20261230",
+        "title": "Northwest Toxic Algae Monitoring Program",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Rechecked active freshwater algae advisories; no active notice names this Columbia River reach."
+      },
+      {
+        "id": "esri-st-cloud-lot-20261230",
+        "title": "Esri World Imagery export, St. Cloud Day Use Area parking lot (July 18, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.113629,45.599428,-122.109817,45.601428&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-07-18",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows the paved day-use parking lot south of State Route 14 and the rail crossing at 45.60043, -122.11172."
+      },
+      {
+        "id": "esri-st-cloud-beach-20261230",
+        "title": "Esri World Imagery export, St. Cloud Day Use Area shoreline (July 18, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.112740,45.597900,-122.108928,45.599900&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-07-18",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows footpath trails crossing the clearing to a gravel shoreline cove at 45.59904, -122.11082."
+      }
+    ],
+    "parking": {
+      "lat": 45.60043,
+      "lng": -122.11172,
+      "label": "St. Cloud Day Use Area paved lot",
+      "confidence": "Centered on the paved U.S. Forest Service parking lot south of State Route 14 and the railroad crossing visible in July 18, 2025 Esri World Imagery.",
+      "notes": "$5 per vehicle per day or a valid Northwest Forest Pass or interagency recreation pass.",
+      "sourceIds": [
+        "ep-st-cloud-20261230",
+        "ska-parcel-st-cloud-20261230",
+        "esri-st-cloud-lot-20261230"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "The direct Forest Service recreation page could not be retrieved during this check, and the long undeveloped footpath from the paved lot through orchard brush to stable shore footing and a clear casting stand still needs on-site confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery exports (wide and close) captured July 18, 2025.",
+      "notes": "July 18, 2025 imagery confirms the paved parking lot south of State Route 14 and the rail tracks, winding footpaths across the former orchard, and an undeveloped gravel-and-cobble shoreline cove at Columbia River mile 135.",
+      "sourceIds": [
+        "esri-st-cloud-lot-20261230",
+        "esri-st-cloud-beach-20261230"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Long walk across the orchard clearing and wooded bank edge from the paved lot to the undeveloped shoreline; continuous dry footing needs field confirmation."
+    },
+    "accessNotes": "Located 0.1 miles west of milepost 30 on Washington State Route 14 in the Columbia River Gorge National Scenic Area. Day-use fee is $5 per vehicle or a valid Northwest Forest Pass. Vault restrooms and picnic tables are on site. Watch for trains at the rail crossing entering the lot.",
+    "retentionNotes": "Follow Washington Administrative Code 220-312-060 and active Washington Department of Fish and Wildlife Columbia River mainstem emergency rules below Bonneville Dam.",
+    "seasonNotes": "Columbia River mainstem fishing runs year-round under permanent and in-season rules; check emergency rules before visiting.",
+    "crowdNotes": "Low to moderate day-use hiking and picnicking traffic along the interpretive trail loop.",
+    "currentStatus": {
+      "label": "Inactive (shoreline route needs field check)",
+      "summary": "Paved federal parking is verified, while current Forest Service site rules, orchard footpath footing, and a stable casting position along the undeveloped cove need confirmation.",
+      "checkedAt": "2026-12-30"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Current U.S. Forest Service site notices or seasonal trail conditions at St. Cloud Day Use Area.",
+      "Stable standing footing and brush clearance along the gravel cove at ordinary river stages."
+    ],
+    "researchLog": [
+      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 42.8 minutes (31.0 miles) non-live OSRM road time from Vancouver city center, 1.07 miles west of columbia-sams-walker-day-use-bank.",
+      "Direct HTTP and headless Playwright checks of https://www.fs.usda.gov/r06/giffordpinchot/recreation/st-cloud-day-use-area and the CRGNSA URL returned an Azure Front Door block message; verified U.S. Forest Service ownership, $5/day or Northwest Forest Pass fee, restrooms, and undeveloped beach access via Lower Columbia Estuary Partnership and Skamania County skaParcels (01060600020000).",
+      "Inspected July 18, 2025 wide and close Esri World Imagery confirming the paved lot at 45.60043, -122.11172 and undeveloped gravel cove below the orchard at 45.59904, -122.11082."
+    ],
+    "checkedAt": "2026-12-30",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-30",
+      "summary": "Federal ownership and paved day-use parking off State Route 14 are verified, while current Forest Service site rules and the long footpath to stable casting footing on the undeveloped shoreline need confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "ep-st-cloud-20261230",
+        "ska-parcel-st-cloud-20261230",
+        "esri-st-cloud-lot-20261230",
+        "esri-st-cloud-beach-20261230"
+      ],
+      "findings": [
+        "Skamania County skaParcels confirms parcel 01060600020000 is owned by the United States of America.",
+        "July 18, 2025 Esri World Imagery confirms the paved parking lot south of State Route 14 and the rail crossing.",
+        "Lower Columbia Estuary Partnership notes a long walk to an undeveloped shoreline without a specific launch point; direct USFS page text remains unavailable."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Paved federal day-use parking at St. Cloud is verified, while current Forest Service site notices and a stable shore-casting position along the undeveloped shoreline after the orchard walk need confirmation.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-02-15",
+      "internalNote": "Inactive due to unresolved accessAudit: federal ownership (parcel 01060600020000) and paved parking at 45.60043, -122.11172 are verified, while direct fs.usda.gov pages returned an Azure Front Door block ('The request is blocked.') on December 30, 2026 and Estuary Partnership warns of a long walk to an undeveloped shoreline. Start future recheck with https://www.fs.usda.gov/r06/columbiarivergorge/recreation/st-cloud-day-use-area (or legacy recid=29980), https://www.estuarypartnership.org/locations/launch-point/st-cloud-day-use-site, and on-site shoreline checks.",
+      "sourceUrls": [
+        "https://www.estuarypartnership.org/locations/launch-point/st-cloud-day-use-site",
+        "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-30",
+      "sourceIds": [
+        "esri-st-cloud-beach-20261230",
+        "ep-st-cloud-20261230"
+      ],
+      "limitations": [
+        "Interpretive trail loops wind through the clearing above the cove, creating occasional passerby sightlines while woodland buffers State Route 14 and the railroad."
+      ],
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Wide gravel-and-cobble cove below the orchard offers ample spacing from trail traffic."
+    },
+    "waterQuality": {
+      "status": "active",
+      "category": "fish-consumption",
+      "summary": "For children and people who are pregnant or nursing, Washington State Department of Health recommends up to 4 sturgeon meals and 2 Pacific lamprey meals per month from the lower Columbia. For other adults, the monthly limits are 6 sturgeon meals and 4 Pacific lamprey meals. Washington statewide mercury advice also limits largemouth and smallmouth bass to 2 meals per month for sensitive groups and advises avoiding northern pikeminnow.",
+      "limitation": "Statewide advice does not establish recent local toxin testing.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "nextReviewAction": "Recheck Washington State Department of Health fish advisories and Northwest Toxic Algae notices.",
+      "sourceIds": [
+        "wa-doh-adv-st-cloud-20261230",
+        "wa-doh-sturg-st-cloud-20261230",
+        "wa-nwta-st-cloud-20261230"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Columbia River mainstem seasons span salmon, steelhead, smallmouth bass, and trout, while shore footing at St. Cloud needs field confirmation.",
+      "sourceIds": [
+        "wac-220-312-060-st-cloud-20261230"
+      ],
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "white-salmon-husum-boating-bank",
+    "name": "White Salmon River · Husum Boating Site bank",
+    "generalAreaName": "Husum Boating Site",
+    "state": "WA",
+    "region": "Husum · Klickitat County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-30",
+    "lat": 45.80025,
+    "lng": -121.48595,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "A free U.S. Forest Service river-access pullout beside State Route 141 just upstream of Husum Falls on the White Salmon Wild and Scenic River.",
+    "scores": {
+      "seclusion": 2,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Roadside pullout directly beside State Route 141, the Husum bridge, buildings, and commercial rafting traffic offers minimal visual privacy.",
+      "bankQuantity": "Riparian trees along the steep basalt corridor obscure usable bank length from aerial imagery.",
+      "bankQuality": "Boulder bank footing and shore-casting clearance alongside takeout boaters near Husum Falls need field confirmation.",
+      "accessEase": "Free roadside gravel parking off State Route 141 is verified in May 5, 2025 imagery, while the steep path down to safe standing footing needs confirmation.",
+      "waterManageability": "Fast whitewater immediately above Husum Falls requires caution; local shore eddy depth was not measured on site.",
+      "scenery": "Steep wooded White Salmon canyon walls and basalt rapids above Husum Falls.",
+      "seasonalProspects": "Closed to fishing through May 28, 2027 under White Salmon River reach rules; seasonal hatchery salmon, steelhead, and trout open Saturday before Memorial Day through October 31.",
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 30006), Washington Statewide Parcels (04113033000300), Washington Administrative Code 220-312-030(87)(b) and 220-310-080(2), and May 5, 2025 Esri World Imagery."
+    },
+    "sources": [
+      {
+        "id": "usfs-edw-husum-20261230",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 30006, Husum Boating Site)",
+        "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "checkedAt": "2026-12-30",
+        "kind": "agency inventory",
+        "supports": "Lists Husum Boating Site at 45.800348, -121.486190 as open with No Fee and links https://www.fs.usda.gov/recarea/crgnsa/recarea/?recid=30006."
+      },
+      {
+        "id": "wa-parcel-husum-20261230",
+        "title": "Washington Statewide Parcels GIS, Klickitat County parcel 04113033000300",
+        "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Shows tax-exempt land-use code 67 public parcel (assessed land value $0) at the Husum Boating Site."
+      },
+      {
+        "id": "wac-220-312-030-husum-20261230",
+        "title": "Washington Administrative Code 220-312-030(87)(b) (White Salmon River)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Sets selective gear rules (barbed hooks allowed), wild trout release, and hatchery salmon and steelhead seasons from the powerhouse county road bridge to Big Brother Falls."
+      },
+      {
+        "id": "wac-220-310-080-husum-20261230",
+        "title": "Washington Administrative Code 220-310-080(2) (General stream game-fish season)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Establishes the default stream season from the Saturday before Memorial Day through October 31 when no year-round exception applies."
+      },
+      {
+        "id": "wa-nwta-husum-20261230",
+        "title": "Northwest Toxic Algae Monitoring Program",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "No active cyanobacteria warning found for the White Salmon River."
+      },
+      {
+        "id": "skam-cyano-husum-20261230",
+        "title": "Skamania County Cyanobacteria Notice (August 27, 2026)",
+        "url": "https://www.skamaniacounty.gov/Home/Components/News/News/2426/15",
+        "publishedAt": "2026-08-27",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Regional Gorge advisory context reporting no positive Skamania County results."
+      },
+      {
+        "id": "esri-husum-lot-20261230",
+        "title": "Esri World Imagery export, Husum Boating Site (May 5, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.488007,45.798936,-121.484181,45.800936&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-05-05",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows the roadside gravel pullout immediately east of State Route 141 above Husum Falls at 45.79994, -121.48609 and wooded shoreline east of the lot."
+      }
+    ],
+    "parking": {
+      "lat": 45.79994,
+      "lng": -121.48609,
+      "label": "Husum Boating Site roadside pullout",
+      "confidence": "Centered on the gravel pullout immediately east of State Route 141 above Husum Falls visible in May 5, 2025 Esri World Imagery.",
+      "notes": "No Forest Service parking fee. Stay clear of rafting takeout staging and State Route 141 traffic.",
+      "sourceIds": [
+        "usfs-edw-husum-20261230",
+        "wa-parcel-husum-20261230",
+        "esri-husum-lot-20261230"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Tree canopy along the steep bank above Husum Falls obscures shoreline footing from imagery; a safe bank-casting stand clear of raft takeout traffic and whitewater currents needs field confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export captured May 5, 2025.",
+      "notes": "May 5, 2025 imagery confirms the roadside gravel pullout on the east side of State Route 141 with parked vehicles and whitewater rapids at Husum Falls immediately downstream.",
+      "sourceIds": [
+        "esri-husum-lot-20261230"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short steep descent from the roadside pullout through trees to the riverbank above Husum Falls; footing needs field confirmation."
+    },
+    "accessNotes": "Located along Washington State Route 141 immediately north of the Husum bridge. No Forest Service parking fee applies. Heavy commercial rafting traffic uses this takeout during warmer months.",
+    "retentionNotes": "Closed to fishing November 1 through May 28, 2027. From the Saturday before Memorial Day through October 31, selective gear rules apply (artificial lures without bait; barbed hooks are allowed). Release wild rainbow and wild cutthroat trout. Through July 31, daily limit is 2 hatchery salmon or hatchery steelhead, or one of each. August 1 through October 31, daily limit is 6 hatchery fish with up to 2 adult salmon, 2 hatchery steelhead, or one of each.",
+    "seasonNotes": "Above the former powerhouse bridge, the stream season runs the Saturday before Memorial Day through October 31.",
+    "crowdNotes": "Very busy summer rafting takeout immediately above Husum Falls.",
+    "currentStatus": {
+      "label": "Inactive (closed season; bank footing needs check)",
+      "summary": "Closed to fishing through May 28, 2027; roadside parking is verified, while shore-casting footing clear of raft takeout traffic needs confirmation.",
+      "checkedAt": "2026-12-30"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Safe dry-foot bank-casting stance above Husum Falls clear of heavy raft takeout traffic.",
+      "Current U.S. Forest Service site rules and parking-space markings."
+    ],
+    "researchLog": [
+      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 99.0 minutes (76.4 miles) non-live OSRM road time from Vancouver city center, 2.02 miles upstream of white-salmon-northwestern-bank.",
+      "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed site status (open, No Fee) via U.S. Forest Service EDW_RecreationOpportunities_01 GIS (recareaid 30006) and WA Statewide Parcels (04113033000300, land-use code 67).",
+      "Inspected May 5, 2025 Esri World Imagery placing the gravel pullout parking pin at 45.79994, -121.48609."
+    ],
+    "checkedAt": "2026-12-30",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-30",
+      "summary": "Public roadside pullout parking is verified, while bank-casting footing clear of swift whitewater above Husum Falls and rafting takeout traffic needs confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-edw-husum-20261230",
+        "wa-parcel-husum-20261230",
+        "esri-husum-lot-20261230"
+      ],
+      "findings": [
+        "U.S. Forest Service GIS lists Husum Boating Site as open with no fee.",
+        "May 5, 2025 Esri World Imagery confirms the gravel roadside pullout along State Route 141.",
+        "Riverbank canopy and heavy whitewater takeout traffic require field confirmation of a safe standing position."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Fishing on this upper reach of the White Salmon River is closed November 1 through May 28, 2027, and safe bank-casting footing clear of rafting takeout traffic above Husum Falls needs confirmation.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-05-15",
+      "internalNote": "Inactive due to both the WAC 220-310-080(2) / 220-312-030(87)(b) closed stream season (Nov 1 through May 28, 2027) and unresolved accessAudit (bank footing above Husum Falls clear of raft takeout traffic needs field check; fs.usda.gov returned an Azure Front Door block on Dec 30, 2026). Start future recheck with https://www.fs.usda.gov/recarea/crgnsa/recarea/?recid=30006, https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030, and WDFW emergency rules before Memorial Day weekend.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-30",
+      "sourceIds": [
+        "esri-husum-lot-20261230"
+      ],
+      "limitations": [
+        "Direct sightlines from State Route 141, nearby buildings, the Husum bridge, and passing rafters expose the bank."
+      ],
+      "physicalSpaceScore": 3,
+      "physicalSpaceReason": "Narrow roadside gravel pullout and tight canyon shoreline shared with rafting takeout traffic."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "summary": "No current algae warning was found for this river on the state list or in regional county notices.",
+      "limitation": "Skamania County's August 27, 2026 notice reports toxic algae mats in the Columbia near Richland and no positive results in Skamania County. The lack of an algae warning does not establish recent local sampling on this Klickitat County reach.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "nextReviewAction": "Recheck Northwest Toxic Algae, Skamania County, and Klickitat County notices before the May opening.",
+      "sourceIds": [
+        "wa-nwta-husum-20261230",
+        "skam-cyano-husum-20261230"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-05-28",
+        "checkedAt": "2026-12-30",
+        "reason": "The White Salmon River above the former powerhouse county road bridge is closed to fishing from November 1 through the Friday before Memorial Day under Washington Administrative Code 220-310-080(2) and 220-312-030(87)(b).",
+        "internalNote": "Closed harvest season under WAC 220-310-080(2) and WAC 220-312-030(87)(b) (no accepted species can legally be kept Nov 1 through May 28, 2027). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030 and WDFW emergency rules before May 29, 2027.",
+        "sourceIds": [
+          "wac-220-312-030-husum-20261230",
+          "wac-220-310-080-husum-20261230"
+        ]
+      }
+    ],
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Closed through May 28, 2027; opens the Saturday before Memorial Day through October 31 for selective-gear trout, hatchery salmon, and hatchery steelhead.",
+      "sourceIds": [
+        "wac-220-312-030-husum-20261230",
+        "wac-220-310-080-husum-20261230"
+      ],
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "white-salmon-bz-launch-bank",
+    "name": "White Salmon River · BZ Launch Site bank",
+    "generalAreaName": "BZ Launch Site",
+    "state": "WA",
+    "region": "BZ Corner · Klickitat County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-30",
+    "lat": 45.85225,
+    "lng": -121.50915,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "A free U.S. Forest Service parking area and canyon launch site east of State Route 141 at BZ Corner on the White Salmon Wild and Scenic River.",
+    "scores": {
+      "seclusion": 4,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Conifers and the canyon rim screen the river from State Route 141, while paddlers using the upper parking loop and launch trail create frequent summer sightlines.",
+      "bankQuantity": "Steep gorge walls and dense forest canopy obscure shoreline fishing length from aerial imagery.",
+      "bankQuality": "Canyon boulder footing and shoreline space outside the boat-slide rails and metal stairs need field confirmation.",
+      "accessEase": "The paved U.S. Forest Service parking loop off State Route 141 is verified in July 25, 2025 imagery; the 0.1-mile descent down to safe river-level standing footing needs confirmation.",
+      "waterManageability": "Fast whitewater below BZ Falls leaves narrow eddy pockets; shore water depth and current were not measured on site.",
+      "scenery": "Deep forested basalt canyon along the White Salmon Wild and Scenic River.",
+      "seasonalProspects": "Closed to fishing through May 28, 2027 under White Salmon River reach rules; seasonal hatchery salmon, steelhead, and trout open Saturday before Memorial Day through October 31.",
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 44582), Washington Statewide Parcels (04101111000900), Washington Administrative Code 220-312-030(87)(b) and 220-310-080(2), and July 25, 2025 Esri World Imagery."
+    },
+    "sources": [
+      {
+        "id": "usfs-edw-bz-20261230",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 44582, White Salmon Wild & Scenic River)",
+        "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "checkedAt": "2026-12-30",
+        "kind": "agency inventory",
+        "supports": "Lists White Salmon Wild & Scenic River / BZ Launch Site as open with No Forest Service fees and links https://www.fs.usda.gov/recarea/crgnsa/recarea/?recid=44582."
+      },
+      {
+        "id": "wa-parcel-bz-20261230",
+        "title": "Washington Statewide Parcels GIS, Klickitat County parcel 04101111000900",
+        "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Shows tax-exempt land-use code 67 public parcel (assessed land value $0) containing the paved BZ Launch Site parking loop."
+      },
+      {
+        "id": "wta-bz-20261230",
+        "title": "Washington Trails Association, BZ Launch / Falls area notes",
+        "url": "https://www.wta.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "trail description",
+        "supports": "Corroborates public no-fee parking off State Route 141 near milepost 12.5 and the canyon descent trail to the White Salmon River."
+      },
+      {
+        "id": "wac-220-312-030-bz-20261230",
+        "title": "Washington Administrative Code 220-312-030(87)(b) (White Salmon River)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Sets selective gear rules (barbed hooks allowed), wild trout release, and hatchery salmon and steelhead seasons upstream to Big Brother Falls (river mile 16)."
+      },
+      {
+        "id": "wac-220-310-080-bz-20261230",
+        "title": "Washington Administrative Code 220-310-080(2) (General stream game-fish season)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Establishes the default stream season from the Saturday before Memorial Day through October 31."
+      },
+      {
+        "id": "wa-nwta-bz-20261230",
+        "title": "Northwest Toxic Algae Monitoring Program",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "No active cyanobacteria warning found for the White Salmon River."
+      },
+      {
+        "id": "skam-cyano-bz-20261230",
+        "title": "Skamania County Cyanobacteria Notice (August 27, 2026)",
+        "url": "https://www.skamaniacounty.gov/Home/Components/News/News/2426/15",
+        "publishedAt": "2026-08-27",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Regional Gorge advisory context reporting no positive Skamania County results."
+      },
+      {
+        "id": "esri-bz-lot-20261230",
+        "title": "Esri World Imagery export, BZ Launch Site parking loop (July 25, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.512406,45.850705,-121.507812,45.853105&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-07-25",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows the paved teardrop parking loop east of State Route 141 at 45.85191, -121.51011 and dense forest canopy over the canyon walls east of the lot."
+      }
+    ],
+    "parking": {
+      "lat": 45.85191,
+      "lng": -121.51011,
+      "label": "BZ Launch Site paved parking loop",
+      "confidence": "Centered on the paved teardrop parking loop east of State Route 141 visible in July 25, 2025 Esri World Imagery.",
+      "notes": "No Forest Service parking fee. Vault toilets operate year-round; summer flush toilets open seasonally.",
+      "sourceIds": [
+        "usfs-edw-bz-20261230",
+        "wa-parcel-bz-20261230",
+        "esri-bz-lot-20261230"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Dense conifer canopy conceals the bottom of the canyon descent trail and river edge from July 25, 2025 aerial imagery; safe footing outside the raft-slide rails and metal river stairs needs on-site confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery exports (wide and close) captured July 25, 2025.",
+      "notes": "July 25, 2025 imagery confirms the paved teardrop parking loop east of State Route 141 with vehicles parked; the river channel at the bottom of the steep canyon stays shaded beneath conifer canopy.",
+      "sourceIds": [
+        "esri-bz-lot-20261230"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "About a 0.1-mile canyon trail descent from the paved parking loop toward the river; shoreline footing outside boat-slide rails needs confirmation."
+    },
+    "accessNotes": "Located off Washington State Route 141 at BZ Corner near milepost 12.5. No Forest Service parking fee applies. River stairs near the put-in can be raised during high water or off-season periods.",
+    "retentionNotes": "Closed to fishing November 1 through May 28, 2027. From the Saturday before Memorial Day through October 31, selective gear rules apply (artificial lures without bait; barbed hooks are allowed). Release wild rainbow and wild cutthroat trout. Through July 31, daily limit is 2 hatchery salmon or hatchery steelhead, or one of each. August 1 through October 31, daily limit is 6 hatchery fish with up to 2 adult salmon, 2 hatchery steelhead, or one of each.",
+    "seasonNotes": "Open the Saturday before Memorial Day through October 31 under White Salmon River reach rules below Big Brother Falls.",
+    "crowdNotes": "Primary raft and kayak put-in for the middle White Salmon River; summer mornings and weekends are busy.",
+    "currentStatus": {
+      "label": "Inactive (closed season; canyon bank needs check)",
+      "summary": "Closed to fishing through May 28, 2027; paved public parking is verified, while shore-casting footing at the base of the canyon trail needs confirmation.",
+      "checkedAt": "2026-12-30"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Safe bank-casting footing at the base of the BZ put-in trail clear of raft-slide rails and fast current.",
+      "Seasonal status of the retractable river stairs during off-season visits."
+    ],
+    "researchLog": [
+      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 105.2 minutes (80.3 miles) non-live OSRM road time from Vancouver city center, 5.13 miles upstream of white-salmon-northwestern-bank.",
+      "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed site status (open, No Forest Service fees) via U.S. Forest Service EDW_RecreationOpportunities_01 GIS (recareaid 44582) and WA Statewide Parcels (04101111000900, land-use code 67).",
+      "Inspected July 25, 2025 wide and close Esri World Imagery placing the paved parking loop pin at 45.85191, -121.51011."
+    ],
+    "checkedAt": "2026-12-30",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-30",
+      "summary": "Free paved parking off State Route 141 is verified, while safe shore-casting footing at the canyon put-in clear of raft-slide rails needs confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-edw-bz-20261230",
+        "wa-parcel-bz-20261230",
+        "wta-bz-20261230",
+        "esri-bz-lot-20261230"
+      ],
+      "findings": [
+        "U.S. Forest Service GIS lists BZ Launch Site as open with no Forest Service fee.",
+        "July 25, 2025 Esri World Imagery confirms the paved teardrop parking loop at 45.85191, -121.51011.",
+        "Canopy cover over the gorge floor leaves shoreline casting footing needing field verification."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Fishing on this upper reach of the White Salmon River is closed November 1 through May 28, 2027, and safe canyon-floor bank-casting footing clear of raft-slide rails needs confirmation.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-05-15",
+      "internalNote": "Inactive due to both the WAC 220-310-080(2) / 220-312-030(87)(b) closed stream season (Nov 1 through May 28, 2027) and unresolved accessAudit (canyon shore footing clear of launch rails needs field check; fs.usda.gov returned an Azure Front Door block on Dec 30, 2026). Start future recheck with https://www.fs.usda.gov/recarea/crgnsa/recarea/?recid=44582, https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030, and WDFW emergency rules before May 29, 2027.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-30",
+      "sourceIds": [
+        "esri-bz-lot-20261230"
+      ],
+      "limitations": [
+        "Conifers screen the river from State Route 141, while rafters and hikers sharing the launch trail create regular summer sightlines."
+      ],
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "Paved parking loop is roomy, while canyon shoreline staging beside boat-slide rails stays tight."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "summary": "No current algae warning was found for this river on the state list or in regional county notices.",
+      "limitation": "Skamania County's August 27, 2026 notice reports toxic algae mats in the Columbia near Richland and no positive results in Skamania County. The lack of an algae warning does not establish recent local sampling on this Klickitat County reach.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "nextReviewAction": "Recheck Northwest Toxic Algae, Skamania County, and Klickitat County notices before the May opening.",
+      "sourceIds": [
+        "wa-nwta-bz-20261230",
+        "skam-cyano-bz-20261230"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-05-28",
+        "checkedAt": "2026-12-30",
+        "reason": "The White Salmon River above the former powerhouse county road bridge is closed to fishing from November 1 through the Friday before Memorial Day under Washington Administrative Code 220-310-080(2) and 220-312-030(87)(b).",
+        "internalNote": "Closed harvest season under WAC 220-310-080(2) and WAC 220-312-030(87)(b) (no accepted species can legally be kept Nov 1 through May 28, 2027). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030 and WDFW emergency rules before May 29, 2027.",
+        "sourceIds": [
+          "wac-220-312-030-bz-20261230",
+          "wac-220-310-080-bz-20261230"
+        ]
+      }
+    ],
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Closed through May 28, 2027; opens the Saturday before Memorial Day through October 31 for selective-gear trout, hatchery salmon, and hatchery steelhead.",
+      "sourceIds": [
+        "wac-220-312-030-bz-20261230",
+        "wac-220-310-080-bz-20261230"
+      ],
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "forlorn-lakes-campground-bank",
+    "name": "Forlorn Lakes · campground northeast shore",
+    "generalAreaName": "Forlorn Lakes Campground",
+    "state": "WA",
+    "region": "Gifford Pinchot · Skamania County",
+    "waterType": "lake",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-30",
+    "lat": 45.95998,
+    "lng": -121.75506,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "A cluster of shallow subalpine lakes at about 3,720 feet in Gifford Pinchot National Forest with a rustic first-come, first-served campground south of Indian Heaven Wilderness.",
+    "scores": {
+      "seclusion": 6,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "Remote forest basin surrounded by conifers north of Goose Lake; campers sharing the small shoreline clearing reduce total seclusion during peak summer weekends.",
+      "bankQuantity": "Shorelines vary across shallow marshy bays and wooded points around multiple small lakes; firm casting stands need field confirmation.",
+      "bankQuality": "Submerged woody debris, muddy shallows, and boggy meadow edges need on-site confirmation.",
+      "accessEase": "Forest Service Road 6040 campground clearing is verified in July 25, 2025 imagery, while the campground is closed for winter and rough unpaved forest roads likely hold deep snow estimated from nearby SNOTEL stations.",
+      "waterManageability": "Shallow high-elevation lakes suit light spin gear, fly gear, and float tubes during ice-free months; summer depth and weed growth were not measured on site.",
+      "scenery": "Quiet Cascade meadow and conifer shoreline surrounding clear shallow alpine lakes.",
+      "seasonalProspects": "Goldendale Hatchery stocked 8,002 trout fry across Forlorn Lakes 1, 2, 3, and 5 on June 24, 2026; winter road closures and estimated deep snowpack currently block practical access.",
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 31762), Skamania County skaParcels (10100000000000), WDFW Fish Plants data (68 records since 2020), NRCS SNOTEL measurements at Surprise Lakes and Lone Pine, and July 25, 2025 Esri World Imagery."
+    },
+    "sources": [
+      {
+        "id": "usfs-edw-forlorn-20261230",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 31762, Campground: Forlorn Lakes)",
+        "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "checkedAt": "2026-12-30",
+        "kind": "agency inventory",
+        "supports": "Lists Forlorn Lakes Campground (45.958900, -121.757000) as closed, single sites $15/night, double sites $30/night, extra vehicle $5, max vehicle length 18 feet."
+      },
+      {
+        "id": "ska-parcel-forlorn-20261230",
+        "title": "Skamania County Parcel GIS (skaParcels Layer 2), parcel 10100000000000",
+        "url": "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Confirms Gifford Pinchot National Forest parcel ownership under the United States of America."
+      },
+      {
+        "id": "wdfw-plants-forlorn-20261230",
+        "title": "WDFW Fish Plants API (Forlorn Lakes, Skamania County)",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272020-01-01T00%3A00%3A00%27+AND+upper(release_location)+like+%27%25FORLORN%25%27&%24order=release_start_date+DESC&%24limit=200",
+        "checkedAt": "2026-12-30",
+        "kind": "stocking records",
+        "supports": "68 records from 2020 through 2026, including 10 confirmed June 24, 2026 Goldendale Hatchery fry releases totaling 8,002 fry across Forlorn Lakes 1, 2, 3, and 5."
+      },
+      {
+        "id": "nrcs-snotel-forlorn-20261230",
+        "title": "USDA NRCS SNOTEL Data (804:WA:SNTL Surprise Lakes, 591:WA:SNTL Lone Pine)",
+        "url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL,1043:WA:SNTL&elements=SNWD,WTEQ&beginDate=2026-12-25&endDate=2026-12-30",
+        "publishedAt": "2026-12-29",
+        "checkedAt": "2026-12-30",
+        "kind": "snowpack measurement",
+        "supports": "Measured 73 inches snow depth on December 28 (18.0 inches SWE December 29) at Surprise Lakes (4,280 ft) and 62 inches snow depth on December 29 (15.2 inches SWE) at Lone Pine (3,940 ft)."
+      },
+      {
+        "id": "wac-220-310-080-forlorn-20261230",
+        "title": "Washington Administrative Code 220-310-080(1) (Statewide lake season)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Lakes, ponds, and reservoirs are open year-round under statewide rules unless listed as an exception in WAC 220-312."
+      },
+      {
+        "id": "wa-doh-forlorn-20261230",
+        "title": "Washington State Department of Health, Fish Consumption Advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Statewide mercury advice for bass and northern pikeminnow; no lake-specific advisory names Forlorn Lakes."
+      },
+      {
+        "id": "wa-nwta-forlorn-20261230",
+        "title": "Northwest Toxic Algae Monitoring Program",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "No active cyanobacteria warning found for Forlorn Lakes."
+      },
+      {
+        "id": "esri-forlorn-cg-20261230",
+        "title": "Esri World Imagery export, Forlorn Lakes Campground clearing (July 25, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.757180,45.959297,-121.752576,45.961697&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-07-25",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows the dirt campground clearing south of Forest Service Road 6040 at 45.96050, -121.75488 and the northeast lake shoreline path at 45.95998, -121.75506."
+      }
+    ],
+    "parking": {
+      "lat": 45.9605,
+      "lng": -121.75488,
+      "label": "Forlorn Lakes Campground clearing",
+      "confidence": "Centered on the gravel campground clearing off Forest Service Road 6040 visible in July 25, 2025 Esri World Imagery.",
+      "notes": "Campground closed in winter; overnight camping in season is $15 single / $30 double, maximum vehicle length 18 feet.",
+      "sourceIds": [
+        "usfs-edw-forlorn-20261230",
+        "ska-parcel-forlorn-20261230",
+        "esri-forlorn-cg-20261230"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Marshy shoreline pockets and conifer overhang around the campground bay require on-site confirmation of firm dry footing for bank casting once Forest Service Road 6040 melts out."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery exports (wide and close) captured July 25, 2025.",
+      "notes": "July 25, 2025 imagery confirms the gravel road, northeast campground clearing, short path reaching a small beach edge, and the cluster of shallow forested subalpine lakes.",
+      "sourceIds": [
+        "esri-forlorn-cg-20261230"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short level path from the campground clearing to the northeast shoreline edge; firm bank footing needs field confirmation."
+    },
+    "accessNotes": "Reached via unpaved Forest Service Road 6040 off the Carson-Guler / Wind River corridor (~3,720 feet elevation). Maximum vehicle length is 18 feet. No Forest Service winter snowplowing.",
+    "retentionNotes": "Year-round statewide lake fishing rules apply under WAC 220-310-080(1). General trout daily limit is 5 fish with no minimum size; eastern brook trout follow separate statewide bonus rules where applicable. Legal trout caught with bait count toward the daily limit even if released.",
+    "seasonNotes": "Open to fishing year-round on paper, with practical vehicle access normally limited to mid-July through October after snowmelt.",
+    "crowdNotes": "Light to moderate rustic camping use during short ice-free summer weeks.",
+    "currentStatus": {
+      "label": "Inactive (winter closure and deep snow)",
+      "summary": "Forest Service lists the campground closed for winter; nearby SNOTEL stations measure 62 to 73 inches of snow depth, indicating deep estimated snowpack blocking Forest Service Road 6040.",
+      "checkedAt": "2026-12-30"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Spring 2027 snowmelt timing and road clearance on Forest Service Road 6040.",
+      "Firm bank-casting footing around the campground bay versus muddy meadow margins."
+    ],
+    "researchLog": [
+      "December 30, 2026: Re-screened legacy outside-range audit row 230 at 138.5 minutes (77.0 miles) non-live OSRM road time from Vancouver city center, 1.33 miles north of goose-lake-skamania-day-use-bank, bringing it inside the 150-minute screening limit.",
+      "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed closed winter status, fees, and 18-foot vehicle limit via USFS EDW_RecreationOpportunities_01 GIS (recareaid 31762).",
+      "Distinguished NRCS SNOTEL station measurements (Surprise Lakes 804:WA:SNTL at 4,280 ft: 73 in Dec 28 / 18.0 in SWE Dec 29; Lone Pine 591:WA:SNTL at 3,940 ft: 62 in Dec 29) from estimated site snowpack at ~3,720 ft under ADR 0027.",
+      "Pulled 68 WDFW Fish Plants rows (2020-2026), recording all 10 confirmed June 24, 2026 Goldendale Hatchery fry deliveries totaling 8,002 fry."
+    ],
+    "checkedAt": "2026-12-30",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-30",
+      "summary": "Federal land and the gravel campground clearing are verified in July 2025 imagery, while the campground is closed for winter under deep estimated snowpack and firm casting footing needs summer confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-edw-forlorn-20261230",
+        "ska-parcel-forlorn-20261230",
+        "nrcs-snotel-forlorn-20261230",
+        "esri-forlorn-cg-20261230"
+      ],
+      "findings": [
+        "USFS GIS marks Forlorn Lakes Campground closed with no reopening date posted.",
+        "Nearby SNOTEL stations measure 62 inches (Lone Pine, 3,940 ft) and 73 inches (Surprise Lakes, 4,280 ft), supporting an estimate of deep snow blocking FR 6040 at ~3,720 ft.",
+        "July 25, 2025 Esri World Imagery confirms the clearing at 45.96050, -121.75488."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "The Forest Service lists Forlorn Lakes Campground as closed for winter. No on-site snow depth is measured at the lake (~3,720 ft); nearby SNOTEL stations measure 73 inches at Surprise Lakes (4,280 ft, December 28) and 62 inches at Lone Pine (3,940 ft, December 29), so deep snowpack likely makes Forest Service Road 6040 impassable to ordinary vehicles. Bank footing needs confirmation after snowmelt.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-06-15",
+      "internalNote": "Inactive under ADR 0027 (estimated deep snow from nearby SNOTEL measurements: Surprise Lakes 804:WA:SNTL 4,280 ft measured 73 in Dec 28 / 18.0 in SWE Dec 29; Lone Pine 591:WA:SNTL 3,940 ft measured 62 in Dec 29) plus USFS GIS openstatus='closed' (recareaid 31762) and unresolved bank footing. No direct snow gauge exists at Forlorn Lakes (~3,720 ft). Note fs.usda.gov returned an Azure Front Door block on Dec 30, 2026. Start future recheck in June with https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31762, https://www.recreation.gov/, and NRCS SNOTEL 804:WA:SNTL / 591:WA:SNTL.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL,1043:WA:SNTL&elements=SNWD,WTEQ&beginDate=2026-12-25&endDate=2026-12-30"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-30",
+      "sourceIds": [
+        "esri-forlorn-cg-20261230"
+      ],
+      "limitations": [
+        "Remote timbered basin hides traffic beyond the spur road, while campers sharing the small shoreline clearing have direct sightlines across the bay."
+      ],
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Multiple small interconnected lakes spread out summer visitors beyond the single campground clearing."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "summary": "No named local algae warning was found in current state notices. Statewide fish consumption guidance applies.",
+      "limitation": "Absence of a posted advisory does not establish recent local sampling at Forlorn Lakes.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "nextReviewAction": "Check current official water notices and posted signs before summer fishing.",
+      "sourceIds": [
+        "wa-doh-forlorn-20261230",
+        "wa-nwta-forlorn-20261230"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Forlorn Lakes (Skamania)",
+      "status": "confirmed-record",
+      "summary": "WDFW recorded 10 confirmed fry deliveries from Goldendale Hatchery on June 24, 2026 totaling 8,002 fry across Forlorn Lakes 1, 2, 3, and 5 (rainbow, tiger, brown, and eastern brook trout).",
+      "limitation": "These counts are lake-wide fry releases (76 to 106 fish per pound) that require grow-out time before reaching catchable size; current survival and catch rates from the campground shore are unknown.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-06-15",
+      "sourceIds": [
+        "wdfw-plants-forlorn-20261230"
+      ],
+      "events": [
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "tiger trout",
+          "quantity": 485,
+          "size": "76.0 fish per pound. Fry.",
+          "fishPerPound": 76.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (5) (SKAM) (L1287) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "eastern brook trout",
+          "quantity": 1016,
+          "size": "93.0 fish per pound. Fry.",
+          "fishPerPound": 93.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (5) (SKAM) (L1287) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "brown trout",
+          "quantity": 750,
+          "size": "96.0 fish per pound. Fry.",
+          "fishPerPound": 96.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (5) (SKAM) (L1287) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "tiger trout",
+          "quantity": 485,
+          "size": "76.0 fish per pound. Fry.",
+          "fishPerPound": 76.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (3) (SKAM) (L1285) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "eastern brook trout",
+          "quantity": 1016,
+          "size": "93.0 fish per pound. Fry.",
+          "fishPerPound": 93.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (3) (SKAM) (L1285) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "brown trout",
+          "quantity": 750,
+          "size": "96.0 fish per pound. Fry.",
+          "fishPerPound": 96.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (3) (SKAM) (L1285) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "tiger trout",
+          "quantity": 750,
+          "size": "76.0 fish per pound. Fry.",
+          "fishPerPound": 76.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (2) (SKAM) (L1284) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1000,
+          "size": "106.0 fish per pound. Fry.",
+          "fishPerPound": 106.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (2) (SKAM) (L1284) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "tiger trout",
+          "quantity": 750,
+          "size": "76.0 fish per pound. Fry.",
+          "fishPerPound": 76.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (1) (SKAM) (L1283) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-06-24",
+          "through": "2026-06-24",
+          "status": "confirmed",
+          "species": "rainbow trout",
+          "quantity": 1000,
+          "size": "106.0 fish per pound. Fry.",
+          "fishPerPound": 106.0,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-forlorn-20261230"
+          ],
+          "notes": "Released at FORLORN LKS (1) (SKAM) (L1283) from Goldendale Hatchery."
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "High-elevation lakes stocked with fry each summer; winter snowpack blocks vehicle access until mid-summer.",
+      "sourceIds": [
+        "wdfw-plants-forlorn-20261230",
+        "wac-220-310-080-forlorn-20261230"
+      ],
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "big-mosquito-lake-boating-bank",
+    "name": "Big Mosquito Lake · east boating-site shore",
+    "generalAreaName": "Mosquito Lakes Boating Site",
+    "state": "WA",
+    "region": "Gifford Pinchot · Skamania County",
+    "waterType": "lake",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-30",
+    "lat": 46.12662,
+    "lng": -121.75365,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "A quiet 27-acre subalpine lake at about 3,896 feet in Gifford Pinchot National Forest with a no-fee Forest Service car-top boating spur off Forest Service Road 8851.",
+    "scores": {
+      "seclusion": 7,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 8,
+      "seasonalProspects": null,
+      "evidence": 7
+    },
+    "scoreReasons": {
+      "seclusion": "Remote forest basin near the Pacific Crest Trail with low visitor traffic and full tree screening along Forest Service Road 8851.",
+      "bankQuantity": "Dense conifers and brush line nearly the entire lake outside the small east boating spur.",
+      "bankQuality": "Shoreline brush, soft lakebed margins, and casting clearance at the car-top launch spur need field confirmation.",
+      "accessEase": "The small dirt spur off Forest Service Road 8851 is verified in October 2, 2024 imagery, while the site is closed for winter and nearby SNOTEL snow depth indicates deep estimated snowpack blocking access.",
+      "waterManageability": "Electric-motors-only mountain lake suitable for quiet shoreline casting and small craft during ice-free months; depth and brush edges were not measured on site.",
+      "scenery": "Forested Cascade subalpine lake tucked beneath high ridges near Indian Heaven.",
+      "seasonalProspects": "Goldendale Hatchery stocked 4,870 trout fry on July 22, 2026 (1,294 tiger trout and 3,576 eastern brook trout); winter closure and estimated deep snowpack currently block practical access.",
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 31844), Skamania County skaParcels (10100000000000), WDFW Fish Plants data (16 records since 2020), NRCS SNOTEL Surprise Lakes (804:WA:SNTL), and October 2, 2024 Esri World Imagery."
+    },
+    "sources": [
+      {
+        "id": "usfs-edw-mosquito-20261230",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 31844, Boating Site: Mosquito Lakes)",
+        "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "checkedAt": "2026-12-30",
+        "kind": "agency inventory",
+        "supports": "Lists Mosquito Lakes Boating Site (46.126700, -121.753100) as closed, No fee, Electric motors only."
+      },
+      {
+        "id": "ska-parcel-mosquito-20261230",
+        "title": "Skamania County Parcel GIS (skaParcels Layer 2), parcel 10100000000000",
+        "url": "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Confirms Gifford Pinchot National Forest parcel ownership under the United States of America."
+      },
+      {
+        "id": "wdfw-plants-mosquito-20261230",
+        "title": "WDFW Fish Plants API (Big Mosquito Lake, Skamania County)",
+        "url": "https://data.wa.gov/resource/6fex-3r7d.json?%24where=release_start_date+%3E%3D+%272020-01-01T00%3A00%3A00%27+AND+upper(release_location)+like+%27%25MOSQUITO%25%27&%24order=release_start_date+DESC&%24limit=200",
+        "checkedAt": "2026-12-30",
+        "kind": "stocking records",
+        "supports": "16 records from 2020 through 2026, including July 22, 2026 Goldendale Hatchery releases of 1,294 tiger trout fry and 3,576 eastern brook trout fry (L3333)."
+      },
+      {
+        "id": "nrcs-snotel-mosquito-20261230",
+        "title": "USDA NRCS SNOTEL Data (804:WA:SNTL Surprise Lakes)",
+        "url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL,1043:WA:SNTL&elements=SNWD,WTEQ&beginDate=2026-12-25&endDate=2026-12-30",
+        "publishedAt": "2026-12-29",
+        "checkedAt": "2026-12-30",
+        "kind": "snowpack measurement",
+        "supports": "Measured 73 inches snow depth on December 28 and 18.0 inches SWE on December 29 at Surprise Lakes (4,280 ft), about 2.2 miles south of Big Mosquito Lake."
+      },
+      {
+        "id": "wac-220-310-080-mosquito-20261230",
+        "title": "Washington Administrative Code 220-310-080(1) (Statewide lake season)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Lakes, ponds, and reservoirs are open year-round under statewide rules unless listed as an exception in WAC 220-312."
+      },
+      {
+        "id": "wa-doh-mosquito-20261230",
+        "title": "Washington State Department of Health, Fish Consumption Advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Statewide mercury advice for bass and northern pikeminnow; no lake-specific advisory names Big Mosquito Lake."
+      },
+      {
+        "id": "wa-nwta-mosquito-20261230",
+        "title": "Northwest Toxic Algae Monitoring Program",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "No active cyanobacteria warning found for Big Mosquito Lake."
+      },
+      {
+        "id": "esri-mosquito-spur-20261230",
+        "title": "Esri World Imagery export, Mosquito Lakes Boating Site spur (October 2, 2024)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.755248,46.125700,-121.751400,46.127700&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2024-10-02",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows the small unpaved spur turning west off Forest Service Road 8851 at 46.12670, -121.75332 to the narrow east lake tip."
+      }
+    ],
+    "parking": {
+      "lat": 46.1267,
+      "lng": -121.75332,
+      "label": "Mosquito Lakes Boating Site dirt spur",
+      "confidence": "Centered on the small unpaved spur turning west off Forest Service Road 8851 visible in October 2, 2024 Esri World Imagery.",
+      "notes": "No fee. Electric motors only; unplowed forest road closed by snow in winter.",
+      "sourceIds": [
+        "usfs-edw-mosquito-20261230",
+        "ska-parcel-mosquito-20261230",
+        "esri-mosquito-spur-20261230"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Tight shoreline brush around the narrow east inlet requires on-site confirmation of dry casting footing clear of car-top launch staging once Forest Service Road 8851 melts out."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery exports (wide and close) captured October 2, 2024.",
+      "notes": "October 2, 2024 imagery confirms the gravel spur off Forest Service Road 8851 touching the east inlet tip of Big Mosquito Lake inside dense timber.",
+      "sourceIds": [
+        "esri-mosquito-spur-20261230"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Direct step from the dirt spur edge to the narrow east inlet; bank-casting footing needs field confirmation."
+    },
+    "accessNotes": "Reached via unpaved Forest Service Road 8851 (~3,896 feet elevation). No fee. Electric motors only. No winter snowplowing.",
+    "retentionNotes": "Year-round statewide lake fishing rules apply under WAC 220-310-080(1). General trout daily limit is 5 fish with no minimum size; eastern brook trout follow separate statewide rules where applicable.",
+    "seasonNotes": "Open to fishing year-round under statewide lake rules; practical access normally runs mid-summer through October after snowmelt.",
+    "crowdNotes": "Very light subalpine use; bring insect repellent during peak summer weeks.",
+    "currentStatus": {
+      "label": "Inactive (winter closure and deep snow)",
+      "summary": "Forest Service lists the boating site closed for winter; nearby Surprise Lakes SNOTEL measures 73 inches of snow depth, indicating deep estimated snowpack blocking Forest Service Road 8851.",
+      "checkedAt": "2026-12-30"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Summer 2027 snowmelt timing and downed-tree clearance along Forest Service Road 8851.",
+      "Usable shoreline footing and backcast room at the narrow east inlet."
+    ],
+    "researchLog": [
+      "December 30, 2026: Added during the Southwest Washington and Washington Columbia Gorge agency gap sweep at 148.7 minutes (84.8 miles) non-live OSRM road time from Vancouver city center, just inside the 150-minute screening limit.",
+      "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed closed status, no fee, and electric-motors-only restriction via USFS EDW_RecreationOpportunities_01 GIS (recareaid 31844).",
+      "Distinguished Surprise Lakes SNOTEL (804:WA:SNTL, 4,280 ft, ~2.2 miles south: 73 in Dec 28 / 18.0 in SWE Dec 29) measurement from estimated site snowpack at ~3,896 ft under ADR 0027.",
+      "Pulled 16 WDFW Fish Plants rows (2020-2026), recording both confirmed July 22, 2026 Goldendale Hatchery fry deliveries totaling 4,870 fry."
+    ],
+    "checkedAt": "2026-12-30",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-30",
+      "summary": "Federal land and the gravel spur off Forest Service Road 8851 are verified, while the site is closed for winter under deep estimated snowpack and bank-casting footing needs summer confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-edw-mosquito-20261230",
+        "ska-parcel-mosquito-20261230",
+        "nrcs-snotel-mosquito-20261230",
+        "esri-mosquito-spur-20261230"
+      ],
+      "findings": [
+        "USFS GIS lists Mosquito Lakes Boating Site closed with no fee and electric motors only.",
+        "Surprise Lakes SNOTEL (4,280 ft, ~2.2 miles south) measures 73 inches snow depth December 28, supporting an estimate of deep snowpack blocking FR 8851 at ~3,896 ft.",
+        "October 2, 2024 Esri World Imagery confirms the small spur at 46.12670, -121.75332."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "The Forest Service lists Mosquito Lakes Boating Site as closed for winter. No on-site snow gauge exists at the lake (~3,896 ft); Surprise Lakes SNOTEL (4,280 ft, about 2.2 miles south) measures 73 inches of snow depth on December 28 (18.0 inches SWE December 29), so deep snowpack likely blocks Forest Service Road 8851. Shoreline footing needs confirmation after snowmelt.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-07-01",
+      "internalNote": "Inactive under ADR 0027 (estimated deep snow from Surprise Lakes 804:WA:SNTL 4,280 ft ~2.2 miles south: 73 in Dec 28 / 18.0 in SWE Dec 29) plus USFS GIS openstatus='closed' (recareaid 31844) and unresolved bank footing. No direct snow gauge sits at Big Mosquito Lake (~3,896 ft). Note fs.usda.gov returned an Azure Front Door block on Dec 30, 2026. Start future recheck in late June with https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31844 and NRCS SNOTEL 804:WA:SNTL.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=804:WA:SNTL,591:WA:SNTL,1043:WA:SNTL&elements=SNWD,WTEQ&beginDate=2026-12-25&endDate=2026-12-30"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-30",
+      "sourceIds": [
+        "esri-mosquito-spur-20261230"
+      ],
+      "limitations": [
+        "Infrequent visitors at the car-top launch spur share the sole narrow open tip of the lake."
+      ],
+      "physicalSpaceScore": 6,
+      "physicalSpaceReason": "Single small dirt spur limits pull-off count, though low usage keeps overall space comfortable."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "summary": "No named local algae warning was found in current state notices. Statewide fish consumption guidance applies.",
+      "limitation": "Absence of a posted advisory does not establish recent local sampling at Big Mosquito Lake.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "nextReviewAction": "Check current official water notices and posted signs before summer fishing.",
+      "sourceIds": [
+        "wa-doh-mosquito-20261230",
+        "wa-nwta-mosquito-20261230"
+      ]
+    },
+    "stocking": {
+      "waterbody": "Big Mosquito Lake (Skamania)",
+      "status": "confirmed-record",
+      "summary": "WDFW recorded 2 confirmed Goldendale Hatchery fry deliveries on July 22, 2026 totaling 4,870 fry (1,294 tiger trout and 3,576 eastern brook trout).",
+      "limitation": "These counts are lake-wide fry releases (57.96 to 69.19 fish per pound) that require grow-out time before reaching catchable size; current survival and shore catch rates are unknown.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-06-15",
+      "sourceIds": [
+        "wdfw-plants-mosquito-20261230"
+      ],
+      "events": [
+        {
+          "date": "2026-07-22",
+          "through": "2026-07-22",
+          "status": "confirmed",
+          "species": "tiger trout",
+          "quantity": 1294,
+          "size": "57.96 fish per pound. Fry.",
+          "fishPerPound": 57.96,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-mosquito-20261230"
+          ],
+          "notes": "Released at BIG MOSQUITO LK (SKAM) (L3333) from Goldendale Hatchery."
+        },
+        {
+          "date": "2026-07-22",
+          "through": "2026-07-22",
+          "status": "confirmed",
+          "species": "eastern brook trout",
+          "quantity": 3576,
+          "size": "69.19 fish per pound. Fry.",
+          "fishPerPound": 69.19,
+          "lifeStage": "Fry",
+          "sourceIds": [
+            "wdfw-plants-mosquito-20261230"
+          ],
+          "notes": "Released at BIG MOSQUITO LK (SKAM) (L3333) from Goldendale Hatchery."
+        }
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "High-elevation lake stocked annually with tiger and eastern brook trout fry; winter snowpack restricts vehicle access until mid-summer.",
+      "sourceIds": [
+        "wdfw-plants-mosquito-20261230",
+        "wac-220-310-080-mosquito-20261230"
+      ],
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "trout-lake-creek-campground-bank",
+    "name": "Trout Lake Creek · campground bank",
+    "generalAreaName": "Trout Lake Creek Campground",
+    "state": "WA",
+    "region": "Trout Lake · Skamania County",
+    "waterType": "creek",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-30",
+    "lat": 46.05614,
+    "lng": -121.61272,
+    "driveMinutes": null,
+    "species": [
+      "trout"
+    ],
+    "description": "A rustic U.S. Forest Service campground (~2,200 feet) along Trout Lake Creek, a tributary of the White Salmon River, reached via unpaved forest roads.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "Dense conifer canopy completely conceals campground spurs and creekside sightlines in August 31, 2020 imagery.",
+      "bankQuantity": "Forest cover hides creek width, undercut banks, and open casting lanes.",
+      "bankQuality": "Creekside footing and overhanging brush cannot be assessed under closed canopy imagery.",
+      "accessEase": "Unpaved forest roads lead to a first-come, first-served loop closed for winter; exact parking pads remain hidden beneath timber.",
+      "waterManageability": "Small mountain creek depths and flows were not measured on site.",
+      "scenery": "Old-growth and second-growth conifer forest framing a clear Cascade tributary.",
+      "seasonalProspects": "Closed to fishing through May 28, 2027 under default stream rules; opens Saturday before Memorial Day through October 31 for resident trout.",
+      "evidence": "Supported by U.S. Forest Service recreation GIS (recareaid 31960), Recreation.gov facility 10352186, Skamania County skaParcels (10100000000000), WAC 220-310-080(2), and August 31, 2020 Esri World Imagery."
+    },
+    "sources": [
+      {
+        "id": "usfs-edw-tlc-20261230",
+        "title": "U.S. Forest Service Recreation Opportunities GIS (recareaid 31960, Campground: Trout Lake Creek)",
+        "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "checkedAt": "2026-12-30",
+        "kind": "agency inventory",
+        "supports": "Lists Trout Lake Creek Campground (46.056140, -121.612720) as closed, $15/night single and double sites, $5 extra vehicle; trailers and RVs not recommended."
+      },
+      {
+        "id": "recgov-tlc-20261230",
+        "title": "Recreation.gov, Trout Lake Creek Campground (10352186)",
+        "url": "https://www.recreation.gov/camping/campgrounds/10352186",
+        "checkedAt": "2026-12-30",
+        "kind": "facility listing",
+        "supports": "Confirms first-come, first-served campsites with Scan and Pay QR or cash on site, typically open May through mid-November."
+      },
+      {
+        "id": "ska-parcel-tlc-20261230",
+        "title": "Skamania County Parcel GIS (skaParcels Layer 2), parcel 10100000000000",
+        "url": "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/skaParcels/FeatureServer/2",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Confirms Gifford Pinchot National Forest parcel ownership under the United States of America."
+      },
+      {
+        "id": "wac-220-310-080-tlc-20261230",
+        "title": "Washington Administrative Code 220-310-080(2) (General stream game-fish season)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Unlisted freshwater streams open the Saturday before Memorial Day through October 31."
+      },
+      {
+        "id": "wac-220-312-010-tlc-20261230",
+        "title": "Washington Administrative Code 220-312-010 (Freshwater general rules)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-010",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Confirms Trout Lake Creek carries no special WAC 220-312-030 salmon opening."
+      },
+      {
+        "id": "wa-nwta-tlc-20261230",
+        "title": "Northwest Toxic Algae Monitoring Program",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "No active cyanobacteria warning found for Trout Lake Creek."
+      },
+      {
+        "id": "skam-cyano-tlc-20261230",
+        "title": "Skamania County Cyanobacteria Notice (August 27, 2026)",
+        "url": "https://www.skamaniacounty.gov/Home/Components/News/News/2426/15",
+        "publishedAt": "2026-08-27",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Regional Skamania County notice reports zero positive local toxic algae results."
+      },
+      {
+        "id": "esri-tlc-close-20261230",
+        "title": "Esri World Imagery export, Trout Lake Creek Campground (August 31, 2020)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.615026,46.054940,-121.610414,46.057340&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2020-08-31",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows continuous closed conifer canopy over the agency coordinate 46.05614, -121.61272, preventing pin verification for parking spurs or creek banks."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "August 31, 2020 Esri World Imagery shows continuous dense conifer canopy obscuring the campground road loop and parking spurs; on-site GPS or higher-resolution imagery is needed.",
+      "fishing": "Conifer canopy hides the Trout Lake Creek channel and bank edges completely; usable casting stands need on-site confirmation after the campground reopens in spring."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery exports (wide and close) captured August 31, 2020.",
+      "notes": "August 31, 2020 imagery shows solid conifer canopy hiding both the campground spurs and creek bank around the official USFS point 46.05614, -121.61272.",
+      "sourceIds": [
+        "esri-tlc-close-20261230"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short forest walks from creekside campsites to the stream edge; exact route and footing are hidden under canopy and need field confirmation."
+    },
+    "accessNotes": "Reached via unpaved Forest Service Road 8810 northwest of Trout Lake (~2,200 feet elevation). Trailers and RVs are not recommended. No potable water; Scan and Pay QR or cash on site for first-come, first-served camping.",
+    "retentionNotes": "No special WAC 220-312-030 rule lists Trout Lake Creek; default stream rules apply under WAC 220-310-080(2). Open Saturday before Memorial Day through October 31 for game fish (statewide trout limits; closed to salmon).",
+    "seasonNotes": "Closed to fishing November 1 through May 28, 2027. Campground operates seasonally, typically May through mid-November.",
+    "crowdNotes": "Rustic, lightly visited creekside forest campground with rough access roads.",
+    "currentStatus": {
+      "label": "Inactive (closed season; canopy hides pins)",
+      "summary": "Closed to fishing through May 28, 2027 and listed closed by the Forest Service; closed conifer canopy in August 31, 2020 imagery hides parking pads and bank edges.",
+      "checkedAt": "2026-12-30"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Exact day-use parking pullout coordinates and usable creek-bank casting footing under the conifer canopy.",
+      "Spring 2027 Forest Service opening date for Trout Lake Creek Campground and Forest Road 8810."
+    ],
+    "researchLog": [
+      "December 30, 2026: Re-screened legacy outside-range audit row 228 at 142.8 minutes (99.2 miles) non-live OSRM road time from Vancouver city center, bringing it inside the 150-minute screening limit.",
+      "Direct HTTP and headless Playwright checks of fs.usda.gov returned an Azure Front Door block message; confirmed closed winter status and fees via USFS EDW_RecreationOpportunities_01 GIS (recareaid 31960) and Recreation.gov 10352186.",
+      "Inspected August 31, 2020 wide and close Esri World Imagery showing complete conifer canopy over 46.05614, -121.61272; both parking and fishing pins stay null."
+    ],
+    "checkedAt": "2026-12-30",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-30",
+      "summary": "Federal ownership and campground status are confirmed, while closed fishing season, winter closure, and dense conifer canopy leave both parking and creek-bank pins unconfirmed.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "usfs-edw-tlc-20261230",
+        "recgov-tlc-20261230",
+        "ska-parcel-tlc-20261230",
+        "esri-tlc-close-20261230"
+      ],
+      "findings": [
+        "USFS GIS marks Trout Lake Creek Campground closed; Recreation.gov confirms first-come, first-served operation with Scan and Pay.",
+        "August 31, 2020 Esri World Imagery shows continuous timber canopy obscuring spurs and creek banks.",
+        "Unlisted creek follows default WAC 220-310-080(2) stream closure through May 28, 2027."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Trout Lake Creek is closed to fishing November 1 through May 28, 2027, the Forest Service lists the campground closed for winter, and dense conifer canopy hides parking pads and creek banks in available imagery.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-05-15",
+      "internalNote": "Inactive due to closed stream season (WAC 220-310-080(2), Nov 1 through May 28, 2027), USFS GIS openstatus='closed' (recareaid 31960), and unresolved accessAudit (closed canopy in Aug 31, 2020 imagery hides parking and bank pins). Note fs.usda.gov returned an Azure Front Door block on Dec 30, 2026. Start future recheck in May with https://www.recreation.gov/camping/campgrounds/10352186, https://www.fs.usda.gov/recarea/giffordpinchot/recarea/?recid=31960, and WAC 220-310-080 before Memorial Day weekend.",
+      "sourceUrls": [
+        "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0",
+        "https://www.recreation.gov/camping/campgrounds/10352186",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-30",
+      "sourceIds": [
+        "esri-tlc-close-20261230"
+      ],
+      "limitations": [
+        "Closed conifer canopy prevents aerial sightline assessment at creekside spurs and camp loops."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Dense forest cover obscures creekside campsite spacing and bank width in available imagery."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "summary": "No current algae warning was found for this creek on the state list or in county notices.",
+      "limitation": "Skamania County's August 27, 2026 notice reports toxic algae mats in the Columbia near Richland and no positive results in Skamania County. The lack of an algae warning does not establish recent sampling in Trout Lake Creek.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "nextReviewAction": "Recheck Northwest Toxic Algae and Skamania County notices before the May opening.",
+      "sourceIds": [
+        "wa-nwta-tlc-20261230",
+        "skam-cyano-tlc-20261230"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2026-11-01",
+        "through": "2027-05-28",
+        "checkedAt": "2026-12-30",
+        "reason": "Trout Lake Creek carries no year-round exception and closes November 1 through the Friday before Memorial Day under Washington Administrative Code 220-310-080(2).",
+        "internalNote": "Closed harvest season under WAC 220-310-080(2) (no accepted species can legally be kept Nov 1 through May 28, 2027). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-310-080 and WAC 220-312-030 before May 29, 2027.",
+        "sourceIds": [
+          "wac-220-310-080-tlc-20261230",
+          "wac-220-312-010-tlc-20261230"
+        ]
+      }
+    ],
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Closed through May 28, 2027; opens the Saturday before Memorial Day through October 31 under statewide stream trout limits.",
+      "sourceIds": [
+        "wac-220-310-080-tlc-20261230"
+      ],
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "cowlitz-winters-wdfw-bank",
+    "name": "Cowlitz River · Winters state access",
+    "generalAreaName": "Winters WDFW Access",
+    "state": "WA",
+    "region": "Toledo · Lewis County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-30",
+    "lat": 46.4139,
+    "lng": -122.88918,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "An undeveloped Washington Department of Fish and Wildlife shoreline parcel on the east side of the Interstate 5 Cowlitz River bridge, distinct from the west-side Mandy Road boat launch.",
+    "scores": {
+      "seclusion": null,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 6,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "Leafy floodplain canopy hides exact shoreline sightlines from the Interstate 5 bridge and adjacent Mandy Road homes.",
+      "bankQuantity": "Exact state-owned frontage boundaries relative to neighboring private parcels need field confirmation.",
+      "bankQuality": "Bank footing and brush clearing along the undeveloped wooded shoreline are hidden under trees.",
+      "accessEase": "Unpublished state access has no marked parking lot, launch, or restrooms; lawful off-road parking separate from adjacent private yards needs confirmation.",
+      "waterManageability": "Lower Cowlitz River flows fluctuate with upstream dam releases; shoreline depth and current were not measured on site.",
+      "scenery": "Wooded riverbend immediately downstream of the Interstate 5 crossing.",
+      "seasonalProspects": "Year-round Cowlitz River salmon, steelhead, and trout rules apply, while public parking and bank entry at this undeveloped parcel need confirmation.",
+      "evidence": "Supported by WDFW LocatorsWM layer 10 (ObjectID 636, FacilityID 30936), Lewis County BaseLayers parcel 012479002000 (State of Washington, 2.28 acres), Discover Lewis County Cowlitz River guide, WAC 220-312-030(18), and April 18, 2025 Esri World Imagery."
+    },
+    "sources": [
+      {
+        "id": "wdfw-loc-winters-20261230",
+        "title": "WDFW LocatorsWM Layer 10, ObjectID 636 (Winters, FacilityID 30936)",
+        "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "checkedAt": "2026-12-30",
+        "kind": "agency inventory",
+        "supports": "Maps Winters at 46.413898, -122.889178 as year-round, WebReady=0, with no launch, restrooms, or published directions (separate from I-5 Bridge ObjectID 269 on the west side)."
+      },
+      {
+        "id": "lewis-parcel-winters-20261230",
+        "title": "Lewis County BaseLayers GIS Layer 0, parcel 012479002000",
+        "url": "https://arcgis.lewiscountywa.gov/arcgispublic/rest/services/Public/BaseLayers/MapServer/0",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Confirms State of Washington owns the 2.28-acre undeveloped GOV parcel at 0 Mandy Road east of Interstate 5, bordered by private residential and recreational parcels."
+      },
+      {
+        "id": "dlc-cowlitz-winters-20261230",
+        "title": "Discover Lewis County, Cowlitz River Access",
+        "url": "https://discoverlewiscounty.com/outdoors/cowlitz-river/",
+        "checkedAt": "2026-12-30",
+        "kind": "regional visitor guide",
+        "supports": "Describes Winters east of the I-5 boat launch as open to the public year-round with no developed facilities."
+      },
+      {
+        "id": "wac-220-312-030-winters-20261230",
+        "title": "Washington Administrative Code 220-312-030(18) (Cowlitz River)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Governs salmon, hatchery steelhead, and trout seasons and limits on the lower Cowlitz River."
+      },
+      {
+        "id": "wa-doh-winters-20261230",
+        "title": "Washington State Department of Health, Fish Consumption Advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Statewide limits for bass and northern pikeminnow; no site-specific Cowlitz advisory listed."
+      },
+      {
+        "id": "wa-nwta-winters-20261230",
+        "title": "Northwest Toxic Algae Monitoring Program",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "No active cyanobacteria warning found for this Cowlitz River reach."
+      },
+      {
+        "id": "cowl-algae-winters-20261230",
+        "title": "Cowlitz County Blue-Green Algae Notices",
+        "url": "https://www.co.cowlitz.wa.us/1556/Blue-Green-Algae",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Regional lower-basin algae monitoring reference."
+      },
+      {
+        "id": "cowl-alerts-winters-20261230",
+        "title": "Cowlitz County Alert Center",
+        "url": "https://www.co.cowlitz.wa.us/AlertCenter.aspx",
+        "checkedAt": "2026-12-30",
+        "kind": "county alerts",
+        "supports": "Regional alert feed checked for closures or advisories."
+      },
+      {
+        "id": "esri-winters-636-20261230",
+        "title": "Esri World Imagery export, WDFW Winters ObjectID 636 vs. I-5 Bridge (April 18, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.892659,46.412098,-122.885697,46.415698&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-04-18",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows wooded state frontage east of the Interstate 5 bridge at 46.41390, -122.88918 with no striped or marked public parking lot, separate from the gravel I-5 / Mandy Road launch west of the bridge."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "April 18, 2025 imagery shows trees and Mandy Road frontage east of Interstate 5 with no striped public lot; legal parking boundaries separate from adjoining private properties need confirmation.",
+      "fishing": "Tree canopy covers the bank edge at WDFW ObjectID 636; a clear public trail and standing position inside State of Washington parcel 012479002000 need on-site confirmation."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery export captured April 18, 2025 plotting ObjectID 636 and cowlitz-i5-mandy-bank.",
+      "notes": "April 18, 2025 imagery places WDFW ObjectID 636 (Winters) inside wooded state land east of the Interstate 5 bridge, roughly 145 meters across the bridge corridor from the cleared gravel west-side Mandy Road launch.",
+      "sourceIds": [
+        "esri-winters-636-20261230"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Unmarked wooded entry off Mandy Road east of Interstate 5; legal parking setback and clear bank footpath need field confirmation."
+    },
+    "accessNotes": "Located off Mandy Road immediately east of Interstate 5 near Toledo. No restrooms, launch, or developed facilities exist on site. Neighboring parcels along Mandy Road and Cowlitz Loop Road are private; stay within state parcel boundaries.",
+    "retentionNotes": "January 1 through July 31, hatchery Chinook and hatchery coho are the only salmon you may keep, six a day with up to two adults. August 1 through December 31, hatchery coho are the only salmon you may keep, six a day with up to three adults. Salmon must be at least 12 inches. Hatchery steelhead are open all year, three a day and at least 20 inches. Trout are five a day and at least 8 inches from the Saturday before Memorial Day through March 31. Statewide trout limits apply from April 1 to the Friday before Memorial Day. Release wild steelhead, wild rainbow trout, and wild cutthroat trout. Salmon and steelhead anglers need a catch record card, and those 15 and older need the Columbia River Salmon and Steelhead Endorsement.",
+    "seasonNotes": "Open year-round for steelhead and trout with seasonal hatchery salmon openings; check WDFW emergency rules before visiting.",
+    "crowdNotes": "Little used compared with the developed west-side I-5 / Mandy Road boat launch.",
+    "currentStatus": {
+      "label": "Inactive (parking and bank route need field check)",
+      "summary": "State ownership and the year-round WDFW Winters inventory record are confirmed east of Interstate 5, while off-road parking and clear bank entry inside parcel 012479002000 need confirmation.",
+      "checkedAt": "2026-12-30"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Whether WDFW permits day-use parking along the Mandy Road shoulder or inside parcel 012479002000 clear of private yards.",
+      "Clear footpath and dry-foot bank-casting stance beneath the floodplain canopy east of the Interstate 5 bridge."
+    ],
+    "researchLog": [
+      "December 30, 2026: Reconciled audit row 150 at 68.5 minutes (58.5 miles) non-live OSRM road time from Vancouver city center after locating WDFW LocatorsWM/10 ObjectID 636 (FacilityID 30936, Winters, WebReady=0) on Lewis County State of Washington parcel 012479002000 (0 Mandy Road, 2.28 acres).",
+      "Confirmed distinct from west-side cowlitz-i5-mandy-bank (ObjectID 269, 46.413632, -122.891088) and separate from unpublished Jackson Highway / Pit 139 (ObjectID 637, 46.420254, -122.881551, covered on audit row 1023).",
+      "Read Discover Lewis County Cowlitz River bullet text in headless Playwright confirming the 'More info here.' text has no hyperlink attached; inspected April 18, 2025 Esri World Imagery plotting both pins."
+    ],
+    "checkedAt": "2026-12-30",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-30",
+      "summary": "State of Washington owns the 2.28-acre parcel east of Interstate 5 listed internally as WDFW Winters (ObjectID 636), while legal parking, parcel boundary signage, and bank footing need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "wdfw-loc-winters-20261230",
+        "lewis-parcel-winters-20261230",
+        "dlc-cowlitz-winters-20261230",
+        "esri-winters-636-20261230"
+      ],
+      "findings": [
+        "WDFW LocatorsWM/10 ObjectID 636 maps Winters as year-round and unpublished on the public web directory, with no launch or restrooms.",
+        "Lewis County BaseLayers confirms State of Washington owns parcel 012479002000 (0 Mandy Road, 2.28 acres).",
+        "No developed parking lot or cleared bank path appears in April 18, 2025 imagery."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "State ownership east of Interstate 5 (Winters) is confirmed, while legal off-road parking boundaries and a clear public bank-fishing path separate from neighboring private parcels need confirmation.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-02-15",
+      "internalNote": "Inactive due to unresolved accessAudit: WDFW LocatorsWM/10 ObjectID 636 (WebReady=0) aligns with State of Washington parcel 012479002000 (2.28 acres, 0 Mandy Road), yet no developed lot or published WDFW facility page exists. Start future recheck with WDFW water-access publications (WebReady promotion check), Lewis County parcel boundaries for 012479002000, and https://discoverlewiscounty.com/outdoors/cowlitz-river/.",
+      "sourceUrls": [
+        "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/10",
+        "https://arcgis.lewiscountywa.gov/arcgispublic/rest/services/Public/BaseLayers/MapServer/0",
+        "https://discoverlewiscounty.com/outdoors/cowlitz-river/"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-30",
+      "sourceIds": [
+        "esri-winters-636-20261230"
+      ],
+      "limitations": [
+        "Floodplain tree cover obscures actual bank-level sightlines from Interstate 5 and neighboring Mandy Road yards."
+      ],
+      "physicalSpaceScore": null,
+      "physicalSpaceReason": "Dense riparian canopy prevents verifying usable bank length and spacing inside parcel 012479002000."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "summary": "No fish-consumption advisory names this water, and no algae advisory is posted for it.",
+      "limitation": "Statewide limits on bass and northern pikeminnow still apply. No recent water or fish test from this bank was found.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "nextReviewAction": "Recheck the local manager, county health notices, statewide toxin records, and fish-consumption advisories.",
+      "sourceIds": [
+        "wa-doh-winters-20261230",
+        "cowl-alerts-winters-20261230",
+        "wa-nwta-winters-20261230",
+        "cowl-algae-winters-20261230"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Matches lower Cowlitz River year-round steelhead and trout rules plus seasonal hatchery salmon, while site access and parking need confirmation.",
+      "sourceIds": [
+        "wac-220-312-030-winters-20261230"
+      ],
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "klickitat-lyle-trailhead-bank",
+    "name": "Klickitat River · Lyle Trailhead bank",
+    "generalAreaName": "Klickitat State Park Trail Lyle Trailhead",
+    "state": "WA",
+    "region": "Lyle · Klickitat County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-30",
+    "lat": 45.69685,
+    "lng": -121.29075,
+    "driveMinutes": null,
+    "species": [
+      "salmon",
+      "trout"
+    ],
+    "description": "The paved Washington State Parks Lyle Trailhead lot on the lower Klickitat River immediately north of State Route 14 and east of the highway bridge.",
+    "scores": {
+      "seclusion": 3,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 7,
+      "seasonalProspects": null,
+      "evidence": 6
+    },
+    "scoreReasons": {
+      "seclusion": "Directly beside State Route 14, the highway bridge, trailhead parking, and nearby Lyle homes with broad open sightlines.",
+      "bankQuantity": "Public State Parks bank frontage usable without crossing private or tribal parcels needs boundary verification.",
+      "bankQuality": "Steep rock embankments and shoreline footing below the trailhead lot need on-site confirmation.",
+      "accessEase": "Paved Lyle Trailhead parking is verified in June 12, 2025 imagery; lawful descent paths down to the river bank clear of private or tribal treaty areas need confirmation.",
+      "waterManageability": "Lower Klickitat River depth, current, and seasonal glacial turbidity near the Columbia confluence were not measured on site.",
+      "scenery": "Open dry Columbia Gorge bluffs framing the mouth of the Klickitat River.",
+      "seasonalProspects": "Below Fisher Hill Bridge, WAC 220-312-030(41)(a) opens spring, summer, and fall salmon, hatchery steelhead, and trout, while February 1 through March 31 stays closed for game fish, salmon, and steelhead.",
+      "evidence": "Supported by Washington State Parks Klickitat State Park Trail page, WA Statewide Parcels (03123400100000), WDFW Fisher Hill Wildlife Area Unit page, WAC 220-312-030(41), WDFW emergency rules, and June 12, 2025 Esri World Imagery."
+    },
+    "sources": [
+      {
+        "id": "wa-parks-kt-20261230",
+        "title": "Washington State Parks, Klickitat State Park Trail",
+        "url": "https://parks.wa.gov/find-parks/state-parks/klickitat-state-park-trail",
+        "checkedAt": "2026-12-30",
+        "kind": "agency listing",
+        "supports": "Confirms public Lyle Trailhead access on the Klickitat State Park Trail."
+      },
+      {
+        "id": "wa-parcel-lyle-th-20261230",
+        "title": "Washington Statewide Parcels GIS, Klickitat County parcel 03123400100000",
+        "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Shows tax-exempt land-use code 67 public parcel (assessed land value $0) covering the Lyle Trailhead lot and adjacent bank east of the bridge."
+      },
+      {
+        "id": "wdfw-fisher-hill-20261230",
+        "title": "WDFW Fisher Hill Wildlife Area Unit",
+        "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/fisher-hill-wildlife-area-unit",
+        "checkedAt": "2026-12-30",
+        "kind": "agency inventory",
+        "supports": "States the upstream Fisher Hill unit has no available parking and notes Yakama Nation treaty subsistence and ceremonial fishing upstream of Fisher Hill Road Bridge."
+      },
+      {
+        "id": "wac-220-312-030-lyle-20261230",
+        "title": "Washington Administrative Code 220-312-030(41) (Klickitat River)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Opens mouth to Fisher Hill Bridge seasonally for salmon, steelhead, and trout (closed Feb 1 through Mar 31) and closes Fisher Hill Bridge to 400 feet above #5 fishway (Lyle Falls fishway)."
+      },
+      {
+        "id": "wdfw-er-sturg-bonn-lyle-20261230",
+        "title": "WDFW Emergency Rule, Sturgeon Retention Closes in Bonneville Pool (December 18, 2026)",
+        "url": "https://wdfw.wa.gov/fishing/regulations/emergency-rules/sturgeon-retention-closes-bonneville-pool-2026-12",
+        "publishedAt": "2026-12-18",
+        "checkedAt": "2026-12-30",
+        "kind": "emergency rule",
+        "supports": "Closes white sturgeon retention from Bonneville Dam to The Dalles Dam and adjacent Washington tributaries starting January 1, 2027 until further notice."
+      },
+      {
+        "id": "wa-doh-lyle-20261230",
+        "title": "Washington State Department of Health, Fish Consumption Advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Statewide mercury advice for bass and northern pikeminnow."
+      },
+      {
+        "id": "wa-nwta-lyle-20261230",
+        "title": "Northwest Toxic Algae Monitoring Program",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "No active cyanobacteria warning found for the lower Klickitat River."
+      },
+      {
+        "id": "esri-lyle-th-20261230",
+        "title": "Esri World Imagery export, Klickitat Trail Lyle Trailhead (June 12, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-121.293243,45.694947,-121.287517,45.697947&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-06-12",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows the paved trailhead parking lot at 45.69688, -121.29010 immediately north of State Route 14 and the adjacent bank at 45.69685, -121.29075."
+      }
+    ],
+    "parking": {
+      "lat": 45.69688,
+      "lng": -121.2901,
+      "label": "Klickitat Trail Lyle Trailhead paved lot",
+      "confidence": "Centered on the paved public trailhead parking lot north of State Route 14 and east of the Klickitat River bridge visible in June 12, 2025 Esri World Imagery.",
+      "notes": "Discover Pass required at Washington State Parks trailheads.",
+      "sourceIds": [
+        "wa-parks-kt-20261230",
+        "wa-parcel-lyle-th-20261230",
+        "esri-lyle-th-20261230"
+      ]
+    },
+    "fishing": null,
+    "pinGaps": {
+      "fishing": "Exact boundary lines between public trailhead frontage, private parcels, and Yakama Nation treaty sites downstream near Lyle Point need confirmation alongside safe descent footing down the bank below the parking lot."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery exports (wide and close) captured June 12, 2025.",
+      "notes": "June 12, 2025 imagery confirms the paved trailhead lot east of the State Route 14 Klickitat River bridge, sloped riverbank immediately west of the lot, and trail corridor leading upstream.",
+      "sourceIds": [
+        "esri-lyle-th-20261230"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short distance from the paved lot edge to the sloped east bank; dry-foot casting ledges and public-boundary markers need field confirmation."
+    },
+    "accessNotes": "Located on the north side of Washington State Route 14 immediately east of the Klickitat River bridge in Lyle. Discover Pass required. Do not enter Lyle Point tribal land south of the railroad or cross onto private parcels.",
+    "retentionNotes": "From the mouth (Burlington Northern Railroad Bridge) to Fisher Hill Bridge under WAC 220-312-030(41)(a): April 1 through Friday before Memorial Day, open Mondays, Wednesdays, and Saturdays only for salmon and steelhead (daily limit 2, release wild Chinook; anti-snagging and night closure). Saturday before Memorial Day through January 31: game fish open (trout daily limit 2, min 14 in); salmon open (daily limit 6, up to 2 adults; release wild Chinook through July 31); hatchery steelhead open through June 30 and November 1 through January 31 (daily limit 3, min 20 in; closed July 1 through October 31). February 1 through March 31 is closed to game fish, salmon, and steelhead. Note WAC 220-312-030(41)(b) closes Fisher Hill Bridge to 400 feet above #5 fishway (Lyle Falls fishway). Sturgeon retention closes January 1, 2027 in Bonneville Pool and adjacent Washington tributaries until further notice.",
+    "seasonNotes": "Mouth to Fisher Hill Bridge closes February 1 through March 31 under permanent rules; April 1 opening is Monday, Wednesday, and Saturday only through late May.",
+    "crowdNotes": "Popular trailhead lot shared by hikers, cyclists, and seasonal anglers.",
+    "currentStatus": {
+      "label": "Inactive (bank footing and boundaries need check)",
+      "summary": "Paved public Lyle Trailhead parking is verified, while safe shore descent footing and exact public-vs-tribal boundary lines below the lot need confirmation.",
+      "checkedAt": "2026-12-30"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Safe descent footing and usable casting ledges on public parcel 03123400100000 below the trailhead lot.",
+      "Exact posted parcel boundaries separating public trailhead shoreline from tribal and private lots."
+    ],
+    "researchLog": [
+      "December 30, 2026: Reconciled audit row 209 at 103.2 minutes (79.7 miles) non-live OSRM road time from Vancouver city center, promoting the public Lyle Trailhead to a mapped inactive unresolved listing while leaving Fisher Hill (no parking) and Lyle Sandbar (charitable/conservation parcel 02120313001600 tied to Lyle Point) off the map.",
+      "Verified WDFW Fisher Hill Wildlife Area Unit page in headless Playwright (no available parking; Yakama Nation treaty fishing upstream of Fisher Hill Bridge) and Bonneville Pool sturgeon emergency rule.",
+      "Inspected June 12, 2025 Esri World Imagery placing the paved Lyle Trailhead parking pin at 45.69688, -121.29010 and marker at 45.69685, -121.29075."
+    ],
+    "checkedAt": "2026-12-30",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-30",
+      "summary": "Public paved parking at the Lyle Trailhead is verified, while steep bank descent footing and posted public-versus-tribal shoreline boundaries need confirmation.",
+      "parkingVerified": true,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "wa-parks-kt-20261230",
+        "wa-parcel-lyle-th-20261230",
+        "wdfw-fisher-hill-20261230",
+        "esri-lyle-th-20261230"
+      ],
+      "findings": [
+        "WA Statewide Parcels confirms public land-use code 67 parcel 03123400100000 at the Lyle Trailhead.",
+        "June 12, 2025 Esri World Imagery confirms the paved parking lot east of the State Route 14 bridge.",
+        "Bank descent footing and exact boundaries separating public trailhead ground from tribal and private land remain unconfirmed."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Paved Lyle Trailhead parking is verified, while steep bank descent footing and exact boundaries separating public trailhead frontage from tribal and private parcels need confirmation.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-03-15",
+      "internalNote": "Inactive due to unresolved accessAudit: State Parks parcel 03123400100000 paved parking (45.69688, -121.29010) is verified, while safe shore-access footing and public-vs-tribal shoreline boundary lines need field confirmation. Distinct from excluded Lyle Point (row 208) and no-parking Fisher Hill Wildlife Area Unit. Start future recheck with https://parks.wa.gov/find-parks/state-parks/klickitat-state-park-trail, https://wdfw.wa.gov/places-to-go/wildlife-areas/fisher-hill-wildlife-area-unit, and https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030.",
+      "sourceUrls": [
+        "https://parks.wa.gov/find-parks/state-parks/klickitat-state-park-trail",
+        "https://wdfw.wa.gov/places-to-go/wildlife-areas/fisher-hill-wildlife-area-unit",
+        "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-30",
+      "sourceIds": [
+        "esri-lyle-th-20261230"
+      ],
+      "limitations": [
+        "Adjacent State Route 14 bridge traffic, trailhead parking lot, and nearby residences create continuous open sightlines."
+      ],
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "Compact sloped bank between the highway bridge embankment and trailhead lot."
+    },
+    "waterQuality": {
+      "category": "combined",
+      "status": "caution",
+      "summary": "Statewide advice applies. Children and people who are or may become pregnant or are nursing should eat no more than two meals of bass per month. No one should eat northern pikeminnow.",
+      "limitation": "No recent water or fish test from this bank was found.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "nextReviewAction": "Check the state fish advice and algae list.",
+      "sourceIds": [
+        "wa-nwta-lyle-20261230",
+        "wa-doh-lyle-20261230"
+      ]
+    },
+    "scheduledClosures": [
+      {
+        "from": "2027-02-01",
+        "through": "2027-03-31",
+        "checkedAt": "2026-12-30",
+        "reason": "The lower Klickitat River from the mouth to Fisher Hill Bridge is closed to game fish, salmon, and steelhead from February 1 through March 31 under Washington Administrative Code 220-312-030(41)(a).",
+        "internalNote": "Closed harvest season under WAC 220-312-030(41)(a) (no accepted species can legally be kept February 1 through March 31). Start future recheck at https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030 and WDFW emergency rules before April 1, 2027 (Monday, Wednesday, Saturday spring opening).",
+        "sourceIds": [
+          "wac-220-312-030-lyle-20261230"
+        ]
+      }
+    ],
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Strong seasonal salmon, steelhead, and trout reach below Fisher Hill Bridge, closed February 1 through March 31.",
+      "sourceIds": [
+        "wac-220-312-030-lyle-20261230",
+        "wdfw-er-sturg-bonn-lyle-20261230"
+      ],
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  {
+    "id": "cowlitz-catlin-rotary-park-bank",
+    "name": "Cowlitz River · Catlin Rotary Park bank",
+    "generalAreaName": "Catlin Rotary Park",
+    "state": "WA",
+    "region": "Kelso · Cowlitz County",
+    "waterType": "river",
+    "waterSpeed": [],
+    "waterSpeedBasis": "unknown",
+    "waterSpeedCheckedAt": "2026-12-30",
+    "lat": 46.14449,
+    "lng": -122.91571,
+    "driveMinutes": null,
+    "species": [
+      "trout",
+      "salmon"
+    ],
+    "description": "A Cowlitz County-owned riverfront park parcel south of Allen Street Bridge on the west bank of the lower Cowlitz River in Kelso.",
+    "scores": {
+      "seclusion": 2,
+      "bankQuantity": null,
+      "bankQuality": null,
+      "accessEase": null,
+      "waterManageability": null,
+      "scenery": 5,
+      "seasonalProspects": null,
+      "evidence": 5
+    },
+    "scoreReasons": {
+      "seclusion": "Urban levee frontage directly beside Allen Street Bridge, commercial lots, and downtown Kelso across the river creates wide-open public sightlines.",
+      "bankQuantity": "A narrow mowed levee apron borders the riprap bank south of Allen Street Bridge.",
+      "bankQuality": "Riprap bank footing and steep drop-off into tidal lower Cowlitz water need on-site confirmation.",
+      "accessEase": "County-owned park land lies south of Allen Street Bridge, while whether adjacent paved lots are open to public angler parking needs confirmation.",
+      "waterManageability": "Lower Cowlitz tidal fluctuations and current past the riprap toe were not measured on site.",
+      "scenery": "Urban river corridor with views of the Allen Street and railroad bridges.",
+      "seasonalProspects": "Mouth-to-Lexington Bridge lower Cowlitz rules run year-round for steelhead and trout with seasonal hatchery salmon, while safe footing and angler parking need confirmation.",
+      "evidence": "Supported by Cowlitz County Property App parcels 21005 (75 Catlin Street) and 21008 (200 SW 1st Avenue), WAC 220-312-030(18)(a), Cowlitz County advisory feeds, and June 10, 2025 Esri World Imagery."
+    },
+    "sources": [
+      {
+        "id": "cowlitz-parcel-21005-20261230",
+        "title": "Cowlitz County Property App, parcel 21005 (prop_id 3035194, 75 Catlin Street)",
+        "url": "https://cowlitzinfo.net/CowlitzPropertyApp/CowlitzPropertyApp/Zoner/property_detail?prop_id=3035194",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Confirms Cowlitz County owns the riverfront park parcel at 75 Catlin Street south of Allen Street Bridge."
+      },
+      {
+        "id": "cowlitz-parcel-21008-20261230",
+        "title": "Cowlitz County Property App, parcel 21008 (prop_id 3035197, 200 SW 1st Avenue)",
+        "url": "https://cowlitzinfo.net/CowlitzPropertyApp/CowlitzPropertyApp/Zoner/property_detail?prop_id=3035197",
+        "checkedAt": "2026-12-30",
+        "kind": "property ownership",
+        "supports": "Confirms Cowlitz County owns the adjoining parcel containing the paved parking aisle behind the riverfront strip."
+      },
+      {
+        "id": "wac-220-312-030-catlin-20261230",
+        "title": "Washington Administrative Code 220-312-030(18)(a) (Cowlitz River, mouth to Lexington Bridge)",
+        "url": "https://app.leg.wa.gov/wac/default.aspx?cite=220-312-030",
+        "checkedAt": "2026-12-30",
+        "kind": "regulations",
+        "supports": "Governs salmon, hatchery steelhead, and trout seasons and limits from the mouth to Lexington Bridge."
+      },
+      {
+        "id": "wa-doh-catlin-20261230",
+        "title": "Washington State Department of Health, Fish Consumption Advisories",
+        "url": "https://doh.wa.gov/community-and-environment/food/fish/advisories",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Statewide limits for bass and northern pikeminnow; no site-specific Cowlitz advisory listed."
+      },
+      {
+        "id": "wa-nwta-catlin-20261230",
+        "title": "Northwest Toxic Algae Monitoring Program",
+        "url": "https://www.nwtoxicalgae.org/",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "No active cyanobacteria warning found for this Cowlitz River reach."
+      },
+      {
+        "id": "cowl-algae-catlin-20261230",
+        "title": "Cowlitz County Blue-Green Algae Notices",
+        "url": "https://www.co.cowlitz.wa.us/1556/Blue-Green-Algae",
+        "checkedAt": "2026-12-30",
+        "kind": "health advisory",
+        "supports": "Regional lower-basin algae monitoring reference."
+      },
+      {
+        "id": "cowl-alerts-catlin-20261230",
+        "title": "Cowlitz County Alert Center",
+        "url": "https://www.co.cowlitz.wa.us/AlertCenter.aspx",
+        "checkedAt": "2026-12-30",
+        "kind": "county alerts",
+        "supports": "Regional alert feed checked for closures or advisories."
+      },
+      {
+        "id": "esri-catlin-close-20261230",
+        "title": "Esri World Imagery export, Catlin Rotary Park (June 10, 2025)",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-122.918019,46.143290,-122.913401,46.145690&bboxSR=4326&imageSR=4326&size=960,720&format=jpg&f=image",
+        "publishedAt": "2025-06-10",
+        "checkedAt": "2026-12-30",
+        "kind": "aerial imagery",
+        "supports": "Shows the mowed riverbank strip south of Allen Street Bridge at 46.14449, -122.91571 beside adjacent paved county parking lanes."
+      }
+    ],
+    "parking": null,
+    "fishing": null,
+    "pinGaps": {
+      "parking": "County-owned parking aisles beside 200 SW 1st Avenue appear signed or adjacent to county office buildings in June 10, 2025 imagery; public day-use angler parking permission and time limits need confirmation.",
+      "fishing": "Steep rock riprap lining the levee edge below the mowed park grass needs on-site confirmation of safe dry-foot casting ledges and City of Kelso park-use rules."
+    },
+    "visualVerification": {
+      "status": "partial",
+      "method": "Centered Esri World Imagery exports (wide and close) captured June 10, 2025.",
+      "notes": "June 10, 2025 imagery confirms the mowed riverfront lawn immediately south of Allen Street Bridge, steep riprap river edge, and adjoining paved county parking aisles.",
+      "sourceIds": [
+        "esri-catlin-close-20261230"
+      ]
+    },
+    "walk": {
+      "minutes": null,
+      "description": "Short level walk across the lawn from the adjacent county lot edge to the top of the riprap levee; safe bank footing needs field confirmation."
+    },
+    "accessNotes": "Located south of Allen Street Bridge on the west bank of the Cowlitz River in Kelso. Adjacent parking sits beside county government buildings; confirm posted public parking signage before leaving a vehicle.",
+    "retentionNotes": "January 1 through July 31, hatchery Chinook and hatchery coho are the only salmon you may keep, six a day with up to two adults. August 1 through December 31, hatchery coho are the only salmon you may keep, six a day with up to three adults. Salmon must be at least 12 inches. Hatchery steelhead are open all year, three a day and at least 20 inches. Trout are five a day and at least 8 inches from the Saturday before Memorial Day through March 31. Statewide trout limits apply from April 1 to the Friday before Memorial Day. Release wild steelhead, wild rainbow trout, and wild cutthroat trout. Salmon and steelhead anglers need a catch record card, and those 15 and older need the Columbia River Salmon and Steelhead Endorsement.",
+    "seasonNotes": "Open year-round for steelhead and trout with seasonal hatchery salmon openings; check WDFW emergency rules before visiting.",
+    "crowdNotes": "Urban riverfront pocket park shared with bridge pedestrians and nearby office visitors.",
+    "currentStatus": {
+      "label": "Inactive (parking signage and bank footing need check)",
+      "summary": "Public Cowlitz County ownership south of Allen Street Bridge is confirmed, while public angler parking rules and safe riprap bank footing need confirmation.",
+      "checkedAt": "2026-12-30"
+    },
+    "history": {
+      "visited": false,
+      "notes": ""
+    },
+    "unknowns": [
+      "Posted public angler parking permissions and time limits on parcel 21008 beside county office buildings.",
+      "Safe dry-foot casting ledges down the riprap bank and any City of Kelso park-rule postings."
+    ],
+    "researchLog": [
+      "December 30, 2026: Added during the Southwest Washington municipal and county park sweep at 47.1 minutes (39.5 miles) non-live OSRM road time from Vancouver city center, 1.29 miles from coweeman-tam-oshanter-park-bank.",
+      "Confirmed Cowlitz County ownership of parcels 21005 (75 Catlin Street, prop_id 3035194) and 21008 (200 SW 1st Avenue, prop_id 3035197). Note https://www.kelso.gov/facilities/facility/details/Catlin-Rotary-Park-3 resolved to Heerensperger Field at Tam O'Shanter Park.",
+      "Inspected June 10, 2025 wide and close Esri World Imagery showing the mowed bank strip at 46.14449, -122.91571."
+    ],
+    "checkedAt": "2026-12-30",
+    "accessAudit": {
+      "status": "unresolved",
+      "checkedAt": "2026-12-30",
+      "summary": "Cowlitz County owns the riverfront strip south of Allen Street Bridge, while public angler parking rules on adjacent office lots and safe footing on the riprap bank need confirmation.",
+      "parkingVerified": false,
+      "fishingVerified": false,
+      "routeVerified": false,
+      "sourceIds": [
+        "cowlitz-parcel-21005-20261230",
+        "cowlitz-parcel-21008-20261230",
+        "esri-catlin-close-20261230"
+      ],
+      "findings": [
+        "Cowlitz County Property App confirms county ownership of 21005 (75 Catlin Street) and 21008 (200 SW 1st Avenue).",
+        "June 10, 2025 imagery shows a narrow mowed levee lawn atop steep riprap beside office-adjacent parking aisles.",
+        "Posted municipal park rules and angler parking permissions remain unconfirmed."
+      ]
+    },
+    "availability": {
+      "active": false,
+      "reason": "Public Cowlitz County ownership at Catlin Rotary Park south of Allen Street Bridge is confirmed, while public angler parking permissions beside adjacent county offices and safe riprap bank footing need confirmation.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-02-15",
+      "internalNote": "Inactive due to unresolved accessAudit: county ownership of parcels 21005 and 21008 is verified, while parking signage (office vs. public park) and safe riprap casting ledges need field confirmation. Note kelso.gov Catlin-Rotary-Park-3 redirected to Heerensperger Field on Dec 30, 2026. Start future recheck with https://www.kelso.gov/, https://cowlitzinfo.net/CowlitzPropertyApp/CowlitzPropertyApp/Zoner/property_detail?prop_id=3035194, and on-site signage at 75 Catlin Street.",
+      "sourceUrls": [
+        "https://cowlitzinfo.net/CowlitzPropertyApp/CowlitzPropertyApp/Zoner/property_detail?prop_id=3035194",
+        "https://cowlitzinfo.net/CowlitzPropertyApp/CowlitzPropertyApp/Zoner/property_detail?prop_id=3035197"
+      ]
+    },
+    "privacyReview": {
+      "checkedAt": "2026-12-30",
+      "sourceIds": [
+        "esri-catlin-close-20261230"
+      ],
+      "limitations": [
+        "Allen Street Bridge traffic, county offices, and downtown Kelso across the river maintain continuous public sightlines."
+      ],
+      "physicalSpaceScore": 4,
+      "physicalSpaceReason": "Compact mowed urban park apron bordered by bridge abutment and parking lot."
+    },
+    "waterQuality": {
+      "status": "none-found",
+      "summary": "No fish-consumption advisory names this water, and no algae advisory is posted for it.",
+      "limitation": "Statewide limits on bass and northern pikeminnow still apply. No recent water or fish test from this bank was found.",
+      "checkedAt": "2026-12-30",
+      "nextReviewAt": "2027-01-13",
+      "nextReviewAction": "Recheck the local manager, county health notices, statewide toxin records, and fish-consumption advisories.",
+      "sourceIds": [
+        "wa-doh-catlin-20261230",
+        "cowl-alerts-catlin-20261230",
+        "wa-nwta-catlin-20261230",
+        "cowl-algae-catlin-20261230"
+      ]
+    },
+    "seasonality": {
+      "monthlyScores": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rationale": "Matches lower Cowlitz River mouth-to-Lexington Bridge rules with year-round steelhead and trout plus seasonal hatchery salmon.",
+      "sourceIds": [
+        "wac-220-312-030-catlin-20261230"
+      ],
+      "reviewedAt": "2026-12-30"
+    }
   }
 ]
