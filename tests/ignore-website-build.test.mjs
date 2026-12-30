@@ -69,7 +69,7 @@ test('builds on invalid identifiers, matching commits, command failures and miss
 test('preserves deployment settings and invokes the filter without dependencies', () => {
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
   assert.deepEqual(config.regions, ['pdx1']);
-  assert.deepEqual(config.git.deploymentEnabled, { 'migrate-supabase': false, 'twt3/stocking-display': false });
+  assert.deepEqual(config.git.deploymentEnabled, { '**': false, main: true });
   assert.deepEqual(config.crons, [{ path: '/api/notifications/run', schedule: '15 14 * * *' }]);
   assert.equal(config.ignoreCommand, 'node scripts/ignore-website-build.mjs');
 });
