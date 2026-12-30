@@ -5,12 +5,12 @@ created: 2026-12-30
 updated: 2026-12-30
 sources:
   - data/coverage-expansion-2026-12-30-cascade-foothill-reservoirs-gaps.json
-verified_at: 74f6fa6
+verified_at: 6886b3e
 ---
 
 # Cascade foothill, hydro-utility reservoir, and national-forest shore-access gaps, December 30, 2026
 
-This report documents the Cascade foothill, hydro-utility reservoir, and national-forest shore-access sweep inside the existing bounds (`43.8` to `48.0` degrees north, `125.0` to `120.0` degrees west) and the 150-minute non-live Open Source Routing Machine (OSRM) road screening limit from Vancouver, Washington city center (`45.6387, -122.6615`). Starting from pull request #117 (`74f6fa6`, `768` locations: `274` Washington and `494` Oregon), this pass adds `6` inactive unresolved listings (`4` Oregon and `2` Washington), updates `21` baseline rows in `data/coverage-audit.json` (`16` legacy outside-range rows and `5` parcel-rechecked unresolved rows), and appends `10` newly screened gap rows (`3` added, `5` excluded, and `2` outside-range). The catalog grows to `774` locations (`276` Washington and `498` Oregon), `data/coverage-audit.json` grows from `1,867` to `1,877` rows, existing matches rise from `294` to `302`, exclusions rise from `487` to `492`, outside-range entries drop from `289` to `278`, duplicate entries rise from `49` to `50`, unresolved entries move from `80` to `81` (all dated `2026-12-30`), and deferred entries stay at `0`. All `768` baseline spot records stay byte-for-byte unchanged.
+This report documents the Cascade foothill, hydro-utility reservoir, and national-forest shore-access sweep inside the existing bounds (`43.8` to `48.0` degrees north, `125.0` to `120.0` degrees west) and the 150-minute non-live Open Source Routing Machine (OSRM) road screening limit from Vancouver, Washington city center (`45.6387, -122.6615`). Starting from pull request #117 (`6886b3e`, `768` locations: `274` Washington and `494` Oregon), this pass adds `6` inactive unresolved listings (`4` Oregon and `2` Washington), updates `21` baseline rows in `data/coverage-audit.json` (`16` legacy outside-range rows and `5` parcel-rechecked unresolved rows), and appends `10` newly screened gap rows (`3` added, `5` excluded, and `2` outside-range). The catalog grows to `774` locations (`276` Washington and `498` Oregon), `data/coverage-audit.json` grows from `1,867` to `1,877` rows, existing matches rise from `294` to `302`, exclusions rise from `487` to `492`, outside-range entries drop from `289` to `278`, duplicate entries rise from `49` to `50`, unresolved entries move from `80` to `81` (all dated `2026-12-30`), and deferred entries stay at `0`. All `768` baseline spot records stay byte-for-byte unchanged.
 
 ## Contents
 
