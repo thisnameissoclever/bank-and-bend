@@ -18,11 +18,27 @@
       "date": "2026-12-31",
       "leadsFound": 1074,
       "notes": "Paged all 1,074 boating access sites. Unmatched names were compared with the catalog and coverage audit. Forty unmatched sites inside the 150-minute screen were road-timed. Twelve in-range unmatched leads stay unresolved with per-lead missing facts."
+    },
+    {
+      "state": "WA",
+      "bounds": "Washington catalog counties and corridors listed above",
+      "source": "WDFW fishing locations, county and municipal parks, ports, utilities, land trusts, and paid operators recorded in data/coverage-audit.json and the December 28 through 30 expansion ledgers",
+      "date": "2026-12-31",
+      "leadsFound": 0,
+      "notes": "Reconciled those inventories against data/coverage-audit.json and the December 28 through 30 dated expansion ledgers. No new unmatched in-scope Washington bank was added from that rematch. Live December 31 GIS queries are recorded in the WDFW planned search."
+    },
+    {
+      "state": "OR",
+      "bounds": "Oregon catalog counties and corridors listed above",
+      "source": "ODFW fishing inventories, parks, ports, utilities, land trusts, and paid operators recorded in data/coverage-audit.json and the December 28 through 30 expansion ledgers",
+      "date": "2026-12-31",
+      "leadsFound": 0,
+      "notes": "Reconciled those inventories against data/coverage-audit.json and the December 28 through 30 dated expansion ledgers. No new unmatched in-scope Oregon bank was added from that rematch. Live December 31 GIS queries are recorded in the Oregon State Marine Board planned search."
     }
   ],
   "secondPass": {
     "date": "2026-12-31",
-    "method": "Independent rematch of unmatched inventory rows against data/spots.json and data/coverage-audit.json, then OSRM screening of unmatched OSMB leads.",
+    "method": "Independent rematch of unmatched WDFW and Oregon State Marine Board rows, plus reconciliation of park, port, utility, land-trust, and paid-operator inventories against data/spots.json, data/coverage-audit.json, and the December 28 through 30 expansion ledgers.",
     "result": "No new confirmed fishing access. Twelve in-range unmatched Oregon State Marine Board leads stay off the map as unresolved because bank-fishing permission, a legal route, or a dry casting position still need evidence."
   },
   "screenedUnmatchedOsmb": [
