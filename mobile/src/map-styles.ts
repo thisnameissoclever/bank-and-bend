@@ -2,6 +2,8 @@ import {StyleSheet} from 'react-native';
 import {EXPLORE_LEGEND_BOTTOM} from './map-layout';
 export const m = StyleSheet.create({
   surface: {flex: 1, backgroundColor: '#091713', overflow: 'hidden'},
+  locationHalo: {width: 36, height: 36, borderRadius: 18, backgroundColor: '#278cff55', alignItems: 'center', justifyContent: 'center'},
+  locationDot: {width: 22, height: 22, borderRadius: 11, backgroundColor: '#1681ff', borderWidth: 3, borderColor: '#fff', elevation: 3, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 2, shadowOffset: {width: 0, height: 1}},
   pin: {alignItems: 'center'},
   dot: {width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: '#f1f6d2'},
   pinTop: {height: 34, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3},

@@ -1,5 +1,6 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {PanResponder, Platform, Pressable, Text, View} from 'react-native';
+import {AppState, PanResponder, Platform, Pressable, Text, View} from 'react-native';
+import * as Location from 'expo-location';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import Constants from 'expo-constants';
@@ -22,6 +23,8 @@ import {
 } from './map-layout';
 import {MapPin, mapPinLabel} from './MapPin';
 import {m} from './map-styles';
+import {LocationDot} from './LocationDot';
+import {createLocationDotWatch, type DotPosition} from './location-dot';
 
 const KEY = 'explore-map-region';
 function validRegion(value: unknown): value is Region {
@@ -47,6 +50,8 @@ export function ExploreMap({
   searchQuery = '',
   locationRoute,
   satellite,
+  visible,
+  locationRevision,
 }: {
   spots: Spot[];
   weights: ScoreWeights;
@@ -57,6 +62,8 @@ export function ExploreMap({
   searchQuery?: string;
   locationRoute: string;
   satellite: boolean;
+  visible: boolean;
+  locationRevision: number;
 }) {
   const configured = Boolean(
     Platform.OS === 'ios'
@@ -66,11 +73,34 @@ export function ExploreMap({
   const [region, setRegion] = useState<Region>(INITIAL_REGION),
     [size, setSize] = useState({width: 0, height: 0}),
     [nativeLoaded, setNativeLoaded] = useState(false);
+  const [position, setPosition] = useState<DotPosition | null>(null);
+  const [locationAllowed, setLocationAllowed] = useState(false);
+  const layers = mapLayers(configured, offline, nativeLoaded);
+  useEffect(() => {
+    const watcher = createLocationDotWatch({
+      permission: async () => (await Location.getForegroundPermissionsAsync()).granted,
+      watch: (onPosition, onError) => Location.watchPositionAsync(
+        // GPS remains available when the native map closes and the device is offline.
+        {accuracy: Location.Accuracy.High, distanceInterval: 5, timeInterval: 5000, mayShowUserSettingsDialog: false},
+        fix => onPosition({lat: fix.coords.latitude, lng: fix.coords.longitude}, fix.timestamp),
+        onError,
+      ),
+      publish: setPosition,
+      publishPermission: setLocationAllowed,
+      now: Date.now,
+    });
+    const refresh = (state: string | null | undefined) => {
+      if (visible && state === 'active') void watcher.start(layers.native);
+      else watcher.stop();
+    };
+    refresh(AppState.currentState);
+    const listener = AppState.addEventListener('change', refresh);
+    return () => { listener.remove(); watcher.stop(); };
+  }, [visible, locationRevision, layers.native]);
   const locationEpoch = useRef(0);
   const route = useRef(locationRoute);
   if (route.current !== locationRoute) { route.current = locationRoute; locationEpoch.current++; }
   useEffect(() => () => { locationEpoch.current++; }, []);
-  const layers = mapLayers(configured, offline, nativeLoaded);
   const nativeActive = useRef(layers.native);
   nativeActive.current = layers.native;
   const offlineRef = useRef(offline);
@@ -192,6 +222,8 @@ export function ExploreMap({
           provider={PROVIDER_GOOGLE}
           initialRegion={current.current}
           mapType={satellite ? 'satellite' : 'standard'}
+          showsUserLocation={layers.native && visible && locationAllowed}
+          showsMyLocationButton={false}
           onTouchStart={() => { locationEpoch.current++; }}
           onMapLoaded={() => {
             if (offlineRef.current || nativeActive.current) return;
@@ -248,6 +280,11 @@ export function ExploreMap({
               </View>
             );
           })}
+          {position && (() => {
+            const p = project(position, region, size.width, size.height);
+            return pointInViewport(p, size.width, size.height) ?
+              <View pointerEvents="none" style={{position: 'absolute', left: p.x - 18, top: p.y - 18}}><LocationDot /></View> : null;
+          })()}
         </View>
       )}
       {stocking ? (

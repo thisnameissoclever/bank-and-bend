@@ -108,6 +108,8 @@ Spot details also exposed the research log and showed request errors in access f
 
 On a fresh Android installation in airplane mode, Explore counted 169 spots and Stocking counted 56, yet both maps were blank. The app handed the pins to Google as soon as it found a configured key. A previous online session could hide the problem by leaving imagery on the device. Draw the stored pins independently until the native map finishes loading. Test a first launch in airplane mode, open a spot, switch tabs, and reconnect without moving the viewport.
 
+Test the blue dot after a cold start in airplane mode too. On the Android emulator, Google's map requested GPS fixes, but the balanced location watch on the offline map left GPS idle. Request high accuracy while the offline map is visible. Verify the dot moves between fresh fixes, then reconnect and check that the native map takes over without a second dot.
+
 ## Check closures that commit out of order
 
 The mobile catalog used the largest audit ID to decide which local copy had newer closures. A transaction with a smaller ID could commit later without changing that number. Count committed entries in the append-only audit in the same query that reads the overrides. In the database test, commit ID 2 before ID 1 and verify that the catalog revision advances after each commit.
