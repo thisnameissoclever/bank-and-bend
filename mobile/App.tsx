@@ -259,6 +259,12 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     [account, snapshot, favorites.userId, weightsVersion],
   );
   const travel = useTravel(allSpots, offline);
+  const [locationRevision, setLocationRevision] = useState(0);
+  const locate = async () => {
+    const fix = await travel.locate();
+    setLocationRevision(value => value + 1);
+    return fix;
+  };
   const explore = useMemo(
     () =>
       snapshot && effectiveWeights && tab === 'explore'
@@ -378,7 +384,9 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             offline={offline}
             satellite={satellite}
             onSpot={onSpot}
-            onLocation={travel.locate}
+            onLocation={locate}
+            visible={view === 'map' && !selected && !showSettings && !showNotifications && !sheet}
+            locationRevision={locationRevision}
             locationRoute={`${tab}:${view}:${selectedId ?? ''}:${sheet ?? ''}`}
             stocking={tab === 'stocking' ? {options: stocking, day} : undefined}
           />
@@ -445,7 +453,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           drive={travel.comparison}
           hasLocation={!!travel.origin}
           onLocation={() => {
-            void travel.locate();
+            void locate();
           }}
           countFor={tab === 'stocking' ? (filters) => countFor(filters, draftStocking) : undefined}
           onApply={(filters) => {

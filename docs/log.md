@@ -532,3 +532,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-30: independent research publication
 
 - Added the [publication decision](adr/0030-independent-catalog-publication.md), the [operator procedure](UPDATE-PROTOCOL.md#publish-the-catalog), and the [server read path](ARCHITECTURE.md#published-research). Updated the research and deployment checks.
+
+## 2026-12-30: current position on the mobile maps
+
+- Documented the [blue dot](adr/0023-mobile-position-at-launch.md#current-position-on-the-map) on the Explore and Stocking maps.
