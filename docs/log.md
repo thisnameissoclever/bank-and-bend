@@ -543,4 +543,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 ## 2026-12-31: stillwater stocking review
 
-- The [December 31 stillwater stocking review](research/2026-12-31-stocking.md) records the stillwater stocking sweep that landed on main in `9c25a0c`. This branch keeps that review and the full research refresh together. Lake St. Clair keeps the yearling life-stage correction. Icehouse Lake keeps the stillwater prospects override through January 7. Battle Ground Lake keeps the full-refresh prospects override through January 11.
+- The [December 31 stillwater stocking review](research/2026-12-31-stocking.md) records the stillwater stocking sweep that landed on main in `9c25a0c`. This branch keeps that review and the full research refresh together. Lake St. Clair keeps the yearling life-stage correction. Icehouse Lake keeps the stillwater prospects override through January 7. Battle Ground Lake keeps the full-refresh prospects override through January 11. The 15 stillwater `ofc-*` stocking dates stay at the earlier check because club stocking schedules remain behind member login.
