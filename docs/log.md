@@ -536,3 +536,11 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-30: current position on the mobile maps
 
 - Documented the [blue dot](adr/0023-mobile-position-at-launch.md#current-position-on-the-map) on the Explore and Stocking maps.
+
+## 2026-12-31: full research refresh
+
+- The [December 31 full research refresh](research/2026-12-31-research-refresh.md) sweeps all 774 Washington and Oregon listings from `1c8b427`. Availability dates moved to December 31 on 766 listings. Eight listings keep earlier availability dates because a governing source failed. December 28 Washington trout plants are recorded, and the week of December 21 Oregon table rows stay scheduled, and the Willamette Mission flood closures are cleared after the live park notices dropped them. Shared availability updates sit in [data/availability-proposals-2027-01-01.json](../data/availability-proposals-2027-01-01.json). Twelve unmatched Oregon State Marine Board leads stay off the map as unresolved rows in `data/coverage-audit.json`, with the missing parking, permission, or route named in [data/coverage-omissions-2026-12-31.json](../data/coverage-omissions-2026-12-31.json).
+
+## 2026-12-31: stillwater stocking review
+
+- The [December 31 stillwater stocking review](research/2026-12-31-stocking.md) records the stillwater stocking sweep that landed on main in `9c25a0c`. This branch keeps that review and the full research refresh together. Lake St. Clair keeps the yearling life-stage correction. Icehouse Lake keeps the stillwater prospects override through January 7. Battle Ground Lake keeps the full-refresh prospects override through January 11. The 15 stillwater `ofc-*` stocking dates stay at the earlier check because club stocking schedules remain behind member login. Nine stillwater records keep the stillwater next stocking review of January 7, 2027, including Meditation Point on Timothy Lake and the north day-use bank on Lost Lake in Hood River County.
