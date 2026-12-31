@@ -74,32 +74,6 @@
       "quantity": 900,
       "sourceUrl": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
       "notes": "ODFW Willamette Zone recreation report lists this week of December 21 delivery and gives no delivery day."
-    },
-    {
-      "waterbody": "Waverly Lake",
-      "state": "OR",
-      "accessIds": [
-        "waverly-lake-park-bank"
-      ],
-      "date": "2026-12-21",
-      "through": "2026-12-25",
-      "species": "rainbow trout",
-      "quantity": 800,
-      "sourceUrl": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
-      "notes": "ODFW Willamette Zone recreation report lists this week of December 21 delivery and gives no delivery day."
-    },
-    {
-      "waterbody": "Junction City Pond",
-      "state": "OR",
-      "accessIds": [
-        "or-junction-city-pond-bank"
-      ],
-      "date": "2026-12-21",
-      "through": "2026-12-25",
-      "species": "rainbow trout",
-      "quantity": 1300,
-      "sourceUrl": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
-      "notes": "ODFW Willamette Zone recreation report lists this week of December 21 delivery and gives no delivery day."
     }
   ],
   "failedSources": [
@@ -2912,6 +2886,34 @@
       "status": "confirmed-record",
       "checkedAt": "2026-12-31",
       "nextReviewAt": "2027-07-01"
+    }
+  ],
+  "scheduledWindowsRetained": [
+    {
+      "waterbody": "Waverly Lake",
+      "state": "OR",
+      "accessIds": [
+        "waverly-lake-park-bank"
+      ],
+      "date": "2026-12-21",
+      "through": "2026-12-25",
+      "species": "rainbow trout",
+      "quantity": 800,
+      "sourceUrl": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+      "notes": "ODFW Willamette Zone table lists this week of December 21 plant. The narrative does not name this water as recently stocked, so the stored event stays scheduled."
+    },
+    {
+      "waterbody": "Junction City Pond",
+      "state": "OR",
+      "accessIds": [
+        "or-junction-city-pond-bank"
+      ],
+      "date": "2026-12-21",
+      "through": "2026-12-25",
+      "species": "rainbow trout",
+      "quantity": 1300,
+      "sourceUrl": "https://myodfw.com/recreation-report/fishing-report/willamette-zone",
+      "notes": "ODFW Willamette Zone table lists this week of December 21 plant. The narrative does not name this water as recently stocked, so the stored event stays scheduled."
     }
   ]
 }
