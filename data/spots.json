@@ -132023,7 +132023,8 @@
       "2026-12-27: Rewrote the availability reason to name the public listing and the confirmed path.",
       "2026-12-27: Moved the parking pin from 44.9112, -122.99114 to 44.911088, -122.99098, on the paved lot near its east edge. The coordinator checked the new point on a centered 2024 state aerial crop.",
       "2026-12-31 stocking finding: The Willamette Zone recreation report lists the December 21 week delivery. The stored event is now confirmed.",
-      "2026-12-31 prospects: Added a short override through January 8 after the Willamette Zone report listed the week of December 21 delivery."
+      "2026-12-31 prospects: Added a short override through January 8 after the Willamette Zone report listed the week of December 21 delivery.",
+      "2026-12-31 stocking correction: The Willamette Zone narrative says the lake has been stocked recently and gives no week or delivery day, so the December 21 event stays scheduled."
     ],
     "seasonality": {
       "monthlyScores": [
@@ -132108,7 +132109,7 @@
     "stocking": {
       "waterbody": "Walter Wirth Lake",
       "status": "confirmed-record",
-      "summary": "ODFW’s December 31 report lists 1,500 trout for the week of December 21 and says Walter Wirth Lake has been stocked recently. It gives no delivery day. The next scheduled week is January 25 through 29, 2027, for 1,500 legal-size trout.",
+      "summary": "ODFW’s December 31 report lists 1,500 trout for the week of December 21 and says Walter Wirth Lake has been stocked recently. It gives no delivery day. The stored December 21 event stays scheduled.",
       "limitation": "ODFW provides a stocking week, not an exact delivery day. Its report and named-water schedule disagree on quantity. Stocking does not establish fish remaining, catch rates, legal retention or current access.",
       "checkedAt": "2026-12-31",
       "nextReviewAt": "2027-01-07",
@@ -132179,7 +132180,7 @@
         {
           "date": "2026-12-21",
           "through": "2026-12-25",
-          "status": "confirmed",
+          "status": "scheduled",
           "species": "rainbow trout",
           "quantity": 1500,
           "size": "1,500 legal-size",
@@ -132187,7 +132188,7 @@
             "odfw-schedule-20261214-119e66c6a7",
             "odfw-willamette-stocking-20261231"
           ],
-          "notes": "ODFW Willamette Zone recreation report lists this week of December 21, 2026 delivery."
+          "notes": "ODFW lists 1500 trout for the week of December 21. The December 31 narrative says the lake has been stocked recently and gives no delivery day. The stored event stays scheduled."
         },
         {
           "date": "2027-01-25",
@@ -132569,7 +132570,7 @@
       "sourceIds": [
         "odfw-willamette-stocking-20261231"
       ],
-      "reason": "ODFW lists 1,500 legal-size trout for Walter Wirth Lake in the week of December 21. Fresh dinner-size fish support excellent short-term bank prospects. The exact delivery day, fish remaining, and current catch rate are unknown."
+      "reason": "ODFW lists 1500 legal-size trout for this water in the week of December 21. The stored event stays scheduled. The passed window is treated as an assumed delivery marked scheduled. The exact delivery day, fish remaining, and current catch rate are unknown."
     }
   },
   {
@@ -199345,7 +199346,8 @@
       "2026-12-28: No closure notice or temporary rule affects this access.",
       "2026-12-29 follow-up refresh: swept live water-quality authorities (Oregon Health Authority, Washington Department of Health, Washington toxic algae, Clark County, and local notices) with no new advisory affecting this spot.",
       "2026-12-31 stocking finding: The Willamette Zone recreation report lists the December 21 week delivery. The stored event is now confirmed.",
-      "2026-12-31 prospects: Added a short override through January 8 after the Willamette Zone report listed the week of December 21 delivery."
+      "2026-12-31 prospects: Added a short override through January 8 after the Willamette Zone report listed the week of December 21 delivery.",
+      "2026-12-31 stocking correction: The Willamette Zone narrative says the lake has been stocked recently and gives no week or delivery day, so the December 21 event stays scheduled."
     ],
     "overallReason": "The short walk and open casting lane suit trout fishing. Expect little screening from the parking lot.",
     "checkedAt": "2026-12-14",
@@ -199419,8 +199421,8 @@
     },
     "stocking": {
       "waterbody": "Timber Linn Lake",
-      "status": "confirmed-record",
-      "summary": "ODFW’s December 31 report lists 900 trout for the week of December 21 and says Timber Linn has been stocked recently. It gives no delivery day.",
+      "status": "schedule-only",
+      "summary": "ODFW’s December 31 report lists 900 trout for the week of December 21 and says Timber Linn has been stocked recently. It gives no delivery day. The stored December 21 event stays scheduled.",
       "limitation": "ODFW’s December 31 report says Timber Linn has been stocked recently and lists 900 trout for the week of December 21. It gives no delivery day. The number of fish remaining is unknown.",
       "checkedAt": "2026-12-31",
       "nextReviewAt": "2027-01-07",
@@ -199612,7 +199614,7 @@
         {
           "date": "2026-12-21",
           "through": "2026-12-25",
-          "status": "confirmed",
+          "status": "scheduled",
           "species": "rainbow trout",
           "quantity": 900,
           "size": "900 legal-size",
@@ -199620,7 +199622,7 @@
             "schedule",
             "odfw-willamette-stocking-20261231"
           ],
-          "notes": "ODFW Willamette Zone recreation report lists this week of December 21, 2026 delivery."
+          "notes": "ODFW lists 900 trout for the week of December 21. The December 31 narrative says the lake has been stocked recently and gives no delivery day. The stored event stays scheduled."
         },
         {
           "date": "2027-02-01",
@@ -199821,7 +199823,7 @@
       "sourceIds": [
         "odfw-willamette-stocking-20261231"
       ],
-      "reason": "ODFW lists 900 legal-size trout for Timber Linn Lake in the week of December 21. Fresh dinner-size fish support excellent short-term bank prospects. The exact delivery day, fish remaining, and current catch rate are unknown."
+      "reason": "ODFW lists 900 legal-size trout for this water in the week of December 21. The stored event stays scheduled. The passed window is treated as an assumed delivery marked scheduled. The exact delivery day, fish remaining, and current catch rate are unknown."
     }
   },
   {
