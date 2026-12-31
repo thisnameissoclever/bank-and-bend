@@ -17,9 +17,9 @@ This report records the full manual Bank & Bend research refresh across all 774 
 
 | State | Verified unchanged | Changed | Confirmed inactive | Unresolved | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Washington | 128 | 2 | 144 | 2 | 276 |
+| Washington | 127 | 2 | 145 | 2 | 276 |
 | Oregon | 234 | 7 | 251 | 6 | 498 |
-| Combined | 362 | 9 | 395 | 8 | 774 |
+| Combined | 361 | 9 | 396 | 8 | 774 |
 
 Availability review dates sit at December 31 on 766 listings. Water-quality review dates sit at December 31 on all 774 listings after live Oregon Health Authority, Washington Department of Health, and Tacoma-Pierce County Health Department advisory pages loaded. Stocking review dates sit at December 31 on 258 stocking-tracked listings. Seasonality review dates sit at December 31 on 740 listings. Eight listings keep earlier availability dates because a governing source could not be read. Sixteen stocking-tracked private or club records keep earlier stocking dates because club reports require member login or the Indian Springs Trout Farm website returned HTTP 500. Seasonality dates stay earlier on 34 records: 29 `ofc-*` records, `indian-springs-trout-farm`, and the four unresolved listings `columbia-grey-cliffs-bank`, `or-cedar-island-bank`, `or-elk-rock-bank`, and `columbia-aldrich-point-ramp-bank`.
 
@@ -58,7 +58,7 @@ Live checks confirmed these access findings:
 - **Tacoma Power parks:** The December 31 Mayfield, Mossyrock, Taidnapam, and Alder Lake park pages still list the December 20 through January 1 holiday closure. Those `scheduledClosures` rows now carry a December 31 checked date and an `internalNote`.
 - **City of Independence:** Riverview Park remains open. The next availability review stays January 1, 2027.
 - **Cheadle Lake:** The Lebanon improvements page still lists remaining Phase 2 work, and the Oregon State Marine Board December 22 report still lists the park closed for improvements. `cheadle-lake-main-park-fishing-access` stays inactive.
-- **Snow stations:** Clear Lake (`401:OR:SNTL`) measured 24 inches of snow depth and 5.4 inches of water equivalent on December 30. Mud Ridge (`655:OR:SNTL`) measured 35 inches and 9.8 inches of water equivalent on December 30. Greenpoint (`504:OR:SNTL`) measured 12 inches and 5.2 inches of water equivalent on December 29. Snow-deactivated banks stay inactive. Existing reasons still separate measured station depths from estimated shore depths.
+- **Snow stations:** Clear Lake (`401:OR:SNTL`) measured 24 inches of snow depth and 5.4 inches of water equivalent on December 31. Mud Ridge (`655:OR:SNTL`) measured 35 inches and 9.8 inches of water equivalent on December 31. Greenpoint (`504:OR:SNTL`) measured 12 inches and 5.2 inches of water equivalent on December 30; the December 31 snow-depth value was missing. Snow-deactivated banks stay inactive. Existing reasons still separate measured station depths from estimated shore depths.
 - **Oregon Health Authority harmful algal bloom layer:** 64 features, 27 active or precaution, consistent with catalog notes.
 - **City of Salem sewage leak:** The December 21 release remains posted with testing continuing and no lift notice.
 - **Live advisory pages:** Oregon Health Authority fish-consumption advisories, Washington Department of Health fish advisories, and Tacoma-Pierce County surface-water advisories loaded on December 31. The October 2022 Oregon Health Authority sturgeon technical report also loaded.
