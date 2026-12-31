@@ -2141,7 +2141,8 @@
       {"id":"odfw-schedule-20261222","title":"ODFW trout stocking schedule: Vernonia Lake","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print","kind":"stocking schedule","supports":"Lists the planned stocking weeks and size classes for Vernonia Lake.","checkedAt":"2026-12-22"},
       {"id":"odfw-northwest-20261222","title":"ODFW: Northwest Zone recreation report","url":"https://myodfw.com/recreation-report/fishing-report/northwest-zone","kind":"agency","supports":"The report confirms no new trout delivery to Vernonia Lake.","checkedAt":"2026-12-22"},
       {"checkedAt":"2026-12-28","id":"access-recheck-20261228","title":"City of Vernonia parks","url":"https://www.vernonia-or.gov/departments/parks/","kind":"agency","supports":"The page posted no closure of this access on December 28, 2026."},
-      {"checkedAt":"2026-12-28","id":"rules-recheck-20261228","url":"https://myodfw.com/articles/regulation-updates","title":"ODFW regulation updates","kind":"regulation","supports":"No temporary rule closed this bank to all fishing on December 28, 2026."}
+      {"checkedAt":"2026-12-28","id":"rules-recheck-20261228","url":"https://myodfw.com/articles/regulation-updates","title":"ODFW regulation updates","kind":"regulation","supports":"No temporary rule closed this bank to all fishing on December 28, 2026."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Vernonia Lake","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=VERNONIA+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 2,500 legal-size trout the week of March 15, 2027, then 2,000 the week of March 29 and 4,000 the week of April 26."}
     ],
     "parking": {
       "lat": 45.856875,
@@ -2188,7 +2189,7 @@
     "accessNotes": "A $5 daily parking pass is required, with a fee station at the lake. ODFW says parts of the bank are wheelchair accessible. Reeds line much of the west bank, so the docks give the clearest casting.",
     "currentStatus": {
       "label": "open",
-      "summary": "The city lists fishing all year. Camping is closed from October 15 to April 15. ODFW’s next planned trout stocking is March 8 to 12, 2027.",
+      "summary": "The city lists fishing all year. Camping is closed from October 15 to April 15. ODFW’s next planned trout stocking is March 15 to 19, 2027.",
       "checkedAt": "2026-12-31"
     },
     "retentionNotes": "Oregon fishing license required. Trout: 5/day, minimum 8 inches, only 1 over 20 inches. Vernonia Pond has a 10-crappie daily limit. Bait and conventional lures are suitable for this lake fishery.",
@@ -2231,7 +2232,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: No closure notice or temporary rule affects this access.",
       "2026-12-29 follow-up refresh: swept live water-quality authorities (Oregon Health Authority, Washington Department of Health, Washington toxic algae, Clark County, and local notices) with no new advisory affecting this spot.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "ratingBasis": "Subjective fit estimate for bank fishing, assessed 2026-10-24. Reasons are interpretations to reconsider on every update, not objective facts.",
     "updateProtocol": "Re-open owner access notices, regulations, emergency changes, stocking delivery evidence and advisories. Look for at least one additional relevant source type, compare conflicting evidence, and reconsider every score rather than carrying reasoning forward as fact.",
@@ -2316,7 +2318,7 @@
     "stocking": {
       "waterbody": "Vernonia Lake",
       "status": "confirmed-record",
-      "summary": "Latest posted 2026 plan: 2026-04-27 to 2026-05-01, 4,000 legal-size rainbow trout. Next scheduled: 2027-03-08 to 2027-03-12, 2,500 legal-size. A dated agency report confirms an earlier rainbow-trout plant during March 30 to April 3; its delivered count is unspecified.",
+      "summary": "Latest posted 2026 plan: 2026-04-27 to 2026-05-01, 4,000 legal-size rainbow trout. Next scheduled: 2027-03-15 to 2027-03-19, 2,500 legal-size. A dated agency report confirms an earlier rainbow-trout plant during March 30 to April 3; its delivered count is unspecified.",
       "limitation": "ODFW publishes stocking weeks that can shift or be diverted. A past scheduled week alone does not confirm delivery; no newer location-specific delivery confirmation was found in the current regional report.",
       "checkedAt": "2026-12-31",
       "nextReviewAt": "2027-01-07",
@@ -2328,11 +2330,12 @@
         "odfw-schedule-20261212-vernonia-lake",
         "odfw-schedule-20261222",
         "odfw-recreation-report-20261216",
-        "odfw-northwest-20261222"
+        "odfw-northwest-20261222",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-04-27","through":"2026-05-01","status":"scheduled","species":"rainbow trout","quantity":4000,"size":"4,000 legal-size","sourceIds":["odfw-schedule-20261214-1d1b9da9c1"]},
-        {"date":"2027-03-08","through":"2027-03-12","status":"scheduled","species":"rainbow trout","quantity":2500,"size":"2,500 legal-size","sourceIds":["odfw-schedule-20261214-1d1b9da9c1"]},
+        {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"rainbow trout","quantity":2500,"size":"2,500 legal-size","sourceIds":["odfw-schedule-20261214-1d1b9da9c1","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-08\",\"2027-03-12\",null,\"rainbow trout\"]"},
         {"date":"2026-03-30","through":"2026-04-03","status":"confirmed","species":"rainbow trout","quantity":null,"size":"Hatchery trout; delivery count not specified in the report","sourceIds":["stocking-vernonia-confirmed-spring-2026","odfw-schedule-20261214-1d1b9da9c1"],"notes":"The March 30 through April 3 plan listed 2,000 legal-size rainbow trout. The report confirms delivery that week without a count."},
         {"date":"2027-03-29","through":"2027-04-02","status":"scheduled","species":"rainbow trout","quantity":2000,"size":"2,000 legal-size","sourceIds":["odfw-schedule-20261212-vernonia-lake"],"notes":"ODFW water-specific schedule. Dates and amounts may change."},
         {"date":"2027-04-26","through":"2027-04-30","status":"scheduled","species":"rainbow trout","quantity":4000,"size":"4,000 legal-size","sourceIds":["odfw-schedule-20261212-vernonia-lake"],"notes":"ODFW water-specific schedule. Dates and amounts may change."},
@@ -86477,7 +86480,8 @@
       "2026-12-24 stocking review. Checked public operator or licensing sources for dated deliveries. No public batch record was found.",
       "2026-12-29 follow-up refresh: governing Oregon Department of Fish and Wildlife operator list and directory listing confirmed closed/appointment-only status; indianspringstroutfarm.com failed domain lookup; swept live water-quality authorities (Oregon Health Authority, Washington Department of Health, Washington toxic algae, Clark County, and local notices) with no new advisory affecting this spot.",
       "2026-12-31: The ODFW licensed-operator list still names Indian Springs Trout/Catfish as a U-catch rainbow trout and bullhead catfish operator. The farm website returned HTTP 500, so stocking and seasonality dates stay at the earlier check.",
-      "2026-12-31 stocking review. The operator site returned HTTP 503 on both hostnames. ODFW lists the U-Catch license and the fish species. The directory gives no batch dates, sizes or quantities."
+      "2026-12-31 stocking review. The operator site returned HTTP 503 on both hostnames. ODFW lists the U-Catch license and the fish species. The directory gives no batch dates, sizes or quantities.",
+      "2026-12-31 later recheck: indianspringstroutfarm.com and www.indianspringstroutfarm.com failed domain lookup. Stocking dates stay at the earlier check because no dated operator batches could be read."
     ],
     "checkedAt": "2026-11-06",
     "accessAudit": {
@@ -86557,7 +86561,7 @@
       "waterbody": "Indian Springs Trout Farm",
       "status": "private-managed",
       "summary": "This is a privately managed trout fishery. The operator publishes no stocking dates.",
-      "limitation": "ODFW lists a U-Catch license for rainbow trout and bullhead catfish. The operator website returned HTTP 503 on December 31. No dated stocking batches could be checked.",
+      "limitation": "ODFW lists a U-Catch license for rainbow trout and bullhead catfish. On December 31 the operator hostnames did not resolve, so no dated stocking batches could be checked.",
       "checkedAt": "2026-12-24",
       "nextReviewAt": "2026-12-31",
       "sourceIds": [
@@ -94527,7 +94531,8 @@
       {"checkedAt":"2026-12-28","id":"rules-recheck-20261228","url":"https://myodfw.com/articles/regulation-updates","title":"ODFW regulation updates","kind":"regulation","supports":"No temporary rule closed this bank to all fishing on December 28, 2026."},
       {"checkedAt":"2026-12-28","id":"algae-recheck-20261228","url":"https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx","title":"Oregon Health Authority cyanobacteria advisories","kind":"public health","supports":"No current algae advisory named this water on December 28, 2026."},
       {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."},
-      {"id":"access-review-20261228-21","checkedAt":"2026-12-28","url":"https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx","title":"Oregon State Marine Board - December 22, 2026 Opportunities and Access Report","kind":"access","supports":"The Marine Board lists First Bridge and Cloverdale drift-boat ramps on the Nestucca and the Loren's Drift launch on the Trask as open. First Bridge still needs legal visitor parking and a route to usable fishing footing. Cloverdale still needs a route to firm footing outside launch traffic. For Loren's Pond, this confirms the shared approach is serving the launch. The same report lists Tryon Cove and Takena Landing open."}
+      {"id":"access-review-20261228-21","checkedAt":"2026-12-28","url":"https://www.oregon.gov/osmb/boater-info/pages/opportunities-and-access.aspx","title":"Oregon State Marine Board - December 22, 2026 Opportunities and Access Report","kind":"access","supports":"The Marine Board lists First Bridge and Cloverdale drift-boat ramps on the Nestucca and the Loren's Drift launch on the Trask as open. First Bridge still needs legal visitor parking and a route to usable fishing footing. Cloverdale still needs a route to firm footing outside launch traffic. For Loren's Pond, this confirms the shared approach is serving the launch. The same report lists Tryon Cove and Takena Landing open."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Loren's Pond","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=LOREN&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 1,500 legal-size trout for Loren's Pond the weeks of March 15 and April 12, 2027."}
     ],
     "parking": {
       "lat": 45.434601,
@@ -94597,7 +94602,8 @@
       "2026-12-21: Reread the archived April 23 ODFW Northwest report, which confirms a second stocking the week of April 13 and gives no size. Set that week's size to the legal-size label of the schedule the note cites.",
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: No closure notice or temporary rule affects this access. State algae and fish advice for this water is unchanged.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "overallReason": "A short, supported route to still-water fishing with a better spring trout window.",
     "checkedAt": "2026-12-12",
@@ -94680,12 +94686,13 @@
         "lorens-report",
         "odfw-lorens-april-confirmed-20261214",
         "odfw-schedule-recheck-20261216",
-        "odfw-recreation-report-20261216"
+        "odfw-recreation-report-20261216",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"rainbow trout","quantity":1500,"size":"Legal-size","sourceIds":["lorens-stock","lorens-odfw-fishery"]},
         {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"rainbow trout","quantity":1500,"size":"Legal-size","sourceIds":["lorens-stock","lorens-odfw-fishery"]},
-        {"date":"2027-04-19","through":"2027-04-23","status":"scheduled","species":"rainbow trout","quantity":1500,"size":"Legal-size","sourceIds":["lorens-stock","lorens-odfw-fishery"]},
+        {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"rainbow trout","quantity":1500,"size":"Legal-size","sourceIds":["lorens-stock","lorens-odfw-fishery","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-04-19\",\"2027-04-23\",null,\"rainbow trout\"]"},
         {"date":"2026-04-13","through":"2026-04-17","status":"confirmed","species":"rainbow trout","quantity":null,"size":"legal-size, as scheduled","sourceIds":["odfw-lorens-april-confirmed-20261214","lorens-stock","lorens-odfw-fishery"],"notes":"The April 13 through 17 schedule listed 1,500 legal-size rainbow trout. The April 23 report confirms delivery that week. The size shown is the scheduled size. The report gives no day, size, or delivered count."}
       ]
     },
@@ -94984,7 +94991,8 @@
       {"checkedAt":"2026-12-28","id":"rules-recheck-20261228","url":"https://myodfw.com/articles/regulation-updates","title":"ODFW regulation updates","kind":"regulation","supports":"No temporary rule closed this bank to all fishing on December 28, 2026."},
       {"checkedAt":"2026-12-28","id":"algae-recheck-20261228","url":"https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx","title":"Oregon Health Authority cyanobacteria advisories","kind":"public health","supports":"No current algae advisory named this water on December 28, 2026."},
       {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."},
-      {"id":"access-review-20261228-23","checkedAt":"2026-12-28","url":"https://www.rockawaybeachoregon.gov/362/Lake-Lytle-Recreation-Area-Project","title":"City of Rockaway Beach - Lake Lytle Recreation Area Project","kind":"access","supports":"Rockaway Beach operates the leased Lake Lytle boat-launch property and is replacing its restroom. The project page describes the launch property and does not announce a closure of the separate Highway 101 fishing deck."}
+      {"id":"access-review-20261228-23","checkedAt":"2026-12-28","url":"https://www.rockawaybeachoregon.gov/362/Lake-Lytle-Recreation-Area-Project","title":"City of Rockaway Beach - Lake Lytle Recreation Area Project","kind":"access","supports":"Rockaway Beach operates the leased Lake Lytle boat-launch property and is replacing its restroom. The project page describes the launch property and does not announce a closure of the separate Highway 101 fishing deck."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Lake Lytle","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=LYTLE+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 2,500 legal-size trout the week of March 15, 2027, and 2,000 the week of April 12."}
     ],
     "scores": {
       "seclusion": 2,
@@ -95067,7 +95075,8 @@
       "2026-12-21: Reread the archived April 23 ODFW Northwest report, which confirms a second stocking the week of April 13 and gives no size. Set that week's size to the legal-size label of the schedule the note cites.",
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: No closure notice or temporary rule affects this access. State algae and fish advice for this water is unchanged.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "overallReason": "A short, public route to a stocked trout lake, with visible highway traffic and weeds that can reduce usable casting water.",
     "seasonality": {
@@ -95138,13 +95147,14 @@
         "lytle-dec",
         "odfw-schedule-20261214-a6f3f44595",
         "odfw-schedule-recheck-20261216",
-        "odfw-recreation-report-20261216"
+        "odfw-recreation-report-20261216",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"trout","quantity":2500,"size":"legal-size","sourceIds":["lytle-stock"]},
         {"date":"2026-04-13","through":"2026-04-17","status":"confirmed","species":"trout","quantity":null,"size":"legal-size, as scheduled","sourceIds":["lytle-april","lytle-stock","odfw-schedule-20261214-a6f3f44595"],"notes":"The schedule listed 2,000 legal-size trout. The size shown is the scheduled size. The delivery report gives no day, count, or size."},
         {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"trout","quantity":2500,"size":"legal-size","sourceIds":["lytle-stock"]},
-        {"date":"2027-04-19","through":"2027-04-23","status":"scheduled","species":"trout","quantity":2000,"size":"legal-size","sourceIds":["lytle-stock"]}
+        {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"trout","quantity":2000,"size":"legal-size","sourceIds":["lytle-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-04-19\",\"2027-04-23\",null,\"trout\"]"}
       ]
     },
     "waterQuality": {
@@ -95777,7 +95787,8 @@
       {"checkedAt":"2026-12-28","id":"access-recheck-20261228","title":"Oregon Marine Board current boating access report","url":"https://www.oregon.gov/osmb/boater-info/Pages/Opportunities-and-Access.aspx","kind":"agency","supports":"The page posted no closure of this access on December 28, 2026."},
       {"checkedAt":"2026-12-28","id":"rules-recheck-20261228","url":"https://myodfw.com/articles/regulation-updates","title":"ODFW regulation updates","kind":"regulation","supports":"No temporary rule closed this bank to all fishing on December 28, 2026."},
       {"checkedAt":"2026-12-28","id":"algae-recheck-20261228","url":"https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx","title":"Oregon Health Authority cyanobacteria advisories","kind":"public health","supports":"No current algae advisory named this water on December 28, 2026."},
-      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."}
+      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Lost Lake (Clatsop)","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=LOST+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists Lost Lake plants of 2,700 legal-size trout the week of March 29, 3,000 the week of April 12, 1,500 the week of May 31, and 300 trophy trout the week of September 13. Newport, The Dalles, and John Day Lost Lake rows are different waters."}
     ],
     "parking": {
       "lat": 45.8265419,
@@ -95841,7 +95852,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: No closure notice or temporary rule affects this access. State algae and fish advice for this water is unchanged.",
       "2026-12-29 follow-up refresh: swept governing manager and fishing-rule sources with no change to current availability.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "overallReason": "A wooded spring trout bank with limited casting space and an unpaved approach.",
     "seasonality": {
@@ -95918,7 +95930,7 @@
     "stocking": {
       "waterbody": "Lost Lake (Clatsop)",
       "status": "confirmed-record",
-      "summary": "ODFW confirmed trout stocking the week of March 30, 2026. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The first 2027 plan is the week of March 22 for 2,700 legal-size trout.",
+      "summary": "ODFW confirmed trout stocking the week of March 30, 2026. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The first 2027 plan is the week of March 29 for 2,700 legal-size trout.",
       "limitation": "The report gives no delivery day or quantity. The scheduled September quantity remains a plan. ODFW lists a different Lost Lake in the Newport district. The December report names no new release here.",
       "checkedAt": "2026-12-31",
       "nextReviewAt": "2027-01-07",
@@ -95930,7 +95942,8 @@
         "lost-september-actual",
         "odfw-schedule-20261214-0b702f408e",
         "odfw-schedule-recheck-20261216",
-        "odfw-recreation-report-20261216"
+        "odfw-recreation-report-20261216",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-30","through":"2026-04-03","status":"confirmed","species":"trout","quantity":null,"size":null,"sourceIds":["lost-april-actual","lost-schedule","odfw-schedule-20261214-0b702f408e"],"notes":"The schedule listed 2,700 legal-size trout for the week. The delivery report gives no day, count, or size."},
@@ -95938,9 +95951,9 @@
         {"date":"2026-06-01","through":"2026-06-05","status":"scheduled","species":"trout","quantity":1500,"size":"legal-size","sourceIds":["lost-schedule"]},
         {"date":"2026-09-01","through":"2026-09-24","datePrecision":"month","status":"confirmed","species":"trout","quantity":null,"size":"trophy","sourceIds":["lost-september-actual"],"notes":"The September 24 ODFW report confirms a September delivery. The delivery day and quantity are unknown."},
         {"date":"2026-09-14","through":"2026-09-18","status":"scheduled","species":"trout","quantity":300,"size":"trophy","sourceIds":["lost-schedule"]},
-        {"date":"2027-03-22","through":"2027-03-26","status":"scheduled","species":"trout","quantity":2700,"size":"legal-size","sourceIds":["lost-schedule"]},
-        {"date":"2027-04-19","through":"2027-04-23","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["lost-schedule"]},
-        {"date":"2027-05-24","through":"2027-05-28","status":"scheduled","species":"trout","quantity":1500,"size":"legal-size","sourceIds":["lost-schedule"]},
+        {"date":"2027-03-29","through":"2027-04-02","status":"scheduled","species":"trout","quantity":2700,"size":"legal-size","sourceIds":["lost-schedule","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-22\",\"2027-03-26\",null,\"trout\"]"},
+        {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["lost-schedule","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-04-19\",\"2027-04-23\",null,\"trout\"]"},
+        {"date":"2027-05-31","through":"2027-06-04","status":"scheduled","species":"trout","quantity":1500,"size":"legal-size","sourceIds":["lost-schedule","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-24\",\"2027-05-28\",null,\"trout\"]"},
         {"date":"2027-09-13","through":"2027-09-17","status":"scheduled","species":"trout","quantity":300,"size":"trophy","sourceIds":["lost-schedule"]}
       ]
     },
@@ -98242,7 +98255,8 @@
       {"id":"odfw-schedule-recheck-20261216","title":"ODFW trout stocking schedule (printable)","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print","checkedAt":"2026-12-16","kind":"agency","supports":"ODFW's planned trout stocking weeks for 2026 and 2027, with the number of fish planned."},
       {"id":"odfw-recreation-report-20261216","title":"ODFW recreation reports","url":"https://myodfw.com/recreation-report","checkedAt":"2026-12-16","publishedAt":"2026-12-10","kind":"agency","supports":"ODFW's fishing reports for the Willamette, Northwest, Columbia, Central, and Southwest zones, in the edition dated December 10, 2026."},
       {"checkedAt":"2026-12-28","id":"algae-recheck-20261228","url":"https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx","title":"Oregon Health Authority cyanobacteria advisories","kind":"public health","supports":"No current algae advisory named this water on December 28, 2026."},
-      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."}
+      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Town Lake, Tillamook County","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=TOWN+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 2027 legal-size plants of 2,770 the week of March 15, 1,750 the week of April 12, 1,200 the week of April 26, and 1,250 the week of May 31, plus 300 trophy trout the week of September 13."}
     ],
     "scores": {
       "seclusion": 5,
@@ -98317,7 +98331,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: State algae and fish advice for this water is unchanged.",
       "2026-12-29 follow-up refresh: swept governing manager and fishing-rule sources with no change to current availability.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "overallReason": "The established stocked fishery is worth tracking. A visit needs confirmed roadside parking and an open foot route to the deck.",
     "seasonality": {
@@ -98392,7 +98407,8 @@
         "town-september-actual",
         "odfw-schedule-20261214-d1d91d5aef",
         "odfw-schedule-recheck-20261216",
-        "odfw-recreation-report-20261216"
+        "odfw-recreation-report-20261216",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"trout","quantity":2770,"size":"legal-size","sourceIds":["town-stock"]},
@@ -98403,8 +98419,8 @@
         {"date":"2026-09-14","through":"2026-09-18","status":"scheduled","species":"trout","quantity":300,"size":"trophy","sourceIds":["town-stock"]},
         {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"trout","quantity":2770,"size":"legal-size","sourceIds":["town-stock"]},
         {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"trout","quantity":1750,"size":"legal-size","sourceIds":["town-stock"]},
-        {"date":"2027-05-03","through":"2027-05-07","status":"scheduled","species":"trout","quantity":950,"size":"legal-size","sourceIds":["town-stock"]},
-        {"date":"2027-05-24","through":"2027-05-28","status":"scheduled","species":"trout","quantity":1250,"size":"legal-size","sourceIds":["town-stock"]},
+        {"date":"2027-04-26","through":"2027-04-30","status":"scheduled","species":"trout","quantity":1200,"size":"legal-size","sourceIds":["town-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-03\",\"2027-05-07\",null,\"trout\"]"},
+        {"date":"2027-05-31","through":"2027-06-04","status":"scheduled","species":"trout","quantity":1250,"size":"legal-size","sourceIds":["town-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-24\",\"2027-05-28\",null,\"trout\"]"},
         {"date":"2027-09-13","through":"2027-09-17","status":"scheduled","species":"trout","quantity":300,"size":"trophy","sourceIds":["town-stock"]}
       ]
     },
@@ -100786,7 +100802,8 @@
       {"id":"odfw-schedule-recheck-20261216","title":"ODFW trout stocking schedule (printable)","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print","checkedAt":"2026-12-16","kind":"agency","supports":"ODFW's planned trout stocking weeks for 2026 and 2027, with the number of fish planned."},
       {"id":"odfw-recreation-report-20261216","title":"ODFW recreation reports","url":"https://myodfw.com/recreation-report","checkedAt":"2026-12-16","publishedAt":"2026-12-10","kind":"agency","supports":"ODFW's fishing reports for the Willamette, Northwest, Columbia, Central, and Southwest zones, in the edition dated December 10, 2026."},
       {"checkedAt":"2026-12-28","id":"algae-recheck-20261228","url":"https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx","title":"Oregon Health Authority cyanobacteria advisories","kind":"public health","supports":"No current algae advisory named this water on December 28, 2026."},
-      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."}
+      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Cape Meares Lake","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=CAPE+MEARES+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 2027 legal-size plants for March 15, April 12, April 26, and May 31, plus 300 trophy trout the week of September 13."}
     ],
     "parking": {
       "lat": 45.5196281,
@@ -100861,7 +100878,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: State algae and fish advice for this water is unchanged.",
       "2026-12-29 follow-up refresh: swept governing manager and fishing-rule sources with no change to current availability.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "overallReason": "The public deck reaches a stocked coastal lake. A narrow roadside segment leaves the legal, continuous walk to the gangway unresolved.",
     "seasonality": {
@@ -100969,7 +100987,7 @@
     "stocking": {
       "waterbody": "Cape Meares Lake",
       "status": "confirmed-record",
-      "summary": "ODFW confirmed trout stocking the week of April 13. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The report also mentions extra fish from a family fishing event at Cape Meares. The first 2027 plan is March 8 to 12 for 3,000 legal-size trout.",
+      "summary": "ODFW confirmed trout stocking the week of April 13. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The report also mentions extra fish from a family fishing event at Cape Meares. The first 2027 plan is March 15 to 19 for 3,000 legal-size trout.",
       "limitation": "The April delivery count is unknown. The report gives no delivery day or quantity. The scheduled September quantity remains a plan. The December report names no new release.",
       "checkedAt": "2026-12-31",
       "nextReviewAt": "2027-01-07",
@@ -100981,7 +100999,8 @@
         "cape-odfw-bank",
         "odfw-schedule-20261214-3b8adcd16b",
         "odfw-schedule-recheck-20261216",
-        "odfw-recreation-report-20261216"
+        "odfw-recreation-report-20261216",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock"]},
@@ -100990,10 +101009,10 @@
         {"date":"2026-06-01","through":"2026-06-05","status":"scheduled","species":"trout","quantity":3500,"size":"legal-size","sourceIds":["cape-stock"]},
         {"date":"2026-09-01","through":"2026-09-24","datePrecision":"month","status":"confirmed","species":"trout","quantity":null,"size":"trophy","sourceIds":["cape-september"],"notes":"The September 24 ODFW report confirms a September delivery. The delivery day and quantity are unknown. ODFW also reports extra fish from a family fishing event at this lake."},
         {"date":"2026-09-14","through":"2026-09-18","status":"scheduled","species":"trout","quantity":300,"size":"trophy","sourceIds":["cape-stock"]},
-        {"date":"2027-03-08","through":"2027-03-12","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock"]},
-        {"date":"2027-04-19","through":"2027-04-23","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock"]},
-        {"date":"2027-05-03","through":"2027-05-07","status":"scheduled","species":"trout","quantity":2250,"size":"legal-size","sourceIds":["cape-stock"]},
-        {"date":"2027-05-24","through":"2027-05-28","status":"scheduled","species":"trout","quantity":3500,"size":"legal-size","sourceIds":["cape-stock"]},
+        {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-08\",\"2027-03-12\",null,\"trout\"]"},
+        {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-04-19\",\"2027-04-23\",null,\"trout\"]"},
+        {"date":"2027-04-26","through":"2027-04-30","status":"scheduled","species":"trout","quantity":2000,"size":"legal-size","sourceIds":["cape-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-03\",\"2027-05-07\",null,\"trout\"]"},
+        {"date":"2027-05-31","through":"2027-06-04","status":"scheduled","species":"trout","quantity":3500,"size":"legal-size","sourceIds":["cape-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-24\",\"2027-05-28\",null,\"trout\"]"},
         {"date":"2027-09-13","through":"2027-09-17","status":"scheduled","species":"trout","quantity":300,"size":"trophy","sourceIds":["cape-stock"]}
       ]
     }
@@ -112882,7 +112901,8 @@
       {"id":"oha-habs-arcgis-20261216","title":"Oregon Health Authority harmful algae bloom advisories","url":"https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/HABs_Advisories_(Points)/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&f=json","checkedAt":"2026-12-16","publishedAt":"2026-12-16","kind":"agency","supports":"Current Oregon recreational cyanobacteria advisories and precautions"},
       {"id":"oha-fish-advisories-20261216","title":"Oregon Health Authority Fish Consumption Advisories","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","checkedAt":"2026-12-16","kind":"agency","supports":"Oregon statewide bass mercury guidance and regional fish consumption advisories"},
       {"checkedAt":"2026-12-28","id":"algae-recheck-20261228","url":"https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx","title":"Oregon Health Authority cyanobacteria advisories","kind":"public health","supports":"No current algae advisory named this water on December 28, 2026."},
-      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."}
+      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Nedonna Pond","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=NEDONNA&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 300 legal-size trout the weeks of March 15 and April 12, 2027, and 500 the week of May 31."}
     ],
     "parking": null,
     "fishing": null,
@@ -112989,7 +113009,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: State algae and fish advice for this water is unchanged.",
       "2026-12-29 follow-up refresh: swept governing manager and fishing-rule sources with no change to current availability.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -113013,15 +113034,16 @@
       "nextReviewAt": "2027-01-07",
       "sourceIds": [
         "nedonna-schedule",
-        "spring"
+        "spring",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","quantity":300,"status":"scheduled","species":"rainbow trout","size":"Legals","sourceIds":["nedonna-schedule"]},
         {"date":"2026-04-13","through":"2026-04-17","status":"confirmed","species":"rainbow trout","quantity":null,"size":null,"sourceIds":["spring","nedonna-schedule"],"notes":"ODFW reported a second delivery this week. The exact day, count, and date of the earlier stocking are unknown. The published plan for this week listed 300 fish."},
         {"date":"2026-06-01","through":"2026-06-05","quantity":500,"status":"scheduled","species":"rainbow trout","size":"Legals","sourceIds":["nedonna-schedule"]},
         {"date":"2027-03-15","through":"2027-03-19","quantity":300,"status":"scheduled","species":"rainbow trout","size":"Legals","sourceIds":["nedonna-schedule"]},
-        {"date":"2027-04-19","through":"2027-04-23","quantity":300,"status":"scheduled","species":"rainbow trout","size":"Legals","sourceIds":["nedonna-schedule"]},
-        {"date":"2027-05-24","through":"2027-05-28","quantity":500,"status":"scheduled","species":"rainbow trout","size":"Legals","sourceIds":["nedonna-schedule"]}
+        {"date":"2027-04-12","through":"2027-04-16","quantity":300,"status":"scheduled","species":"rainbow trout","size":"Legals","sourceIds":["nedonna-schedule","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-04-19\",\"2027-04-23\",null,\"rainbow trout\"]"},
+        {"date":"2027-05-31","through":"2027-06-04","quantity":500,"status":"scheduled","species":"rainbow trout","size":"Legals","sourceIds":["nedonna-schedule","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-24\",\"2027-05-28\",null,\"rainbow trout\"]"}
       ]
     },
     "checkedAt": "2026-12-14",
@@ -113108,7 +113130,8 @@
       {"id":"odfw-schedule-recheck-20261216","title":"ODFW trout stocking schedule (printable)","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print","checkedAt":"2026-12-16","kind":"agency","supports":"ODFW's planned trout stocking weeks for 2026 and 2027, with the number of fish planned."},
       {"id":"odfw-recreation-report-20261216","title":"ODFW recreation reports","url":"https://myodfw.com/recreation-report","checkedAt":"2026-12-16","publishedAt":"2026-12-10","kind":"agency","supports":"ODFW's fishing reports for the Willamette, Northwest, Columbia, Central, and Southwest zones, in the edition dated December 10, 2026."},
       {"checkedAt":"2026-12-28","id":"algae-recheck-20261228","url":"https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx","title":"Oregon Health Authority cyanobacteria advisories","kind":"public health","supports":"No current algae advisory named this water on December 28, 2026."},
-      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."}
+      {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Lake Lytle","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=LYTLE+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 2,500 legal-size trout the week of March 15, 2027, and 2,000 the week of April 12."}
     ],
     "parking": {
       "lat": 45.627048,
@@ -113232,7 +113255,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: State algae and fish advice for this water is unchanged.",
       "2026-12-29 follow-up refresh: swept governing manager and fishing-rule sources with no change to current availability.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -113261,13 +113285,14 @@
         "lytle-dec",
         "odfw-schedule-20261214-a6f3f44595",
         "odfw-schedule-recheck-20261216",
-        "odfw-recreation-report-20261216"
+        "odfw-recreation-report-20261216",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"trout","quantity":2500,"size":"legal-size","sourceIds":["lytle-stock"]},
         {"date":"2026-04-13","through":"2026-04-17","status":"confirmed","species":"trout","quantity":null,"size":"legal-size, as scheduled","sourceIds":["lytle-april","lytle-stock","odfw-schedule-20261214-a6f3f44595"],"notes":"The schedule listed 2,000 legal-size trout. The size shown is the scheduled size. The delivery report gives no day, count, or size."},
         {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"trout","quantity":2500,"size":"legal-size","sourceIds":["lytle-stock"]},
-        {"date":"2027-04-19","through":"2027-04-23","status":"scheduled","species":"trout","quantity":2000,"size":"legal-size","sourceIds":["lytle-stock"]}
+        {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"trout","quantity":2000,"size":"legal-size","sourceIds":["lytle-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-04-19\",\"2027-04-23\",null,\"trout\"]"}
       ]
     },
     "waterQuality": {
@@ -113751,7 +113776,8 @@
       {"id":"cape-meares-lake-bayocean-roadside-bank-access-review-2-20261227","url":"https://nrimp.dfw.state.or.us/RE/pdf/1691.pdf#page=6","title":"Oregon Fish and Wildlife Cape Meares Lake dock grant application","checkedAt":"2026-12-27","kind":"agency report","supports":"Access or fishing rules"},
       {"checkedAt":"2026-12-28","id":"algae-recheck-20261228","url":"https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/RECREATION/HARMFULALGAEBLOOMS/Pages/Blue-GreenAlgaeAdvisories.aspx","title":"Oregon Health Authority cyanobacteria advisories","kind":"public health","supports":"No current algae advisory named this water on December 28, 2026."},
       {"checkedAt":"2026-12-28","id":"fish-advice-recheck-20261228","url":"https://www.oregon.gov/oha/ph/healthyenvironments/recreation/fishconsumption/pages/fishadvisories.aspx","title":"Oregon Health Authority fish consumption advisories","kind":"public health","supports":"The fish advice described for this water was unchanged on December 28, 2026."},
-      {"id":"tillamook-day-use-areas-20261229","title":"Tillamook County Parks: Day Use Areas","url":"https://tillamookcounty.gov/1496/Day-Use-Areas","checkedAt":"2026-12-29","kind":"manager","supports":"Current Tillamook County Parks day-use directory, parking pass fees, and site hours."}
+      {"id":"tillamook-day-use-areas-20261229","title":"Tillamook County Parks: Day Use Areas","url":"https://tillamookcounty.gov/1496/Day-Use-Areas","checkedAt":"2026-12-29","kind":"manager","supports":"Current Tillamook County Parks day-use directory, parking pass fees, and site hours."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Cape Meares Lake","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=CAPE+MEARES+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 2027 legal-size plants for March 15, April 12, April 26, and May 31, plus 300 trophy trout the week of September 13."}
     ],
     "parking": null,
     "fishing": null,
@@ -113866,7 +113892,8 @@
       "2026-12-27. The hatchery district’s grant application documents roadside hazards directly. The nearby open ramp and separate dock are distinct from this bank record.",
       "2026-12-28: State algae and fish advice for this water is unchanged.",
       "2026-12-29 follow-up refresh: updated governing availability URLs to live manager replacement pages while retaining historical source entries.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "privacyReview": {
       "checkedAt": "2026-12-14",
@@ -113884,7 +113911,7 @@
     "stocking": {
       "waterbody": "Cape Meares Lake",
       "status": "confirmed-record",
-      "summary": "ODFW confirmed trout stocking the week of April 13. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The report also mentions extra fish from a family fishing event at Cape Meares. The first 2027 plan is March 8 to 12 for 3,000 legal-size trout.",
+      "summary": "ODFW confirmed trout stocking the week of April 13. ODFW confirmed trophy trout stocking in September 2026 by its September 24 report. The report also mentions extra fish from a family fishing event at Cape Meares. The first 2027 plan is March 15 to 19 for 3,000 legal-size trout.",
       "limitation": "The April delivery count is unknown. The report gives no delivery day or quantity. The scheduled September quantity remains a plan. The December report names no new release.",
       "checkedAt": "2026-12-31",
       "nextReviewAt": "2027-01-07",
@@ -113896,7 +113923,8 @@
         "cape-odfw-bank",
         "odfw-schedule-20261214-3b8adcd16b",
         "odfw-schedule-recheck-20261216",
-        "odfw-recreation-report-20261216"
+        "odfw-recreation-report-20261216",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock"]},
@@ -113905,10 +113933,10 @@
         {"date":"2026-06-01","through":"2026-06-05","status":"scheduled","species":"trout","quantity":3500,"size":"legal-size","sourceIds":["cape-stock"]},
         {"date":"2026-09-01","through":"2026-09-24","datePrecision":"month","status":"confirmed","species":"trout","quantity":null,"size":"trophy","sourceIds":["cape-september"],"notes":"The September 24 ODFW report confirms a September delivery. The delivery day and quantity are unknown. ODFW also reports extra fish from a family fishing event at this lake."},
         {"date":"2026-09-14","through":"2026-09-18","status":"scheduled","species":"trout","quantity":300,"size":"trophy","sourceIds":["cape-stock"]},
-        {"date":"2027-03-08","through":"2027-03-12","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock"]},
-        {"date":"2027-04-19","through":"2027-04-23","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock"]},
-        {"date":"2027-05-03","through":"2027-05-07","status":"scheduled","species":"trout","quantity":2250,"size":"legal-size","sourceIds":["cape-stock"]},
-        {"date":"2027-05-24","through":"2027-05-28","status":"scheduled","species":"trout","quantity":3500,"size":"legal-size","sourceIds":["cape-stock"]},
+        {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-08\",\"2027-03-12\",null,\"trout\"]"},
+        {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"trout","quantity":3000,"size":"legal-size","sourceIds":["cape-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-04-19\",\"2027-04-23\",null,\"trout\"]"},
+        {"date":"2027-04-26","through":"2027-04-30","status":"scheduled","species":"trout","quantity":2000,"size":"legal-size","sourceIds":["cape-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-03\",\"2027-05-07\",null,\"trout\"]"},
+        {"date":"2027-05-31","through":"2027-06-04","status":"scheduled","species":"trout","quantity":3500,"size":"legal-size","sourceIds":["cape-stock","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-24\",\"2027-05-28\",null,\"trout\"]"},
         {"date":"2027-09-13","through":"2027-09-17","status":"scheduled","species":"trout","quantity":300,"size":"trophy","sourceIds":["cape-stock"]}
       ]
     },
@@ -119645,7 +119673,8 @@
       {"id":"coffenbury-north-fishing-20261223","title":"Esri World Imagery: coffenbury north fishing","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799815.372%2C5808745.254%2C-13799670.953%2C5808889.673&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image","checkedAt":"2026-12-23","kind":"aerial imagery","supports":"The centered coordinate lands on the paved platform edge immediately south of the north launch. A paved path runs from the parking area to the platform. Image size 400 by 400 pixels. Returned Web Mercator extent in meters (-13799815.372, 5808745.254, -13799670.953, 5808889.673)."},
       {"id":"or-clatsop-boating-rules-20261223","title":"Oregon Administrative Rule 250-020-0041(1): Coffenbury Lake","url":"https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=763","checkedAt":"2026-12-23","kind":"agency","supports":"Sets a 10 mph motorboat speed limit on Coffenbury Lake."},
       {"checkedAt":"2026-12-28","id":"access-recheck-20261228","title":"Oregon State Parks: Fort Stevens State Park","url":"https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=129","kind":"manager","supports":"The page posted no closure of this access on December 28, 2026."},
-      {"checkedAt":"2026-12-28","id":"rules-recheck-20261228","url":"https://myodfw.com/articles/regulation-updates","title":"ODFW regulation updates","kind":"regulation","supports":"No temporary rule closed this bank to all fishing on December 28, 2026."}
+      {"checkedAt":"2026-12-28","id":"rules-recheck-20261228","url":"https://myodfw.com/articles/regulation-updates","title":"ODFW regulation updates","kind":"regulation","supports":"No temporary rule closed this bank to all fishing on December 28, 2026."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Coffenbury Lake","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=COFFENBURY+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 2027 legal-size plants for March 15, March 29, April 12, and May 31, plus 500 trophy trout the week of September 13."}
     ],
     "parking": {
       "lat": 46.17854,
@@ -119711,7 +119740,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: No closure notice or temporary rule affects this access.",
       "2026-12-29 follow-up refresh: swept live water-quality authorities (Oregon Health Authority, Washington Department of Health, Washington toxic algae, Clark County, and local notices) with no new advisory affecting this spot.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -119776,7 +119806,8 @@
       "nextReviewAt": "2027-01-07",
       "sourceIds": [
         "odfw-stocking-20261221",
-        "odfw-easy-nw-20261221"
+        "odfw-easy-nw-20261221",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"rainbow trout","quantity":2200,"size":"2,200 legal-size","sourceIds":["odfw-stocking-20261221"]},
@@ -119784,10 +119815,10 @@
         {"date":"2026-04-13","through":"2026-04-17","status":"scheduled","species":"rainbow trout","quantity":2000,"size":"2,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
         {"date":"2026-06-01","through":"2026-06-05","status":"scheduled","species":"rainbow trout","quantity":3000,"size":"3,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
         {"date":"2026-09-14","through":"2026-09-18","status":"scheduled","species":"rainbow trout","quantity":500,"size":"500 trophy","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-03-08","through":"2027-03-12","status":"scheduled","species":"rainbow trout","quantity":2200,"size":"2,200 legal-size","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-03-22","through":"2027-03-26","status":"scheduled","species":"rainbow trout","quantity":1750,"size":"1,750 legal-size","sourceIds":["odfw-stocking-20261221"]},
+        {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"rainbow trout","quantity":2200,"size":"2,200 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-08\",\"2027-03-12\",null,\"rainbow trout\"]"},
+        {"date":"2027-03-29","through":"2027-04-02","status":"scheduled","species":"rainbow trout","quantity":1750,"size":"1,750 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-22\",\"2027-03-26\",null,\"rainbow trout\"]"},
         {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"rainbow trout","quantity":2000,"size":"2,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-05-24","through":"2027-05-28","status":"scheduled","species":"rainbow trout","quantity":3000,"size":"3,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
+        {"date":"2027-05-31","through":"2027-06-04","status":"scheduled","species":"rainbow trout","quantity":3000,"size":"3,000 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-24\",\"2027-05-28\",null,\"rainbow trout\"]"},
         {"date":"2027-09-13","through":"2027-09-17","status":"scheduled","species":"rainbow trout","quantity":500,"size":"500 trophy","sourceIds":["odfw-stocking-20261221"]}
       ]
     },
@@ -119873,7 +119904,8 @@
       {"id":"coffenbury-south-parking-20261223","title":"Esri World Imagery: coffenbury south parking","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13799170.937%2C5807891.309%2C-13799026.532%2C5808035.714&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image","checkedAt":"2026-12-23","kind":"aerial imagery","supports":"The corrected parking coordinate centers on a parking bay beside the picnic path, west of the drive aisle. Image size 400 by 400 pixels. Returned Web Mercator extent in meters (-13799170.937, 5807891.309, -13799026.532, 5808035.714)."},
       {"id":"or-clatsop-boating-rules-20261223","title":"Oregon Administrative Rule 250-020-0041(1): Coffenbury Lake","url":"https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=763","checkedAt":"2026-12-23","kind":"agency","supports":"Sets a 10 mph motorboat speed limit on Coffenbury Lake."},
       {"checkedAt":"2026-12-28","id":"access-recheck-20261228","title":"Oregon State Parks: Fort Stevens State Park","url":"https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=129","kind":"manager","supports":"The page posted no closure of this access on December 28, 2026."},
-      {"checkedAt":"2026-12-28","id":"rules-recheck-20261228","url":"https://myodfw.com/articles/regulation-updates","title":"ODFW regulation updates","kind":"regulation","supports":"No temporary rule closed this bank to all fishing on December 28, 2026."}
+      {"checkedAt":"2026-12-28","id":"rules-recheck-20261228","url":"https://myodfw.com/articles/regulation-updates","title":"ODFW regulation updates","kind":"regulation","supports":"No temporary rule closed this bank to all fishing on December 28, 2026."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Coffenbury Lake","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=COFFENBURY+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 2027 legal-size plants for March 15, March 29, April 12, and May 31, plus 500 trophy trout the week of September 13."}
     ],
     "parking": {
       "lat": 46.172051,
@@ -119942,7 +119974,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-28: No closure notice or temporary rule affects this access.",
       "2026-12-29 follow-up refresh: swept live water-quality authorities (Oregon Health Authority, Washington Department of Health, Washington toxic algae, Clark County, and local notices) with no new advisory affecting this spot.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -120007,7 +120040,8 @@
       "nextReviewAt": "2027-01-07",
       "sourceIds": [
         "odfw-stocking-20261221",
-        "odfw-easy-nw-20261221"
+        "odfw-easy-nw-20261221",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"rainbow trout","quantity":2200,"size":"2,200 legal-size","sourceIds":["odfw-stocking-20261221"]},
@@ -120015,10 +120049,10 @@
         {"date":"2026-04-13","through":"2026-04-17","status":"scheduled","species":"rainbow trout","quantity":2000,"size":"2,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
         {"date":"2026-06-01","through":"2026-06-05","status":"scheduled","species":"rainbow trout","quantity":3000,"size":"3,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
         {"date":"2026-09-14","through":"2026-09-18","status":"scheduled","species":"rainbow trout","quantity":500,"size":"500 trophy","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-03-08","through":"2027-03-12","status":"scheduled","species":"rainbow trout","quantity":2200,"size":"2,200 legal-size","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-03-22","through":"2027-03-26","status":"scheduled","species":"rainbow trout","quantity":1750,"size":"1,750 legal-size","sourceIds":["odfw-stocking-20261221"]},
+        {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"rainbow trout","quantity":2200,"size":"2,200 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-08\",\"2027-03-12\",null,\"rainbow trout\"]"},
+        {"date":"2027-03-29","through":"2027-04-02","status":"scheduled","species":"rainbow trout","quantity":1750,"size":"1,750 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-22\",\"2027-03-26\",null,\"rainbow trout\"]"},
         {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"rainbow trout","quantity":2000,"size":"2,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-05-24","through":"2027-05-28","status":"scheduled","species":"rainbow trout","quantity":3000,"size":"3,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
+        {"date":"2027-05-31","through":"2027-06-04","status":"scheduled","species":"rainbow trout","quantity":3000,"size":"3,000 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-05-24\",\"2027-05-28\",null,\"rainbow trout\"]"},
         {"date":"2027-09-13","through":"2027-09-17","status":"scheduled","species":"rainbow trout","quantity":500,"size":"500 trophy","sourceIds":["odfw-stocking-20261221"]}
       ]
     },
@@ -120270,7 +120304,8 @@
       {"id":"clatsop-cullaby-water-control-20261223","title":"Clatsop County Recreational Lands Master Plan, Cullaby Lake County Park","url":"https://www.clatsopcounty.gov/media/11356#page=13","checkedAt":"2026-12-23","kind":"manager","supports":"Documents the separate water-control structure at the north outflow of Cullaby Lake."},
       {"id":"warrenton-cullaby-creek-inflow-20261223","title":"City of Warrenton Stormwater Management Plan, section 2.6","url":"https://www.warrentonoregon.us/sites/default/files/fileattachments/public_works/page/5911/finalswmp_022008.pdf#page=17","checkedAt":"2026-12-23","kind":"manager","supports":"Identifies Cullaby Creek as a foothill stream feeding the lake."},
       {"id":"usgs-cullaby-staff-gauge-20261223","title":"U.S. Geological Survey Lakes of Oregon, Cullaby Lake","url":"https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=26","checkedAt":"2026-12-23","kind":"agency","supports":"Describes the staff gauge and historical seasonal lake levels."},
-      {"id":"former-fishing-centered-20261223","title":"Esri World Imagery: former fishing","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13793374.501%2C5793851.797%2C-13793215.907%2C5794010.391&bboxSR=3857&imageSR=3857&size=320%2C320&format=jpg&f=image","checkedAt":"2026-12-23","kind":"aerial imagery","supports":"The former coordinate is in shoreline vegetation east of the mowed lawn. The aerial hides the footing at the water. Image size 320 by 320 pixels. Returned Web Mercator extent in meters (-13793374.501, 5793851.797, -13793215.907, 5794010.391)."}
+      {"id":"former-fishing-centered-20261223","title":"Esri World Imagery: former fishing","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13793374.501%2C5793851.797%2C-13793215.907%2C5794010.391&bboxSR=3857&imageSR=3857&size=320%2C320&format=jpg&f=image","checkedAt":"2026-12-23","kind":"aerial imagery","supports":"The former coordinate is in shoreline vegetation east of the mowed lawn. The aerial hides the footing at the water. Image size 320 by 320 pixels. Returned Web Mercator extent in meters (-13793374.501, 5793851.797, -13793215.907, 5794010.391)."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Cullaby Lake","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=CULLABY+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 1,000 legal-size rainbow trout for Cullaby Lake the week of March 15, 2027."}
     ],
     "parking": {
       "lat": 46.085852,
@@ -120321,7 +120356,8 @@
       "2026-12-23: Withheld fishing coordinate 46.084689, -123.907279. Shoreline vegetation obscures dry footing beside the south lawn. A separate place to cast and its approach remain unconfirmed.",
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-27 availability review. Clatsop County and the State Marine Board list fishing and an open launch at Cullaby Lake County Park. The former bank marker lands in shoreline vegetation. A usable position at this mapped bank or a separately documented public fishing dock needs confirmation.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -120389,11 +120425,12 @@
       "nextReviewAt": "2027-01-07",
       "sourceIds": [
         "odfw-stocking-20261221",
-        "odfw-easy-nw-20261221"
+        "odfw-easy-nw-20261221",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-03-08","through":"2027-03-12","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221"]}
+        {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-08\",\"2027-03-12\",null,\"rainbow trout\"]"}
       ]
     },
     "seasonality": {
@@ -120476,7 +120513,8 @@
       {"id":"usgs-cullaby-staff-gauge-20261223","title":"U.S. Geological Survey Lakes of Oregon, Cullaby Lake","url":"https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=26","checkedAt":"2026-12-23","kind":"agency","supports":"Describes the staff gauge and historical seasonal lake levels."},
       {"id":"former-fishing-coordinate-20261223","title":"Esri World Imagery: former fishing coordinate","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13793250.977%2C5795550.305%2C-13793106.773%2C5795694.509&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image","checkedAt":"2026-12-23","kind":"aerial imagery","supports":"Tree crowns cover the former point west of the boarding float. Usable footing and a route from the lot are not visible. Image size 400 by 400 pixels. Returned Web Mercator extent in meters (-13793250.977, 5795550.305, -13793106.773, 5795694.509)."},
       {"id":"carnahan-park-manager-20261227","title":"Clatsop County Carnahan County Park","url":"https://www.clatsopcounty.gov/Facilities/Facility/Details/Carnahan-County-Park-4","checkedAt":"2026-12-27","kind":"manager","supports":"Identifies public fishing and the quiet, motor-free cove at the north end of Cullaby Lake."},
-      {"id":"oha-cullaby-precaution-20261227","title":"Oregon Health Authority Cullaby Lake precaution","url":"https://www.oregon.gov/oha/ERD/Pages/Recreational-use-advisory-downgraded-to-a-precaution-for-Cullaby-Lake-10.21.2026.aspx","publishedAt":"2026-10-21","checkedAt":"2026-12-27","kind":"health advisory","supports":"Downgraded the advisory to a precaution after samples fell below recreational limits for people and advised keeping pets away from blooms."}
+      {"id":"oha-cullaby-precaution-20261227","title":"Oregon Health Authority Cullaby Lake precaution","url":"https://www.oregon.gov/oha/ERD/Pages/Recreational-use-advisory-downgraded-to-a-precaution-for-Cullaby-Lake-10.21.2026.aspx","publishedAt":"2026-10-21","checkedAt":"2026-12-27","kind":"health advisory","supports":"Downgraded the advisory to a precaution after samples fell below recreational limits for people and advised keeping pets away from blooms."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Cullaby Lake","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=CULLABY+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 1,000 legal-size rainbow trout for Cullaby Lake the week of March 15, 2027."}
     ],
     "parking": {
       "lat": 46.095388,
@@ -120539,7 +120577,8 @@
       "2026-12-23: Withheld fishing coordinate 46.095226, -123.906234. Trees cover the bank west of the boarding float, so the foothold and path from the parking lot are unconfirmed.",
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-27 availability review. Clatsop County lists fishing at Carnahan and the State Marine Board confirms its paddle access open. The earlier imagery audit documented the cove bank west of the boarding float and its walk from public parking. Recovered the earlier supported route from 6edf10b^ and retained its inspection date.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -120608,11 +120647,12 @@
       "nextReviewAt": "2027-01-07",
       "sourceIds": [
         "odfw-stocking-20261221",
-        "odfw-easy-nw-20261221"
+        "odfw-easy-nw-20261221",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-03-08","through":"2027-03-12","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221"]}
+        {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-08\",\"2027-03-12\",null,\"rainbow trout\"]"}
       ]
     },
     "seasonality": {
@@ -120692,7 +120732,8 @@
       {"id":"usgs-sunset-lake-hydrology-20261223","title":"USGS Lakes of Oregon: Sunset Lake","url":"https://pubs.usgs.gov/unnumbered/70199338/report.pdf#page=41","checkedAt":"2026-12-23","kind":"agency","supports":"Identifies the surface outlet from Sunset Lake to Neacoxie Creek."},
       {"id":"former-fishing-coordinate-20261223","title":"Esri World Imagery: former fishing coordinate","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13795823.578%2C5796452.186%2C-13795679.359%2C5796596.404&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image","checkedAt":"2026-12-23","kind":"aerial imagery","supports":"The former coordinate is on the boat-ramp approach. Water vegetation and trees cover the adjacent banks. Image size 400 by 400 pixels. Returned Web Mercator extent in meters (-13795823.578, 5796452.185, -13795679.359, 5796596.405)."},
       {"id":"sunset-lake-parking-20261223","title":"Esri World Imagery: sunset lake parking","url":"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13795867.438%2C5796447.048%2C-13795723.219%2C5796591.267&bboxSR=3857&imageSR=3857&size=400%2C400&format=jpg&f=image","checkedAt":"2026-12-23","kind":"aerial imagery","supports":"Vehicles are parked along the side of the public ramp turnout. The coordinate is on the parking side, clear of the trailer lane. Image size 400 by 400 pixels. Returned Web Mercator extent in meters (-13795867.438, 5796447.048, -13795723.219, 5796591.267)."},
-      {"id":"clatsop-parks-20261229","title":"Clatsop County Parks","url":"https://www.clatsopcounty.gov/561/Parks","checkedAt":"2026-12-29","kind":"manager","supports":"Current Clatsop County Parks index with links to park facilities, rules, and notices."}
+      {"id":"clatsop-parks-20261229","title":"Clatsop County Parks","url":"https://www.clatsopcounty.gov/561/Parks","checkedAt":"2026-12-29","kind":"manager","supports":"Current Clatsop County Parks index with links to park facilities, rules, and notices."},
+      {"id":"odfw-schedule-recheck-20261231","title":"ODFW trout stocking schedule: Sunset Lake (North Coast Range)","url":"https://myodfw.com/fishing/species/trout/stocking-schedule-print?field_planned_stocking_date_value=2027-01-01&field_planned_stocking_date_end_value=2027-12-31&field_waterbody_name_value_1=SUNSET+LK&field_zone_value=All","checkedAt":"2026-12-31","kind":"stocking schedule","supports":"On December 31, 2026, the Tillamook office lists 1,000 legal-size trout the weeks of March 15 and April 12, 2027, and 150 trophy trout the week of September 13."}
     ],
     "parking": {
       "lat": 46.100812,
@@ -120744,7 +120785,8 @@
       "2026-12-24 stocking review. Checked the ODFW schedule and regional reports.",
       "2026-12-27 availability review. The earlier audit called the casting point a shore opening, but the later recheck placed that coordinate on the ramp approach. A casting position off the approach still needs verification at ordinary lake levels.",
       "2026-12-29 follow-up refresh: updated governing availability URLs to live manager replacement pages while retaining historical source entries.",
-      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence."
+      "2026-12-31 stocking review. Reviewed ODFW schedules and regional reports. The saved stocking history still matches the available evidence.",
+      "2026-12-31 stocking schedule correction. Rechecked the current ODFW printable schedule. The 2027 Tillamook office weeks on this water changed after the earlier December 31 sweep. Historical 2026 events stay unchanged."
     ],
     "checkedAt": "2026-12-23",
     "accessAudit": {
@@ -120812,14 +120854,15 @@
       "checkedAt": "2026-12-31",
       "nextReviewAt": "2027-01-07",
       "sourceIds": [
-        "odfw-stocking-20261221"
+        "odfw-stocking-20261221",
+        "odfw-schedule-recheck-20261231"
       ],
       "events": [
         {"date":"2026-03-16","through":"2026-03-20","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
         {"date":"2026-04-13","through":"2026-04-17","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
         {"date":"2026-09-14","through":"2026-09-18","status":"scheduled","species":"rainbow trout","quantity":150,"size":"150 trophy","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-03-29","through":"2027-04-02","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
-        {"date":"2027-04-19","through":"2027-04-23","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221"]},
+        {"date":"2027-03-15","through":"2027-03-19","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-03-29\",\"2027-04-02\",null,\"rainbow trout\"]"},
+        {"date":"2027-04-12","through":"2027-04-16","status":"scheduled","species":"rainbow trout","quantity":1000,"size":"1,000 legal-size","sourceIds":["odfw-stocking-20261221","odfw-schedule-recheck-20261231"],"deliveryId":"[\"2027-04-19\",\"2027-04-23\",null,\"rainbow trout\"]"},
         {"date":"2027-09-13","through":"2027-09-17","status":"scheduled","species":"rainbow trout","quantity":150,"size":"150 trophy","sourceIds":["odfw-stocking-20261221"]}
       ]
     },

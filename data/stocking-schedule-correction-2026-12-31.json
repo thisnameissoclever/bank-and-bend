@@ -1,0 +1,140 @@
+{
+  "checkedAt": "2026-12-31",
+  "nextReviewAt": "2027-01-07",
+  "baselineCommit": "34a15ba033e24db718448460855ff551513329ef",
+  "source": "docs/research/2026-12-31-stocking-schedule-correction.md",
+  "scheduleWindows": {
+    "odfw2027UniqueRows": 1019,
+    "capped": false
+  },
+  "correctedPlans": [
+    {
+      "waterbody": "Cape Meares Lake",
+      "accessIds": [
+        "cape-meares-lake-bayocean-fishing-dock",
+        "cape-meares-lake-bayocean-roadside-bank"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-03-08", "to": "2027-03-15", "through": "2027-03-19", "quantity": 3000},
+        {"from": "2027-04-19", "to": "2027-04-12", "through": "2027-04-16", "quantity": 3000},
+        {"from": "2027-05-03", "to": "2027-04-26", "through": "2027-04-30", "quantity": 2000, "previousQuantity": 2250},
+        {"from": "2027-05-24", "to": "2027-05-31", "through": "2027-06-04", "quantity": 3500}
+      ]
+    },
+    {
+      "waterbody": "Cullaby Lake",
+      "accessIds": [
+        "cullaby-lake-county-park-bank",
+        "cullaby-lake-carnahan-park-bank"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-03-08", "to": "2027-03-15", "through": "2027-03-19", "quantity": 1000}
+      ]
+    },
+    {
+      "waterbody": "Vernonia Lake",
+      "accessIds": ["vernonia-lake"],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-03-08", "to": "2027-03-15", "through": "2027-03-19", "quantity": 2500}
+      ]
+    },
+    {
+      "waterbody": "Coffenbury Lake",
+      "accessIds": [
+        "coffenbury-lake-north-ramp-bank",
+        "coffenbury-lake-south-picnic-bank"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-03-08", "to": "2027-03-15", "through": "2027-03-19", "quantity": 2200},
+        {"from": "2027-03-22", "to": "2027-03-29", "through": "2027-04-02", "quantity": 1750},
+        {"from": "2027-05-24", "to": "2027-05-31", "through": "2027-06-04", "quantity": 3000}
+      ]
+    },
+    {
+      "waterbody": "Lost Lake (Clatsop)",
+      "accessIds": ["lost-lake-clatsop-east-inlet-bank"],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-03-22", "to": "2027-03-29", "through": "2027-04-02", "quantity": 2700},
+        {"from": "2027-04-19", "to": "2027-04-12", "through": "2027-04-16", "quantity": 3000},
+        {"from": "2027-05-24", "to": "2027-05-31", "through": "2027-06-04", "quantity": 1500}
+      ]
+    },
+    {
+      "waterbody": "Loren's Pond",
+      "accessIds": ["lorens-pond-east-fishing-pad"],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-04-19", "to": "2027-04-12", "through": "2027-04-16", "quantity": 1500}
+      ]
+    },
+    {
+      "waterbody": "Nedonna Pond",
+      "accessIds": ["nedonna-pond-west-side-bank"],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-04-19", "to": "2027-04-12", "through": "2027-04-16", "quantity": 300},
+        {"from": "2027-05-24", "to": "2027-05-31", "through": "2027-06-04", "quantity": 500}
+      ]
+    },
+    {
+      "waterbody": "Town Lake, Tillamook County",
+      "accessIds": ["town-lake-tillamook-fishing-dock"],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-05-03", "to": "2027-04-26", "through": "2027-04-30", "quantity": 1200, "previousQuantity": 950},
+        {"from": "2027-05-24", "to": "2027-05-31", "through": "2027-06-04", "quantity": 1250}
+      ]
+    },
+    {
+      "waterbody": "Sunset Lake (North Coast Range)",
+      "accessIds": ["sunset-lake-clatsop-park-bank"],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-03-29", "to": "2027-03-15", "through": "2027-03-19", "quantity": 1000},
+        {"from": "2027-04-19", "to": "2027-04-12", "through": "2027-04-16", "quantity": 1000}
+      ]
+    },
+    {
+      "waterbody": "Lake Lytle",
+      "accessIds": [
+        "lake-lytle-highway-fishing-deck",
+        "lake-lytle-12th-avenue-north-shore"
+      ],
+      "office": "Northwest / Tillamook",
+      "changes": [
+        {"from": "2027-04-19", "to": "2027-04-12", "through": "2027-04-16", "quantity": 2000}
+      ]
+    }
+  ],
+  "retainedEarlierDates": [
+    "indian-springs-trout-farm",
+    "ofc-big-little-tree-lakes",
+    "ofc-blue-den-lake-pond",
+    "ofc-brookside-inn-pond",
+    "ofc-burdick-pond",
+    "ofc-crabtree-creek-pond",
+    "ofc-hartland-lake",
+    "ofc-highland-ponds",
+    "ofc-howell-ponds",
+    "ofc-north-santiam-pond",
+    "ofc-rainier-lakes-pond",
+    "ofc-schmadeke-pond",
+    "ofc-summerlin-ponds",
+    "ofc-tom-molly-ponds",
+    "ofc-twin-oaks-pond"
+  ],
+  "unappliedOutsideCatalog": [
+    {
+      "waterbody": "Island Lake (Kitsap)",
+      "date": "2026-12-31",
+      "species": "cutthroat trout",
+      "quantity": 207,
+      "reason": "The catchable table lists this Kitsap County plant. The mapped Island Lake is in Mason County, and the Kitsap park is outside the maintained range."
+    }
+  ]
+}
