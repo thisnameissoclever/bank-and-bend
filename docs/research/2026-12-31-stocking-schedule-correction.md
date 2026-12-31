@@ -2,7 +2,7 @@
 
 This note records a later December 31 recheck of the published catalog from commit `34a15ba`. The earlier [December 31 stocking review](2026-12-31-stocking.md) stays as written.
 
-The ODFW printable trout schedule still returns 1,019 unique 2027 rows across uncapped date windows. Ten Tillamook-office stillwaters now list different 2027 weeks or counts than the catalog saved earlier that day. Each corrected plan keeps its original `deliveryId`. Historical 2026 events stay unchanged. The same events apply to every access on the water.
+The ODFW printable trout schedule still returns 1,019 unique 2027 rows across uncapped date windows. Ten Tillamook-office stillwaters now list different 2027 weeks or counts than the catalog saved earlier that day. Each moved plan now stores the original delivery identity as `deliveryId`. Historical 2026 events stay unchanged. The same events apply to every access on the water.
 
 ## Corrected 2027 plans
 
