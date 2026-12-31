@@ -65,7 +65,24 @@ Live checks confirmed these access findings:
 
 ## Coverage check
 
-The dated coverage ledger is [data/coverage-omissions-2026-12-31.json](../../data/coverage-omissions-2026-12-31.json). Live queries covered 1,074 Oregon State Marine Board boating access sites, 343 WDFW access sites, and 281 WDFW shore fishing sites. Unmatched Oregon State Marine Board leads inside the 150-minute drive screen from Vancouver city center were compared with the catalog and coverage audit, then road-timed. A second rematch against `data/spots.json` and `data/coverage-audit.json` found no new confirmed fishing access. No new in-scope bank fishing addition is warranted from this refresh.
+The dated coverage ledger is [data/coverage-omissions-2026-12-31.json](../../data/coverage-omissions-2026-12-31.json). Live queries covered 1,074 Oregon State Marine Board boating access sites, 343 WDFW access sites, and 281 WDFW shore fishing sites. Unmatched Oregon State Marine Board leads inside the 150-minute drive screen from Vancouver city center were compared with the catalog and coverage audit, then road-timed. A second rematch against `data/spots.json` and `data/coverage-audit.json` found no new confirmed fishing access.
+
+Twelve in-range unmatched Oregon State Marine Board leads stay off the map as unresolved. Each ledger row cites the Marine Board record that names the place, the December 12 aerial observation, whether bank-fishing permission is established, whether a legal route is established, and the missing fact for map inclusion:
+
+- Jordan Creek (RM 8): forest road, access rights, legal parking, and a dry casting bank still need evidence.
+- Trask River North Fork (RM 12): land ownership, approach parking, regulations, and a casting position still need evidence.
+- Beaver Slide Rd: exact coordinates, a lawful manager path, and a casting bank still need evidence. This lead is distinct from the Lower Nehalem Beaver Slide boat slide.
+- Salmonberry River North Fork Access (RM 4): rail and forest closures, the legal fishing reach, parking, and a casting bank still need evidence.
+- Wilderness Trailhead put-in: the trailhead, a legal dry position, and a distinct shore fishery still need evidence.
+- Salmonberry and Nehalem River Confluence: the rail and forest route, public bank permission, species rules, and a casting position still need evidence.
+- Soapstone Lake: the Oregon Department of Forestry trailhead, legal day parking, a dry keeper bank, and a confirmed keeper fishery still need evidence.
+- Mohler Sand & Gravel: operator permission, an independent public right-of-way, and a public casting bank still need evidence.
+- Agency Creek put-in: a managing authority map, public fishing permission, legal parking, and a casting bank still need evidence.
+- Olney Bridge: manager easement boundaries, a precise stance, and legal parking still need evidence.
+- Klaskanine River: turnout ownership, south-side ownership, legal parking, and a dry casting bank still need evidence.
+- French Creek (RM 4): a legal road entrance, the recreational creek reach, parking, and a casting bank still need evidence.
+
+Those twelve leads are now unresolved rows in [data/coverage-audit.json](../../data/coverage-audit.json). No new in-scope bank fishing addition is warranted from this refresh.
 
 ## Failed requests and retained earlier dates
 
@@ -85,7 +102,7 @@ The dated coverage ledger is [data/coverage-omissions-2026-12-31.json](../../dat
 ## Required review questions for shared updates
 
 1. **Verified project connection and saved revisions:** The read-only `bank-bend-supabase` project connection was verified via `execute_sql`, matching `/api/availability` at global revision `833` across all 173 saved overrides. The December 29 follow-up proposal in `data/availability-proposals-2026-12-31.json` is already applied: those 11 spots now show December 29 checked dates and incremented revisions. No production write has been applied from this unmerged branch. Transactional application, audit-row readback, and live-map direction checks happen after merge and deployment.
-2. **High-water inactive banks (ADR 0012):** No spot in this proposal was deactivated or held inactive solely on modeled water levels. Willamette Mission flood closures were cleared only after the live park page and notice list no longer posted them. High water remains fishing context.
+2. **High-water inactive banks (ADR 0012):** `round-lake-west-bank` stays inactive because Camas closed the trails to and across Round Lake Dam on December 21, 2026, because of high water, until further notice, and an open trail to a dry west-shore fishing spot has not been confirmed. The Camas notice URL returned a login page on December 31, so that listing keeps its December 21 availability date. `chehalis-oakville-downstream-bank` stays inactive because Washington Department of Fish and Wildlife keeps the Oakville launch closed because of flood erosion, and no alternate public approach to the downstream bank is documented. Willamette Mission flood closures were cleared only after the live park page and notice list no longer posted them. High water remains fishing context. No spot in this proposal was deactivated or held inactive solely on modeled water levels.
 3. **Deep snow (ADR 0027):** Snow-deactivated records keep reasons that separate measured station depths from estimated shore depths and state that trail or road depth is unmeasured. December 30 station readings remain deep enough that access is still likely impractical. Existing visitor-facing snow reasons stay in place because those earlier readings still support the hold.
 4. **Deactivation notes and daily hours (ADR 0028):** This refresh created no new deactivation or closure schedule. Reviewed inactive proposal records keep their existing reasons and dates. Historical records without `internalNote` remain schema-valid under ADR 0028. Daily park hours stay in access notes. A later write that changes a deactivation still needs an `internalNote`.
 5. **Review backlog check and status:** Production still serves the prior catalog. Because the 170 shared-override updates in `data/availability-proposals-2027-01-01.json` are not yet applied, and because 8 availability records plus private stocking and seasonality records retain earlier dates, this update is unfinished on the live site until merge, publication, proposal application, and `node --experimental-strip-types scripts/check-review-backlog.ts` exits `0`.

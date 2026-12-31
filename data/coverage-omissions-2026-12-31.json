@@ -23,7 +23,7 @@
   "secondPass": {
     "date": "2026-12-31",
     "method": "Independent rematch of unmatched inventory rows against data/spots.json and data/coverage-audit.json, then OSRM screening of unmatched OSMB leads.",
-    "result": "No new confirmed fishing access."
+    "result": "No new confirmed fishing access. Twelve in-range unmatched Oregon State Marine Board leads stay off the map as unresolved because bank-fishing permission, a legal route, or a dry casting position still need evidence."
   },
   "screenedUnmatchedOsmb": [
     {
@@ -32,7 +32,19 @@
       "county": "Tillamook",
       "minutes": 128,
       "nearCatalog": "wilson-river-elk-creek-campground-bank",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 1499,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1499",
+      "establishedFacts": "Oregon State Marine Board lists Jordan Creek (RM 8) as a Tillamook County hand launch on Jordan Creek. The December 12, 2026 aerial inspection found a clearcut and young forest meeting a hidden creek valley, canopy obscuring the west channel edge, and east slopes with no mapped public road down. The road snap sat 1,210 meters from the mapped point. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "No manager page, notice, or rule found in this refresh establishes permission to fish from a bank at this point.",
+      "route": "No legal parking pin or continuous public route from a road to a casting position is established. The December 12 road snap was 1,210 meters from the mapped point.",
+      "missingForMapInclusion": "The exact forest road, access rights, legal parking, a dry casting bank, and evidence that anglers fish from land here still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1499",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Jordan Creek (RM 8) as a Tillamook County hand launch on Jordan Creek. The December 12, 2026 aerial inspection found a clearcut and young forest meeting a hidden creek valley, canopy obscuring the west channel edge, and east slopes with no mapped public road down. The road snap sat 1,210 meters from the mapped point. The December 31 rematch found no catalog bank for this lead. The exact forest road, access rights, legal parking, a dry casting bank, and evidence that anglers fish from land here still need evidence."
     },
     {
       "name": "Trask River North Fork (RM 12)",
@@ -40,7 +52,19 @@
       "county": "Washington",
       "minutes": 149,
       "nearCatalog": "wilson-river-elk-creek-campground-bank",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 1491,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1491",
+      "establishedFacts": "Oregon State Marine Board lists Trask River North Fork (RM 12) as a Washington County hand launch. The December 12, 2026 aerial inspection found a small opening beside a forested river, shaded water bending toward the opening on the west, and continuous canopy hiding descent and parking on the east. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "Agency land ownership and bank-fishing permission at this river mile still need evidence.",
+      "route": "Approach parking and a continuous route to a casting position are hidden by canopy in the December 12 aerial and remain unconfirmed.",
+      "missingForMapInclusion": "Land ownership, approach parking, exact regulations, water identity, a dry casting position, and evidence of bank fishing still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1491",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Trask River North Fork (RM 12) as a Washington County hand launch. The December 12, 2026 aerial inspection found a small opening beside a forested river, shaded water bending toward the opening on the west, and continuous canopy hiding descent and parking on the east. The December 31 rematch found no catalog bank for this lead. Land ownership, approach parking, exact regulations, water identity, a dry casting position, and evidence of bank fishing still need evidence."
     },
     {
       "name": "Beaver Slide Rd",
@@ -48,7 +72,19 @@
       "county": "Tillamook",
       "minutes": 112,
       "nearCatalog": "wilson-river-elk-creek-campground-bank",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 1592,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1592",
+      "establishedFacts": "Oregon State Marine Board lists Beaver Slide Rd as a Tillamook County hand launch on the Salmonberry River. The December 12, 2026 aerial inspection found enclosed forest canopy covering the access marker, with both watershed sides dark and untraceable. This lead is distinct from the Lower Nehalem Beaver Slide boat slide (object ID 329). The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "A lawful manager path and bank-fishing permission still need evidence.",
+      "route": "Exact coordinates and a lawful manager path from parking to a casting position still need evidence.",
+      "missingForMapInclusion": "Exact coordinates, a lawful manager path, legal parking, a dry casting bank, and evidence of bank fishing still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1592",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Beaver Slide Rd as a Tillamook County hand launch on the Salmonberry River. The December 12, 2026 aerial inspection found enclosed forest canopy covering the access marker, with both watershed sides dark and untraceable. This lead is distinct from the Lower Nehalem Beaver Slide boat slide (object ID 329). The December 31 rematch found no catalog bank for this lead. Exact coordinates, a lawful manager path, legal parking, a dry casting bank, and evidence of bank fishing still need evidence."
     },
     {
       "name": "Salmonberry River North Fork Access (RM 4)",
@@ -56,7 +92,19 @@
       "county": "Tillamook",
       "minutes": 148,
       "nearCatalog": "lost-lake-clatsop-east-inlet-bank",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 1593,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1593",
+      "establishedFacts": "Oregon State Marine Board lists Salmonberry River North Fork Access (RM 4) as a Tillamook County hand launch. The December 12, 2026 aerial inspection found a cut slope and forest aligned at a narrow creek valley, a damp fold under young growth on the north, and heavier cover concealing the south bank. The road snap sat 458 meters from the mapped point. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "Old Salmonberry rail and forest closures and the legal fishing reach still need evidence.",
+      "route": "A public route from legal parking to a dry casting position still needs evidence. The December 12 road snap was 458 meters from the mapped point.",
+      "missingForMapInclusion": "Rail and forest closure status, the legal fishing reach, legal parking, a dry casting bank, and evidence of bank fishing still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1593",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Salmonberry River North Fork Access (RM 4) as a Tillamook County hand launch. The December 12, 2026 aerial inspection found a cut slope and forest aligned at a narrow creek valley, a damp fold under young growth on the north, and heavier cover concealing the south bank. The road snap sat 458 meters from the mapped point. The December 31 rematch found no catalog bank for this lead. Rail and forest closure status, the legal fishing reach, legal parking, a dry casting bank, and evidence of bank fishing still need evidence."
     },
     {
       "name": "Wilderness Trailhead put-in",
@@ -64,7 +112,19 @@
       "county": "Clackamas",
       "minutes": 87,
       "nearCatalog": "sandy-barlow-carry-in-bank",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 1472,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1472",
+      "establishedFacts": "Oregon State Marine Board lists Wilderness Trailhead put-in as a Clackamas County hand launch on the Salmon River. The December 12, 2026 aerial inspection found thick trees preventing a trace of the trail across the ravine, continuous canopy on the likely north edge, and a shaded lower edge beside a narrow water opening. The December 22 coverage review grouped this put-in with catch-and-release upper trout streams and paddling put-ins that lacked a confirmed bank-fishing position. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "A designated bank fishery separate from the paddling put-in still needs evidence.",
+      "route": "The trailhead and a legal dry position near the marker still need confirmation.",
+      "missingForMapInclusion": "The trailhead, a legal dry casting position, bank-fishing permission, and evidence of a distinct shore fishery still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1472",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Wilderness Trailhead put-in as a Clackamas County hand launch on the Salmon River. The December 12, 2026 aerial inspection found thick trees preventing a trace of the trail across the ravine, continuous canopy on the likely north edge, and a shaded lower edge beside a narrow water opening. The December 22 coverage review grouped this put-in with catch-and-release upper trout streams and paddling put-ins that lacked a confirmed bank-fishing position. The December 31 rematch found no catalog bank for this lead. The trailhead, a legal dry casting position, bank-fishing permission, and evidence of a distinct shore fishery still need evidence."
     },
     {
       "name": "Split Falls put-in",
@@ -80,7 +140,19 @@
       "county": "Tillamook",
       "minutes": 117,
       "nearCatalog": "nehalem-morrison-eddy-campground-bank",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 1590,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1590",
+      "establishedFacts": "Oregon State Marine Board lists Salmonberry and Nehalem River Confluence as a Tillamook County hand launch on the Salmonberry River. The December 12, 2026 aerial inspection found timber roads and a bridge near two waterways, whitewater and an exposed low strip on the Nehalem side, and a heavily wooded tributary side. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "Public bank permission and species rules at the confluence still need evidence.",
+      "route": "The current rail and forest route from legal parking to a dry bank still needs evidence.",
+      "missingForMapInclusion": "The rail and forest route, public bank permission, species rules, legal parking, and a dry casting position still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1590",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Salmonberry and Nehalem River Confluence as a Tillamook County hand launch on the Salmonberry River. The December 12, 2026 aerial inspection found timber roads and a bridge near two waterways, whitewater and an exposed low strip on the Nehalem side, and a heavily wooded tributary side. The December 31 rematch found no catalog bank for this lead. The rail and forest route, public bank permission, species rules, legal parking, and a dry casting position still need evidence."
     },
     {
       "name": "Lake Tahoe Recreation Site",
@@ -96,7 +168,19 @@
       "county": "Clatsop",
       "minutes": 124,
       "nearCatalog": "north-fork-nehalem-county-park-bank",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 548,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/548",
+      "establishedFacts": "Oregon State Marine Board lists Soapstone Lake as a Clatsop County hand launch. The December 12, 2026 aerial inspection found a forest opening above the north end of the lake, a deeply shaded western shore with shoreline wood in the water, and an east meadow touching a damp, vegetated lake margin. The December 22 coverage review recorded Soapstone Lake as unstocked with no confirmed keeper fishery. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "Oregon Department of Forestry trailhead rules and bank-fishing permission still need evidence.",
+      "route": "Current legal day parking and a route to a dry keeper bank still need evidence.",
+      "missingForMapInclusion": "The Oregon Department of Forestry trailhead, current legal day parking, a dry keeper bank, and a confirmed keeper fishery still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/548",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Soapstone Lake as a Clatsop County hand launch. The December 12, 2026 aerial inspection found a forest opening above the north end of the lake, a deeply shaded western shore with shoreline wood in the water, and an east meadow touching a damp, vegetated lake margin. The December 22 coverage review recorded Soapstone Lake as unstocked with no confirmed keeper fishery. The December 31 rematch found no catalog bank for this lead. The Oregon Department of Forestry trailhead, current legal day parking, a dry keeper bank, and a confirmed keeper fishery still need evidence."
     },
     {
       "name": "Mohler Sand & Gravel",
@@ -104,7 +188,19 @@
       "county": "Tillamook",
       "minutes": 131,
       "nearCatalog": "nehalem-roy-creek-boat-launch-bank",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 1333,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1333",
+      "establishedFacts": "Oregon State Marine Board lists Mohler Sand & Gravel as a Tillamook County boat ramp on the Lower Nehalem River. The December 12, 2026 aerial inspection found an industrial gravel operation and old roads above flat farmland, a west dirt track reaching the near river edge, and east shrubs obscuring the field margin. The December 22 coverage review treated the site as private Mohler Sand & Gravel. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "Operator permission for public bank fishing still needs evidence. Private land still needs the owner's permission.",
+      "route": "An independent public right-of-way from legal parking to a casting bank still needs evidence.",
+      "missingForMapInclusion": "Operator permission, an independent public right-of-way, legal public parking, and a dry casting bank still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1333",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Mohler Sand & Gravel as a Tillamook County boat ramp on the Lower Nehalem River. The December 12, 2026 aerial inspection found an industrial gravel operation and old roads above flat farmland, a west dirt track reaching the near river edge, and east shrubs obscuring the field margin. The December 22 coverage review treated the site as private Mohler Sand & Gravel. The December 31 rematch found no catalog bank for this lead. Operator permission, an independent public right-of-way, legal public parking, and a dry casting bank still need evidence."
     },
     {
       "name": "Gold Creek put-in",
@@ -144,7 +240,18 @@
       "county": "Yamhill",
       "minutes": 111,
       "nearCatalog": "south-yamhill-wallace-bridge-bank",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 777,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/777",
+      "establishedFacts": "Oregon State Marine Board lists Agency Creek put-in as a Yamhill County hand launch on Agency Creek. The December 12, 2026 aerial inspection found a ballfield and loop road east of the creek, mixed woods and lawn flanking the narrow channel on the north, and a building and driveway approaching the stream on the south. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "A managing tribal or local authority map for public fishing access still needs evidence.",
+      "route": "Legal parking and a continuous public route to a casting bank still need evidence.",
+      "missingForMapInclusion": "A managing authority map, public fishing permission, legal parking, and a dry casting bank still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/777",
+        "data/coverage-omissions-2026-12-12.json"
+      ],
+      "reason": "Oregon State Marine Board lists Agency Creek put-in as a Yamhill County hand launch on Agency Creek. The December 12, 2026 aerial inspection found a ballfield and loop road east of the creek, mixed woods and lawn flanking the narrow channel on the north, and a building and driveway approaching the stream on the south. The December 31 rematch found no catalog bank for this lead. A managing authority map, public fishing permission, legal parking, and a dry casting bank still need evidence."
     },
     {
       "name": "Olney Bridge",
@@ -152,7 +259,19 @@
       "county": "Clatsop",
       "minutes": 131,
       "nearCatalog": "john-day-clatsop-county-park-fishing-dock",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 536,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/536",
+      "establishedFacts": "Oregon State Marine Board lists Olney Bridge as a Clatsop County hand launch on the Youngs River. The December 12, 2026 aerial inspection found the Olney road bridge running north from a bend with a small vehicle refuge, a narrow margin below the road on the upstream side, and an open bank around the downstream bend near the Klaskanine inventory marker. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "Manager easement boundaries and bank-fishing permission still need evidence.",
+      "route": "A precise standing position and a continuous route from legal parking still need evidence.",
+      "missingForMapInclusion": "Manager easement boundaries, a precise stance, legal parking, and a dry casting bank still need evidence. The nearby Klaskanine River row needs a separate decision.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/536",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Olney Bridge as a Clatsop County hand launch on the Youngs River. The December 12, 2026 aerial inspection found the Olney road bridge running north from a bend with a small vehicle refuge, a narrow margin below the road on the upstream side, and an open bank around the downstream bend near the Klaskanine inventory marker. The December 31 rematch found no catalog bank for this lead. Manager easement boundaries, a precise stance, legal parking, and a dry casting bank still need evidence. The nearby Klaskanine River row needs a separate decision."
     },
     {
       "name": "Klaskanine River",
@@ -160,7 +279,19 @@
       "county": "Clatsop",
       "minutes": 131,
       "nearCatalog": "john-day-clatsop-county-park-fishing-dock",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 509,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/509",
+      "establishedFacts": "Oregon State Marine Board lists Klaskanine River as a Clatsop County hand launch with waterway Youngs River. The December 12, 2026 aerial inspection found a partly visible roadside gravel opening southwest of the creek, lawn and a tree strip on the opposite bank near the bridge, and a turnout fronting a shaded current seam downstream. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "South-side ownership and bank-fishing permission still need evidence independent of the nearby bridge approach.",
+      "route": "The turnout and a continuous route from legal parking to a dry casting bank still need evidence.",
+      "missingForMapInclusion": "Turnout ownership, south-side ownership, legal parking, a dry casting bank, and evidence of bank fishing still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/509",
+        "data/coverage-omissions-2026-12-12.json",
+        "data/coverage-omissions-2026-12-22.json"
+      ],
+      "reason": "Oregon State Marine Board lists Klaskanine River as a Clatsop County hand launch with waterway Youngs River. The December 12, 2026 aerial inspection found a partly visible roadside gravel opening southwest of the creek, lawn and a tree strip on the opposite bank near the bridge, and a turnout fronting a shaded current seam downstream. The December 31 rematch found no catalog bank for this lead. Turnout ownership, south-side ownership, legal parking, a dry casting bank, and evidence of bank fishing still need evidence."
     },
     {
       "name": "Elk Lake CG Willamette",
@@ -184,7 +315,18 @@
       "county": "Marion",
       "minutes": 145,
       "nearCatalog": "detroit-lake-state-park-dock",
-      "disposition": "reviewed-no-new-bank"
+      "disposition": "unresolved",
+      "assetId": 1429,
+      "officialSource": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1429",
+      "establishedFacts": "Oregon State Marine Board lists French Creek (RM 4) as a Marion County hand launch on French Creek. The December 12, 2026 aerial inspection found harvested and dense forest along a narrow ravine, a cleared north slope above a thin tree fringe, and dense south conifers concealing the water. The road snap sat 4,246 meters from the mapped point. The December 31 rematch found no catalog bank for this lead.",
+      "bankFishingPermission": "A legal fishing reach and bank-fishing permission still need evidence.",
+      "route": "A legal road entrance and a continuous route to a casting bank still need evidence. The December 12 road snap was 4,246 meters from the mapped point.",
+      "missingForMapInclusion": "A legal road entrance, the recreational creek reach, legal parking, a dry casting bank, and evidence of bank fishing still need evidence.",
+      "sourcesChecked": [
+        "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0/1429",
+        "data/coverage-omissions-2026-12-12.json"
+      ],
+      "reason": "Oregon State Marine Board lists French Creek (RM 4) as a Marion County hand launch on French Creek. The December 12, 2026 aerial inspection found harvested and dense forest along a narrow ravine, a cleared north slope above a thin tree fringe, and dense south conifers concealing the water. The road snap sat 4,246 meters from the mapped point. The December 31 rematch found no catalog bank for this lead. A legal road entrance, the recreational creek reach, legal parking, a dry casting bank, and evidence of bank fishing still need evidence."
     },
     {
       "name": "Warnicke River Access (RM 3)",
