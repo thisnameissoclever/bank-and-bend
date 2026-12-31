@@ -547,4 +547,4 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 
 ## 2026-12-31: coastal 2027 stocking schedule correction
 
-- The [December 31 stocking schedule correction](research/2026-12-31-stocking-schedule-correction.md) updates ten Tillamook-office stillwaters after a later reading of the ODFW 2027 printable schedule. Historical 2026 events stay. Club and Indian Springs stocking dates stay at the earlier check because member schedules and the farm site could not be read.
+- The [December 31 stocking schedule correction](research/2026-12-31-stocking-schedule-correction.md) updates ten Tillamook-office stillwaters after a later reading of the ODFW 2027 printable schedule. Historical 2026 events stay. Club and Indian Springs stocking dates stay at the earlier check because member schedules and the farm site could not be read. The stocking run stays unfinished while those 15 records remain due.
