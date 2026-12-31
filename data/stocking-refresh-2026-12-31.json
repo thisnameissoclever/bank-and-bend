@@ -12,9 +12,9 @@
   },
   "inventory": {
     "scope": "All mapped stillwaters and all other stocking-tracked records in Washington and Oregon",
-    "accessesSwept": 253,
+    "accessesSwept": 258,
     "totalStockingTrackedAccesses": 274,
-    "accessesUnresolvedPrivateStocking": 21
+    "accessesUnresolvedPrivateStocking": 16
   },
   "confirmedPlantsAdded": [
     {
@@ -104,8 +104,8 @@
   ],
   "failedSources": [
     {
-      "url": "https://www.indianspringstroutfarm.com/",
-      "result": "Domain resolution failed.",
+      "url": "https://indianspringstroutfarm.com/",
+      "result": "HTTP 500.",
       "affects": [
         "indian-springs-trout-farm"
       ],
@@ -146,6 +146,30 @@
         "ofc-nestucca-river-1"
       ],
       "handling": "Public property pages loaded. Stocking dates stay at the prior club review."
+    },
+    {
+      "url": "https://multco.us/file/t2-2024-0109_/download",
+      "result": "HTTP 404. Live ODFW schedule and recreation report pages loaded.",
+      "affects": [
+        "fairview-lakeshore-platform"
+      ],
+      "handling": "Stocking dates moved after the live ODFW sources loaded."
+    },
+    {
+      "url": "https://www.oregonaquaculture.org/producers.html",
+      "result": "HTTP 404. The farm visit page and ODFW operator list loaded.",
+      "affects": [
+        "rainbow-trout-farm-sandy"
+      ],
+      "handling": "Stocking dates moved after the live operator and ODFW sources loaded."
+    },
+    {
+      "url": "https://www.oregonfishreports.com/fish_reports/225436/bikini-pond-updates.php",
+      "result": "HTTP 403. Live ODFW Central Zone schedule pages loaded.",
+      "affects": [
+        "bikini-pond-mayer-state-park-bank"
+      ],
+      "handling": "Stocking dates moved after the live ODFW schedule pages loaded."
     }
   ],
   "waterGroups": [
@@ -866,8 +890,8 @@
         "fairview-lakeshore-platform"
       ],
       "status": "no-record",
-      "checkedAt": "2026-12-28",
-      "nextReviewAt": "2027-01-04"
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07"
     },
     {
       "state": "OR",
@@ -1076,8 +1100,8 @@
         "rainbow-trout-farm-sandy"
       ],
       "status": "private-managed",
-      "checkedAt": "2026-12-28",
-      "nextReviewAt": "2027-01-04"
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07"
     },
     {
       "state": "OR",
@@ -1136,8 +1160,8 @@
         "east-pond-klineline"
       ],
       "status": "no-record",
-      "checkedAt": "2026-12-28",
-      "nextReviewAt": "2027-01-04"
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07"
     },
     {
       "state": "OR",
@@ -1936,8 +1960,8 @@
         "bikini-pond-mayer-state-park-bank"
       ],
       "status": "confirmed-record",
-      "checkedAt": "2026-12-28",
-      "nextReviewAt": "2027-01-04"
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07"
     },
     {
       "state": "WA",
@@ -1946,8 +1970,8 @@
         "brooks-slough-refuge-pump-pond"
       ],
       "status": "no-record",
-      "checkedAt": "2026-12-28",
-      "nextReviewAt": "2027-01-04"
+      "checkedAt": "2026-12-31",
+      "nextReviewAt": "2027-01-07"
     },
     {
       "state": "WA",

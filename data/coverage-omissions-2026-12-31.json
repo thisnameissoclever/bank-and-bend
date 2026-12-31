@@ -1,0 +1,351 @@
+{
+  "checkedAt": "2026-12-31",
+  "baselineCommit": "1c8b427",
+  "scope": "Full-refresh coverage-gaps check across the current 774-spot Washington and Oregon catalog and the 150-minute drive screen from Vancouver city center.",
+  "plannedSearches": [
+    {
+      "state": "OR",
+      "bounds": "Oregon State Marine Board Boating_Access_Sites_OA statewide layer, then unmatched sites inside the 150-minute OSRM screen",
+      "source": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Boating_Access_Sites_OA/FeatureServer/0",
+      "date": "2026-12-31",
+      "leadsFound": 1074,
+      "notes": "Paged all 1,074 boating access sites. Unmatched names were compared with the catalog and coverage audit. Forty unmatched sites inside the 150-minute screen were road-timed. No new in-scope bank fishing addition was warranted."
+    },
+    {
+      "state": "WA",
+      "bounds": "WDFW water-access and shore-fishing inventory layers",
+      "source": "WDFW LocatorsWM and ShoreFishingSites",
+      "date": "2026-12-31",
+      "leadsFound": 624,
+      "notes": "343 WDFW access sites and 281 shore fishing sites were compared with the catalog. No new unmatched in-scope bank was added."
+    }
+  ],
+  "secondPass": {
+    "date": "2026-12-31",
+    "method": "Independent rematch of unmatched inventory rows against data/spots.json and data/coverage-audit.json, then OSRM screening of unmatched OSMB leads.",
+    "result": "No new confirmed fishing access."
+  },
+  "screenedUnmatchedOsmb": [
+    {
+      "name": "Jordan Creek (RM 8)",
+      "water": "Jordan Creek",
+      "county": "Tillamook",
+      "minutes": 128,
+      "nearCatalog": "wilson-river-elk-creek-campground-bank",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Trask River North Fork (RM 12)",
+      "water": "Trask River North Fork",
+      "county": "Washington",
+      "minutes": 149,
+      "nearCatalog": "wilson-river-elk-creek-campground-bank",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Beaver Slide Rd",
+      "water": "Salmonberry River",
+      "county": "Tillamook",
+      "minutes": 112,
+      "nearCatalog": "wilson-river-elk-creek-campground-bank",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Salmonberry River North Fork Access (RM 4)",
+      "water": "Salmonberry River North Fork",
+      "county": "Tillamook",
+      "minutes": 148,
+      "nearCatalog": "lost-lake-clatsop-east-inlet-bank",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Wilderness Trailhead put-in",
+      "water": "Salmon River (Clackamas)",
+      "county": "Clackamas",
+      "minutes": 87,
+      "nearCatalog": "sandy-barlow-carry-in-bank",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Split Falls put-in",
+      "water": "Salmon River (Clackamas)",
+      "county": "Clackamas",
+      "minutes": 195,
+      "nearCatalog": "mirror-lake-loop-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Salmonberry and Nehalem River Confluence",
+      "water": "Salmonberry River",
+      "county": "Tillamook",
+      "minutes": 117,
+      "nearCatalog": "nehalem-morrison-eddy-campground-bank",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Lake Tahoe Recreation Site",
+      "water": "Lake Tahoe",
+      "county": "Tillamook",
+      "minutes": 162,
+      "nearCatalog": "trask-river-county-campground-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Soapstone Lake",
+      "water": "Soapstone Lake",
+      "county": "Clatsop",
+      "minutes": 124,
+      "nearCatalog": "north-fork-nehalem-county-park-bank",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Mohler Sand & Gravel",
+      "water": "Nehalem River (Lower)",
+      "county": "Tillamook",
+      "minutes": 131,
+      "nearCatalog": "nehalem-roy-creek-boat-launch-bank",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Gold Creek put-in",
+      "water": "Gold Creek",
+      "county": "Marion",
+      "minutes": 183,
+      "nearCatalog": "little-north-santiam-salmon-falls-park-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Trail 3369 put-in",
+      "water": "Battle Ax Creek",
+      "county": "Marion",
+      "minutes": 209,
+      "nearCatalog": "detroit-lake-upper-arm-day-use-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Elk Lake Creek Access",
+      "water": "Collawash River",
+      "county": "Clackamas",
+      "minutes": 236,
+      "nearCatalog": "breitenbush-river-humbug-campground-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Elkhorn Creek Access",
+      "water": "Elkhorn Creek",
+      "county": "Marion",
+      "minutes": 207,
+      "nearCatalog": "north-santiam-big-cliff-lower-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Agency Creek put-in",
+      "water": "Agency Creek",
+      "county": "Yamhill",
+      "minutes": 111,
+      "nearCatalog": "south-yamhill-wallace-bridge-bank",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Olney Bridge",
+      "water": "Youngs River",
+      "county": "Clatsop",
+      "minutes": 131,
+      "nearCatalog": "john-day-clatsop-county-park-fishing-dock",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Klaskanine River",
+      "water": "Youngs River",
+      "county": "Clatsop",
+      "minutes": 131,
+      "nearCatalog": "john-day-clatsop-county-park-fishing-dock",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Elk Lake CG Willamette",
+      "water": "Elk Lake (Marion)",
+      "county": "Marion",
+      "minutes": 178,
+      "nearCatalog": "breitenbush-river-humbug-campground-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Elk Lake Creek",
+      "water": "Elk Lake (Marion)",
+      "county": "Marion",
+      "minutes": 172,
+      "nearCatalog": "breitenbush-river-humbug-campground-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "French Creek (RM 4)",
+      "water": "French Creek",
+      "county": "Marion",
+      "minutes": 145,
+      "nearCatalog": "detroit-lake-state-park-dock",
+      "disposition": "reviewed-no-new-bank"
+    },
+    {
+      "name": "Warnicke River Access (RM 3)",
+      "water": "Warnicke Creek",
+      "county": "Polk",
+      "minutes": 278,
+      "nearCatalog": "salmon-river-van-duzer-wayside-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Valley of the Giants",
+      "water": "North Fork Siletz River",
+      "county": "Polk",
+      "minutes": 242,
+      "nearCatalog": "salmon-river-van-duzer-wayside-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Siletz River North Fork (RM 5)",
+      "water": "North Fork Siletz River",
+      "county": "Polk",
+      "minutes": 275,
+      "nearCatalog": "salmon-river-van-duzer-wayside-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Upper Falls put-in",
+      "water": "Elk Creek (Santiam)",
+      "county": "Linn",
+      "minutes": 215,
+      "nearCatalog": "big-cliff-reservoir-hand-launch-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Dark Lake Access",
+      "water": "Dark Lake",
+      "county": "Jefferson",
+      "minutes": 206,
+      "nearCatalog": "upper-north-santiam-mccoy-creek-bridge-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Valsetz Rd",
+      "water": "South Fork Siletz River",
+      "county": "Polk",
+      "minutes": 178,
+      "nearCatalog": "little-luckiamute-michael-harding-park-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Boulder Lake Access",
+      "water": "Boulder Lake (Warm Springs)",
+      "county": "Jefferson",
+      "minutes": 210,
+      "nearCatalog": "timothy-lake-stone-creek-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Harvey Lake Access",
+      "water": "Harvey Lake",
+      "county": "Jefferson",
+      "minutes": 231,
+      "nearCatalog": "upper-north-santiam-mccoy-creek-bridge-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Siletz River Confluence with Elk Creek",
+      "water": "Siletz River",
+      "county": "Lincoln",
+      "minutes": 368,
+      "nearCatalog": "salmon-river-van-duzer-wayside-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Pyramid Creek (RM 4)",
+      "water": "Pyramid Creek",
+      "county": "Linn",
+      "minutes": 211,
+      "nearCatalog": "upper-north-santiam-mccoy-creek-bridge-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Wapinitia",
+      "water": "Deschutes River (Lower)",
+      "county": "Deschutes",
+      "minutes": 174,
+      "nearCatalog": "rock-creek-reservoir-wasco-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Harpham Flat",
+      "water": "Deschutes River (Lower)",
+      "county": "Wasco",
+      "minutes": 178,
+      "nearCatalog": "rock-creek-reservoir-wasco-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Sandy Beach Recreation Site",
+      "water": "Deschutes River (Lower)",
+      "county": "Wasco",
+      "minutes": 168,
+      "nearCatalog": "rock-creek-reservoir-wasco-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Pine Tree",
+      "water": "Deschutes River (Lower)",
+      "county": "Sherman",
+      "minutes": 171,
+      "nearCatalog": "columbia-the-dalles-riverfront-park-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Nena Boat Ramp",
+      "water": "Deschutes River (Lower)",
+      "county": "Wasco",
+      "minutes": 188,
+      "nearCatalog": "rock-creek-reservoir-wasco-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Lake Ann",
+      "water": "Lake Ann",
+      "county": "Linn",
+      "minutes": 203,
+      "nearCatalog": "upper-north-santiam-mccoy-creek-bridge-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Maupin City Park Dump Station",
+      "water": "Deschutes River (Lower)",
+      "county": "Wasco",
+      "minutes": 163,
+      "nearCatalog": "rock-creek-reservoir-wasco-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Buckhollow",
+      "water": "Deschutes River (Lower)",
+      "county": "Sherman",
+      "minutes": 166,
+      "nearCatalog": "columbia-the-dalles-riverfront-park-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Marion Creek at Marion Lake",
+      "water": "Marion Creek",
+      "county": "Linn",
+      "minutes": 191,
+      "nearCatalog": "upper-north-santiam-mccoy-creek-bridge-bank",
+      "disposition": "outside-range"
+    },
+    {
+      "name": "Santiam River Middle (RM 33)",
+      "water": "Middle Santiam River",
+      "county": "Linn",
+      "minutes": 198,
+      "nearCatalog": "detroit-lake-santiam-flats-campground-bank",
+      "disposition": "outside-range"
+    }
+  ],
+  "addedSpotIds": []
+}

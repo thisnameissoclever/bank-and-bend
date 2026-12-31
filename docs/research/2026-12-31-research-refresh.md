@@ -1,6 +1,6 @@
 # Full research refresh, December 31, 2026
 
-This report records the full manual Bank & Bend research refresh across all 774 Washington and Oregon listings (276 in Washington and 498 in Oregon), starting from commit `1c8b427` and live production availability revision `833` (173 saved shared overrides). The per-ID inventory is in [data/research-refresh-2026-12-31.json](../../data/research-refresh-2026-12-31.json). Supporting ledgers are [data/stocking-refresh-2026-12-31.json](../../data/stocking-refresh-2026-12-31.json) and [data/availability-proposals-2026-12-31b.json](../../data/availability-proposals-2026-12-31b.json). The proposal file uses the `b` suffix because [data/availability-proposals-2026-12-31.json](../../data/availability-proposals-2026-12-31.json) already holds the applied December 29 follow-up proposal, and `scripts/check-review-backlog.ts` sorts proposal filenames lexicographically.
+This report records the full manual Bank & Bend research refresh across all 774 Washington and Oregon listings (276 in Washington and 498 in Oregon), starting from commit `1c8b427` and live production availability revision `833` (173 saved shared overrides). The per-ID inventory is in [data/research-refresh-2026-12-31.json](../../data/research-refresh-2026-12-31.json). Supporting ledgers are [data/stocking-refresh-2026-12-31.json](../../data/stocking-refresh-2026-12-31.json), [data/coverage-omissions-2026-12-31.json](../../data/coverage-omissions-2026-12-31.json), and [data/availability-proposals-2027-01-01.json](../../data/availability-proposals-2027-01-01.json). The proposal file uses `2027-01-01` because `data/availability-proposals-2026-12-31.json` already holds the applied December 29 follow-up proposal, and `scripts/apply-availability.mjs` accepts only `availability-proposals-YYYY-MM-DD.json`.
 
 ## Contents
 
@@ -21,11 +21,13 @@ This report records the full manual Bank & Bend research refresh across all 774 
 | Oregon | 234 | 7 | 251 | 6 | 498 |
 | Combined | 362 | 9 | 395 | 8 | 774 |
 
-Availability review dates sit at December 31 on 766 listings. Water-quality review dates sit at December 31 on 758 listings. Stocking review dates sit at December 31 on 253 stocking-tracked listings. Seasonality review dates sit at December 31 on 740 listings. Eight listings keep earlier availability dates because a governing source could not be read. Sixteen stocking-tracked private or club records keep earlier stocking dates because club reports require member login or the Indian Springs Trout Farm domain failed to resolve. Thirty seasonality records (`29` `ofc-*` plus `indian-springs-trout-farm`) keep earlier seasonality dates for the same reason.
+Availability review dates sit at December 31 on 766 listings. Water-quality review dates sit at December 31 on all 774 listings after live Oregon Health Authority, Washington Department of Health, and Tacoma-Pierce County Health Department advisory pages loaded. Stocking review dates sit at December 31 on 258 stocking-tracked listings. Seasonality review dates sit at December 31 on 740 listings. Eight listings keep earlier availability dates because a governing source could not be read. Sixteen stocking-tracked private or club records keep earlier stocking dates because club reports require member login or the Indian Springs Trout Farm website returned HTTP 500. Seasonality dates stay earlier on 34 records: 29 `ofc-*` records, `indian-springs-trout-farm`, and the four unresolved listings `columbia-grey-cliffs-bank`, `or-cedar-island-bank`, `or-elk-rock-bank`, and `columbia-aldrich-point-ramp-bank`.
 
 The 9 changed records are `battle-ground-lake` and `icehouse-lake-roadside-bank` (December 28 Washington trout plants), `or-walter-bank`, `timber-linn-lake-north-bank`, `waverly-lake-park-bank`, and `or-junction-city-pond-bank` (week of December 21 Oregon deliveries), `or-turner-bank` (ODFW reports recent stocking with no delivery day), and `or-mission-lake-bank` plus `willamette-filbert-grove-gravel-bar` (Willamette Mission flood closure no longer posted).
 
 No access audit dates moved because this sweep found no route, parking, or pin change requiring new aerial inspection. No listing changed active or inactive status solely for water levels, following Architecture Decision Record (ADR) 0012.
+
+`salmon-river-knight-park-bank` moved to a December 31 availability date after the Oregon Secretary of State rule page for Knight Park loaded without a CAPTCHA. The December 29 follow-up had retained December 14 because that page then presented a CAPTCHA.
 
 ## Stocking findings
 
@@ -38,7 +40,9 @@ The Washington Department of Fish and Wildlife (WDFW) open-data Fish Plants feed
 
 The Oregon Department of Fish and Wildlife (ODFW) Willamette Zone recreation report listed week of December 21 deliveries at Walter Wirth Lake (1,500), Timber Linn Lake (900), Waverly Lake (800), and Junction City Pond (1,300). The same report says Turner Lake was stocked recently and gives no count or delivery day. Those Oregon records keep the week window and do not invent a delivery day.
 
-Oregon Fishing Club public property pages loaded. Club stocking schedules still require member login, so the 15 stillwater `ofc-*` stocking dates stay at the prior review. Indian Springs Trout Farm remains on the live ODFW licensed-propagators list. Its website still fails domain resolution, so its stocking date stays at December 24.
+Live ODFW schedule pages, the WDFW Fish Plants feed, and the Rainbow Trout Farm visit page loaded, so `fairview-lakeshore-platform`, `rainbow-trout-farm-sandy`, `east-pond-klineline`, `bikini-pond-mayer-state-park-bank`, and `brooks-slough-refuge-pump-pond` received December 31 stocking dates. Secondary or historical URLs on those records returned HTTP 404, HTTP 403, or a failed fetch and are listed in the stocking ledger.
+
+Oregon Fishing Club public property pages loaded. Club stocking schedules still require member login, so the 15 stillwater `ofc-*` stocking dates stay at the prior review. Indian Springs Trout Farm remains on the live ODFW licensed-propagators list. Its website returned HTTP 500, so its stocking date stays at December 24.
 
 ## Seasonal prospects and fishing rules
 
@@ -57,10 +61,11 @@ Live checks confirmed these access findings:
 - **Snow stations:** Clear Lake (`401:OR:SNTL`) measured 24 inches of snow depth and 5.4 inches of water equivalent on December 30. Mud Ridge (`655:OR:SNTL`) measured 35 inches and 9.8 inches of water equivalent on December 30. Greenpoint (`504:OR:SNTL`) measured 12 inches and 5.2 inches of water equivalent on December 29. Snow-deactivated banks stay inactive. Existing reasons still separate measured station depths from estimated shore depths.
 - **Oregon Health Authority harmful algal bloom layer:** 64 features, 27 active or precaution, consistent with catalog notes.
 - **City of Salem sewage leak:** The December 21 release remains posted with testing continuing and no lift notice.
+- **Live advisory pages:** Oregon Health Authority fish-consumption advisories, Washington Department of Health fish advisories, and Tacoma-Pierce County surface-water advisories loaded on December 31. The October 2022 Oregon Health Authority sturgeon technical report also loaded.
 
 ## Coverage check
 
-Live queries covered 1,074 Oregon State Marine Board boating access sites, 343 WDFW access sites, and 281 WDFW shore fishing sites. Unmatched Oregon State Marine Board leads inside the 150-minute drive screen from Vancouver city center were compared with the catalog and coverage audit. No new in-scope bank fishing addition is warranted from this refresh.
+The dated coverage ledger is [data/coverage-omissions-2026-12-31.json](../../data/coverage-omissions-2026-12-31.json). Live queries covered 1,074 Oregon State Marine Board boating access sites, 343 WDFW access sites, and 281 WDFW shore fishing sites. Unmatched Oregon State Marine Board leads inside the 150-minute drive screen from Vancouver city center were compared with the catalog and coverage audit, then road-timed. A second rematch against `data/spots.json` and `data/coverage-audit.json` found no new confirmed fishing access. No new in-scope bank fishing addition is warranted from this refresh.
 
 ## Failed requests and retained earlier dates
 
@@ -74,16 +79,17 @@ Live queries covered 1,074 Oregon State Marine Board boating access sites, 343 W
 | `https://www.expedia.ca/Pacific-City-Hotels-Raines-Resort.h83060121.Hotel-Information` | HTTP 429 | `nestucca-raines-resort-fishing-dock` |
 | `https://www.clatsopcounty.gov/media/4481` | HTTP 404 | `columbia-aldrich-point-ramp-bank` |
 | `https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/stelprdb5421388.pdf` | HTTP 404 | `lost-lake-hood-river-usfs-shore` |
-| `https://www.indianspringstroutfarm.com/` | Domain resolution failed | `indian-springs-trout-farm` stocking and seasonality dates |
+| `https://indianspringstroutfarm.com/` | HTTP 500 | `indian-springs-trout-farm` stocking and seasonality dates |
 | Oregon Fishing Club member reports | Login required | 29 `ofc-*` stocking or seasonality dates |
 
 ## Required review questions for shared updates
 
 1. **Verified project connection and saved revisions:** The read-only `bank-bend-supabase` project connection was verified via `execute_sql`, matching `/api/availability` at global revision `833` across all 173 saved overrides. The December 29 follow-up proposal in `data/availability-proposals-2026-12-31.json` is already applied: those 11 spots now show December 29 checked dates and incremented revisions. No production write has been applied from this unmerged branch. Transactional application, audit-row readback, and live-map direction checks happen after merge and deployment.
 2. **High-water inactive banks (ADR 0012):** No spot in this proposal was deactivated or held inactive solely on modeled water levels. Willamette Mission flood closures were cleared only after the live park page and notice list no longer posted them. High water remains fishing context.
-3. **Deep snow (ADR 0027):** Snow-deactivated records keep reasons that separate measured station depths from estimated shore depths and state that trail or road depth is unmeasured. December 30 station readings remain deep enough that access is still likely impractical. Existing visitor-facing snow reasons stay in place.
-4. **Review backlog check and status:** Production still serves the prior catalog. Because the 170 shared-override updates in `data/availability-proposals-2026-12-31b.json` are not yet applied, and because 8 availability records plus private stocking and seasonality records retain earlier dates, this update is unfinished on the live site until merge, publication, proposal application, and `node --experimental-strip-types scripts/check-review-backlog.ts` exits `0`.
+3. **Deep snow (ADR 0027):** Snow-deactivated records keep reasons that separate measured station depths from estimated shore depths and state that trail or road depth is unmeasured. December 30 station readings remain deep enough that access is still likely impractical. Existing visitor-facing snow reasons stay in place because those earlier readings still support the hold.
+4. **Deactivation notes and daily hours (ADR 0028):** This refresh created no new deactivation or closure schedule. Reviewed inactive proposal records keep their existing reasons and dates. Historical records without `internalNote` remain schema-valid under ADR 0028. Daily park hours stay in access notes. A later write that changes a deactivation still needs an `internalNote`.
+5. **Review backlog check and status:** Production still serves the prior catalog. Because the 170 shared-override updates in `data/availability-proposals-2027-01-01.json` are not yet applied, and because 8 availability records plus private stocking and seasonality records retain earlier dates, this update is unfinished on the live site until merge, publication, proposal application, and `node --experimental-strip-types scripts/check-review-backlog.ts` exits `0`.
 
 ## Shared availability proposal
 
-[data/availability-proposals-2026-12-31b.json](../../data/availability-proposals-2026-12-31b.json) carries 170 shared-override records whose governing sources loaded on December 31, keyed to the live revisions from `/api/availability` (global revision `833`). Three shared overrides keep earlier dates and stay out of this proposal: `round-lake-west-bank`, `or-elk-rock-bank`, and `or-cedar-island-bank`.
+[data/availability-proposals-2027-01-01.json](../../data/availability-proposals-2027-01-01.json) carries 170 shared-override records whose governing sources loaded on December 31, keyed to the live revisions from `/api/availability` (global revision `833`). Three shared overrides keep earlier dates and stay out of this proposal: `round-lake-west-bank`, `or-elk-rock-bank`, and `or-cedar-island-bank`.
