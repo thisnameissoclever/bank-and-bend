@@ -11,6 +11,7 @@ import {ExploreList} from './src/ExploreList';
 import {ExploreHeader} from './src/ExploreHeader';
 import {ExploreMap} from './src/ExploreMap';
 import {useResponsiveLayout} from './src/use-responsive-layout';
+import {previewMaxHeight} from './src/responsive-layout';
 import {normalizeMapScoreSpacing, type MapScoreSpacing} from './src/map-score-spacing';
 import {exploreResults, initialExploreState, mapPreviewResults, retainedHighlight} from './src/explore-model';
 import {openCatalog} from './src/open-catalog';
@@ -100,6 +101,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const requestCamera = useCallback((request: {kind: 'fit' | 'drive' | 'spot'; minutes?: number; spot?: Spot}) =>
     setCameraRequest({...request, serial: ++cameraSerial.current}), []);
   const {height} = useWindowDimensions();
+  const [resultsHeight, setResultsHeight] = useState(0);
   const {availableWidth, columns} = useResponsiveLayout();
   const wide = availableWidth >= 680 && columns;
   const [favoriteController, setFavoriteController] = useState<MobileFavoriteController | null>(null);
@@ -470,11 +472,12 @@ function Explore({account}: {account: MobileAccountRuntime}) {
           }}
         />
         <View collapsable={false} accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'}
+          onLayout={(event) => setResultsHeight(event.nativeEvent.layout.height)}
           style={{flex: 1, flexDirection: wide && (results.length > 0 || previewVisible) && (view === 'list' || previewVisible) ? 'row' : 'column'}}>
           <View style={wide && (results.length > 0 || previewVisible) && (view === 'list' || previewVisible)
             ? {width: '50%', height: '100%'}
             : view === 'list' && results.length > 0 ? {height: Math.max(180, Math.min(282, height * 0.34))}
-            : previewVisible ? {flex: 1, minHeight: 180} : {flex: 1}}>
+            : {flex: 1}}>
             <ExploreMap spots={mapResults} origin={travel.origin} cameraRequest={cameraRequest}
               highlightedId={highlightedId} showListButton={view === 'map' && results.length > 0}
               onShowList={showList}
@@ -500,7 +503,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
               travelLabel={travel.origin ? travel.description : undefined} /> : <ExploreList spots={results} weights={effectiveWeights} nowMs={nowMs} day={day}
               onSpot={onSpot} onShowMap={showOnMap} highlightedId={highlightedId} travelLabel={travel.origin ? travel.description : undefined} />}
           </View>
-          {view === 'map' && previewVisible && highlighted && <ScrollView style={wide ? {width: '50%', maxHeight: '100%'} : {maxHeight: Math.max(100, Math.min(250, height * 0.34)), flexGrow: 0}} contentContainerStyle={{padding: 12}} keyboardShouldPersistTaps="handled">
+          {view === 'map' && previewVisible && highlighted && <ScrollView style={wide ? {width: '50%', maxHeight: '100%'} : {maxHeight: previewMaxHeight(resultsHeight), flexGrow: 0, flexShrink: 0, flexBasis: 'auto'}} contentContainerStyle={{padding: 12}} keyboardShouldPersistTaps="handled">
             <SpotPreview spot={highlighted} weights={effectiveWeights} nowMs={nowMs} onSpot={onSpot}
               travelLabel={travel.origin ? travel.description(highlighted) : undefined}
               stocking={tab === 'stocking' ? {options: stocking, day} : undefined} />

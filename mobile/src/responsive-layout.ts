@@ -23,3 +23,7 @@ export function responsiveLayout({width, fontScale, insetLeft, insetRight}: Layo
     compactTabs: availableWidth < 46 + 248 * scale,
   };
 }
+
+export function previewMaxHeight(containerHeight: number) {
+  return Math.max(0, Math.min(250, Math.max(containerHeight - 180, Math.min(120, containerHeight / 2))));
+}

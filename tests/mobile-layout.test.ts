@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {detailTabLayout, responsiveLayout} from '../mobile/src/responsive-layout.ts';
+import {detailTabLayout, previewMaxHeight, responsiveLayout} from '../mobile/src/responsive-layout.ts';
 import {menuLayout} from '../mobile/src/menu-layout.ts';
 
 const layout = (width: number, fontScale = 1, height = 900, insetLeft = 0, insetRight = 0) =>
@@ -57,4 +57,13 @@ test('layout decisions follow fold, split, text size, and inset transitions', ()
   const steps = [layout(360), layout(840), layout(840, 1.3), layout(600, 1.3), layout(840, 1.3, 900, 60, 60), layout(360)];
   assert.deepEqual(steps.map((step) => step.columns), [false, true, true, false, false, false]);
   assert.deepEqual(steps.map((step) => step.filterColumns), [false, true, true, false, true, false]);
+});
+
+test('preview leaves room for the map and caps its height', () => {
+  assert.equal(previewMaxHeight(0), 0);
+  assert.equal(previewMaxHeight(160), 80);
+  assert.equal(previewMaxHeight(200), 100);
+  assert.equal(previewMaxHeight(300), 120);
+  assert.equal(previewMaxHeight(430), 250);
+  assert.equal(previewMaxHeight(900), 250);
 });
