@@ -18,7 +18,7 @@ import {
   type Region,
 } from './map-layout';
 import {MapPin, preparePinData, type PreparedPinData} from './MapPin';
-import {dotHitSlops, layoutMarkers, resolveNativePress, type MarkerLayout} from './marker-layout';
+import {dotHitSlops, layoutMarkers, resolveLocalPress, resolveNativePress, type MarkerLayout} from './marker-layout';
 import type {MapScoreSpacing} from './map-score-spacing';
 import {projectNative, type NativeProjection} from './map-projection';
 import {m} from './map-styles';
@@ -402,9 +402,14 @@ export function ExploreMap({
   }
   const nativePressRef = useRef<(index: number) => void>(() => {});
   nativePressRef.current = nativePress;
-  const selectRef = useRef(selectSpot);
-  selectRef.current = selectSpot;
-  const pressHandlers = useMemo(() => spots.map(spot => () => selectRef.current(spot)), [spots]);
+  const localPressRef = useRef<(index: number, event: GestureResponderEvent) => void>(() => {});
+  localPressRef.current = (index, event) => {
+    const touch = event.nativeEvent.changedTouches?.[0];
+    const selected = resolveLocalPress(points, layouts, index, touch, canvasOrigin.current);
+    selectSpot(spots[selected]);
+  };
+  const pressHandlers = useMemo(() => spots.map((_, index) =>
+    (event: GestureResponderEvent) => localPressRef.current(index, event)), [spots]);
   return (
     <View style={m.surface} onLayout={(e) => setSize(e.nativeEvent.layout)}>
       {layers.mountNative && (

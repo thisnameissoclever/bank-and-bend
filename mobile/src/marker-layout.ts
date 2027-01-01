@@ -222,6 +222,15 @@ export function hitTestMarker(touch: {x: number; y: number}, points: {x: number;
   return null;
 }
 
+/** Resolve a local touch in window coordinates, retaining marker activation for accessibility and hit padding. */
+export function resolveLocalPress(
+  points: {x: number; y: number}[], markers: MarkerLayout[], markerIndex: number,
+  touch?: {pageX: number; pageY: number}, origin?: {x: number; y: number} | null,
+): number {
+  if (!touch || !origin) return markerIndex;
+  return hitTestMarker({x: touch.pageX - origin.x, y: touch.pageY - origin.y}, points, markers) ?? markerIndex;
+}
+
 /** Resolve a confirmed native map or marker press. */
 export function resolveNativePress(
   points: {x: number; y: number}[], markers: MarkerLayout[],

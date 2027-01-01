@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dotHitSlop, dotHitSlops, hitTestMarker, layoutMarkers, resolveNativePress, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
+import {dotHitSlop, dotHitSlops, hitTestMarker, layoutMarkers, resolveLocalPress, resolveNativePress, type MarkerLayout, type Rect} from '../mobile/src/marker-layout.ts';
 
 type Point = {id: string; x: number; y: number; score: number | null};
 const layout = (points: Point[], mode: 'comfy' | 'balanced' | 'dense' = 'balanced', stocking = false, scale = 1) => layoutMarkers(points, 400, 600, mode, stocking, scale);
@@ -231,4 +231,22 @@ test('indexed offline hit areas match the full scan for visible dots', () => {
         assert.equal(slops[i], dotHitSlop(i, points, markers));
     }
   }
+});
+
+
+test('local presses resolve the closest visible dot and label before the receiving marker', () => {
+  const points = [{x: 100, y: 100}, {x: 108, y: 100}];
+  const markers: MarkerLayout[] = [
+    {width: 60, height: 40, anchorX: 7, anchorY: 30, badge: {x: 15, y: 0, width: 34, height: 21}},
+    {width: 14, height: 14, anchorX: 7, anchorY: 7},
+  ];
+  const origin = {x: 25, y: 50};
+  assert.equal(resolveLocalPress(points, markers, 1, {pageX: 127, pageY: 150}, origin), 0);
+  assert.equal(resolveLocalPress(points, markers, 0, {pageX: 132, pageY: 150}, origin), 1);
+  assert.equal(resolveLocalPress(points, markers, 1, {pageX: 150, pageY: 130}, origin), 0);
+  // A tap in transparent space or added hit padding keeps the receiving marker.
+  assert.equal(resolveLocalPress(points, markers, 1, {pageX: 120, pageY: 140}, origin), 1);
+  // Accessibility activation and an unavailable measurement retain the requested marker.
+  assert.equal(resolveLocalPress(points, markers, 1), 1);
+  assert.equal(resolveLocalPress(points, markers, 1, {pageX: 127, pageY: 150}, null), 1);
 });

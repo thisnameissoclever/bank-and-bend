@@ -1,5 +1,5 @@
 import React, {memo} from 'react';
-import {Pressable, Text, View} from 'react-native';
+import {Pressable, Text, View, type GestureResponderEvent} from 'react-native';
 import type {StockingOptions} from '@bank-and-bend/core/stocking-view';
 import {mapStockingMarker} from './map-stocking-marker';
 import {color, overall, type ScoreWeights, type Spot} from '@bank-and-bend/core/model';
@@ -30,7 +30,7 @@ export const MapPin = memo(function MapPin({spot, layout, pinData, fontScale, on
   layout: MarkerLayout;
   pinData: PreparedPinData;
   fontScale: number;
-  onPress?: () => void;
+  onPress?: (event: GestureResponderEvent) => void;
   hitSlop?: number;
   highlighted?: boolean;
 }) {
