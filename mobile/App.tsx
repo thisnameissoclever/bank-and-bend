@@ -506,11 +506,23 @@ function Explore({account}: {account: MobileAccountRuntime}) {
               travelLabel={travel.origin ? travel.description : undefined} /> : <ExploreList spots={results} weights={effectiveWeights} nowMs={nowMs} day={day}
               onSpot={onSpot} onShowMap={showOnMap} highlightedId={highlightedId} travelLabel={travel.origin ? travel.description : undefined} />}
           </View>
-          {view === 'map' && previewVisible && highlighted && <ScrollView style={wide ? {width: '50%', maxHeight: '100%'} : {height: previewHeight(resultsHeight, measuredPreviewHeight), flexGrow: 0, flexShrink: 0}} onContentSizeChange={(_width, contentHeight) => { if (!wide && contentHeight > 0) setPreviewMeasurement(current => current?.key === previewKey && current.height === contentHeight ? current : {key: previewKey, height: contentHeight}); }} contentContainerStyle={{padding: 12}} keyboardShouldPersistTaps="handled">
-            <SpotPreview spot={highlighted} weights={effectiveWeights} nowMs={nowMs} onSpot={onSpot}
-              travelLabel={travel.origin ? travel.description(highlighted) : undefined}
-              stocking={tab === 'stocking' ? {options: stocking, day} : undefined} />
-          </ScrollView>}
+          {view === 'map' && previewVisible && highlighted && (
+            <ScrollView
+              key={previewKey}
+              style={wide ? {width: '50%', maxHeight: '100%'} : {height: previewHeight(resultsHeight, measuredPreviewHeight), flexGrow: 0, flexShrink: 0}}
+              onContentSizeChange={(_width, contentHeight) => {
+                if (!wide && contentHeight > 0) {
+                  setPreviewMeasurement(current => current?.key === previewKey && current.height === contentHeight
+                    ? current : {key: previewKey, height: contentHeight});
+                }
+              }}
+              contentContainerStyle={{padding: 12}}
+              keyboardShouldPersistTaps="handled">
+              <SpotPreview spot={highlighted} weights={effectiveWeights} nowMs={nowMs} onSpot={onSpot}
+                travelLabel={travel.origin ? travel.description(highlighted) : undefined}
+                stocking={tab === 'stocking' ? {options: stocking, day} : undefined} />
+            </ScrollView>
+          )}
         </View>
       </View>
       {selected && !showSettings && !showNotifications && (
