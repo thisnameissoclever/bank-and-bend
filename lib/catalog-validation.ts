@@ -1,5 +1,5 @@
 import {SCORE_LABELS} from './model.ts';
-import {validCalendarAnchor,validMonthDay,validOffsetTimestamp,validSeasonDate} from './seasonality.ts';
+import {validAdvisoryEnd,validCalendarAnchor,validMonthDay,validOffsetTimestamp,validSeasonDate} from './seasonality.ts';
 
 const object = (v:unknown):v is Record<string,unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 const strings = (v:unknown):boolean => Array.isArray(v) && v.every(x => typeof x === 'string');
@@ -70,7 +70,9 @@ export function validSummary(v:unknown):boolean {
  if (v.recurringClosures !== undefined && (!Array.isArray(v.recurringClosures) || !v.recurringClosures.every(validRecurringClosure))) return false;
  if (v.paidFishing !== undefined && (!object(v.paidFishing) ||
   !fields(v.paidFishing,['kind','summary','checkedAt'],'string') || !strings(v.paidFishing.sourceIds) ||
-  !(v.paidFishing.licenseRequired === undefined || typeof v.paidFishing.licenseRequired === 'boolean'))) return false;
+  !(v.paidFishing.licenseRequired === undefined || typeof v.paidFishing.licenseRequired === 'boolean') ||
+  !(v.paidFishing.privateWater === undefined || typeof v.paidFishing.privateWater === 'boolean') ||
+  (v.paidFishing.privateWater === true && v.stocking !== undefined))) return false;
  if (v.stocking !== undefined && !validStocking(v.stocking)) return false;
  return true;
 }
@@ -109,6 +111,8 @@ export function validDetail(v:unknown):boolean {
    !fields(w,['summary','checkedAt','nextReviewAt','nextReviewAction'],'string') ||
    !optionalStrings(w,['limitation','sourceUpdatedAt','lastSampleDate']) || !strings(w.sourceIds) ||
    !(w.category === undefined || ['fish-consumption','cyanobacteria','bacteria','combined'].includes(w.category as string)) ||
+   !(w.advisoryKind === undefined || ['fish-consumption','cyanobacteria','bacteria','general'].includes(w.advisoryKind as string)) ||
+   !(w.advisoryEnd === undefined || validAdvisoryEnd(w.advisoryEnd)) ||
    !(w.mealAdvice === undefined || w.mealAdvice === 'catch-and-release')) return false;
  }
  return true;

@@ -2,8 +2,10 @@
 export type NotificationSpot = {
   previouslySeen?: boolean;
   stocking: readonly { id: string; status: 'confirmed' | 'scheduled' }[];
-  /** Identity of the current water-quality advisory, or null. Exclude high water. */
+  /** Identity of the current water-quality advisory, retained after its display end date. Exclude high water. */
   waterQualityAdvisoryId: string | null;
+  /** True when the advisory is past its display end date. */
+  waterQualityAdvisoryExpired?: boolean;
   active: boolean;
   seasonalScore: number | null;
   /** Both runs must use the same current personal weights. */
@@ -63,7 +65,7 @@ export function decideFavoriteNotifications(previous: Run<FavoriteSettings> | nu
     const threshold = current.settings.prospectsThreshold ?? 8;
     if (allowed('prospects') && threshold === (previous.settings.prospectsThreshold ?? 8) && crossed(before.seasonalScore, after.seasonalScore, threshold)) found.prospects.push(id);
     if (allowed('reopened') && !before.active && after.active) found.reopened.push(id);
-    if (allowed('advisory') && after.waterQualityAdvisoryId && before.waterQualityAdvisoryId !== after.waterQualityAdvisoryId) found.advisory.push(id);
+    if (allowed('advisory') && !after.waterQualityAdvisoryExpired && after.waterQualityAdvisoryId && before.waterQualityAdvisoryId !== after.waterQualityAdvisoryId) found.advisory.push(id);
   }
   return envelope(groups(['stocked', 'prospects', 'reopened', 'advisory'], found));
 }

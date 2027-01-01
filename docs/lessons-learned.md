@@ -2,7 +2,7 @@
 title: Lessons learned
 type: history
 created: 2026-11-23
-updated: 2026-12-30
+updated: 2027-01-01
 verified_at: 705a357
 ---
 
@@ -169,6 +169,14 @@ A launch-led pass missed Alder Flat and an official trail beach. Cross-check boa
 ## Match stocking rows by water and agency district
 
 A search for Devils Lake returned a different lake near Bend. The Lincoln City access records inherited the Bend dates because the match omitted the agency zone and office. Check the name, county, zone, and office before adopting an event. Search spelling variants when the name query returns an unexpected district. Verify that every access on the same water has the same corrected event list, and retain the removed event evidence in the dated stocking ledger.
+
+## Keep club login out of public stocking reviews
+
+The December 31 runs treated access to Oregon Fishing Club member pages and dated releases from Indian Springs Trout Farm as prerequisites for clearing the public stocking backlog. The stillwater review rule had grouped these private fisheries with public lakes. Follow the [private paid fisheries decision](adr/0031-private-paid-fisheries.md). Verify that the affected records appear in Explore under the paid fishing filter, have no public stocking due date, and still carry access and seasonal reviews. Check that the public Turner Lake record keeps its agency events.
+
+## Preserve score badges during spacing changes
+
+The website density draft added an unrequested label inside the existing 40-pixel score circles. The label drew attention away from the numeric score, and the owner rejected it in review. When changing spacing, preserve the existing interface content. Compare current before-and-after screenshots and check that each score stays as easy to read as it was before the change.
 
 ## Write an owner decision down in the session that hears it
 

@@ -2,7 +2,7 @@
 title: Scoring definitions and settings
 type: reference
 created: 2026-11-02
-updated: 2026-12-24
+updated: 2027-01-01
 sources:
   - code: lib/model.ts
   - code: lib/personal-scoring.ts
@@ -121,7 +121,7 @@ Round overall badges and filter thresholds to one decimal place; sort using the 
 
 ## Seasonal changes
 
-`lib/seasonality.ts` selects the current Pacific month from twelve monthly judgments. A dated recent-evidence override applies only within its stated interval. An active, sourced catch-and-release advisory keeps keeper prospects unknown from its checked date until the advisory is lifted or replaced. The interface recalculates at date changes and on returning to the tab. A passed scheduled stocking window counts as delivered on its last day unless a source shows it was canceled or diverted, or a confirmed delivery of the same species already covers it; its stored status remains `scheduled` and its display date is labeled as planned. A seasonal score never reopens an inactive access point.
+`lib/seasonality.ts` selects the current Pacific month from twelve monthly judgments. A dated recent-evidence override applies only within its stated interval. An active, sourced catch-and-release advisory keeps keeper prospects unknown from its checked date. Ordinary scoring resumes when the issuing authority lifts or replaces the advice or publishes a last day for the advice and that day passes. An estimated date or the end of a separate water hazard leaves the advice in effect. The interface recalculates at date changes and on returning to the tab. A passed scheduled stocking window counts as delivered on its last day unless a source shows it was canceled or diverted, or a confirmed delivery of the same species already covers it. Its stored status remains `scheduled` and its display date is labeled as planned. A seasonal score never reopens an inactive access point.
 
 ## Calculations
 
@@ -137,7 +137,7 @@ The eighth, Current-season prospects, is calculated for today's date. The stored
 
 `seasonAssessment` uses today's date in the `America/Los_Angeles` time zone and returns the first result that applies:
 
-1. Unknown (`null`), when `waterQuality.status` is `active`, `waterQuality.mealAdvice` is `catch-and-release`, its `checkedAt` is today or earlier, and it cites at least one source ID, all of which exist on the spot.
+1. Unknown (`null`), when `waterQuality.status` is `active`, `waterQuality.mealAdvice` is `catch-and-release`, its `checkedAt` is today or earlier, and it cites at least one source ID, all of which exist on the spot. Skip this rule beginning the day after a valid published `advisoryEnd.through` in Pacific time if either the advisory kind is `fish-consumption` (read `advisoryKind`, falling back to `category`) or `advisoryEnd.includesMealAdvice` is `true`.
 2. `seasonalOverride.score`, when the override is valid, `mealAdviceOnly` is absent, and `checkedAt` and `from` are today or earlier and `through` is today or later. The score may be `null`.
 3. `seasonality.monthlyScores[month - 1]`, where January is month 1. The result is unknown when the profile is malformed or its `reviewedAt` is later than today.
 4. For a spot with no `seasonality` profile only: `scores.seasonalProspects`, for 14 days after `seasonalCheckedAt`, then unknown. Every published spot has a profile, so this step does not run for published data.

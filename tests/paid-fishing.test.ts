@@ -2,6 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {clearedFilters,filterSpots,normalizeFilters,activeFilterCount} from '../lib/model.ts';
+import {validSummary} from '../lib/catalog-validation.ts';
+import {DEFAULT_STOCKING,stockingSummary} from '../lib/stocking-view.ts';
+import {reviewBacklog} from '../scripts/check-review-backlog.ts';
 import {preferencePatch} from '../lib/preferences.ts';
 import type {Spot} from '../lib/model.ts';
 import {readSharedView,shareLink} from '../lib/share-links.ts';
@@ -23,7 +26,8 @@ test('paid preference survives server validation and legacy preferences default 
  const before={...clearedFilters(),payment:'paid' as const,drive:75,species:['trout'],minScores:{seclusion:6}};
  const saved=preferencePatch.parse({filters:before,sort:'name'});
  assert.deepEqual(normalizeFilters(saved.filters),before);
- const {payment,...legacy}=before;
+ const legacy:Partial<typeof before>={...before};
+ delete legacy.payment;
  assert.equal(normalizeFilters(legacy).payment,'all');
  assert.equal(preferencePatch.parse({filters:legacy}).filters?.payment,'all');
  assert.equal(normalizeFilters({...legacy,payment:'bogus'}).payment,'all');
@@ -55,4 +59,47 @@ test('expanded drive limits filter road times and survive preference and shared-
   assert.equal(shared.filters?.payment,'paid');
  }
  assert.equal(preferencePatch.safeParse({filters:{...clearedFilters(),drive:151}}).success,false);
+});
+
+test('catalog validation accepts legacy paid records and rejects malformed or contradictory private-water flags',()=>{
+ const publicPaid=spots.find(s=>s.id==='silver-lake-resort-docks')!;
+ const legacy={...publicPaid.paidFishing!};
+ delete legacy.privateWater;
+ assert.equal(validSummary({...publicPaid,paidFishing:legacy}),true);
+ assert.equal(validSummary({...publicPaid,paidFishing:{...legacy,privateWater:false}}),true);
+ assert.equal(validSummary({...publicPaid,paidFishing:{...legacy,privateWater:'true'}}),false);
+ assert.equal(validSummary({...publicPaid,paidFishing:{...legacy,privateWater:true}}),false);
+ const withoutStocking={...publicPaid};
+ delete withoutStocking.stocking;
+ assert.equal(validSummary({...withoutStocking,paidFishing:{...legacy,privateWater:true}}),true);
+});
+
+test('private fishing waters remain searchable without entering stocking results or backlog',()=>{
+ const privateSpots=spots.filter(s=>s.paidFishing?.privateWater);
+ for(const id of ['indian-springs-trout-farm','ofc-hartland-lake','ofc-turner-lake','hornings-hideout-trout','zeek-creek'])assert.ok(privateSpots.some(s=>s.id===id),id);
+ for(const spot of spots.filter(s=>s.id.startsWith('ofc-')&&['lake','pond','reservoir'].includes(s.waterType)))assert.equal(spot.paidFishing?.privateWater,true,spot.id);
+ const filters=clearedFilters();
+ for(const spot of privateSpots){
+  assert.equal(spot.paidFishing?.privateWater,true,spot.id);
+  assert.equal(spot.stocking,undefined,spot.id);
+  assert.ok(filterSpots([spot],filters,{}).some(s=>s.id===spot.id));
+  assert.ok(filterSpots([spot],{...filters,payment:'paid'},{}).some(s=>s.id===spot.id));
+  assert.equal(filterSpots([spot],{...filters,payment:'unpaid'},{}).length,0);
+  assert.equal(stockingSummary(spot.stocking,DEFAULT_STOCKING,'2026-02-01').qualifies,false);
+ }
+ const publicPaid=spots.find(s=>s.id==='silver-lake-resort-docks')!;
+ assert.equal(publicPaid.paidFishing?.privateWater,undefined);
+ assert.equal(stockingSummary(publicPaid.stocking,DEFAULT_STOCKING,'2026-02-01').qualifies,true);
+ const candidates=[...privateSpots,publicPaid];
+ const due=reviewBacklog({spots:candidates,records:{},proposals:[],today:publicPaid.stocking!.nextReviewAt,kinds:['stocking']}).due;
+ assert.ok(due.some(item=>item.spotId===publicPaid.id));
+ assert.ok(privateSpots.every(s=>!due.some(item=>item.spotId===s.id)));
+});
+
+test('public Turner Lake retains its independent stocking record',()=>{
+ const publicTurner=spots.find(s=>s.id==='or-turner-bank')!;
+ assert.ok(publicTurner.stocking?.events.some(event=>event.date==='2026-11-09'&&event.status==='confirmed'));
+ assert.equal(stockingSummary(publicTurner.stocking,DEFAULT_STOCKING,'2026-12-01').qualifies,true);
+ const due=reviewBacklog({spots:[publicTurner],records:{},proposals:[],today:publicTurner.stocking!.nextReviewAt,kinds:['stocking']}).due;
+ assert.ok(due.some(item=>item.spotId===publicTurner.id));
 });

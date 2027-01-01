@@ -1,3 +1,4 @@
+import type {DisplayDensity} from './display-density.ts';
 // Screen-space grouping for map markers, shared by the Leaflet and Google maps. No DOM here.
 // Items arrive in list order, so the spot the list ranks first is the one a group shows.
 export type MarkerItem={id:string;x:number;y:number;flagWidth:number;paid:boolean;flag?:string;ring?:number};
@@ -99,13 +100,15 @@ export const countLabel=(count:number,name:string)=>`Zoom in to ${count} more ${
 /** The boxes a leader draws: its circle, its flag, its badge, and its +N when it has members. */
 export function footprint(item:MarkerItem,members:number):Box[]{
  const {x,y,flagWidth,paid,ring}=item;
- const boxes:Box[]=[{left:x-21,top:y-21,right:x+21,bottom:y+21}];
+ const boxes:Box[]=[{left:x-21-(ring??0),top:y-21-(ring??0),right:x+21+(ring??0),bottom:y+21+(ring??0)}];
  if(flagWidth)boxes.push({left:x+14,top:y-12,right:x+14+flagWidth,bottom:y+12});
  // The +N selection area is 44 px tall, so it never takes a neighbor's tap.
  if(members){const left=x+countOffset(flagWidth,ring);boxes.push({left,top:y-22,right:left+countWidth(members),bottom:y+22});}
  if(paid)boxes.push({left:x-26,top:y-26,right:x-7,bottom:y-7});
  return boxes;
 }
+// Balanced keeps its established grouping clearance; other modes use the complete visible ring.
+const balancedFootprint=(item:MarkerItem,members:number)=>{const boxes=footprint(item,members);boxes[0]={left:item.x-21,top:item.y-21,right:item.x+21,bottom:item.y+21};return boxes};
 const overlaps=(a:Box[],b:Box[],gap:number)=>a.some(r=>b.some(s=>r.left<s.right+gap&&s.left<r.right+gap&&r.top<s.bottom+gap&&s.top<r.bottom+gap));
 
 const GROUP_GRID_THRESHOLD=48;
@@ -145,24 +148,24 @@ function registerLeaderCells(grid:Map<number|string,number[]>,leaderIndex:number
 function groupMarkersDirect(ordered:MarkerItem[],gap:number):MarkerGroup[]{
  const leaders:{item:MarkerItem;members:string[];boxes:Box[]}[]=[];
  for(const item of ordered){
-  const boxes=footprint(item,0),leader=leaders.find(l=>overlaps(l.boxes,boxes,gap));
+  const boxes=balancedFootprint(item,0),leader=leaders.find(l=>overlaps(l.boxes,boxes,gap));
   if(leader)leader.members.push(item.id);else leaders.push({item,members:[],boxes});
  }
  // A new +N tab can cover a later leader, so merge until nothing changes.
  for(let changed=true;changed;){
   changed=false;
-  for(const l of leaders)l.boxes=footprint(l.item,l.members.length);
+  for(const l of leaders)l.boxes=balancedFootprint(l.item,l.members.length);
   for(let i=0;i<leaders.length;i++)for(let j=i+1;j<leaders.length;j++){
    if(!overlaps(leaders[i].boxes,leaders[j].boxes,gap))continue;
    leaders[i].members.push(leaders[j].item.id,...leaders[j].members);
-   leaders[i].boxes=footprint(leaders[i].item,leaders[i].members.length);
+   leaders[i].boxes=balancedFootprint(leaders[i].item,leaders[i].members.length);
    leaders.splice(j--,1);changed=true;
   }
  }
  return leaders.map(l=>({id:l.item.id,memberIds:l.members}));
 }
 
-export function groupMarkers(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{gap?:number;selectedId?:string|null;zoom?:number}={}):MarkerGroup[]{
+function balancedGroups(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{gap?:number;selectedId?:string|null;zoom?:number}={}):MarkerGroup[]{
  const ordered=[...items].sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId));
  if(zoom>=SPLIT_ZOOM)return ordered.map(item=>({id:item.id,memberIds:[]}));
  if(ordered.length<=GROUP_GRID_THRESHOLD)return groupMarkersDirect(ordered,gap);
@@ -170,7 +173,7 @@ export function groupMarkers(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{
  const phase1Grid=new Map<number|string,number[]>();
  let leaders:{item:MarkerItem;members:string[];boxes:Box[]}[]=[];
  for(const item of ordered){
-  const boxes=footprint(item,0);
+  const boxes=balancedFootprint(item,0);
   let best=Infinity;
   for(let bi=0;bi<boxes.length;bi++){
    const b=boxes[bi];
@@ -201,7 +204,7 @@ export function groupMarkers(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{
   const addedSets:Set<number|string>[]=new Array(leaders.length);
   const alive=new Uint8Array(leaders.length);
   for(let i=0;i<leaders.length;i++){
-   leaders[i].boxes=footprint(leaders[i].item,leaders[i].members.length);
+   leaders[i].boxes=balancedFootprint(leaders[i].item,leaders[i].members.length);
    alive[i]=1;
    const added=new Set<number|string>();
    addedSets[i]=added;
@@ -230,7 +233,7 @@ export function groupMarkers(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{
     }
     if(nextJ===Infinity)break;
     leaders[i].members.push(leaders[nextJ].item.id,...leaders[nextJ].members);
-    leaders[i].boxes=footprint(leaders[i].item,leaders[i].members.length);
+    leaders[i].boxes=balancedFootprint(leaders[i].item,leaders[i].members.length);
     registerLeaderCells(grid,i,leaders[i].boxes,ox,oy,addedSets[i]);
     alive[nextJ]=0;
     changed=true;
@@ -246,13 +249,43 @@ export function groupMarkers(items:MarkerItem[],{gap=3,selectedId=null,zoom=0}:{
  return leaders.map(l=>({id:l.item.id,memberIds:l.members}));
 }
 
-export type GroupContext={zoom:number;selectedId:string|null;sort:string;weights:string;filters:string};
-/**
- * Keeps the last grouping until the zoom, the set of spots, a flag or badge, the selection, the sort choice,
- * the filters or stocking options, or the weights change. A reorder alone, such as an arriving road time, and a pan keep the same leaders.
- */
+type GroupOptions={gap?:number;selectedId?:string|null;zoom?:number;density?:DisplayDensity};
+/** Derive each density from the same balanced groups, preserving their leaders. */
+function densityGroups(items:MarkerItem[],baseline:MarkerGroup[],density:DisplayDensity,order:string[]):MarkerGroup[]{
+ if(density==='balanced')return baseline;
+ const byId=new Map(items.map(item=>[item.id,item]));
+ const groups=baseline.map(group=>({id:group.id,memberIds:[...group.memberIds]}));
+ if(density==='comfy'){
+  for(let changed=true;changed;){
+   changed=false;
+   for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){
+    if(!overlaps(footprint(byId.get(groups[i].id)!,groups[i].memberIds.length),footprint(byId.get(groups[j].id)!,groups[j].memberIds.length),22))continue;
+    groups[i].memberIds.push(groups[j].id,...groups[j].memberIds);groups.splice(j--,1);changed=true;
+   }
+  }
+  return groups;
+ }
+ // A promoted marker must clear every existing leader, including the parent's changed count.
+ for(const parent of [...groups]){
+  for(const id of [...parent.memberIds]){
+   const remaining=parent.memberIds.filter(member=>member!==id),candidate=footprint(byId.get(id)!,0);
+   if(groups.some(group=>overlaps(candidate,footprint(byId.get(group.id)!,group===parent?remaining.length:group.memberIds.length),1)))continue;
+   parent.memberIds=remaining;groups.push({id,memberIds:[]});
+  }
+ }
+ const rank=new Map(order.map((id,index)=>[id,index]));
+ groups.sort((a,b)=>rank.get(a.id)!-rank.get(b.id)!);
+ return groups;
+}
+export function groupMarkers(items:MarkerItem[],options:GroupOptions={}):MarkerGroup[]{
+ const baseline=balancedGroups(items,options);
+ return (options.zoom??0)>=SPLIT_ZOOM?baseline:densityGroups(items,baseline,options.density??'balanced',[...items].sort((a,b)=>Number(b.id===options.selectedId)-Number(a.id===options.selectedId)).map(item=>item.id));
+}
+export type GroupContext={zoom:number;selectedId:string|null;sort:string;weights:string;filters:string;density?:DisplayDensity};
+/** Keep each density through a pan or road-time reorder until grouping inputs change. */
 export function createGrouper(){
- let lastContext='',lastItems=new Map<string,string>(),groups:MarkerGroup[]=[];
+ let lastContext='',lastItems=new Map<string,string>(),baseline:MarkerGroup[]=[],order:string[]=[],source:MarkerItem[]=[];
+ let cached:Partial<Record<DisplayDensity,MarkerGroup[]>>={};
  const itemSig=(i:MarkerItem)=>`${i.flag??''}:${i.flagWidth}:${Number(i.paid)}:${i.ring??0}`;
  return (items:MarkerItem[],context:GroupContext):MarkerGroup[]=>{
   const nextContext=`${context.zoom}\0${context.selectedId??''}\0${context.sort}\0${context.weights}\0${context.filters}`;
@@ -266,9 +299,14 @@ export function createGrouper(){
   if(!same){
    lastContext=nextContext;
    lastItems=new Map(items.map(i=>[i.id,itemSig(i)]));
-   groups=groupMarkers(items,{selectedId:context.selectedId,zoom:context.zoom});
+   source=items.map(i=>({...i}));
+   baseline=balancedGroups(source,{selectedId:context.selectedId,zoom:context.zoom});
+   order=[...source].sort((a,b)=>Number(b.id===context.selectedId)-Number(a.id===context.selectedId)).map(item=>item.id);
+   cached={balanced:baseline};
   }
-  return groups;
+  if(context.zoom>=SPLIT_ZOOM)return baseline;
+  const density=context.density??'balanced';
+  return cached[density]??(cached[density]=densityGroups(source,baseline,density,order));
  };
 }
 
@@ -291,7 +329,7 @@ export function fitView(points:Point[],{zoom,width,height,padding,snap,maxZoom}:
 const MARGIN=8,CLEARANCE=4;
 /** Under this width the map hides its key and scale bar, and a fit that cannot hold every spot shows one marker. */
 export const NARROW_MAP=260;
-export type ClearOptions={zoom:number;width:number;height:number;obstacles:Box[];snap:number;minZoom:number;maxZoom:number;selectedId?:string|null};
+export type ClearOptions={zoom:number;width:number;height:number;obstacles:Box[];snap:number;minZoom:number;maxZoom:number;selectedId?:string|null;density?:DisplayDensity};
 
 /** The point nearest (x,y) that lies inside the range and strictly inside none of the blocked boxes. */
 function freePoint(range:Box,blocked:Box[],x:number,y:number):Point|null{
@@ -332,14 +370,14 @@ function clearMove(boxes:Box[],keep:Box,width:number,height:number,obstacles:Box
  * Items are pixels at the current zoom from either map, and the returned center is in those same pixels.
  * Obstacles are in map pixels. When no view qualifies, the plain bounds fit of the map is returned.
  */
-export function fitMarkers(items:MarkerItem[],{zoom,width,height,obstacles,snap,minZoom,maxZoom,selectedId=null}:ClearOptions):FitView{
+export function fitMarkers(items:MarkerItem[],{zoom,width,height,obstacles,snap,minZoom,maxZoom,selectedId=null,density}:ClearOptions):FitView{
  for(let next=Math.floor(maxZoom/snap)*snap;next>=minZoom;next-=snap){
   const scale=2**(next-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
   const xs=scaled.map(p=>p.x),ys=scaled.map(p=>p.y);
   const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
   if(maxX-minX>width||maxY-minY>height)continue;
   const byId=new Map(scaled.map(i=>[i.id,i]));
-  const boxes=groupMarkers(scaled,{selectedId,zoom:next}).flatMap(g=>footprint(byId.get(g.id)!,g.memberIds.length));
+  const boxes=groupMarkers(scaled,{selectedId,zoom:next,density}).flatMap(g=>footprint(byId.get(g.id)!,g.memberIds.length));
   // Every spot and every footprint stays inside the map.
   const move=clearMove(boxes,{left:-minX,right:width-maxX,top:-minY,bottom:height-maxY},width,height,obstacles,{x:(width-minX-maxX)/2,y:(height-minY-maxY)/2});
   if(move)return {zoom:next,x:(width/2-move.x)/scale,y:(height/2-move.y)/scale};
@@ -350,7 +388,7 @@ export function fitMarkers(items:MarkerItem[],{zoom,width,height,obstacles,snap,
  // A narrow map cannot hold the whole region, so it shows one marker: the selected one, or else the marker that stands
  // for the most spots. A marker too wide for the map has its score centered.
  const scale=2**(fitted-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
- const groups=groupMarkers(scaled,{selectedId,zoom:fitted});
+ const groups=groupMarkers(scaled,{selectedId,zoom:fitted,density});
  const shown=groups.find(g=>g.id===selectedId)??groups.reduce((a,b)=>b.memberIds.length>a.memberIds.length?b:a);
  const leader=scaled.find(i=>i.id===shown.id)!,boxes=footprint(leader,shown.memberIds.length);
  const left=Math.min(...boxes.map(b=>b.left)),right=Math.max(...boxes.map(b=>b.right));
@@ -364,7 +402,7 @@ export const INSPECT_SPOT_ZOOM=16;
  * each obstacle. It starts from the plain fit of the pins and zooms out until the pins, placed as they will be drawn,
  * qualify. Items are the filtered spots. The spot has no marker when the filters hide it.
  */
-export function fitAccess(items:MarkerItem[],spot:{id:string}&Point,points:Point[],{zoom,width,height,obstacles,snap,minZoom,maxZoom}:ClearOptions):FitView{
+export function fitAccess(items:MarkerItem[],spot:{id:string}&Point,points:Point[],{zoom,width,height,obstacles,snap,minZoom,maxZoom,density}:ClearOptions):FitView{
  const targets:Point[]=points.length?points:[spot];
  const closest=points.length?Math.max(PIN_ZOOM,fitView(points,{zoom,width,height,padding:{top:95,right:95,bottom:95,left:95},snap,maxZoom}).zoom):INSPECT_SPOT_ZOOM;
  const lowest=points.length?Math.max(minZoom,PIN_ZOOM):minZoom;
@@ -373,7 +411,7 @@ export function fitAccess(items:MarkerItem[],spot:{id:string}&Point,points:Point
  for(let next=closest;next>=lowest;next-=snap){
   const scale=2**(next-zoom),scaled=items.map(i=>({...i,x:i.x*scale,y:i.y*scale}));
   const byId=new Map(scaled.map(i=>[i.id,i])),marker=byId.get(spot.id);
-  const groups=groupMarkers(scaled,{selectedId:spot.id,zoom:next});
+  const groups=groupMarkers(scaled,{selectedId:spot.id,zoom:next,density});
   const memberCount=new Map(groups.map(g=>[g.id,g.memberIds.length]));
   const drawn=(id:string)=>footprint(byId.get(id)!,memberCount.get(id)!);
   const own=marker?drawn(spot.id):[],others=groups.flatMap(g=>g.id===spot.id?[]:drawn(g.id));

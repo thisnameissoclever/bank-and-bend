@@ -2,7 +2,7 @@
 title: Research methodology
 type: guide
 created: 2026-12-19
-updated: 2026-12-30
+updated: 2027-01-01
 sources:
   - code: lib/model.ts
   - code: lib/seasonality.ts
@@ -21,6 +21,7 @@ This is the working playbook for updating Bank & Bend data: checking stocking, f
 - [How the data fits together](#how-the-data-fits-together)
 - [Active, inactive, and temporarily closed](#active-inactive-and-temporarily-closed)
 - [How every process starts and ends](#how-every-process-starts-and-ends)
+- [Review water advisories](#review-water-advisories)
 - [Check existing stocking details](#check-existing-stocking-details)
 - [Look for new stocking information](#look-for-new-stocking-information)
 - [Check inactive spots for reactivation](#check-inactive-spots-for-reactivation)
@@ -86,7 +87,7 @@ Recorded elsewhere: water advisories go in `waterQuality`, harvest and size limi
 | The harvest season is closed for every accepted species the bank offers, and the access is open | Make the spot inactive until the season reopens, even when catch and release is legal. With confirmed first and last closed days, use a `scheduledClosures` entry that cites the rule. Otherwise use the availability record and set `nextReviewAt` near the expected opening. |
 | The harvest season is closed for some of the bank's species | Keep the spot active. Lower the monthly prospects to reflect what can legally be kept. Follow [AGENTS.md](../AGENTS.md). |
 | An emergency closure "until further notice" | Make the spot inactive from the first closed day and set a near `nextReviewAt`. Reopen on a new notice. |
-| A health authority advises catch and release | Record it in `waterQuality` with `status: "active"` and `mealAdvice: "catch-and-release"`. The spot stays active and its keeper score shows as unknown. |
+| A health authority advises catch and release | Record it in `waterQuality` with `status: "active"` and `mealAdvice: "catch-and-release"`. Keep the access decision separate and use the [keeper scoring rule](SCORING.md#current-season-prospects-calculation). |
 | A swim or water-contact advisory | Record it in `waterQuality`. Check whether the same notice also restricts fishing or closes the park. |
 | Public land open to visitors, where a search of the manager's rules, notices, and pages finds nothing about fishing | Treat bank fishing as allowed. Record what was searched in `researchLog`. The spot can be active once parking, the walk, and dry footing are supported. |
 | A general rule that allows fishing only in designated places, with no list of those places | Leave the spot off unless the manager promotes that site, or the one beside it, for fishing and no notice bars it. When both hold, it can be active, and the reason states the rule. A ban beside boat ramps or on docks still applies. |
@@ -127,11 +128,20 @@ Finish:
 
 In a combined refresh, the specialists return evidence and proposed edits, and the coordinator publishes and applies shared availability writes. The coordinator runs the backlog check for every kind at the start and the end, and reports the refresh finished only when it exits 0.
 
+## Review water advisories
+
+1. Check the issuing authority's current notices, sample results, and update history for the applicable reach, species, or activity. Follow the [water-quality source guidance](SOURCES.md#water-quality-and-fish-consumption). Verify separately whether any rule closes the access or restricts fishing.
+2. In a combined `active` or `caution` record, identify the issue in `advisoryKind`. Use `fish-consumption` for meal guidance alone, `cyanobacteria` or `bacteria` for those hazards, and `general` for general information. When a review covers meal guidance and a separate water hazard, classify the hazard and retain the meal guidance in the details.
+3. For `active` or `caution`, use the published last day when available. Otherwise make a reasonable estimate when evidence about this incident supports one. Use facts such as an operator's expected duration or a dated outlook from the issuing authority. Save the last display day, basis, and reason in `advisoryEnd`, and cite the evidence in `sourceIds`. Set `advisoryEnd.includesMealAdvice: true` only if the authority's published last day also covers the catch-and-release advice. A bacteria advisory's last day, for example, cannot establish when meal advice ends. Leave the date absent only when the evidence gives no reasonable basis. Explain the gap in `limitation` and schedule a recheck.
+4. At each review, look for a new start, extension, or lifting notice. Change an end date only when fresh evidence supports the change. Set `nextReviewAt` independently, using 14 days as a starting point and an earlier date when a scheduled update or changing conditions warrant it. Preserve the dated history. Treat meal advice as current until the issuing authority lifts or replaces it or the official last day for that advice passes. An estimate or another hazard's end leaves the meal advice in effect.
+
+See the [advisory decision](adr/0032-water-advisory-end-dates.md) for display behavior and the [data model](DATA-MODEL.md#water-quality) for fields.
+
 ## Check existing stocking details
 
-Goal: every saved stocking event matches what the agency or operator reports now.
+Match each saved public stocking event to the latest evidence.
 
-1. List the waters. Run `python3 scripts/research-sources.py stocking --state WA`, then `--state OR`, to print the saved stocking sources. Include every lake, pond, and reservoir, inactive accesses, and any river or canal record that already has a `stocking` field.
+1. List the waters in the [stocking review](STOCKING.md). Run `python3 scripts/research-sources.py stocking --state WA`, then `--state OR`, to print the saved stocking sources. Include inactive accesses and river or canal records with a `stocking` field.
 2. Group accesses by the actual waterbody. Match on name, county, and agency district before sharing facts, because several waters share a name.
 3. For each water, read completed releases and current plans from the [stocking sources](SOURCES.md#stocking).
 4. Compare them with the saved `stocking.events`: `date`, `through`, `species`, `quantity`, `size`, and `status`. Correct mismatches, keep the historical events, and preserve each [delivery's identity](DATA-MODEL.md#stocking) before editing its identifying fields.
@@ -151,7 +161,7 @@ Goal: find deliveries, plans, and newly published schedules that the saved recor
 4. For a match on a water whose status is `no-record`, add the events and update the status.
 5. Check whether the agency has posted the next year's plan or schedule. Add its rows as `scheduled` events and read the year heading on each figure.
 6. Treat a stocked water that is absent from the catalog as a coverage lead and send it through [Expand coverage](#expand-coverage).
-7. For private and club waters, use the operator's own delivery evidence. An agency directory identifies the operator and nothing more.
+7. Send new evidence about [private paid fisheries](adr/0031-private-paid-fisheries.md) to the access, fee, safety, or seasonal review that uses it. Record relevant public operator information as paid fishing evidence or research history.
 
 ## Check inactive spots for reactivation
 
@@ -229,6 +239,6 @@ The tests check structure. Check these by hand:
 - `CORPUS_DATE` in `lib/corpus-date.ts` is the date of this research.
 - Names and date ranges survived the save. Search the changed text for a stray `?` where punctuation or an accent belongs.
 - Each record's `history.visited` is `false` and its `driveMinutes` is `null`. New records have an empty `history.notes`. No text names a person, a home origin, or a drive time from one.
-- All accesses on one water carry the same stocking events and advisories.
+- Check that accesses on the same water share applicable stocking events. Match each advisory to the reach, species, and activity that it covers.
 - A few tests assert facts about named spots: `battle-ground-lake`, `hornings-hideout-trout`, `indian-springs-trout-farm`, `rainbow-trout-farm-sandy`, `riffe-mossyrock-park-bank`, `silver-lake-resort-docks`, `washougal-county-line-hand-launch`, `washougal-hathaway-bank`, `or-turner-bank`, `or-walter-bank`, `cowlitz-mission-bar`, `klineline-pond`, `east-pond-klineline`, `east-salish-pond-north-bank`, and `west-salish-pond-northwest-platform`. Search `tests/` for a spot's ID before changing its stocking events, fees, or pins. When new evidence changes one of those facts, update the test in the same change.
 - For availability changes, the proposal passes the dry run in the [update protocol](UPDATE-PROTOCOL.md#apply-a-shared-availability-proposal).
