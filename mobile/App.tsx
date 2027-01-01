@@ -10,6 +10,7 @@ import {DEFAULT_STOCKING, normalizeStocking, type StockingOptions} from '@bank-a
 import {ExploreList} from './src/ExploreList';
 import {ExploreHeader} from './src/ExploreHeader';
 import {ExploreMap} from './src/ExploreMap';
+import {useResponsiveLayout} from './src/use-responsive-layout';
 import {normalizeMapScoreSpacing, type MapScoreSpacing} from './src/map-score-spacing';
 import {exploreResults, initialExploreState, mapPreviewResults, retainedHighlight} from './src/explore-model';
 import {openCatalog} from './src/open-catalog';
@@ -98,8 +99,9 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const cameraSerial = useRef(0);
   const requestCamera = useCallback((request: {kind: 'fit' | 'drive' | 'spot'; minutes?: number; spot?: Spot}) =>
     setCameraRequest({...request, serial: ++cameraSerial.current}), []);
-  const {width, height} = useWindowDimensions();
-  const wide = width >= 680;
+  const {height} = useWindowDimensions();
+  const {availableWidth, columns} = useResponsiveLayout();
+  const wide = availableWidth >= 680 && columns;
   const [favoriteController, setFavoriteController] = useState<MobileFavoriteController | null>(null);
   useEffect(() => {
     setFavoriteController(account.selectSpot(selectedId));
