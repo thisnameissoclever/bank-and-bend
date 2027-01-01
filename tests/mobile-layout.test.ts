@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {detailTabLayout, previewHeight, previewMaxHeight, responsiveLayout} from '../mobile/src/responsive-layout.ts';
+import {detailTabLayout, previewHeight, previewMapHeight, previewMaxHeight, responsiveLayout} from '../mobile/src/responsive-layout.ts';
 import {menuLayout} from '../mobile/src/menu-layout.ts';
 
 const layout = (width: number, fontScale = 1, height = 900, insetLeft = 0, insetRight = 0) =>
@@ -74,4 +74,9 @@ test('preview uses measured content up to the available cap', () => {
   assert.equal(previewHeight(500, 180), 180);
   assert.equal(previewHeight(500, 300), 250);
   assert.equal(previewHeight(200, 180), 100);
+});
+
+test('map and preview share the measured container height', () => {
+  assert.equal(previewHeight(730, 167.5), 167.5);
+  assert.equal(previewMapHeight(730, 167.5), 562.5);
 });

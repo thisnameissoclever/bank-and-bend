@@ -32,3 +32,7 @@ export function previewHeight(containerHeight: number, contentHeight: number | n
   const cap = previewMaxHeight(containerHeight);
   return contentHeight === null || contentHeight <= 0 ? cap : Math.min(cap, contentHeight);
 }
+
+export function previewMapHeight(containerHeight: number, contentHeight: number | null) {
+  return Math.max(0, containerHeight - previewHeight(containerHeight, contentHeight));
+}
