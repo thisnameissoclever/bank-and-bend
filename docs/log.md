@@ -544,3 +544,7 @@ One entry per change to the wiki, newest last. Correct an earlier entry by addin
 ## 2026-12-31: stillwater stocking review
 
 - The [December 31 stillwater stocking review](research/2026-12-31-stocking.md) records the stillwater stocking sweep that landed on main in `9c25a0c`. This branch keeps that review and the full research refresh together. Lake St. Clair keeps the yearling life-stage correction. Icehouse Lake keeps the stillwater prospects override through January 7. Battle Ground Lake keeps the full-refresh prospects override through January 11. The 15 stillwater `ofc-*` stocking dates stay at the earlier check because club stocking schedules remain behind member login. Nine stillwater records keep the stillwater next stocking review of January 7, 2027, including Meditation Point on Timothy Lake and the north day-use bank on Lost Lake in Hood River County.
+
+## 2026-12-31: coastal 2027 stocking schedule correction
+
+- The [December 31 stocking schedule correction](research/2026-12-31-stocking-schedule-correction.md) updates ten Tillamook-office stillwaters after a later reading of the ODFW 2027 printable schedule. Historical 2026 events stay. Club and Indian Springs stocking dates stay at the earlier check because member schedules and the farm site could not be read. The stocking run stays unfinished while those 15 records remain due.
