@@ -269,7 +269,7 @@ export function Filters({
               </View>
               <Text style={s.muted}>Include spots with unknown scores</Text>
             </Pressable>
-            <View style={s.divider} />
+            {!wide && <View style={s.divider} />}
             {wide ? (
               <View style={s.columns}>
                 <View style={s.column}>
