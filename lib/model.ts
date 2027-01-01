@@ -138,7 +138,7 @@ function computeFitAssessment(spot:Spot,weights:ScoreWeights,day:string){
  const raw=w?sum/w:null;
  return {raw,cap,limitingFactor,value:raw===null?null:Math.min(cap,raw),score:raw===null?null:Math.round(Math.min(cap,raw)*10)/10};
 }
-export function scoresFor(spot:Spot):ScoreValues{return scoresForDay(spot);}
+export function scoresFor(spot:Spot,day?:string):ScoreValues{return scoresForDay(spot,day);}
 export function scoresForDay(spot:Spot,day?:string):ScoreValues{
  const base=validBaseScores(spot);
  const assessed={} as ScoreValues;
@@ -147,7 +147,7 @@ export function scoresForDay(spot:Spot,day?:string):ScoreValues{
  return assessed;
 }
 // Weighted mean of the rated factors, limited by the lower cap from physical separation and manageable water. See docs/SCORING.md#calculations.
-export function fitAssessment(spot:Spot,weights:ScoreWeights=WEIGHTS){return fitAssessmentForDay(spot,weights);}
+export function fitAssessment(spot:Spot,weights:ScoreWeights=WEIGHTS,day?:string){return fitAssessmentForDay(spot,weights,day);}
 export function fitAssessmentForDay(spot:Spot,weights:ScoreWeights=WEIGHTS,day?:string){
  const asOf=resolvedDay(day);
  const entry=getSpotCache(spot);
@@ -172,7 +172,7 @@ export function fitAssessmentForDay(spot:Spot,weights:ScoreWeights=WEIGHTS,day?:
  entry.fitCache!.set(key,result);
  return result;
 }
-export function overall(spot:Spot,weights:ScoreWeights=WEIGHTS){return fitAssessment(spot,weights).score;}
+export function overall(spot:Spot,weights:ScoreWeights=WEIGHTS,day?:string){return fitAssessment(spot,weights,day).score;}
 export function scoreInk(score:number|null){return score!==null&&score>=3.5&&score<7.5?'#122d21':'#ffffff';}
 export function coverage(spot:Spot,weights:ScoreWeights=WEIGHTS){const scores=scoresFor(spot);return FIT_KEYS.filter(k=>weights[k]>0&&scores[k]!==null).length;}
 const colorCache=new Map<number,string>();

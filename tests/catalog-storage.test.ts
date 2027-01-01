@@ -420,3 +420,30 @@ test('metadata sequence skips reading body when unchanged and triggers detect ou
  assert.equal(bodyReads, 0);
  db.close();
 });
+
+test('a competing UPDATE immediately after initial INSERT is detected on reconcile instead of masked', async () => {
+ const db = new DatabaseSync(':memory:');
+ let interceptInsert = true;
+ const database: CatalogDatabase = {
+  execAsync: async sql => db.exec(sql),
+  runAsync: async (sql, ...params) => {
+   const res = db.prepare(sql).run(...params);
+   if (interceptInsert && sql.startsWith('INSERT INTO catalog_snapshot')) {
+    interceptInsert = false;
+    db.prepare('UPDATE catalog_snapshot SET body = ? WHERE id = 1').run(JSON.stringify(latest));
+   }
+   return res;
+  },
+  getFirstAsync: async <T>(sql: string) => (db.prepare(sql).get() as T | undefined) ?? null,
+ };
+ const first = await createStoredCatalogCache({database, seed, hash: sha256, fetch: async () => response(later)});
+ await first.refresh();
+ assert.equal(first.snapshot.list.availabilityRevision, 1);
+ assert.equal(interceptInsert, false);
+ // Because first recorded seq=1 deterministically instead of re-reading seq=2, reconcile must detect the newer snapshot.
+ await first.reconcile();
+ assert.equal(first.snapshot.list.availabilityRevision, 2);
+ const row = await database.getFirstAsync<{body: string}>('SELECT body FROM catalog_snapshot WHERE id = 1');
+ assert.equal(JSON.parse(row!.body).list.tag, latest.list.tag);
+ db.close();
+});

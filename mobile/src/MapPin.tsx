@@ -15,8 +15,8 @@ export type PreparedPinData = {
   label: string;
 };
 
-export function preparePinData(spot: Spot, weights: ScoreWeights, stocking?: {options: StockingOptions; day: string}): PreparedPinData {
-  const score = overall(spot, weights);
+export function preparePinData(spot: Spot, weights: ScoreWeights, stocking?: {options: StockingOptions; day: string}, day?: string): PreparedPinData {
+  const score = overall(spot, weights, day ?? stocking?.day);
   const marker = stocking ? stockingMarker(spot.stocking, stocking.options, stocking.day) : null;
   return {
     scoreText: score === null ? '?' : score.toFixed(1),

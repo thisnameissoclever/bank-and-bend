@@ -15,7 +15,7 @@ function newer(a: CatalogList, b: CatalogList): boolean {
   : a.weightsRevision > b.weightsRevision;
 }
 
-async function validate(files: CatalogFiles, hash: Hash, verifiedShards?: Map<string, {shard: number; entries: CatalogDetail[]}>): Promise<Snapshot> {
+async function validate(files: CatalogFiles, hash: Hash, verifiedShards?: Map<string, {shard: number; body: string; entries: CatalogDetail[]}>): Promise<Snapshot> {
  if (!files?.list || !tagPattern.test(files.list.tag) || await hash(files.list.body) !== files.list.tag || !Array.isArray(files.shards) || files.shards.length !== CATALOG_SHARDS) throw new Error('Invalid catalog files');
  const list = JSON.parse(files.list.body) as CatalogList;
  if (!list || typeof list !== 'object') throw new Error('Invalid catalog list');
@@ -26,7 +26,7 @@ async function validate(files: CatalogFiles, hash: Hash, verifiedShards?: Map<st
 
 export async function createCatalogCache(options: Options) {
  const base = `${options.origin ?? resolveMobileApiOrigin()}/api/catalog/v1`;
- const verifiedShards = new Map<string, {shard: number; entries: CatalogDetail[]}>();
+ const verifiedShards = new Map<string, {shard: number; body: string; entries: CatalogDetail[]}>();
  let current: Snapshot;
  let repair = !!options.repair;
  let preferredSeed = false;

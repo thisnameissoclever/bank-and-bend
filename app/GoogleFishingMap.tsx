@@ -474,7 +474,7 @@ export default function GoogleFishingMap(props:FishingMapProps&{browserKey:strin
   const selectedId=selected?.id??null;
   for(let i=0;i<spots.length;i++){
    const s=spots[i];
-   const score=overall(s,weights);
+   const score=overall(s,weights,stockingDay);
    const visited=recordFor(s,journal).visited;
    const active=availabilityFor(s,nowMs).active;
    const stock=stocking&&stockingDay?stockingMarker(s.stocking,stocking,stockingDay):null;

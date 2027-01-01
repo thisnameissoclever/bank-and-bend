@@ -7,7 +7,6 @@ import type {ScoringSettings} from '../lib/scoring-settings';
 export default function useScoringSettings(){
  const [weights,setWeights]=useState<ScoreWeights>({...WEIGHTS}),[canEdit,setCanEdit]=useState(false),[state,setState]=useState('Loading saved settings'),[error,setError]=useState(''),[conflict,setConflict]=useState(false);
  const revision=useRef(0),pending=useRef<ScoreWeights|null>(null),saving=useRef(false),alive=useRef(true),timer=useRef<ReturnType<typeof setTimeout>|null>(null),allowed=useRef(false),loadEpoch=useRef(0),lastFetchAt=useRef(0);
- const weightsJson=useRef(JSON.stringify(WEIGHTS));
  const refresh=useCallback(async(force=false)=>{
   if(saving.current||(!force&&pending.current))return;
   if(!force&&lastFetchAt.current>0&&Date.now()-lastFetchAt.current<60000)return;
@@ -19,7 +18,7 @@ export default function useScoringSettings(){
    if(!alive.current||epoch!==loadEpoch.current||(!force&&(pending.current||saving.current)))return;
    revision.current=data.revision;allowed.current=data.canEdit;setCanEdit(prev=>prev===data.canEdit?prev:data.canEdit);
    const nextJson=JSON.stringify(data.weights);
-   if(nextJson!==weightsJson.current){weightsJson.current=nextJson;setWeights(data.weights);}
+   setWeights(prev=>JSON.stringify(prev)===nextJson?prev:data.weights);
    setError(prev=>prev===''?prev:'');setConflict(prev=>prev?false:prev);setState(prev=>prev==='Saved across the site'?prev:'Saved across the site');
    if(force)pending.current=null;
   }catch(e){if(alive.current&&epoch===loadEpoch.current){setError(e instanceof Error?e.message:'Could not load scoring settings.');setState('Settings unavailable');}}

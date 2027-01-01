@@ -24,7 +24,7 @@ export function parseCatalogETag(value:string|null):string|null {
 // FNV-1a over UTF-16 code units is identical in JavaScript runtimes.
 export function catalogShard(id:string):number { let hash=2166136261; for(let i=0;i<id.length;i++) hash=Math.imul(hash^id.charCodeAt(i),16777619); return (hash>>>0)%CATALOG_SHARDS; }
 
-export async function reconstructCatalog(list:CatalogList, bodies:string[], hash:(body:string)=>string|Promise<string>, verifiedShards?:Map<string,{shard:number;entries:CatalogDetail[]}>):Promise<{spots:Spot[]; effectiveSpots:Spot[]}> {
+export async function reconstructCatalog(list:CatalogList, bodies:string[], hash:(body:string)=>string|Promise<string>, verifiedShards?:Map<string,{shard:number;body:string;entries:CatalogDetail[]}>):Promise<{spots:Spot[]; effectiveSpots:Spot[]}> {
  if(list.version!==CATALOG_VERSION || !Array.isArray(list.spots) || !Array.isArray(list.detailTags) || list.detailTags.length!==CATALOG_SHARDS || bodies.length!==CATALOG_SHARDS) throw new Error('Invalid catalog version or part count');
  if(!validCatalogMetadata(list)) throw new Error('Invalid catalog metadata');
  const base=new Map<string,CatalogSpot>();
@@ -39,11 +39,12 @@ export async function reconstructCatalog(list:CatalogList, bodies:string[], hash
  for(let index=0;index<CATALOG_SHARDS;index++){
   const tag=list.detailTags[index];
   if(!/^[a-f0-9]{64}$/.test(tag)) throw new Error('Catalog part tag mismatch');
+  const body=bodies[index];
   const cached=verifiedShards?.get(tag);
-  let entries=cached&&cached.shard===index?cached.entries:undefined;
+  let entries=cached&&cached.shard===index&&cached.body===body?cached.entries:undefined;
   if(!entries){
-   if(await hash(bodies[index])!==tag) throw new Error('Catalog part tag mismatch');
-   const part=JSON.parse(bodies[index]) as CatalogPart;
+   if(await hash(body)!==tag) throw new Error('Catalog part tag mismatch');
+   const part=JSON.parse(body) as CatalogPart;
    if(part.version!==CATALOG_VERSION || part.shard!==index || !Array.isArray(part.entries)) throw new Error('Invalid catalog part');
    entries=part.entries;
    for(const entry of entries){
@@ -51,7 +52,7 @@ export async function reconstructCatalog(list:CatalogList, bodies:string[], hash
     if(Object.keys(entry).some(key=>key!=='id' && !(DETAIL_KEYS as readonly string[]).includes(key))) throw new Error('Unexpected catalog detail field');
     if(!validDetail(entry)) throw new Error('Invalid catalog detail fields');
    }
-   verifiedShards?.set(tag,{shard:index,entries});
+   verifiedShards?.set(tag,{shard:index,body,entries});
   }
   for(const entry of entries){
    if(!entry || typeof entry.id!=='string' || !base.has(entry.id) || details.has(entry.id) || catalogShard(entry.id)!==index) throw new Error('Invalid or duplicate catalog detail');

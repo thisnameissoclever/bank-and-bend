@@ -283,7 +283,7 @@ export default function FishingMap({origin,spots,selected,onSelect,layer,action,
   const container=m.getContainer();
   for(let i=0;i<spots.length;i++){
    const s=spots[i];
-   const v=overall(s,weights);
+   const v=overall(s,weights,stockingDay);
    const visited=recordFor(s,journal).visited;
    const active=availabilityFor(s,nowMs).active;
    const stock=stocking&&stockingDay?stockingMarker(s.stocking,stocking,stockingDay):null;

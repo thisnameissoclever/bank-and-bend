@@ -20,7 +20,7 @@ export const ExploreCard = memo(function ExploreCard({
 }) {
   const [name, ...detail] = spot.name.split('·').map((v) => v.trim());
   const today = day ?? pacificDate();
-  const fit = overall(spot, weights),
+  const fit = overall(spot, weights, today),
     season = seasonAssessment(spot, today).score;
   const month = MONTH_LABELS[Number(today.slice(5, 7)) - 1] ?? 'Current';
   const walk = spot.walk.minutes;

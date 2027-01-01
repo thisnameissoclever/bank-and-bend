@@ -403,6 +403,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
             locationRevision={locationRevision}
             locationRoute={`${tab}:${view}:${selectedId ?? ''}:${sheet ?? ''}`}
             stocking={stockingProp}
+            day={day}
           />
         </View>
         <View accessibilityElementsHidden={menuOpen} importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'} style={{flex: 1, display: view === 'list' ? 'flex' : 'none'}}>

@@ -100,6 +100,7 @@ export const ExploreMap = memo(function ExploreMap({
   onSpot,
   offline,
   stocking,
+  day,
   onLocation,
   searchQuery = '',
   locationRoute,
@@ -112,6 +113,7 @@ export const ExploreMap = memo(function ExploreMap({
   onSpot: (spot: Spot) => void;
   offline: boolean;
   stocking?: {options: StockingOptions; day: string};
+  day?: string;
   onLocation: () => Promise<{lat: number; lng: number} | null>;
   searchQuery?: string;
   locationRoute: string;
@@ -285,8 +287,8 @@ export const ExploreMap = memo(function ExploreMap({
   }, [searchKey]);
 
   const pinDataList = useMemo(
-    () => spots.map((spot) => preparePinData(spot, weights, stocking)),
-    [spots, weights, stocking],
+    () => spots.map((spot) => preparePinData(spot, weights, stocking, day)),
+    [spots, weights, stocking, day],
   );
   const lastLayoutRef = useRef<{positions: {x: number; y: number}[]; appearances: MarkerAppearance[]}>({positions: [], appearances: []});
   const isStocking = Boolean(stocking);
