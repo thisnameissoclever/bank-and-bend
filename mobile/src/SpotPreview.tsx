@@ -24,7 +24,7 @@ export function SpotPreview({spot, weights, onSpot, travelLabel, stocking, nowMs
   return (
     <Pressable style={s.card} onPress={() => onSpot(spot)} accessibilityRole="button"
       accessibilityLabel={`Open ${spot.name}`}>
-      <View style={s.cardTop}>
+      <View style={[s.cardTop, {flex: 0}]}>
         <View style={s.details}>
           <Text style={[s.name, {fontWeight: '700'}]}>{name}</Text>
           {detail.length > 0 && <Text style={s.sub}>{detail.join(' · ')}</Text>}

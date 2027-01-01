@@ -11,7 +11,7 @@ import {ExploreList} from './src/ExploreList';
 import {ExploreHeader} from './src/ExploreHeader';
 import {ExploreMap} from './src/ExploreMap';
 import {useResponsiveLayout} from './src/use-responsive-layout';
-import {previewMaxHeight} from './src/responsive-layout';
+import {previewHeight} from './src/responsive-layout';
 import {normalizeMapScoreSpacing, type MapScoreSpacing} from './src/map-score-spacing';
 import {exploreResults, initialExploreState, mapPreviewResults, retainedHighlight} from './src/explore-model';
 import {openCatalog} from './src/open-catalog';
@@ -102,6 +102,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
     setCameraRequest({...request, serial: ++cameraSerial.current}), []);
   const {height} = useWindowDimensions();
   const [resultsHeight, setResultsHeight] = useState(0);
+  const [previewMeasurement, setPreviewMeasurement] = useState<{key: string; height: number} | null>(null);
   const {availableWidth, columns} = useResponsiveLayout();
   const wide = availableWidth >= 680 && columns;
   const [favoriteController, setFavoriteController] = useState<MobileFavoriteController | null>(null);
@@ -432,6 +433,8 @@ function Explore({account}: {account: MobileAccountRuntime}) {
   const sortIndex = choices.findIndex((item) => item.value === sortValue);
   const highlighted = mapResults.find(spot => spot.id === highlightedId);
   const previewVisible = previewOpen && !!highlighted;
+  const previewKey = `${availableWidth}:${highlightedId ?? ''}`;
+  const measuredPreviewHeight = previewMeasurement?.key === previewKey ? previewMeasurement.height : null;
   const filtersActive = hasRefiningFilters(state.filters, tab === 'stocking' ? stocking : undefined);
   const countFor = (filters: FilterValues, options: StockingOptions) => stockingCount(allSpots, filters, options, day, effectiveWeights ?? snapshot!.list.weights, travel.comparison, favorites.journal, nowMs);
   if (!snapshot || !effectiveWeights || !preferencesLoaded)
@@ -503,7 +506,7 @@ function Explore({account}: {account: MobileAccountRuntime}) {
               travelLabel={travel.origin ? travel.description : undefined} /> : <ExploreList spots={results} weights={effectiveWeights} nowMs={nowMs} day={day}
               onSpot={onSpot} onShowMap={showOnMap} highlightedId={highlightedId} travelLabel={travel.origin ? travel.description : undefined} />}
           </View>
-          {view === 'map' && previewVisible && highlighted && <ScrollView style={wide ? {width: '50%', maxHeight: '100%'} : {maxHeight: previewMaxHeight(resultsHeight), flexGrow: 0, flexShrink: 0, flexBasis: 'auto'}} contentContainerStyle={{padding: 12}} keyboardShouldPersistTaps="handled">
+          {view === 'map' && previewVisible && highlighted && <ScrollView style={wide ? {width: '50%', maxHeight: '100%'} : {height: previewHeight(resultsHeight, measuredPreviewHeight), flexGrow: 0, flexShrink: 0}} onContentSizeChange={(_width, contentHeight) => { if (!wide && contentHeight > 0) setPreviewMeasurement(current => current?.key === previewKey && current.height === contentHeight ? current : {key: previewKey, height: contentHeight}); }} contentContainerStyle={{padding: 12}} keyboardShouldPersistTaps="handled">
             <SpotPreview spot={highlighted} weights={effectiveWeights} nowMs={nowMs} onSpot={onSpot}
               travelLabel={travel.origin ? travel.description(highlighted) : undefined}
               stocking={tab === 'stocking' ? {options: stocking, day} : undefined} />

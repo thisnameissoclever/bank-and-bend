@@ -27,3 +27,8 @@ export function responsiveLayout({width, fontScale, insetLeft, insetRight}: Layo
 export function previewMaxHeight(containerHeight: number) {
   return Math.max(0, Math.min(250, Math.max(containerHeight - 180, Math.min(120, containerHeight / 2))));
 }
+
+export function previewHeight(containerHeight: number, contentHeight: number | null) {
+  const cap = previewMaxHeight(containerHeight);
+  return contentHeight === null || contentHeight <= 0 ? cap : Math.min(cap, contentHeight);
+}
