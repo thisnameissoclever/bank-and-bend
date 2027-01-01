@@ -26,21 +26,116 @@ export function markerGeometry(appearance: MarkerAppearance, stocking = false) {
 }
 
 
+const APPEAR_CELL_X = 80;
+const APPEAR_CELL_Y = 55;
+
 // Appearance never changes a point's position or removes it from the map.
-export function markerAppearances<T extends Point>(points: T[], region: Region, width: number, height: number, stocking = false): MarkerAppearance[] {
-  const positions = points.map(point => project(point, region, width, height));
-  return positions.map((p, index) => {
-    const near = (dx: number, dy: number) => positions.some((q, other) => other !== index && Math.abs(p.x - q.x) < dx && Math.abs(p.y - q.y) < dy);
-    if (near(stocking ? 150 : 74, 50) || p.y < 41 || p.x < 37 || p.x > width - 37) return 'dot';
-    const geometry = markerGeometry('name', stocking);
-    const nameLeft = p.x - geometry.width / 2, nameRight = p.x + geometry.width / 2, nameTop = p.y, nameBottom = p.y + geometry.height - geometry.anchorY;
-    const intersects = (left: number, top: number, right: number, bottom: number) =>
-      nameRight + 8 > left && nameLeft - 8 < right && nameBottom + 8 > top && nameTop - 8 < bottom;
+export function projectMarkers<T extends Point>(points: T[], region: Region, width: number, height: number, stocking = false): {positions: {x: number; y: number}[]; appearances: MarkerAppearance[]} {
+  const count = points.length;
+  const positions = new Array<{x: number; y: number}>(count);
+  for (let i = 0; i < count; i++) positions[i] = project(points[i], region, width, height);
+  const dxBadge = stocking ? 150 : 74;
+  const dyBadge = 50;
+  const dxName = 160;
+  const dyName = 110;
+  const nameGeometry = markerGeometry('name', stocking);
+  const halfNameW = nameGeometry.width / 2;
+  const nameBottomOff = nameGeometry.height - nameGeometry.anchorY;
+  const intersects = (nameLeft: number, nameTop: number, nameRight: number, nameBottom: number, left: number, top: number, right: number, bottom: number) =>
+    nameRight + 8 > left && nameLeft - 8 < right && nameBottom + 8 > top && nameTop - 8 < bottom;
+
+  const appearances = new Array<MarkerAppearance>(count);
+  if (count <= 48) {
+    for (let index = 0; index < count; index++) {
+      const p = positions[index];
+      if (p.y < 41 || p.x < 37 || p.x > width - 37) { appearances[index] = 'dot'; continue; }
+      let closeBadge = false;
+      for (let other = 0; other < count; other++) {
+        if (other === index) continue;
+        const q = positions[other];
+        if (Math.abs(p.x - q.x) < dxBadge && Math.abs(p.y - q.y) < dyBadge) { closeBadge = true; break; }
+      }
+      if (closeBadge) { appearances[index] = 'dot'; continue; }
+      const nameLeft = p.x - halfNameW, nameRight = p.x + halfNameW, nameTop = p.y, nameBottom = p.y + nameBottomOff;
+      const blocked = nameLeft < 0 || nameRight > width || nameBottom > height ||
+        intersects(nameLeft, nameTop, nameRight, nameBottom, width - 66, height - 186, width, height) ||
+        (stocking
+          ? intersects(nameLeft, nameTop, nameRight, nameBottom, width - 200, 12, width, 120)
+          : intersects(nameLeft, nameTop, nameRight, nameBottom, 18, height - 84, 165, height - 34));
+      if (blocked) { appearances[index] = 'badge'; continue; }
+      let closeName = false;
+      for (let other = 0; other < count; other++) {
+        if (other === index) continue;
+        const q = positions[other];
+        if (Math.abs(p.x - q.x) < dxName && Math.abs(p.y - q.y) < dyName) { closeName = true; break; }
+      }
+      appearances[index] = closeName ? 'badge' : 'name';
+    }
+    return {positions, appearances};
+  }
+
+  // Bucket points into a coarse viewport grid so collision queries stay local.
+  const grid = new Map<number, number[]>();
+  const shift = 16384;
+  const stride = 32768;
+  const cellKey = (cx: number, cy: number) => (cx + shift) * stride + (cy + shift);
+  for (let i = 0; i < count; i++) {
+    const p = positions[i];
+    const cx = Math.floor(p.x / APPEAR_CELL_X);
+    const cy = Math.floor(p.y / APPEAR_CELL_Y);
+    if (!(cx > -shift && cx < shift && cy > -shift && cy < shift)) continue;
+    const key = cellKey(cx, cy);
+    let bucket = grid.get(key);
+    if (!bucket) { bucket = []; grid.set(key, bucket); }
+    bucket.push(i);
+  }
+  const hasNear = (index: number, dx: number, dy: number) => {
+    const p = positions[index];
+    const minX = Math.floor((p.x - dx) / APPEAR_CELL_X);
+    const maxX = Math.floor((p.x + dx) / APPEAR_CELL_X);
+    const minY = Math.floor((p.y - dy) / APPEAR_CELL_Y);
+    const maxY = Math.floor((p.y + dy) / APPEAR_CELL_Y);
+    if (!(minX > -shift && maxX < shift && minY > -shift && maxY < shift)) {
+      for (let other = 0; other < count; other++) {
+        if (other === index) continue;
+        const q = positions[other];
+        if (Math.abs(p.x - q.x) < dx && Math.abs(p.y - q.y) < dy) return true;
+      }
+      return false;
+    }
+    for (let cx = minX; cx <= maxX; cx++) {
+      for (let cy = minY; cy <= maxY; cy++) {
+        const bucket = grid.get(cellKey(cx, cy));
+        if (!bucket) continue;
+        for (let k = 0; k < bucket.length; k++) {
+          const other = bucket[k];
+          if (other === index) continue;
+          const q = positions[other];
+          if (Math.abs(p.x - q.x) < dx && Math.abs(p.y - q.y) < dy) return true;
+        }
+      }
+    }
+    return false;
+  };
+  for (let index = 0; index < count; index++) {
+    const p = positions[index];
+    if (p.y < 41 || p.x < 37 || p.x > width - 37 || hasNear(index, dxBadge, dyBadge)) {
+      appearances[index] = 'dot';
+      continue;
+    }
+    const nameLeft = p.x - halfNameW, nameRight = p.x + halfNameW, nameTop = p.y, nameBottom = p.y + nameBottomOff;
     const blocked = nameLeft < 0 || nameRight > width || nameBottom > height ||
-      intersects(width - 66, height - 186, width, height) ||
-      (stocking ? intersects(width - 200, 12, width, 120) : intersects(18, height - 84, 165, height - 34));
-    return !near(160, 110) && !blocked ? 'name' : 'badge';
-  });
+      intersects(nameLeft, nameTop, nameRight, nameBottom, width - 66, height - 186, width, height) ||
+      (stocking
+        ? intersects(nameLeft, nameTop, nameRight, nameBottom, width - 200, 12, width, 120)
+        : intersects(nameLeft, nameTop, nameRight, nameBottom, 18, height - 84, 165, height - 34));
+    appearances[index] = !blocked && !hasNear(index, dxName, dyName) ? 'name' : 'badge';
+  }
+  return {positions, appearances};
+}
+
+export function markerAppearances<T extends Point>(points: T[], region: Region, width: number, height: number, stocking = false): MarkerAppearance[] {
+  return projectMarkers(points, region, width, height, stocking).appearances;
 }
 export function zoomRegion(region: Region, factor: number): Region {
   const delta = Math.min(30, Math.max(0.0001, region.latitudeDelta * factor));

@@ -56,8 +56,15 @@ const withAgency=(text:string,state?:string)=>state&&AGENCY[state]?`${text} \u00
 const utc=(date:string)=>new Date(date+'T12:00:00Z');
 const format=(date:string,options:Intl.DateTimeFormatOptions)=>utc(date).toLocaleDateString('en-US',{...options,timeZone:'UTC'});
 const monthEnd=(date:string)=>{const next=utc(date.slice(0,7)+'-01');next.setUTCMonth(next.getUTCMonth()+1);next.setUTCDate(0);return next.toISOString().slice(0,10);};
+const eventEndCache=new WeakMap<StockingEvent,{date:string;through:string|undefined;precision:string|undefined;value:string}>();
 /** The last day an event covers: its through date, the month's last day for a month-precision event, or its date. */
-export const eventEnd=(event:StockingEvent)=>event.through??(event.datePrecision==='month'?monthEnd(event.date):event.date);
+export const eventEnd=(event:StockingEvent)=>{
+ const cached=eventEndCache.get(event);
+ if(cached&&cached.date===event.date&&cached.through===event.through&&cached.precision===event.datePrecision)return cached.value;
+ const value=event.through??(event.datePrecision==='month'?monthEnd(event.date):event.date);
+ eventEndCache.set(event,{date:event.date,through:event.through,precision:event.datePrecision,value});
+ return value;
+};
 const capitalize=(text:string)=>text.charAt(0).toUpperCase()+text.slice(1);
 const thousands=(text:string)=>text.replace(/\b\d{4,}\b/g,digits=>Number(digits).toLocaleString('en-US'));
 const listJoin=(items:string[])=>items.length<3?items.join(' and '):items.slice(0,-1).join(', ')+', and '+items[items.length-1];
