@@ -303,13 +303,13 @@ export default function NotificationSettings() {
     }
   }
 
-  const pushSummary: Record<BrowserPushState, string> = {
+  const pushSummary: Record<BrowserPushState, string | null> = {
     checking: 'Checking this browser',
     unsupported: 'This browser cannot receive notifications',
     'ios-home-screen': 'Add Bank & Bend to your Home Screen to enable notifications on iPhone',
     denied: 'Blocked in browser settings. Allow notifications for this site, then reload.',
-    off: 'Applies to this browser',
-    on: 'Applies to this browser',
+    off: null,
+    on: null,
     unavailable: 'Not available right now',
   };
 
@@ -369,15 +369,17 @@ export default function NotificationSettings() {
               <div className="notify-toggle-row">
                 <div className="notify-row-text">
                   <div className="notify-status-title">Browser notifications</div>
-                  <div
-                    className={
-                      pushState === 'denied'
-                        ? 'notify-status-sub notify-status-sub-blocked'
-                        : 'notify-status-sub'
-                    }
-                  >
-                    {pushSummary[pushState]}
-                  </div>
+                  {pushSummary[pushState] && (
+                    <div
+                      className={
+                        pushState === 'denied'
+                          ? 'notify-status-sub notify-status-sub-blocked'
+                          : 'notify-status-sub'
+                      }
+                    >
+                      {pushSummary[pushState]}
+                    </div>
+                  )}
                 </div>
                 {(pushState === 'on' || pushState === 'off') && (
                   <SwitchControl
