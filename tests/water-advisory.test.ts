@@ -36,6 +36,20 @@ test('end dates are inclusive in Pacific time and appear as neutral history afte
  assert.match(advisoryEndLabel({...dated,advisoryEnd:{...end,basis:'published'}},after)!,/^Through /);
 });
 
+test('date labels identify a hazard or a published meal advice end',()=>{
+ const after=pacificDate(new Date('2026-11-01T07:00:00Z'));
+ const mixed={...review,mealAdvice:'catch-and-release' as const,advisoryEnd:end};
+ for(const kind of ['fish-consumption','general'] as const)
+  assert.equal(advisoryEndLabel({...mixed,advisoryKind:kind},after),null);
+ assert.equal(advisoryEndLabel(mixed,after),null);
+ assert.equal(advisoryEndLabel({...mixed,category:undefined},after),null);
+ for(const kind of ['bacteria','cyanobacteria'] as const)
+  assert.match(advisoryEndLabel({...mixed,advisoryKind:kind},after)!,/^Expected through /);
+ assert.match(advisoryEndLabel({...mixed,advisoryKind:'fish-consumption',advisoryEnd:{...end,basis:'published'}},after)!,/^Through /);
+ assert.match(advisoryEndLabel({...mixed,advisoryKind:'general',advisoryEnd:{...end,basis:'published',includesMealAdvice:true}},after)!,/^Through /);
+ assert.match(advisoryEndLabel({...review,advisoryEnd:end},after)!,/^Expected through /);
+});
+
 test('expired labels identify the warning while ongoing meal advice remains current',()=>{
  const day='2026-11-01';
  const mixed={...review,advisoryKind:'bacteria' as const,mealAdvice:'catch-and-release' as const,advisoryEnd:end};

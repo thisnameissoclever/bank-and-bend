@@ -99,6 +99,10 @@ export function waterQualityLabel(review:WaterQuality,day:string):string{
 }
 export function advisoryEndLabel(review:WaterQuality,day:string):string|null{
  if(!validAdvisoryEnd(review.advisoryEnd))return null;
+ const kind=review.advisoryKind??review.category;
+ const coversMealAdvice=review.advisoryEnd.basis==='published'&&(kind==='fish-consumption'||review.advisoryEnd.includesMealAdvice===true);
+ if(kind!=='bacteria'&&kind!=='cyanobacteria'&&!coversMealAdvice
+  &&(kind==='fish-consumption'||review.mealAdvice==='catch-and-release'))return null;
  return (review.advisoryEnd.basis==='estimated'?'Expected through ':'Through ')+shortDate(review.advisoryEnd.through,day);
 }
 /** Accepts MM-DD with February 29 allowed so annual rules stay intact across leap years. */
