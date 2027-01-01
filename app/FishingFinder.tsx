@@ -162,7 +162,7 @@ export default function FishingFinder({spots:seedSpots,directions,sourceCount}:{
  }
  async function refresh(force=false){
   if(invalidSession.current||refreshing.current||saving.current||favoriteWrites.current.size)return;
-  if(!force&&lastRefreshAt.current>0&&Date.now()-lastRefreshAt.current<60000)return;
+  if(!force&&lastRefreshAt.current>0&&Date.now()-lastRefreshAt.current<2000)return;
   lastRefreshAt.current=Date.now();
   refreshing.current=true;setPersonalRefreshing(true);
   const epoch=journalEpoch.current,preferencesEpoch=prefEpoch.current;
